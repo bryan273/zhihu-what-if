@@ -1,0 +1,1191 @@
+{
+ "id": "startup",
+ "order": 2,
+ "category": "商业",
+ "minutes": 7,
+ "cover": {
+  "env": "office",
+  "time": "night",
+  "props": [
+   "laptop",
+   "chart"
+  ]
+ },
+ "title": "自己创业，还是保住工作？",
+ "question": "我有一个自己相信的想法。我应该辞职全职去做，还是先兼职起步，或者继续上班再等等？",
+ "blurb": "第一次创业：你的资金能撑多久，客户实际怎么说，以及你保护了什么。",
+ "profile": [
+  {
+   "id": "stage",
+   "label": "这个想法目前进展到哪一步",
+   "type": "select",
+   "options": [
+    [
+     "idea",
+     "只是一个想法"
+    ],
+    [
+     "prototype",
+     "一个粗略的原型"
+    ],
+    [
+     "users",
+     "几个早期用户"
+    ]
+   ],
+   "default": "idea",
+   "why": "决定你目前已经有多少证据。"
+  },
+  {
+   "id": "experience",
+   "label": "构建或销售的经验",
+   "type": "select",
+   "options": [
+    [
+     "none",
+     "还没有"
+    ],
+    [
+     "some",
+     "有一些"
+    ],
+    [
+     "lots",
+     "很多"
+    ]
+   ],
+   "default": "some",
+   "why": "影响早期步骤推进的速度。"
+  },
+  {
+   "id": "risk",
+   "label": "风险承受能力",
+   "type": "select",
+   "options": [
+    [
+     "low",
+     "低"
+    ],
+    [
+     "medium",
+     "中"
+    ],
+    [
+     "high",
+     "高"
+    ]
+   ],
+   "default": "medium",
+   "why": "影响你对不确定选择的感受。"
+  },
+  {
+   "id": "savings",
+   "label": "储蓄缓冲",
+   "type": "select",
+   "options": [
+    [
+     "private",
+     "不愿透露"
+    ],
+    [
+     "low",
+     "薄弱（不足3个月）"
+    ],
+    [
+     "medium",
+     "中等（3到9个月）"
+    ],
+    [
+     "high",
+     "宽裕（9个月以上）"
+    ]
+   ],
+   "default": "private",
+   "optional": true,
+   "why": "可选。决定现金压力多快到来。仅存储在此浏览器中。"
+  },
+  {
+   "id": "priorities",
+   "label": "最重要的是什么（最多选三项）",
+   "type": "multi",
+   "options": [
+    [
+     "income",
+     "收入"
+    ],
+    [
+     "autonomy",
+     "自主"
+    ],
+    [
+     "impact",
+     "影响力"
+    ],
+    [
+     "stability",
+     "稳定"
+    ],
+    [
+     "learning",
+     "学习"
+    ],
+    [
+     "family",
+     "家庭时间"
+    ]
+   ],
+   "default": [
+    "autonomy",
+    "stability"
+   ],
+   "max": 3,
+   "why": "用于蓝图，描述你的取舍。"
+  },
+  {
+   "id": "constraints",
+   "label": "约束条件（可选）",
+   "type": "multi",
+   "options": [
+    [
+     "dependents",
+     "有人依赖我的收入"
+    ],
+    [
+     "cofounder",
+     "我有联合创始人"
+    ],
+    [
+     "time_limit",
+     "我只能尝试有限的时间"
+    ]
+   ],
+   "default": [],
+   "optional": true,
+   "why": "可选。会添加相关场景。"
+  }
+ ],
+ "indicators": [
+  {
+   "id": "runway",
+   "label": "资金续航",
+   "hint": "在这个场景中你的资源能维持多久。不是财务预测。",
+   "start": 50
+  },
+  {
+   "id": "validation",
+   "label": "验证",
+   "hint": "有多少真实证据表明客户需要这个。不是成功概率。",
+   "start": 30
+  },
+  {
+   "id": "focus",
+   "label": "专注",
+   "hint": "你的努力在重要事情上的集中程度。不是生产力评分。",
+   "start": 50
+  },
+  {
+   "id": "wellbeing",
+   "label": "身心健康",
+   "hint": "这个场景中的精力与可持续性。不是健康评估。",
+   "start": 55
+  },
+  {
+   "id": "flexibility",
+   "label": "灵活性",
+   "hint": "还保留多少可行的选择。不是客观的自由度评分。",
+   "start": 50
+  }
+ ],
+ "paths": [
+  {
+   "id": "A",
+   "title": "辞职并全职创业",
+   "summary": "离开你的工作，把所有时间投入到创业中。",
+   "scene": {
+    "env": "office",
+    "time": "dawn",
+    "props": [
+     "laptop",
+     "door"
+    ]
+   },
+   "best": [
+    "最大速度与专注",
+    "从客户那里快速学习",
+    "对合作伙伴的明确承诺"
+   ],
+   "costs": [
+    "收入中断",
+    "快速出成果的压力",
+    "备选方案更少"
+   ],
+   "assumptions": [
+    "你的资金续航如你所想的那样持久",
+    "你选择的问题确实有客户",
+    "没有薪水你也能保持动力"
+   ],
+   "start_event": "leap_a",
+   "start": {
+    "runway": 42,
+    "validation": 30,
+    "focus": 70,
+    "wellbeing": 50,
+    "flexibility": 36
+   }
+  },
+  {
+   "id": "B",
+   "title": "先兼职做起来",
+   "summary": "保住工作，利用晚上和周末验证这个想法。",
+   "scene": {
+    "env": "home",
+    "time": "night",
+    "props": [
+     "laptop",
+     "clock"
+    ]
+   },
+   "best": [
+    "收入持续",
+    "先验证再行动",
+    "个人风险较低"
+   ],
+   "costs": [
+    "进展缓慢",
+    "疲惫",
+    "注意力分散"
+   ],
+   "assumptions": [
+    "你的雇主允许你做副业",
+    "你下班后还有精力",
+    "能在办公时间之外联系到客户"
+   ],
+   "start_event": "leap_b",
+   "start": {
+    "runway": 62,
+    "validation": 30,
+    "focus": 40,
+    "wellbeing": 48,
+    "flexibility": 62
+   }
+  },
+  {
+   "id": "C",
+   "title": "继续工作，等待时机",
+   "summary": "保住工作，学习，等待更好的时机。",
+   "scene": {
+    "env": "city",
+    "time": "day",
+    "props": [
+     "chart",
+     "calendar"
+    ]
+   },
+   "best": [
+    "稳定",
+    "有时间储蓄和学习",
+    "没有做决定的压力"
+   ],
+   "costs": [
+    "想法可能会冷掉",
+    "别人可能会先做出来",
+    "等待可能变成习惯"
+   ],
+   "assumptions": [
+    "更好的时机真的会到来",
+    "工作一直在教你东西",
+    "问题不会消失"
+   ],
+   "start_event": "leap_c",
+   "start": {
+    "runway": 66,
+    "validation": 28,
+    "focus": 50,
+    "wellbeing": 62,
+    "flexibility": 58
+   }
+  }
+ ],
+ "events": {
+  "leap_a": {
+   "id": "leap_a",
+   "chapter": "第 0 个月 · 迈出一步",
+   "title": "迈出一步",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "dawn",
+    "props": [
+     "door",
+     "box"
+    ],
+    "caption": "清晨的光线里，办公室门口放着一箱个人物品。"
+   },
+   "narrative": "你递交了辞呈。最后一周是交接和告别的奇怪混合，每个人都问同一个问题：“你打算做什么？”你有一个想法、一些积蓄和长长一串假设。第一个不用通勤的早晨安静得让你有些措手不及。",
+   "prompt": "你如何度过最初几周？",
+   "why": {
+    "text": "最初几周会定下节奏。先和潜在客户交谈再动手做，是常见的建议，也很容易被推迟。",
+    "evidence": [
+     "c2_e1",
+     "c2_e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "talk_customers",
+     "label": "先访谈潜在客户",
+     "tradeoff": "学得快，但感觉慢。",
+     "deltas": {
+      "validation": 12,
+      "focus": 3
+     },
+     "flags": [
+      "interviewed"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "build_prototype",
+     "label": "先做一个原型",
+     "tradeoff": "有东西可以展示，但也有做错方向的风险。",
+     "deltas": {
+      "validation": 4,
+      "focus": 6,
+      "runway": -3
+     },
+     "flags": [
+      "built_first"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "find_cofounder",
+     "label": "寻找联合创始人",
+     "tradeoff": "分担压力，也要经历艰难的寻找。",
+     "deltas": {
+      "wellbeing": 4,
+      "focus": -3,
+      "flexibility": 3
+     },
+     "flags": [
+      "cofounder_search"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "plan_money",
+     "label": "制定预算和融资计划",
+     "tradeoff": "思路清晰，但还没有接触客户。",
+     "deltas": {
+      "runway": 8,
+      "validation": -2
+     },
+     "flags": [
+      "budgeted"
+     ],
+     "next": "interviews"
+    }
+   ]
+  },
+  "leap_b": {
+   "id": "leap_b",
+   "chapter": "第 0 个月 · 晚上和周末",
+   "title": "晚上和周末",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "home",
+    "time": "night",
+    "props": [
+     "laptop",
+     "clock"
+    ],
+    "caption": "晚上十一点，一盏台灯和一台笔记本电脑。"
+   },
+   "narrative": "你保留着本职工作，挤出时间：每周两个晚上和一个周末上午。想法在一点点推进。同事注意到你很疲惫。你的劳动合同里有一条关于兼职的条款，你还没完整读过，心里有个声音说，是时候读一读了。",
+   "prompt": "你如何开始？",
+   "why": {
+    "text": "副业项目能降低财务风险，也会分散注意力。尽早查看合同可以避免以后出问题。",
+    "evidence": [
+     "c2_e3",
+     "c2_e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "read_contract",
+     "label": "阅读合同并询问人力资源部门",
+     "tradeoff": "更稳妥，但可能会引来一些问题。",
+     "deltas": {
+      "flexibility": 4,
+      "wellbeing": 2
+     },
+     "flags": [
+      "contract_checked"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "talk_customers_b",
+     "label": "周末访谈客户",
+     "tradeoff": "能拿到真实证据，但时间很零碎。",
+     "deltas": {
+      "validation": 10,
+      "wellbeing": -3
+     },
+     "flags": [
+      "interviewed"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "tiny_test",
+     "label": "做一个简单的落地页测试",
+     "tradeoff": "成本低，但信号很微弱。",
+     "deltas": {
+      "validation": 6,
+      "runway": -1
+     },
+     "flags": [
+      "landing_test"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "tell_nobody",
+     "label": "悄悄做事，不告诉任何人",
+     "tradeoff": "阻力小，但没有外部反馈。",
+     "deltas": {
+      "focus": 3,
+      "validation": -2,
+      "wellbeing": -2
+     },
+     "next": "interviews"
+    }
+   ]
+  },
+  "leap_c": {
+   "id": "leap_c",
+   "chapter": "第 0 个月 · 等待室",
+   "title": "等待室",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "city",
+    "time": "day",
+    "props": [
+     "calendar",
+     "chart"
+    ],
+    "caption": "日历上有一个提醒，标注着“重新审视这个想法”。"
+   },
+   "narrative": "你决定等待。你的工作还不错，存款每月略有增长，你的想法躺在一个笔记文件里。每隔几周你会重读一遍，想到新的角度。你也注意到有竞争对手推出了相关产品，而你不确定该如何面对这个消息。",
+   "prompt": "你如何利用这段等待时间？",
+   "why": {
+    "text": "等待如果有目的和期限，可以是一种策略。没有这两样，它就可能变成一种不做决定的方式。",
+    "evidence": [
+     "c2_e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "learn_skills",
+     "label": "学习创业所需的技能",
+     "tradeoff": "有用，但进展缓慢。",
+     "deltas": {
+      "focus": 4,
+      "validation": 2,
+      "wellbeing": 2
+     },
+     "flags": [
+      "upskilled"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "save_hard",
+     "label": "积极储蓄",
+     "tradeoff": "以后有更长的跑道，当下也更安静。",
+     "deltas": {
+      "runway": 10,
+      "wellbeing": -2
+     },
+     "flags": [
+      "saved"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "watch_competitor",
+     "label": "研究竞争对手",
+     "tradeoff": "能了解什么有效，但有照搬的风险。",
+     "deltas": {
+      "validation": 5,
+      "focus": 1
+     },
+     "flags": [
+      "studied_rival"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "set_date",
+     "label": "设定一个六个月后的决策日期",
+     "tradeoff": "给等待一个形状。",
+     "deltas": {
+      "focus": 4,
+      "flexibility": 3
+     },
+     "flags": [
+      "dated"
+     ],
+     "next": "interviews"
+    }
+   ]
+  },
+  "interviews": {
+   "id": "interviews",
+   "chapter": "第2个月 · 客户怎么说",
+   "title": "客户怎么说",
+   "tags": [
+    "evidence"
+   ],
+   "scene": {
+    "env": "cafe",
+    "time": "day",
+    "props": [
+     "two_people",
+     "chat"
+    ],
+    "caption": "两个人隔着咖啡馆的小桌子交谈。"
+   },
+   "narrative": "你和可能使用你所做产品的人交谈。有些人礼貌地点头，说听起来很棒。有几个人用你没想到的措辞描述了这个问题。有一个人直白地说，他们用电子表格就已经解决了。很难判断这些声音中该相信哪一个，也很容易只听到你希望听到的话。",
+   "prompt": "你如何处理听到的内容？",
+   "variants": [
+    {
+     "id": "int_a",
+     "if": {
+      "path": "A"
+     },
+     "title": "客户怎么说，没有薪水",
+     "narrative": "你和可能使用你所做产品的人交谈，同时储蓄的时钟在你脑后滴答作响。有些人礼貌地点头，说听起来很棒。有一个人直白地说，他们用电子表格就已经解决了。现在每次对话都感觉承载着更多分量，你注意到自己在留意好消息。"
+    },
+    {
+     "id": "int_b",
+     "if": {
+      "path": "B"
+     },
+     "title": "客户怎么说，在零碎时段里",
+     "narrative": "你在日常工作之余安排了几次对话。人们很友善，但时间不多。有几个人用你没想到的措辞描述了这个问题，还有一个人说他们已经在用电子表格处理了。你得到的数据点比你希望的少，而且每一个都建立在大量假设之上。"
+    }
+   ],
+   "why": {
+    "text": "礼貌的兴趣不等于愿意付费。询问过去的行为通常比询问未来的意图更有信息量。",
+    "evidence": [
+     "c2_e2",
+     "c2_e5"
+    ]
+   },
+   "choices": [
+    {
+     "id": "pivot_problem",
+     "label": "聚焦到人们描述最多的问题",
+     "tradeoff": "更清晰，但想法更小。",
+     "deltas": {
+      "validation": 8,
+      "focus": 5,
+      "flexibility": -2
+     },
+     "flags": [
+      "narrowed"
+     ],
+     "next": "launch"
+    },
+    {
+     "id": "ask_pay",
+     "label": "询问他们是否愿意付费，以及付多少",
+     "tradeoff": "更难的问题，但答案更真实。",
+     "deltas": {
+      "validation": 10,
+      "wellbeing": -2
+     },
+     "flags": [
+      "asked_price"
+     ],
+     "next": "launch"
+    },
+    {
+     "id": "keep_vision",
+     "label": "坚持你最初的愿景",
+     "tradeoff": "忠于你的想法，但风险更高。",
+     "deltas": {
+      "validation": -4,
+      "focus": 3,
+      "wellbeing": 2
+     },
+     "next": "launch"
+    },
+    {
+     "id": "more_interviews",
+     "label": "再做十次访谈",
+     "tradeoff": "更多数据，但发布更晚。",
+     "deltas": {
+      "validation": 6,
+      "runway": -3
+     },
+     "next": "launch"
+    }
+   ]
+  },
+  "launch": {
+   "id": "launch",
+   "chapter": "第4个月 · 发布",
+   "title": "发布",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "city",
+    "time": "day",
+    "props": [
+     "rocket",
+     "laptop"
+    ],
+    "caption": "一台笔记本电脑在清晨显示着第一个发布页面。"
+   },
+   "narrative": "是时候把东西摆到人们面前了。你有一个能用的版本，大体上能用。几天内有几个用户注册，然后大多数人就没动静了。一条评论说它“有前景但令人困惑”。你可以打磨、做广告或更多倾听，但你无法三样都做。",
+   "prompt": "发布周是什么样子？",
+   "why": {
+    "text": "早期的牵引力往往很小且嘈杂。你如何解读最初的信号，比第一个数字更重要。",
+    "evidence": [
+     "c2_e5",
+     "c2_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "fix_confusion",
+     "label": "修复让用户困惑的地方",
+     "tradeoff": "更好的产品，但没有新的触达。",
+     "deltas": {
+      "validation": 6,
+      "focus": 4
+     },
+     "flags": [
+      "fixed_ux"
+     ],
+     "next": "cash"
+    },
+    {
+     "id": "spend_ads",
+     "label": "把钱花在广告上",
+     "tradeoff": "快速触达，但现金流出。",
+     "deltas": {
+      "validation": 3,
+      "runway": -8
+     },
+     "flags": [
+      "spent_ads"
+     ],
+     "next": "cash"
+    },
+    {
+     "id": "call_users",
+     "label": "给每一位注册用户打电话",
+     "tradeoff": "深度学习，而且耗时费力。",
+     "deltas": {
+      "validation": 8,
+      "wellbeing": -3
+     },
+     "flags": [
+      "called_users"
+     ],
+     "next": "cash"
+    },
+    {
+     "id": "hold_launch",
+     "label": "暂缓发布，继续改进",
+     "tradeoff": "更稳妥，但时间在流逝。",
+     "deltas": {
+      "focus": 2,
+      "runway": -4,
+      "validation": -1
+     },
+     "next": "cash"
+    }
+   ]
+  },
+  "cash": {
+   "id": "cash",
+   "chapter": "第7个月 · 现金压力",
+   "title": "现金压力",
+   "tags": [
+    "cost",
+    "risk"
+   ],
+   "scene": {
+    "env": "home",
+    "time": "night",
+    "props": [
+     "coins",
+     "laptop"
+    ],
+    "caption": "夜里，笔记本电脑旁放着收据和计算器。"
+   },
+   "narrative": "时间过得比工作进展还快。你打开表格，最下面的数字比你记忆中更小。收入即便有，也少得可怜。朋友问起进展，你用半真半假的乐观话回答。下一个决定取决于你如何解读自己的数字。",
+   "prompt": "你如何应对这些数字？",
+   "variants": [
+    {
+     "id": "cash_a",
+     "if": {
+      "path": "A",
+      "max": {
+       "runway": 40
+      }
+     },
+     "title": "现金紧张，没有薪水",
+     "narrative": "没有薪水，表格是你每天早上打开的第一样东西。最下面的数字比你记忆中更小。收入少得可怜。朋友问起进展，你用半真半假的乐观话回答。你心里有一部分已经在起草另一个版本的故事，在那个版本里你回去上班了。"
+    },
+    {
+     "id": "cash_b",
+     "if": {
+      "path": "B"
+     },
+     "title": "现金尚可，精力不足",
+     "narrative": "你的薪水能覆盖开销，所以现金不是问题。精力才是。每天晚上你都得在休息和创业之间做选择。一位同事问你还好吗。收入不多，进展真实但缓慢，你开始问自己，副业这条路能否达到这个想法所需的速度。"
+    }
+   ],
+   "why": {
+    "text": "许多创业项目在想法耗尽之前就先缺了钱。削减成本、融资或找到付费客户，是同一个问题的不同答案。",
+    "evidence": [
+     "c2_e3",
+     "c2_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "cut_costs",
+     "label": "削减成本，延长跑道",
+     "tradeoff": "争取时间，但拖慢增长。",
+     "deltas": {
+      "runway": 10,
+      "focus": 2,
+      "wellbeing": -2
+     },
+     "flags": [
+      "cut_costs"
+     ],
+     "next": "review"
+    },
+    {
+     "id": "seek_funding",
+     "label": "寻求外部融资",
+     "tradeoff": "可能有帮助，但要花几个月，且没有保证。",
+     "deltas": {
+      "runway": 4,
+      "focus": -6,
+      "flexibility": -3
+     },
+     "flags": [
+      "sought_funding"
+     ],
+     "next": "review"
+    },
+    {
+     "id": "freelance",
+     "label": "接有偿工作来资助创业",
+     "tradeoff": "钱更稳妥，创业时间更少。",
+     "deltas": {
+      "runway": 8,
+      "focus": -4,
+      "wellbeing": 1
+     },
+     "flags": [
+      "freelanced"
+     ],
+     "next": "review"
+    },
+    {
+     "id": "push_sales",
+     "label": "更用力地争取付费客户",
+     "tradeoff": "解决根本原因，但结果不确定。",
+     "deltas": {
+      "validation": 7,
+      "wellbeing": -4,
+      "runway": -2
+     },
+     "flags": [
+      "sales_push"
+     ],
+     "next": "review"
+    }
+   ]
+  },
+  "review": {
+   "id": "review",
+   "chapter": "第10个月 · 战略复盘",
+   "title": "战略复盘",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "street",
+    "time": "dusk",
+    "props": [
+     "map",
+     "person"
+    ],
+    "caption": "黄昏时分，一个人在人行横道前驻足。"
+   },
+   "narrative": "你留出一个下午，退后一步看全局：你学到了什么，花了什么，感受如何。证据比开始时更多，而且指向不止一个方向。此时，坚持原路、改变方向或停下来，都是诚实的选择。",
+   "prompt": "你决定怎么做？",
+   "why": {
+    "text": "定期复盘让停止、转向和继续成为平等的选项，而不是默认选项。",
+    "evidence": [
+     "c2_e4",
+     "c2_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "double_down",
+     "label": "加倍投入有效的事",
+     "tradeoff": "保持势头，也承担更多风险。",
+     "deltas": {
+      "focus": 4,
+      "validation": 4,
+      "runway": -4,
+      "flexibility": -3
+     },
+     "flags": [
+      "doubled"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "pivot",
+     "label": "转向更窄的用途",
+     "tradeoff": "利用你学到的东西，并重新开始部分工作。",
+     "deltas": {
+      "validation": 3,
+      "focus": 3,
+      "flexibility": 2
+     },
+     "flags": [
+      "pivoted"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "go_part_time",
+     "label": "回到兼职工作，让它继续运转",
+     "tradeoff": "可持续，但更慢。",
+     "deltas": {
+      "runway": 8,
+      "wellbeing": 5,
+      "focus": -4
+     },
+     "flags": [
+      "part_time"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "wind_down",
+     "label": "逐步收尾，保留经验教训",
+     "tradeoff": "一个干净的结束，和一个未完成的想法。",
+     "deltas": {
+      "wellbeing": 6,
+      "flexibility": 8,
+      "validation": -4
+     },
+     "flags": [
+      "wound_down"
+     ],
+     "next": "@end"
+    }
+   ]
+  },
+  "st_s1": {
+   "id": "st_s1",
+   "stress": true,
+   "chapter": "压力测试 · 关键客户离开",
+   "title": "关键客户离开",
+   "tags": [
+    "risk"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "night",
+    "props": [
+     "alert",
+     "letter"
+    ],
+    "caption": "黑暗房间里屏幕上的一封取消邮件。"
+   },
+   "narrative": "为你带来大部分早期收入的客户取消了合作。他们态度礼貌，并且已经找到了另一个解决方案。数字看起来比昨天更糟，你对自己讲述的关于这个创业项目的说法也动摇了。这是一个假设性的压力事件，用来测试你的计划。它并不说明这种情况发生的频率。",
+   "prompt": "你如何回应？",
+   "why": {
+    "text": "依赖单一客户是常见的早期脆弱点。压力测试能揭示它，而不是预测它。",
+    "evidence": [
+     "c2_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "diversify",
+     "label": "寻找几个更小的客户",
+     "tradeoff": "更安全，但增长更慢。",
+     "deltas": {
+      "validation": 4,
+      "focus": -2
+     },
+     "next": "@return"
+    },
+    {
+     "id": "ask_why",
+     "label": "询问客户为什么离开",
+     "tradeoff": "难以入耳，但值得了解。",
+     "deltas": {
+      "validation": 6,
+      "wellbeing": -3
+     },
+     "next": "@return"
+    },
+    {
+     "id": "cut_hard",
+     "label": "立即削减成本",
+     "tradeoff": "生存优先。",
+     "deltas": {
+      "runway": 8,
+      "focus": -2
+     },
+     "next": "@return"
+    },
+    {
+     "id": "ignore",
+     "label": "照旧继续",
+     "tradeoff": "保持节奏，但忽视了信号。",
+     "deltas": {
+      "runway": -6,
+      "validation": -4
+     },
+     "next": "@return"
+    }
+   ]
+  }
+ },
+ "stress": [
+  {
+   "event": "st_s1",
+   "before": "review"
+  }
+ ],
+ "endings": [
+  {
+   "id": "grounded",
+   "title": "建立在证据之上的创业项目",
+   "if": {
+    "min": {
+     "validation": 55
+    },
+    "flag": [
+     "interviewed"
+    ]
+   },
+   "summary": "你先倾听，再建设。这个项目比愿景更小，也更真实。你收集的证据给了你立足之处，无论你接下来走向哪个方向。",
+   "uncertain": [
+    "需求是否会增长到早期用户之外",
+    "在规模化时经济上是否可行",
+    "你是否愿意经营这件事多年"
+   ]
+  },
+  {
+   "id": "fragile",
+   "title": "资金跑道很薄时的势头",
+   "if": {
+    "max": {
+     "runway": 38
+    }
+   },
+   "summary": "你行动很快，缓冲变薄了。进展是真实的，每个决策上的压力也是真实的。",
+   "uncertain": [
+    "下一个结果是否会在现金耗尽之前到来",
+    "在压力较小的情况下你会怎么做",
+    "压力在多大程度上影响你的判断"
+   ]
+  },
+  {
+   "id": "waiting",
+   "title": "一个仍在等待的决定",
+   "if": {
+    "path": "C",
+    "max": {
+     "validation": 40
+    }
+   },
+   "summary": "你保持了安全，但对这个想法的了解比你本可以获得的要少。没有失去什么，也还没有任何已知。",
+   "uncertain": [
+    "这个想法是否仍然值得去构建",
+    "什么会触发真正的开始",
+    "等待是否已经变成一种习惯"
+   ]
+  },
+  {
+   "id": "sustainable",
+   "title": "一条更慢、可持续的路径",
+   "if": {
+    "min": {
+     "wellbeing": 58,
+     "runway": 55
+    }
+   },
+   "summary": "你保护了自己的精力和收入。进展更慢但更稳，这个事业能挺过一个糟糕的季度。",
+   "uncertain": [
+    "更慢的节奏对这个想法来说是否足够快",
+    "竞争对手是否会先行动",
+    "你以后是否会想要全力投入"
+   ]
+  },
+  {
+   "id": "closed",
+   "title": "一个带着教训的已结束篇章",
+   "if": {
+    "flag": [
+     "wound_down"
+    ]
+   },
+   "summary": "你有意停下，对问题和对自己都有了更清晰的认识。这是一个结果，而不只是终点。",
+   "uncertain": [
+    "这个想法本来是否会成功",
+    "接下来如何运用你学到的东西",
+    "以后重新开始是否有意义"
+   ]
+  },
+  {
+   "id": "mixed",
+   "title": "一幅混合的图景，仍然开放",
+   "if": {},
+   "summary": "有些信号很强，有些则不强。剩下的问题比任何单个数字都更重要。",
+   "uncertain": [
+    "哪些假设是错的",
+    "接下来要测试什么",
+    "你还能坚持多久"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "c2_e1",
+   "provenance": "illustrative_demo",
+   "source_title": "示意性综合案例：先交谈，再构建",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "一个常见建议的综合案例：早期与潜在客户交谈的创始人更多地、也更早地改变了产品。",
+   "insight_type": "opportunity",
+   "claim": "早期客户对话常常会改变创始人构建的东西。",
+   "context": "首次创业者。",
+   "limitations": "仅为示意。它并不衡量这种情况发生的频率。",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "customers"
+   ]
+  },
+  {
+   "id": "c2_e2",
+   "provenance": "illustrative_demo",
+   "source_title": "示意性综合案例：礼貌的兴趣不是需求",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "一个常被重复的警告的综合案例：访谈中友好的称赞并没有转化为购买。",
+   "insight_type": "risk",
+   "claim": "访谈中礼貌的兴趣是付费意愿的弱信号。",
+   "context": "客户发现访谈。",
+   "limitations": "仅为示意。",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "validation"
+   ]
+  },
+  {
+   "id": "c2_e3",
+   "provenance": "illustrative_demo",
+   "source_title": "示意性综合案例：副业项目以速度换安全",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "混合叙述的综合案例：保留薪水减轻了压力，但项目进展缓慢且令人疲惫。",
+   "insight_type": "contradiction",
+   "claim": "在业余时间做项目降低了财务风险，同时也拖慢了进展。各方对哪个更重要看法不一。",
+   "context": "有工作且有创业想法的人。",
+   "limitations": "仅为示意。请查阅你的合同中关于业余工作的条款。",
+   "confidence_label": "mixed-evidence",
+   "tags": [
+    "side-project"
+   ]
+  },
+  {
+   "id": "c2_e4",
+   "provenance": "illustrative_demo",
+   "source_title": "示意性综合案例：等待需要一个日期",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "综合叙述：有人等待合适的时机，结果拖了好几年；也有人设定了固定的复盘日期，从而做出了决定。",
+   "insight_type": "open_question",
+   "claim": "没有复盘日期的等待可能变成不做决定。",
+   "context": "推迟创业的人。",
+   "limitations": "仅为示意。",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "waiting"
+   ]
+  },
+  {
+   "id": "c2_e5",
+   "provenance": "illustrative_demo",
+   "source_title": "示意性综合案例：早期增长信号嘈杂",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "发布故事的综合案例：少量注册，其中大多数几天内就不再活跃，以及一次简短的复盘指出了具体的困惑点。",
+   "insight_type": "experience",
+   "claim": "早期增长信号规模小且嘈杂，具体的反馈往往比数量更重要。",
+   "context": "早期产品发布。",
+   "limitations": "仅为示意。",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "launch"
+   ]
+  },
+  {
+   "id": "c2_e6",
+   "provenance": "illustrative_demo",
+   "source_title": "示意性综合案例：现金比想法先用完",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "常见叙述的综合案例：项目现金短缺，而团队仍有想法，削减成本或找到有报酬的工作争取了时间。",
+   "insight_type": "challenge",
+   "claim": "创业项目往往在想法得到验证之前就面临现金压力，因此关于资金续航的选择很重要。",
+   "context": "早期创业项目。",
+   "limitations": "仅为示意。未列出任何数字。",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "cash",
+    "runway"
+   ]
+  }
+ ],
+ "queries": [
+  "辞职创业 真实经历 后悔",
+  "副业 还是 全职创业 经验",
+  "第一次创业 现金流 教训"
+ ]
+}

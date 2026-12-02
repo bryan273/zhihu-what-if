@@ -1,0 +1,2466 @@
+{
+ "id": "career",
+ "order": 1,
+ "category": "职业",
+ "minutes": 8,
+ "cover": {
+  "env": "airport",
+  "time": "dawn",
+  "props": [
+   "plane",
+   "suitcase"
+  ]
+ },
+ "title": "在国外发展事业，还是留下？",
+ "question": "我有一个在国外发展事业的机会。我应该移居国外、留在原地，还是让两个选择都保持开放？",
+ "blurb": "一次职业早期的迁移，伴随着真实的取舍：成长、成本、语言、手续和人际关系。",
+ "profile": [
+  {
+   "id": "home",
+   "label": "你目前所在的国家",
+   "type": "text",
+   "default": "Home Country",
+   "why": "用于设定场景的措辞。任何国家都可以。"
+  },
+  {
+   "id": "dest",
+   "label": "可能的目的地",
+   "type": "text",
+   "default": "Destination Country",
+   "why": "用于设定场景的措辞。任何国家都可以。"
+  },
+  {
+   "id": "stage",
+   "label": "职业阶段",
+   "type": "select",
+   "options": [
+    [
+     "student",
+     "学生或应届毕业生"
+    ],
+    [
+     "early",
+     "职业早期（1 至 3 年）"
+    ],
+    [
+     "mid",
+     "职业中期（4 年以上）"
+    ]
+   ],
+   "default": "early",
+   "why": "决定场景假定你有多少经验。"
+  },
+  {
+   "id": "language",
+   "label": "你在目的地工作语言上的水平",
+   "type": "select",
+   "options": [
+    [
+     "none",
+     "几乎不会"
+    ],
+    [
+     "basic",
+     "基础"
+    ],
+    [
+     "working",
+     "工作中够用"
+    ],
+    [
+     "fluent",
+     "流利"
+    ]
+   ],
+   "default": "basic",
+   "why": "决定你在最初几个月会遇到哪种适应挑战。"
+  },
+  {
+   "id": "risk",
+   "label": "风险承受度",
+   "type": "select",
+   "options": [
+    [
+     "low",
+     "低"
+    ],
+    [
+     "medium",
+     "中"
+    ],
+    [
+     "high",
+     "高"
+    ]
+   ],
+   "default": "medium",
+   "why": "影响你对不确定选择的感受。"
+  },
+  {
+   "id": "priorities",
+   "label": "最重要的是什么（最多选三项）",
+   "type": "multi",
+   "options": [
+    [
+     "income",
+     "收入"
+    ],
+    [
+     "growth",
+     "职业成长"
+    ],
+    [
+     "stability",
+     "稳定"
+    ],
+    [
+     "family",
+     "家人在身边"
+    ],
+    [
+     "lifestyle",
+     "生活方式"
+    ],
+    [
+     "learning",
+     "学习"
+    ],
+    [
+     "adventure",
+     "冒险"
+    ]
+   ],
+   "default": [
+    "growth",
+    "stability"
+   ],
+   "max": 3,
+   "why": "用于蓝图，描述对你重要的权衡取舍。"
+  },
+  {
+   "id": "savings",
+   "label": "储蓄缓冲",
+   "type": "select",
+   "options": [
+    [
+     "private",
+     "不愿透露"
+    ],
+    [
+     "low",
+     "薄弱（不足3个月开销）"
+    ],
+    [
+     "medium",
+     "中等（3至9个月）"
+    ],
+    [
+     "high",
+     "充裕（9个月以上）"
+    ]
+   ],
+   "default": "private",
+   "optional": true,
+   "why": "可选。缓冲薄弱会让成本场景的影响更明显。仅存储在此浏览器中。"
+  },
+  {
+   "id": "constraints",
+   "label": "限制条件（可选）",
+   "type": "multi",
+   "options": [
+    [
+     "visa_uncertain",
+     "工作许可不确定"
+    ],
+    [
+     "dependents",
+     "有人依赖我"
+    ],
+    [
+     "time_limit",
+     "机会有截止期限"
+    ],
+    [
+     "health",
+     "健康或无障碍需求"
+    ]
+   ],
+   "default": [],
+   "optional": true,
+   "why": "可选。会添加相关场景。这不是法律建议。"
+  }
+ ],
+ "indicators": [
+  {
+   "id": "career_momentum",
+   "label": "职业发展势头",
+   "hint": "在此场景中朝你的职业目标推进的程度。不是成功概率。",
+   "start": 50
+  },
+  {
+   "id": "financial_resilience",
+   "label": "财务韧性",
+   "hint": "在此场景中你承受成本的能力。不是财富预测。",
+   "start": 50
+  },
+  {
+   "id": "preparedness",
+   "label": "准备程度",
+   "hint": "关键信息和要求的核查程度。不是法律资格检查。",
+   "start": 40
+  },
+  {
+   "id": "personal_fit",
+   "label": "个人契合度",
+   "hint": "与你所述优先事项的匹配程度以及适应迹象。不是福祉评估。",
+   "start": 50
+  },
+  {
+   "id": "flexibility",
+   "label": "灵活性",
+   "hint": "仍有多少可行选项保持开放。不是客观的自由度评分。",
+   "start": 50
+  }
+ ],
+ "paths": [
+  {
+   "id": "A",
+   "title": "移居海外",
+   "summary": "接受合适的机会并搬迁。",
+   "scene": {
+    "env": "airport",
+    "time": "dawn",
+    "props": [
+     "plane",
+     "suitcase"
+    ]
+   },
+   "best": [
+    "新市场接触和国际人脉",
+    "新技能和责任",
+    "可能的薪酬提升"
+   ],
+   "costs": [
+    "工作许可不确定性",
+    "第一份薪水之前的搬迁成本",
+    "语言障碍与孤立感",
+    "本地支持较少"
+   ],
+   "assumptions": [
+    "职位是真实的，录用条件与描述一致",
+    "工作许可的规则和时间线与告知你的一致（请通过官方渠道核实）",
+    "你的储蓄足以覆盖最初几个月"
+   ],
+   "start_event": "a1",
+   "start": {
+    "career_momentum": 58,
+    "financial_resilience": 45,
+    "preparedness": 35,
+    "personal_fit": 48,
+    "flexibility": 42
+   }
+  },
+  {
+   "id": "B",
+   "title": "留在原地",
+   "summary": "留在当前国家，在本地发展。",
+   "scene": {
+    "env": "city",
+    "time": "day",
+    "props": [
+     "laptop",
+     "chart"
+    ]
+   },
+   "best": [
+    "已有的人脉网络和熟悉的文化",
+    "过渡成本较低",
+    "本地稳步成长"
+   ],
+   "costs": [
+    "某些行业的目标职位较少",
+    "国际曝光较慢",
+    "如果一份强有力的录用通知过期，会产生机会成本"
+   ],
+   "assumptions": [
+    "存在符合你目标的本地职位",
+    "你现在的雇主持续发展",
+    "国际机会以后还会再来"
+   ],
+   "start_event": "b1",
+   "start": {
+    "career_momentum": 48,
+    "financial_resilience": 58,
+    "preparedness": 55,
+    "personal_fit": 62,
+    "flexibility": 55
+   }
+  },
+  {
+   "id": "C",
+   "title": "保持两个选项都开放",
+   "summary": "在做出承诺前，在两个市场进行限时搜索。",
+   "scene": {
+    "env": "office",
+    "time": "dusk",
+    "props": [
+     "calendar",
+     "map"
+    ]
+   },
+   "best": [
+    "在承诺前获得更多信息",
+    "谈判筹码",
+    "对未探索选项的遗憾较少"
+   ],
+   "costs": [
+    "时间压力和重复投入",
+    "可能错过截止日期",
+    "保持不确定的情绪成本"
+   ],
+   "assumptions": [
+    "可以让录用通知的时间相互重叠",
+    "雇主接受公开的求职搜索",
+    "你有精力同时推进两条求职线"
+   ],
+   "start_event": "c1",
+   "start": {
+    "career_momentum": 52,
+    "financial_resilience": 50,
+    "preparedness": 50,
+    "personal_fit": 55,
+    "flexibility": 68
+   }
+  }
+ ],
+ "events": {
+  "a1": {
+   "id": "a1",
+   "chapter": "第0个月 · 机会",
+   "title": "机会",
+   "tags": [
+    "opportunity"
+   ],
+   "scene": {
+    "env": "cafe",
+    "time": "day",
+    "props": [
+     "chat",
+     "laptop"
+    ],
+    "caption": "安静的咖啡馆里，一台笔记本电脑上显示着招聘人员的消息。"
+   },
+   "narrative": "一位招聘人员给你写信，谈到{dest}的一个职位。消息很友好，但内容含糊：团队、职位和薪酬都是“待讨论”。他们转向其他候选人之前，你大约有一周时间。你本没有搬迁的打算，而你在{home}的日常很舒适。在好奇与谨慎之间，你打开了日历。",
+   "prompt": "你如何回复这位招聘人员？",
+   "why": {
+    "text": "国外的职位往往在发布之前就通过人脉浮现，而早期的消息通常并不完整。你的回复方式决定了你在投入精力之前能了解多少。",
+    "evidence": [
+     "c1_e1",
+     "c1_e7"
+    ]
+   },
+   "choices": [
+    {
+     "id": "apply_now",
+     "label": "立即申请",
+     "tradeoff": "很快，但你在了解条件之前就投入了精力。",
+     "deltas": {
+      "career_momentum": 6,
+      "preparedness": -6
+     },
+     "flags": [
+      "applied_fast"
+     ],
+     "next": "a2"
+    },
+    {
+     "id": "ask_details",
+     "label": "先询问职位和薪酬细节",
+     "tradeoff": "回复慢一些，但情况更清晰。",
+     "deltas": {
+      "preparedness": 8,
+      "career_momentum": 2
+     },
+     "flags": [
+      "asked_details"
+     ],
+     "next": "a2"
+    },
+    {
+     "id": "ask_referral",
+     "label": "向熟人寻求推荐",
+     "tradeoff": "动用你的人脉，也取决于别人的善意。",
+     "deltas": {
+      "career_momentum": 4,
+      "preparedness": 3
+     },
+     "flags": [
+      "referral"
+     ],
+     "next": "a2"
+    },
+    {
+     "id": "decline_now",
+     "label": "暂时婉拒",
+     "tradeoff": "保持你的日常不变；这扇门可能会关上。",
+     "deltas": {
+      "flexibility": 6,
+      "career_momentum": -6
+     },
+     "flags": [
+      "deferred"
+     ],
+     "next": "a1_deferred"
+    }
+   ]
+  },
+  "a1_deferred": {
+   "id": "a1_deferred",
+   "chapter": "第2个月 · 虚掩的门",
+   "title": "虚掩的门",
+   "tags": [
+    "opportunity"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "dusk",
+    "props": [
+     "door",
+     "clock"
+    ],
+    "caption": "黄昏时分，一扇办公室的门微微敞开。"
+   },
+   "narrative": "两个月后，一位同事提到同一家公司仍在{dest}招聘。你在{home}的日常没有改变，那个问题也没有改变。招聘人员的消息仍在你的收件箱里。没有什么在逼你做出选择，但这样的机会不会永远等着你。",
+   "prompt": "面对这扇敞开的门，你怎么办？",
+   "why": {
+    "text": "推迟是一个真实的选择，也有它自己的代价：你保住了稳定，却在选项还在时放弃了它。",
+    "evidence": [
+     "c1_e7"
+    ]
+   },
+   "choices": [
+    {
+     "id": "reopen",
+     "label": "重新开启对话",
+     "tradeoff": "你稍后重新进入，准备的时间更少。",
+     "deltas": {
+      "preparedness": -3,
+      "career_momentum": 3
+     },
+     "flags": [
+      "late_start"
+     ],
+     "clear": [
+      "deferred"
+     ],
+     "next": "a2"
+    },
+    {
+     "id": "ask_changes",
+     "label": "询问这个职位有什么变化",
+     "tradeoff": "获得信息，也再次表明兴趣。",
+     "deltas": {
+      "preparedness": 5,
+      "flexibility": 2
+     },
+     "flags": [
+      "asked_details"
+     ],
+     "clear": [
+      "deferred"
+     ],
+     "next": "a2"
+    },
+    {
+     "id": "close_chapter",
+     "label": "暂时翻过这一章",
+     "tradeoff": "保护你的日常；问题依然存在。",
+     "deltas": {
+      "flexibility": 3,
+      "personal_fit": 3
+     },
+     "next": "@end"
+    }
+   ]
+  },
+  "a2": {
+   "id": "a2",
+   "chapter": "第1个月 · 现实检验",
+   "title": "现实检验",
+   "tags": [
+    "cost",
+    "risk"
+   ],
+   "scene": {
+    "env": "home",
+    "time": "night",
+    "props": [
+     "laptop",
+     "coins",
+     "suitcase"
+    ],
+    "caption": "夜晚的桌边，一台笔记本电脑、关于开支的笔记和一只收拾了一半的行李箱。"
+   },
+   "narrative": "面试进行得足够顺利，你开始细读条款。搬到{dest}意味着押金、机票、第一个月没有本地收入，以及一个取决于雇主、也取决于你无法从这里核实的规则的工作许可流程。会议中要求的语言水平比你预想的更高。这些都不是停下来的理由，但一下子要承受的实在很多。",
+   "prompt": "你如何应对刚刚了解到的情况？",
+   "why": {
+    "text": "搬迁费用往往在拿到第一份薪水之前就到来，而许可的时间线取决于雇主和现行规则。请通过官方渠道核实。",
+    "evidence": [
+     "c1_e2",
+     "c1_e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "research",
+     "label": "自己研究要求",
+     "tradeoff": "全面，但耗时。",
+     "deltas": {
+      "preparedness": 14,
+      "flexibility": 2,
+      "financial_resilience": 2
+     },
+     "flags": [
+      "researched"
+     ],
+     "next": [
+      {
+       "if": {
+        "profile": {
+         "constraints": [
+          "visa_uncertain"
+         ]
+        }
+       },
+       "next": "a2_visa"
+      },
+      {
+       "next": "a3"
+      }
+     ]
+    },
+    {
+     "id": "ask_employer",
+     "label": "请雇主澄清",
+     "tradeoff": "能得到答案，也能看出对方如何回应。",
+     "deltas": {
+      "preparedness": 8,
+      "career_momentum": 2
+     },
+     "flags": [
+      "employer_clarified"
+     ],
+     "next": [
+      {
+       "if": {
+        "profile": {
+         "constraints": [
+          "visa_uncertain"
+         ]
+        }
+       },
+       "next": "a2_visa"
+      },
+      {
+       "next": "a3"
+      }
+     ]
+    },
+    {
+     "id": "consult_mover",
+     "label": "和以前搬过的人聊聊",
+     "tradeoff": "来自一个人视角的真实细节。",
+     "deltas": {
+      "preparedness": 10,
+      "personal_fit": 4
+     },
+     "flags": [
+      "mentor_contact"
+     ],
+     "next": [
+      {
+       "if": {
+        "profile": {
+         "constraints": [
+          "visa_uncertain"
+         ]
+        }
+       },
+       "next": "a2_visa"
+      },
+      {
+       "next": "a3"
+      }
+     ]
+    },
+    {
+     "id": "assume_ok",
+     "label": "按假设推进",
+     "tradeoff": "保持进度，但留下空白。",
+     "deltas": {
+      "preparedness": -10,
+      "financial_resilience": -6,
+      "career_momentum": 3
+     },
+     "flags": [
+      "assumed"
+     ],
+     "next": "a2_visa"
+    }
+   ]
+  },
+  "a2_visa": {
+   "id": "a2_visa",
+   "chapter": "第2个月 · 文书缺口",
+   "title": "文书缺口",
+   "tags": [
+    "risk"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "day",
+    "props": [
+     "letter",
+     "clock"
+    ],
+    "caption": "一封正式信函和办公桌上的一座时钟。"
+   },
+   "narrative": "雇主的HR团队回复说，工作许可的时间线“通常几周，但会有变化”。你的入职日期尚未确认，而你在{home}的租约有一段通知期。这些都不是对你资格的判定。它提醒你，时间线的一部分不在你的掌控之中。这是一个情景，不是法律建议。",
+   "prompt": "你如何应对不确定的时间线？",
+   "why": {
+    "text": "工作许可的时间线取决于雇主、目的地以及会变化的规则。把这个场景当作核实的提示，而不是指导。",
+    "evidence": [
+     "c1_e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "written_process",
+     "label": "要求以书面形式提供流程",
+     "tradeoff": "更清楚，但可能让对话变慢。",
+     "deltas": {
+      "preparedness": 10,
+      "flexibility": 2
+     },
+     "flags": [
+      "written_process"
+     ],
+     "next": "a3"
+    },
+    {
+     "id": "shift_dates",
+     "label": "调整你的通知期和入职日期",
+     "tradeoff": "降低风险，代价是房租或收入重叠。",
+     "deltas": {
+      "financial_resilience": -4,
+      "flexibility": 4,
+      "preparedness": 4
+     },
+     "next": "a3"
+    },
+    {
+     "id": "official_advice",
+     "label": "咨询官方来源或顾问",
+     "tradeoff": "可靠，但可能花费金钱和时间。",
+     "deltas": {
+      "preparedness": 12,
+      "financial_resilience": -3
+     },
+     "flags": [
+      "official_checked"
+     ],
+     "next": "a3"
+    },
+    {
+     "id": "push_ahead",
+     "label": "保持计划，希望一切顺利",
+     "tradeoff": "保持进度，但有出现空档的风险。",
+     "deltas": {
+      "career_momentum": 2,
+      "preparedness": -8,
+      "flexibility": -6
+     },
+     "flags": [
+      "assumed"
+     ],
+     "next": "a3"
+    }
+   ]
+  },
+  "a3": {
+   "id": "a3",
+   "chapter": "第3个月 · 录用通知",
+   "title": "录用通知",
+   "tags": [
+    "opportunity",
+    "decision"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "day",
+    "props": [
+     "letter",
+     "handshake"
+    ],
+    "caption": "会议室桌上的一份书面录用通知。"
+   },
+   "narrative": "录用通知到了：一个基本数字、一段试用期、一份福利摘要，以及一句关于“成长机会”的含糊表述。本演示中的所有数字都是示例占位符，你可以替换成自己的；它们都不是市场事实。截止日期在五天后，而对你最重要的部分，即这个职位如何成长，恰恰是最不具体的。",
+   "prompt": "你如何处理这份录用通知？",
+   "why": {
+    "text": "试用期条款和成长路径往往和 headline 数字一样重要。录用通知通常可以在你决定之前以书面形式澄清。",
+    "evidence": [
+     "c1_e5",
+     "c1_e7"
+    ]
+   },
+   "choices": [
+    {
+     "id": "accept",
+     "label": "按原文接受",
+     "tradeoff": "确保职位，但关闭其他选项。",
+     "deltas": {
+      "career_momentum": 8,
+      "financial_resilience": 4,
+      "flexibility": -8
+     },
+     "flags": [
+      "accepted_fast"
+     ],
+     "next": "a4"
+    },
+    {
+     "id": "negotiate",
+     "label": "协商条款",
+     "tradeoff": "可能改善条款，但会带来一些紧张。",
+     "deltas": {
+      "career_momentum": 6,
+      "financial_resilience": 8,
+      "preparedness": 3,
+      "flexibility": -2
+     },
+     "flags": [
+      "negotiated"
+     ],
+     "next": "a4"
+    },
+    {
+     "id": "request_written",
+     "label": "要求就成长和试用期提供书面说明",
+     "tradeoff": "减少模糊性，但可能推迟决定。",
+     "deltas": {
+      "preparedness": 10,
+      "flexibility": 2
+     },
+     "flags": [
+      "written_terms"
+     ],
+     "next": "a4"
+    },
+    {
+     "id": "reject",
+     "label": "拒绝并继续寻找",
+     "tradeoff": "保留选择，但耗费时间和积蓄。",
+     "deltas": {
+      "flexibility": 8,
+      "career_momentum": -4,
+      "financial_resilience": -2
+     },
+     "flags": [
+      "rejected"
+     ],
+     "next": "a3_search"
+    }
+   ]
+  },
+  "a3_search": {
+   "id": "a3_search",
+   "chapter": "第5个月 · 寻找继续",
+   "title": "寻找继续",
+   "tags": [
+    "cost"
+   ],
+   "scene": {
+    "env": "home",
+    "time": "night",
+    "props": [
+     "laptop",
+     "calendar"
+    ],
+    "caption": "一盏台灯、一台笔记本电脑和一本写满划掉日期的日历。"
+   },
+   "narrative": "你拒绝了这份录用。接下来几周，你继续在{dest}和家乡投递申请。有些回复令人鼓舞，有些则石沉大海。你为搬家预留的积蓄正悄悄变成支撑寻找的生活费。第二次面谈已安排好，这次是一家规模较小的公司。",
+   "prompt": "接下来你把精力放在哪里？",
+   "why": {
+    "text": "寻找通常比预期更久，等待期间积蓄会缩水。设定一个检查点可以防止寻找偏离方向。",
+    "evidence": [
+     "c1_e9"
+    ]
+   },
+   "choices": [
+    {
+     "id": "second_offer",
+     "label": " pursue {dest}的那家小公司",
+     "tradeoff": "一条具体的线索，品牌分量较轻。",
+     "deltas": {
+      "career_momentum": 4,
+      "financial_resilience": -3
+     },
+     "flags": [
+      "second_offer"
+     ],
+     "next": "a4"
+    },
+    {
+     "id": "local_alt",
+     "label": "回应{home}的一个本地职位空缺",
+     "tradeoff": "更稳妥，但国际机会逐渐消失。",
+     "deltas": {
+      "flexibility": 6,
+      "career_momentum": 2,
+      "personal_fit": 4
+     },
+     "flags": [
+      "local_alt"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "pause",
+     "label": "暂停寻找并重新评估",
+     "tradeoff": "得到休息和清晰思路，但势头放缓。",
+     "deltas": {
+      "flexibility": 4,
+      "preparedness": 6
+     },
+     "flags": [
+      "paused"
+     ],
+     "next": "@end"
+    }
+   ]
+  },
+  "a4": {
+   "id": "a4",
+   "chapter": "第6个月 · 最初的90天",
+   "title": "最初的90天",
+   "tags": [
+    "adjustment"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "day",
+    "props": [
+     "two_people",
+     "laptop"
+    ],
+    "caption": "新办公室里，两位同事坐在相邻的办公桌前。"
+   },
+   "narrative": "三个月过去，你的日常已经稳定，但边缘仍然粗糙。会议进行得很快，你听懂内容的时候比听懂笑话的时候多。你的经理支持你，但很忙。公寓和通勤的成本比表格预测的更重，你仍在摸索该找谁要什么。",
+   "prompt": "你首先关注什么？",
+   "variants": [
+    {
+     "id": "a4_cost",
+     "if": {
+      "any": [
+       {
+        "flag": "accepted_fast"
+       },
+       {
+        "profile": {
+         "savings": [
+          "low"
+         ]
+        }
+       }
+      ]
+     },
+     "title": "成本压力",
+     "narrative": "第一个月的房租、押金和家具花费超出了你的计划。你的薪水不错，但第一笔工资还要几周才到。你在勉力维持，现在每个决定都附带价格标签，限制了你能够答应的事情。同事邀请你出去，你默默算了算才回答。"
+    },
+    {
+     "id": "a4_lang",
+     "if": {
+      "profile": {
+       "language": [
+        "none",
+        "basic"
+       ]
+      }
+     },
+     "title": "沟通摩擦",
+     "narrative": "大部分工作发生在会议和聊天线程中，用的是一种你读得很慢的语言。你提前准备笔记，但人们说得快时你仍然跟不上。同事们很有耐心，但你感觉到，现在限制你的是可见度，而不是技能。"
+    },
+    {
+     "id": "a4_mentor",
+     "if": {
+      "any": [
+       {
+        "flag": "mentor_contact"
+       },
+       {
+        "flag": "referral"
+       }
+      ]
+     },
+     "title": "一位导师出现",
+     "narrative": "你在人脉中认识的一个人欢迎你来到{dest}。她告诉你哪些会议重要，哪些消息今天需要回复，哪些可以等。最初几周没有你担心的那么孤独。不过节奏很快，你注意到自己大部分情况都依赖一个人。"
+    }
+   ],
+   "why": {
+    "text": "最初几个月往往受语言、成本和谁帮你站稳脚跟的影响。导师和明确的期望通常能缓解最初阶段，但经历因人而异。",
+    "evidence": [
+     "c1_e4",
+     "c1_e8"
+    ]
+   },
+   "choices": [
+    {
+     "id": "seek_mentor",
+     "label": "寻找一位导师",
+     "tradeoff": "获得指导，也会占用你一些时间。",
+     "deltas": {
+      "personal_fit": 6,
+      "preparedness": 4,
+      "career_momentum": 3
+     },
+     "profileDeltas": [
+      {
+       "if": {
+        "profile": {
+         "risk": [
+          "low"
+         ]
+        }
+       },
+       "deltas": {
+        "personal_fit": 2
+       }
+      }
+     ],
+     "flags": [
+      "mentored"
+     ],
+     "next": [
+      {
+       "if": {
+        "profile": {
+         "constraints": [
+          "dependents"
+         ]
+        }
+       },
+       "next": "a4_family"
+      },
+      {
+       "next": "a5"
+      }
+     ]
+    },
+    {
+     "id": "adapt_routine",
+     "label": "调整你的工作节奏",
+     "tradeoff": "增强适应力，也会消耗精力。",
+     "deltas": {
+      "personal_fit": 4,
+      "career_momentum": 5,
+      "financial_resilience": -1
+     },
+     "profileDeltas": [
+      {
+       "if": {
+        "profile": {
+         "language": [
+          "none",
+          "basic"
+         ]
+        }
+       },
+       "deltas": {
+        "career_momentum": -2
+       }
+      }
+     ],
+     "next": [
+      {
+       "if": {
+        "profile": {
+         "constraints": [
+          "dependents"
+         ]
+        }
+       },
+       "next": "a4_family"
+      },
+      {
+       "next": "a5"
+      }
+     ]
+    },
+    {
+     "id": "raise_concerns",
+     "label": "向你的经理提出顾虑",
+     "tradeoff": "澄清气氛，也让差距变得可见。",
+     "deltas": {
+      "personal_fit": 5,
+      "preparedness": 3
+     },
+     "flags": [
+      "spoke_up"
+     ],
+     "next": [
+      {
+       "if": {
+        "profile": {
+         "constraints": [
+          "dependents"
+         ]
+        }
+       },
+       "next": "a4_family"
+      },
+      {
+       "next": "a5"
+      }
+     ]
+    },
+    {
+     "id": "explore_alt",
+     "label": "悄悄探索其他选择",
+     "tradeoff": "保护你的选择，也会分散你的注意力。",
+     "deltas": {
+      "flexibility": 8,
+      "career_momentum": -2,
+      "personal_fit": -4
+     },
+     "next": [
+      {
+       "if": {
+        "profile": {
+         "constraints": [
+          "dependents"
+         ]
+        }
+       },
+       "next": "a4_family"
+      },
+      {
+       "next": "a5"
+      }
+     ]
+    }
+   ]
+  },
+  "a4_family": {
+   "id": "a4_family",
+   "chapter": "第8个月 · 来自家里的电话",
+   "title": "来自家里的电话",
+   "tags": [
+    "people"
+   ],
+   "scene": {
+    "env": "home",
+    "time": "night",
+    "props": [
+     "chat",
+     "clock"
+    ],
+    "caption": "深夜，床头柜上亮起了一部手机。"
+   },
+   "narrative": "{home}打来电话：父母的健康、伴侣的工作，或者只是问你什么时候回去看看。你的计划不再只属于你自己。日程、时区和休假规定突然比你正在做的项目更重要，你也意识到你的许多支持都在很远的地方。",
+   "prompt": "你如何回应？",
+   "why": {
+    "text": "依赖你的人会改变搬家的算计。休假规定、出行成本和时间区都成为决定的一部分，而不是旁枝末节。",
+    "evidence": [
+     "c1_e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "take_leave",
+     "label": "请长假",
+     "tradeoff": "此刻的陪伴，以及你进度的一次暂停。",
+     "deltas": {
+      "personal_fit": 8,
+      "career_momentum": -4,
+      "financial_resilience": -4
+     },
+     "next": "a5"
+    },
+    {
+     "id": "plan_visits",
+     "label": "安排定期探访",
+     "tradeoff": "可持续，但会产生出行成本。",
+     "deltas": {
+      "personal_fit": 4,
+      "financial_resilience": -4,
+      "flexibility": 2
+     },
+     "next": "a5"
+    },
+    {
+     "id": "propose_remote",
+     "label": "提出远程安排",
+     "tradeoff": "更多灵活性，前提是雇主同意。",
+     "deltas": {
+      "flexibility": 6,
+      "career_momentum": 2,
+      "personal_fit": 3
+     },
+     "flags": [
+      "asked_remote"
+     ],
+     "next": "a5"
+    },
+    {
+     "id": "carry_on",
+     "label": "继续下去，悄悄应对",
+     "tradeoff": "保持节奏，也背负着隐藏的压力。",
+     "deltas": {
+      "career_momentum": 3,
+      "personal_fit": -8
+     },
+     "next": "a5"
+    }
+   ]
+  },
+  "a5": {
+   "id": "a5",
+   "chapter": "第12个月 · 转折点",
+   "title": "转折点",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "street",
+    "time": "dusk",
+    "props": [
+     "map",
+     "person"
+    ],
+    "caption": "黄昏时分，一个人站在街道分岔的地方。"
+   },
+   "narrative": "一年过去，有一次评估。这个职位在某些方面有进展，在另一些方面令人失望：你学到了很多，但通往下一层的路径仍不清晰。自你到来以来，市场、你的财务状况和你自己的优先事项都已略有变化。这是一个用比开始时更多信息来做决定的时刻。",
+   "prompt": "你从这里往哪里走？",
+   "why": {
+    "text": "评估点是重新协商、换岗或离开的自然时机。你在第一年学到的东西是你之前没有的证据。",
+    "evidence": [
+     "c1_e5",
+     "c1_e8"
+    ]
+   },
+   "choices": [
+    {
+     "id": "commit_year",
+     "label": "再承诺一年",
+     "tradeoff": "积累深度，也会收窄其他选择。",
+     "deltas": {
+      "career_momentum": 4,
+      "personal_fit": 4,
+      "flexibility": -4
+     },
+     "next": "@end"
+    },
+    {
+     "id": "change_role",
+     "label": "转到不同的岗位或团队",
+     "tradeoff": "新的成长，信任重新开始。",
+     "deltas": {
+      "career_momentum": 6,
+      "personal_fit": 2,
+      "preparedness": -2
+     },
+     "next": "@end"
+    },
+    {
+     "id": "dual_search",
+     "label": "在两个市场同时寻找",
+     "tradeoff": "更多选择，也更多压力。",
+     "deltas": {
+      "flexibility": 10,
+      "career_momentum": 2,
+      "personal_fit": -4
+     },
+     "flags": [
+      "dual_search"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "return_home",
+     "label": "返回{home}",
+     "tradeoff": "熟悉的地方，国际篇章就此合上。",
+     "deltas": {
+      "flexibility": 6,
+      "financial_resilience": -3,
+      "career_momentum": -6,
+      "personal_fit": 4
+     },
+     "flags": [
+      "returned"
+     ],
+     "next": "@end"
+    }
+   ]
+  },
+  "st_a": {
+   "id": "st_a",
+   "stress": true,
+   "chapter": "压力测试 · 招聘冻结",
+   "title": "招聘冻结",
+   "tags": [
+    "risk"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "night",
+    "props": [
+     "alert",
+     "chart"
+    ],
+    "caption": "夜晚空荡的办公室，屏幕上亮着一盏警示灯。"
+   },
+   "narrative": "来自管理层的一条消息：招聘暂停，部分项目正在重新调整范围。没有人说你的岗位有风险，但传言开始出现。这是一个假设性的压力事件，用来检验你的计划。它并不说明这类冻结发生的频率。",
+   "prompt": "你如何应对这种不确定性？",
+   "why": {
+    "text": "压力测试是假设性的冲击，用来揭示一个计划是脆弱还是灵活。它们不是预测。",
+    "evidence": [
+     "c1_e9"
+    ]
+   },
+   "choices": [
+    {
+     "id": "build_buffer",
+     "label": "建立财务缓冲",
+     "tradeoff": "更稳妥，但会拖慢其他计划。",
+     "deltas": {
+      "financial_resilience": 8,
+      "career_momentum": -2
+     },
+     "next": "@return"
+    },
+    {
+     "id": "widen_network",
+     "label": "在公司内外扩大你的人脉",
+     "tradeoff": "能打开机会，也需要时间。",
+     "deltas": {
+      "flexibility": 6,
+      "preparedness": 3
+     },
+     "next": "@return"
+    },
+    {
+     "id": "ask_leadership",
+     "label": "向管理层寻求明确答复",
+     "tradeoff": "能获得事实，也会显露担忧。",
+     "deltas": {
+      "preparedness": 6,
+      "personal_fit": 2
+     },
+     "next": "@return"
+    },
+    {
+     "id": "wait_see",
+     "label": "观望等待",
+     "tradeoff": "保持平静，但你手里的牌更少。",
+     "deltas": {
+      "personal_fit": -4,
+      "flexibility": -3
+     },
+     "next": "@return"
+    }
+   ]
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "第 0 个月 · 本地天花板",
+   "title": "本地天花板",
+   "tags": [
+    "opportunity"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "day",
+    "props": [
+     "laptop",
+     "chart"
+    ],
+    "caption": "熟悉的办公室里，一张桌子上放着显示增长曲线的笔记本电脑。"
+   },
+   "narrative": "你决定暂时留在{home}。公司里出现了一个岗位，头衔更好，薪资区间相同。同事说这是个好选择，但你注意到，你最向往的许多岗位都在你所在的市场之外。留下是舒适的，而舒适也能说明你可能在交换什么。",
+   "prompt": "你如何利用这个机会？",
+   "why": {
+    "text": "留在本地通常意味着更低的转换成本和更强的人脉，在某些领域则意味着更少的高层岗位。两边都不是定论。",
+    "evidence": [
+     "c1_e6",
+     "c1_e5"
+    ]
+   },
+   "choices": [
+    {
+     "id": "take_role",
+     "label": "接受新的本地岗位",
+     "tradeoff": "稳步前进，视野不变。",
+     "deltas": {
+      "career_momentum": 5,
+      "financial_resilience": 3,
+      "personal_fit": 4,
+      "flexibility": -2
+     },
+     "next": "b2"
+    },
+    {
+     "id": "negotiate_role",
+     "label": "先谈职责范围和薪酬",
+     "tradeoff": "可能提高待遇，也会有些摩擦。",
+     "deltas": {
+      "career_momentum": 6,
+      "financial_resilience": 5,
+      "preparedness": 2
+     },
+     "next": "b2"
+    },
+    {
+     "id": "keep_current",
+     "label": "留在当前岗位，积累技能",
+     "tradeoff": "学习提升，但职位不变。",
+     "deltas": {
+      "personal_fit": 3,
+      "preparedness": 4,
+      "career_momentum": -2
+     },
+     "next": "b2"
+    },
+    {
+     "id": "scan_market",
+     "label": "同时浏览本地和海外的职位机会",
+     "tradeoff": "信息更多，但注意力被分散。",
+     "deltas": {
+      "flexibility": 6,
+      "preparedness": 4
+     },
+     "flags": [
+      "scanned"
+     ],
+     "next": "b2"
+    }
+   ]
+  },
+  "b2": {
+   "id": "b2",
+   "chapter": "第3个月 · 挑战性项目",
+   "title": "挑战性项目",
+   "tags": [
+    "opportunity",
+    "risk"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "day",
+    "props": [
+     "two_people",
+     "chart"
+    ],
+    "caption": "一个团队围在白板前，规划一个跨团队项目。"
+   },
+   "narrative": "你的经理交给你一个能见度很高的跨团队项目。它难度大、公开，而且不会给你增加工时。你可以学到很多，也可能因此筋疲力尽。与此同时，一位在国外工作的老同学给你发来一篇关于你所在领域的文章，你读了两遍。",
+   "prompt": "你如何处理这个项目？",
+   "why": {
+    "text": "高可见度的工作能积累一份跨越国界的作品集，代价是时间和精力。",
+    "evidence": [
+     "c1_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "lead_project",
+     "label": "主导这个项目",
+     "tradeoff": "高可见度，高负荷。",
+     "deltas": {
+      "career_momentum": 8,
+      "personal_fit": -2
+     },
+     "flags": [
+      "visible"
+     ],
+     "next": "b3"
+    },
+    {
+     "id": "support_role",
+     "label": "辅助而非主导",
+     "tradeoff": "压力较小地学习。",
+     "deltas": {
+      "career_momentum": 3,
+      "personal_fit": 3
+     },
+     "next": "b3"
+    },
+    {
+     "id": "decline_project",
+     "label": "拒绝，保护自己的时间",
+     "tradeoff": "当下更平衡，可见度较低。",
+     "deltas": {
+      "personal_fit": 5,
+      "career_momentum": -4
+     },
+     "next": "b3"
+    },
+    {
+     "id": "publish_work",
+     "label": "公开分享这项工作",
+     "tradeoff": "扩大影响力，也让你面对批评。",
+     "deltas": {
+      "career_momentum": 4,
+      "flexibility": 5
+     },
+     "flags": [
+      "public_work"
+     ],
+     "next": "b3"
+    }
+   ]
+  },
+  "b3": {
+   "id": "b3",
+   "chapter": "第6个月 · 来自海外的信号",
+   "title": "来自海外的信号",
+   "tags": [
+    "opportunity",
+    "decision"
+   ],
+   "scene": {
+    "env": "airport",
+    "time": "dusk",
+    "props": [
+     "plane",
+     "letter"
+    ],
+    "caption": "黄昏时分的出发信息屏和手机上的一条消息。"
+   },
+   "narrative": "一条意外的消息：有人看到了你的工作，正在{dest}招聘，想和你谈谈。时机很尴尬：你正处在项目中期，而你在{home}的财务状况稳定。这个机会不会等太久。留下来曾是一个选择，而这样的消息会检验它究竟是一个决定，还是默认的惯性。",
+   "prompt": "你如何回复？",
+   "why": {
+    "text": "海外职位机会可能触及那些留下来的人，尤其是当他们的工作有可见度时。机会有截止期限，所以拖延可能让这个选项关闭。",
+    "evidence": [
+     "c1_e1",
+     "c1_e6",
+     "c1_e7"
+    ]
+   },
+   "choices": [
+    {
+     "id": "reply_curious",
+     "label": "回复并了解情况",
+     "tradeoff": "保留选项，但分散你的注意力。",
+     "deltas": {
+      "flexibility": 6,
+      "career_momentum": 3,
+      "preparedness": -2
+     },
+     "flags": [
+      "explored_abroad"
+     ],
+     "next": "b4"
+    },
+    {
+     "id": "politely_decline",
+     "label": "礼貌拒绝",
+     "tradeoff": "保持专注，但门可能就此关上。",
+     "deltas": {
+      "personal_fit": 3,
+      "flexibility": -4
+     },
+     "next": "b4"
+    },
+    {
+     "id": "ask_timeline",
+     "label": "询问他们的时间安排",
+     "tradeoff": "在决定前先了解限制条件。",
+     "deltas": {
+      "preparedness": 5,
+      "flexibility": 3
+     },
+     "flags": [
+      "asked_details"
+     ],
+     "next": "b4"
+    },
+    {
+     "id": "tell_manager",
+     "label": "向你的经理提一下",
+     "tradeoff": "诚实，但对信任的影响不确定。",
+     "deltas": {
+      "career_momentum": 4,
+      "flexibility": 2,
+      "personal_fit": -2
+     },
+     "flags": [
+      "manager_aware"
+     ],
+     "next": "b4"
+    }
+   ]
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "第9个月 · 技能投资",
+   "title": "技能投资",
+   "tags": [
+    "cost"
+   ],
+   "scene": {
+    "env": "home",
+    "time": "night",
+    "props": [
+     "book",
+     "laptop"
+    ],
+    "caption": "阅读灯下书桌上的书和一台笔记本电脑。"
+   },
+   "narrative": "你有余力投资自己：一门课程、一项认证，或花时间提升你以后可能需要的语言水平。每个选项都要花钱或占用晚上时间。没有保证它能打开一扇门，也没有保证它不会。问题在于，三年后你会庆幸自己做了什么。",
+   "prompt": "你把时间和钱放在哪里？",
+   "why": {
+    "text": "技能和作品集工作让本地和国际的选择都保持开放。无论哪种，回报都不确定。",
+    "evidence": [
+     "c1_e6",
+     "c1_e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "language_course",
+     "label": "投资一门语言课程",
+     "tradeoff": "回报慢，影响广。",
+     "deltas": {
+      "preparedness": 8,
+      "flexibility": 6,
+      "financial_resilience": -3
+     },
+     "next": "b5"
+    },
+    {
+     "id": "certification",
+     "label": "考取一项专业认证",
+     "tradeoff": "信号清晰，领域狭窄。",
+     "deltas": {
+      "career_momentum": 6,
+      "financial_resilience": -3
+     },
+     "next": "b5"
+    },
+    {
+     "id": "build_project",
+     "label": "做一个公开的作品集项目",
+     "tradeoff": "展示真实技能，但要占用晚上时间。",
+     "deltas": {
+      "career_momentum": 5,
+      "flexibility": 4
+     },
+     "next": "b5"
+    },
+    {
+     "id": "save_money",
+     "label": "把钱存起来",
+     "tradeoff": "当下更有韧性，没有新信号。",
+     "deltas": {
+      "financial_resilience": 8,
+      "career_momentum": -2
+     },
+     "next": "b5"
+    }
+   ]
+  },
+  "b5": {
+   "id": "b5",
+   "chapter": "第12个月 · 转折点",
+   "title": "转折点",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "street",
+    "time": "dusk",
+    "props": [
+     "map",
+     "person"
+    ],
+    "caption": "一个人站在温暖暮色中的十字路口。"
+   },
+   "narrative": "一年过去，本地成长是真实的，但比你希望的更窄，或比你担心的更宽。市场变了，你也变了。一个你推迟的决定仍在等待。你可以加倍投入留下，扩大搜索，或做出你一直保持距离的国际迁移。",
+   "prompt": "你的下一步是什么？",
+   "why": {
+    "text": "一年的本地经验、可见的工作和技能，给了你一开始没有的证据。用它来做选择，并说明哪些仍不确定。",
+    "evidence": [
+     "c1_e5",
+     "c1_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "stay_deepen",
+     "label": "留下并深化你的本地路径",
+     "tradeoff": "深度和稳定，但视野更窄。",
+     "deltas": {
+      "career_momentum": 4,
+      "personal_fit": 4,
+      "financial_resilience": 3,
+      "flexibility": -3
+     },
+     "next": "@end"
+    },
+    {
+     "id": "widen",
+     "label": "把搜索扩大到其他市场",
+     "tradeoff": "更多选择，也更多压力。",
+     "deltas": {
+      "flexibility": 8,
+      "career_momentum": 3,
+      "personal_fit": -2
+     },
+     "flags": [
+      "dual_search"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "go_now",
+     "label": "追求国际迁移",
+     "tradeoff": "更大的变化，准备时间更少。",
+     "deltas": {
+      "career_momentum": 6,
+      "financial_resilience": -4,
+      "flexibility": -4,
+      "preparedness": 2
+     },
+     "flags": [
+      "moved_late"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "hold",
+     "label": "再保持现状一年",
+     "tradeoff": "舒适，但选择会变窄。",
+     "deltas": {
+      "personal_fit": 2,
+      "flexibility": -6,
+      "career_momentum": -4
+     },
+     "next": "@end"
+    }
+   ]
+  },
+  "st_b": {
+   "id": "st_b",
+   "stress": true,
+   "chapter": "压力测试 · 本地市场降温",
+   "title": "本地市场降温",
+   "tags": [
+    "risk"
+   ],
+   "scene": {
+    "env": "city",
+    "time": "night",
+    "props": [
+     "alert",
+     "chart"
+    ],
+    "caption": "夜晚的城市天际线，屏幕上一条向下趋势的图表。"
+   },
+   "narrative": "你在{home}的行业放缓了。职位空缺变少，每个岗位都有更多候选人竞争，预算冻结也波及到你自己的团队。同事们开始私下议论谁可能是下一个。这是为测试你的计划而加入的假设性压力事件。它并不说明这种放缓发生的可能性有多大。",
+   "prompt": "你如何应对？",
+   "why": {
+    "text": "压力测试能揭示你的计划是否依赖单一市场。它们不是预测。",
+    "evidence": [
+     "c1_e9"
+    ]
+   },
+   "choices": [
+    {
+     "id": "network_harder",
+     "label": "投资你的人脉网络",
+     "tradeoff": "缓慢，但会累积。",
+     "deltas": {
+      "flexibility": 5,
+      "career_momentum": 2
+     },
+     "next": "@return"
+    },
+    {
+     "id": "upskill",
+     "label": "提升技能，面向更广的市场",
+     "tradeoff": "有用，但耗费时间。",
+     "deltas": {
+      "preparedness": 5,
+      "financial_resilience": -2
+     },
+     "next": "@return"
+    },
+    {
+     "id": "consider_abroad",
+     "label": "比计划更早考虑海外",
+     "tradeoff": "拓宽选择，但准备较少。",
+     "deltas": {
+      "flexibility": 7,
+      "preparedness": -3
+     },
+     "next": "@return"
+    },
+    {
+     "id": "sit_tight",
+     "label": "按兵不动",
+     "tradeoff": "平静，但暴露在放缓之中。",
+     "deltas": {
+      "personal_fit": 1,
+      "career_momentum": -4
+     },
+     "next": "@return"
+    }
+   ]
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "第0周 · 限时计划",
+   "title": "限时计划",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "dusk",
+    "props": [
+     "calendar",
+     "clock"
+    ],
+    "caption": "一份标出十二周的挂历。"
+   },
+   "narrative": "你决定暂时不做决定。你给自己十二周时间，认真考察两个选项：{dest}的职位和{home}的职位，用一份电子表格和一份日历。这感觉很负责任，也有点贪心。你即将向许多人请求时间和关注，却不承诺任何回报。",
+   "prompt": "你如何安排这次搜寻？",
+   "why": {
+    "text": "限时搜寻能收集信息，同时限制拖延。开放式搜寻保持灵活性，代价是专注度。",
+    "evidence": [
+     "c1_e9",
+     "c1_e7"
+    ]
+   },
+   "choices": [
+    {
+     "id": "set_deadline",
+     "label": "设定严格的12周期限",
+     "tradeoff": "专注，也有一些压力。",
+     "deltas": {
+      "preparedness": 6,
+      "flexibility": 4
+     },
+     "flags": [
+      "timeboxed"
+     ],
+     "next": "c2"
+    },
+    {
+     "id": "open_ended",
+     "label": "保持开放式",
+     "tradeoff": "灵活，也容易拖延。",
+     "deltas": {
+      "flexibility": 6,
+      "preparedness": -4
+     },
+     "next": "c2"
+    },
+    {
+     "id": "tell_employer",
+     "label": "告诉雇主你正在探索",
+     "tradeoff": "诚实，但反应不确定。",
+     "deltas": {
+      "personal_fit": -2,
+      "flexibility": 4
+     },
+     "flags": [
+      "transparent"
+     ],
+     "next": "c2"
+    },
+    {
+     "id": "keep_quiet",
+     "label": "保持私密",
+     "tradeoff": "平静，但由你独自承担。",
+     "deltas": {
+      "personal_fit": 2,
+      "flexibility": 2
+     },
+     "next": "c2"
+    }
+   ]
+  },
+  "c2": {
+   "id": "c2",
+   "chapter": "第4周 · 双线并行",
+   "title": "双线并行",
+   "tags": [
+    "cost"
+   ],
+   "scene": {
+    "env": "home",
+    "time": "night",
+    "props": [
+     "laptop",
+     "map"
+    ],
+    "caption": "两个浏览器窗口，显示两个国家的职位列表。"
+   },
+   "narrative": "申请同时投向两个市场。回复来得不均匀：下周有一个海外面试，明天有一场本地对话，还有三次沉默。在时区和准备之间周旋令人疲惫，你注意到为一边做准备常常对另一边有帮助。你也注意到自己精力分散得有多薄。",
+   "prompt": "你如何管理两条线？",
+   "why": {
+    "text": "双重求职往往比预期更耗时，而且有些准备工作可以跨市场通用。",
+    "evidence": [
+     "c1_e9"
+    ]
+   },
+   "choices": [
+    {
+     "id": "prioritize",
+     "label": "优先考虑更有希望的机会",
+     "tradeoff": "专注，选项更少。",
+     "deltas": {
+      "career_momentum": 5,
+      "flexibility": -3
+     },
+     "next": "c3"
+    },
+    {
+     "id": "parallel",
+     "label": "让两条求职线都全速推进",
+     "tradeoff": "选项最多，压力也最大。",
+     "deltas": {
+      "flexibility": 6,
+      "personal_fit": -6,
+      "preparedness": 3
+     },
+     "next": "c3"
+    },
+    {
+     "id": "ask_advice",
+     "label": "问问有过双重求职经验的人",
+     "tradeoff": "一个人的经验，还得欠个人情。",
+     "deltas": {
+      "preparedness": 8,
+      "personal_fit": 2
+     },
+     "next": "c3"
+    },
+    {
+     "id": "pause_one",
+     "label": "暂停一个市场",
+     "tradeoff": "休息一下，范围也更窄。",
+     "deltas": {
+      "preparedness": 3,
+      "flexibility": -4,
+      "personal_fit": 4
+     },
+     "next": "c3"
+    }
+   ]
+  },
+  "c3": {
+   "id": "c3",
+   "chapter": "第8周 · 不同节奏的录用通知",
+   "title": "不同节奏的录用通知",
+   "tags": [
+    "opportunity",
+    "decision"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "day",
+    "props": [
+     "letter",
+     "clock",
+     "handshake"
+    ],
+    "caption": "两封录用通知，一个滴答作响的时钟。"
+   },
+   "narrative": "两份录用通知到了，但时间并不一致。海外那份五天后截止；本地那份还有两周。这里的所有数字仅为示例。你可以把第一份录用通知当作信息，但要求更多时间可能显得犹豫，而提前接受会关闭你的选项。",
+   "prompt": "你如何处理时间安排？",
+   "why": {
+    "text": "录用截止日期很少能对齐。申请延期很常见，雇主的反应各不相同。",
+    "evidence": [
+     "c1_e7",
+     "c1_e9"
+    ]
+   },
+   "choices": [
+    {
+     "id": "ask_extension",
+     "label": "申请延期截止日期",
+     "tradeoff": "争取时间，但可能显得犹豫。",
+     "deltas": {
+      "flexibility": 6,
+      "preparedness": 3,
+      "career_momentum": -1
+     },
+     "next": "c4"
+    },
+    {
+     "id": "share_offer",
+     "label": "告诉本地公司另一份录用通知",
+     "tradeoff": "可能加快进度，也会改变语气。",
+     "deltas": {
+      "career_momentum": 5,
+      "flexibility": 4,
+      "personal_fit": -2
+     },
+     "flags": [
+      "leverage"
+     ],
+     "next": "c4"
+    },
+    {
+     "id": "accept_early",
+     "label": "接受第一份录用通知",
+     "tradeoff": "确定，但少了一个选项。",
+     "deltas": {
+      "career_momentum": 6,
+      "financial_resilience": 3,
+      "flexibility": -8
+     },
+     "next": "c4"
+    },
+    {
+     "id": "decline_both",
+     "label": "两份都拒绝，重新考虑",
+     "tradeoff": "重新开始，但耗费时间。",
+     "deltas": {
+      "flexibility": 4,
+      "career_momentum": -6,
+      "preparedness": 4
+     },
+     "next": "c4"
+    }
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "第10周 · 谈判筹码",
+   "title": "谈判筹码",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "day",
+    "props": [
+     "handshake",
+     "chat"
+    ],
+    "caption": "两个人在谈判桌两边谈判。"
+   },
+   "narrative": "拥有两个选项会改变对话。两家公司都感觉到你的注意力被分散，你也感到一股想利用它的冲动。知情谈判与互相利用之间的界线很模糊。人们会谈论，而名声传得比录用通知更远。",
+   "prompt": "你如何谈判？",
+   "why": {
+    "text": "可比的选项有助于谈判，而你如何使用它们会影响信任。坦诚的对话往往比施压更经得起时间考验。",
+    "evidence": [
+     "c1_e5"
+    ]
+   },
+   "choices": [
+    {
+     "id": "negotiate_honest",
+     "label": "与双方坦诚谈判",
+     "tradeoff": "信任，但收益更小。",
+     "deltas": {
+      "career_momentum": 7,
+      "financial_resilience": 6,
+      "personal_fit": 1
+     },
+     "next": "c5"
+    },
+    {
+     "id": "stay_quiet",
+     "label": "把两个录用通知分开考虑",
+     "tradeoff": "对话干净利落，没有筹码。",
+     "deltas": {
+      "personal_fit": 4,
+      "career_momentum": 1
+     },
+     "next": "c5"
+    },
+    {
+     "id": "push_hard",
+     "label": "把录用通知当作硬筹码",
+     "tradeoff": "收益更大，但要付出信任代价。",
+     "deltas": {
+      "career_momentum": 6,
+      "financial_resilience": 6,
+      "personal_fit": -6
+     },
+     "flags": [
+      "pressured"
+     ],
+     "next": "c5"
+    },
+    {
+     "id": "request_flex",
+     "label": "争取灵活性，而不只是薪资",
+     "tradeoff": "保留选择，可能损失薪水。",
+     "deltas": {
+      "flexibility": 6,
+      "personal_fit": 4,
+      "career_momentum": 2
+     },
+     "next": "c5"
+    }
+   ]
+  },
+  "c5": {
+   "id": "c5",
+   "chapter": "第12周 · 承诺时刻",
+   "title": "承诺时刻",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "street",
+    "time": "dawn",
+    "props": [
+     "door",
+     "person"
+    ],
+    "caption": "一个人站在门口，身后是晨光。"
+   },
+   "narrative": "十二周已经结束。你比从前知道得更多，也很疲惫。你可以承诺走一条路，安排一条中间路线，比如远程安排，或者承认自己需要更多证据。每个回答都是一个决定，包括推迟。",
+   "prompt": "你承诺什么？",
+   "why": {
+    "text": "限时探索应当以决定或明确日期的检查点收尾。有计划的推迟与随波逐流不同。",
+    "evidence": [
+     "c1_e9",
+     "c1_e7"
+    ]
+   },
+   "choices": [
+    {
+     "id": "commit_abroad",
+     "label": "承诺选择{dest}",
+     "tradeoff": "明确的行动，前方有真实代价。",
+     "deltas": {
+      "career_momentum": 6,
+      "flexibility": -6,
+      "personal_fit": 1
+     },
+     "flags": [
+      "committed_abroad"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "commit_home",
+     "label": "承诺选择{home}",
+     "tradeoff": "熟悉的地方，一个关闭的选项。",
+     "deltas": {
+      "personal_fit": 5,
+      "financial_resilience": 3,
+      "flexibility": -3
+     },
+     "flags": [
+      "committed_home"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "hybrid",
+     "label": "安排混合或远程路线",
+     "tradeoff": "两者都保留，取决于雇主是否同意。",
+     "deltas": {
+      "flexibility": 8,
+      "career_momentum": 2,
+      "personal_fit": 2
+     },
+     "flags": [
+      "hybrid"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "defer",
+     "label": "推迟，并设定明确的下一检查点",
+     "tradeoff": "更多证据，以时间为代价。",
+     "deltas": {
+      "flexibility": 4,
+      "preparedness": 5
+     },
+     "flags": [
+      "deferred"
+     ],
+     "next": "@end"
+    }
+   ]
+  },
+  "st_c": {
+   "id": "st_c",
+   "stress": true,
+   "chapter": "压力测试 · 一份录用通知被撤回",
+   "title": "一份录用通知被撤回",
+   "tags": [
+    "risk"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "night",
+    "props": [
+     "letter",
+     "alert"
+    ],
+    "caption": "夜里桌上一个撕开的信封和一盏警示灯。"
+   },
+   "narrative": "你的一份录用通知被邮件撤回：公司已暂停招聘，该职位不再存在。消息礼貌而抱歉。这不是针对个人，却依然令人难受，因为你已经开始想象那一年的样子。这是为测试你的计划而加入的假设压力事件，并不说明录用通知被撤回的频率。",
+   "prompt": "你如何回应？",
+   "why": {
+    "text": "只依赖一份录用通知的计划是脆弱的。压力测试让这一点变得可见，但并不预测它会发生。",
+    "evidence": [
+     "c1_e9"
+    ]
+   },
+   "choices": [
+    {
+     "id": "lean_other",
+     "label": "依靠另一份录用通知",
+     "tradeoff": "快，但只有一个篮子。",
+     "deltas": {
+      "financial_resilience": 3,
+      "flexibility": -4
+     },
+     "next": "@return"
+    },
+    {
+     "id": "reopen_search",
+     "label": "重新开启探索",
+     "tradeoff": "更多选择，更多时间。",
+     "deltas": {
+      "flexibility": 5,
+      "preparedness": 2,
+      "personal_fit": -3
+     },
+     "next": "@return"
+    },
+    {
+     "id": "ask_time",
+     "label": "请剩下的雇主多给一些时间",
+     "tradeoff": "买房，可能被拒。",
+     "deltas": {
+      "flexibility": 3,
+      "preparedness": 2
+     },
+     "next": "@return"
+    },
+    {
+     "id": "rebuild_plan",
+     "label": "在计划中加入缓冲重新规划",
+     "tradeoff": "谨慎，也更慢。",
+     "deltas": {
+      "financial_resilience": 5,
+      "preparedness": 4,
+      "career_momentum": -2
+     },
+     "next": "@return"
+    }
+   ]
+  }
+ },
+ "stress": [
+  {
+   "event": "st_a",
+   "before": "a5"
+  },
+  {
+   "event": "st_b",
+   "before": "b5"
+  },
+  {
+   "event": "st_c",
+   "before": "c5"
+  }
+ ],
+ "endings": [
+  {
+   "id": "planned",
+   "title": "有计划的过渡",
+   "if": {
+    "min": {
+     "preparedness": 62
+    },
+    "any": [
+     {
+      "flag": "written_terms"
+     },
+     {
+      "flag": "employer_clarified"
+     },
+     {
+      "flag": "official_checked"
+     },
+     {
+      "flag": "timeboxed"
+     }
+    ]
+   },
+   "summary": "你带着文件和答案而不是假设去行动或做出选择。这条路并非没有代价，而这些代价大多是你事先预见到的。",
+   "uncertain": [
+    "这个职位是否会如描述般发展",
+    "当地规则和时间线将如何变化",
+    "待更久之后你会有什么感受"
+   ]
+  },
+  {
+   "id": "deferred",
+   "title": "用更好的证据推迟决定",
+   "if": {
+    "any": [
+     {
+      "flag": "deferred"
+     },
+     {
+      "flag": "paused"
+     }
+    ]
+   },
+   "summary": "你有目的地选择了等待。你掌握的信息比开始时更多，选择本身仍然开放。",
+   "uncertain": [
+    "这个机会是否仍然存在",
+    "下一个检查点会显示什么",
+    "等待是否减少了你的选择"
+   ]
+  },
+  {
+   "id": "growth_cost",
+   "title": "伴随调整成本的成长",
+   "if": {
+    "path": "A",
+    "min": {
+     "career_momentum": 60
+    },
+    "max": {
+     "personal_fit": 58
+    }
+   },
+   "summary": "你的职业发展快于你的适应速度。这个职位给了你广度，而调整、成本和距离都是真实的。",
+   "uncertain": [
+    "调整成本是否会随时间缓解",
+    "成长是否会以这个速度持续",
+    "这次搬迁对你的关系意味着什么"
+   ]
+  },
+  {
+   "id": "stability",
+   "title": "扩张较慢的稳定",
+   "if": {
+    "max": {
+     "career_momentum": 58
+    },
+    "min": {
+     "financial_resilience": 55
+    }
+   },
+   "summary": "你保持了更稳的立足点。成长更慢，但根基稳固，而你等得越久，一些国际机会可能关闭。",
+   "uncertain": [
+    "之后是否会有更好的机会",
+    "当地市场将如何演变",
+    "你在别处本会学到什么"
+   ]
+  },
+  {
+   "id": "options",
+   "title": "更多选择，但不确定性更高",
+   "if": {
+    "min": {
+     "flexibility": 60
+    },
+    "max": {
+     "preparedness": 62
+    }
+   },
+   "summary": "你保留了许多扇门，但并非所有门都经过验证。灵活性是一种资产，只要最终做出选择并核实。",
+   "uncertain": [
+    "哪些选择是真正可行的",
+    "你能让它们保持开放多久",
+    "维持它们给你带来的压力代价是什么"
+   ]
+  },
+  {
+   "id": "mixed",
+   "title": "喜忧参半，仍然开放",
+   "if": {},
+   "summary": "没有单一因素占主导。有些事顺利，有些不顺利，而剩下的问题比你可能想要的分数更重要。",
+   "uncertain": [
+    "哪些假设是错的",
+    "事后看来你会改变什么",
+    "接下来要核实什么"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "c1_e1",
+   "provenance": "illustrative_demo",
+   "source_title": "示例性综合：职位常通过人脉浮现",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "对人们所描述的那类经历的综合：这个职位在发布之前就通过一位前同事找到了他们，而第一条消息没有提到薪酬和团队。",
+   "insight_type": "opportunity",
+   "claim": "国外的一些职位空缺在公开招聘之前就通过个人人脉传到了人们那里。",
+   "context": "处于人脉驱动领域的早期职业人士。",
+   "limitations": "仅为示例。它并非职位空缺的实测比例。",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "opportunity",
+    "network"
+   ]
+  },
+  {
+   "id": "c1_e2",
+   "provenance": "illustrative_demo",
+   "source_title": "示例性综合：成本先于第一笔薪水到来",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "对一种常见说法的综合：押金、机票和第一个月房租都从储蓄中支出，比第一笔薪水到账早了好几周。",
+   "insight_type": "challenge",
+   "claim": "搬迁成本往往先于第一笔薪水到来，所以储蓄缓冲薄弱很要紧。",
+   "context": "因工作而搬迁的人，任何目的地。",
+   "limitations": "仅为示例。金额取决于城市和雇主。",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "cost",
+    "relocation"
+   ]
+  },
+  {
+   "id": "c1_e3",
+   "provenance": "illustrative_demo",
+   "source_title": "示例性综合：工作许可的时间线各不相同",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "对一种反复出现的提醒的综合：工作许可的时间线取决于雇主，也取决于会变化的规则，所以较早的帖子可能已经过时。",
+   "insight_type": "risk",
+   "claim": "工作许可的时间线不确定，取决于现行规则。请向官方来源核实。",
+   "context": "任何为工作而移居他国的人。",
+   "limitations": "这不是法律建议，也未陈述任何现行规则。",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "risk",
+    "authorization"
+   ]
+  },
+  {
+   "id": "c1_e4",
+   "provenance": "illustrative_demo",
+   "source_title": "示例性综合：语言摩擦在会议上显现",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "对多种说法的综合：书面工作尚可应付，而快节奏的会议和非正式聊天则更难，可见度受到的损害比技能更大。",
+   "insight_type": "experience",
+   "claim": "语言摩擦往往更多出现在现场会议和非正式交谈中，而非书面工作中，且各人经历不同。",
+   "context": "用非母语工作的人。",
+   "limitations": "仅为示例。它并未说明有多少人有这种感受。",
+   "confidence_label": "mixed-evidence",
+   "tags": [
+    "language",
+    "adjustment"
+   ]
+  },
+  {
+   "id": "c1_e5",
+   "provenance": "illustrative_demo",
+   "source_title": "示例性综合：薪资优势与生活成本",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "对两种对立观点的综合：一种说法认为国外的薪酬明显更高，另一种说法认为房租和税收抵消了大部分收益。",
+   "insight_type": "contradiction",
+   "claim": "关于国外更高的薪酬能否在生活成本之后仍有结余，各方说法不一，答案取决于城市和职位。",
+   "context": "用你自己的数字来比较，而不是用笼统的说法。",
+   "limitations": "仅为示例。它未陈述任何薪资或成本数字。",
+   "confidence_label": "mixed-evidence",
+   "tags": [
+    "pay",
+    "cost"
+   ]
+  },
+  {
+   "id": "c1_e6",
+   "provenance": "illustrative_demo",
+   "source_title": "示例性综合：留在本地做可见的工作",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "对一种说法的综合：留在家乡时所做的公开作品集工作，后来促成了一次跨境对话。",
+   "insight_type": "opportunity",
+   "claim": "本地可见的工作成果，日后可能带来国际机会。",
+   "context": "可以把工作成果公开展示的领域。",
+   "limitations": "仅为示意。这是一种路径，并非固定模式。",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "local",
+    "portfolio"
+   ]
+  },
+  {
+   "id": "c1_e7",
+   "provenance": "illustrative_demo",
+   "source_title": "示意性综合案例：录用通知能等多久",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "综合了常见疑问：雇主会为一个职位保留多久因人而异，请求更多时间很常见，但并非总能获准。",
+   "insight_type": "open_question",
+   "claim": "录用通知能等多久事先无法确定，且因雇主而异。",
+   "context": "任何持有有截止日期录用通知的人。",
+   "limitations": "仅为示意。请直接询问雇主。",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "deadline"
+   ]
+  },
+  {
+   "id": "c1_e8",
+   "provenance": "illustrative_demo",
+   "source_title": "示意性综合案例：最初几个月里的导师",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "综合了多份讲述：一位同事带新人了解不成文的规则，最初几个月因此没那么孤单。",
+   "insight_type": "experience",
+   "claim": "最初几个月里有导师或引路人可以缓解适应过程，但并非对每个人都如此。",
+   "context": "新到新工作场所的人。",
+   "limitations": "仅为示意。它并不衡量有多少人拥有导师。",
+   "confidence_label": "mixed-evidence",
+   "tags": [
+    "mentor",
+    "adjustment"
+   ]
+  },
+  {
+   "id": "c1_e9",
+   "provenance": "illustrative_demo",
+   "source_title": "示意性综合案例：双市场求职耗时更长",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "综合了一句常见说法：在两个市场求职使准备工作翻倍，求职耗时也比计划更长。",
+   "insight_type": "risk",
+   "claim": "双市场求职可能比预期花费更多时间和精力，因此设定截止日期会有帮助。",
+   "context": "同时在两个国家求职的人。",
+   "limitations": "仅为示意。",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "search",
+    "time"
+   ]
+  }
+ ],
+ "queries": [
+  "海外工作 后悔 真实经历",
+  "出国工作 语言障碍 职场经验",
+  "海外就业 工作签证 求职经历"
+ ]
+}

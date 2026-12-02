@@ -28,7 +28,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json") && x !== "
   for (const [id, ev] of Object.entries(k.events)) {
     for (const x of (ev.why && ev.why.evidence) || []) if (!evIds.has(x)) fail(`${k.id}/${id}: unknown evidence ${x}`);
     const n = words(ev.narrative.replace(/\{\w+\}/g, "x"));
-    if (n < 40 || n > 120) fail(`${k.id}/${id}: narrative ${n} words`);
+    if (lang === "en" && (n < 40 || n > 120)) fail(`${k.id}/${id}: narrative ${n} words`);
     if (!ev.scene || !ev.scene.caption) fail(`${k.id}/${id}: scene caption missing`);
   }
   // random walks, with and without stress, with varied profiles

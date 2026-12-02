@@ -1,0 +1,1191 @@
+{
+ "id": "startup",
+ "order": 2,
+ "category": "Kinh doanh",
+ "minutes": 7,
+ "cover": {
+  "env": "office",
+  "time": "night",
+  "props": [
+   "laptop",
+   "chart"
+  ]
+ },
+ "title": "Tự khởi nghiệp, hay giữ công việc hiện tại?",
+ "question": "Tôi có một ý tưởng mà mình tin tưởng. Tôi nên nghỉ việc và xây dựng nó toàn thời gian, bắt đầu làm bên cạnh, hay tiếp tục đi làm và chờ đợi?",
+ "blurb": "Dự án đầu tiên: khoản tiền dự trữ của bạn kéo dài được bao lâu, khách hàng thực sự nói gì, và bạn bảo vệ điều gì.",
+ "profile": [
+  {
+   "id": "stage",
+   "label": "Ý tưởng đang ở đâu hiện nay",
+   "type": "select",
+   "options": [
+    [
+     "idea",
+     "Chỉ là một ý tưởng"
+    ],
+    [
+     "prototype",
+     "Một bản thử nghiệm sơ khai"
+    ],
+    [
+     "users",
+     "Một vài người dùng đầu tiên"
+    ]
+   ],
+   "default": "idea",
+   "why": "Quyết định bạn đã có bao nhiêu bằng chứng."
+  },
+  {
+   "id": "experience",
+   "label": "Kinh nghiệm xây dựng hoặc bán hàng",
+   "type": "select",
+   "options": [
+    [
+     "none",
+     "Chưa có"
+    ],
+    [
+     "some",
+     "Một chút"
+    ],
+    [
+     "lots",
+     "Nhiều"
+    ]
+   ],
+   "default": "some",
+   "why": "Thay đổi tốc độ của những bước đầu tiên."
+  },
+  {
+   "id": "risk",
+   "label": "Mức chấp nhận rủi ro",
+   "type": "select",
+   "options": [
+    [
+     "low",
+     "Thấp"
+    ],
+    [
+     "medium",
+     "Trung bình"
+    ],
+    [
+     "high",
+     "Cao"
+    ]
+   ],
+   "default": "medium",
+   "why": "Ảnh hưởng đến cảm nhận của bạn về những lựa chọn không chắc chắn."
+  },
+  {
+   "id": "savings",
+   "label": "Khoản tiền dự trữ",
+   "type": "select",
+   "options": [
+    [
+     "private",
+     "Không muốn nói"
+    ],
+    [
+     "low",
+     "Mỏng (dưới 3 tháng)"
+    ],
+    [
+     "medium",
+     "Vừa phải (3 đến 9 tháng)"
+    ],
+    [
+     "high",
+     "Thoải mái (9+ tháng)"
+    ]
+   ],
+   "default": "private",
+   "optional": true,
+   "why": "Tùy chọn. Xác định áp lực tiền mặt sẽ đến sớm thế nào. Chỉ lưu trong trình duyệt này."
+  },
+  {
+   "id": "priorities",
+   "label": "Điều quan trọng nhất (chọn tối đa ba)",
+   "type": "multi",
+   "options": [
+    [
+     "income",
+     "Thu nhập"
+    ],
+    [
+     "autonomy",
+     "Tự chủ"
+    ],
+    [
+     "impact",
+     "Tác động"
+    ],
+    [
+     "stability",
+     "Ổn định"
+    ],
+    [
+     "learning",
+     "Học hỏi"
+    ],
+    [
+     "family",
+     "Thời gian cho gia đình"
+    ]
+   ],
+   "default": [
+    "autonomy",
+    "stability"
+   ],
+   "max": 3,
+   "why": "Được dùng trong bản phác thảo để mô tả các đánh đổi của bạn."
+  },
+  {
+   "id": "constraints",
+   "label": "Ràng buộc (không bắt buộc)",
+   "type": "multi",
+   "options": [
+    [
+     "dependents",
+     "Mọi người phụ thuộc vào thu nhập của tôi"
+    ],
+    [
+     "cofounder",
+     "Tôi có một người đồng sáng lập"
+    ],
+    [
+     "time_limit",
+     "Tôi chỉ có thể thử trong một thời gian giới hạn"
+    ]
+   ],
+   "default": [],
+   "optional": true,
+   "why": "Không bắt buộc. Thêm các cảnh liên quan."
+  }
+ ],
+ "indicators": [
+  {
+   "id": "runway",
+   "label": "Thời gian duy trì",
+   "hint": "Nguồn lực của bạn kéo dài bao lâu trong tình huống này. Không phải dự báo tài chính.",
+   "start": 50
+  },
+  {
+   "id": "validation",
+   "label": "Kiểm chứng",
+   "hint": "Khách hàng có bao nhiêu bằng chứng thực tế cho thấy họ muốn điều này. Không phải xác suất thành công.",
+   "start": 30
+  },
+  {
+   "id": "focus",
+   "label": "Tập trung",
+   "hint": "Mức độ tập trung nỗ lực của bạn vào điều quan trọng. Không phải điểm năng suất.",
+   "start": 50
+  },
+  {
+   "id": "wellbeing",
+   "label": "Sức khỏe tinh thần",
+   "hint": "Năng lượng và sự bền vững trong tình huống này. Không phải đánh giá sức khỏe.",
+   "start": 55
+  },
+  {
+   "id": "flexibility",
+   "label": "Linh hoạt",
+   "hint": "Còn bao nhiêu lựa chọn khả thi để ngỏ. Không phải điểm tự do khách quan.",
+   "start": 50
+  }
+ ],
+ "paths": [
+  {
+   "id": "A",
+   "title": "Nghỉ việc và xây dựng toàn thời gian",
+   "summary": "Rời bỏ công việc và dành toàn bộ thời gian cho dự án.",
+   "scene": {
+    "env": "office",
+    "time": "dawn",
+    "props": [
+     "laptop",
+     "door"
+    ]
+   },
+   "best": [
+    "Tốc độ và sự tập trung tối đa",
+    "Học hỏi nhanh từ khách hàng",
+    "Cam kết rõ ràng với đối tác"
+   ],
+   "costs": [
+    "Thu nhập dừng lại",
+    "Áp lực phải cho thấy kết quả nhanh chóng",
+    "Ít lựa chọn dự phòng hơn"
+   ],
+   "assumptions": [
+    "Thời gian duy trì của bạn kéo dài đúng như bạn nghĩ",
+    "Khách hàng tồn tại cho vấn đề bạn đã chọn",
+    "Bạn có thể giữ động lực mà không có lương"
+   ],
+   "start_event": "leap_a",
+   "start": {
+    "runway": 42,
+    "validation": 30,
+    "focus": 70,
+    "wellbeing": 50,
+    "flexibility": 36
+   }
+  },
+  {
+   "id": "B",
+   "title": "Xây dựng bên cạnh trước",
+   "summary": "Giữ công việc và thử nghiệm ý tưởng vào buổi tối và cuối tuần.",
+   "scene": {
+    "env": "home",
+    "time": "night",
+    "props": [
+     "laptop",
+     "clock"
+    ]
+   },
+   "best": [
+    "Thu nhập vẫn tiếp tục",
+    "Bằng chứng trước khi bước nhảy",
+    "Rủi ro cá nhân thấp hơn"
+   ],
+   "costs": [
+    "Tiến độ chậm",
+    "Mệt mỏi",
+    "Sự chú ý bị chia đôi"
+   ],
+   "assumptions": [
+    "Công ty của bạn cho phép làm thêm",
+    "Bạn có năng lượng sau giờ làm",
+    "Có thể tiếp cận khách hàng ngoài giờ hành chính"
+   ],
+   "start_event": "leap_b",
+   "start": {
+    "runway": 62,
+    "validation": 30,
+    "focus": 40,
+    "wellbeing": 48,
+    "flexibility": 62
+   }
+  },
+  {
+   "id": "C",
+   "title": "Giữ việc làm và chờ đợi",
+   "summary": "Giữ công việc, học hỏi và chờ thời điểm tốt hơn.",
+   "scene": {
+    "env": "city",
+    "time": "day",
+    "props": [
+     "chart",
+     "calendar"
+    ]
+   },
+   "best": [
+    "Ổn định",
+    "Thời gian để tiết kiệm và học hỏi",
+    "Không áp lực phải quyết định"
+   ],
+   "costs": [
+    "Ý tưởng có thể nguội đi",
+    "Người khác có thể xây dựng nó",
+    "Chờ đợi có thể thành thói quen"
+   ],
+   "assumptions": [
+    "Thời điểm tốt hơn sẽ thực sự đến",
+    "Công việc của bạn vẫn dạy bạn điều gì đó",
+    "Vấn đề không biến mất"
+   ],
+   "start_event": "leap_c",
+   "start": {
+    "runway": 66,
+    "validation": 28,
+    "focus": 50,
+    "wellbeing": 62,
+    "flexibility": 58
+   }
+  }
+ ],
+ "events": {
+  "leap_a": {
+   "id": "leap_a",
+   "chapter": "Tháng 0 · Bước nhảy",
+   "title": "Bước nhảy",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "dawn",
+    "props": [
+     "door",
+     "box"
+    ],
+    "caption": "Một thùng đồ đạc bên cửa văn phòng trong ánh sáng sớm."
+   },
+   "narrative": "Bạn nộp đơn xin nghỉ việc. Tuần cuối cùng là một mớ hỗn độn kỳ lạ của bàn giao và tạm biệt, và ai cũng hỏi cùng một câu: \"Bạn định làm gì?\" Bạn có một ý tưởng, một ít tiền tiết kiệm và một danh sách dài những giả định. Buổi sáng đầu tiên không phải đi làm thật yên tĩnh theo cách bạn chưa từng tập trước.",
+   "prompt": "Bạn dành những tuần đầu tiên như thế nào?",
+   "why": {
+    "text": "Những tuần đầu định hình nếp đi. Nói chuyện với khách hàng tiềm năng trước khi xây dựng là một lời khuyên phổ biến, và cũng là điều dễ bị trì hoãn.",
+    "evidence": [
+     "c2_e1",
+     "c2_e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "talk_customers",
+     "label": "Phỏng vấn khách hàng tiềm năng trước",
+     "tradeoff": "Học nhanh, và cảm thấy chậm.",
+     "deltas": {
+      "validation": 12,
+      "focus": 3
+     },
+     "flags": [
+      "interviewed"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "build_prototype",
+     "label": "Xây dựng nguyên mẫu trước",
+     "tradeoff": "Có thứ để trình bày, và rủi ro xây dựng sai thứ.",
+     "deltas": {
+      "validation": 4,
+      "focus": 6,
+      "runway": -3
+     },
+     "flags": [
+      "built_first"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "find_cofounder",
+     "label": "Tìm một người đồng sáng lập",
+     "tradeoff": "Chia sẻ gánh nặng, và một cuộc tìm kiếm khó khăn.",
+     "deltas": {
+      "wellbeing": 4,
+      "focus": -3,
+      "flexibility": 3
+     },
+     "flags": [
+      "cofounder_search"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "plan_money",
+     "label": "Viết kế hoạch ngân sách và gọi vốn",
+     "tradeoff": "Rõ ràng, và chưa tiếp xúc khách hàng.",
+     "deltas": {
+      "runway": 8,
+      "validation": -2
+     },
+     "flags": [
+      "budgeted"
+     ],
+     "next": "interviews"
+    }
+   ]
+  },
+  "leap_b": {
+   "id": "leap_b",
+   "chapter": "Tháng 0 · Buổi tối và cuối tuần",
+   "title": "Buổi tối và cuối tuần",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "home",
+    "time": "night",
+    "props": [
+     "laptop",
+     "clock"
+    ],
+    "caption": "Một chiếc đèn bàn và một chiếc laptop lúc mười một giờ đêm."
+   },
+   "narrative": "Bạn giữ công việc và dành ra thời gian: hai buổi tối mỗi tuần và một buổi sáng cuối tuần. Ý tưởng tiến những bước nhỏ. Đồng nghiệp nhận ra bạn mệt mỏi. Hợp đồng lao động của bạn có một điều khoản về công việc bên ngoài mà bạn chưa đọc kỹ, và một giọng nói nhỏ bảo rằng đã đến lúc bạn nên đọc.",
+   "prompt": "Bạn bắt đầu thế nào?",
+   "why": {
+    "text": "Dự án phụ có thể giảm rủi ro tài chính, và chúng cũng chia nhỏ sự tập trung. Kiểm tra hợp đồng sớm sẽ tránh được rắc rối về sau.",
+    "evidence": [
+     "c2_e3",
+     "c2_e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "read_contract",
+     "label": "Đọc hợp đồng và hỏi bộ phận nhân sự",
+     "tradeoff": "An toàn hơn, và có thể dấy lên câu hỏi.",
+     "deltas": {
+      "flexibility": 4,
+      "wellbeing": 2
+     },
+     "flags": [
+      "contract_checked"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "talk_customers_b",
+     "label": "Phỏng vấn khách hàng vào cuối tuần",
+     "tradeoff": "Bằng chứng thật, những khoảng thời gian nhỏ.",
+     "deltas": {
+      "validation": 10,
+      "wellbeing": -3
+     },
+     "flags": [
+      "interviewed"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "tiny_test",
+     "label": "Chạy một thử nghiệm trang đích nhỏ",
+     "tradeoff": "Rẻ, và tín hiệu mỏng.",
+     "deltas": {
+      "validation": 6,
+      "runway": -1
+     },
+     "flags": [
+      "landing_test"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "tell_nobody",
+     "label": "Làm lặng lẽ và không nói với ai",
+     "tradeoff": "Ít ma sát, và không có phản hồi bên ngoài.",
+     "deltas": {
+      "focus": 3,
+      "validation": -2,
+      "wellbeing": -2
+     },
+     "next": "interviews"
+    }
+   ]
+  },
+  "leap_c": {
+   "id": "leap_c",
+   "chapter": "Tháng 0 · Phòng chờ",
+   "title": "Phòng chờ",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "city",
+    "time": "day",
+    "props": [
+     "calendar",
+     "chart"
+    ],
+    "caption": "Một cuốn lịch có lời nhắc ghi 'xem lại ý tưởng'."
+   },
+   "narrative": "Bạn quyết định chờ. Công việc của bạn ổn, tiền tiết kiệm tăng một chút mỗi tháng và ý tưởng của bạn nằm trong một tệp ghi chú. Cứ vài tuần bạn lại đọc lại nó và nghĩ ra một góc nhìn mới. Bạn cũng nhận ra rằng một đối thủ đã ra mắt thứ gì đó liên quan, và bạn không chắc nên làm gì với tin đó.",
+   "prompt": "Bạn dùng thời gian chờ thế nào?",
+   "why": {
+    "text": "Chờ đợi có thể là một chiến lược khi nó có mục đích và có ngày cụ thể. Không có những thứ đó, nó có thể trở thành cách để không phải quyết định.",
+    "evidence": [
+     "c2_e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "learn_skills",
+     "label": "Học những kỹ năng dự án cần",
+     "tradeoff": "Hữu ích, và chậm.",
+     "deltas": {
+      "focus": 4,
+      "validation": 2,
+      "wellbeing": 2
+     },
+     "flags": [
+      "upskilled"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "save_hard",
+     "label": "Tiết kiệm mạnh mẽ",
+     "tradeoff": "Một đường băng dài hơn về sau, và một hiện tại yên tĩnh hơn.",
+     "deltas": {
+      "runway": 10,
+      "wellbeing": -2
+     },
+     "flags": [
+      "saved"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "watch_competitor",
+     "label": "Nghiên cứu đối thủ",
+     "tradeoff": "Học được điều gì hiệu quả, với rủi ro sao chép.",
+     "deltas": {
+      "validation": 5,
+      "focus": 1
+     },
+     "flags": [
+      "studied_rival"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "set_date",
+     "label": "Đặt một ngày quyết định sau sáu tháng",
+     "tradeoff": "Cho khoảng chờ đợi một hình hài.",
+     "deltas": {
+      "focus": 4,
+      "flexibility": 3
+     },
+     "flags": [
+      "dated"
+     ],
+     "next": "interviews"
+    }
+   ]
+  },
+  "interviews": {
+   "id": "interviews",
+   "chapter": "Tháng 2 · Khách hàng nói gì",
+   "title": "Khách hàng nói gì",
+   "tags": [
+    "evidence"
+   ],
+   "scene": {
+    "env": "cafe",
+    "time": "day",
+    "props": [
+     "two_people",
+     "chat"
+    ],
+    "caption": "Hai người nói chuyện qua một chiếc bàn nhỏ trong quán cà phê."
+   },
+   "narrative": "Bạn nói chuyện với những người có thể sẽ dùng thứ bạn đang xây. Vài người gật đầu lịch sự và nói nghe hay đấy. Một vài người mô tả vấn đề bằng những từ bạn không ngờ tới. Một người nói thẳng rằng họ đã giải quyết nó bằng một bảng tính. Thật khó để biết nên tin giọng nói nào trong số này, và thật dễ để nghe thấy điều bạn mong đợi.",
+   "prompt": "Bạn làm gì với những gì đã nghe?",
+   "variants": [
+    {
+     "id": "int_a",
+     "if": {
+      "path": "A"
+     },
+     "title": "Khách hàng nói gì, khi không có lương",
+     "narrative": "Bạn nói chuyện với những người có thể sẽ dùng thứ bạn đang xây, trong khi đồng hồ đếm ngược trên khoản tiết kiệm vẫn chạy trong đầu bạn. Vài người gật đầu lịch sự và nói nghe hay đấy. Một người nói thẳng rằng họ đã giải quyết nó bằng một bảng tính. Mỗi cuộc trò chuyện giờ đây dường như nặng ký hơn, và bạn nhận ra mình đang lắng nghe để tìm tin tốt."
+    },
+    {
+     "id": "int_b",
+     "if": {
+      "path": "B"
+     },
+     "title": "Khách hàng nói gì, trong những khung giờ eo hẹp",
+     "narrative": "Bạn chen được vài cuộc trò chuyện quanh công việc chính. Mọi người tử tế và ít thời gian. Một vài người mô tả vấn đề bằng những từ bạn không ngờ tới, và một người nói họ đã dùng bảng tính cho việc đó. Bạn có ít dữ liệu hơn mức mình muốn, và mỗi điểm dữ liệu lại phải gánh rất nhiều giả định."
+    }
+   ],
+   "why": {
+    "text": "Sự quan tâm lịch sự không giống với sẵn lòng trả tiền. Hỏi về hành vi trong quá khứ thường cho nhiều thông tin hơn là hỏi về ý định trong tương lai.",
+    "evidence": [
+     "c2_e2",
+     "c2_e5"
+    ]
+   },
+   "choices": [
+    {
+     "id": "pivot_problem",
+     "label": "Thu hẹp vào vấn đề được mô tả nhiều nhất",
+     "tradeoff": "Rõ ràng hơn, và một ý tưởng nhỏ hơn.",
+     "deltas": {
+      "validation": 8,
+      "focus": 5,
+      "flexibility": -2
+     },
+     "flags": [
+      "narrowed"
+     ],
+     "next": "launch"
+    },
+    {
+     "id": "ask_pay",
+     "label": "Hỏi xem họ có trả tiền không, và trả bao nhiêu",
+     "tradeoff": "Một câu hỏi khó hơn, với một câu trả lời thật hơn.",
+     "deltas": {
+      "validation": 10,
+      "wellbeing": -2
+     },
+     "flags": [
+      "asked_price"
+     ],
+     "next": "launch"
+    },
+    {
+     "id": "keep_vision",
+     "label": "Giữ nguyên tầm nhìn ban đầu",
+     "tradeoff": "Trung thành với ý tưởng của bạn, với nhiều rủi ro hơn.",
+     "deltas": {
+      "validation": -4,
+      "focus": 3,
+      "wellbeing": 2
+     },
+     "next": "launch"
+    },
+    {
+     "id": "more_interviews",
+     "label": "Phỏng vấn thêm mười người",
+     "tradeoff": "Nhiều dữ liệu hơn, và ra mắt muộn hơn.",
+     "deltas": {
+      "validation": 6,
+      "runway": -3
+     },
+     "next": "launch"
+    }
+   ]
+  },
+  "launch": {
+   "id": "launch",
+   "chapter": "Tháng 4 · Ra mắt",
+   "title": "Ra mắt",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "city",
+    "time": "day",
+    "props": [
+     "rocket",
+     "laptop"
+    ],
+    "caption": "Một chiếc laptop hiển thị trang ra mắt đầu tiên, sáng sớm."
+   },
+   "narrative": "Đã đến lúc đặt một thứ gì đó trước mặt mọi người. Bạn có một phiên bản hoạt động được, phần lớn là vậy. Vài người dùng đăng ký trong vòng vài ngày rồi hầu hết trong số họ im lặng. Một bài đánh giá gọi nó là \"đầy hứa hẹn nhưng khó hiểu\". Bạn có thể trau chuốt, quảng cáo hoặc lắng nghe thêm, và bạn không thể làm cả ba.",
+   "prompt": "Tuần ra mắt trông như thế nào?",
+   "why": {
+    "text": "Sự thu hút ban đầu thường nhỏ và nhiễu. Cách bạn đọc những tín hiệu đầu tiên quan trọng hơn con số đầu tiên.",
+    "evidence": [
+     "c2_e5",
+     "c2_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "fix_confusion",
+     "label": "Sửa những gì khiến người dùng khó hiểu",
+     "tradeoff": "Sản phẩm tốt hơn, và không có thêm phạm vi tiếp cận.",
+     "deltas": {
+      "validation": 6,
+      "focus": 4
+     },
+     "flags": [
+      "fixed_ux"
+     ],
+     "next": "cash"
+    },
+    {
+     "id": "spend_ads",
+     "label": "Chi tiền cho quảng cáo",
+     "tradeoff": "Tiếp cận nhanh, và tiền cứ ra đi.",
+     "deltas": {
+      "validation": 3,
+      "runway": -8
+     },
+     "flags": [
+      "spent_ads"
+     ],
+     "next": "cash"
+    },
+    {
+     "id": "call_users",
+     "label": "Gọi cho mọi người dùng đã đăng ký",
+     "tradeoff": "Học sâu, và tốn nhiều thời gian.",
+     "deltas": {
+      "validation": 8,
+      "wellbeing": -3
+     },
+     "flags": [
+      "called_users"
+     ],
+     "next": "cash"
+    },
+    {
+     "id": "hold_launch",
+     "label": "Tạm hoãn ra mắt và tiếp tục cải thiện",
+     "tradeoff": "An toàn hơn, và đồng hồ vẫn chạy.",
+     "deltas": {
+      "focus": 2,
+      "runway": -4,
+      "validation": -1
+     },
+     "next": "cash"
+    }
+   ]
+  },
+  "cash": {
+   "id": "cash",
+   "chapter": "Tháng 7 · Áp lực tiền mặt",
+   "title": "Áp lực tiền mặt",
+   "tags": [
+    "cost",
+    "risk"
+   ],
+   "scene": {
+    "env": "home",
+    "time": "night",
+    "props": [
+     "coins",
+     "laptop"
+    ],
+    "caption": "Hóa đơn và một chiếc máy tính bên cạnh laptop vào ban đêm."
+   },
+   "narrative": "Các tháng trôi qua nhanh hơn công việc. Bạn mở bảng tính và con số ở dưới cùng nhỏ hơn bạn nhớ. Doanh thu, nếu có, rất ít. Bạn bè hỏi mọi việc thế nào, và bạn trả lời bằng điều gì đó lạc quan chỉ đúng một nửa. Quyết định tiếp theo phụ thuộc vào cách bạn đọc những con số của chính mình.",
+   "prompt": "Bạn phản ứng thế nào với những con số?",
+   "variants": [
+    {
+     "id": "cash_a",
+     "if": {
+      "path": "A",
+      "max": {
+       "runway": 40
+      }
+     },
+     "title": "Áp lực tiền mặt, không có lương",
+     "narrative": "Không có lương, bảng tính là thứ đầu tiên bạn mở mỗi sáng. Con số ở dưới cùng nhỏ hơn bạn nhớ. Doanh thu rất ít. Bạn bè hỏi mọi việc thế nào, và bạn trả lời bằng điều gì đó lạc quan chỉ đúng một nửa. Một phần trong bạn đã đang phác thảo một phiên bản của câu chuyện này, trong đó bạn quay lại đi làm."
+    },
+    {
+     "id": "cash_b",
+     "if": {
+      "path": "B"
+     },
+     "title": "Tiền mặt ổn, năng lượng thì không",
+     "narrative": "Lương của bạn trang trải các hóa đơn, nên tiền mặt không phải vấn đề. Năng lượng mới là. Mỗi tối bạn phải chọn giữa nghỉ ngơi và dự án. Một đồng nghiệp hỏi bạn có ổn không. Doanh thu nhỏ, tiến độ có thật nhưng chậm, và bạn bắt đầu tự hỏi liệu con đường bên cạnh có bao giờ đạt được tốc độ mà ý tưởng cần không."
+    }
+   ],
+   "why": {
+    "text": "Nhiều dự án cạn tiền mặt trước khi cạn ý tưởng. Cắt giảm chi phí, gọi vốn hay tìm khách hàng trả tiền là những câu trả lời khác nhau cho cùng một vấn đề.",
+    "evidence": [
+     "c2_e3",
+     "c2_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "cut_costs",
+     "label": "Cắt giảm chi phí và kéo dài thời gian hoạt động",
+     "tradeoff": "Mua thêm thời gian, và làm chậm tăng trưởng.",
+     "deltas": {
+      "runway": 10,
+      "focus": 2,
+      "wellbeing": -2
+     },
+     "flags": [
+      "cut_costs"
+     ],
+     "next": "review"
+    },
+    {
+     "id": "seek_funding",
+     "label": "Tìm nguồn vốn bên ngoài",
+     "tradeoff": "Có thể giúp ích, và mất nhiều tháng mà không có gì bảo đảm.",
+     "deltas": {
+      "runway": 4,
+      "focus": -6,
+      "flexibility": -3
+     },
+     "flags": [
+      "sought_funding"
+     ],
+     "next": "review"
+    },
+    {
+     "id": "freelance",
+     "label": "Nhận việc có lương để tài trợ cho dự án",
+     "tradeoff": "Tiền an toàn hơn, ít thời gian cho dự án hơn.",
+     "deltas": {
+      "runway": 8,
+      "focus": -4,
+      "wellbeing": 1
+     },
+     "flags": [
+      "freelanced"
+     ],
+     "next": "review"
+    },
+    {
+     "id": "push_sales",
+     "label": "Tập trung mạnh hơn vào khách hàng trả tiền",
+     "tradeoff": "Giải quyết nguyên nhân, với kết quả không chắc chắn.",
+     "deltas": {
+      "validation": 7,
+      "wellbeing": -4,
+      "runway": -2
+     },
+     "flags": [
+      "sales_push"
+     ],
+     "next": "review"
+    }
+   ]
+  },
+  "review": {
+   "id": "review",
+   "chapter": "Tháng 10 · Buổi đánh giá chiến lược",
+   "title": "Buổi đánh giá chiến lược",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "street",
+    "time": "dusk",
+    "props": [
+     "map",
+     "person"
+    ],
+    "caption": "Một người dừng lại ở ngã tư lúc hoàng hôn."
+   },
+   "narrative": "Bạn dành một buổi chiều để lùi lại và nhìn toàn cảnh: những gì bạn học được, những gì bạn đã chi, cảm giác của bạn. Có nhiều bằng chứng hơn lúc đầu, và nó chỉ về nhiều hướng. Đây là điểm mà việc giữ nguyên, thay đổi và dừng lại đều là những lựa chọn trung thực.",
+   "prompt": "Bạn quyết định thế nào?",
+   "why": {
+    "text": "Một buổi đánh giá theo lịch khiến việc dừng lại, chuyển hướng và tiếp tục trở thành những lựa chọn ngang nhau thay vì mặc định.",
+    "evidence": [
+     "c2_e4",
+     "c2_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "double_down",
+     "label": "Dồn sức vào những gì hiệu quả",
+     "tradeoff": "Đà tiến, và nhiều rủi ro hơn.",
+     "deltas": {
+      "focus": 4,
+      "validation": 4,
+      "runway": -4,
+      "flexibility": -3
+     },
+     "flags": [
+      "doubled"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "pivot",
+     "label": "Chuyển sang một hướng sử dụng hẹp hơn",
+     "tradeoff": "Dùng những gì bạn đã học, và khởi động lại một phần công việc.",
+     "deltas": {
+      "validation": 3,
+      "focus": 3,
+      "flexibility": 2
+     },
+     "flags": [
+      "pivoted"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "go_part_time",
+     "label": "Quay lại làm bán thời gian và duy trì nó",
+     "tradeoff": "Bền vững, và chậm hơn.",
+     "deltas": {
+      "runway": 8,
+      "wellbeing": 5,
+      "focus": -4
+     },
+     "flags": [
+      "part_time"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "wind_down",
+     "label": "Thu hẹp dần và giữ lại các bài học",
+     "tradeoff": "Một kết thúc gọn gàng, và một ý tưởng còn dang dở.",
+     "deltas": {
+      "wellbeing": 6,
+      "flexibility": 8,
+      "validation": -4
+     },
+     "flags": [
+      "wound_down"
+     ],
+     "next": "@end"
+    }
+   ]
+  },
+  "st_s1": {
+   "id": "st_s1",
+   "stress": true,
+   "chapter": "Kiểm tra sức chịu đựng · Khách hàng chủ chốt rời đi",
+   "title": "Khách hàng chủ chốt rời đi",
+   "tags": [
+    "risk"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "night",
+    "props": [
+     "alert",
+     "letter"
+    ],
+    "caption": "Một email hủy hợp đồng trên màn hình trong căn phòng tối."
+   },
+   "narrative": "Khách hàng đã mang lại phần lớn doanh thu ban đầu cho bạn hủy hợp đồng. Họ lịch sự về việc này và đã tìm được giải pháp khác. Các con số trông tệ hơn hôm qua, và câu chuyện bạn tự kể về dự án bị lung lay. Đây là một sự kiện căng thẳng giả định được thêm vào để kiểm tra kế hoạch của bạn. Nó không nói điều này xảy ra thường xuyên đến mức nào.",
+   "prompt": "Bạn phản ứng thế nào?",
+   "why": {
+    "text": "Phụ thuộc vào một khách hàng là điểm yếu phổ biến thời kỳ đầu. Kiểm tra sức chịu đựng phơi bày điều đó mà không dự đoán nó.",
+    "evidence": [
+     "c2_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "diversify",
+     "label": "Tìm thêm vài khách hàng nhỏ hơn",
+     "tradeoff": "An toàn hơn, và tăng trưởng chậm hơn.",
+     "deltas": {
+      "validation": 4,
+      "focus": -2
+     },
+     "next": "@return"
+    },
+    {
+     "id": "ask_why",
+     "label": "Hỏi khách hàng vì sao họ rời đi",
+     "tradeoff": "Khó nghe, nhưng đáng để biết.",
+     "deltas": {
+      "validation": 6,
+      "wellbeing": -3
+     },
+     "next": "@return"
+    },
+    {
+     "id": "cut_hard",
+     "label": "Cắt giảm chi phí ngay lập tức",
+     "tradeoff": "Sinh tồn trước tiên.",
+     "deltas": {
+      "runway": 8,
+      "focus": -2
+     },
+     "next": "@return"
+    },
+    {
+     "id": "ignore",
+     "label": "Tiếp tục như trước",
+     "tradeoff": "Giữ nhịp độ, và phớt lờ tín hiệu.",
+     "deltas": {
+      "runway": -6,
+      "validation": -4
+     },
+     "next": "@return"
+    }
+   ]
+  }
+ },
+ "stress": [
+  {
+   "event": "st_s1",
+   "before": "review"
+  }
+ ],
+ "endings": [
+  {
+   "id": "grounded",
+   "title": "Một dự án dựa trên bằng chứng",
+   "if": {
+    "min": {
+     "validation": 55
+    },
+    "flag": [
+     "interviewed"
+    ]
+   },
+   "summary": "Bạn lắng nghe trước và xây dựng sau. Dự án nhỏ hơn tầm nhìn và thực tế hơn. Những bằng chứng bạn thu thập được cho bạn chỗ đứng, dù bạn đi hướng nào tiếp theo.",
+   "uncertain": [
+    "Liệu nhu cầu có tăng vượt ra ngoài những người dùng đầu tiên",
+    "Liệu mô hình kinh tế có hiệu quả ở quy mô lớn",
+    "Liệu bạn có muốn điều hành việc này trong nhiều năm"
+   ]
+  },
+  {
+   "id": "fragile",
+   "title": "Đà tiến trên nguồn lực mỏng",
+   "if": {
+    "max": {
+     "runway": 38
+    }
+   },
+   "summary": "Bạn tiến nhanh và khoản đệm mỏng dần. Tiến bộ là thật, và áp lực lên mọi quyết định cũng vậy.",
+   "uncertain": [
+    "Liệu kết quả tiếp theo có đến trước khi tiền cạn",
+    "Bạn sẽ làm gì khi ít áp lực hơn",
+    "Mức độ căng thẳng đang ảnh hưởng đến phán đoán của bạn ra sao"
+   ]
+  },
+  {
+   "id": "waiting",
+   "title": "Một quyết định vẫn đang chờ",
+   "if": {
+    "path": "C",
+    "max": {
+     "validation": 40
+    }
+   },
+   "summary": "Bạn đã giữ an toàn và học được ít hơn về ý tưởng so với mức có thể. Không có gì mất đi, và cũng chưa có gì được biết.",
+   "uncertain": [
+    "Liệu ý tưởng còn đáng để xây dựng",
+    "Điều gì sẽ khởi động một sự bắt đầu thực sự",
+    "Liệu chờ đợi giờ đã thành thói quen"
+   ]
+  },
+  {
+   "id": "sustainable",
+   "title": "Một con đường chậm hơn, bền vững hơn",
+   "if": {
+    "min": {
+     "wellbeing": 58,
+     "runway": 55
+    }
+   },
+   "summary": "Bạn đã bảo vệ năng lượng và thu nhập của mình. Tiến độ chậm hơn và đều hơn, và dự án có thể chịu được một quý tồi tệ.",
+   "uncertain": [
+    "Liệu nhịp độ chậm hơn có đủ nhanh cho ý tưởng này",
+    "Liệu một đối thủ có thể đi trước",
+    "Liệu sau này bạn có muốn cam kết hoàn toàn"
+   ]
+  },
+  {
+   "id": "closed",
+   "title": "Một chương đã khép lại cùng những bài học",
+   "if": {
+    "flag": [
+     "wound_down"
+    ]
+   },
+   "summary": "Bạn đã dừng lại có chủ đích, với cái nhìn rõ hơn về vấn đề và về chính mình. Đó là một kết quả, không chỉ là một kết thúc.",
+   "uncertain": [
+    "Liệu ý tưởng có thành công không",
+    "Cách dùng những gì bạn đã học tiếp theo",
+    "Liệu một lần khởi động lại sau này có hợp lý"
+   ]
+  },
+  {
+   "id": "mixed",
+   "title": "Một bức tranh pha trộn, vẫn còn mở",
+   "if": {},
+   "summary": "Một số tín hiệu mạnh và một số thì không. Những câu hỏi còn lại quan trọng hơn bất kỳ con số đơn lẻ nào.",
+   "uncertain": [
+    "Những giả định nào đã sai",
+    "Điều gì cần kiểm chứng tiếp theo",
+    "Bạn có thể tiếp tục bao lâu"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "c2_e1",
+   "provenance": "illustrative_demo",
+   "source_title": "Ví dụ minh họa tổng hợp: nói trước khi xây",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "Một tổng hợp của một lời khuyên phổ biến: những người sáng lập nói chuyện với khách hàng tiềm năng sớm đã thay đổi sản phẩm nhiều hơn, và sớm hơn.",
+   "insight_type": "opportunity",
+   "claim": "Những cuộc trò chuyện sớm với khách hàng thường thay đổi điều người sáng lập xây dựng.",
+   "context": "Người sáng lập lần đầu.",
+   "limitations": "Chỉ mang tính minh họa. Nó không đo lường tần suất điều này xảy ra.",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "customers"
+   ]
+  },
+  {
+   "id": "c2_e2",
+   "provenance": "illustrative_demo",
+   "source_title": "Ví dụ minh họa tổng hợp: sự quan tâm lịch sự không phải là nhu cầu",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "Một tổng hợp của một lời cảnh báo thường được nhắc lại: những lời khen thân thiện trong phỏng vấn đã không chuyển thành mua hàng.",
+   "insight_type": "risk",
+   "claim": "Sự quan tâm lịch sự trong một cuộc phỏng vấn là một tín hiệu yếu về sẵn lòng chi trả.",
+   "context": "Các cuộc phỏng vấn khám phá khách hàng.",
+   "limitations": "Chỉ mang tính minh họa.",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "validation"
+   ]
+  },
+  {
+   "id": "c2_e3",
+   "provenance": "illustrative_demo",
+   "source_title": "Ví dụ minh họa tổng hợp: dự án phụ đánh đổi tốc độ lấy an toàn",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "Tổng hợp từ nhiều câu chuyện khác nhau: giữ lương giúp giảm căng thẳng, trong khi tiến độ dự án chậm và mệt mỏi.",
+   "insight_type": "contradiction",
+   "claim": "Làm bên cạnh giảm rủi ro tài chính và cũng làm chậm tiến độ. Các câu chuyện không thống nhất về việc điều nào quan trọng hơn.",
+   "context": "Người có việc làm và ý tưởng khởi nghiệp.",
+   "limitations": "Chỉ mang tính minh họa. Hãy kiểm tra hợp đồng của bạn về việc làm ngoài.",
+   "confidence_label": "mixed-evidence",
+   "tags": [
+    "side-project"
+   ]
+  },
+  {
+   "id": "c2_e4",
+   "provenance": "illustrative_demo",
+   "source_title": "Ví dụ minh họa tổng hợp: chờ đợi cần một mốc thời gian",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "Tổng hợp từ các câu chuyện: có người chờ thời điểm thích hợp rồi kéo dài thành nhiều năm, có người đặt ngày xem xét cụ thể và đi đến quyết định.",
+   "insight_type": "open_question",
+   "claim": "Chờ đợi mà không có ngày xem xét có thể biến thành không quyết định.",
+   "context": "Người trì hoãn một dự án khởi nghiệp.",
+   "limitations": "Chỉ mang tính minh họa.",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "waiting"
+   ]
+  },
+  {
+   "id": "c2_e5",
+   "provenance": "illustrative_demo",
+   "source_title": "Ví dụ minh họa tổng hợp: tín hiệu ban đầu còn nhiễu",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "Tổng hợp từ các câu chuyện ra mắt: một vài lượt đăng ký, phần lớn không hoạt động trong vài ngày, và một buổi xem xét ngắn chỉ ra một điểm gây nhầm lẫn cụ thể.",
+   "insight_type": "experience",
+   "claim": "Tín hiệu ban đầu nhỏ và nhiễu, và phản hồi cụ thể thường quan trọng hơn con số.",
+   "context": "Các sản phẩm ra mắt sớm.",
+   "limitations": "Chỉ mang tính minh họa.",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "launch"
+   ]
+  },
+  {
+   "id": "c2_e6",
+   "provenance": "illustrative_demo",
+   "source_title": "Ví dụ minh họa tổng hợp: tiền cạn trước khi hết ý tưởng",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "Tổng hợp từ các câu chuyện phổ biến: dự án thiếu tiền trong khi đội ngũ vẫn còn ý tưởng, và việc cắt giảm chi phí hoặc tìm việc có lương đã mua thêm thời gian.",
+   "insight_type": "challenge",
+   "claim": "Các dự án khởi nghiệp thường gặp áp lực tiền mặt trước khi ý tưởng được chứng minh, nên lựa chọn về thời gian duy trì rất quan trọng.",
+   "context": "Các dự án khởi nghiệp giai đoạn đầu.",
+   "limitations": "Chỉ mang tính minh họa. Không nêu con số nào.",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "cash",
+    "runway"
+   ]
+  }
+ ],
+ "queries": [
+  "辞职创业 真实经历 后悔",
+  "副业 还是 全职创业 经验",
+  "第一次创业 现金流 教训"
+ ]
+}

@@ -52,7 +52,7 @@ function whatIf() {
     async loadRecorded() {
       this.error = null;
       try {
-        const r = await fetch(`/static/recorded/${this.lang}.json`);
+        const r = await fetch(`${window.WHATIF_STATIC || "/static/"}recorded/${this.lang}.json`);
         if (!r.ok) throw new Error("missing");
         const s = await r.json();
         ["question", "category", "decision", "answers", "evidence", "scenarios", "evaluation", "sims", "activeId", "blueprint"]
@@ -81,7 +81,7 @@ function whatIf() {
     async api(path, body) {
       let r;
       try {
-        r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" },
+        r = await fetch((window.WHATIF_API || "") + path, { method: "POST", headers: { "Content-Type": "application/json" },
                                 body: JSON.stringify({ ...body, lang: this.lang }) });
       } catch (e) { throw { code: "network" }; }
       let j = null; try { j = await r.json(); } catch (e) {}
