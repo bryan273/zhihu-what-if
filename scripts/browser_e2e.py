@@ -18,7 +18,7 @@ with sync_playwright() as p:
     pg.on("requestfailed", lambda r: problems.append(f"requestfailed: {r.url}"))
 
     def shot(name):
-        pg.wait_for_timeout(400)
+        pg.wait_for_timeout(1600)
         pg.screenshot(path=str(OUT / f"{name}.png"), full_page=True)
 
     pg.goto(f"{BASE}/?lang={LANG}")

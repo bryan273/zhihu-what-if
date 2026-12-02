@@ -49,9 +49,10 @@ class DecisionProfile(_M):
     uncertainties: list[str] = Field(default_factory=list)
     dimensions: list[str] = Field(default_factory=list)
     topic_hint: str = ""
+    search_queries: list[str] = Field(default_factory=list)
     questions: list[Question] = Field(default_factory=list)
 
-    @field_validator("uncertainties", "dimensions", mode="before")
+    @field_validator("uncertainties", "dimensions", "search_queries", mode="before")
     @classmethod
     def _l(cls, v):
         return [str(x) for x in _as_list(v)]
@@ -69,6 +70,9 @@ class EvidenceItem(_M):
     stance: Literal["positive", "negative", "mixed"] = "mixed"
     claims: list[str] = Field(default_factory=list)
     retrieved_at: str = ""
+    author: Optional[str] = None
+    votes: Optional[int] = None
+    authority: Optional[str] = None
 
     @field_validator("claims", mode="before")
     @classmethod

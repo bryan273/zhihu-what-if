@@ -234,3 +234,58 @@ def test_demo_provider_serves_translations():
         assert tr.keys() == en.keys() and len(tr) == 10
         assert all(tr[k].title != en[k].title and len(tr[k].claims) == len(en[k].claims) for k in en)
     assert p.search("nonexistent", "en") == []
+
+
+class _Resp:
+    def __init__(self, status, body):
+        self.status_code, self._b = status, body
+
+    def json(self):
+        return self._b
+
+
+class _Http:
+    def __init__(self, status=200, body=None):
+        self.calls, self.status = [], status
+        self.body = body if body is not None else {"Code": 0, "Data": {"Items": [
+            {"ContentID": "1", "Title": "t1", "ContentText": "answer one", "Url": "https://www.zhihu.com/answer/1?utm_source=x",
+             "VoteUpCount": 5, "AuthorName": "a", "AuthorityLevel": "2"},
+            {"ContentID": "2", "Title": "t2", "ContentText": "answer two", "Url": "https://zhuanlan.zhihu.com/p/2?utm_source=x",
+             "VoteUpCount": 50, "AuthorName": "b"},
+            {"ContentID": "", "Title": "bad", "ContentText": "no id"}]}}
+
+    def get(self, url, params=None, headers=None, timeout=None):
+        self.calls.append((url, params, headers))
+        return _Resp(self.status, self.body)
+
+
+def test_zhihu_provider_maps_caches_and_cleans():
+    from whatif.providers import ZhihuProvider
+    h = _Http()
+    p = ZhihuProvider("SECRET", http=h)
+    items = p.search("x", "en", ["q1", "q2"])
+    assert [i.source_id for i in items] == ["zh_2", "zh_1"]          # de-duplicated, most upvoted first
+    assert items[0].url == "https://zhuanlan.zhihu.com/p/2" and items[0].is_demo is False and items[0].platform == "zhihu"
+    assert h.calls[0][2]["Authorization"] == "Bearer SECRET" and "X-Request-Timestamp" in h.calls[0][2]
+    n = len(h.calls)
+    p.search("x", "en", ["q1"])
+    assert len(h.calls) == n                                          # served from cache
+
+
+def test_zhihu_provider_errors_are_provider_errors():
+    from whatif.providers import ProviderError, ZhihuProvider
+    for h in (_Http(status=500), _Http(body={"Code": 30001, "Message": "rate"})):
+        with pytest.raises(ProviderError):
+            ZhihuProvider("S", http=h).search("x", "en", ["q"])
+    with pytest.raises(ProviderError):
+        ZhihuProvider("S", daily_budget=0, http=_Http()).search("x", "en", ["q"])
+
+
+def test_research_falls_back_to_labelled_demo_when_zhihu_fails(fake, client, monkeypatch):
+    from whatif import providers
+    monkeypatch.setattr(providers, "_ZH", providers.ZhihuProvider("S", http=_Http(status=503)))
+    monkeypatch.setenv("ZHIHU_ACCESS_SECRET", "S")
+    d = post(client, "/api/analyze", {"question": "q"})["decision"]
+    d["topic_hint"] = "stay_in_china"
+    ev = post(client, "/api/research", {"decision": d, "answers": {}})["evidence"]
+    assert ev["is_demo_data"] is True and ev["note"] == "ZHIHU_UNAVAILABLE" and ev["items"]

@@ -7,13 +7,16 @@ so a model cannot cite a source that is not in the evidence pack.
 from __future__ import annotations
 
 import json
+import logging
 import uuid
 from typing import Any, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
 from . import llm
-from .providers import DemoProvider, get_provider
+
+log = logging.getLogger(__name__)
+from .providers import DemoProvider, ProviderError, get_provider
 from .schemas import (
     Blueprint, BlueprintResult, Choice, Consequence, DecisionProfile, EvidencePack, Evaluation,
     HistoryEntry, Scenario, ScenarioSet, SimEvent, SimState, SimStep,
@@ -97,12 +100,14 @@ Return JSON:
  "uncertainties": ["main unknowns"],
  "dimensions": ["what matters when comparing, 4-6 items, e.g. financial stability"],
  "topic_hint": "one key from the list or other",
+ "search_queries": ["2-3 short Chinese search queries (4-12 characters each) that would find relevant Zhihu answers and articles for this decision"],
  "questions": [{{"id":"q1","question":"...","type":"choice"|"text","options":["..."]}}]   // 3-5 questions, 'options' only for type choice
 }}"""
     prof = ask(DecisionProfile, system, user, max_tokens=1800, temperature=0.4)
     if topics and prof.topic_hint not in topics:
         prof.topic_hint = "other"
     prof.questions = prof.questions[:5]
+    prof.search_queries = [q.strip() for q in prof.search_queries if q and q.strip()][:3]
     for n, q in enumerate(prof.questions, 1):
         q.id = f"q{n}"
         if q.type == "choice" and len(q.options) < 2:
@@ -126,18 +131,21 @@ class _ResearchOut(BaseModel):
 
 def research(profile: DecisionProfile, answers: dict[str, str], lang: str, provider=None) -> EvidencePack:
     provider = provider or get_provider()
+    fallback = ""
     try:
-        items = provider.search(profile.topic_hint, lang)
+        queries = profile.search_queries or [profile.decision_statement]
+        items = provider.search(profile.topic_hint, lang, queries)
         is_demo = provider.is_demo
-    except NotImplementedError:
+    except (NotImplementedError, ProviderError) as e:
+        log.warning("evidence provider %s failed (%s), using the labelled demo dataset", provider.name, e)
         demo = DemoProvider()
-        items, is_demo = demo.search(profile.topic_hint, lang), True
+        items, is_demo, fallback = demo.search(profile.topic_hint, lang), True, "ZHIHU_UNAVAILABLE"
 
     if not items:
         return EvidencePack(
             topic=profile.topic_hint, items=[], is_demo_data=is_demo,
             gaps=["No evidence is available for this topic in the current knowledge source."],
-            note="NO_EVIDENCE")
+            note="NO_EVIDENCE" if not fallback else fallback)
 
     system = f"""You are the Knowledge Researcher. You structure retrieved community knowledge into an evidence pack for a decision.
 {GUARDRAILS}
@@ -177,7 +185,7 @@ Return JSON:
         "key_risks": out.key_risks, "key_opportunities": out.key_opportunities,
         "contradictions": out.contradictions, "gaps": out.gaps,
         "is_demo_data": is_demo,
-        "note": "DEMO_DATA" if is_demo else "",
+        "note": fallback or ("DEMO_DATA" if is_demo else ""),
     })
     return pack
 

@@ -35,7 +35,7 @@ python scripts/browser_e2e.py http://127.0.0.1:5055 en   # Playwright, real LLM
 | LLM_PROVIDER_ORDER | e.g. `rkapi,deepseek` |
 | LLM_CONNECT_TIMEOUT / LLM_IDLE_TIMEOUT / LLM_TOTAL_TIMEOUT | 10 / 25 / 120 s |
 | RATE_PER_IP_HOURLY, RATE_GLOBAL_DAILY | abuse limits, default 80 and 4000 |
-| ZHIHU_API_BASE, ZHIHU_API_TOKEN | reserved for an authorised Zhihu source (not implemented) |
+| ZHIHU_ACCESS_SECRET | Zhihu open platform Access Secret; enables real Zhihu search (zhihu_search). Optional ZHIHU_DAILY_BUDGET (default 3000) |
 
 ## Deploy
 

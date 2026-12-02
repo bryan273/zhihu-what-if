@@ -12,10 +12,9 @@
 <script defer src="/static/vendor/alpine.min.js"></script>
 </head>
 <body x-data="whatIf()" x-init="init()" x-cloak>
-<div class="bg-glow" aria-hidden="true"></div>
 
 <header class="top">
-  <button class="brand" @click="reset()" :title="t('new_decision')"><span class="logo">?</span><span x-text="t('brand')"></span></button>
+  <button class="brand" @click="reset()" :title="t('new_decision')"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h7c4 0 5-9 9-9h6M12 16c4 0 5 0 9 0h6M12 16c4 0 5 9 9 9h6" fill="none" stroke="#1b6fe0" stroke-width="2.4" stroke-linecap="round"/><path d="M12 16c4 0 5 0 9 0h6" stroke="#b86d00" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 16c4 0 5 9 9 9h6" stroke="#1a8a5f" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="5" cy="16" r="3.4" fill="#15202b"/></svg><span x-text="t('brand')"></span></button>
   <nav class="steps" aria-label="progress">
     <template x-for="(label, i) in t('steps')" :key="i">
       <button class="step" :class="{active: step === i+1, done: maxStep() > i && step !== i+1, locked: i+1 > maxStep()}"
@@ -31,7 +30,7 @@
   </div>
 </header>
 
-<main :class="{'wide-main': step === 5}">
+<main :class="{'wide-main': step === 4 || step === 5}">
   <!-- resume banner -->
   <div class="banner info" x-show="resumable && step === 1">
     <span x-text="t('resume_title')"></span>
@@ -60,9 +59,20 @@
   <!-- ===== 1. Decision ===== -->
   <section x-show="step === 1" class="screen" id="s1">
     <div class="hero">
-      <h1 x-text="t('hero_title')"></h1>
-      <p class="lead" x-text="t('hero_sub')"></p>
-      <p class="tag" x-text="t('tagline')"></p>
+      <div>
+        <h1 x-text="t('hero_title')"></h1>
+        <p class="lead" x-text="t('hero_sub')"></p>
+        <p class="tag" x-text="t('tagline')"></p>
+      </div>
+      <svg class="routemap" viewBox="0 0 250 190" aria-hidden="true">
+        <path class="ln" pathLength="1" d="M26 95H76C104 95 108 28 150 28H206" stroke="#1b6fe0"/>
+        <path class="ln l2" pathLength="1" d="M26 95H206" stroke="#b86d00"/>
+        <path class="ln l3" pathLength="1" d="M26 95H76C104 95 108 162 150 162H206" stroke="#1a8a5f"/>
+        <circle cx="26" cy="95" r="14" fill="#15202b"/><text x="26" y="95">?</text>
+        <circle cx="222" cy="28" r="14" fill="#1b6fe0"/><text x="222" y="28">A</text>
+        <circle cx="222" cy="95" r="14" fill="#b86d00"/><text x="222" y="95">B</text>
+        <circle cx="222" cy="162" r="14" fill="#1a8a5f"/><text x="222" y="162">C</text>
+      </svg>
     </div>
 
     <div class="card input-card">
@@ -137,6 +147,8 @@
     <template x-if="evidence">
       <div>
         <div class="banner warn" x-show="evidence.is_demo_data"><b x-text="t('demo_badge')"></b>&nbsp;<span x-text="t('demo_note')"></span></div>
+        <div class="banner err" x-show="evidence.note === 'ZHIHU_UNAVAILABLE'" x-text="t('zhihu_down')"></div>
+        <div class="banner info" x-show="!evidence.is_demo_data && evidence.items.length" x-text="t('zhihu_live')"></div>
         <div class="banner info" x-show="!evidence.items.length" x-text="t('no_evidence')"></div>
 
         <div class="grid2" x-show="evidence.perspectives.length">
@@ -163,7 +175,11 @@
               <div class="row"><span class="ref" x-text="s.source_id"></span><span class="pill warn" x-show="s.is_demo" x-text="t('demo_badge')"></span>
                 <span class="pill" :class="stanceClass(s.stance)" x-text="t(s.stance)"></span></div>
               <b x-text="s.title"></b><p class="muted" x-text="s.summary"></p>
-              <a x-show="s.url" :href="s.url" target="_blank" rel="noopener noreferrer">link</a>
+              <div class="meta" x-show="s.author || s.votes || s.url">
+                <span x-show="s.author" x-text="s.author"></span>
+                <span x-show="s.votes" x-text="'+' + s.votes"></span>
+                <a x-show="s.url" :href="s.url" target="_blank" rel="noopener noreferrer" x-text="t('open_source')"></a>
+              </div>
             </div>
           </template>
         </div>
