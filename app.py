@@ -138,7 +138,7 @@ def index():
 @app.get("/api/health")
 def health():
     p = get_provider()
-    return jsonify({"ok": True, "llm_configured": bool(os.environ.get("RKAPI_KEY")),
+    return jsonify({"ok": True, "llm_configured": bool(llm.providers()),
                     "provider": p.name, "demo_data": p.is_demo})
 
 
