@@ -34,6 +34,7 @@ GUARDRAILS = """Rules you must follow:
 - Do not give numeric success scores or probabilities.
 - For immigration, legal, financial or medical points, say that the user must verify with an official source.
 - Be concrete and specific to this person's situation. Avoid generic advice.
+- Never invent new facts about the person (jobs, offers, family events, records, savings) that were not given in their answers or in the world state. If the story needs an unknown, put it in the assumptions list and phrase the event as a possibility ("if ...").
 - Be concise: keep every string under about 35 words and lists short, so the JSON stays complete.
 """
 

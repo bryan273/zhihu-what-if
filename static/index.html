@@ -309,7 +309,7 @@
           <div class="mini" x-text="t('open_risks')"></div>
           <ul><template x-for="(x,i) in sim.state.open_risks" :key="i"><li x-text="x"></li></template></ul>
           <div class="mini" x-text="t('your_profile')"></div>
-          <ul><template x-for="(v, k) in answers" :key="k"><li x-show="v" x-text="v"></li></template></ul>
+          <ul class="situ"><template x-for="q in (decision ? decision.questions : [])" :key="q.id"><li x-show="answers[q.id]"><span class="muted" x-text="q.question"></span><br><b x-text="answers[q.id]"></b></li></template></ul>
         </aside>
       </div>
     </template>
