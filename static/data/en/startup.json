@@ -1,0 +1,1191 @@
+{
+ "id": "startup",
+ "order": 2,
+ "category": "Business",
+ "minutes": 7,
+ "cover": {
+  "env": "office",
+  "time": "night",
+  "props": [
+   "laptop",
+   "chart"
+  ]
+ },
+ "title": "Start my own venture, or keep my job?",
+ "question": "I have an idea I believe in. Should I quit and build it full time, start on the side, or stay employed and wait?",
+ "blurb": "A first venture: how long your runway lasts, what customers actually say, and what you protect.",
+ "profile": [
+  {
+   "id": "stage",
+   "label": "Where the idea is today",
+   "type": "select",
+   "options": [
+    [
+     "idea",
+     "Just an idea"
+    ],
+    [
+     "prototype",
+     "A rough prototype"
+    ],
+    [
+     "users",
+     "A few early users"
+    ]
+   ],
+   "default": "idea",
+   "why": "Decides how much evidence you already have."
+  },
+  {
+   "id": "experience",
+   "label": "Experience building or selling",
+   "type": "select",
+   "options": [
+    [
+     "none",
+     "None yet"
+    ],
+    [
+     "some",
+     "Some"
+    ],
+    [
+     "lots",
+     "A lot"
+    ]
+   ],
+   "default": "some",
+   "why": "Changes how fast the early steps go."
+  },
+  {
+   "id": "risk",
+   "label": "Risk tolerance",
+   "type": "select",
+   "options": [
+    [
+     "low",
+     "Low"
+    ],
+    [
+     "medium",
+     "Medium"
+    ],
+    [
+     "high",
+     "High"
+    ]
+   ],
+   "default": "medium",
+   "why": "Shapes how you feel about uncertain choices."
+  },
+  {
+   "id": "savings",
+   "label": "Savings cushion",
+   "type": "select",
+   "options": [
+    [
+     "private",
+     "Prefer not to say"
+    ],
+    [
+     "low",
+     "Thin (under 3 months)"
+    ],
+    [
+     "medium",
+     "Moderate (3 to 9 months)"
+    ],
+    [
+     "high",
+     "Comfortable (9+ months)"
+    ]
+   ],
+   "default": "private",
+   "optional": true,
+   "why": "Optional. Sets how soon cash pressure bites. Stored only in this browser."
+  },
+  {
+   "id": "priorities",
+   "label": "What matters most (pick up to three)",
+   "type": "multi",
+   "options": [
+    [
+     "income",
+     "Income"
+    ],
+    [
+     "autonomy",
+     "Autonomy"
+    ],
+    [
+     "impact",
+     "Impact"
+    ],
+    [
+     "stability",
+     "Stability"
+    ],
+    [
+     "learning",
+     "Learning"
+    ],
+    [
+     "family",
+     "Family time"
+    ]
+   ],
+   "default": [
+    "autonomy",
+    "stability"
+   ],
+   "max": 3,
+   "why": "Used in the blueprint to describe your trade-offs."
+  },
+  {
+   "id": "constraints",
+   "label": "Constraints (optional)",
+   "type": "multi",
+   "options": [
+    [
+     "dependents",
+     "People depend on my income"
+    ],
+    [
+     "cofounder",
+     "I have a co-founder"
+    ],
+    [
+     "time_limit",
+     "I can only try for a limited time"
+    ]
+   ],
+   "default": [],
+   "optional": true,
+   "why": "Optional. Adds relevant scenes."
+  }
+ ],
+ "indicators": [
+  {
+   "id": "runway",
+   "label": "Runway",
+   "hint": "How long your resources last in this scenario. Not a financial forecast.",
+   "start": 50
+  },
+  {
+   "id": "validation",
+   "label": "Validation",
+   "hint": "How much real evidence customers want this. Not a probability of success.",
+   "start": 30
+  },
+  {
+   "id": "focus",
+   "label": "Focus",
+   "hint": "How concentrated your effort is on what matters. Not a productivity score.",
+   "start": 50
+  },
+  {
+   "id": "wellbeing",
+   "label": "Wellbeing",
+   "hint": "Energy and sustainability in this scenario. Not a health assessment.",
+   "start": 55
+  },
+  {
+   "id": "flexibility",
+   "label": "Flexibility",
+   "hint": "How many viable options remain open. Not an objective freedom score.",
+   "start": 50
+  }
+ ],
+ "paths": [
+  {
+   "id": "A",
+   "title": "Quit and build full time",
+   "summary": "Leave your job and commit all your time to the venture.",
+   "scene": {
+    "env": "office",
+    "time": "dawn",
+    "props": [
+     "laptop",
+     "door"
+    ]
+   },
+   "best": [
+    "Maximum speed and focus",
+    "Fast learning from customers",
+    "Clear commitment to partners"
+   ],
+   "costs": [
+    "Income stops",
+    "Pressure to show results quickly",
+    "Fewer fallback options"
+   ],
+   "assumptions": [
+    "Your runway lasts as long as you think",
+    "Customers exist for the problem you chose",
+    "You can stay motivated without a salary"
+   ],
+   "start_event": "leap_a",
+   "start": {
+    "runway": 42,
+    "validation": 30,
+    "focus": 70,
+    "wellbeing": 50,
+    "flexibility": 36
+   }
+  },
+  {
+   "id": "B",
+   "title": "Build on the side first",
+   "summary": "Keep your job and test the idea in evenings and weekends.",
+   "scene": {
+    "env": "home",
+    "time": "night",
+    "props": [
+     "laptop",
+     "clock"
+    ]
+   },
+   "best": [
+    "Income continues",
+    "Evidence before the leap",
+    "Lower personal risk"
+   ],
+   "costs": [
+    "Slow progress",
+    "Tiredness",
+    "Split attention"
+   ],
+   "assumptions": [
+    "Your employer allows side work",
+    "You have energy after work",
+    "Customers can be reached outside office hours"
+   ],
+   "start_event": "leap_b",
+   "start": {
+    "runway": 62,
+    "validation": 30,
+    "focus": 40,
+    "wellbeing": 48,
+    "flexibility": 62
+   }
+  },
+  {
+   "id": "C",
+   "title": "Stay employed and wait",
+   "summary": "Keep the job, learn, and wait for a better moment.",
+   "scene": {
+    "env": "city",
+    "time": "day",
+    "props": [
+     "chart",
+     "calendar"
+    ]
+   },
+   "best": [
+    "Stability",
+    "Time to save and learn",
+    "No pressure to decide"
+   ],
+   "costs": [
+    "The idea may go cold",
+    "Someone else may build it",
+    "Waiting can become a habit"
+   ],
+   "assumptions": [
+    "A better moment will actually come",
+    "Your job keeps teaching you something",
+    "The problem does not disappear"
+   ],
+   "start_event": "leap_c",
+   "start": {
+    "runway": 66,
+    "validation": 28,
+    "focus": 50,
+    "wellbeing": 62,
+    "flexibility": 58
+   }
+  }
+ ],
+ "events": {
+  "leap_a": {
+   "id": "leap_a",
+   "chapter": "Month 0 · The leap",
+   "title": "The leap",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "dawn",
+    "props": [
+     "door",
+     "box"
+    ],
+    "caption": "A box of belongings by an office door in early light."
+   },
+   "narrative": "You hand in your notice. The last week is a strange mix of handovers and goodbyes, and everyone asks the same question: \"What are you going to do?\" You have an idea, some savings and a long list of assumptions. The first morning without a commute is quiet in a way you had not rehearsed.",
+   "prompt": "How do you spend the first weeks?",
+   "why": {
+    "text": "Early weeks set the pattern. Talking to potential customers before building is a common piece of advice, and also one that is easy to postpone.",
+    "evidence": [
+     "c2_e1",
+     "c2_e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "talk_customers",
+     "label": "Interview potential customers first",
+     "tradeoff": "Learns fast, and feels slow.",
+     "deltas": {
+      "validation": 12,
+      "focus": 3
+     },
+     "flags": [
+      "interviewed"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "build_prototype",
+     "label": "Build a prototype first",
+     "tradeoff": "Something to show, and a risk of building the wrong thing.",
+     "deltas": {
+      "validation": 4,
+      "focus": 6,
+      "runway": -3
+     },
+     "flags": [
+      "built_first"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "find_cofounder",
+     "label": "Look for a co-founder",
+     "tradeoff": "Shared load, and a hard search.",
+     "deltas": {
+      "wellbeing": 4,
+      "focus": -3,
+      "flexibility": 3
+     },
+     "flags": [
+      "cofounder_search"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "plan_money",
+     "label": "Write a budget and funding plan",
+     "tradeoff": "Clarity, and no customer contact yet.",
+     "deltas": {
+      "runway": 8,
+      "validation": -2
+     },
+     "flags": [
+      "budgeted"
+     ],
+     "next": "interviews"
+    }
+   ]
+  },
+  "leap_b": {
+   "id": "leap_b",
+   "chapter": "Month 0 · Evenings and weekends",
+   "title": "Evenings and weekends",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "home",
+    "time": "night",
+    "props": [
+     "laptop",
+     "clock"
+    ],
+    "caption": "A desk lamp and a laptop at eleven at night."
+   },
+   "narrative": "You keep your job and carve out time: two evenings a week and one weekend morning. The idea moves in small steps. Colleagues notice that you are tired. Your employment contract has a clause about outside work that you have not fully read, and a small voice says it is time you did.",
+   "prompt": "How do you start?",
+   "why": {
+    "text": "Side projects can reduce financial risk, and they also split attention. Checking your contract early avoids a problem later.",
+    "evidence": [
+     "c2_e3",
+     "c2_e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "read_contract",
+     "label": "Read your contract and ask HR",
+     "tradeoff": "Safer, and it may raise questions.",
+     "deltas": {
+      "flexibility": 4,
+      "wellbeing": 2
+     },
+     "flags": [
+      "contract_checked"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "talk_customers_b",
+     "label": "Interview customers on weekends",
+     "tradeoff": "Real evidence, small slots of time.",
+     "deltas": {
+      "validation": 10,
+      "wellbeing": -3
+     },
+     "flags": [
+      "interviewed"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "tiny_test",
+     "label": "Run a tiny landing-page test",
+     "tradeoff": "Cheap, and a thin signal.",
+     "deltas": {
+      "validation": 6,
+      "runway": -1
+     },
+     "flags": [
+      "landing_test"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "tell_nobody",
+     "label": "Work quietly and tell nobody",
+     "tradeoff": "Low friction, and no outside feedback.",
+     "deltas": {
+      "focus": 3,
+      "validation": -2,
+      "wellbeing": -2
+     },
+     "next": "interviews"
+    }
+   ]
+  },
+  "leap_c": {
+   "id": "leap_c",
+   "chapter": "Month 0 · The waiting room",
+   "title": "The waiting room",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "city",
+    "time": "day",
+    "props": [
+     "calendar",
+     "chart"
+    ],
+    "caption": "A calendar with a reminder labelled 'revisit the idea'."
+   },
+   "narrative": "You decide to wait. Your job is decent, your savings grow a little each month and your idea sits in a notes file. Every few weeks you reread it and think of a new angle. You also notice that a competitor has launched something related, and that you are not sure what to do with that news.",
+   "prompt": "How do you use the waiting time?",
+   "why": {
+    "text": "Waiting can be a strategy when it has a purpose and a date. Without those it can become a way of not deciding.",
+    "evidence": [
+     "c2_e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "learn_skills",
+     "label": "Learn the skills the venture needs",
+     "tradeoff": "Useful, and slow.",
+     "deltas": {
+      "focus": 4,
+      "validation": 2,
+      "wellbeing": 2
+     },
+     "flags": [
+      "upskilled"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "save_hard",
+     "label": "Save aggressively",
+     "tradeoff": "A longer runway later, and a quieter present.",
+     "deltas": {
+      "runway": 10,
+      "wellbeing": -2
+     },
+     "flags": [
+      "saved"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "watch_competitor",
+     "label": "Study the competitor",
+     "tradeoff": "Learns what works, with a risk of copying.",
+     "deltas": {
+      "validation": 5,
+      "focus": 1
+     },
+     "flags": [
+      "studied_rival"
+     ],
+     "next": "interviews"
+    },
+    {
+     "id": "set_date",
+     "label": "Set a decision date six months out",
+     "tradeoff": "Gives the wait a shape.",
+     "deltas": {
+      "focus": 4,
+      "flexibility": 3
+     },
+     "flags": [
+      "dated"
+     ],
+     "next": "interviews"
+    }
+   ]
+  },
+  "interviews": {
+   "id": "interviews",
+   "chapter": "Month 2 · What customers say",
+   "title": "What customers say",
+   "tags": [
+    "evidence"
+   ],
+   "scene": {
+    "env": "cafe",
+    "time": "day",
+    "props": [
+     "two_people",
+     "chat"
+    ],
+    "caption": "Two people talking across a small cafe table."
+   },
+   "narrative": "You talk to people who might use what you are building. Some nod politely and say it sounds great. A few describe the problem in words you had not expected. One says plainly that they already solved it with a spreadsheet. It is difficult to tell which of these voices to trust, and easy to hear what you hoped for.",
+   "prompt": "What do you do with what you heard?",
+   "variants": [
+    {
+     "id": "int_a",
+     "if": {
+      "path": "A"
+     },
+     "title": "What customers say, with no salary",
+     "narrative": "You talk to people who might use what you are building, while the clock on your savings is running in the back of your head. Some nod politely and say it sounds great. One says plainly that they already solved it with a spreadsheet. Every conversation now feels like it carries more weight, and you notice you are listening for good news."
+    },
+    {
+     "id": "int_b",
+     "if": {
+      "path": "B"
+     },
+     "title": "What customers say, in thin slots",
+     "narrative": "You fit a handful of conversations around your day job. People are kind and short on time. A few describe the problem in words you had not expected, and one says they already use a spreadsheet for it. You have fewer data points than you would like, and each one is stretched across a lot of assumptions."
+    }
+   ],
+   "why": {
+    "text": "Polite interest is not the same as willingness to pay. Asking about past behaviour is usually more informative than asking about future intent.",
+    "evidence": [
+     "c2_e2",
+     "c2_e5"
+    ]
+   },
+   "choices": [
+    {
+     "id": "pivot_problem",
+     "label": "Narrow to the problem people describe most",
+     "tradeoff": "Clearer, and a smaller idea.",
+     "deltas": {
+      "validation": 8,
+      "focus": 5,
+      "flexibility": -2
+     },
+     "flags": [
+      "narrowed"
+     ],
+     "next": "launch"
+    },
+    {
+     "id": "ask_pay",
+     "label": "Ask whether they would pay, and how much",
+     "tradeoff": "A harder question, with a truer answer.",
+     "deltas": {
+      "validation": 10,
+      "wellbeing": -2
+     },
+     "flags": [
+      "asked_price"
+     ],
+     "next": "launch"
+    },
+    {
+     "id": "keep_vision",
+     "label": "Keep your original vision",
+     "tradeoff": "Stays true to your idea, with more risk.",
+     "deltas": {
+      "validation": -4,
+      "focus": 3,
+      "wellbeing": 2
+     },
+     "next": "launch"
+    },
+    {
+     "id": "more_interviews",
+     "label": "Do ten more interviews",
+     "tradeoff": "More data, and later launch.",
+     "deltas": {
+      "validation": 6,
+      "runway": -3
+     },
+     "next": "launch"
+    }
+   ]
+  },
+  "launch": {
+   "id": "launch",
+   "chapter": "Month 4 · The launch",
+   "title": "The launch",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "city",
+    "time": "day",
+    "props": [
+     "rocket",
+     "laptop"
+    ],
+    "caption": "A laptop showing a first launch page, early morning."
+   },
+   "narrative": "It is time to put something in front of people. You have a version that works, mostly. A few users sign up within days and then most of them go quiet. A review calls it \"promising but confusing\". You can polish, advertise or listen more, and you cannot do all three.",
+   "prompt": "What does launch week look like?",
+   "why": {
+    "text": "Early traction is often small and noisy. How you read the first signals matters more than the first number.",
+    "evidence": [
+     "c2_e5",
+     "c2_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "fix_confusion",
+     "label": "Fix what confused users",
+     "tradeoff": "Better product, and no new reach.",
+     "deltas": {
+      "validation": 6,
+      "focus": 4
+     },
+     "flags": [
+      "fixed_ux"
+     ],
+     "next": "cash"
+    },
+    {
+     "id": "spend_ads",
+     "label": "Spend on ads",
+     "tradeoff": "Fast reach, and cash goes out.",
+     "deltas": {
+      "validation": 3,
+      "runway": -8
+     },
+     "flags": [
+      "spent_ads"
+     ],
+     "next": "cash"
+    },
+    {
+     "id": "call_users",
+     "label": "Call every user who signed up",
+     "tradeoff": "Deep learning, and time-intensive.",
+     "deltas": {
+      "validation": 8,
+      "wellbeing": -3
+     },
+     "flags": [
+      "called_users"
+     ],
+     "next": "cash"
+    },
+    {
+     "id": "hold_launch",
+     "label": "Hold the launch and keep improving",
+     "tradeoff": "Safer, and the clock keeps running.",
+     "deltas": {
+      "focus": 2,
+      "runway": -4,
+      "validation": -1
+     },
+     "next": "cash"
+    }
+   ]
+  },
+  "cash": {
+   "id": "cash",
+   "chapter": "Month 7 · Cash pressure",
+   "title": "Cash pressure",
+   "tags": [
+    "cost",
+    "risk"
+   ],
+   "scene": {
+    "env": "home",
+    "time": "night",
+    "props": [
+     "coins",
+     "laptop"
+    ],
+    "caption": "Receipts and a calculator beside a laptop at night."
+   },
+   "narrative": "Months go by faster than the work does. You open the spreadsheet and the number at the bottom is smaller than you remember. Revenue, if any, is tiny. Friends ask how it is going, and you answer with something optimistic that is only half true. The next decision depends on how you read your own numbers.",
+   "prompt": "How do you respond to the numbers?",
+   "variants": [
+    {
+     "id": "cash_a",
+     "if": {
+      "path": "A",
+      "max": {
+       "runway": 40
+      }
+     },
+     "title": "Cash pressure, no salary",
+     "narrative": "Without a salary, the spreadsheet is the first thing you open each morning. The number at the bottom is smaller than you remember. Revenue is tiny. Friends ask how it is going, and you answer with something optimistic that is only half true. A part of you is already drafting a version of this story in which you go back to work."
+    },
+    {
+     "id": "cash_b",
+     "if": {
+      "path": "B"
+     },
+     "title": "Cash is fine, energy is not",
+     "narrative": "Your salary covers the bills, so cash is not the problem. Energy is. Every evening you have to choose between rest and the venture. A colleague asks whether you are okay. Revenue is small, progress is real but slow, and you start asking whether the side route can ever reach the speed the idea needs."
+    }
+   ],
+   "why": {
+    "text": "Many ventures run short of cash before they run out of ideas. Cutting costs, raising money or finding paying customers are different answers to the same problem.",
+    "evidence": [
+     "c2_e3",
+     "c2_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "cut_costs",
+     "label": "Cut costs and extend runway",
+     "tradeoff": "Buys time, and slows growth.",
+     "deltas": {
+      "runway": 10,
+      "focus": 2,
+      "wellbeing": -2
+     },
+     "flags": [
+      "cut_costs"
+     ],
+     "next": "review"
+    },
+    {
+     "id": "seek_funding",
+     "label": "Seek outside funding",
+     "tradeoff": "Could help, and takes months with no guarantee.",
+     "deltas": {
+      "runway": 4,
+      "focus": -6,
+      "flexibility": -3
+     },
+     "flags": [
+      "sought_funding"
+     ],
+     "next": "review"
+    },
+    {
+     "id": "freelance",
+     "label": "Take paid work to fund the venture",
+     "tradeoff": "Safer money, less venture time.",
+     "deltas": {
+      "runway": 8,
+      "focus": -4,
+      "wellbeing": 1
+     },
+     "flags": [
+      "freelanced"
+     ],
+     "next": "review"
+    },
+    {
+     "id": "push_sales",
+     "label": "Push harder on paying customers",
+     "tradeoff": "Fixes the cause, with uncertain results.",
+     "deltas": {
+      "validation": 7,
+      "wellbeing": -4,
+      "runway": -2
+     },
+     "flags": [
+      "sales_push"
+     ],
+     "next": "review"
+    }
+   ]
+  },
+  "review": {
+   "id": "review",
+   "chapter": "Month 10 · The strategic review",
+   "title": "The strategic review",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "street",
+    "time": "dusk",
+    "props": [
+     "map",
+     "person"
+    ],
+    "caption": "A person pausing at a crossing at dusk."
+   },
+   "narrative": "You set aside an afternoon to step back and look at the whole picture: what you learned, what you spent, how you feel. There is more evidence than at the start, and it points in more than one direction. This is the point where staying the course, changing it and stopping are all honest options.",
+   "prompt": "What do you decide?",
+   "why": {
+    "text": "A scheduled review makes stopping, pivoting and continuing equal choices instead of defaults.",
+    "evidence": [
+     "c2_e4",
+     "c2_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "double_down",
+     "label": "Double down on what works",
+     "tradeoff": "Momentum, and more exposure.",
+     "deltas": {
+      "focus": 4,
+      "validation": 4,
+      "runway": -4,
+      "flexibility": -3
+     },
+     "flags": [
+      "doubled"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "pivot",
+     "label": "Pivot to a narrower use",
+     "tradeoff": "Uses what you learned, and restarts part of the work.",
+     "deltas": {
+      "validation": 3,
+      "focus": 3,
+      "flexibility": 2
+     },
+     "flags": [
+      "pivoted"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "go_part_time",
+     "label": "Go back to part-time work and keep it alive",
+     "tradeoff": "Sustainable, and slower.",
+     "deltas": {
+      "runway": 8,
+      "wellbeing": 5,
+      "focus": -4
+     },
+     "flags": [
+      "part_time"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "wind_down",
+     "label": "Wind it down and keep the lessons",
+     "tradeoff": "A clean end, and an unfinished idea.",
+     "deltas": {
+      "wellbeing": 6,
+      "flexibility": 8,
+      "validation": -4
+     },
+     "flags": [
+      "wound_down"
+     ],
+     "next": "@end"
+    }
+   ]
+  },
+  "st_s1": {
+   "id": "st_s1",
+   "stress": true,
+   "chapter": "Stress test · The key customer leaves",
+   "title": "The key customer leaves",
+   "tags": [
+    "risk"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "night",
+    "props": [
+     "alert",
+     "letter"
+    ],
+    "caption": "A cancellation email on a screen in a dark room."
+   },
+   "narrative": "The customer who gave you most of your early revenue cancels. They are polite about it and have found another solution. The numbers look worse than yesterday, and the story you tell yourself about the venture is shaken. This is a hypothetical stress event added to test your plan. It does not say how often this happens.",
+   "prompt": "How do you respond?",
+   "why": {
+    "text": "Depending on one customer is a common early fragility. Stress tests reveal it without predicting it.",
+    "evidence": [
+     "c2_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "diversify",
+     "label": "Look for several smaller customers",
+     "tradeoff": "Safer, and slower growth.",
+     "deltas": {
+      "validation": 4,
+      "focus": -2
+     },
+     "next": "@return"
+    },
+    {
+     "id": "ask_why",
+     "label": "Ask the customer why they left",
+     "tradeoff": "Hard to hear, valuable to know.",
+     "deltas": {
+      "validation": 6,
+      "wellbeing": -3
+     },
+     "next": "@return"
+    },
+    {
+     "id": "cut_hard",
+     "label": "Cut costs immediately",
+     "tradeoff": "Survival first.",
+     "deltas": {
+      "runway": 8,
+      "focus": -2
+     },
+     "next": "@return"
+    },
+    {
+     "id": "ignore",
+     "label": "Carry on as before",
+     "tradeoff": "Keeps pace, and ignores the signal.",
+     "deltas": {
+      "runway": -6,
+      "validation": -4
+     },
+     "next": "@return"
+    }
+   ]
+  }
+ },
+ "stress": [
+  {
+   "event": "st_s1",
+   "before": "review"
+  }
+ ],
+ "endings": [
+  {
+   "id": "grounded",
+   "title": "A venture grounded in evidence",
+   "if": {
+    "min": {
+     "validation": 55
+    },
+    "flag": [
+     "interviewed"
+    ]
+   },
+   "summary": "You listened first and built second. The venture is smaller than the vision and more real. The evidence you gathered gives you something to stand on, whichever way you go next.",
+   "uncertain": [
+    "Whether the demand grows beyond early users",
+    "Whether the economics work at scale",
+    "Whether you want to run this for years"
+   ]
+  },
+  {
+   "id": "fragile",
+   "title": "Momentum on a thin runway",
+   "if": {
+    "max": {
+     "runway": 38
+    }
+   },
+   "summary": "You moved fast and the cushion thinned. Progress is real, and so is the pressure on every decision.",
+   "uncertain": [
+    "Whether the next result arrives before the cash does",
+    "What you would do under less pressure",
+    "How much the strain is affecting your judgment"
+   ]
+  },
+  {
+   "id": "waiting",
+   "title": "A decision still waiting",
+   "if": {
+    "path": "C",
+    "max": {
+     "validation": 40
+    }
+   },
+   "summary": "You stayed safe and learned less about the idea than you could have. Nothing is lost, and nothing is yet known.",
+   "uncertain": [
+    "Whether the idea is still worth building",
+    "What would trigger a real start",
+    "Whether waiting is now a habit"
+   ]
+  },
+  {
+   "id": "sustainable",
+   "title": "A slower, sustainable path",
+   "if": {
+    "min": {
+     "wellbeing": 58,
+     "runway": 55
+    }
+   },
+   "summary": "You protected your energy and your income. Progress is slower and steadier, and the venture can survive a bad quarter.",
+   "uncertain": [
+    "Whether a slower pace is fast enough for this idea",
+    "Whether a rival will move first",
+    "Whether you will want to commit fully later"
+   ]
+  },
+  {
+   "id": "closed",
+   "title": "A closed chapter with lessons",
+   "if": {
+    "flag": [
+     "wound_down"
+    ]
+   },
+   "summary": "You stopped on purpose, with a clearer view of the problem and of yourself. That is a result, not only an end.",
+   "uncertain": [
+    "Whether the idea would have worked",
+    "How to use what you learned next",
+    "Whether a later restart makes sense"
+   ]
+  },
+  {
+   "id": "mixed",
+   "title": "A mixed picture, still open",
+   "if": {},
+   "summary": "Some signals were strong and some were not. The remaining questions matter more than any single number.",
+   "uncertain": [
+    "Which assumptions were wrong",
+    "What to test next",
+    "How long you can keep going"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "c2_e1",
+   "provenance": "illustrative_demo",
+   "source_title": "Illustrative composite: talk before you build",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "A composite of a common piece of advice: founders who spoke to potential customers early changed the product more, and earlier.",
+   "insight_type": "opportunity",
+   "claim": "Early customer conversations often change what founders build.",
+   "context": "First-time founders.",
+   "limitations": "Illustrative only. It does not measure how often this happens.",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "customers"
+   ]
+  },
+  {
+   "id": "c2_e2",
+   "provenance": "illustrative_demo",
+   "source_title": "Illustrative composite: polite interest is not demand",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "A composite of an often repeated warning: friendly compliments in interviews did not turn into purchases.",
+   "insight_type": "risk",
+   "claim": "Polite interest in an interview is a weak signal of willingness to pay.",
+   "context": "Customer discovery interviews.",
+   "limitations": "Illustrative only.",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "validation"
+   ]
+  },
+  {
+   "id": "c2_e3",
+   "provenance": "illustrative_demo",
+   "source_title": "Illustrative composite: side projects trade speed for safety",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "A composite of mixed accounts: keeping a salary reduced stress, while progress on the project was slow and tiring.",
+   "insight_type": "contradiction",
+   "claim": "Building on the side lowers financial risk and also slows progress. Accounts disagree on which matters more.",
+   "context": "People with a job and a venture idea.",
+   "limitations": "Illustrative only. Check your contract about outside work.",
+   "confidence_label": "mixed-evidence",
+   "tags": [
+    "side-project"
+   ]
+  },
+  {
+   "id": "c2_e4",
+   "provenance": "illustrative_demo",
+   "source_title": "Illustrative composite: waiting needs a date",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "A composite of accounts where waiting for the right time turned into years, and of others where a set review date led to a decision.",
+   "insight_type": "open_question",
+   "claim": "Waiting without a review date can turn into not deciding.",
+   "context": "People postponing a venture.",
+   "limitations": "Illustrative only.",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "waiting"
+   ]
+  },
+  {
+   "id": "c2_e5",
+   "provenance": "illustrative_demo",
+   "source_title": "Illustrative composite: first traction is noisy",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "A composite of launch stories: a handful of sign-ups, most of them inactive within days, and a short review that named a specific confusion.",
+   "insight_type": "experience",
+   "claim": "Early traction is small and noisy, and specific feedback often matters more than the count.",
+   "context": "Early product launches.",
+   "limitations": "Illustrative only.",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "launch"
+   ]
+  },
+  {
+   "id": "c2_e6",
+   "provenance": "illustrative_demo",
+   "source_title": "Illustrative composite: cash runs out before ideas do",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "A composite of common accounts: the project ran short of cash while the team still had ideas, and cutting costs or finding paid work bought time.",
+   "insight_type": "challenge",
+   "claim": "Ventures often face cash pressure before the idea is proven, so runway choices matter.",
+   "context": "Early-stage ventures.",
+   "limitations": "Illustrative only. It states no figures.",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "cash",
+    "runway"
+   ]
+  }
+ ],
+ "queries": [
+  "辞职创业 真实经历 后悔",
+  "副业 还是 全职创业 经验",
+  "第一次创业 现金流 教训"
+ ]
+}
