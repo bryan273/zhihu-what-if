@@ -29,17 +29,19 @@ Track: AI x 知识与探索. Product: interactive decision simulation (see PRD f
 - No invented probabilities or scores.
 - Evidence from the demo dataset is labelled `demo` in the UI. No fabricated Zhihu authors, URLs or metrics.
 - Immigration, legal, financial and medical points are marked "verify with an official source".
-- If the LLM fails: one retry, then a clear error with a "retry" button, never a fake answer. A pre-recorded demo path (`data/fallback_demo.json`) is available through `?demo=1`.
+- If the LLM fails: one retry, then a clear error with a "retry" button, never a fake answer. A recorded demo session (`static/recorded/{lang}.json`, button on step 1, labelled as recorded) works without any LLM.
 
 ## Checklist
 
 - [x] repo, venv, RKAPI key check
-- [ ] schemas, LLM client, agents, endpoints
-- [ ] demo evidence dataset (3 topics)
-- [ ] frontend, 6 steps, EN/ZH/VI
-- [ ] unit tests with a fake LLM
-- [ ] live end-to-end run through the HTTP API
-- [ ] browser check (screenshots)
-- [ ] deploy files (Dockerfile, render.yaml)
-- [ ] README, product description doc (EN + 中文 + VI), demo script
-- [ ] final QA list
+- [x] schemas, LLM client, agents, endpoints
+- [x] demo evidence dataset (3 topics, translated zh/vi)
+- [x] frontend, 6 steps, EN/ZH/VI
+- [x] unit tests with a fake LLM (14)
+- [x] live end-to-end run through the HTTP API
+- [x] browser check (screenshots in docs/screens, en/zh/vi)
+- [x] recorded demo sessions as LLM-failure fallback
+- [x] deploy files (Dockerfile, render.yaml); actual deploy needs an account
+- [x] README, product description (EN + 中文 + VI), demo script
+- [ ] real deploy and public URL (needs the team)
+- [ ] confirm official rules: build window, Zhihu API terms
