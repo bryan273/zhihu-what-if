@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: zhihu-what-if
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: RKAPI_KEY
+        sync: false
+      - key: DEEPSEEK_KEY
+        sync: false
+      - key: LLM_PROVIDER_ORDER
+        value: rkapi,deepseek
