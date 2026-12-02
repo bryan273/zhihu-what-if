@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhihu What If?</title>
+<meta name="description" content="An AI decision simulation lab: explore the possible consequences of a real decision before you make it.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23101a33'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%237c9cff' font-family='Arial' font-weight='700'>?</text></svg>">
+<link rel="stylesheet" href="static/style.css">
+<script>window.WHATIF_API = ""; window.WHATIF_STATIC = "static/";</script>
+<script src="static/i18n.js"></script>
+<script src="static/app.js"></script>
+<script defer src="static/vendor/alpine.min.js"></script>
+</head>
+<body x-data="whatIf()" x-init="init()" x-cloak>
+
+<header class="top">
+  <button class="brand" @click="reset()" :title="t('new_decision')"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h7c4 0 5-9 9-9h6M12 16c4 0 5 0 9 0h6M12 16c4 0 5 9 9 9h6" fill="none" stroke="#1b6fe0" stroke-width="2.4" stroke-linecap="round"/><path d="M12 16c4 0 5 0 9 0h6" stroke="#b86d00" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 16c4 0 5 9 9 9h6" stroke="#1a8a5f" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="5" cy="16" r="3.4" fill="#15202b"/></svg><span x-text="t('brand')"></span></button>
+  <nav class="steps" aria-label="progress">
+    <template x-for="(label, i) in t('steps')" :key="i">
+      <button class="step" :class="{active: step === i+1, done: maxStep() > i && step !== i+1, locked: i+1 > maxStep()}"
+              :disabled="i+1 > maxStep()" @click="go(i+1)">
+        <span class="n" x-text="i+1"></span><span class="lbl" x-text="label"></span>
+      </button>
+    </template>
+  </nav>
+  <div class="langs">
+    <template x-for="l in ['en','zh','vi']" :key="l">
+      <button :class="{on: lang === l}" @click="setLang(l)" x-text="l === 'en' ? 'EN' : l === 'zh' ? '中文' : 'VI'"></button>
+    </template>
+  </div>
+</header>
+
+<main :class="{'wide-main': step === 4 || step === 5}">
+  <!-- resume banner -->
+  <div class="banner info" x-show="resumable && step === 1">
+    <span x-text="t('resume_title')"></span>
+    <span class="grow"></span>
+    <button class="btn small" @click="resume()" x-text="t('resume')"></button>
+    <button class="btn small ghost" @click="discard()" x-text="t('discard')"></button>
+  </div>
+
+  <div class="banner warn" x-show="recorded" role="status">
+    <span x-text="t('demo_banner')"></span><span class="grow"></span>
+    <button class="btn small ghost" @click="reset()" x-text="t('demo_exit')"></button>
+  </div>
+
+  <!-- error -->
+  <div class="banner err" x-show="error" role="alert">
+    <span x-text="error"></span><span class="grow"></span>
+    <button class="btn small" x-show="canRetry" @click="retry()" x-text="t('retry')"></button>
+    <button class="btn small ghost" @click="error = null" x-text="t('dismiss')"></button>
+  </div>
+
+  <!-- busy -->
+  <div class="busy" x-show="busy" x-transition.opacity>
+    <div class="spinner"></div><div x-text="busy ? t(busy) : ''"></div>
+  </div>
+
+  <!-- ===== 1. Decision ===== -->
+  <section x-show="step === 1" class="screen" id="s1">
+    <div class="hero">
+      <div>
+        <h1 x-text="t('hero_title')"></h1>
+        <p class="lead" x-text="t('hero_sub')"></p>
+        <p class="tag" x-text="t('tagline')"></p>
+      </div>
+      <svg class="routemap" viewBox="0 0 250 190" aria-hidden="true">
+        <path class="ln" pathLength="1" d="M26 95H76C104 95 108 28 150 28H206" stroke="#1b6fe0"/>
+        <path class="ln l2" pathLength="1" d="M26 95H206" stroke="#b86d00"/>
+        <path class="ln l3" pathLength="1" d="M26 95H76C104 95 108 162 150 162H206" stroke="#1a8a5f"/>
+        <circle cx="26" cy="95" r="14" fill="#15202b"/><text x="26" y="95">?</text>
+        <circle cx="222" cy="28" r="14" fill="#1b6fe0"/><text x="222" y="28">A</text>
+        <circle cx="222" cy="95" r="14" fill="#b86d00"/><text x="222" y="95">B</text>
+        <circle cx="222" cy="162" r="14" fill="#1a8a5f"/><text x="222" y="162">C</text>
+      </svg>
+    </div>
+
+    <div class="card input-card">
+      <label for="q" class="lbl-big" x-text="t('input_label')"></label>
+      <textarea id="q" rows="4" maxlength="1000" x-model="question" :placeholder="t('input_ph')"></textarea>
+      <div class="row wrap">
+        <span class="muted" x-text="t('category')"></span>
+        <template x-for="c in ['career','education','business','finance','lifestyle','other']" :key="c">
+          <button class="chip" :class="{on: category === c}" @click="category = c" x-text="t('cats')[c]"></button>
+        </template>
+      </div>
+      <div class="row wrap">
+        <span class="muted" x-text="t('examples_label')"></span>
+        <template x-for="(ex, i) in t('examples')" :key="i">
+          <button class="chip ghost" @click="useExample(i)" x-text="ex"></button>
+        </template>
+      </div>
+      <div class="row end">
+        <button class="btn ghost" @click="loadRecorded()" x-text="t('demo_load')"></button>
+        <button class="btn" :disabled="!!busy" @click="analyze()" x-text="t('btn_analyze')"></button>
+      </div>
+    </div>
+
+    <div class="how">
+      <template x-for="(h, i) in t('how')" :key="i">
+        <div class="card how-card"><div class="num" x-text="i+1"></div><b x-text="h[0]"></b><p x-text="h[1]"></p></div>
+      </template>
+    </div>
+  </section>
+
+  <!-- ===== 2. Context ===== -->
+  <section x-show="step === 2 && decision" class="screen" id="s2">
+    <template x-if="decision">
+      <div>
+        <h2 x-text="t('ctx_title')"></h2>
+        <p class="muted" x-text="t('ctx_sub')"></p>
+        <div class="card statement">
+          <b x-text="decision.decision_statement"></b>
+          <div class="cols2">
+            <div><div class="mini" x-text="t('ctx_options')"></div>
+              <ul><template x-for="o in decision.options" :key="o.id"><li x-text="o.label"></li></template></ul></div>
+            <div><div class="mini" x-text="t('ctx_unc')"></div>
+              <ul><template x-for="(u, i) in decision.uncertainties" :key="i"><li x-text="u"></li></template></ul></div>
+          </div>
+        </div>
+        <template x-for="q in decision.questions" :key="q.id">
+          <div class="card q">
+            <div class="qtext" x-text="q.question"></div>
+            <template x-if="q.type === 'choice'">
+              <div class="row wrap">
+                <template x-for="o in q.options" :key="o">
+                  <button class="chip" :class="{on: answers[q.id] === o}" @click="answers[q.id] = o" x-text="o"></button>
+                </template>
+              </div>
+            </template>
+            <template x-if="q.type !== 'choice'">
+              <input type="text" maxlength="500" x-model="answers[q.id]" :placeholder="t('answer_ph')">
+            </template>
+          </div>
+        </template>
+        <div class="row end">
+          <button class="btn ghost" @click="go(1)" x-text="t('back')"></button>
+          <button class="btn" :disabled="!!busy" @click="toEvidence()" x-text="t('ctx_continue')"></button>
+        </div>
+      </div>
+    </template>
+  </section>
+
+  <!-- ===== 3. Evidence ===== -->
+  <section x-show="step === 3" class="screen" id="s3">
+    <h2 x-text="t('ev_title')"></h2>
+    <template x-if="evidence">
+      <div>
+        <div class="banner warn" x-show="evidence.is_demo_data"><b x-text="t('demo_badge')"></b>&nbsp;<span x-text="t('demo_note')"></span></div>
+        <div class="banner err" x-show="evidence.note === 'ZHIHU_UNAVAILABLE'" x-text="t('zhihu_down')"></div>
+        <div class="banner info" x-show="!evidence.is_demo_data && evidence.items.length" x-text="t('zhihu_live')"></div>
+        <div class="banner info" x-show="!evidence.items.length" x-text="t('no_evidence')"></div>
+
+        <div class="grid2" x-show="evidence.perspectives.length">
+          <template x-for="(p, i) in evidence.perspectives" :key="i">
+            <div class="card persp" :class="stanceClass(p.stance)">
+              <div class="row"><span class="pill" :class="stanceClass(p.stance)" x-text="t(p.stance)"></span><span class="pill ghost" x-text="kindLabel(p.kind)"></span></div>
+              <p x-text="p.claim"></p>
+              <div class="refs"><template x-for="id in p.source_ids" :key="id"><span class="ref" x-text="id"></span></template></div>
+            </div>
+          </template>
+        </div>
+
+        <div class="grid3">
+          <div class="card" x-show="evidence.key_risks.length"><h3 x-text="t('risks')"></h3><ul><template x-for="(x,i) in evidence.key_risks" :key="i"><li x-text="x"></li></template></ul></div>
+          <div class="card" x-show="evidence.key_opportunities.length"><h3 x-text="t('opps')"></h3><ul><template x-for="(x,i) in evidence.key_opportunities" :key="i"><li x-text="x"></li></template></ul></div>
+          <div class="card" x-show="evidence.contradictions.length"><h3 x-text="t('contra')"></h3><ul><template x-for="(x,i) in evidence.contradictions" :key="i"><li x-text="x"></li></template></ul></div>
+          <div class="card" x-show="evidence.gaps.length"><h3 x-text="t('gaps')"></h3><ul><template x-for="(x,i) in evidence.gaps" :key="i"><li x-text="x"></li></template></ul></div>
+        </div>
+
+        <h3 x-show="evidence.items.length" x-text="t('sources')"></h3>
+        <div class="grid2">
+          <template x-for="s in evidence.items" :key="s.source_id">
+            <div class="card source">
+              <div class="row"><span class="ref" x-text="s.source_id"></span><span class="pill warn" x-show="s.is_demo" x-text="t('demo_badge')"></span>
+                <span class="pill" :class="stanceClass(s.stance)" x-text="t(s.stance)"></span></div>
+              <b x-text="s.title"></b><p class="muted" x-text="s.summary"></p>
+              <div class="meta" x-show="s.author || s.votes || s.url">
+                <span x-show="s.author" x-text="s.author"></span>
+                <span x-show="s.votes" x-text="'+' + s.votes"></span>
+                <a x-show="s.url" :href="s.url" target="_blank" rel="noopener noreferrer" x-text="t('open_source')"></a>
+              </div>
+            </div>
+          </template>
+        </div>
+        <div class="row end">
+          <button class="btn ghost" @click="go(2)" x-text="t('back')"></button>
+          <button class="btn" :disabled="!!busy" @click="toPaths()" x-text="t('btn_paths')"></button>
+        </div>
+      </div>
+    </template>
+  </section>
+
+  <!-- ===== 4. Paths ===== -->
+  <section x-show="step === 4" class="screen" id="s4">
+    <h2 x-text="t('paths_title')"></h2>
+    <p class="muted" x-text="t('paths_sub')"></p>
+    <div class="banner warn" x-show="evaluation && evaluation.verdict === 'fail'">
+      <div><b x-text="t('eval_issues')"></b><ul><template x-for="(x,i) in (evaluation ? evaluation.issues : [])" :key="i"><li x-text="x"></li></template></ul></div>
+    </div>
+    <div class="grid3 paths" x-show="scenarios">
+      <template x-for="(s, idx) in (scenarios || [])" :key="s.scenario_id">
+        <div class="card path" :class="'p' + idx">
+          <div class="row"><span class="pill" x-text="'ABC'[idx]"></span>
+            <span class="pill ok" x-show="simStatus(s.scenario_id) === 'finished'" x-text="t('finished')"></span>
+            <span class="pill ghost" x-show="simStatus(s.scenario_id) === 'explored'" x-text="t('explored')"></span></div>
+          <h3 x-text="s.title"></h3>
+          <p x-text="s.summary"></p>
+          <div class="mini" x-text="t('timeline')"></div>
+          <ol class="tl"><template x-for="(m, i) in s.timeline" :key="i"><li><b x-text="m.when"></b> <span x-text="m.what"></span></li></template></ol>
+          <details><summary x-text="t('challenges') + ' / ' + t('opportunities') + ' / ' + t('risks_l')"></summary>
+            <div class="mini" x-text="t('challenges')"></div><ul><template x-for="(x,i) in s.challenges" :key="i"><li x-text="x"></li></template></ul>
+            <div class="mini" x-text="t('opportunities')"></div><ul><template x-for="(x,i) in s.opportunities" :key="i"><li x-text="x"></li></template></ul>
+            <div class="mini" x-text="t('risks_l')"></div><ul><template x-for="(x,i) in s.risks" :key="i"><li x-text="x"></li></template></ul>
+          </details>
+          <details><summary x-text="t('assumptions')"></summary>
+            <ul><template x-for="(x,i) in s.assumptions" :key="i"><li x-text="x"></li></template></ul></details>
+          <div class="refs"><template x-for="id in s.evidence_ids" :key="id"><span class="ref" x-text="id"></span></template></div>
+          <button class="btn full" :disabled="!!busy" @click="explore(s.scenario_id)"
+                  x-text="sims[s.scenario_id] ? t('resume_path') : t('explore')"></button>
+        </div>
+      </template>
+    </div>
+    <div class="row end">
+      <button class="btn ghost" @click="go(3)" x-text="t('back')"></button>
+      <button class="btn" x-show="anyExplored()" :disabled="!!busy" @click="toBlueprint()" x-text="t('to_blueprint')"></button>
+    </div>
+  </section>
+
+  <!-- ===== 5. Simulation ===== -->
+  <section x-show="step === 5" class="screen" id="s5">
+    <template x-if="sim && activeScenario">
+      <div class="sim">
+        <aside class="col left card">
+          <div class="mini" x-text="t('paths')"></div>
+          <h3 x-text="activeScenario.title"></h3>
+          <div class="mini" x-text="t('your_choices')"></div>
+          <ol class="history">
+            <template x-for="h in sim.state.history" :key="h.event_id">
+              <li><b x-text="h.event_title"></b><div class="muted" x-text="'→ ' + h.choice_label"></div></li>
+            </template>
+            <li class="now" x-show="sim.state.status === 'active'"><span x-text="t('point_of', sim.state.stage, sim.state.max_stages)"></span></li>
+          </ol>
+          <div class="mini" x-text="t('world')"></div>
+          <ul><template x-for="(x,i) in sim.state.world_state" :key="i"><li x-text="x"></li></template></ul>
+        </aside>
+
+        <div class="col center">
+          <!-- consequence after a choice -->
+          <template x-if="sim.consequence">
+            <div class="card event">
+              <div class="row"><span class="pill ghost" x-text="t('point_of', sim.state.history.length, sim.state.max_stages)"></span>
+                <span class="pill" :class="sim.consequence.provenance === 'evidence_based' ? 'ok' : 'warn'"
+                      x-text="sim.consequence.provenance === 'evidence_based' ? t('ev_based') : t('hypo')"></span></div>
+              <h2 x-text="t('happens')"></h2>
+              <p class="narr" x-text="sim.consequence.text"></p>
+              <div class="because" x-show="sim.consequence.causal_link"><b x-text="t('because') + ': '"></b><span x-text="sim.consequence.causal_link"></span></div>
+              <template x-if="sim.ending">
+                <div class="ending"><h3 x-text="t('ending')"></h3><p x-text="sim.ending"></p></div>
+              </template>
+              <div class="row end"><button class="btn" @click="continueSim()" x-text="sim.next ? t('cont') : t('cont')"></button></div>
+            </div>
+          </template>
+
+          <!-- current event -->
+          <template x-if="!sim.consequence && sim.state.status === 'active'">
+            <div class="card event">
+              <div class="row"><span class="pill ghost" x-text="t('point_of', sim.state.stage, sim.state.max_stages)"></span>
+                <span class="pill" :class="sim.event.provenance === 'evidence_based' ? 'ok' : 'warn'"
+                      x-text="sim.event.provenance === 'evidence_based' ? t('ev_based') : t('hypo')"></span></div>
+              <h2 x-text="sim.event.title"></h2>
+              <p class="narr" x-text="sim.event.narrative"></p>
+              <div class="choices">
+                <template x-for="c in sim.event.choices" :key="c.id">
+                  <button class="choice" :disabled="!!busy" @click="choose(c)">
+                    <b x-text="c.label"></b><span x-text="c.description"></span>
+                  </button>
+                </template>
+              </div>
+              <ul class="assump" x-show="sim.event.assumptions.length"><template x-for="(x,i) in sim.event.assumptions" :key="i"><li x-text="x"></li></template></ul>
+            </div>
+          </template>
+
+          <!-- finished -->
+          <template x-if="finishedSim">
+            <div class="card event">
+              <h2 x-text="t('ending')"></h2>
+              <p class="narr" x-text="sim.state.history.length ? sim.state.history[sim.state.history.length-1].consequence : ''"></p>
+              <div class="row wrap">
+                <button class="btn ghost" @click="go(4)" x-text="t('another')"></button>
+                <button class="btn ghost" :disabled="!!busy" @click="restartPath(activeId)" x-text="t('restart')"></button>
+                <button class="btn" :disabled="!!busy" @click="toBlueprint()" x-text="t('to_blueprint')"></button>
+              </div>
+            </div>
+          </template>
+        </div>
+
+        <aside class="col right card">
+          <div class="mini" x-text="t('ev_for_moment')"></div>
+          <template x-if="sim.consequence ? sim.consequence.evidence_ids.length : sim.event.evidence_ids.length">
+            <div>
+              <template x-for="s in evidenceFor(sim.consequence ? sim.consequence.evidence_ids : sim.event.evidence_ids)" :key="s.source_id">
+                <div class="source small"><span class="ref" x-text="s.source_id"></span> <span class="pill warn" x-show="s.is_demo" x-text="t('demo_badge')"></span>
+                  <b x-text="s.title"></b><p class="muted" x-text="s.summary"></p></div>
+              </template>
+            </div>
+          </template>
+          <p class="muted" x-show="!(sim.consequence ? sim.consequence.evidence_ids.length : sim.event.evidence_ids.length)" x-text="t('none')"></p>
+          <div class="mini" x-text="t('open_risks')"></div>
+          <ul><template x-for="(x,i) in sim.state.open_risks" :key="i"><li x-text="x"></li></template></ul>
+          <div class="mini" x-text="t('your_profile')"></div>
+          <ul class="situ"><template x-for="q in (decision ? decision.questions : [])" :key="q.id"><li x-show="answers[q.id]"><span class="muted" x-text="q.question"></span><br><b x-text="answers[q.id]"></b></li></template></ul>
+        </aside>
+      </div>
+    </template>
+  </section>
+
+  <!-- ===== 6. Blueprint ===== -->
+  <section x-show="step === 6" class="screen" id="s6">
+    <template x-if="blueprint">
+      <div class="bp">
+        <h2 x-text="t('bp_title')"></h2>
+        <p class="muted" x-text="decision.decision_statement"></p>
+        <div class="card"><h3 x-text="t('summary')"></h3><p x-text="blueprint.blueprint.decision_summary"></p>
+          <ul><template x-for="(x,i) in blueprint.blueprint.paths_summary" :key="i"><li x-text="x"></li></template></ul></div>
+
+        <h3 x-text="t('compare')"></h3>
+        <div class="tablewrap">
+          <table class="cmp">
+            <thead><tr><th></th><template x-for="s in scenarios" :key="s.scenario_id"><th x-text="s.title"></th></template></tr></thead>
+            <tbody><template x-for="(r, i) in blueprint.comparison" :key="i">
+              <tr><th x-text="r.dimension"></th><template x-for="(c, j) in cellsFor(r)" :key="j"><td x-text="c"></td></template></tr>
+            </template></tbody>
+          </table>
+        </div>
+
+        <div class="grid2">
+          <div class="card"><h3 x-text="t('crit')"></h3><ul><template x-for="(x,i) in blueprint.blueprint.critical_risks" :key="i"><li x-text="x"></li></template></ul></div>
+          <div class="card"><h3 x-text="t('keyass')"></h3><ul><template x-for="(x,i) in blueprint.blueprint.key_assumptions" :key="i"><li x-text="x"></li></template></ul></div>
+          <div class="card"><h3 x-text="t('infogaps')"></h3><ul><template x-for="(x,i) in blueprint.blueprint.information_gaps" :key="i"><li x-text="x"></li></template></ul></div>
+          <div class="card"><h3 x-text="t('exps')"></h3><ul><template x-for="(x,i) in blueprint.blueprint.experiments" :key="i"><li x-text="x"></li></template></ul></div>
+        </div>
+
+        <h3 x-text="t('plan')"></h3>
+        <div class="grid3">
+          <template x-for="p in blueprint.blueprint.action_plan" :key="p.horizon">
+            <div class="card plan"><div class="mini" x-text="t({'7_days':'d7','30_days':'d30','90_days':'d90'}[p.horizon])"></div>
+              <ul><template x-for="(x,i) in p.actions" :key="i"><li x-text="x"></li></template></ul></div>
+          </template>
+        </div>
+        <div class="grid2">
+          <div class="card"><h3 x-text="t('checkpoint')"></h3><p x-text="blueprint.blueprint.checkpoint"></p></div>
+          <div class="card" x-show="blueprint.blueprint.irreversible_points.length"><h3 x-text="t('irrev')"></h3><ul><template x-for="(x,i) in blueprint.blueprint.irreversible_points" :key="i"><li x-text="x"></li></template></ul></div>
+        </div>
+        <p class="muted disc" x-text="blueprint.blueprint.disclaimer || t('disclaimer')"></p>
+        <div class="row wrap noprint">
+          <button class="btn ghost" @click="go(4)" x-text="t('another')"></button>
+          <button class="btn ghost" @click="exportMd()" x-text="t('export_md')"></button>
+          <button class="btn ghost" @click="window.print()" x-text="t('print')"></button>
+          <button class="btn" @click="reset()" x-text="t('new_decision')"></button>
+        </div>
+      </div>
+    </template>
+  </section>
+</main>
+
+<footer>
+  <span x-text="t('disclaimer')"></span>
+  <span class="muted" x-show="step > 1" x-text="t('lang_note')"></span>
+</footer>
+</body>
+</html>

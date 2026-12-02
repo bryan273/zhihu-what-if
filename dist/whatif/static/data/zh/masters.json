@@ -1,0 +1,1184 @@
+{
+ "id": "masters",
+ "order": 3,
+ "category": "教育",
+ "minutes": 7,
+ "cover": {
+  "env": "campus",
+  "time": "day",
+  "props": [
+   "book",
+   "plane"
+  ]
+ },
+ "title": "出国读硕士，还是先工作？",
+ "question": "我可以申请出国读硕士学位。现在就该定下来、先工作，还是等本地机会？",
+ "blurb": "一个关于学业的决定，资金、时机和你对学位的期待各有所向。",
+ "profile": [
+  {
+   "id": "goal",
+   "label": "学位的主要目标",
+   "type": "select",
+   "options": [
+    [
+     "career",
+     "转行或晋升"
+    ],
+    [
+     "research",
+     "研究或学术"
+    ],
+    [
+     "experience",
+     "出国生活与学习"
+    ],
+    [
+     "unsure",
+     "还不确定"
+    ]
+   ],
+   "default": "career",
+   "why": "影响场景如何描述价值。"
+  },
+  {
+   "id": "funding",
+   "label": "资金状况",
+   "type": "select",
+   "options": [
+    [
+     "private",
+     "不愿透露"
+    ],
+    [
+     "self",
+     "主要由自己或家庭出资"
+    ],
+    [
+     "mixed",
+     "部分有资助"
+    ],
+    [
+     "scholarship",
+     "可能获得奖学金"
+    ]
+   ],
+   "default": "private",
+   "optional": true,
+   "why": "可选。影响成本相关场景的强度。仅存储在此浏览器中。"
+  },
+  {
+   "id": "language",
+   "label": "授课语言水平",
+   "type": "select",
+   "options": [
+    [
+     "basic",
+     "基础"
+    ],
+    [
+     "working",
+     "较熟练"
+    ],
+    [
+     "fluent",
+     "流利"
+    ]
+   ],
+   "default": "working",
+   "why": "影响第一学期的挑战。"
+  },
+  {
+   "id": "risk",
+   "label": "风险承受度",
+   "type": "select",
+   "options": [
+    [
+     "low",
+     "低"
+    ],
+    [
+     "medium",
+     "中"
+    ],
+    [
+     "high",
+     "高"
+    ]
+   ],
+   "default": "medium",
+   "why": "影响你对不确定选择的感受。"
+  },
+  {
+   "id": "priorities",
+   "label": "最看重什么（最多选三项）",
+   "type": "multi",
+   "options": [
+    [
+     "income",
+     "收入"
+    ],
+    [
+     "knowledge",
+     "知识"
+    ],
+    [
+     "network",
+     "人脉"
+    ],
+    [
+     "stability",
+     "稳定性"
+    ],
+    [
+     "adventure",
+     "冒险"
+    ],
+    [
+     "family",
+     "家人近在身边"
+    ]
+   ],
+   "default": [
+    "knowledge",
+    "network"
+   ],
+   "max": 3,
+   "why": "用于在蓝图中描述你的取舍。"
+  },
+  {
+   "id": "constraints",
+   "label": "限制条件（可选）",
+   "type": "multi",
+   "options": [
+    [
+     "dependents",
+     "有人依赖我"
+    ],
+    [
+     "time_limit",
+     "申请截止日期临近"
+    ],
+    [
+     "visa_uncertain",
+     "学习许可不确定"
+    ]
+   ],
+   "default": [],
+   "optional": true,
+   "why": "可选。会添加相关场景。这不是法律建议。"
+  }
+ ],
+ "indicators": [
+  {
+   "id": "funding_readiness",
+   "label": "资金准备",
+   "hint": "此场景中费用的覆盖程度。不是财务预测。",
+   "start": 45
+  },
+  {
+   "id": "academic_progress",
+   "label": "学业进展",
+   "hint": "此场景中你朝学习目标推进的程度。不是成绩预测。",
+   "start": 45
+  },
+  {
+   "id": "wellbeing",
+   "label": "身心健康",
+   "hint": "此场景中的精力与可持续性。不是健康评估。",
+   "start": 55
+  },
+  {
+   "id": "experience",
+   "label": "经验",
+   "hint": "此场景中获得的实践经验。不是就业能力衡量。",
+   "start": 40
+  },
+  {
+   "id": "flexibility",
+   "label": "灵活性",
+   "hint": "仍有多少可行选项保持开放。不是客观的自由度评分。",
+   "start": 50
+  }
+ ],
+ "paths": [
+  {
+   "id": "A",
+   "title": "接受海外录取",
+   "summary": "拿到录取通知书，现在就出发。",
+   "scene": {
+    "env": "campus",
+    "time": "dawn",
+    "props": [
+     "letter",
+     "plane"
+    ]
+   },
+   "best": [
+    "有结构的学习与新的网络",
+    "一份国际认可的资质",
+    "明确的开始日期"
+   ],
+   "costs": [
+    "需预先支付的学费和生活费",
+    "与重要的人相隔的距离",
+    "读学位前的工作经验较少"
+   ],
+   "assumptions": [
+    "该项目符合你的目标",
+    "你的资金计划可行",
+    "学习许可规则与你被告知的一致（请通过官方渠道核实）"
+   ],
+   "start_event": "letter",
+   "start": {
+    "funding_readiness": 38,
+    "academic_progress": 55,
+    "wellbeing": 52,
+    "experience": 35,
+    "flexibility": 40
+   }
+  },
+  {
+   "id": "B",
+   "title": "先工作，之后再申请",
+   "summary": "先积累经验和储蓄，再做决定。",
+   "scene": {
+    "env": "office",
+    "time": "day",
+    "props": [
+     "laptop",
+     "coins"
+    ]
+   },
+   "best": [
+    "储蓄与经验",
+    "更明确的读学位理由",
+    "可能的雇主支持"
+   ],
+   "costs": [
+    "推迟",
+    "安逸会让离开更难",
+    "申请窗口可能变化"
+   ],
+   "assumptions": [
+    "你可以找到一份能让你学到东西的工作",
+    "你之后确实会去申请",
+    "该项目仍然适合你"
+   ],
+   "start_event": "work_now",
+   "start": {
+    "funding_readiness": 60,
+    "academic_progress": 38,
+    "wellbeing": 56,
+    "experience": 55,
+    "flexibility": 55
+   }
+  },
+  {
+   "id": "C",
+   "title": "等待本地选项",
+   "summary": "在做出承诺前，先看看离家更近的项目。",
+   "scene": {
+    "env": "city",
+    "time": "dusk",
+    "props": [
+     "book",
+     "map"
+    ]
+   },
+   "best": [
+    "更低的成本和距离",
+    "就近的支持",
+    "有时间比较"
+   ],
+   "costs": [
+    "更少的国际选项",
+    "不同的人脉网络",
+    "等一年"
+   ],
+   "assumptions": [
+    "本地项目符合你的目标",
+    "就你的目的而言，质量相当",
+    "你选择它并非只是出于谨慎"
+   ],
+   "start_event": "local_wait",
+   "start": {
+    "funding_readiness": 55,
+    "academic_progress": 45,
+    "wellbeing": 58,
+    "experience": 42,
+    "flexibility": 60
+   }
+  }
+ ],
+ "events": {
+  "letter": {
+   "id": "letter",
+   "chapter": "第0个月 · 录取通知书",
+   "title": "录取通知书",
+   "tags": [
+    "opportunity"
+   ],
+   "scene": {
+    "env": "home",
+    "time": "day",
+    "props": [
+     "letter",
+     "laptop"
+    ],
+    "caption": "一封录取通知书摊开在桌上，旁边是一台笔记本电脑。"
+   },
+   "narrative": "邮件里写着恭喜。有一刻，一切似乎都很简单，然后你读到关于押金和截止日期的部分。这个项目在纸面上看起来合适。你不确定自己对它了解多少，毕业生之后实际做什么，或者你将如何支付第一学期的费用。回复窗口很短。",
+   "prompt": "你的第一步是什么？",
+   "why": {
+    "text": "录取通知书附带截止日期和押金。在付款前询问结果和费用是正常的，而且往往有用。",
+    "evidence": [
+     "c3_e1",
+     "c3_e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "ask_alumni",
+     "label": "先和校友聊聊",
+     "tradeoff": "来自几个人的坦诚看法。",
+     "deltas": {
+      "academic_progress": 6,
+      "experience": 2
+     },
+     "flags": [
+      "asked_alumni"
+     ],
+     "next": "budget"
+    },
+    {
+     "id": "accept_now",
+     "label": "接受并支付定金",
+     "tradeoff": "锁定名额，同时关闭其他路径。",
+     "deltas": {
+      "flexibility": -8,
+      "funding_readiness": -6,
+      "academic_progress": 4
+     },
+     "flags": [
+      "deposit_paid"
+     ],
+     "next": "budget"
+    },
+    {
+     "id": "ask_extension",
+     "label": "申请延期截止日期",
+     "tradeoff": "争取更多时间，对方也可能拒绝。",
+     "deltas": {
+      "flexibility": 5,
+      "academic_progress": 1
+     },
+     "flags": [
+      "asked_extension"
+     ],
+     "next": "budget"
+    },
+    {
+     "id": "check_funding",
+     "label": "回复前先查看奖学金选项",
+     "tradeoff": "降低风险，也利用时间。",
+     "deltas": {
+      "funding_readiness": 8,
+      "flexibility": 2
+     },
+     "flags": [
+      "checked_funding"
+     ],
+     "next": "budget"
+    }
+   ]
+  },
+  "work_now": {
+   "id": "work_now",
+   "chapter": "第 0 个月 · 一份能教会你东西的工作",
+   "title": "一份能教会你东西的工作",
+   "tags": [
+    "opportunity"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "day",
+    "props": [
+     "laptop",
+     "chart"
+    ],
+    "caption": "第一天就有一张带名牌的新办公桌。"
+   },
+   "narrative": "你决定先工作。出现了一份适合你专业、薪水也合理的工作。同事们很友好，头几周紧张而有趣。你仍把项目页面留在一个浏览器标签页里。在房租和责任之间的某个地方，你意识到让那个标签页一直关着有多容易。",
+   "prompt": "你如何对待学位计划？",
+   "why": {
+    "text": "先工作能让你更清楚自己想从学位中得到什么，有些雇主还会承担部分费用。它也可能让你更难离开。",
+    "evidence": [
+     "c3_e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "save_plan",
+     "label": "每月存一笔固定金额",
+     "tradeoff": "实实在在的进展，眼下也少花些钱。",
+     "deltas": {
+      "funding_readiness": 10,
+      "wellbeing": -2
+     },
+     "flags": [
+      "saving"
+     ],
+     "next": "budget"
+    },
+    {
+     "id": "ask_employer",
+     "label": "询问雇主对进修的支持",
+     "tradeoff": "可能有帮助，也能表明你的计划。",
+     "deltas": {
+      "funding_readiness": 5,
+      "flexibility": 3
+     },
+     "flags": [
+      "employer_support"
+     ],
+     "next": "budget"
+    },
+    {
+     "id": "dive_in",
+     "label": "暂时专注于工作",
+     "tradeoff": "经验在增长，计划在淡去。",
+     "deltas": {
+      "experience": 8,
+      "academic_progress": -3,
+      "flexibility": -2
+     },
+     "next": "budget"
+    },
+    {
+     "id": "part_time_study",
+     "label": "在业余时间上一门短期课程",
+     "tradeoff": "保持学习，也要占用晚上时间。",
+     "deltas": {
+      "academic_progress": 5,
+      "wellbeing": -3,
+      "experience": 2
+     },
+     "next": "budget"
+    }
+   ]
+  },
+  "local_wait": {
+   "id": "local_wait",
+   "chapter": "第 0 个月 · 更仔细地看看家乡",
+   "title": "更仔细地看看家乡",
+   "tags": [
+    "opportunity"
+   ],
+   "scene": {
+    "env": "campus",
+    "time": "dusk",
+    "props": [
+     "book",
+     "map"
+    ],
+    "caption": "几个项目的宣传册摊在桌上。"
+   },
+   "narrative": "你把国外的录取放在一边，比较离家更近的项目。有些很强，另一些则不太清楚教什么。家人觉得你留在附近让人安心。你也注意到心里有个小小的声音在问：你是在认真比较，还是只是在推迟某件让你害怕的事。",
+   "prompt": "你如何比较？",
+   "why": {
+    "text": "本地项目可能很合适，而做选择最好依据它与目标的契合度，而不只是舒适度。",
+    "evidence": [
+     "c3_e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "visit_programs",
+     "label": "走访或致电两个项目",
+     "tradeoff": "具体的信息，也要花时间。",
+     "deltas": {
+      "academic_progress": 6
+     },
+     "flags": [
+      "visited"
+     ],
+     "next": "budget"
+    },
+    {
+     "id": "compare_outcomes",
+     "label": "比较毕业生最终去了哪里",
+     "tradeoff": "更难获得，也更诚实。",
+     "deltas": {
+      "academic_progress": 5,
+      "flexibility": 3
+     },
+     "flags": [
+      "compared_outcomes"
+     ],
+     "next": "budget"
+    },
+    {
+     "id": "apply_local",
+     "label": "在本地申请，不做太多比较",
+     "tradeoff": "快，但没有仔细考量。",
+     "deltas": {
+      "funding_readiness": 4,
+      "academic_progress": -2
+     },
+     "next": "budget"
+    },
+    {
+     "id": "keep_abroad_open",
+     "label": "也保留海外这个选项",
+     "tradeoff": "灵活，但手续更多。",
+     "deltas": {
+      "flexibility": 6,
+      "wellbeing": -2
+     },
+     "flags": [
+      "kept_open"
+     ],
+     "next": "budget"
+    }
+   ]
+  },
+  "budget": {
+   "id": "budget",
+   "chapter": "第2个月 · 真实预算",
+   "title": "真实预算",
+   "tags": [
+    "cost"
+   ],
+   "scene": {
+    "env": "home",
+    "time": "night",
+    "props": [
+     "coins",
+     "laptop"
+    ],
+    "caption": "台灯下，笔记本电脑上的一份费用表格。"
+   },
+   "narrative": "你终于把数字并排列出：学费、房租、保险、旅行，还有少赚一年收入的机会成本。本演示中的所有数字都是占位符，你可以换成自己的。总额比宣传的学费高，又比你凌晨三点担心的要低。你决定怎么处理它，才是真正的选择。",
+   "prompt": "你如何处理预算？",
+   "variants": [
+    {
+     "id": "budget_low",
+     "if": {
+      "profile": {
+       "funding": [
+        "self",
+        "private"
+       ]
+      }
+     },
+     "title": "真实预算，自费",
+     "narrative": "你把数字并排列出：学费、房租、保险、旅行，还有一年少赚的收入。这里的所有数字都是占位符，你可以换成自己的。如果主要靠积蓄和家人帮助来支付，总额很重，每一笔额外开销都很要紧。问题与其说是“我付不付得起”，不如说是“为了做到这件事，我愿意拿什么去换”。"
+    }
+   ],
+   "why": {
+    "text": "总费用通常高于宣传的学费。资金来源组合、兼职工作规定和汇率各不相同，而且会变化。",
+    "evidence": [
+     "c3_e2",
+     "c3_e5"
+    ]
+   },
+   "choices": [
+    {
+     "id": "scholarship",
+     "label": "申请奖学金和助教岗位",
+     "tradeoff": "可能降低成本，也要付出努力，但没有保证。",
+     "deltas": {
+      "funding_readiness": 10,
+      "flexibility": 2,
+      "wellbeing": -2
+     },
+     "flags": [
+      "applied_aid"
+     ],
+     "next": "term"
+    },
+    {
+     "id": "loan",
+     "label": "规划贷款或家人支持",
+     "tradeoff": "让这件事成为可能，也在日后带来一份责任。",
+     "deltas": {
+      "funding_readiness": 8,
+      "flexibility": -5
+     },
+     "flags": [
+      "loan"
+     ],
+     "next": "term"
+    },
+    {
+     "id": "cheaper_option",
+     "label": "寻找更便宜的项目",
+     "tradeoff": "成本更低，但契合度不同。",
+     "deltas": {
+      "funding_readiness": 7,
+      "academic_progress": -2
+     },
+     "next": "term"
+    },
+    {
+     "id": "delay_year",
+     "label": "推迟一年，多存些钱",
+     "tradeoff": "更从容，但势头更弱。",
+     "deltas": {
+      "funding_readiness": 8,
+      "flexibility": 3,
+      "academic_progress": -3
+     },
+     "flags": [
+      "delayed"
+     ],
+     "next": "term"
+    }
+   ]
+  },
+  "term": {
+   "id": "term",
+   "chapter": "第8个月 · 第一学期",
+   "title": "第一学期",
+   "tags": [
+    "adjustment"
+   ],
+   "scene": {
+    "env": "campus",
+    "time": "day",
+    "props": [
+     "book",
+     "two_people"
+    ],
+    "caption": "学生们在校园步道上交谈。"
+   },
+   "narrative": "第一学期比你预想的更快。阅读清单很长，小组作业取决于你还在慢慢了解的人，研讨会上大家提问的方式对你来说很新鲜。你很喜欢其中的一些部分。你也注意到，留给那些在家时让你保持稳定的事情的空闲时间少了很多。",
+   "prompt": "你把精力放在哪里？",
+   "variants": [
+    {
+     "id": "term_lang",
+     "if": {
+      "profile": {
+       "language": [
+        "basic"
+       ]
+      }
+     },
+     "title": "第一学期，用第二语言",
+     "narrative": "第一学期比你预想的更快。讲座用的语言，你读起来比现场听懂更容易，研讨讨论的速度快过你能翻译的速度。你提前准备笔记，仍然会错过笑话和背景。同学们很友善，你也感觉到自己的想法比自己的速度更好。"
+    },
+    {
+     "id": "term_work",
+     "if": {
+      "path": "B"
+     },
+     "title": "第一学期，带着工作经验",
+     "narrative": "第一学期过得很快，你带着多年的工作经验来到这里。你通过实际例子来读材料，会问别人不问的问题。更年轻的同学似乎更熟悉学术风格。你很清楚自己为什么在这里，却不太确定该如何使用你正在付费的这段时间。"
+    }
+   ],
+   "why": {
+    "text": "第一学期往往决定这一年怎么走：学习习惯、几个亲近的联系人和早期反馈，比完美的成绩更重要。",
+    "evidence": [
+     "c3_e1",
+     "c3_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "study_group",
+     "label": "组建学习小组",
+     "tradeoff": "支持与想法，以及共享的时间安排。",
+     "deltas": {
+      "academic_progress": 6,
+      "wellbeing": 4
+     },
+     "flags": [
+      "study_group"
+     ],
+     "next": "opportunity"
+    },
+    {
+     "id": "office_hours",
+     "label": "利用答疑时间并寻求反馈",
+     "tradeoff": "直接的帮助，还有一些勇气。",
+     "deltas": {
+      "academic_progress": 7,
+      "wellbeing": 1
+     },
+     "flags": [
+      "office_hours"
+     ],
+     "next": "opportunity"
+    },
+    {
+     "id": "part_time_work",
+     "label": "做一份兼职",
+     "tradeoff": "缓解经济压力，但会占用学习时间。",
+     "deltas": {
+      "funding_readiness": 6,
+      "experience": 5,
+      "academic_progress": -4,
+      "wellbeing": -3
+     },
+     "flags": [
+      "worked_part_time"
+     ],
+     "next": "opportunity"
+    },
+    {
+     "id": "rest_routine",
+     "label": "保护睡眠和作息规律",
+     "tradeoff": "支撑你，但会牺牲一些产出。",
+     "deltas": {
+      "wellbeing": 8,
+      "academic_progress": -2
+     },
+     "flags": [
+      "routine"
+     ],
+     "next": "opportunity"
+    }
+   ]
+  },
+  "opportunity": {
+   "id": "opportunity",
+   "chapter": "第12个月 · 中途机会",
+   "title": "中途机会",
+   "tags": [
+    "opportunity"
+   ],
+   "scene": {
+    "env": "office",
+    "time": "day",
+    "props": [
+     "handshake",
+     "letter"
+    ],
+    "caption": "明亮的办公室里一次握手，桌上放着一封实习录用信。"
+   },
+   "narrative": "一个机会出现了：带薪实习、研究助理岗位，或者你认识的人引荐。它既符合你的目标，也撞上了你的考试。答应下来会给你经验和收入。它也会占用你原本计划做别的事的时间，而没人能告诉你哪种代价更大。",
+   "prompt": "你如何回应？",
+   "why": {
+    "text": "项目中途的机会往往来自你认识的人，它们会占用学习时间。",
+    "evidence": [
+     "c3_e3",
+     "c3_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "take_it",
+     "label": "接受并调整你的负担",
+     "tradeoff": "经验与收入，但日程繁重。",
+     "deltas": {
+      "experience": 9,
+      "funding_readiness": 5,
+      "wellbeing": -4,
+      "academic_progress": -2
+     },
+     "flags": [
+      "took_internship"
+     ],
+     "next": "after"
+    },
+    {
+     "id": "negotiate_time",
+     "label": "协商减少工时",
+     "tradeoff": "一个平衡的版本，前提是对方同意。",
+     "deltas": {
+      "experience": 5,
+      "wellbeing": 1,
+      "funding_readiness": 3
+     },
+     "flags": [
+      "negotiated_hours"
+     ],
+     "next": "after"
+    },
+    {
+     "id": "defer_it",
+     "label": "推迟到考试之后",
+     "tradeoff": "保护成绩，但机会可能就没了。",
+     "deltas": {
+      "academic_progress": 4,
+      "flexibility": 2,
+      "experience": -2
+     },
+     "next": "after"
+    },
+    {
+     "id": "decline_it",
+     "label": "拒绝并保持专注",
+     "tradeoff": "专注，以及一份更安静的简历。",
+     "deltas": {
+      "academic_progress": 5,
+      "experience": -3
+     },
+     "next": "after"
+    }
+   ]
+  },
+  "after": {
+   "id": "after",
+   "chapter": "第18个月 · 毕业之后",
+   "title": "毕业之后",
+   "tags": [
+    "decision"
+   ],
+   "scene": {
+    "env": "street",
+    "time": "dawn",
+    "props": [
+     "door",
+     "person"
+    ],
+    "caption": "黎明时分，一名毕业生站在门口。"
+   },
+   "narrative": "学位即将完成。你对这个领域和自己都有了更多了解，而之后的路并不像宣传册上说的那样清晰。工作许可规定、就业市场和个人财务状况都影响着什么是可能的。这是用真实信息而非希望来做决定的好时机。",
+   "prompt": "你接下来做什么？",
+   "why": {
+    "text": "学位之后的结果取决于市场、规定和你自己的人脉。请查阅官方来源了解许可和就业条款。",
+    "evidence": [
+     "c3_e5",
+     "c3_e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "stay_work",
+     "label": "在求学地找工作",
+     "tradeoff": "依托你的人脉，并取决于现行规定。",
+     "deltas": {
+      "experience": 6,
+      "flexibility": 2,
+      "funding_readiness": 3
+     },
+     "flags": [
+      "stay_abroad"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "go_home",
+     "label": "回国并运用你的学位",
+     "tradeoff": "熟悉的地方，不同的人脉。",
+     "deltas": {
+      "wellbeing": 5,
+      "flexibility": 3,
+      "experience": 2
+     },
+     "flags": [
+      "returned"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "further_study",
+     "label": "继续攻读博士或其他项目",
+     "tradeoff": "更深入的学习，更多的年头。",
+     "deltas": {
+      "academic_progress": 6,
+      "funding_readiness": -5,
+      "flexibility": -3
+     },
+     "flags": [
+      "further"
+     ],
+     "next": "@end"
+    },
+    {
+     "id": "third_country",
+     "label": "看看第三个国家",
+     "tradeoff": "新的选择，新的开始。",
+     "deltas": {
+      "flexibility": 7,
+      "experience": 2,
+      "wellbeing": -3
+     },
+     "flags": [
+      "third_country"
+     ],
+     "next": "@end"
+    }
+   ]
+  },
+  "st_m1": {
+   "id": "st_m1",
+   "stress": true,
+   "chapter": "压力测试 · 资金不足",
+   "title": "资金不足",
+   "tags": [
+    "risk"
+   ],
+   "scene": {
+    "env": "home",
+    "time": "night",
+    "props": [
+     "alert",
+     "coins"
+    ],
+    "caption": "黑暗房间里，手机屏幕上亮起一条银行通知。"
+   },
+   "narrative": "你指望的一笔资金没有到账：付款延迟、奖学金变少、家庭变故。缺口不算巨大，而且来得不是时候。这是一个假设的压力事件，用来检验你的计划。它并不说明资金不足发生的频率。",
+   "prompt": "你如何回应？",
+   "why": {
+    "text": "只有单一来源的资金计划是脆弱的。压力测试显示计划会在哪里弯曲，但并不预测它一定会弯。",
+    "evidence": [
+     "c3_e5"
+    ]
+   },
+   "choices": [
+    {
+     "id": "emergency_aid",
+     "label": "向学校询问紧急援助",
+     "tradeoff": "可能有帮助，也需要坦诚。",
+     "deltas": {
+      "funding_readiness": 6,
+      "wellbeing": 1
+     },
+     "next": "@return"
+    },
+    {
+     "id": "more_hours",
+     "label": "多工作几个小时",
+     "tradeoff": "填补缺口，也占用学习时间。",
+     "deltas": {
+      "funding_readiness": 6,
+      "academic_progress": -4,
+      "wellbeing": -4
+     },
+     "next": "@return"
+    },
+    {
+     "id": "cut_spending",
+     "label": "大幅削减开支",
+     "tradeoff": "立竿见影，也毫无乐趣。",
+     "deltas": {
+      "funding_readiness": 4,
+      "wellbeing": -3
+     },
+     "next": "@return"
+    },
+    {
+     "id": "family_talk",
+     "label": "和家人谈谈寻求帮助",
+     "tradeoff": "得到缓解，也需要一次谈话。",
+     "deltas": {
+      "funding_readiness": 5,
+      "flexibility": -2
+     },
+     "next": "@return"
+    }
+   ]
+  }
+ },
+ "stress": [
+  {
+   "event": "st_m1",
+   "before": "opportunity"
+  }
+ ],
+ "endings": [
+  {
+   "id": "aligned",
+   "title": "与目标一致的学位",
+   "if": {
+    "min": {
+     "academic_progress": 60,
+     "experience": 50
+    }
+   },
+   "summary": "你把这个项目用于自己选择的方向。知识和经历指向同一个方向，下一步感觉像是延续。",
+   "uncertain": [
+    "就业市场是否会与你的技能匹配",
+    "留下或回国的规则会如何变化",
+    "目标是否会保持不变"
+   ]
+  },
+  {
+   "id": "stretched",
+   "title": "高成本换来的好结果",
+   "if": {
+    "min": {
+     "academic_progress": 55
+    },
+    "max": {
+     "wellbeing": 48
+    }
+   },
+   "summary": "你在纸面上做得很好，却为此付出了精力。结果是真实的，随之而来的疲惫也是真实的。",
+   "uncertain": [
+    "恢复需要多长时间",
+    "这样的节奏是否必要",
+    "如果重来一次，你会保护什么"
+   ]
+  },
+  {
+   "id": "prepared_later",
+   "title": "准备更充分的起点",
+   "if": {
+    "path": "B",
+    "min": {
+     "funding_readiness": 58
+    }
+   },
+   "summary": "先工作让你有了积蓄，也更清楚自己的理由。学位晚些开始，但基础更稳。",
+   "uncertain": [
+    "这个项目是否仍然合适",
+    "你是否真的会去申请",
+    "这段延迟在其他方面让你付出了什么"
+   ]
+  },
+  {
+   "id": "local_fit",
+   "title": "一条更近、更从容的路",
+   "if": {
+    "path": "C",
+    "min": {
+     "wellbeing": 55
+    }
+   },
+   "summary": "你选择了就近和支持。它可能牺牲了一些广度，但保护了你的精力和金钱。",
+   "uncertain": [
+    "本地的人脉是否足够",
+    "是否有一个更强的项目遥不可及",
+    "谨慎是否才是真正的原因"
+   ]
+  },
+  {
+   "id": "tight",
+   "title": "一个守住了的紧凑计划",
+   "if": {
+    "max": {
+     "funding_readiness": 45
+    }
+   },
+   "summary": "从头到尾钱都紧张。你想办法撑了过去，它也限制了你能够答应的事。",
+   "uncertain": [
+    "还剩多少债务或帮助",
+    "哪些机会你负担不起",
+    "接下来一年会是什么样"
+   ]
+  },
+  {
+   "id": "mixed",
+   "title": "喜忧参半，仍未有定论",
+   "if": {},
+   "summary": "没有单一因素占主导。有些事顺利，有些事不顺，而那些悬而未决的问题比一个分数更有用。",
+   "uncertain": [
+    "哪些假设是错的",
+    "接下来要核实什么",
+    "事后看来你会改变什么"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "c3_e1",
+   "provenance": "illustrative_demo",
+   "source_title": "示意性综合：问问校友毕业生实际在做什么",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "常见建议的综合：与校友交谈比招生简章更能如实反映结果。",
+   "insight_type": "opportunity",
+   "claim": "校友交谈往往比项目材料更能坦率地反映结果。",
+   "context": "比较项目的申请者。",
+   "limitations": "仅为示意。每位校友只代表一条路径。",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "id": "c3_e2",
+   "provenance": "illustrative_demo",
+   "source_title": "示意性综合：总费用超过学费",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "常见说法的综合：房租、保险和一年没有收入，使总费用远高于学费本身。",
+   "insight_type": "challenge",
+   "claim": "出国读硕士的总费用通常高于学费本身。",
+   "context": "计划出国留学的学生。",
+   "limitations": "仅为示意。它没有给出数字；请用你自己的数字来比较。",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "cost"
+   ]
+  },
+  {
+   "id": "c3_e3",
+   "provenance": "illustrative_demo",
+   "source_title": "示意性综合：先工作能厘清目标",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "一些经历的综合：几年工作让读学位的原因更清晰，另一些则是离开工作后始终没有去读。",
+   "insight_type": "contradiction",
+   "claim": "先工作可以让你更清楚为什么想读学位，也可能让你永远不去读。各人经历不同。",
+   "context": "在读书前权衡工作的人。",
+   "limitations": "仅为示意。",
+   "confidence_label": "mixed-evidence",
+   "tags": [
+    "work-first"
+   ]
+  },
+  {
+   "id": "c3_e4",
+   "provenance": "illustrative_demo",
+   "source_title": "示意性综合：本地项目也能很好地匹配",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "一些经历的综合：本地项目以更低成本提供了相同技能，另一些人说海外的人脉才是主要收获。",
+   "insight_type": "contradiction",
+   "claim": "本地项目是否与海外项目相当取决于目标，各人说法不一。",
+   "context": "比较本地与海外选择的申请者。",
+   "limitations": "仅为示意。请比较具体项目。",
+   "confidence_label": "mixed-evidence",
+   "tags": [
+    "local"
+   ]
+  },
+  {
+   "id": "c3_e5",
+   "provenance": "illustrative_demo",
+   "source_title": "示意性综合：毕业后的规则会变化",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "一个反复出现的提醒的综合：毕业后留下和工作的规则会变化，较早的帖子可能不再适用。",
+   "insight_type": "risk",
+   "claim": "毕业后留下或工作的规则会随时间变化，因此请查看官方来源。",
+   "context": "国际学生。",
+   "limitations": "这不是法律建议，也不陈述任何现行规则。",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "authorization"
+   ]
+  },
+  {
+   "id": "c3_e6",
+   "provenance": "illustrative_demo",
+   "source_title": "示意性综合：第一学期定下模式",
+   "source_url": null,
+   "author_name": null,
+   "published_at": null,
+   "excerpt": "学生经历的综合：第一学期形成的习惯，以及几个亲近的联系人，塑造了项目的其余部分。",
+   "insight_type": "experience",
+   "claim": "第一学期形成的习惯和联系人往往塑造项目的其余部分。",
+   "context": "初到新国家的学生。",
+   "limitations": "仅为示意。",
+   "confidence_label": "hypothesis",
+   "tags": [
+    "adjustment"
+   ]
+  }
+ ],
+ "queries": [
+  "出国读研 还是 先工作 经验",
+  "留学 费用 后悔 真实",
+  "海外硕士 毕业 就业 体验"
+ ]
+}

@@ -30,7 +30,7 @@ for item in (ROOT / "static").iterdir():
 
 api = a.api.rstrip("/")
 idx = (ROOT / "static" / "index.html").read_text(encoding="utf-8")
-idx = idx.replace('window.WHATIF_API = window.WHATIF_API || "";', f'window.WHATIF_API = "{api}";')
+idx = idx.replace('window.WHATIF_API = window.WHATIF_API || "";', f'window.WHATIF_API = "{api or "none"}";')
 if a.index:
     idx = idx.replace('<meta name="robots" content="noindex">\n', "")
 (out / "index.html").write_text(idx, encoding="utf-8")

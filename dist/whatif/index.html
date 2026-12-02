@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1128">
+<title>WHAT IF? Decision simulator</title>
+<meta name="description" content="Explore a real decision as a choice-driven simulation built from community knowledge.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a1128'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%2338d3e8' font-family='Arial' font-weight='700'>?</text></svg>">
+<link rel="stylesheet" href="static/v3.css">
+<script src="static/engine.js"></script>
+<script src="static/scenes.js"></script>
+<script src="static/v3-i18n.js"></script>
+<script>window.WHATIF_API = "none";</script>
+<script src="static/v3.js"></script>
+<script defer src="static/vendor/alpine.min.js"></script>
+</head>
+<body x-data="app()" x-init="init()">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ top navigation ============ -->
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#/" aria-label="WHAT IF? home"><span class="q">?</span>WHAT IF</a>
+    <nav class="links" :class="{open: menu}" aria-label="Main">
+      <a href="#/" @click="menu=false" x-text="t('nav_explore')"></a>
+      <a href="#/mine" @click="menu=false" x-text="t('nav_mine')"></a>
+      <a href="#/how" @click="menu=false" x-text="t('nav_how')"></a>
+      <div class="menu-row">
+        <label class="sr" for="lang" x-text="t('lang')"></label>
+        <select id="lang" :value="lang" @change="setLang($event.target.value)">
+          <option value="en">English</option><option value="zh">中文</option><option value="vi">Tiếng Việt</option>
+        </select>
+        <button class="link-btn" @click="resetDemo()" x-text="t('reset')"></button>
+      </div>
+    </nav>
+    <button class="burger" :aria-expanded="menu" aria-label="Menu" @click="menu=!menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<template x-if="loadErr">
+  <section class="wrap page"><div class="card center"><p x-text="t('err_load')"></p><button class="btn" @click="loadCases()" x-text="t('retry')"></button></div></section>
+</template>
+<template x-if="!ready && !loadErr"><section class="wrap page"><p class="muted" x-text="t('loading')"></p></section></template>
+
+<template x-if="ready">
+<div>
+
+<!-- ============ HOME ============ -->
+<template x-if="route.name==='home'">
+<div>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <h1 x-text="t('hero_h')"></h1>
+        <p class="lead" x-text="t('hero_p')"></p>
+        <div class="row">
+          <a class="btn primary" href="#/decision/new" x-text="t('cta_explore')"></a>
+          <a class="btn" href="#/how" x-text="t('cta_how')"></a>
+        </div>
+      </div>
+      <div class="hero-art" x-html="scene({env:'airport',time:'dawn',props:['plane','suitcase','map'],caption:'Illustration of a traveller at an airport at dawn'})"></div>
+    </div>
+  </section>
+
+  <template x-if="latestActive()">
+    <section class="wrap page tight">
+      <h2 x-text="t('cont_h')"></h2>
+      <div class="card resume">
+        <div class="thumb" x-html="scene(sceneOf(latestActive()))"></div>
+        <div class="grow">
+          <p class="eyebrow"><span x-text="cases[latestActive().caseId].category"></span></p>
+          <h3 x-text="f(cases[latestActive().caseId].title, latestActive().caseId)"></h3>
+          <p class="muted"><span x-text="pathOf(latestActive()).title"></span> · <span x-text="latestActive().history.length"></span> / <span x-text="t('chapter')"></span></p>
+        </div>
+        <a class="btn primary" :href="'#/sim/'+latestActive().caseId+'/'+latestActive().id" x-text="t('cont_open')"></a>
+      </div>
+    </section>
+  </template>
+
+  <section class="wrap page" id="cases">
+    <h2 x-text="t('cases_h')"></h2>
+    <div class="grid3">
+      <template x-for="id in ['career','startup','masters']" :key="id">
+        <article class="card case">
+          <div class="art" x-html="scene(cases[id].cover)"></div>
+          <div class="body">
+            <p class="eyebrow"><span x-text="cases[id].category"></span> · <span x-text="cases[id].minutes"></span> <span x-text="t('min')"></span></p>
+            <h3 x-text="cases[id].title"></h3>
+            <p class="muted" x-text="cases[id].blurb"></p>
+            <a class="btn primary" :href="'#/decision/new?case='+id" x-text="t('play')"></a>
+          </div>
+        </article>
+      </template>
+    </div>
+    <p class="note" x-text="t('note_demo')"></p>
+  </section>
+
+  <section class="wrap page" id="how">
+    <h2 x-text="t('how_h')"></h2>
+    <ol class="how">
+      <li><h3 x-text="t('how1_h')"></h3><p x-text="t('how1_p')"></p></li>
+      <li><h3 x-text="t('how2_h')"></h3><p x-text="t('how2_p')"></p></li>
+      <li><h3 x-text="t('how3_h')"></h3><p x-text="t('how3_p')"></p></li>
+    </ol>
+  </section>
+</div>
+</template>
+
+<!-- ============ HOW ============ -->
+<template x-if="route.name==='how'">
+<section class="wrap page narrow">
+  <h1 x-text="t('how_h')"></h1>
+  <ol class="how vert">
+    <li><h3 x-text="t('how1_h')"></h3><p x-text="t('how1_p')"></p></li>
+    <li><h3 x-text="t('how2_h')"></h3><p x-text="t('how2_p')"></p></li>
+    <li><h3 x-text="t('how3_h')"></h3><p x-text="t('how3_p')"></p></li>
+  </ol>
+  <p class="note" x-text="t('not_consensus')"></p>
+  <a class="btn primary" href="#/decision/new" x-text="t('cta_explore')"></a>
+</section>
+</template>
+
+<!-- ============ MY SIMULATIONS ============ -->
+<template x-if="route.name==='mine'">
+<section class="wrap page">
+  <h1 x-text="t('mine_h')"></h1>
+  <template x-if="!allRuns().length"><div class="card center"><p class="muted" x-text="t('mine_none')"></p><a class="btn primary" href="#/" x-text="t('nav_explore')"></a></div></template>
+  <div class="list">
+    <template x-for="r in allRuns()" :key="r.id">
+      <div class="card row-card" x-show="cases[r.caseId]">
+        <div class="thumb" x-html="scene(sceneOf(r))"></div>
+        <div class="grow">
+          <h3 x-text="f(cases[r.caseId].title, r.caseId)"></h3>
+          <p class="muted"><span x-text="pathOf(r).title"></span> · <span x-text="r.status==='ended' ? t('finished') : t('in_progress')"></span><template x-if="r.stress"><span> · <span x-text="t('stress_on')"></span></span></template><template x-if="r.branch"><span> · ↳ <span x-text="t('cmp_branch_of')"></span></span></template> · <span x-text="fmtDate(r.updatedAt)"></span></p>
+          <template x-if="r.endingId"><p><strong x-text="t('result')+': '"></strong><span x-text="cases[r.caseId].endings.find(e=>e.id===r.endingId).title"></span></p></template>
+        </div>
+        <div class="actions">
+          <a class="btn" :href="'#/sim/'+r.caseId+'/'+r.id" x-text="t('open')"></a>
+          <a class="btn" :href="'#/compare/'+r.caseId" x-text="t('to_compare')"></a>
+          <button class="btn ghost" @click="delRun(r.id)" x-text="t('del')"></button>
+        </div>
+      </div>
+    </template>
+  </div>
+</section>
+</template>
+
+<!-- ============ DECISION / NEW ============ -->
+<template x-if="route.name==='decision'">
+<section class="wrap page narrow">
+  <h1 x-text="t('new_h')"></h1>
+  <label class="sr" for="q" x-text="t('new_h')"></label>
+  <textarea id="q" class="bigq" rows="3" x-model="draft.question" :placeholder="t('new_ph')"></textarea>
+  <template x-if="isCustomQuestion()">
+    <div class="banner info">
+      <p x-text="t('custom_note')"></p>
+      <a class="btn" x-show="api.ok && api.llm" href="static/custom.html" x-text="t('custom_btn')"></a>
+      <p class="muted" x-show="!(api.ok && api.llm)" x-text="t('custom_off')"></p>
+    </div>
+  </template>
+  <p class="eyebrow" x-text="t('pick_case')"></p>
+  <div class="chips">
+    <template x-for="id in ['career','startup','masters']" :key="id">
+      <button class="chip" :class="{on: draft.caseId===id}" :aria-pressed="draft.caseId===id" @click="pickSample(id)" x-text="cases[id].title"></button>
+    </template>
+  </div>
+
+  <form class="card form" @submit.prevent="submitProfile()">
+    <div class="form-head"><h2 x-text="t('profile_h')"></h2><p class="muted" x-text="t('step_of',{a:1,b:3})"></p></div>
+    <template x-for="fld in visibleFields()" :key="fld.id">
+      <fieldset class="field">
+        <legend x-text="fld.label"></legend>
+        <p class="why" x-show="fld.why"><span class="sr" x-text="t('profile_why')+': '"></span><span x-text="fld.why"></span></p>
+        <template x-if="fld.type==='text'"><input type="text" maxlength="40" x-model="draft.profile[fld.id]" :aria-label="fld.label"></template>
+        <template x-if="fld.type==='select'">
+          <div class="opts">
+            <template x-for="o in fld.options" :key="o[0]">
+              <label class="opt" :class="{on: draft.profile[fld.id]===o[0]}"><input type="radio" :name="fld.id" :value="o[0]" x-model="draft.profile[fld.id]"><span x-text="o[1]"></span></label>
+            </template>
+          </div>
+        </template>
+        <template x-if="fld.type==='multi'">
+          <div>
+            <p class="muted small" x-show="fld.max" x-text="t('pick_up_to',{n:fld.max})"></p>
+            <div class="opts">
+              <template x-for="o in fld.options" :key="o[0]">
+                <button type="button" class="opt" :class="{on: (draft.profile[fld.id]||[]).includes(o[0])}" :aria-pressed="(draft.profile[fld.id]||[]).includes(o[0])" @click="toggleMulti(fld,o[0])"><span x-text="o[1]"></span></button>
+              </template>
+            </div>
+          </div>
+        </template>
+      </fieldset>
+    </template>
+    <button type="button" class="link-btn" x-show="hasOptional()" @click="draft.more=!draft.more" x-text="draft.more ? t('less_ctx') : t('more_ctx')"></button>
+    <p class="note" x-text="t('private_note')"></p>
+    <div class="row"><a class="btn" href="#/" x-text="t('back')"></a><button class="btn primary" type="submit" x-text="t('continue')"></button></div>
+  </form>
+</section>
+</template>
+
+<!-- ============ KNOWLEDGE ============ -->
+<template x-if="route.name==='knowledge' && hasCase">
+<section class="wrap page">
+  <p class="eyebrow"><span x-text="kase.category"></span> · <span x-text="t('step_of',{a:2,b:3})"></span></p>
+  <h1 x-text="kase.title"></h1>
+  <p class="lead" x-text="f(kase.question)"></p>
+  <div class="banner warn"><span aria-hidden="true">⚠</span> <p x-text="t('not_consensus')"></p></div>
+  <h2 x-text="t('know_h')"></h2>
+  <p class="muted" x-text="t('know_p')"></p>
+
+  <template x-for="g in groups()" :key="g.type">
+    <div class="group">
+      <h3 x-text="t('t_'+g.type)"></h3>
+      <div class="grid3 cards">
+        <template x-for="e in g.items" :key="e.id">
+          <article class="card persp">
+            <p class="badges"><span class="badge" :class="'p-'+e.provenance" x-text="t('prov_'+e.provenance)"></span><span class="badge soft" x-text="t('conf_'+e.confidence_label)"></span></p>
+            <p class="claim" x-text="e.claim"></p>
+            <p class="muted small" x-text="e.context"></p>
+            <button class="link-btn" @click="openSource(e)" x-text="t('source')+' →'"></button>
+          </article>
+        </template>
+      </div>
+    </div>
+  </template>
+
+  <div class="group">
+    <h3 x-text="t('live_h')"></h3>
+    <p class="muted" x-show="live.state==='off'" x-text="t('live_none')"></p>
+    <p class="muted" x-show="live.state==='loading'" x-text="t('live_loading')"></p>
+    <p class="muted" x-show="live.state==='err'" x-text="t('live_err')"></p>
+    <template x-if="live.state==='ok'">
+      <div>
+        <p class="muted small" x-text="t('live_count',{n:live.n})"></p>
+        <div class="grid3 cards">
+          <template x-for="it in live.items" :key="it.url||it.id">
+            <article class="card persp">
+              <p class="badges"><span class="badge p-zhihu_official_api" x-text="t('prov_zhihu_official_api')"></span></p>
+              <p class="claim" x-text="it.title"></p>
+              <p class="muted small" x-text="(it.excerpt||'').slice(0,160)"></p>
+              <p class="muted small"><span x-text="it.author||''"></span> <span x-show="it.votes!=null" x-text="'· '+it.votes+' '+t('votes')"></span></p>
+              <a :href="it.url" target="_blank" rel="noopener noreferrer" x-text="t('view_original')+' ↗'"></a>
+            </article>
+          </template>
+        </div>
+      </div>
+    </template>
+  </div>
+  <div class="row sticky-row"><a class="btn" :href="'#/decision/new?case='+kase.id" x-text="t('back')"></a><a class="btn primary" :href="'#/paths/'+kase.id" x-text="t('next_paths')"></a></div>
+</section>
+</template>
+
+<!-- ============ PATHS ============ -->
+<template x-if="route.name==='paths' && hasCase">
+<section class="wrap page">
+  <p class="eyebrow" x-text="t('step_of',{a:3,b:3})"></p>
+  <h1 x-text="t('paths_h')"></h1>
+  <p class="muted" x-text="t('paths_p')"></p>
+  <div class="grid3 paths">
+    <template x-for="p in kase.paths" :key="p.id">
+      <article class="card pathcard">
+        <div class="art" x-html="scene(p.scene)"></div>
+        <div class="body">
+          <h3 x-text="p.title"></h3>
+          <p class="muted" x-text="p.summary"></p>
+          <h4 x-text="t('best')"></h4><ul><template x-for="x in p.best"><li x-text="x"></li></template></ul>
+          <h4 x-text="t('costs')"></h4><ul><template x-for="x in p.costs"><li x-text="x"></li></template></ul>
+          <h4 x-text="t('assume')"></h4><ul class="amber"><template x-for="x in p.assumptions"><li x-text="x"></li></template></ul>
+          <button class="btn primary block" @click="startPath(p.id)" x-text="t('explore_path')"></button>
+        </div>
+      </article>
+    </template>
+  </div>
+  <label class="stress"><input type="checkbox" x-model="stressOn"> <span><strong x-text="t('stress_label')"></strong><br><span class="muted small" x-text="t('stress_help')"></span></span></label>
+</section>
+</template>
+
+<!-- ============ SIMULATION ============ -->
+<template x-if="route.name==='sim' && hasCase && hasRun">
+<section class="sim">
+  <div class="wrap simbar">
+    <div class="grow">
+      <p class="eyebrow"><span x-text="kase.title"></span> · <span x-text="pathOf(run).title"></span><template x-if="run.stress"><span class="badge amber" x-text="t('stress_badge')"></span></template><template x-if="run.branch"><span class="badge soft">↳ <span x-text="t('cmp_branch_of')"></span></span></template></p>
+    </div>
+    <button class="btn small mobile-only" @click="sheet=!sheet" :aria-expanded="sheet" x-text="t('status')"></button>
+    <button class="btn small" @click="askOpen()" x-text="t('ask_ai')"></button>
+    <a class="btn small ghost" href="#/" x-text="t('save_exit')"></a>
+  </div>
+
+  <div class="wrap simgrid">
+    <!-- main column -->
+    <div class="simmain">
+      <template x-if="run.status==='active' && ev()">
+        <div>
+          <figure class="scene"><div class="art" x-html="scene(ev().scene)"></div><figcaption class="chapter" x-text="f(ev().chapter)"></figcaption></figure>
+          <article class="story">
+            <h2 x-text="f(ev().variantId ? ev().title : ev().title)"></h2>
+            <p class="narr" x-text="f(ev().narrative)"></p>
+            <details class="why" open>
+              <summary x-text="t('why_matters')"></summary>
+              <p x-text="ev().why.text"></p>
+              <p class="cites"><template x-for="id in ev().why.evidence" :key="id"><button class="cite" @click="openSource(evById(id))" :aria-label="t('source')+' '+id" x-text="'['+id.split('_').pop()+']'"></button></template></p>
+            </details>
+            <h3 class="prompt" x-text="f(ev().prompt)"></h3>
+            <div class="choices">
+              <template x-for="(c,i) in choices()" :key="c.id">
+                <button class="choice" @click="choose(c.id)">
+                  <span class="letter" x-text="String.fromCharCode(65+i)"></span>
+                  <span class="ctext"><strong x-text="f(c.label)"></strong><span class="tradeoff" x-text="c.tradeoff"></span></span>
+                </button>
+              </template>
+            </div>
+          </article>
+        </div>
+      </template>
+
+      <template x-if="run.status==='ended' && ending()">
+        <article class="story ended">
+          <p class="eyebrow" x-text="t('ended_h')"></p>
+          <h2 x-text="ending().title"></h2>
+          <p class="narr" x-text="ending().summary"></p>
+          <h3 x-text="t('chain')"></h3>
+          <ol class="chain">
+            <template x-for="(h,i) in run.history" :key="i"><li><span class="muted" x-text="eventTitle(run,h.eventId,h.variantId)+': '"></span><strong x-text="f(h.label)"></strong></li></template>
+          </ol>
+          <template x-if="drivers().length">
+            <div><h3 x-text="t('bp_tradeoffs')"></h3><ul>
+              <template x-for="d in drivers()" :key="d.i"><li><strong x-text="f(d.label)"></strong> <span class="muted" x-text="'— '+d.indicator+' '+(d.delta>0?'▲ +':'▼ ')+d.delta"></span></li></template>
+            </ul></div>
+          </template>
+          <h3 x-text="t('uncertain_h')"></h3>
+          <ul class="amber"><template x-for="u in ending().uncertain"><li x-text="u"></li></template></ul>
+          <div class="row">
+            <a class="btn primary" :href="'#/blueprint/'+kase.id" x-text="t('to_blueprint')"></a>
+            <a class="btn" :href="'#/compare/'+kase.id" x-text="t('to_compare')"></a>
+            <a class="btn" :href="'#/paths/'+kase.id" x-text="t('try_other')"></a>
+          </div>
+          <p class="note" x-text="t('status_tip')"></p>
+        </article>
+      </template>
+    </div>
+
+    <!-- side column: status + branch map -->
+    <aside class="side" :class="{sheet: sheet}">
+      <div class="card status">
+        <h3 x-text="t('status')"></h3>
+        <p class="muted small" x-text="t('status_tip')"></p>
+        <template x-for="ind in kase.indicators" :key="ind.id">
+          <div class="ind" :title="ind.hint">
+            <div class="ind-top"><span x-text="ind.label"></span><span><strong x-text="run.vars[ind.id]"></strong><template x-if="deltaOf(ind.id)"><span class="delta" :class="deltaOf(ind.id)>0 ? 'up' : 'down'" x-text="' '+sign(deltaOf(ind.id))"></span></template></span></div>
+            <div class="track" role="img" :aria-label="ind.label+' '+run.vars[ind.id]+' / 100. '+ind.hint"><div class="fill" :style="'width:'+bar(run.vars[ind.id])"></div></div>
+            <p class="hint" x-text="ind.hint"></p>
+          </div>
+        </template>
+      </div>
+      <div class="card map">
+        <h3 x-text="t('map_h')"></h3>
+        <p class="muted small" x-text="t('map_tip')"></p>
+        <ol class="nodes">
+          <template x-for="(h,i) in run.history" :key="i">
+            <li class="node done">
+              <button @click="replayFrom(i)" :title="t('replay')"><span class="dot"></span><span class="nt"><strong x-text="eventTitle(run,h.eventId,h.variantId)"></strong><span class="muted small" x-text="f(h.label)"></span></span></button>
+            </li>
+          </template>
+          <template x-if="run.status==='active' && ev()"><li class="node now"><span class="dot"></span><span class="nt"><strong x-text="f(ev().title)"></strong><span class="muted small" x-text="t('now')"></span></span></li></template>
+          <li class="node lock"><span class="dot"></span><span class="nt muted" x-text="'· · · '+t('future')"></span></li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+</section>
+</template>
+
+<!-- ============ COMPARE ============ -->
+<template x-if="route.name==='compare' && hasCase">
+<section class="wrap page">
+  <h1 x-text="t('cmp_h')"></h1>
+  <p class="muted" x-text="t('cmp_p')"></p>
+  <template x-if="runsOf(kase.id).filter(r=>r.history.length).length<2">
+    <div class="card center"><p x-text="t('cmp_need')"></p><a class="btn primary" :href="'#/paths/'+kase.id" x-text="t('cmp_go')"></a></div>
+  </template>
+  <template x-if="runsOf(kase.id).filter(r=>r.history.length).length>=2">
+    <div>
+      <p class="eyebrow" x-text="t('cmp_pick')"></p>
+      <div class="chips">
+        <template x-for="r in runsOf(kase.id).filter(r=>r.history.length)" :key="r.id">
+          <button class="chip" :class="{on: cmpPick.includes(r.id)}" :aria-pressed="cmpPick.includes(r.id)" @click="toggleCmp(r.id)"><span x-text="runLabel(r)"></span><span x-show="r.branch"> ↳</span></button>
+        </template>
+      </div>
+
+      <div class="cmp" :style="'--n:'+cmpRuns().length">
+        <template x-for="r in cmpRuns()" :key="r.id">
+          <article class="card cmpcol">
+            <h3 x-text="runLabel(r)"></h3>
+            <p class="muted small"><span x-show="r.branch">↳ <span x-text="t('cmp_branch_of')"></span> · </span><span x-text="r.status==='ended' ? t('finished') : t('cmp_unfinished')"></span></p>
+            <template x-if="r.endingId"><p><strong x-text="kase.endings.find(e=>e.id===r.endingId).title"></strong></p></template>
+
+            <h4 x-text="t('cmp_history')"></h4>
+            <ol class="hist"><template x-for="(h,i) in r.history" :key="i"><li><span class="muted small" x-text="eventTitle(r,h.eventId,h.variantId)"></span><br><span x-text="f(h.label, r.caseId)"></span></li></template></ol>
+
+            <h4 x-text="t('cmp_changes')"></h4>
+            <p class="note" x-text="t('illus_only')"></p>
+            <template x-for="ind in kase.indicators" :key="ind.id">
+              <div class="spark">
+                <div class="ind-top"><span class="small" x-text="ind.label"></span><span class="small"><span x-text="t('cmp_start')+' '+r.startVars[ind.id]"></span> → <strong x-text="t('cmp_end')+' '+r.vars[ind.id]"></strong></span></div>
+                <svg viewBox="0 0 100 32" preserveAspectRatio="none" role="img" :aria-label="ind.label+' '+r.startVars[ind.id]+' → '+r.vars[ind.id]"><line x1="0" y1="15" x2="100" y2="15" class="mid"/><polyline :points="runSeries(r, ind.id)" fill="none" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>
+              </div>
+            </template>
+
+            <h4 x-text="t('cmp_opps')"></h4>
+            <ul><template x-for="x in tagTitles(r,['opportunity'])"><li x-text="x"></li></template></ul>
+            <h4 x-text="t('cmp_risks')"></h4>
+            <ul class="amber"><template x-for="x in tagTitles(r,['risk','cost'])"><li x-text="x"></li></template></ul>
+            <h4 x-text="t('cmp_assume')"></h4>
+            <ul class="amber"><template x-for="x in pathOf(r).assumptions"><li x-text="x"></li></template></ul>
+          </article>
+        </template>
+      </div>
+
+      <template x-if="cmpRuns().length>=2">
+        <div class="card changed">
+          <h3 x-text="t('cmp_changed')"></h3>
+          <template x-for="(r,i) in cmpRuns().slice(1)" :key="r.id">
+            <p>
+              <template x-if="diverge(cmpRuns()[0], r)">
+                <span><template x-if="diverge(cmpRuns()[0], r).path"><span x-text="pathOf(cmpRuns()[0]).title+' ⇄ '+pathOf(r).title"></span></template>
+                <template x-if="!diverge(cmpRuns()[0], r).path"><span x-text="t('cmp_diverge',{e:diverge(cmpRuns()[0], r).e, a:diverge(cmpRuns()[0], r).a, b:diverge(cmpRuns()[0], r).b})"></span></template></span>
+              </template>
+              <template x-if="!diverge(cmpRuns()[0], r)"><span x-text="t('cmp_same')"></span></template>
+            </p>
+          </template>
+        </div>
+      </template>
+      <div class="row"><a class="btn primary" :href="'#/blueprint/'+kase.id" x-text="t('to_blueprint')"></a><a class="btn" :href="'#/paths/'+kase.id" x-text="t('try_other')"></a></div>
+    </div>
+  </template>
+</section>
+</template>
+
+<!-- ============ BLUEPRINT ============ -->
+<template x-if="route.name==='blueprint' && hasCase">
+<section class="wrap page narrow bp" id="bp">
+  <template x-if="!bpRun()"><div class="card center"><p x-text="t('bp_none')"></p><a class="btn primary" :href="'#/paths/'+kase.id" x-text="t('cmp_go')"></a></div></template>
+  <template x-if="bpRun()">
+    <div>
+      <div class="bp-head">
+        <p class="eyebrow" x-text="t('bp_h')"></p>
+        <h1 x-text="f(kase.title)"></h1>
+        <div class="row noprint"><button class="btn" @click="copyBp()" x-text="copied ? t('copied') : t('copy')"></button><button class="btn" onclick="window.print()" x-text="t('print')"></button></div>
+      </div>
+
+      <h2 x-text="t('bp_explored')"></h2>
+      <p><strong x-text="pathOf(bpRun()).title"></strong></p>
+      <ol class="chain"><template x-for="(h,i) in bpRun().history" :key="i"><li><span class="muted" x-text="eventTitle(bpRun(),h.eventId,h.variantId)+': '"></span><span x-text="f(h.label)"></span></li></template></ol>
+      <template x-if="bpRun().endingId"><p class="callout"><strong x-text="kase.endings.find(e=>e.id===bpRun().endingId).title"></strong><br><span x-text="kase.endings.find(e=>e.id===bpRun().endingId).summary"></span></p></template>
+
+      <h2 x-text="t('bp_changed')"></h2>
+      <template x-if="!bpOthers(bpRun()).length"><p class="muted" x-text="t('cmp_need')"></p></template>
+      <template x-for="o in bpOthers(bpRun())" :key="o.id">
+        <p><strong x-text="pathOf(o).title"></strong>: <span x-text="diverge(bpRun(), o) ? (diverge(bpRun(), o).path ? pathOf(bpRun()).title+' ⇄ '+pathOf(o).title : t('cmp_diverge',{e:diverge(bpRun(), o).e,a:diverge(bpRun(), o).a,b:diverge(bpRun(), o).b})) : t('cmp_same')"></span></p>
+      </template>
+
+      <h2 x-text="t('bp_tradeoffs')"></h2>
+      <p class="muted" x-show="bpTradeoffs(bpRun()).priorities.length"><span x-text="bpTradeoffs(bpRun()).priorities.join(' · ')"></span></p>
+      <template x-for="i in bpTradeoffs(bpRun()).inds" :key="i.label"><p class="tr"><span x-text="i.label"></span><span><span x-text="i.from+' → '"></span><strong x-text="i.to"></strong></span></p></template>
+      <p class="note" x-text="t('status_tip')"></p>
+
+      <h2 x-text="t('bp_verify')"></h2>
+      <ul><template x-for="e in bpVerify(bpRun())" :key="e.id"><li><span x-text="e.claim+' '"></span><span class="badge soft" x-text="t('prov_'+e.provenance)"></span> <span class="muted small" x-text="e.limitations"></span></li></template></ul>
+
+      <h2 x-text="t('bp_unanswered')"></h2>
+      <ul class="amber"><template x-for="u in ((kase.endings.find(e=>e.id===bpRun().endingId)||{}).uncertain||[])"><li x-text="u"></li></template></ul>
+
+      <h2 x-text="t('bp_experiments')"></h2>
+      <h2 class="h3" x-text="t('bp_next')"></h2>
+      <template x-for="x in experiments(bpRun())" :key="x.d"><div class="card exp"><strong x-text="x.d==='7'?t('days7'):x.d==='30'?t('days30'):t('days90')"></strong><p x-text="x.text"></p></div></template>
+      <p class="note" x-text="t('bp_disclaimer')"></p>
+    </div>
+  </template>
+</section>
+</template>
+
+<template x-if="!['home','how','mine','decision','knowledge','paths','sim','compare','blueprint'].includes(route.name) || ((['knowledge','paths','sim','compare','blueprint'].includes(route.name)) && !hasCase) || (route.name==='sim' && hasCase && !hasRun)">
+  <section class="wrap page"><div class="card center"><p x-text="t('not_found')"></p><a class="btn primary" href="#/" x-text="t('home')"></a></div></section>
+</template>
+
+</div>
+</template>
+</main>
+
+<footer class="foot"><div class="wrap"><p x-text="t('footer')"></p></div></footer>
+
+<!-- ============ source drawer ============ -->
+<div class="scrim" x-show="source" x-cloak @click="source=null"></div>
+<aside class="drawer" x-show="source" x-cloak role="dialog" aria-modal="true" :aria-label="t('source')" @keydown.escape.window="source=null; ask.open=false">
+  <template x-if="source">
+    <div>
+      <button class="btn small ghost close" @click="source=null" x-text="t('close')"></button>
+      <p class="badges"><span class="badge" :class="'p-'+source.provenance" x-text="t('prov_'+source.provenance)"></span><span class="badge soft" x-text="t('conf_'+source.confidence_label)"></span></p>
+      <h3 x-text="source.source_title"></h3>
+      <p class="muted small" x-show="source.author_name" x-text="source.author_name"></p>
+      <h4 x-text="t('claim')"></h4><p x-text="source.claim"></p>
+      <h4 x-text="t('source')"></h4><blockquote x-text="source.excerpt"></blockquote>
+      <h4 x-text="t('context')"></h4><p x-text="source.context"></p>
+      <h4 x-text="t('limits')"></h4><p class="amber-text" x-text="source.limitations"></p>
+      <p class="muted small" x-show="source.provenance==='illustrative_demo'" x-text="t('illus_only')"></p>
+      <a x-show="source.source_url" :href="source.source_url" target="_blank" rel="noopener noreferrer" x-text="t('view_original')+' ↗'"></a>
+    </div>
+  </template>
+</aside>
+
+<!-- ============ Ask AI drawer ============ -->
+<div class="scrim" x-show="ask.open" x-cloak @click="ask.open=false"></div>
+<aside class="drawer askd" x-show="ask.open" x-cloak role="dialog" aria-modal="true" :aria-label="t('ask_h')">
+  <button class="btn small ghost close" @click="ask.open=false" x-text="t('close')"></button>
+  <h3 x-text="t('ask_h')"></h3>
+  <div class="chips col">
+    <button class="chip" @click="quick(0)" x-text="t('ask_q1')"></button>
+    <button class="chip" @click="quick(1)" x-text="t('ask_q2')"></button>
+    <button class="chip" @click="quick(2)" x-text="t('ask_q3')"></button>
+    <button class="chip" @click="quick(3)" x-text="t('ask_q4')"></button>
+  </div>
+  <div class="msgs" aria-live="polite">
+    <template x-for="(m,i) in ask.msgs" :key="i">
+      <div class="msg" :class="m.role"><p x-text="m.text"></p>
+        <p class="cites" x-show="m.cites && m.cites.length"><template x-for="id in (m.cites||[])" :key="id"><button class="cite" @click="openSource(evById(id)); ask.open=false" x-text="'['+id.split('_').pop()+']'"></button></template></p></div>
+    </template>
+    <p class="muted" x-show="ask.busy" x-text="t('ask_thinking')"></p>
+  </div>
+  <form class="askform" @submit.prevent="askSend()">
+    <label class="sr" for="askq" x-text="t('ask_h')"></label>
+    <input id="askq" type="text" x-model="ask.q" :placeholder="t('ask_ph')" maxlength="300">
+    <button class="btn primary" type="submit" x-text="t('ask_send')"></button>
+  </form>
+</aside>
+
+</body>
+</html>

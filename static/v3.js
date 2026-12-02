@@ -1,7 +1,8 @@
 /* WHAT IF? v3 shell. Alpine data + hash routing. All simulation logic is in engine.js (pure), art in scenes.js. */
 const CASE_IDS = ["career", "startup", "masters"];
 const STORE_KEY = "wi3";
-const API = (window.WHATIF_API || "").replace(/\/$/, "");
+const API = (window.WHATIF_API === "none" ? "" : window.WHATIF_API || "").replace(/\/$/, "");
+const OFFLINE = window.WHATIF_API === "none";
 const E = window.WhatIfEngine, S = window.WhatIfScenes;
 // Stubs so templates never see null while Alpine tears down a route (x-if removal is not instant).
 const NULL_CASE = { id: "", title: "", question: "", blurb: "", category: "", minutes: 0, cover: {}, profile: [], indicators: [], paths: [], events: {}, endings: [], evidence: [], queries: [], stress: [] };
@@ -53,6 +54,7 @@ function app() {
       } catch (e) { this.loadErr = true; }
     },
     async probe() {
+      if (OFFLINE) return;
       try {
         const r = await fetch(API + "/api/health", { cache: "no-store" });
         if (r.ok) { const j = await r.json(); this.api = { ok: true, zhihu: !j.demo_data, llm: !!j.llm_configured }; }
