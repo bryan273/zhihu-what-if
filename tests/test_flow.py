@@ -223,3 +223,14 @@ def test_parse_json_tolerates_fences():
     assert llm.parse_json('Sure! {"a": 1} hope that helps') == {"a": 1}
     with pytest.raises(llm.LLMError):
         llm.parse_json("no json here")
+
+
+def test_demo_provider_serves_translations():
+    from whatif.providers import DemoProvider
+    p = DemoProvider()
+    en = {i.source_id: i for i in p.search("stay_in_china", "en")}
+    for lang in ("zh", "vi"):
+        tr = {i.source_id: i for i in p.search("stay_in_china", lang)}
+        assert tr.keys() == en.keys() and len(tr) == 10
+        assert all(tr[k].title != en[k].title and len(tr[k].claims) == len(en[k].claims) for k in en)
+    assert p.search("nonexistent", "en") == []

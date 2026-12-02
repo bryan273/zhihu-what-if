@@ -31,6 +31,7 @@ GUARDRAILS = """Rules you must follow:
 - Do not give numeric success scores or probabilities.
 - For immigration, legal, financial or medical points, say that the user must verify with an official source.
 - Be concrete and specific to this person's situation. Avoid generic advice.
+- Be concise: keep every string under about 35 words and lists short, so the JSON stays complete.
 """
 
 
@@ -126,11 +127,11 @@ class _ResearchOut(BaseModel):
 def research(profile: DecisionProfile, answers: dict[str, str], lang: str, provider=None) -> EvidencePack:
     provider = provider or get_provider()
     try:
-        items = provider.search(profile.topic_hint)
+        items = provider.search(profile.topic_hint, lang)
         is_demo = provider.is_demo
     except NotImplementedError:
         demo = DemoProvider()
-        items, is_demo = demo.search(profile.topic_hint), True
+        items, is_demo = demo.search(profile.topic_hint, lang), True
 
     if not items:
         return EvidencePack(
@@ -159,7 +160,7 @@ Return JSON:
  "contradictions": ["where sources disagree"],
  "gaps": ["what the sources do not answer for this person"]
 }}"""
-    out = ask(_ResearchOut, system, user, max_tokens=2500, temperature=0.3)
+    out = ask(_ResearchOut, system, user, max_tokens=3500, temperature=0.3)
     valid = {i.source_id for i in items}
     rel = _clip(out.relevant_ids, valid) or [i.source_id for i in items]
     persp = []
@@ -263,7 +264,7 @@ Return: {{"scenarios":[ ...3 paths... ]}}"""
     result: ScenarioSet | None = None
     for attempt in range(2):
         user = base if not last_issues else base + "\n\nFix these problems from the previous attempt:\n- " + "\n- ".join(last_issues)
-        result = _sanitize_scenarios(ask(ScenarioSet, system, user, max_tokens=4500, temperature=0.7), pack)
+        result = _sanitize_scenarios(ask(ScenarioSet, system, user, max_tokens=8000, temperature=0.7), pack)
         issues = _det_issues(result)
         if not issues:
             ev = _evaluate(profile, answers, pack, result, lang)
@@ -316,11 +317,11 @@ Path to simulate: {_j(scenario.model_dump())}
 Write the FIRST event (stage 1): the opening situation where this person must make a real choice.
 Return JSON for the event:
 {_EVENT_SHAPE}"""
-    ev = ask(SimEvent, system, user, max_tokens=1500, temperature=0.8)
+    ev = ask(SimEvent, system, user, max_tokens=2500, temperature=0.8)
     ev = _norm_event(ev, scenario.scenario_id, 1, pack)
     state = SimState(simulation_id=f"sim_{uuid.uuid4().hex[:8]}", scenario_id=scenario.scenario_id,
                      stage=1, max_stages=MAX_STAGES, status="active",
-                     world_state=[f"Path: {scenario.title}"] + scenario.starting_conditions[:3],
+                     world_state=scenario.starting_conditions[:4] or [scenario.title],
                      open_risks=scenario.risks[:3], history=[])
     return state, ev
 
@@ -365,7 +366,7 @@ Return JSON:
  "next_event": {_EVENT_SHAPE if not last else 'null'},
  "ending_summary": "{'text' if last else ''}"
 }}"""
-    step = ask(SimStep, system, user, max_tokens=2200, temperature=0.8)
+    step = ask(SimStep, system, user, max_tokens=3500, temperature=0.8)
     valid = {i.source_id for i in pack.items}
     step.consequence.evidence_ids = _clip(step.consequence.evidence_ids, valid)
     if step.consequence.provenance == "evidence_based" and not step.consequence.evidence_ids:
@@ -424,7 +425,7 @@ Return JSON:
   "disclaimer":"one sentence: this is exploration, not a prediction or professional advice; verify legal/financial/immigration points with official sources"
  }}
 }}"""
-    res = ask(BlueprintResult, system, user, max_tokens=4000, temperature=0.5)
+    res = ask(BlueprintResult, system, user, max_tokens=7000, temperature=0.5)
     ids = {s.scenario_id for s in scenarios}
     for row in res.comparison:
         row.cells = {k: v for k, v in row.cells.items() if k in ids}
