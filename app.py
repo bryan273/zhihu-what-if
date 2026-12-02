@@ -135,6 +135,11 @@ def index():
     return send_from_directory(app.static_folder, "index.html")
 
 
+@app.get("/custom")
+def custom():
+    return send_from_directory(app.static_folder, "custom.html")
+
+
 @app.get("/api/health")
 def health():
     p = get_provider()
