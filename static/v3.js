@@ -164,10 +164,18 @@ function app() {
     delRun(id) { delete this.store.runs[id]; this.save(); if (this.route.name === "sim" && this.route.run === id) this.go("#/"); },
     // ---- chain / drivers ----
     drivers() { return this.run ? E.drivers(this.kase, this.run, 3) : []; },
-    runSeries(run, ind) {
-      const k = this.cases[run.caseId]; const s = E.series(k, run)[ind]; const n = Math.max(s.length - 1, 1);
-      return s.map((v, i) => `${(i / n * 100).toFixed(1)},${(30 - v * 0.3).toFixed(1)}`).join(" ");
+    // Sparklines share one y-range per indicator across the compared runs, so differences are visible and fair.
+    sparkRange(ind) {
+      let lo = 100, hi = 0;
+      for (const r of this.cmpRuns()) for (const v of E.series(this.cases[r.caseId], r)[ind]) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+      lo = Math.max(0, lo - 6); hi = Math.min(100, hi + 6); if (hi - lo < 20) { const m = (hi + lo) / 2; lo = Math.max(0, m - 10); hi = Math.min(100, m + 10); }
+      return [lo, hi];
     },
+    runSeries(run, ind) {
+      const k = this.cases[run.caseId]; const s = E.series(k, run)[ind]; const n = Math.max(s.length - 1, 1); const [lo, hi] = this.sparkRange(ind);
+      return s.map((v, i) => `${(i / n * 100).toFixed(1)},${(30 - (v - lo) / (hi - lo) * 28).toFixed(1)}`).join(" ");
+    },
+    runLabel(r) { const i = this.runsOf(r.caseId).findIndex((x) => x.id === r.id) + 1; const p = this.pathOf(r); return "#" + i + " " + (p ? p.title : ""); },
     seriesEnd(run, ind) { const s = E.series(this.cases[run.caseId], run)[ind]; return s[s.length - 1]; },
     // ---- compare ----
     cmpRuns() { return this.cmpPick.map((id) => this.store.runs[id]).filter(Boolean); },

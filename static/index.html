@@ -388,14 +388,14 @@
       <p class="eyebrow" x-text="t('cmp_pick')"></p>
       <div class="chips">
         <template x-for="r in runsOf(kase.id).filter(r=>r.history.length)" :key="r.id">
-          <button class="chip" :class="{on: cmpPick.includes(r.id)}" :aria-pressed="cmpPick.includes(r.id)" @click="toggleCmp(r.id)"><span x-text="pathOf(r).title"></span><span x-show="r.branch"> ↳</span> · <span x-text="fmtDate(r.createdAt)"></span></button>
+          <button class="chip" :class="{on: cmpPick.includes(r.id)}" :aria-pressed="cmpPick.includes(r.id)" @click="toggleCmp(r.id)"><span x-text="runLabel(r)"></span><span x-show="r.branch"> ↳</span></button>
         </template>
       </div>
 
       <div class="cmp" :style="'--n:'+cmpRuns().length">
         <template x-for="r in cmpRuns()" :key="r.id">
           <article class="card cmpcol">
-            <h3 x-text="pathOf(r).title"></h3>
+            <h3 x-text="runLabel(r)"></h3>
             <p class="muted small"><span x-show="r.branch">↳ <span x-text="t('cmp_branch_of')"></span> · </span><span x-text="r.status==='ended' ? t('finished') : t('cmp_unfinished')"></span></p>
             <template x-if="r.endingId"><p><strong x-text="kase.endings.find(e=>e.id===r.endingId).title"></strong></p></template>
 
