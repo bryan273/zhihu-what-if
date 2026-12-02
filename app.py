@@ -1,0 +1,194 @@
+"""Zhihu What If? - Flask app. Stateless API: the browser carries the session."""
+from __future__ import annotations
+
+import logging
+import os
+import threading
+import time
+from collections import defaultdict, deque
+from pathlib import Path
+
+from dotenv import load_dotenv
+from flask import Flask, jsonify, request, send_from_directory
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+ROOT = Path(__file__).resolve().parent
+load_dotenv(ROOT / ".env")
+
+from whatif import agents, llm  # noqa: E402
+from whatif.providers import get_provider  # noqa: E402
+from whatif.schemas import (  # noqa: E402
+    DecisionProfile, EvidencePack, Scenario, SimEvent, SimState,
+)
+
+log = logging.getLogger("whatif")
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+
+app = Flask(__name__, static_folder=str(ROOT / "static"), static_url_path="/static")
+app.config["MAX_CONTENT_LENGTH"] = 512 * 1024
+
+# ---- protect the LLM key on a public demo link ------------------------------------
+_HITS: dict[str, deque] = defaultdict(deque)
+_LOCK = threading.Lock()
+_DAY = {"day": "", "n": 0}
+PER_IP_HOURLY = int(os.environ.get("RATE_PER_IP_HOURLY", "80"))
+GLOBAL_DAILY = int(os.environ.get("RATE_GLOBAL_DAILY", "4000"))
+
+
+def _limited() -> bool:
+    ip = (request.headers.get("X-Forwarded-For", request.remote_addr or "?")).split(",")[0].strip()
+    now = time.time()
+    today = time.strftime("%Y-%m-%d")
+    with _LOCK:
+        if _DAY["day"] != today:
+            _DAY.update(day=today, n=0)
+        q = _HITS[ip]
+        while q and now - q[0] > 3600:
+            q.popleft()
+        if len(q) >= PER_IP_HOURLY or _DAY["n"] >= GLOBAL_DAILY:
+            return True
+        q.append(now)
+        _DAY["n"] += 1
+    return False
+
+
+def err(code: str, message: str, status: int):
+    return jsonify({"error": {"code": code, "message": message}}), status
+
+
+@app.errorhandler(llm.LLMError)
+def _llm_err(e):
+    log.warning("llm error: %s", e)
+    return err("llm_unavailable", "The AI service could not produce a valid answer. Please retry.", 502)
+
+
+@app.errorhandler(ValidationError)
+def _val_err(e):
+    return err("bad_request", "; ".join(f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors()[:4]), 400)
+
+
+@app.errorhandler(ValueError)
+def _value_err(e):
+    return err("conflict", str(e), 409)
+
+
+@app.errorhandler(413)
+def _too_big(e):
+    return err("too_large", "Request is too large.", 413)
+
+
+@app.before_request
+def _guard():
+    if request.path.startswith("/api/") and request.method == "POST" and _limited():
+        return err("rate_limited", "Too many requests. Please try again later.", 429)
+
+
+# ---- request models ----------------------------------------------------------------
+class _Req(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    lang: str = "en"
+
+    def norm_lang(self) -> str:
+        return self.lang if self.lang in ("en", "zh", "vi") else "en"
+
+
+class AnalyzeReq(_Req):
+    question: str = Field(min_length=1, max_length=1000)
+    category: str = Field(default="other", max_length=40)
+
+
+class _Ctx(_Req):
+    decision: DecisionProfile
+    answers: dict[str, str] = Field(default_factory=dict)
+
+
+class ResearchReq(_Ctx):
+    pass
+
+
+class ScenariosReq(_Ctx):
+    evidence: EvidencePack
+
+
+class SimStartReq(ScenariosReq):
+    scenario: Scenario
+
+
+class SimChoiceReq(SimStartReq):
+    state: SimState
+    event: SimEvent
+    choice_id: str = Field(min_length=1, max_length=20)
+
+
+class BlueprintReq(ScenariosReq):
+    scenarios: list[Scenario] = Field(min_length=1, max_length=3)
+    simulations: list[SimState] = Field(default_factory=list)
+
+
+def _clean_answers(a: dict[str, str]) -> dict[str, str]:
+    return {str(k)[:20]: str(v).strip()[:1000] for k, v in list(a.items())[:10]}
+
+
+# ---- routes ------------------------------------------------------------------------
+@app.get("/")
+def index():
+    return send_from_directory(app.static_folder, "index.html")
+
+
+@app.get("/api/health")
+def health():
+    p = get_provider()
+    return jsonify({"ok": True, "llm_configured": bool(os.environ.get("RKAPI_KEY")),
+                    "provider": p.name, "demo_data": p.is_demo})
+
+
+@app.post("/api/analyze")
+def analyze():
+    r = AnalyzeReq.model_validate(request.get_json(silent=True) or {})
+    if not r.question.strip():
+        return err("bad_request", "Please describe your decision.", 400)
+    prof = agents.analyze(r.question.strip(), r.category, r.norm_lang())
+    return jsonify({"decision": prof.model_dump()})
+
+
+@app.post("/api/research")
+def research():
+    r = ResearchReq.model_validate(request.get_json(silent=True) or {})
+    pack = agents.research(r.decision, _clean_answers(r.answers), r.norm_lang())
+    return jsonify({"evidence": pack.model_dump()})
+
+
+@app.post("/api/scenarios")
+def scenarios():
+    r = ScenariosReq.model_validate(request.get_json(silent=True) or {})
+    s = agents.make_scenarios(r.decision, _clean_answers(r.answers), r.evidence, r.norm_lang())
+    return jsonify(s.model_dump())
+
+
+@app.post("/api/sim/start")
+def sim_start():
+    r = SimStartReq.model_validate(request.get_json(silent=True) or {})
+    state, ev = agents.sim_start(r.decision, _clean_answers(r.answers), r.evidence, r.scenario, r.norm_lang())
+    return jsonify({"state": state.model_dump(), "event": ev.model_dump()})
+
+
+@app.post("/api/sim/choice")
+def sim_choice():
+    r = SimChoiceReq.model_validate(request.get_json(silent=True) or {})
+    if r.state.scenario_id != r.scenario.scenario_id:
+        raise ValueError("state does not belong to this scenario")
+    state, step = agents.sim_choice(r.decision, _clean_answers(r.answers), r.evidence, r.scenario,
+                                    r.state, r.event, r.choice_id, r.norm_lang())
+    return jsonify({"state": state.model_dump(), "step": step.model_dump()})
+
+
+@app.post("/api/blueprint")
+def blueprint():
+    r = BlueprintReq.model_validate(request.get_json(silent=True) or {})
+    res = agents.make_blueprint(r.decision, _clean_answers(r.answers), r.evidence, r.scenarios,
+                                r.simulations, r.norm_lang())
+    return jsonify(res.model_dump())
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "5055")), debug=False, threaded=True)
