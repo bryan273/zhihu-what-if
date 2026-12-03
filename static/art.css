@@ -1,0 +1,74 @@
+/* Motion for the 2D scenes (art.js). Transforms only, so it stays cheap on phones. */
+.scene-svg{display:block;width:100%;height:100%}
+.scene-svg *{transform-box:fill-box}
+.a-bob{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018) translateY(-1px)}}
+.a-walkbob{animation:walkbob .5s ease-in-out infinite}
+@keyframes walkbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.a-legl{animation:legl .5s ease-in-out infinite;transform-origin:50% 0}
+.a-legr{animation:legl .5s ease-in-out infinite reverse;transform-origin:50% 0}
+@keyframes legl{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+.a-blink{animation:blink 4.6s infinite;transform-origin:50% 50%}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.a-float{animation:float 3.6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.a-drift{animation:drift 26s linear infinite}.a-drift2{animation:drift 38s linear infinite reverse}
+@keyframes drift{0%{transform:translateX(-30px)}50%{transform:translateX(40px)}100%{transform:translateX(-30px)}}
+.a-twinkle{animation:twinkle 2.4s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
+.a-buzz{animation:buzz 1.6s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes buzz{0%,60%,100%{transform:rotate(0)}64%{transform:rotate(-8deg)}68%{transform:rotate(8deg)}72%{transform:rotate(-6deg)}76%{transform:rotate(6deg)}80%{transform:rotate(0)}}
+.a-pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;transform-origin:50% 100%}
+.d1{animation-delay:.5s}.d2{animation-delay:.9s}.d3{animation-delay:1.3s}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.a-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .6s .8s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.a-stamp{animation:stamp 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes stamp{0%,60%,100%{transform:translateY(0)}70%{transform:translateY(26px) scaleY(.92)}80%{transform:translateY(0)}}
+.a-slide{animation:slide .5s ease-out both}
+@keyframes slide{from{transform:translateX(-14px);opacity:0}to{transform:none;opacity:1}}
+.a-spin{animation:spin 6s linear infinite;transform-origin:0 0;transform-box:view-box}
+.a-spin-fast{animation:spin 1.4s linear infinite;transform-origin:0 0;transform-box:view-box}
+.a-spin-slow{animation:spin 16s linear infinite;transform-origin:0 0;transform-box:view-box}
+.a-spin,.a-spin-fast,.a-spin-slow{transform-box:fill-box;transform-origin:0 0}
+.scene-svg .a-spin,.scene-svg .a-spin-fast,.scene-svg .a-spin-slow{transform-box:view-box}
+@keyframes spin{to{transform:rotate(360deg)}}
+.a-flip{animation:flip 2.2s ease-in infinite}
+@keyframes flip{0%,40%{transform:rotateX(0);opacity:1}80%{transform:rotateX(85deg);opacity:0}100%{opacity:0}}
+.a-wave{animation:wave 1.2s ease-in-out infinite;transform-origin:28px -120px;transform-box:view-box}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
+.a-typing{animation:typing .35s ease-in-out infinite}
+@keyframes typing{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.a-beat{animation:beat 1.2s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}}
+.a-grow{animation:grow .8s cubic-bezier(.3,1.3,.5,1) both;transform-origin:50% 100%}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.a-pan{animation:pan 8s linear infinite}.a-pan-slow{animation:pan 16s linear infinite}
+@keyframes pan{from{transform:translateX(0)}to{transform:translateX(-160px)}}
+.a-rain{animation:rain .6s linear infinite}
+@keyframes rain{from{transform:translateY(-40px)}to{transform:translateY(40px)}}
+.a-flash{animation:flash 2.8s infinite}
+@keyframes flash{0%,82%,90%,100%{opacity:0}84%,88%{opacity:1}}
+.a-sway{animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-2.5deg)}}
+.a-glow{animation:glow 2.4s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+.a-confetti{animation:confetti 3.2s linear infinite}
+@keyframes confetti{from{transform:translateY(-20px) rotate(0)}to{transform:translateY(480px) rotate(540deg)}}
+.a-coin-out{animation:coinout 2.4s ease-in infinite}
+@keyframes coinout{0%{transform:translate(0,0);opacity:1}100%{transform:translate(-60px,170px);opacity:0}}
+.a-coin-in{animation:coinin 2.4s ease-in infinite}
+@keyframes coinin{0%{transform:translate(0,-80px);opacity:0}20%{opacity:1}100%{transform:translate(0,60px);opacity:0}}
+.a-plane{animation:plane 6s ease-in-out infinite}
+@keyframes plane{0%{transform:translate(120px,330px) rotate(-42deg);opacity:0}8%{opacity:1}30%{transform:translate(260px,190px) rotate(-26deg)}50%{transform:translate(400px,150px) rotate(0)}72%{transform:translate(560px,190px) rotate(24deg)}92%{transform:translate(680px,298px) rotate(36deg);opacity:1}100%{transform:translate(680px,300px) rotate(36deg);opacity:0}}
+.a-launch{animation:launch 4s ease-in infinite}
+@keyframes launch{0%,20%{transform:translateY(0)}22%,26%{transform:translate(-2px,0)}24%,28%{transform:translate(2px,0)}100%{transform:translateY(-420px)}}
+.a-flame{animation:flame .2s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes flame{from{transform:scaleY(.8)}to{transform:scaleY(1.25)}}
+.a-toss{animation:toss 2.6s ease-in-out infinite}
+@keyframes toss{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-90px) rotate(200deg)}}
+.a-zz{animation:zz 2.4s ease-out infinite}
+@keyframes zz{0%{transform:translate(0,10px);opacity:0}30%{opacity:1}100%{transform:translate(20px,-30px);opacity:0}}
+.a-rise-in{animation:risein .8s .3s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes risein{from{transform:translateY(60px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.scene-svg *{animation:none!important}.a-draw{stroke-dashoffset:0}}

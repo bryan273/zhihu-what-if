@@ -22,7 +22,9 @@ if out.exists():
     shutil.rmtree(out)
 (out / "static").mkdir(parents=True)
 for item in (ROOT / "static").iterdir():
-    if item.name in {"index.html", "custom.html"}:
+    # v4 ships only the game; older shells (v2 AI flow, v3 photo build) stay in git history
+    if item.name in {"index.html", "custom.html", "v3_index.html", "_gallery.html", "img", "recorded", "app.js", "i18n.js", "style.css",
+                     "v3.js", "v3.css", "v3-i18n.js", "scenes.js"}:
         continue
     if item.is_dir():
         shutil.copytree(item, out / "static" / item.name)
@@ -41,15 +43,9 @@ for f in sorted((out / "static").rglob("*")):
         h.update(f.read_bytes())
 ver = h.hexdigest()[:10]
 idx = re.sub(r'((?:href|src)="static/[^"?]+\.(?:css|js))"', rf'\1?v={ver}"', idx)
-idx = idx.replace("window.WHATIF_API = ", f'window.WHATIF_V = "{ver}"; window.WHATIF_API = ', 1)
+idx = idx.replace("window.WHATIF_AI = ", f'window.WHATIF_V = "{ver}"; window.WHATIF_AI = ', 1)
 (out / "index.html").write_text(idx, encoding="utf-8")
 
-# the AI flow page: only useful with a backend; make its asset paths relative to /whatif/
-cu = (ROOT / "static" / "custom.html").read_text(encoding="utf-8")
-cu = re.sub(r'(href|src)="/static/', r'\1="static/', cu)
-cu = cu.replace("<script src=\"static/i18n.js\"></script>",
-                f'<script>window.WHATIF_API = "{api}"; window.WHATIF_STATIC = "static/";</script>\n<script src="static/i18n.js"></script>')
-(out / "static" / "custom.html").write_text(cu, encoding="utf-8")
 (out / ".nojekyll").write_text("", encoding="utf-8")
 n = sum(1 for _ in out.rglob("*") if _.is_file())
 print(f"built {out} ({n} files), api={api or 'none (offline)'}, indexable={a.index}")
