@@ -3,6 +3,7 @@ const CASE_IDS = ["career", "startup", "masters"];
 const STORE_KEY = "wi3";
 const API = (window.WHATIF_API === "none" ? "" : window.WHATIF_API || "").replace(/\/$/, "");
 const OFFLINE = window.WHATIF_API === "none";
+const VER = window.WHATIF_V ? "?v=" + window.WHATIF_V : "";
 const E = window.WhatIfEngine, S = window.WhatIfScenes;
 // Stubs so templates never see null while Alpine tears down a route (x-if removal is not instant).
 const NULL_CASE = { id: "", title: "", question: "", blurb: "", category: "", minutes: 0, cover: {}, profile: [], indicators: [], paths: [], events: {}, endings: [], evidence: [], queries: [], stress: [] };
@@ -51,8 +52,8 @@ function app() {
       try {
         const out = {};
         await Promise.all(CASE_IDS.map(async (id) => {
-          let r = await fetch(`static/data/${this.lang}/${id}.json`);
-          if (!r.ok && this.lang !== "en") r = await fetch(`static/data/en/${id}.json`);
+          let r = await fetch(`static/data/${this.lang}/${id}.json${VER}`);
+          if (!r.ok && this.lang !== "en") r = await fetch(`static/data/en/${id}.json${VER}`);
           if (!r.ok) throw new Error(id);
           out[id] = await r.json();
         }));
@@ -73,7 +74,7 @@ function app() {
       const name = h[0] || "home";
       this.route = { name, id: h[1] || null, run: h[2] || null };
       this.menu = false; this.ask.open = false; this.source = null; this.sheet = false; this.feedback = [];
-      if (name === "credits" && !this.credits.length) fetch("static/img/credits.json").then((r) => r.ok ? r.json() : []).then((j) => (this.credits = j)).catch(() => {});
+      if (name === "credits" && !this.credits.length) fetch("static/img/credits.json" + VER).then((r) => r.ok ? r.json() : []).then((j) => (this.credits = j)).catch(() => {});
       if (name === "decision") this.prepDraft(new URLSearchParams((location.hash.split("?")[1]) || "").get("case"));
       if (name === "knowledge" && this.hasCase) { this.kFilter = ""; this.fetchLive(); }
       if (name === "compare" && this.hasCase) this.cmpPick = this.runsOf(this.route.id).filter((r) => r.history.length).map((r) => r.id).slice(0, 4);
@@ -95,8 +96,9 @@ function app() {
       if (!s) return "";
       const p = this.prof(cid || this.route.id);
       const clean = (v) => (v && !/^(Home Country|Destination Country)$/.test(v.trim()) ? v.trim() : "");
-      return s.replace(/\{home\}/g, clean(p.home) || (this.lang === "zh" ? "本国" : this.lang === "vi" ? "Quê nhà" : "Home Country"))
-        .replace(/\{dest\}/g, clean(p.dest) || (this.lang === "zh" ? "目的国" : this.lang === "vi" ? "Nước đích" : "Destination Country"));
+      const blank = { zh: ["本国", "目的国"], vi: ["quê nhà", "nước đến"], en: ["your home country", "the destination country"] }[this.lang];
+      const fill = (v, d) => (m, at, str) => { const x = clean(v) || d; return at === 0 || /[.!?]\s$/.test(str.slice(0, at)) ? x.charAt(0).toUpperCase() + x.slice(1) : x; };
+      return s.replace(/\{home\}/g, fill(p.home, blank[0])).replace(/\{dest\}/g, fill(p.dest, blank[1]));
     },
     scene(sc) { return this.media(sc); },
     // A real photo when the scene names one (self-hosted, licensed, see #/credits), otherwise procedural art.

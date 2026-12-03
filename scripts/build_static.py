@@ -6,6 +6,7 @@ Usage: python scripts/build_static.py [--api https://api.example.com] [--out dis
 - keeps <meta robots noindex> unless --index is passed (flip only after the submission is in)
 """
 import argparse
+import hashlib
 import re
 import shutil
 from pathlib import Path
@@ -33,6 +34,14 @@ idx = (ROOT / "static" / "index.html").read_text(encoding="utf-8")
 idx = idx.replace('window.WHATIF_API = window.WHATIF_API || "";', f'window.WHATIF_API = "{api or "none"}";')
 if a.index:
     idx = idx.replace('<meta name="robots" content="noindex">\n', "")
+# Cache busting: the CDN keeps css/js for 4 h but html for 10 min, so asset URLs must change with content.
+h = hashlib.sha256()
+for f in sorted((out / "static").rglob("*")):
+    if f.is_file() and f.suffix in {".js", ".css", ".json"}:
+        h.update(f.read_bytes())
+ver = h.hexdigest()[:10]
+idx = re.sub(r'((?:href|src)="static/[^"?]+\.(?:css|js))"', rf'\1?v={ver}"', idx)
+idx = idx.replace("window.WHATIF_API = ", f'window.WHATIF_V = "{ver}"; window.WHATIF_API = ', 1)
 (out / "index.html").write_text(idx, encoding="utf-8")
 
 # the AI flow page: only useful with a backend; make its asset paths relative to /whatif/
