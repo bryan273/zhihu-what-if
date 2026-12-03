@@ -15,11 +15,11 @@ node scripts/check_cases.js en         # graph + random-walk checks (also run by
 pytest -q
 # deploy: copy dist/whatif to C:/w/unfoldia-site/whatif, commit, push; wait until index.html shows the new WHATIF_V
 ```
-Zhihu search turns on when the Supabase secret `ZHIHU_ACCESS_SECRET` is set (Supabase dashboard, Edge Functions secrets); no redeploy of the page is needed. See `docs/DEPLOY_PLAN.md`, `docs/PRODUCT_PLAN_ZH.md`, `docs/DEMO_SCRIPT.md`.
+Zhihu features (`sources`, `hot`, `zhida` routes: real posts with AI summaries, hot-list choices, Zhida second opinion) turn on when the Supabase secret `ZHIHU_ACCESS_SECRET` is set; the page reads this from `health`. See `docs/DEPLOY_PLAN.md`, `docs/PRODUCT_PLAN_ZH.md`, `docs/DEMO_SCRIPT.md`.
 
 Authoring a case: add `static/data/en/<id>.json` (indicators, paths, events with choices/deltas/next, variants, stress events, endings, evidence with provenance), list its id in `CASE_IDS` in `static/game.js`, map its moments to scenes in `static/story.js`, run `check_cases.js`, then `translate_cases.py`.
 
-Known limits: built-in evidence cards are illustrative (labelled); live Zhihu results unverified until an Access Secret is configured; zh/vi are machine translated; no access test from mainland China.
+Known limits: built-in evidence cards are illustrative (labelled); Zhihu summaries are AI-written from the returned excerpt only; zh/vi are machine translated; no access test from mainland China.
 
 ---
 (v1/v2 notes below)
