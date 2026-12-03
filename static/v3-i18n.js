@@ -33,7 +33,7 @@ window.WI_I18N = {
     bp_none: "Finish a run first, then the blueprint is built from your actual choices.", days7: "Next 7 days", days30: "Next 30 days", days90: "Next 90 days",
     mine_h: "My simulations", mine_none: "Nothing saved yet. Start with a case.", open: "Open", del: "Delete", in_progress: "In progress", finished: "Finished", result: "Result", stress_on: "Stress Test on",
     loading: "Loading...", err_load: "Could not load this case.", retry: "Retry", not_found: "That page does not exist.", home: "Home",
-    ask_hint: "Questions about this moment? Open Ask AI. It answers only from this scene and its evidence.", drivers_h: "Decisions that moved you most", credits: "Image credits", credits_p: "Photos are used under their licences and stored on this site. Scenes are illustrations of the story, not of real people in it.",
+    keys_hint: "Tip: press A, B, C or D to choose.", ask_hint: "Questions about this moment? Open Ask AI. It answers only from this scene and its evidence.", drivers_h: "Decisions that moved you most", credits: "Image credits", credits_p: "Photos are used under their licences and stored on this site. Scenes are illustrations of the story, not of real people in it.",
     footer: "WHAT IF? An exploration tool built for the Zhihu Hackathon. Perspectives are not consensus. Not professional advice."
   },
   zh: {
@@ -69,7 +69,7 @@ window.WI_I18N = {
     bp_none: "先完成一轮，蓝图会根据你的实际选择生成。", days7: "未来 7 天", days30: "未来 30 天", days90: "未来 90 天",
     mine_h: "我的模拟", mine_none: "还没有保存的记录。先从一个案例开始吧。", open: "打开", del: "删除", in_progress: "进行中", finished: "已结束", result: "结果", stress_on: "已开启压力测试",
     loading: "加载中...", err_load: "无法加载此案例。", retry: "重试", not_found: "该页面不存在。", home: "首页",
-    ask_hint: "对这一刻有疑问？打开“问 AI”。它只依据这一幕和附带的证据回答。", drivers_h: "影响你最大的决定", credits: "图片来源", credits_p: "照片按各自的许可使用并存放在本站。场景图只是故事的示意，不代表故事中的真实人物。",
+    keys_hint: "提示：按 A、B、C 或 D 选择。", ask_hint: "对这一刻有疑问？打开“问 AI”。它只依据这一幕和附带的证据回答。", drivers_h: "影响你最大的决定", credits: "图片来源", credits_p: "照片按各自的许可使用并存放在本站。场景图只是故事的示意，不代表故事中的真实人物。",
     footer: "WHAT IF? 为知乎黑客松打造的探索工具。观点不代表共识。不构成专业建议。"
   },
   vi: {
@@ -105,7 +105,7 @@ window.WI_I18N = {
     bp_none: "Hãy hoàn thành một lượt trước, bản kế hoạch sẽ được tạo từ lựa chọn thực tế của bạn.", days7: "7 ngày tới", days30: "30 ngày tới", days90: "90 ngày tới",
     mine_h: "Mô phỏng của tôi", mine_none: "Chưa có gì được lưu. Hãy bắt đầu từ một tình huống.", open: "Mở", del: "Xóa", in_progress: "Đang chơi", finished: "Đã xong", result: "Kết quả", stress_on: "Đang bật thử thách",
     loading: "Đang tải...", err_load: "Không tải được tình huống này.", retry: "Thử lại", not_found: "Trang này không tồn tại.", home: "Trang chủ",
-    ask_hint: "Có câu hỏi về khoảnh khắc này? Mở Hỏi AI. AI chỉ trả lời dựa trên cảnh này và bằng chứng đi kèm.", drivers_h: "Những quyết định tác động nhiều nhất", credits: "Nguồn ảnh", credits_p: "Ảnh được dùng theo giấy phép của từng ảnh và lưu trên trang này. Cảnh minh họa cho câu chuyện, không phải người thật trong đó.",
+    keys_hint: "Mẹo: nhấn A, B, C hoặc D để chọn.", ask_hint: "Có câu hỏi về khoảnh khắc này? Mở Hỏi AI. AI chỉ trả lời dựa trên cảnh này và bằng chứng đi kèm.", drivers_h: "Những quyết định tác động nhiều nhất", credits: "Nguồn ảnh", credits_p: "Ảnh được dùng theo giấy phép của từng ảnh và lưu trên trang này. Cảnh minh họa cho câu chuyện, không phải người thật trong đó.",
     footer: "WHAT IF? Công cụ khám phá cho Zhihu Hackathon. Góc nhìn không phải đồng thuận. Không phải tư vấn chuyên môn."
   }
 };

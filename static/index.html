@@ -7,6 +7,12 @@
 <meta name="theme-color" content="#0a1128">
 <title>WHAT IF? Decision simulator</title>
 <meta name="description" content="Explore a real decision as a choice-driven simulation built from community knowledge.">
+<meta property="og:title" content="WHAT IF? Decision simulator">
+<meta property="og:description" content="Play out a real decision before you make it: three paths, real trade-offs, a plan you can act on.">
+<meta property="og:image" content="https://getunfoldia.com/whatif/static/img/crossing_dusk-800.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="static/img/crossing_dusk-800.jpg" media="(max-width: 800px)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a1128'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%2338d3e8' font-family='Arial' font-weight='700'>?</text></svg>">
 <link rel="stylesheet" href="static/v3.css">
 <script src="static/engine.js"></script>
@@ -17,7 +23,7 @@
 <script src="static/v3.js"></script>
 <script defer src="static/vendor/alpine.min.js"></script>
 </head>
-<body x-data="app()" x-init="init()">
+<body x-data="app()">
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- ============ top navigation ============ -->
@@ -190,7 +196,7 @@
       <fieldset class="field">
         <legend x-text="fld.label"></legend>
         <p class="why" x-show="fld.why"><span class="sr" x-text="t('profile_why')+': '"></span><span x-text="fld.why"></span></p>
-        <template x-if="fld.type==='text'"><input type="text" maxlength="40" x-model="draft.profile[fld.id]" :aria-label="fld.label"></template>
+        <template x-if="fld.type==='text'"><input type="text" maxlength="40" x-model="draft.profile[fld.id]" :aria-label="fld.label" :placeholder="fld.placeholder||''"></template>
         <template x-if="fld.type==='select'">
           <div class="opts">
             <template x-for="o in fld.options" :key="o[0]">
@@ -328,6 +334,7 @@
           </article>
           <div class="stage-choices">
             <h3 class="prompt" x-text="f(ev().prompt)"></h3>
+            <p class="sr" x-text="t('keys_hint')"></p>
             <div class="choices" :class="'n'+choices().length">
               <template x-for="(c,i) in choices()" :key="c.id">
                 <button class="choice" @click="choose(c.id)">

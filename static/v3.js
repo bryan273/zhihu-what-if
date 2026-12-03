@@ -23,6 +23,13 @@ function app() {
       this.lang = this.store.lang || (nav.startsWith("zh") ? "zh" : nav.startsWith("vi") ? "vi" : "en");
       document.documentElement.lang = this.lang === "zh" ? "zh-CN" : this.lang;
       window.addEventListener("hashchange", () => this.parse());
+      // keyboard: A-D or 1-4 picks a choice in the simulation (ignored while typing)
+      window.addEventListener("keydown", (e) => {
+        if (this.route.name !== "sim" || this.ask.open || this.source || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "")) return;
+        const i = "abcd".indexOf(e.key.toLowerCase()) >= 0 ? "abcd".indexOf(e.key.toLowerCase()) : "1234".indexOf(e.key);
+        const cs = this.choices(); if (i >= 0 && cs[i]) { e.preventDefault(); this.choose(cs[i].id); }
+      });
       await this.loadCases();
       this.parse();
       this.probe();
@@ -87,8 +94,9 @@ function app() {
     f(s, cid) {
       if (!s) return "";
       const p = this.prof(cid || this.route.id);
-      return s.replace(/\{home\}/g, p.home || (this.lang === "zh" ? "本国" : this.lang === "vi" ? "Quê nhà" : "Home Country"))
-        .replace(/\{dest\}/g, p.dest || (this.lang === "zh" ? "目的国" : this.lang === "vi" ? "Nước đích" : "Destination Country"));
+      const clean = (v) => (v && !/^(Home Country|Destination Country)$/.test(v.trim()) ? v.trim() : "");
+      return s.replace(/\{home\}/g, clean(p.home) || (this.lang === "zh" ? "本国" : this.lang === "vi" ? "Quê nhà" : "Home Country"))
+        .replace(/\{dest\}/g, clean(p.dest) || (this.lang === "zh" ? "目的国" : this.lang === "vi" ? "Nước đích" : "Destination Country"));
     },
     scene(sc) { return this.media(sc); },
     // A real photo when the scene names one (self-hosted, licensed, see #/credits), otherwise procedural art.
