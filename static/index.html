@@ -225,29 +225,32 @@
 
 <!-- ============ KNOWLEDGE ============ -->
 <template x-if="route.name==='knowledge' && hasCase">
-<section class="wrap page">
-  <p class="eyebrow"><span x-text="kase.category"></span> · <span x-text="t('step_of',{a:2,b:3})"></span></p>
-  <h1 x-text="kase.title"></h1>
-  <p class="lead" x-text="f(kase.question)"></p>
+<section>
+  <div class="banner-photo"><div class="bp-media" x-html="media(kase.cover, true)"></div>
+    <div class="wrap bp-in"><p class="eyebrow"><span x-text="kase.category"></span> · <span x-text="t('step_of',{a:2,b:3})"></span></p>
+    <h1 x-text="kase.title"></h1><p class="lead" x-text="f(kase.question)"></p></div></div>
+  <div class="wrap page">
   <div class="banner warn"><span aria-hidden="true">⚠</span> <p x-text="t('not_consensus')"></p></div>
-  <h2 x-text="t('know_h')"></h2>
-  <p class="muted" x-text="t('know_p')"></p>
-
-  <template x-for="g in groups()" :key="g.type">
-    <div class="group">
-      <h3 x-text="t('t_'+g.type)"></h3>
-      <div class="grid3 cards">
-        <template x-for="e in g.items" :key="e.id">
-          <article class="card persp">
-            <p class="badges"><span class="badge" :class="'p-'+e.provenance" x-text="t('prov_'+e.provenance)"></span><span class="badge soft" x-text="t('conf_'+e.confidence_label)"></span></p>
-            <p class="claim" x-text="e.claim"></p>
-            <p class="muted small" x-text="e.context"></p>
-            <button class="link-btn" @click="openSource(e)" x-text="t('source')+' →'"></button>
-          </article>
-        </template>
-      </div>
+  <div class="know-head">
+    <div><h2 x-text="t('know_h')"></h2><p class="muted" x-text="t('know_p')"></p></div>
+    <div class="chips filt" role="group" :aria-label="t('know_h')">
+      <button class="chip" :class="{on: kFilter===''}" :aria-pressed="kFilter===''" @click="kFilter=''"><span x-text="t('all')"></span> <span class="cnt" x-text="kase.evidence.length"></span></button>
+      <template x-for="g in groups()" :key="g.type"><button class="chip" :class="{on: kFilter===g.type}" :aria-pressed="kFilter===g.type" @click="kFilter=g.type"><span x-text="t('t_'+g.type)"></span> <span class="cnt" x-text="g.items.length"></span></button></template>
     </div>
-  </template>
+  </div>
+  <div class="persp-grid">
+    <template x-for="e in kase.evidence.filter(x=>!kFilter||x.insight_type===kFilter)" :key="e.id">
+      <article class="card persp" :class="'k-'+e.insight_type">
+        <p class="ptype" x-text="t('t_'+e.insight_type)"></p>
+        <p class="claim" x-text="e.claim"></p>
+        <p class="muted small" x-text="e.context"></p>
+        <div class="persp-foot">
+          <p class="badges"><span class="badge" :class="'p-'+e.provenance" x-text="t('prov_'+e.provenance)"></span><span class="badge soft" x-text="t('conf_'+e.confidence_label)"></span></p>
+          <button class="link-btn" @click="openSource(e)" x-text="t('source')+' →'"></button>
+        </div>
+      </article>
+    </template>
+  </div>
 
   <div class="group">
     <h3 x-text="t('live_h')"></h3>
@@ -272,6 +275,7 @@
     </template>
   </div>
   <div class="row sticky-row"><a class="btn" :href="'#/decision/new?case='+kase.id" x-text="t('back')"></a><a class="btn primary" :href="'#/paths/'+kase.id" x-text="t('next_paths')"></a></div>
+  </div>
 </section>
 </template>
 

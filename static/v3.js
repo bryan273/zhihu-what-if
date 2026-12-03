@@ -15,7 +15,7 @@ function app() {
     // per-page state
     draft: { caseId: "career", question: "", profile: {}, more: false },
     stressOn: false, sheet: false, ask: { open: false, msgs: [], q: "", busy: false },
-    credits: [], feedback: [], feedbackLabel: "", fbTimer: null, source: null, live: { state: "idle", items: [], n: 0, at: null }, cmpPick: [], copied: false, toast: "",
+    kFilter: "", credits: [], feedback: [], feedbackLabel: "", fbTimer: null, source: null, live: { state: "idle", items: [], n: 0, at: null }, cmpPick: [], copied: false, toast: "",
 
     async init() {
       this.load();
@@ -75,7 +75,7 @@ function app() {
       this.menu = false; this.ask.open = false; this.source = null; this.sheet = false; this.feedback = [];
       if (name === "credits" && !this.credits.length) fetch("static/img/credits.json").then((r) => r.ok ? r.json() : []).then((j) => (this.credits = j)).catch(() => {});
       if (name === "decision") this.prepDraft(new URLSearchParams((location.hash.split("?")[1]) || "").get("case"));
-      if (name === "knowledge" && this.hasCase) this.fetchLive();
+      if (name === "knowledge" && this.hasCase) { this.kFilter = ""; this.fetchLive(); }
       if (name === "compare" && this.hasCase) this.cmpPick = this.runsOf(this.route.id).filter((r) => r.history.length).map((r) => r.id).slice(0, 4);
       if (name === "sim") this.ask.msgs = [];
       window.scrollTo(0, 0);
