@@ -28,9 +28,9 @@ function app() {
     lang: "en", cases: {}, ready: false, loadErr: false, route: { name: "home", id: null, run: null }, menu: false,
     store: { profiles: {}, runs: {}, custom: {}, avatar: 0, nick: "", lang: null, quests: {} },
     ai: { ok: false, checked: false }, live: { state: "idle", items: [] },
-    setup: { step: 0, fields: [], draft: {} }, stress: false, starting: null, pend: {}, openRoad: null, flipped: {}, source: null,
+    setup: { step: 0, fields: [], draft: {} }, stress: false, starting: null, roadErr: null, pend: {}, openRoad: null, flipped: {}, source: null,
     beat: null, typing: "", typeTimer: null, more: false, waitNext: false, stageKey: 0,
-    ask: { open: false, msgs: [], q: "", busy: false }, own: { q: "", busy: false, step: 0, err: "", caseId: null }, cmpPick: [], copied: false,
+    ask: { open: false, msgs: [], q: "", busy: false }, own: { q: "", busy: false, step: 0, err: "", caseId: null, stop: null }, cmpPick: [], copied: false,
 
     async init() {
       this.load();
@@ -39,6 +39,7 @@ function app() {
       document.documentElement.lang = this.lang === "zh" ? "zh-CN" : this.lang;
       window.addEventListener("hashchange", () => this.parse());
       window.addEventListener("keydown", (e) => this.key(e));
+      this.recover();
       await this.loadCases();
       this.parse();
       this.health();
@@ -47,6 +48,12 @@ function app() {
     setLang(l) { this.lang = l; this.store.lang = l; this.save(); document.documentElement.lang = l === "zh" ? "zh-CN" : l; this.loadCases().then(() => this.parse()); },
     load() { try { const s = JSON.parse(localStorage.getItem(STORE) || "null"); if (s && s.runs) this.store = Object.assign(this.store, s); } catch (e) { /* private mode */ } },
     save() { try { localStorage.setItem(STORE, JSON.stringify(this.store)); } catch (e) { /* storage full or blocked */ } },
+    // A reload in the middle of building leaves a half-written story: keep what has at least one road, drop the rest.
+    recover() {
+      const all = Object.assign({}, this.store.custom);
+      for (const [id, k] of Object.entries(all)) { if (!k.streaming) continue; if (k.paths.length) k.streaming = false; else delete all[id]; }
+      this.store.custom = all; this.save();
+    },
     async loadCases() {
       this.ready = false; this.loadErr = false;
       try {
@@ -110,7 +117,7 @@ function app() {
       else if (which === "ending") { const en = k.endings.find((x) => x.id === key); spec = (st.endings || {})[key] || (en && en.anim); }
       spec = Array.isArray(spec) ? spec : [spec || "crossroads", {}];
       const p = Object.assign({}, spec[1] || {}, extra || {});
-      if (spec[0] === "fly") { const pr = this.prof(k.id); p.from = p.from || (pr.home || "").slice(0, 11); p.to = p.to || (pr.dest || "").slice(0, 11); }
+      if (spec[0] === "fly") { const pr = this.prof(k.id); p.from = p.from || (pr.home || "").slice(0, 11); p.to = p.to || (pr.dest || "").slice(0, 11); if (p.to && p.to === p.from) p.to = "?"; }
       return ART.scene(spec[0], this.avatar(), p, "");
     },
     stage() {
@@ -172,10 +179,10 @@ function app() {
     async startRoad(pid) {
       let k = this.kase; const p = k.paths.find((x) => x.id === pid); if (!p || this.starting) return;
       if (k.custom && !k.events[p.start_event]) {
-        this.starting = pid;
+        this.starting = pid; this.roadErr = null;
         try { await this.genMoment(k.id, p.start_event); } catch (e) { /* retry by tapping again */ }
         this.starting = null; k = this.caseById(k.id);
-        if (!k.events[p.start_event]) { this.own.err = this.t("gen_err"); return; }
+        if (!k.events[p.start_event]) { this.roadErr = pid; return; }
       }
       const run = E.startRun(k, pid, this.prof(k.id), { stress: this.stress && (k.stress || []).length > 0 });
       this.store.runs[run.id] = run; this.save();
@@ -207,7 +214,7 @@ function app() {
       const evId = run.eventId;
       // a custom road writes its next moment from this choice; the engine moves on when that moment exists (on Next)
       const defer = k.custom && c.next !== "@end";
-      if (defer) this.genMoment(k.id, c.next);
+      if (defer) this.genMoment(k.id, c.next).catch(() => {});
       let deltas;
       if (defer) deltas = Object.entries(c.deltas || {}).filter(([, v]) => v).map(([id, v]) => ({ ind: k.indicators.find((i) => i.id === id), v })).filter((x) => x.ind).sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
       else {
@@ -336,7 +343,9 @@ function app() {
           return { id: "c" + (j + 1), label: String(c.label || "").slice(0, 70), tradeoff: String(c.tradeoff || "").slice(0, 130) || "…", deltas: dd, next: last ? "@end" : eid + ".c" + (j + 1) };
         }).filter((c) => c.label);
         const ev = { id: eid, chapter: String(d.chapter || "").slice(0, 30), title: String(d.title || "").slice(0, 60), narrative: String(d.text || "").slice(0, 420), prompt: String(d.prompt || "").slice(0, 90), anim: [ART.NAMES.includes(d.anim) ? d.anim : "crossroads", {}], choices, why: { text: "", evidence: [] }, tags: [] };
-        const ends = last ? (d.endings || []).filter((x) => ids.includes(x.ind)).slice(0, 2).map((x) => ({ id: eid + "_" + (x.kind === "high" ? "h" : "l"), title: String(x.title || "").slice(0, 70), summary: String(x.summary || "").slice(0, 240), uncertain: [], if: x.kind === "high" ? { path: P, visited: eid, min: { [x.ind]: 55 } } : { path: P, visited: eid, max: { [x.ind]: 45 } }, anim: [x.kind === "high" ? "celebrate" : "storm", {}] })) : [];
+        const mid = last ? (d.endings || []).find((x) => x.kind === "mid" && x.title) : null;
+        const ends = last ? (d.endings || []).filter((x) => x.kind !== "mid" && ids.includes(x.ind)).slice(0, 2).map((x) => ({ id: eid + "_" + (x.kind === "high" ? "h" : "l"), title: String(x.title || "").slice(0, 70), summary: String(x.summary || "").slice(0, 240), uncertain: [], if: x.kind === "high" ? { path: P, visited: eid, min: { [x.ind]: 55 } } : { path: P, visited: eid, max: { [x.ind]: 45 } }, anim: [x.kind === "high" ? "celebrate" : "storm", {}] })) : [];
+        if (mid) ends.push({ id: eid + "_m", title: String(mid.title).slice(0, 70), summary: String(mid.summary || "").slice(0, 240), uncertain: [], if: { path: P, visited: eid }, anim: ["crossroads", {}] });
         this.putCase(cid, (cur) => { cur.events = Object.assign({}, cur.events, { [eid]: ev }); if (ends.length) cur.endings = [...ends, ...cur.endings]; });
       };
       const pr = job().finally(() => { delete this.pend[key]; });
@@ -344,7 +353,7 @@ function app() {
     },
     async buildOwn() {
       const q = this.own.q.trim(); if (q.length < 8 || this.own.busy) return;
-      this.own = { q, busy: true, step: 1, err: "", caseId: null };
+      this.own = { q, busy: true, step: 1, err: "", caseId: null, stop: null };
       const L = this.lang; const id = "u" + Date.now().toString(36);
       const k = {
         id, custom: true, lang: L, title: q.slice(0, 90), question: q, category: this.t("own_h"), minutes: 4, blurb: q, profile: [], indicators: this.customInds(), stress: [], queries: [],
@@ -355,9 +364,11 @@ function app() {
       aiCall("voices", { lang: L, question: q }, 45000).then((v) => this.putCase(id, (cur) => {
         cur.evidence = (v.voices || []).slice(0, 6).map((x, i) => ({ id: "v" + i, provenance: "ai_generated", insight_type: ["opportunity", "challenge", "risk", "contradiction", "experience", "open_question"].includes(x.type) ? x.type : "experience", claim: String(x.claim || "").slice(0, 160), context: String(x.context || "").slice(0, 100), limitations: String(x.limit || "").slice(0, 140), confidence_label: "hypothesis" }));
       })).catch(() => {});
-      let went = false, buf = "", n = 0;
+      let went = false, buf = "", n = 0, stop = null, limited = false;
       const take = (line) => {
         let o; try { o = JSON.parse(line.trim().replace(/^```(json)?|```$/g, "")); } catch (e) { return; }
+        if (o.t === "stop" && !n) stop = { reason: ["crisis", "harm", "medical", "unclear"].includes(o.reason) ? o.reason : "unclear", try: String(o.try || "").slice(0, 120) };
+        if (stop) return;
         if (o.t === "meta") { this.putCase(id, (cur) => { cur.title = String(o.title || q).slice(0, 90); cur.category = String(o.category || "").slice(0, 20) || cur.category; }); this.own.step = 2; }
         if (o.t === "road" && n < 3) {
           const P = "ABC"[n++];
@@ -369,6 +380,7 @@ function app() {
       };
       try {
         const r = await fetch(`${AI_URL}/roads?${REGION}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang: L, question: q }) });
+        if (r.status === 429) limited = true;
         if (!r.ok || !r.body) throw new Error("http " + r.status);
         const rd = r.body.getReader(); const dec = new TextDecoder();
         for (;;) {
@@ -380,7 +392,8 @@ function app() {
       } catch (e) { /* handled below */ }
       this.putCase(id, (cur) => { cur.streaming = false; });
       this.own.busy = false;
-      if (n === 0) { delete this.store.custom[id]; this.save(); this.own.err = this.t("gen_err"); if (went) this.go("#/own"); }
+      if (stop) { delete this.store.custom[id]; this.own.stop = stop; if (stop.reason === "crisis") this.own.q = ""; this.save(); return; }
+      if (n === 0) { delete this.store.custom[id]; this.save(); this.own.err = this.t(limited ? "busy_err" : "gen_err"); if (went) this.go("#/own"); }
     },
     // ---------- compare ----------
     cmpRuns() { return this.cmpPick.map((id) => this.store.runs[id]).filter(Boolean); },
@@ -403,6 +416,12 @@ function app() {
         masters: { en: ["Email two alumni; ask where graduates actually end up and what the total cost was.", "Build a one-page budget with your own numbers and a plan B for funding.", "Compare two programmes on the same five criteria; write what would change your mind."], zh: ["给两位校友发邮件，问毕业生实际去向和总花费。", "用自己的数字做一页预算，并准备资金的备选方案。", "用同样的五项标准比较两个项目，写下什么会让你改变主意。"], vi: ["Gửi email cho hai cựu sinh viên, hỏi họ thực tế đi đâu sau khi tốt nghiệp và tổng chi phí.", "Lập ngân sách một trang bằng số của bạn và phương án B cho tài chính.", "So sánh hai chương trình theo cùng năm tiêu chí, viết ra điều gì sẽ làm bạn đổi ý."] },
         any: { en: ["Write down the one fact that would change your mind, and find someone who knows it.", "Try a small, reversible version of one road for a few weeks.", "Pick a date to decide, and what you will look at on that day."], zh: ["写下一件会改变你想法的事实，并找到了解它的人。", "用几周时间，试一个小规模、可撤回的版本。", "定一个做决定的日期，以及那天要看的依据。"], vi: ["Viết ra một sự thật có thể làm bạn đổi ý, và tìm người biết về nó.", "Thử một phiên bản nhỏ, có thể quay lại, của một con đường trong vài tuần.", "Chọn ngày quyết định, và những gì bạn sẽ xem vào ngày đó."] },
       };
+      const k = this.kase, run = k.custom && this.planRun();
+      if (run) {
+        const road = this.pathOf(run) || {};
+        const mine = [["q_check", (road.assumptions || [])[0]], ["q_try", road.title], ["q_cost", (road.costs || [])[0]]];
+        return mine.map(([key, a], i) => ({ id: i, when: [this.t("d7"), this.t("d30"), this.t("d90")][i], text: a ? this.t(key, { a }) : (T.any[L] || T.any.en)[i] }));
+      }
       const set = T[id] || T.any; return (set[L] || set.en).map((text, i) => ({ id: i, when: [this.t("d7"), this.t("d30"), this.t("d90")][i], text }));
     },
     questDone(i) { return !!((this.store.quests || {})[this.route.id] || {})[i]; },

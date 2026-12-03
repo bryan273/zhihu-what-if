@@ -303,3 +303,16 @@ p{margin:0 0 10px}a{color:var(--blue)}
 @keyframes float{50%{transform:translateY(-6px)}}
 .bar-skel{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#EEF2FA,#F8FAFE,#EEF2FA);background-size:200% 100%;animation:skel 1.2s linear infinite;margin:6px 0}.bar-skel.short{width:60%}
 @keyframes skel{to{background-position:-200% 0}}
+
+.stopcard{display:grid;gap:14px;justify-items:start}.stopcard.crisis{border-color:#F2A38F;background:#FFF8F5}.helplines{margin:0;padding:14px 16px 14px 34px;background:#fff;border:2px solid #F2D3C9;border-radius:14px;display:grid;gap:8px;font-weight:600;justify-self:stretch}.stopcard .row{justify-self:stretch}
+/* small screens: stat bubbles stay along the bottom edge, clear of the character and the time label */
+@media (max-width:720px){
+  .fx-p{bottom:4px;padding:2px 8px 2px 5px;border-width:2px;font-size:13px;animation-name:fxup-s;transform-origin:50% 100%}
+  .fx-p:nth-child(1){left:4%}.fx-p:nth-child(2){left:26%}.fx-p:nth-child(3){left:48%}.fx-p:nth-child(4){left:70%}
+  .fx-p .si svg{width:16px;height:16px}
+  .fx-face{width:11%;right:3%;bottom:34%}
+}
+@keyframes fxup-s{0%{transform:translateY(14px) scale(.5);opacity:0}25%{transform:translateY(0) scale(1.05);opacity:1}80%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
+.es-l{white-space:normal;line-height:1.2;overflow:visible}
+/* stat bubbles rest on the floor of the scene at every size, so they never sit on the character's face */
+.fx-p{bottom:3%;animation-name:fxup-s}

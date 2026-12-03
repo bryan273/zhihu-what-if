@@ -1,6 +1,9 @@
 /* UI words for the game shell (en / zh / vi). Case content lives in static/data/<lang>/. */
 window.WI4 = {
   en: {
+    busy_err: "Too many games from this network in the last hour. Try again a little later, or play one of the three ready-made stories.",
+    q_check: "Find out whether this is really true for you: {a}", q_try: "Try a small version you can still undo: {a}", q_cost: "Look at the price again and decide if you can carry it: {a}",
+    stop_crisis_h: "This one is not a game.", stop_crisis_p: "It sounds like you are carrying something very heavy. You deserve a real person with you now. Please tell someone you trust, or contact help.", help_1: "In danger right now: call your local emergency number.", help_2: "Mainland China: 12356 (psychological support line), 120 (ambulance), 110 (police).", help_3: "Elsewhere: findahelpline.com lists free lines by country.", stop_harm_h: "Wi cannot build this one.", stop_harm_p: "This could seriously hurt someone, including you. Try asking about the problem underneath it.", stop_medical_h: "Ask a doctor about this first.", stop_medical_p: "A change in medicine or treatment is not something to try out in a game. A doctor or pharmacist can tell you what is safe.", stop_unclear_h: "Wi needs a decision to play.", stop_unclear_p: "Write something you are choosing between in your own life.", stop_again: "Write another question",
     ind_progress: "Progress", ind_money: "Money", ind_readiness: "Readiness", ind_wellbeing: "Wellbeing", ind_options: "Options", mixed_t: "A mixed picture, still open", mixed_s: "Some things moved, some did not. What you learned on the way matters more than where this run stopped.", writing_moment: "Wi is writing what happens next...", voices_link: "What people report", own_wait: "Writing the road...", play: "Play", lang: "Language", saves: "Saved games", about: "About", home: "Home",
     hero_kicker: "A decision game", hero_h: "Play your decision before you make it.",
     hero_p: "Pick a real dilemma, make the calls, watch where each road leads. Rewind any choice. No right answers.",
@@ -59,6 +62,9 @@ window.WI4 = {
     q_home: "Your home country", q_dest: "The place you might move to",
   },
   zh: {
+    busy_err: "这个网络最近一小时生成的游戏太多了。请稍后再试，或先玩三个现成的故事。",
+    q_check: "去核实这一点对你是否真的成立：{a}", q_try: "先试一个还能撤回的小版本：{a}", q_cost: "再看一次代价，想清楚自己能否承担：{a}",
+    stop_crisis_h: "这件事不适合做成游戏。", stop_crisis_p: "听起来你正承受着很重的东西。此刻你值得有一个真实的人陪着你。请告诉你信任的人，或者联系求助热线。", help_1: "如果现在有危险：请立即拨打当地紧急电话。", help_2: "中国大陆：12356（心理援助热线）、120（急救）、110（报警）。", help_3: "其他地区：findahelpline.com 按国家列出免费热线。", stop_harm_h: "这个问题 Wi 不能生成。", stop_harm_p: "这样做可能严重伤害别人或你自己。试着问问背后的那个难题。", stop_medical_h: "请先问医生。", stop_medical_p: "用药和治疗的改变不适合用游戏来试。医生或药师能告诉你什么是安全的。", stop_unclear_h: "Wi 需要一个可以玩的选择。", stop_unclear_p: "写一件你生活中正在两难的事。", stop_again: "换一个问题",
     ind_progress: "进展", ind_money: "资金", ind_readiness: "准备", ind_wellbeing: "身心", ind_options: "选择余地", mixed_t: "好坏参半，仍未定局", mixed_s: "有些事情有了进展，有些没有。这一路上你了解到的，比这一局停在哪里更重要。", writing_moment: "Wi 正在写接下来发生的事...", voices_link: "大家怎么说", own_wait: "正在写这条路...", play: "开始", lang: "语言", saves: "我的存档", about: "关于", home: "首页",
     hero_kicker: "一款决策游戏", hero_h: "先玩一遍，再做决定。",
     hero_p: "选一个真实的两难，亲手做选择，看每条路通向哪里。任何一步都能倒回重来。没有标准答案。",
@@ -109,6 +115,9 @@ window.WI4 = {
     q_home: "你所在的国家", q_dest: "你可能去的地方",
   },
   vi: {
+    busy_err: "Mạng này đã tạo quá nhiều trò chơi trong một giờ qua. Hãy thử lại sau, hoặc chơi một trong ba câu chuyện có sẵn.",
+    q_check: "Kiểm tra xem điều này có thật sự đúng với bạn: {a}", q_try: "Thử một phiên bản nhỏ còn quay lại được: {a}", q_cost: "Nhìn lại cái giá và xem bạn có gánh được không: {a}",
+    stop_crisis_h: "Chuyện này không nên biến thành trò chơi.", stop_crisis_p: "Có vẻ bạn đang gánh điều gì đó rất nặng. Lúc này bạn xứng đáng có một người thật ở bên. Hãy nói với người bạn tin tưởng, hoặc tìm sự giúp đỡ.", help_1: "Nếu đang nguy hiểm: gọi số khẩn cấp tại nơi bạn ở (cấp cứu ở Việt Nam: 115).", help_2: "Trung Quốc đại lục: 12356 (hỗ trợ tâm lý), 120 (cấp cứu), 110 (công an).", help_3: "Nơi khác: findahelpline.com liệt kê đường dây miễn phí theo quốc gia.", stop_harm_h: "Wi không thể tạo trò chơi này.", stop_harm_p: "Việc này có thể gây hại nghiêm trọng cho người khác hoặc cho bạn. Hãy thử hỏi về khó khăn phía sau nó.", stop_medical_h: "Hãy hỏi bác sĩ trước.", stop_medical_p: "Thay đổi thuốc hay điều trị không nên thử qua trò chơi. Bác sĩ hoặc dược sĩ sẽ cho bạn biết điều gì an toàn.", stop_unclear_h: "Wi cần một lựa chọn để chơi.", stop_unclear_p: "Hãy viết điều bạn đang phân vân trong cuộc sống của mình.", stop_again: "Viết câu khác",
     ind_progress: "Tiến triển", ind_money: "Tài chính", ind_readiness: "Chuẩn bị", ind_wellbeing: "Tinh thần", ind_options: "Lựa chọn", mixed_t: "Bức tranh lẫn lộn, vẫn bỏ ngỏ", mixed_s: "Có điều đã thay đổi, có điều chưa. Những gì bạn học được trên đường quan trọng hơn việc ván này dừng ở đâu.", writing_moment: "Wi đang viết điều xảy ra tiếp theo...", voices_link: "Mọi người kể gì", own_wait: "Đang viết con đường...", play: "Chơi", lang: "Ngôn ngữ", saves: "Bản lưu", about: "Giới thiệu", home: "Trang chủ",
     hero_kicker: "Một trò chơi quyết định", hero_h: "Chơi thử quyết định trước khi đưa ra nó.",
     hero_p: "Chọn một tình huống khó thật, tự ra quyết định, xem mỗi con đường dẫn tới đâu. Quay lại bất kỳ lựa chọn nào. Không có đáp án đúng.",
