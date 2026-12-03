@@ -13,6 +13,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+async function zhCall(path, body) {
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 60000);
+  try {
+    const r = await fetch(`${AI_URL}/${path}${path.includes("?") ? "&" : "?"}${REGION}`, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctrl.signal } : { signal: ctrl.signal });
+    if (!r.ok) { const e = new Error("http " + r.status); e.limit = r.status === 429; throw e; }
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+
 async function aiCall(kind, body, timeout) {
   const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), timeout || 60000);
   try {
@@ -27,7 +36,7 @@ function app() {
   return {
     lang: "en", cases: {}, ready: false, loadErr: false, route: { name: "home", id: null, run: null }, menu: false,
     store: { profiles: {}, runs: {}, custom: {}, avatar: 0, nick: "", lang: null, quests: {} },
-    ai: { ok: false, checked: false }, live: { state: "idle", items: [] },
+    ai: { ok: false, zhihu: false, checked: false }, srcs: {}, hots: {}, zd: { key: "", state: "idle", text: "" },
     setup: { step: 0, fields: [], draft: {} }, stress: false, starting: null, roadErr: null, pend: {}, openRoad: null, flipped: {}, source: null,
     beat: null, typing: "", typeTimer: null, more: false, waitNext: false, stageKey: 0,
     ask: { open: false, msgs: [], q: "", busy: false }, own: { q: "", busy: false, step: 0, err: "", caseId: null, stop: null }, cmpPick: [], copied: false,
@@ -70,7 +79,7 @@ function app() {
     async health() {
       try { const r = await fetch(AI_URL + "/health?" + REGION, { cache: "no-store" }); const j = await r.json(); this.ai = { ok: !!j.llm, zhihu: !!j.zhihu, checked: true }; }
       catch (e) { this.ai = { ok: false, zhihu: false, checked: true }; }
-      if (this.route.name === "voices") this.fetchLive();
+      this.zhihuFor(this.route.name);
     },
 
     // ---------- routing ----------
@@ -80,7 +89,8 @@ function app() {
       this.route = { name, id: parts[1] || null, run: parts[2] || null };
       this.menu = false; this.ask.open = false; this.source = null; this.beat = null; this.openRoad = null; this.more = false; this.waitNext = false;
       if (name === "setup" && this.hasCase) this.startSetup();
-      if (name === "voices" && this.hasCase) { this.flipped = {}; this.fetchLive(); }
+      if (name === "voices") this.flipped = {};
+      this.zhihuFor(name);
       if (name === "compare" && this.hasCase) this.cmpPick = this.runsOf(this.route.id).filter((r) => r.history.length).slice(-3).map((r) => r.id);
       if (name === "play" && this.hasRun) { this.ask.msgs = []; this.typeLine(); }
       window.scrollTo(0, 0);
@@ -160,18 +170,55 @@ function app() {
 
     // ---------- voices ----------
     voiceTypeColor(t) { return { opportunity: "#1772F6", challenge: "#E58A00", risk: "#E2483D", contradiction: "#7B61FF", experience: "#14A37F", open_question: "#5B6B8C" }[t] || "#5B6B8C"; },
-    async fetchLive() {
-      this.live = { state: "idle", items: [] };
-      if (!this.ai.zhihu) { this.live.state = "off"; return; }
-      this.live.state = "loading";
+    // ---------- Zhihu: real posts, hot topics, Zhida (official APIs, through our function) ----------
+    zhihuFor(name) {
+      if (!this.ai.zhihu) return;
+      if (name === "home") this.loadHot();
+      if (["voices", "roads", "play"].includes(name) && this.hasCase) this.loadSources(this.route.id);
+    },
+    srcKey(cid) { return cid + "|" + this.lang; },
+    src() {
+      const k = this.kase;
+      if (k.custom && k.zh) return { state: "ok", items: k.zh.items, at: k.zh.at };
+      return this.srcs[this.srcKey(k.id)] || { state: this.ai.checked && !this.ai.zhihu ? "off" : "loading", items: [] };
+    },
+    putSrc(key, v) { this.srcs = Object.assign({}, this.srcs, { [key]: v }); },
+    async loadSources(cid, retry) {
+      const k = this.caseById(cid); if (!k || !this.ai.zhihu || (k.custom && k.zh)) return;
+      const key = this.srcKey(cid), cur = this.srcs[key];
+      if (cur && (cur.state === "loading" || cur.state === "ok" || !retry)) return;
+      this.putSrc(key, { state: "loading", items: [] });
       try {
-        const seen = new Set(), items = [];
-        for (const q of (this.kase.queries || []).slice(0, 2)) {
-          const r = await fetch(AI_URL + "/zhihu?" + REGION + "&q=" + encodeURIComponent(q)); if (!r.ok) throw new Error();
-          const j = await r.json(); for (const it of j.items || []) if (!seen.has(it.id)) { seen.add(it.id); items.push(it); }
-        }
-        this.live = { state: "ok", items: items.slice(0, 8) };
-      } catch (e) { this.live.state = "err"; }
+        const d = await zhCall("sources", { lang: k.custom ? k.lang : this.lang, question: k.question || k.title, queries: k.custom ? [] : (k.queries || []).slice(0, 2) });
+        const items = (d.items || []).filter((x) => /^https:\/\//.test(x.url)).slice(0, 6);
+        this.putSrc(key, { state: items.length ? "ok" : "empty", items, at: d.at });
+        if (k.custom && items.length) this.putCase(cid, (c) => { c.zh = { items, at: d.at }; });
+      } catch (e) { this.putSrc(key, { state: e.limit ? "limit" : "err", items: [] }); }
+    },
+    srcNotes(k) {
+      const s = k.custom && k.zh ? k.zh.items : (this.srcs[this.srcKey(k.id)] || {}).items || [];
+      return s.filter((x) => x.claim).slice(0, 4).map((x) => x.claim).join(" | ").slice(0, 800);
+    },
+    /** One real post to read beside the story; it changes as the road goes on. */
+    postNow() { const s = this.src().items.filter((x) => x.claim); return s.length ? s[this.run.history.length % s.length] : null; },
+    async loadHot() {
+      const L = this.lang; if (this.hots[L]) return;
+      this.hots = Object.assign({}, this.hots, { [L]: { items: [] } });
+      try { const d = await zhCall("hot?lang=" + L); this.hots = Object.assign({}, this.hots, { [L]: { items: (d.items || []).filter((x) => /^https:\/\//.test(x.url)) } }); }
+      catch (e) { delete this.hots[L]; }
+    },
+    hotItems() { return (this.hots[this.lang] || {}).items || []; },
+    pickHot(h) { this.own = { q: h.ask, busy: false, step: 0, err: "", caseId: null, stop: null }; this.go("#/own"); },
+    when(at) { return at ? new Date(at).toLocaleDateString(this.lang === "zh" ? "zh-CN" : this.lang) : ""; },
+    when(at) { return at ? new Date(at).toLocaleDateString(this.lang === "zh" ? "zh-CN" : this.lang) : ""; },
+    zdNow() { return this.zd.key === this.run.id + "|" + this.lang ? this.zd : { key: "", state: "idle", text: "" }; },
+    async askZhida() {
+      const k = this.kase, key = this.run.id + "|" + this.lang; if (this.zd.key === key && this.zd.state === "loading") return;
+      this.zd = { key, state: "loading", text: "" };
+      try {
+        const d = await zhCall("zhida", { lang: this.lang, question: k.question || k.title, road: (this.pathOf(this.run) || {}).title || "" });
+        if (this.zd.key === key) this.zd = { key, state: "ok", text: String(d.answer || "").replace(/\*\*/g, "").trim() };
+      } catch (e) { if (this.zd.key === key) this.zd = { key, state: e.limit ? "limit" : "err", text: "" }; }
     },
 
     // ---------- roads ----------
@@ -304,7 +351,7 @@ function app() {
         this.ask.busy = true;
         const ev = this.evNow();
         try {
-          const d = await aiCall("ask", { lang: this.lang, question: q, scene: ev ? `${this.f(ev.title)}. ${this.f(ev.narrative)} ${this.f((ev.why || {}).text)}` : "", notes: this.notes(ev).map((x) => `${x.claim} (${x.limitations || ""})`).join(" | "), history: this.run.history.map((h) => this.f(h.label)).join(" > ") }, 20000);
+          const d = await aiCall("ask", { lang: this.lang, question: q, scene: ev ? `${this.f(ev.title)}. ${this.f(ev.narrative)} ${this.f((ev.why || {}).text)}` : "", notes: [...this.notes(ev).map((x) => `${x.claim} (${x.limitations || ""})`), ...this.src().items.filter((x) => x.claim).slice(0, 3).map((x) => `[summary of a real Zhihu post] ${x.claim}`)].join(" | "), history: this.run.history.map((h) => this.f(h.label)).join(" > ") }, 20000);
           this.ask.msgs.push({ text: d.answer, ai: true });
         } catch (e) { this.ask.msgs.push({ text: this.t("ask_none") }); }
         this.ask.busy = false; return;
@@ -334,7 +381,7 @@ function app() {
       const job = async () => {
         let d = null;
         for (let tries = 0; tries < 2 && !d; tries++) {
-          try { d = await aiCall("moment", { lang: k0.lang || this.lang, n, question: k0.question, title: path.title, summary: path.summary, story: story.join(" | ") }, 40000); } catch (e) { if (tries) throw e; }
+          try { d = await aiCall("moment", { lang: k0.lang || this.lang, n, question: k0.question, title: path.title, summary: path.summary, story: story.join(" | "), notes: this.srcNotes(this.caseById(cid) || k0) }, 40000); } catch (e) { if (tries) throw e; }
           if (d && (!Array.isArray(d.choices) || d.choices.length < 2)) d = null;
         }
         const ids = this.customInds().map((x) => x.id);
@@ -364,6 +411,7 @@ function app() {
       aiCall("voices", { lang: L, question: q }, 45000).then((v) => this.putCase(id, (cur) => {
         cur.evidence = (v.voices || []).slice(0, 6).map((x, i) => ({ id: "v" + i, provenance: "ai_generated", insight_type: ["opportunity", "challenge", "risk", "contradiction", "experience", "open_question"].includes(x.type) ? x.type : "experience", claim: String(x.claim || "").slice(0, 160), context: String(x.context || "").slice(0, 100), limitations: String(x.limit || "").slice(0, 140), confidence_label: "hypothesis" }));
       })).catch(() => {});
+      this.loadSources(id);
       let went = false, buf = "", n = 0, stop = null, limited = false;
       const take = (line) => {
         let o; try { o = JSON.parse(line.trim().replace(/^```(json)?|```$/g, "")); } catch (e) { return; }

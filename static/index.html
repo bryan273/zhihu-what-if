@@ -102,8 +102,23 @@
         </span>
       </a>
     </div>
-    <p class="fine" x-text="t('prov_note_illustrative_demo')"></p>
+    <p class="fine" x-text="t(ai.zhihu ? 'stories_note' : 'prov_note_illustrative_demo')"></p>
   </section>
+
+  <template x-if="hotItems().length">
+    <section class="wrap pad hot">
+      <h2 x-text="t('hot_h')"></h2>
+      <p class="muted small" x-text="t('hot_p')"></p>
+      <div class="hot-list">
+        <template x-for="(h,i) in hotItems()" :key="h.url">
+          <article class="hot-card" :style="'--d:'+(i*60)+'ms'">
+            <button class="hot-ask" @click="pickHot(h)"><span x-text="h.ask"></span><span class="level-go" x-text="t('hot_play')"></span></button>
+            <a class="hot-topic muted small" :href="h.url" target="_blank" rel="noopener noreferrer"><span lang="zh-CN" x-text="h.topic"></span> ↗</a>
+          </article>
+        </template>
+      </div>
+    </section>
+  </template>
 
   <section class="wrap pad">
     <h2 x-text="t('how_h')"></h2>
@@ -189,6 +204,33 @@
     <h1 class="h2" x-text="t('voices_h')"></h1>
     <span class="pill warn" x-text="t('not_consensus')"></span>
   </div>
+  <div class="zh">
+    <div class="head-row"><h2 class="h3" x-text="t('zh_h')"></h2><span class="pill zh-pill" x-show="src().state==='ok'" x-text="t('zh_pill')"></span></div>
+    <p class="muted small" x-show="src().state==='ok'" x-text="t('zh_p')+' '+when(src().at)"></p>
+    <template x-if="src().state==='loading'"><div class="zh-list" aria-live="polite"><template x-for="n in [1,2,3]" :key="n"><div class="zh-card skel"><span class="bar-skel short"></span><span class="bar-skel"></span><span class="bar-skel"></span></div></template></div></template>
+    <p class="muted small" x-show="src().state==='loading'" x-text="t('live_loading')"></p>
+    <p class="muted small" x-show="src().state==='off'" x-text="t('live_off')"></p>
+    <p class="muted small" x-show="src().state==='empty'" x-text="t('zh_empty')"></p>
+    <p class="banner" x-show="src().state==='err'"><span x-text="t('live_err')"></span> <button class="link" @click="loadSources(kase.id, true)" x-text="t('retry')"></button></p>
+    <p class="banner" x-show="src().state==='limit'" x-text="t('zh_limit')"></p>
+    <div class="zh-list" x-show="src().state==='ok'">
+      <template x-for="(it,i) in src().items" :key="it.id">
+        <article class="zh-card" :style="'--vc:'+voiceTypeColor(it.type)+';--d:'+(i*60)+'ms'">
+          <span class="vtype" x-show="it.claim" x-text="t('t_'+(it.type||'experience'))"></span>
+          <p class="vclaim" x-show="it.claim" x-text="it.claim"></p>
+          <p class="zh-excerpt" lang="zh-CN" x-show="!it.claim" x-text="it.excerpt+'…'"></p>
+          <p class="zh-fit" x-show="it.context"><span class="vk" x-text="t('context')"></span> <span x-text="it.context"></span></p>
+          <p class="zh-fit" x-show="it.limit"><span class="vk" x-text="t('limits')"></span> <span x-text="it.limit"></span></p>
+          <a class="zh-src" :href="it.url" target="_blank" rel="noopener noreferrer">
+            <span class="zh-title" lang="zh-CN" x-text="it.title"></span>
+            <span class="muted small" x-text="[it.author, it.votes ? it.votes+' ▲' : '', t('view_original')+' ↗'].filter(Boolean).join(' · ')"></span>
+          </a>
+        </article>
+      </template>
+    </div>
+  </div>
+  <h2 class="h3 angles-h" x-text="t(kase.custom ? 'angles_ai' : 'angles_demo')"></h2>
+  <p class="muted small" x-text="t('angles_p')"></p>
   <template x-if="kase.custom && !kase.evidence.length"><p class="muted" x-text="t('wi_thinking')"></p></template>
   <div class="voices">
     <template x-for="(e,i) in kase.evidence" :key="e.id">
@@ -206,17 +248,6 @@
       </button>
     </template>
   </div>
-  <template x-if="!kase.custom">
-    <div class="live">
-      <h2 class="h3" x-text="t('live_h')"></h2>
-      <p class="muted small" x-show="live.state==='off'||live.state==='idle'" x-text="t('live_off')"></p>
-      <p class="muted small" x-show="live.state==='loading'" x-text="t('live_loading')"></p>
-      <p class="muted small" x-show="live.state==='err'" x-text="t('live_err')"></p>
-      <div class="live-list" x-show="live.state==='ok'">
-        <template x-for="it in live.items" :key="it.id"><a class="live-item" :href="it.url" target="_blank" rel="noopener noreferrer"><strong x-text="it.title"></strong><span x-text="it.excerpt"></span><span class="muted small" x-text="(it.author||'')+(it.votes?' · '+it.votes+' ▲':'')"></span></a></template>
-      </div>
-    </div>
-  </template>
   <div class="dock"><a class="btn ghost" :href="kase.custom ? '#/own' : '#/setup/'+kase.id" x-text="t('back')"></a><a class="btn primary big" :href="'#/roads/'+kase.id" x-text="t('choose_road')"></a></div>
 </section>
 </template>
@@ -248,7 +279,7 @@
       <article class="road ghost-road"><div class="road-art" x-html="wiIcon()"></div><div class="road-body"><p class="muted" x-text="t('own_wait')"></p><span class="bar-skel"></span><span class="bar-skel short"></span></div></article>
     </template>
   </div>
-  <template x-if="kase.custom && kase.evidence.length"><a class="btn ghost" :href="'#/voices/'+kase.id" x-text="t('voices_link')+' →'"></a></template>
+  <template x-if="kase.custom && (kase.evidence.length || src().items.length)"><a class="btn ghost" :href="'#/voices/'+kase.id" x-text="t('voices_link')+(src().items.length ? ' ('+t('zh_n',{n:src().items.length})+')' : '')+' →'"></a></template>
   <template x-if="(kase.stress||[]).length">
     <label class="hard"><input type="checkbox" class="switch" x-model="stress"><span><strong x-text="t('hard')"></strong><span class="muted small" x-text="t('hard_p')"></span></span></label>
   </template>
@@ -336,6 +367,11 @@
               <template x-if="beat?.wiAi"><span class="ai-pill sm">AI</span></template>
             </p>
           </div>
+          <template x-if="postNow()"><a class="zh-peek" :href="postNow().url" target="_blank" rel="noopener noreferrer">
+            <span class="zh-peek-k" x-text="t('zh_peek')"></span>
+            <span x-text="postNow().claim"></span>
+            <span class="muted small" x-text="(postNow().author||'')+' · '+t('view_original')+' ↗'"></span>
+          </a></template>
           <p class="banner" x-show="beat?.failed" x-text="t('gen_err')"></p>
           <button class="btn primary big block nextbtn" @click="nextMoment()" :disabled="beat?.wait" x-text="beat?.wait ? t('writing_moment') : (beat?.failed ? t('retry') : ((run.status==='ended' ? t('ending') : t('next_moment'))+' ▶'))"></button>
         </div>
@@ -353,6 +389,13 @@
           </div>
           <template x-if="drivers().length"><div><h3 class="h4" x-text="t('moved_most')"></h3><ul class="drivers"><template x-for="(d,di) in drivers()" :key="di"><li><strong x-text="f(d.label)"></strong> <span class="muted" x-text="d.title"></span></li></template></ul></div></template>
           <template x-if="(ending().uncertain||[]).length"><div><h3 class="h4" x-text="t('still_open')"></h3><ul class="open"><template x-for="u in ending().uncertain"><li x-text="u"></li></template></ul></div></template>
+          <template x-if="ai.zhihu"><div class="zhida">
+            <button class="btn block" x-show="zdNow().state==='idle'||zdNow().state==='err'" @click="askZhida()" x-text="t('zd_btn')"></button>
+            <p class="muted small" x-show="zdNow().state==='loading'" x-text="t('zd_wait')"></p>
+            <p class="banner" x-show="zdNow().state==='err'" x-text="t('live_err')"></p>
+            <p class="banner" x-show="zdNow().state==='limit'" x-text="t('zh_limit')"></p>
+            <div class="zhida-a" x-show="zdNow().state==='ok'"><p class="kicker" x-text="t('zd_h')"></p><p class="zhida-t" x-text="zdNow().text"></p><p class="fine" x-text="t('zd_note')"></p></div>
+          </div></template>
           <p class="fine" x-text="t('replay_hint')"></p>
           <div class="end-actions">
             <a class="btn primary" :href="'#/plan/'+kase.id" x-text="t('plan')"></a>
