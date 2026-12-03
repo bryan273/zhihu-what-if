@@ -197,10 +197,17 @@ function app() {
     },
     srcNotes(k) {
       const s = k.custom && k.zh ? k.zh.items : (this.srcs[this.srcKey(k.id)] || {}).items || [];
-      return s.filter((x) => x.claim).slice(0, 4).map((x) => x.claim).join(" | ").slice(0, 800);
+      return (s.length ? s : this.cardPosts(k)).filter((x) => x.claim).slice(0, 4).map((x) => x.claim).join(" | ").slice(0, 800);
     },
+    /** The stored evidence cards of a story as posts: real, and available even when live search is not. */
+    cardPosts(k) { return (k.evidence || []).filter((e) => e.source_url).map((e) => ({ url: e.source_url, title: e.source_title, claim: e.claim, author: e.author_name })); },
+    showAngles() { return !this.kase.custom || ["off", "empty", "err", "limit"].includes(this.src().state); },
     /** One real post to read beside the story; it changes as the road goes on. */
-    postNow() { const s = this.src().items.filter((x) => x.claim); return s.length ? s[this.run.history.length % s.length] : null; },
+    postNow() {
+      let s = this.src().items.filter((x) => x.claim);
+      if (!s.length) s = this.cardPosts(this.kase);
+      return s.length ? s[this.run.history.length % s.length] : null;
+    },
     async loadHot() {
       const L = this.lang; if (this.hots[L]) return;
       this.hots = Object.assign({}, this.hots, { [L]: { items: [] } });
@@ -340,7 +347,7 @@ function app() {
       const notes = this.notes(ev);
       if (n === 0) return this.f((ev.why || {}).text) || this.t("ask_none");
       if (n === 1) { const p = this.pathOf(this.run); return [...((p && p.assumptions) || []).slice(0, 2), ...notes.map((x) => x.limitations).filter(Boolean).slice(0, 1)].join(" ") || this.t("ask_none"); }
-      if (n === 2) return notes.map((x) => x.claim).join(" ") || this.t("ask_none");
+      if (n === 2) return notes.map((x) => x.claim + (x.source_url ? ` (${x.author_name || "Zhihu"}, Zhihu)` : "")).join(" ") || this.t("ask_none");
       if (n === 3) return this.choices().map((c) => `${this.f(c.label)}: ${this.f(c.tradeoff)}`).join(" · ") || this.t("ask_none");
       return this.t("ask_none");
     },
@@ -351,7 +358,7 @@ function app() {
         this.ask.busy = true;
         const ev = this.evNow();
         try {
-          const d = await aiCall("ask", { lang: this.lang, question: q, scene: ev ? `${this.f(ev.title)}. ${this.f(ev.narrative)} ${this.f((ev.why || {}).text)}` : "", notes: [...this.notes(ev).map((x) => `${x.claim} (${x.limitations || ""})`), ...this.src().items.filter((x) => x.claim).slice(0, 3).map((x) => `[summary of a real Zhihu post] ${x.claim}`)].join(" | "), history: this.run.history.map((h) => this.f(h.label)).join(" > ") }, 20000);
+          const d = await aiCall("ask", { lang: this.lang, question: q, scene: ev ? `${this.f(ev.title)}. ${this.f(ev.narrative)} ${this.f((ev.why || {}).text)}` : "", notes: [...this.notes(ev).map((x) => `${x.source_url ? "[summary of a real Zhihu post] " : ""}${x.claim} (${x.limitations || ""})`), ...this.src().items.filter((x) => x.claim).slice(0, 3).map((x) => `[summary of a real Zhihu post] ${x.claim}`)].join(" | "), history: this.run.history.map((h) => this.f(h.label)).join(" > ") }, 20000);
           this.ask.msgs.push({ text: d.answer, ai: true });
         } catch (e) { this.ask.msgs.push({ text: this.t("ask_none") }); }
         this.ask.busy = false; return;

@@ -102,7 +102,7 @@
         </span>
       </a>
     </div>
-    <p class="fine" x-text="t(ai.zhihu ? 'stories_note' : 'prov_note_illustrative_demo')"></p>
+    <p class="fine" x-text="t('stories_note')"></p>
   </section>
 
   <template x-if="hotItems().length">
@@ -229,11 +229,13 @@
       </template>
     </div>
   </div>
+  <div class="angles" x-show="showAngles()">
   <h2 class="h3 angles-h" x-text="t(kase.custom ? 'angles_ai' : 'angles_demo')"></h2>
   <p class="muted small" x-text="t('angles_p')"></p>
   <template x-if="kase.custom && !kase.evidence.length"><p class="muted" x-text="t('wi_thinking')"></p></template>
   <div class="voices">
     <template x-for="(e,i) in kase.evidence" :key="e.id">
+      <div class="vwrap">
       <button class="voice" :class="{flip: flipped[e.id]}" @click="flipped[e.id]=!flipped[e.id]" :style="'--vc:'+voiceTypeColor(e.insight_type)+';--d:'+(i*60)+'ms'" :aria-pressed="!!flipped[e.id]">
         <span class="voice-front">
           <span class="vtype" x-text="t('t_'+e.insight_type)"></span>
@@ -243,10 +245,17 @@
         <span class="voice-back">
           <span class="vk" x-text="t('context')"></span><span x-text="e.context"></span>
           <span class="vk" x-text="t('limits')"></span><span x-text="e.limitations"></span>
+          <template x-if="e.source_url"><span class="vquote" lang="zh-CN" x-text="'“'+e.excerpt+'”'"></span></template>
           <span class="vprov" :class="'p-'+e.provenance" x-text="t('prov_note_'+e.provenance)"></span>
         </span>
       </button>
+      <template x-if="e.source_url"><a class="vsrc" :href="e.source_url" target="_blank" rel="noopener noreferrer">
+        <span class="zh-title" lang="zh-CN" x-text="e.source_title"></span>
+        <span class="muted small" x-text="[e.author_name, e.published_at, t('view_original')+' ↗'].filter(Boolean).join(' · ')"></span>
+      </a></template>
+      </div>
     </template>
+  </div>
   </div>
   <div class="dock"><a class="btn ghost" :href="kase.custom ? '#/own' : '#/setup/'+kase.id" x-text="t('back')"></a><a class="btn primary big" :href="'#/roads/'+kase.id" x-text="t('choose_road')"></a></div>
 </section>

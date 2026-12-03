@@ -31,10 +31,10 @@ def test_cases_have_required_shape():
         assert len(k["endings"]) >= 5
         assert k["endings"][-1]["if"] == {}              # a default ending always exists
         for e in k["evidence"]:
-            assert e["provenance"] in {"zhihu_official_api", "curated_zhihu", "external", "illustrative_demo"}
             assert e["limitations"]
-            if e["provenance"] == "illustrative_demo":
-                assert e["source_url"] is None            # fiction never carries a URL
+            assert e["provenance"] == "zhihu_official_api"       # every card is a real post with its source
+            assert e["source_url"].startswith("https://") and "zhihu.com/" in e["source_url"]
+            assert e["excerpt"] and e["source_title"]
         text = json.dumps(k, ensure_ascii=False).lower()
         assert "probability of success" not in text.replace("not a probability of success", "")
         for banned in ("recommended", "best choice", "% of people"):
@@ -43,6 +43,8 @@ def test_cases_have_required_shape():
 
 @pytest.mark.parametrize("lang", ["zh", "vi"])
 def test_translations_keep_structure(lang):
+    for cid in CASES:      # translations must point at the same posts as the English cards
+        assert [e["source_url"] for e in _case("en", cid)["evidence"]] == [e["source_url"] for e in _case(lang, cid)["evidence"]]
     if not (DATA / lang / "career.json").exists():
         pytest.skip("translation not generated yet")
     for cid in CASES:

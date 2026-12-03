@@ -7,6 +7,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "submission"
 SHOTS = [("home.png", "首页：故事与今日知乎热榜"), ("voices.png", "大家怎么说：来自知乎的真实内容与 AI 摘要"),
+         ("cards.png", "内置故事的依据卡片：真实知乎内容，附原文摘录与链接"),
          ("beat.png", "游玩：选择后的反馈与知乎旁白"), ("end.png", "结局页与知乎直答的第二意见")]
 body = markdown.markdown((ROOT / "docs" / "PRODUCT_PLAN_ZH.md").read_text(encoding="utf-8"), extensions=["tables"])
 figs = "".join(f'<figure><img src="data:image/png;base64,{base64.b64encode((OUT / n).read_bytes()).decode()}"><figcaption>{c}</figcaption></figure>'

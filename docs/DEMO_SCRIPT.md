@@ -11,12 +11,12 @@ Open https://getunfoldia.com/whatif/ . Rehearse once on the same day: Zhihu resu
 | 2:40 | Finish; "Ask Zhihu Zhida for a second opinion" | A second model, from Zhihu, says what to check first. It does not decide for you. |
 | 3:15 | Tap an earlier dot, rewind, choose differently; Compare | What if: a new branch, the original stays. |
 | 3:50 | My plan | Small experiments for this week, this month, three months. |
-| 4:20 | Switch to 中文 / Tiếng Việt; open a ready-made story | Same product in three languages; ready-made stories run on a deterministic engine. |
+| 4:20 | Switch to 中文 / Tiếng Việt; open a ready-made story | Same product in three languages; ready-made stories run on a deterministic engine, and every evidence card behind them is a real Zhihu post. |
 
 ## Likely questions
-- **Is it real Zhihu data?** The cards under "Real posts from Zhihu" are results of the official search API, with links. The summaries are AI-written. Example cards are labelled as examples. No scraping.
+- **Is it real Zhihu data?** The cards under "Real posts from Zhihu" are results of the official search API, with links. The summaries are AI-written. The 21 evidence cards in the ready-made stories are also real posts, collected through the same API on 3 Dec; the story itself (people, amounts, deadlines) is a written simulation. No scraping.
 - **Does it predict?** No. No success rates, no recommended road.
-- **What stops hallucination?** A summary is written only from the returned excerpt and sits next to the original link. Ready-made stories are an authored event graph run by code. Generated stories are labelled AI.
+- **What stops hallucination?** A summary is written only from the returned excerpt and sits next to the original link. For the stored cards the quoted sentence is checked to appear in the post and a second model call checks the summary against it. Ready-made stories are an authored event graph run by code. Generated stories are labelled AI.
 - **What about sensitive questions?** Self-harm, danger, serious harm, medicine changes and non-decisions are not turned into a game; self-harm shows help lines. The model makes this call, so it cannot be guaranteed.
 - **What if Zhihu or the model is down?** A clear message with retry; ready-made stories still play.
 - **Privacy?** No accounts. Saves stay in the browser. Questions go to the model and to Zhihu's API.
