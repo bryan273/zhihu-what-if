@@ -132,8 +132,23 @@
     for (let i = 0; i < 40; i++) out += `<rect x="${(rnd() * 800).toFixed(0)}" y="${(y - 20 - rnd() * 140).toFixed(0)}" width="6" height="8" fill="#FFE48A" opacity="${(.5 + rnd() * .5).toFixed(2)}"/>`;
     return out;
   }
+  // Drawn backgrounds (static/bg.js). Each place has the times that were drawn; a missing time borrows a close one, else the code drawing is used.
+  const PLACE = { message: "living", money: "living", paperwork: "admin", letter: "hall", search: "bedroom", homecall: "bedroom", study: "bedroom", night: "bedroom", idea: "bedroom",
+    office: "office", team: "meeting", pitch: "meeting", interview: "cafe", calendar: "hall", newcity: "street", mentor: "street", storm: "street", customers: "market",
+    campus: "campus", graduation: "campus", crossroads: "country", launch: "country", home: "country", celebrate: "country", fly: "country" };
+  const NEAR = { day: ["day"], night: ["night"], dusk: ["dusk", "day"], dawn: ["dawn", "day"] };
+  let NOW = "", BGN = 0;
+  function drawn(t) {
+    const all = window.WI_BG || {}, place = PLACE[NOW];
+    const key = place && (NEAR[t] || NEAR.day).map((x) => place + "_" + x).find((k) => all[k]);
+    if (!key) return "";
+    const n = "bg" + (++BGN) + "-";   // every copy gets its own gradient ids
+    const warm = (t === "dusk" || t === "dawn") && key.endsWith("_day") ? `<rect width="800" height="450" fill="#FF9E6B" opacity=".16"/>` : "";
+    return all[key].replace(/(id="|url\(#)bg/g, "$1" + n) + warm;
+  }
   function room(t, o) {
     o = o || {};
+    const art = drawn(t); if (art) return art;
     const win = o.nowin ? "" : `<g><rect x="${o.wx || 480}" y="50" width="250" height="170" rx="12" fill="#fff"/><svg x="${(o.wx || 480) + 8}" y="58" width="234" height="154" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${sky(t, 450)}${skyline(450, t === "night" ? "#2A3270" : "#A9BEE8", 11)}${windows(450, 5, t)}</svg><path d="M${(o.wx || 480) + 125},58 V212 M${(o.wx || 480) + 8},135 H${(o.wx || 480) + 242}" stroke="#fff" stroke-width="6"/></g>`;
     const n = t === "night";
     const deco = o.nodeco ? "" : `<rect x="${o.wx ? 60 : 70}" y="70" width="86" height="66" rx="6" fill="${n ? "#5A64A8" : "#fff"}"/><rect x="${o.wx ? 68 : 78}" y="78" width="70" height="50" rx="3" fill="${n ? "#7C86C8" : "#BFE0D0"}"/><path d="M${o.wx ? 72 : 82},124 l18,-20 l14,12 l12,-8 l20,16z" fill="${n ? "#9AA3DE" : "#7CC79A"}"/>`;
@@ -141,9 +156,11 @@
   }
   function street(t, o) {
     o = o || {};
+    const art = drawn(t); if (art) return art;
     return `${sky(t, 360)}${skyline(330, t === "night" ? "#2A3270" : "#B9CCF2", 21, o.move ? "a-pan-slow" : "")}${skyline(345, t === "night" ? "#202766" : "#93AEE6", 4, o.move ? "a-pan" : "")}${windows(340, 9, t)}<rect y="330" width="800" height="120" fill="${t === "night" ? "#3B4380" : "#B8C3DA"}"/><rect y="330" width="800" height="14" fill="${t === "night" ? "#4A5394" : "#D3DBEC"}"/><g class="${o.move ? "a-pan" : ""}">${[0, 160, 320, 480, 640, 800].map((x) => `<rect x="${x}" y="392" width="70" height="8" rx="4" fill="#fff" opacity=".7"/>`).join("")}</g>`;
   }
   function hills(t) {
+    const art = drawn(t); if (art) return art;
     return `${sky(t, 450)}<path d="M0,300 Q160,230 330,280 T800,260 V450 H0Z" fill="${t === "night" ? "#2E3B7A" : t === "dusk" ? "#8E7FD6" : "#9ED9A9"}"/><path d="M0,340 Q200,300 420,330 T800,320 V450 H0Z" fill="${t === "night" ? "#26306B" : t === "dusk" ? "#6E64C2" : "#79C78C"}"/>`;
   }
 
@@ -224,7 +241,7 @@
   // ---------- templates ----------
   const T = {
     // phone buzzes on the sofa; the message pops out of the phone
-    message(a, p) { const t = p.time || "day"; return room(t) + plant(90, 378) + sofa(270, p.mood || "wow", a, "phone") + bubble(330, 70, 220, 84, `<circle cx="364" cy="112" r="20" fill="${C.blue}"/><path d="M354,105 h20 v14 h-20z M354,105 l10,8 l10,-8" fill="none" stroke="#fff" stroke-width="3"/>${lines(396, 96, 3, 130)}`, "a-pop d1"); },
+    message(a, p) { const t = p.time || "day"; return room(t) + (window.WI_BG ? "" : plant(90, 378)) + sofa(270, p.mood || "wow", a, "phone") + bubble(330, 70, 220, 84, `<circle cx="364" cy="112" r="20" fill="${C.blue}"/><path d="M354,105 h20 v14 h-20z M354,105 l10,8 l10,-8" fill="none" stroke="#fff" stroke-width="3"/>${lines(396, 96, 3, 130)}`, "a-pop d1"); },
     // papers and a stamp on the desk; open questions in a thought bubble
     paperwork(a, p) { return room(p.time || "day", { nowin: true }) + desk(70, 318, 380) + docs(190, 262, 4) + `<g class="a-stamp" style="transform-origin:360px 318px"><rect x="336" y="262" width="48" height="36" rx="8" fill="${C.coral}"/><rect x="326" y="296" width="68" height="20" rx="6" fill="${C.ink}"/></g>` + person(560, GROUND, { a, pose: "think", mood: "worried" }) + think(600, 30, 190, 92, `${check(650, 76, 1, "a-draw")}${qmark(696, 76, 1)}${cross(742, 76, 1)}`); },
     // a letter opens on the desk
@@ -236,7 +253,7 @@
     // the road splits at a signpost; the player stands on the grass beside it
     crossroads(a, p) { const t = p.time || "dusk", px = p.px || 250, sx = p.sx || 520, rx = Math.round((px + sx) / 2) + 60; return hills(t) + `<path d="M${rx},470 Q${rx - 10},380 ${sx},336 M${sx},336 Q${sx - 120},300 ${sx - 300},292 M${sx},336 Q${sx + 120},304 ${sx + 320},290 M${sx},336 Q${sx + 10},290 ${sx + 30},262" stroke="#F3E3C3" stroke-width="24" fill="none" stroke-linecap="round" opacity=".95"/>` + signpost(sx, 336, p.n || 3) + person(px, 410, { a, pose: "think", mood: "flat" }) + float(qmark(px + 62, 176, 1.1)) + (p.wi ? wi(p.wx || 140, 330, .9) : ""); },
     storm(a, p) { return street(p.time || "dusk") + `<rect width="800" height="450" fill="#1d2433" opacity=".25"/>` + storm(400, 70) + rain() + person(400, GROUND, { a, pose: "worry", mood: "worried" }) + (p.sign ? `<g class="a-pop d1"><rect x="560" y="250" width="160" height="74" rx="10" fill="#fff"/><path d="M585,272 h110 M585,298 h76" stroke="${C.coral}" stroke-width="10" stroke-linecap="round"/><rect x="634" y="324" width="12" height="76" fill="#9AA8C7"/></g>` : ""); },
-    office(a, p) { const t = p.time || "day"; return room(t, { wx: 520 }) + sitAt(210, 300, { a, pose: "type", mood: p.mood || "flat", armcls: "a-typing" }) + deskF(100, 300, 380) + laptop(350, 300, chart(110, 66, p.down ? false : true)) + plant(560, 378) + board(600, 236, 140, 90, chart(140, 90, p.down ? false : true)); },
+    office(a, p) { const t = p.time || "day"; return room(t, { wx: 520 }) + sitAt(210, 300, { a, pose: "type", mood: p.mood || "flat", armcls: "a-typing" }) + deskF(100, 300, 380) + laptop(350, 300, chart(110, 66, p.down ? false : true)) + (window.WI_BG ? "" : plant(560, 378)) + board(600, 236, 140, 90, chart(140, 90, p.down ? false : true)); },
     // the player points at the team's board
     team(a, p) { return room(p.time || "day", { nowin: true, nodeco: true }) + `<rect x="60" y="56" width="320" height="180" rx="12" fill="#fff" stroke="#CBD6EE" stroke-width="4"/><rect x="110" y="236" width="10" height="164" fill="#9AA8C7"/><rect x="320" y="236" width="10" height="164" fill="#9AA8C7"/>${[[90, 84, C.sun], [172, 92, C.mint], [254, 82, C.coral], [120, 160, C.plum], [212, 156, "#8FD3FF"]].map(([x, y, c], i) => `<rect class="a-pop" style="animation-delay:${.2 + i * .15}s" x="${x}" y="${y}" width="66" height="54" rx="4" fill="${c}"/>`).join("")}` + person(450, GROUND, { a, pose: p.pose || "point", mood: p.mood || "happy", flip: true }) + npc(590, GROUND, 0, { pose: "talk", mood: "happy", flip: true, armcls: "a-wave" }) + npc(710, GROUND, 1, { pose: "stand", mood: "flat", flip: true }); },
     study(a, p) { const t = p.time || "night"; return room(t) + sitAt(300, 300, { a, pose: "hold", mood: "flat" }) + lamp(150, 300, t === "night") + deskF(90, 300, 440) + books(440, 298) + `<g transform="translate(300,300)"><path d="M-46,-4 Q-23,-14 0,-4 Q23,-14 46,-4 V-2 H-46Z" fill="#fff" stroke="#D6DEEE" stroke-width="2"/></g>`; },
@@ -251,7 +268,7 @@
     pitch(a, p) { return room(p.time || "day", { nowin: true, nodeco: true }) + board(80, 60, 300, 180, chart(300, 180, p.down ? false : true)) + person(470, GROUND, { a, pose: "point", mood: "happy", flip: true }) + npc(630, 410, 0, { s: 1.05, mood: "flat", flip: true }) + npc(740, 410, 2, { s: 1.05, mood: "happy", flip: true }); },
     campus(a, p) { return hills(p.time || "day") + building(520, 330, 300, 170) + `<path d="M-20,420 Q300,380 820,400" stroke="#F3E3C3" stroke-width="44" fill="none"/>` + books(360, 412) + person(240, 412, { a, walk: true, mood: "happy", cls: "a-walkbob" }); },
     graduation(a, p) { return hills(p.time || "day") + building(580, 330, 260, 150) + confetti() + person(300, 412, { a, pose: "cheer", mood: "happy" }) + `<g transform="translate(300,96)">${cap(0, 0, "a-toss")}</g>`; },
-    fly(a, p) { const t = p.time || "dusk"; return sky(t, 450, [150, 120]) + `<path d="M0,380 Q200,340 400,370 T800,350 V450H0Z" fill="${t === "night" ? "#26306B" : "#6E64C2"}" opacity=".6"/><path d="M120,330 Q400,80 680,300" stroke="#fff" stroke-width="4" stroke-dasharray="4 14" fill="none" stroke-linecap="round" opacity=".8"/><circle cx="120" cy="330" r="12" fill="${C.sun}"/><circle cx="680" cy="300" r="12" fill="${C.mint}"/>${p.from ? `<g class="a-pop"><rect x="60" y="350" width="120" height="36" rx="12" fill="#fff"/><text x="120" y="374" text-anchor="middle" font-size="18" font-weight="700" fill="${C.ink}" font-family="Fredoka,Arial">${esc(p.from)}</text></g>` : ""}${p.to ? `<g class="a-pop d2"><rect x="620" y="320" width="120" height="36" rx="12" fill="#fff"/><text x="680" y="344" text-anchor="middle" font-size="18" font-weight="700" fill="${C.ink}" font-family="Fredoka,Arial">${esc(p.to)}</text></g>` : ""}<g class="a-plane">${plane()}</g>`; },
+    fly(a, p) { const t = p.time || "dusk", art = drawn(t); return (art || sky(t, 450, [150, 120])) + `<path d="M0,380 Q200,340 400,370 T800,350 V450H0Z" fill="${t === "night" ? "#26306B" : "#6E64C2"}" opacity=".6"/><path d="M120,330 Q400,80 680,300" stroke="#fff" stroke-width="4" stroke-dasharray="4 14" fill="none" stroke-linecap="round" opacity=".8"/><circle cx="120" cy="330" r="12" fill="${C.sun}"/><circle cx="680" cy="300" r="12" fill="${C.mint}"/>${p.from ? `<g class="a-pop"><rect x="60" y="350" width="120" height="36" rx="12" fill="#fff"/><text x="120" y="374" text-anchor="middle" font-size="18" font-weight="700" fill="${C.ink}" font-family="Fredoka,Arial">${esc(p.from)}</text></g>` : ""}${p.to ? `<g class="a-pop d2"><rect x="620" y="320" width="120" height="36" rx="12" fill="#fff"/><text x="680" y="344" text-anchor="middle" font-size="18" font-weight="700" fill="${C.ink}" font-family="Fredoka,Arial">${esc(p.to)}</text></g>` : ""}<g class="a-plane">${plane()}</g>`; },
     home(a, p) { const t = p.time || "dusk"; return hills(t) + `<g transform="translate(560,340)"><rect x="-80" y="-90" width="160" height="90" fill="#fff"/><path d="M-100,-86 L0,-150 L100,-86Z" fill="${C.coral}"/><rect x="-20" y="-50" width="40" height="50" fill="${C.wood}"/><rect x="-62" y="-70" width="30" height="26" fill="#FFE48A"/><rect x="32" y="-70" width="30" height="26" fill="#FFE48A"/></g>` + person(300, 410, { a, pose: "wave", mood: "happy", armcls: "a-wave" }) + `<g class="a-pop d1">${pulse(heart(390, 150, 1.3))}</g>`; },
     celebrate(a, p) { return hills(p.time || "day") + confetti() + person(380, 410, { a, pose: "cheer", mood: "happy" }) + wi(560, 360, .9); },
     mentor(a, p) { return street(p.time || "day", { move: true }) + npc(470, GROUND, 0, { walk: true, mood: "happy", cls: "a-walkbob" }) + person(340, GROUND, { a, walk: true, mood: "flat", cls: "a-walkbob" }) + bubble(500, 50, 140, 66, lines(520, 68, 3, 96), "a-pop d1"); },
@@ -261,7 +278,7 @@
 
   function scene(name, a, p, label) {
     const f = T[name] || T.crossroads;
-    REACT = (p && p.react) || null;
+    REACT = (p && p.react) || null; NOW = T[name] ? name : "crossroads";
     try { return svg(f(a, p || {}), label); } catch (e) { return svg(T.crossroads(a, {}), label); } finally { REACT = null; }
   }
   function portrait(a, mood) { return `<svg viewBox="-60 -230 120 140" class="portrait">${person(0, 0, { a, mood: mood || "happy", noshadow: true, cls: "" })}</svg>`; }

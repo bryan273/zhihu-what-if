@@ -4,7 +4,7 @@
 
 - `static/index.html` + `game.js` / `game.css` / `i18n4.js`: Alpine.js shell, hash routes (`#/`, `#/setup/:case`, `#/voices/:case`, `#/roads/:case`, `#/play/:case/:run`, `#/own`, `#/compare/:case`, `#/plan/:case`, `#/saves`, `#/about`).
 - `static/engine.js`: pure event-graph engine (shared with tests). `static/data/<lang>/*.json`: the three authored stories.
-- `static/art.js` + `art.css`: every scene is drawn in code (24 animated SVG templates, the player's avatar in each). `static/story.js` maps each authored moment to a scene.
+- `static/art.js` + `art.css`: 24 animated SVG templates with the player's avatar in each; characters and props are drawn in code. `static/bg.js` holds 18 backgrounds drawn once by GPT (`scripts/gen_backgrounds.py` ran in a temporary GitHub workflow, `scripts/pack_backgrounds.py` packs `assets/bg/*.svg`). `static/story.js` maps each authored moment to a scene.
 - AI: Supabase edge function `whatif-ai` in the Unfoldia project (source: `C:/w/v2push/supabase/functions/whatif-ai/index.ts`, deployed by that repo's CI on push to main). Routes: `health`, `roads` (streamed JSON Lines), `moment`, `voices`, `react`, `ask`, `zhihu`. Prompts are fixed server side; keys live only in Supabase secrets; providers race (DeepSeek direct, RKAPI, Paratera). The page calls it with `?forceFunctionRegion=ap-southeast-1`, which is much faster than the default region.
 - "Your own question": roads stream in (first road ~3 s), each moment is written from the player's previous choice (ids grow with the choices: `A1`, `A1.c2`, `A1.c2.c1`), and the next moments are prefetched while the player reads, so a step waits ~0.1 s.
 - Older shells (v2 Flask AI flow `static/custom.html`, v3 photo build `static/v3_index.html`) are kept in git but not built.
