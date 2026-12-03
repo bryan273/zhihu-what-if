@@ -1,7 +1,6 @@
 # 知乎 What If? 产品说明计划书（草稿 v5）
 
 > 队伍：What If?（刁峻、Bryan Tjandra、Phan Ngoc Anh）　赛道：AI × 知识与探索　演示链接：https://getunfoldia.com/whatif/
-> 提交前请核对带【待确认】的地方。
 
 ## 一、核心创作思路、目标用户与真实痛点
 
