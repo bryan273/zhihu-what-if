@@ -9,6 +9,7 @@
     day: ["#9ED4FF", "#E6F4FF"], dusk: ["#FF9E7A", "#7C74E0"], night: ["#141C45", "#38418C"], dawn: ["#FFD39A", "#9CC7FF"],
   };
   let uid = 0;
+  let REACT = null;   // the player's face after a choice (happy / worried), set per render
   const id = (p) => p + (++uid);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -79,7 +80,7 @@
       ${hairFront(A.hair, A.hc)}
       <g class="a-blink"><ellipse cx="-9" cy="-160" rx="3.4" ry="4.4" fill="${C.ink}"/><ellipse cx="9" cy="-160" rx="3.4" ry="4.4" fill="${C.ink}"/></g>
       <circle cx="-16" cy="-150" r="4.5" fill="#FF8FA3" opacity=".45"/><circle cx="16" cy="-150" r="4.5" fill="#FF8FA3" opacity=".45"/>
-      ${mouth(o.mood)}
+      ${mouth(REACT && !o.other ? REACT : o.mood)}
       ${pose === "phone" ? `<rect x="14" y="-170" width="15" height="26" rx="4" fill="${C.ink}"/>` : ""}
     </g></g>`;
   }
@@ -240,7 +241,8 @@
 
   function scene(name, a, p, label) {
     const f = T[name] || T.crossroads;
-    try { return svg(f(a, p || {}), label); } catch (e) { return svg(T.crossroads(a, {}), label); }
+    REACT = (p && p.react) || null;
+    try { return svg(f(a, p || {}), label); } catch (e) { return svg(T.crossroads(a, {}), label); } finally { REACT = null; }
   }
   function portrait(a, mood) { return `<svg viewBox="-60 -230 120 140" class="portrait">${person(0, 0, { a, mood: mood || "happy", noshadow: true, cls: "" })}</svg>`; }
   function head(a) { return `<svg viewBox="-34 -200 68 68" class="head">${person(0, 0, { a, mood: "happy", noshadow: true, cls: "", s: 1 })}</svg>`; }

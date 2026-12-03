@@ -1,18 +1,23 @@
 # Zhihu What If?
 
-**v3 (current).** Choice-driven decision simulator: three authored cases (career abroad, startup vs job, master's abroad), event-graph engine in `static/engine.js` (pure, shared by browser and tests), procedural SVG scenes (`static/scenes.js`), replay/branch, stress test, compare, blueprint, Ask AI. Static-first: runs offline from `static/data/<lang>/*.json`; the Flask API adds the live Zhihu search proxy (`/api/zhihu/search`), `/api/ask`, and the older AI-generated flow (`/custom`, v2).
+**v4 (current): a decision game.** Live at https://getunfoldia.com/whatif/index.html (the bare `/whatif/` path is routed by Cloudflare to another app; always link `index.html`).
+
+- `static/index.html` + `game.js` / `game.css` / `i18n4.js`: Alpine.js shell, hash routes (`#/`, `#/setup/:case`, `#/voices/:case`, `#/roads/:case`, `#/play/:case/:run`, `#/own`, `#/compare/:case`, `#/plan/:case`, `#/saves`, `#/about`).
+- `static/engine.js`: pure event-graph engine (shared with tests). `static/data/<lang>/*.json`: the three authored stories.
+- `static/art.js` + `art.css`: every scene is drawn in code (24 animated SVG templates, the player's avatar in each). `static/story.js` maps each authored moment to a scene.
+- AI: Supabase edge function `whatif-ai` in the Unfoldia project (source: `C:/w/v2push/supabase/functions/whatif-ai/index.ts`, deployed by that repo's CI on push to main). Routes: `health`, `roads` (streamed JSON Lines), `moment`, `voices`, `react`, `ask`, `zhihu`. Prompts are fixed server side; keys live only in Supabase secrets; providers race (DeepSeek direct, RKAPI, Paratera). The page calls it with `?forceFunctionRegion=ap-southeast-1`, which is much faster than the default region.
+- "Your own question": roads stream in (first road ~3 s), each moment is written from the player's previous choice (ids grow with the choices: `A1`, `A1.c2`, `A1.c2.c1`), and the next moments are prefetched while the player reads, so a step waits ~0.1 s.
+- Older shells (v2 Flask AI flow `static/custom.html`, v3 photo build `static/v3_index.html`) are kept in git but not built.
 
 ```
-python app.py                          # http://127.0.0.1:5055/
-python scripts/build_static.py --api https://YOUR-API   # -> dist/whatif/ for GitHub Pages (omit --api for offline)
+python scripts/build_static.py         # -> dist/whatif/ (asset URLs get ?v=<content hash>, noindex kept)
 node scripts/check_cases.js en         # graph + random-walk checks (also run by pytest)
 pytest -q
-python scripts/v3_smoke.py [url]       # browser walk through all routes, 3 langs, 4 widths
-python scripts/translate_cases.py      # regenerate zh/vi case data from en (LLM, review output)
+# deploy: copy dist/whatif to C:/w/unfoldia-site/whatif, commit, push; wait until index.html shows the new WHATIF_V
 ```
-Env: `ZHIHU_ACCESS_SECRET` (live search), `WHATIF_CORS_ORIGINS`, LLM keys as in `.env.example`. See `docs/DEPLOY_PLAN.md`, `docs/PRODUCT_PLAN_ZH.md`, `docs/DEMO_SCRIPT.md`.
+Zhihu search turns on when the Supabase secret `ZHIHU_ACCESS_SECRET` is set (Supabase dashboard, Edge Functions secrets); no redeploy of the page is needed. See `docs/DEPLOY_PLAN.md`, `docs/PRODUCT_PLAN_ZH.md`, `docs/DEMO_SCRIPT.md`.
 
-Authoring a case: add `static/data/en/<id>.json` (indicators, paths, events with choices/deltas/next, variants, stress events, endings, evidence with provenance), list its id in `CASE_IDS` in `static/v3.js`, run `check_cases.js`, then `translate_cases.py`.
+Authoring a case: add `static/data/en/<id>.json` (indicators, paths, events with choices/deltas/next, variants, stress events, endings, evidence with provenance), list its id in `CASE_IDS` in `static/game.js`, map its moments to scenes in `static/story.js`, run `check_cases.js`, then `translate_cases.py`.
 
 Known limits: built-in evidence cards are illustrative (labelled); live Zhihu results unverified until an Access Secret is configured; zh/vi are machine translated; no access test from mainland China.
 

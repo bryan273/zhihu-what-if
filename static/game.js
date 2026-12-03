@@ -100,7 +100,7 @@ function app() {
       const fill = (v, d) => (m, at, str) => { const x = clean(v) || d; return at === 0 || /[.!?]\s$/.test(str.slice(0, at)) ? x.charAt(0).toUpperCase() + x.slice(1) : x; };
       return s.replace(/\{home\}/g, fill(p.home, blank[0])).replace(/\{dest\}/g, fill(p.dest, blank[1]));
     },
-    sceneFor(k, which, key) {
+    sceneFor(k, which, key, extra) {
       if (!k) return ART.scene("crossroads", this.avatar(), {});
       const st = STORY[k.id] || {};
       let spec = null;
@@ -109,7 +109,7 @@ function app() {
       else if (which === "event") { const ev = k.events[key]; spec = (st.events || {})[key] || (ev && ev.anim); }
       else if (which === "ending") { const en = k.endings.find((x) => x.id === key); spec = (st.endings || {})[key] || (en && en.anim); }
       spec = Array.isArray(spec) ? spec : [spec || "crossroads", {}];
-      const p = Object.assign({}, spec[1] || {});
+      const p = Object.assign({}, spec[1] || {}, extra || {});
       if (spec[0] === "fly") { const pr = this.prof(k.id); p.from = p.from || (pr.home || "").slice(0, 11); p.to = p.to || (pr.dest || "").slice(0, 11); }
       return ART.scene(spec[0], this.avatar(), p, "");
     },
@@ -204,7 +204,7 @@ function app() {
       if (this.beat || this.waitNext) return;
       const k = this.kase, run = this.run; const ev = this.ev(); if (!ev) return;
       const c = this.choices().find((x) => x.id === cid); if (!c) return;
-      const prevScene = this.stage();
+      const evId = run.eventId;
       // a custom road writes its next moment from this choice; the engine moves on when that moment exists (on Next)
       const defer = k.custom && c.next !== "@end";
       if (defer) this.genMoment(k.id, c.next);
@@ -218,6 +218,7 @@ function app() {
       }
       const net = deltas.reduce((s, d) => s + d.v, 0);
       const why = ((ev.why || {}).text || "");
+      const prevScene = this.sceneFor(k, "event", evId, { react: net >= 0 ? "happy" : "worried" });
       this.beat = { scene: prevScene, cid: defer ? cid : null, wait: false, label: this.f(c.label), tradeoff: this.f(c.tradeoff), deltas, mood: net >= 0 ? "happy" : "worried", wi: "", wiAi: false, wiBusy: this.ai.ok, fallback: why ? this.short(why) : "" };
       if (this.ai.ok) {
         const myBeat = this.beat;
