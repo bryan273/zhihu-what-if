@@ -25,7 +25,7 @@ with sync_playwright() as p:
             if pg.locator(".choice").count() == 0: break
             pg.locator(".choice").nth(min(pick, pg.locator(".choice").count() - 1)).click(); pg.wait_for_timeout(120)
     pg.locator(".choice").nth(1).click(); pg.wait_for_timeout(150)
-    pg.click(".simbar .btn:has-text('Ask AI')"); pg.click(".askd .chip >> nth=0"); pg.wait_for_selector(".msg.ai"); pg.screenshot(path=f"{OUT}/06_ask.png")
+    pg.click(".stage-actions .btn:has-text('Ask AI')"); pg.click(".askd .chip >> nth=0"); pg.wait_for_selector(".msg.ai"); pg.screenshot(path=f"{OUT}/06_ask.png")
     pg.keyboard.press("Escape")
     play(1)
     pg.wait_for_selector(".ended"); pg.screenshot(path=f"{OUT}/07_end.png", full_page=True)

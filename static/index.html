@@ -12,6 +12,7 @@
 <script src="static/engine.js"></script>
 <script src="static/scenes.js"></script>
 <script src="static/v3-i18n.js"></script>
+<script src="static/img/alt.js"></script>
 <script>window.WHATIF_API = window.WHATIF_API || "";</script>
 <script src="static/v3.js"></script>
 <script defer src="static/vendor/alpine.min.js"></script>
@@ -53,6 +54,7 @@
 <template x-if="route.name==='home'">
 <div>
   <section class="hero">
+    <div class="hero-bg" x-html="media({photo:'crossing_dusk'}, true)"></div>
     <div class="wrap hero-in">
       <div>
         <h1 x-text="t('hero_h')"></h1>
@@ -62,7 +64,7 @@
           <a class="btn" href="#/how" x-text="t('cta_how')"></a>
         </div>
       </div>
-      <div class="hero-art" x-html="scene({env:'airport',time:'dawn',props:['plane','suitcase','map'],caption:'Illustration of a traveller at an airport at dawn'})"></div>
+
     </div>
   </section>
 
@@ -121,6 +123,19 @@
   </ol>
   <p class="note" x-text="t('not_consensus')"></p>
   <a class="btn primary" href="#/decision/new" x-text="t('cta_explore')"></a>
+</section>
+</template>
+
+<!-- ============ CREDITS ============ -->
+<template x-if="route.name==='credits'">
+<section class="wrap page narrow">
+  <h1 x-text="t('credits')"></h1>
+  <p class="muted" x-text="t('credits_p')"></p>
+  <ul class="credits">
+    <template x-for="c in credits" :key="c.file">
+      <li><span class="cthumb" x-html="media({photo:c.file,caption:c.title})"></span><span><strong x-text="c.title"></strong><br><span class="muted small" x-text="(c.creator||'Unknown')+' · '+c.license_label"></span><br><a :href="c.source" target="_blank" rel="noopener noreferrer" class="small" x-text="t('view_original')+' ↗'"></a></span></li>
+    </template>
+  </ul>
 </section>
 </template>
 
@@ -282,31 +297,38 @@
 <!-- ============ SIMULATION ============ -->
 <template x-if="route.name==='sim' && hasCase && hasRun">
 <section class="sim">
-  <div class="wrap simbar">
-    <div class="grow">
-      <p class="eyebrow"><span x-text="kase.title"></span> · <span x-text="pathOf(run).title"></span><template x-if="run.stress"><span class="badge amber" x-text="t('stress_badge')"></span></template><template x-if="run.branch"><span class="badge soft">↳ <span x-text="t('cmp_branch_of')"></span></span></template></p>
-    </div>
-    <button class="btn small mobile-only" @click="sheet=!sheet" :aria-expanded="sheet" x-text="t('status')"></button>
-    <button class="btn small" @click="askOpen()" x-text="t('ask_ai')"></button>
-    <a class="btn small ghost" href="#/" x-text="t('save_exit')"></a>
-  </div>
+  <div class="stage" :class="{ended: run.status==='ended'}">
+    <div class="stage-media" x-html="media(stageScene(), true)"></div>
+    <div class="stage-shade" aria-hidden="true"></div>
+    <div class="stage-in">
+      <div class="stage-top">
+        <p class="stage-meta">
+          <span class="chip-dark" x-text="run.status==='active' && ev() ? f(ev().chapter) : t('ended_h')"></span>
+          <span class="meta-txt"><span x-text="kase.title"></span> · <span x-text="pathOf(run).title"></span></span>
+          <template x-if="run.stress"><span class="badge amber" x-text="t('stress_badge')"></span></template>
+          <template x-if="run.branch"><span class="badge soft">↳ <span x-text="t('cmp_branch_of')"></span></span></template>
+        </p>
+        <div class="stage-actions">
+          <button class="btn small glass mobile-only" @click="sheet=!sheet" :aria-expanded="sheet" x-text="t('status')"></button>
+          <button class="btn small glass" @click="askOpen()" x-text="t('ask_ai')"></button>
+          <a class="btn small glass" href="#/" x-text="t('save_exit')"></a>
+        </div>
+      </div>
 
-  <div class="wrap simgrid">
-    <!-- main column -->
-    <div class="simmain">
+      <template x-if="feedback.length">
+        <p class="feedback" role="status" aria-live="polite"><span x-text="t('you_chose')+': '"></span><strong x-text="f(feedbackLabel)"></strong>
+          <template x-for="d in feedback" :key="d.id"><span class="fd" :class="d.v>0?'up':'down'" x-text="d.label+' '+sign(d.v)"></span></template></p>
+      </template>
+
       <template x-if="run.status==='active' && ev()">
-        <div>
-          <figure class="scene"><div class="art" x-html="scene(ev().scene)"></div><figcaption class="chapter" x-text="f(ev().chapter)"></figcaption></figure>
-          <article class="story">
-            <h2 x-text="f(ev().variantId ? ev().title : ev().title)"></h2>
+        <div class="stage-body">
+          <article class="stage-story" :key="run.eventId">
+            <h2 x-text="f(ev().title)"></h2>
             <p class="narr" x-text="f(ev().narrative)"></p>
-            <details class="why" open>
-              <summary x-text="t('why_matters')"></summary>
-              <p x-text="ev().why.text"></p>
-              <p class="cites"><template x-for="id in ev().why.evidence" :key="id"><button class="cite" @click="openSource(evById(id))" :aria-label="t('source')+' '+id" x-text="'['+id.split('_').pop()+']'"></button></template></p>
-            </details>
+          </article>
+          <div class="stage-choices">
             <h3 class="prompt" x-text="f(ev().prompt)"></h3>
-            <div class="choices">
+            <div class="choices" :class="'n'+choices().length">
               <template x-for="(c,i) in choices()" :key="c.id">
                 <button class="choice" @click="choose(c.id)">
                   <span class="letter" x-text="String.fromCharCode(65+i)"></span>
@@ -314,63 +336,79 @@
                 </button>
               </template>
             </div>
-          </article>
+          </div>
         </div>
       </template>
 
       <template x-if="run.status==='ended' && ending()">
-        <article class="story ended">
-          <p class="eyebrow" x-text="t('ended_h')"></p>
-          <h2 x-text="ending().title"></h2>
-          <p class="narr" x-text="ending().summary"></p>
-          <h3 x-text="t('chain')"></h3>
-          <ol class="chain">
-            <template x-for="(h,i) in run.history" :key="i"><li><span class="muted" x-text="eventTitle(run,h.eventId,h.variantId)+': '"></span><strong x-text="f(h.label)"></strong></li></template>
-          </ol>
-          <template x-if="drivers().length">
-            <div><h3 x-text="t('bp_tradeoffs')"></h3><ul>
-              <template x-for="d in drivers()" :key="d.i"><li><strong x-text="f(d.label)"></strong> <span class="muted" x-text="'— '+d.indicator+' '+(d.delta>0?'▲ +':'▼ ')+d.delta"></span></li></template>
-            </ul></div>
-          </template>
-          <h3 x-text="t('uncertain_h')"></h3>
-          <ul class="amber"><template x-for="u in ending().uncertain"><li x-text="u"></li></template></ul>
-          <div class="row">
+        <div class="stage-body">
+          <article class="stage-story">
+            <p class="eyebrow" x-text="t('result')"></p>
+            <h2 x-text="ending().title"></h2>
+            <p class="narr" x-text="ending().summary"></p>
+          </article>
+          <div class="stage-choices end-actions">
             <a class="btn primary" :href="'#/blueprint/'+kase.id" x-text="t('to_blueprint')"></a>
-            <a class="btn" :href="'#/compare/'+kase.id" x-text="t('to_compare')"></a>
-            <a class="btn" :href="'#/paths/'+kase.id" x-text="t('try_other')"></a>
+            <a class="btn glass" :href="'#/compare/'+kase.id" x-text="t('to_compare')"></a>
+            <a class="btn glass" :href="'#/paths/'+kase.id" x-text="t('try_other')"></a>
           </div>
-          <p class="note" x-text="t('status_tip')"></p>
-        </article>
+        </div>
       </template>
     </div>
+  </div>
 
-    <!-- side column: status + branch map -->
+  <div class="wrap below">
+    <template x-if="run.status==='active' && ev()">
+      <div class="card why-card">
+        <h3 x-text="t('why_matters')"></h3>
+        <p x-text="f(ev().why.text)"></p>
+        <p class="cites"><template x-for="id in ev().why.evidence" :key="id"><button class="cite" @click="openSource(evById(id))" :title="(evById(id)||{}).claim" x-text="t('evidence')+' '+id.split('_').pop().replace('e','')"></button></template></p>
+        <p class="muted small" x-text="t('ask_hint')"></p>
+      </div>
+    </template>
+    <template x-if="run.status==='ended' && ending()">
+      <div class="card why-card">
+        <h3 x-text="t('chain')"></h3>
+        <ol class="chain">
+          <template x-for="(h,i) in run.history" :key="i"><li><span class="muted" x-text="eventTitle(run,h.eventId,h.variantId)+': '"></span><strong x-text="f(h.label)"></strong></li></template>
+        </ol>
+        <template x-if="drivers().length">
+          <div><h4 x-text="t('drivers_h')"></h4><ul>
+            <template x-for="d in drivers()" :key="d.i"><li><strong x-text="f(d.label)"></strong> <span class="muted" x-text="d.indicator+' '+sign(d.delta)"></span></li></template>
+          </ul></div>
+        </template>
+        <h4 x-text="t('uncertain_h')"></h4>
+        <ul class="amber"><template x-for="u in ending().uncertain"><li x-text="u"></li></template></ul>
+      </div>
+    </template>
+
     <aside class="side" :class="{sheet: sheet}">
       <div class="card status">
-        <h3 x-text="t('status')"></h3>
+        <div class="card-head"><h3 x-text="t('status')"></h3><button class="btn small ghost mobile-only" @click="sheet=false" x-text="t('close')"></button></div>
         <p class="muted small" x-text="t('status_tip')"></p>
         <template x-for="ind in kase.indicators" :key="ind.id">
-          <div class="ind" :title="ind.hint">
+          <div class="ind">
             <div class="ind-top"><span x-text="ind.label"></span><span><strong x-text="run.vars[ind.id]"></strong><template x-if="deltaOf(ind.id)"><span class="delta" :class="deltaOf(ind.id)>0 ? 'up' : 'down'" x-text="' '+sign(deltaOf(ind.id))"></span></template></span></div>
-            <div class="track" role="img" :aria-label="ind.label+' '+run.vars[ind.id]+' / 100. '+ind.hint"><div class="fill" :style="'width:'+bar(run.vars[ind.id])"></div></div>
+            <div class="track" role="img" :aria-label="ind.label+' '+run.vars[ind.id]+' / 100. '+ind.hint"><div class="fill" :style="'width:'+bar(run.vars[ind.id])"></div><div class="start" :style="'left:'+bar(run.startVars[ind.id])" aria-hidden="true"></div></div>
             <p class="hint" x-text="ind.hint"></p>
           </div>
         </template>
       </div>
-      <div class="card map">
-        <h3 x-text="t('map_h')"></h3>
-        <p class="muted small" x-text="t('map_tip')"></p>
-        <ol class="nodes">
-          <template x-for="(h,i) in run.history" :key="i">
-            <li class="node done">
-              <button @click="replayFrom(i)" :title="t('replay')"><span class="dot"></span><span class="nt"><strong x-text="eventTitle(run,h.eventId,h.variantId)"></strong><span class="muted small" x-text="f(h.label)"></span></span></button>
-            </li>
-          </template>
-          <template x-if="run.status==='active' && ev()"><li class="node now"><span class="dot"></span><span class="nt"><strong x-text="f(ev().title)"></strong><span class="muted small" x-text="t('now')"></span></span></li></template>
-          <li class="node lock"><span class="dot"></span><span class="nt muted" x-text="'· · · '+t('future')"></span></li>
-        </ol>
-      </div>
     </aside>
+
+    <div class="card map">
+      <h3 x-text="t('map_h')"></h3>
+      <p class="muted small" x-text="t('map_tip')"></p>
+      <ol class="nodes">
+        <template x-for="(h,i) in run.history" :key="i">
+          <li class="node done">
+            <button @click="replayFrom(i)" :aria-label="t('replay')+' '+eventTitle(run,h.eventId,h.variantId)"><span class="dot"></span><span class="nt"><strong x-text="eventTitle(run,h.eventId,h.variantId)"></strong><span class="muted small" x-text="f(h.label)"></span><span class="replay-hint" x-text="'↺ '+t('replay')"></span></span></button>
+          </li>
+        </template>
+        <template x-if="run.status==='active' && ev()"><li class="node now"><span class="dot"></span><span class="nt"><strong x-text="f(ev().title)"></strong><span class="muted small" x-text="t('now')"></span></span></li></template>
+        <template x-if="run.status==='active'"><li class="node lock"><span class="dot"></span><span class="nt muted" x-text="t('future')"></span></li></template>
+      </ol>
+    </div>
   </div>
 </section>
 </template>
@@ -484,7 +522,7 @@
 </section>
 </template>
 
-<template x-if="!['home','how','mine','decision','knowledge','paths','sim','compare','blueprint'].includes(route.name) || ((['knowledge','paths','sim','compare','blueprint'].includes(route.name)) && !hasCase) || (route.name==='sim' && hasCase && !hasRun)">
+<template x-if="!['home','how','mine','credits','decision','knowledge','paths','sim','compare','blueprint'].includes(route.name) || ((['knowledge','paths','sim','compare','blueprint'].includes(route.name)) && !hasCase) || (route.name==='sim' && hasCase && !hasRun)">
   <section class="wrap page"><div class="card center"><p x-text="t('not_found')"></p><a class="btn primary" href="#/" x-text="t('home')"></a></div></section>
 </template>
 
@@ -492,7 +530,7 @@
 </template>
 </main>
 
-<footer class="foot"><div class="wrap"><p x-text="t('footer')"></p></div></footer>
+<footer class="foot"><div class="wrap foot-in"><p x-text="t('footer')"></p><a href="#/credits" x-text="t('credits')"></a></div></footer>
 
 <!-- ============ source drawer ============ -->
 <div class="scrim" x-show="source" x-cloak @click="source=null"></div>

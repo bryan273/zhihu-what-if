@@ -15,7 +15,7 @@ function app() {
     // per-page state
     draft: { caseId: "career", question: "", profile: {}, more: false },
     stressOn: false, sheet: false, ask: { open: false, msgs: [], q: "", busy: false },
-    source: null, live: { state: "idle", items: [], n: 0, at: null }, cmpPick: [], copied: false, toast: "",
+    credits: [], feedback: [], feedbackLabel: "", fbTimer: null, source: null, live: { state: "idle", items: [], n: 0, at: null }, cmpPick: [], copied: false, toast: "",
 
     async init() {
       this.load();
@@ -65,7 +65,8 @@ function app() {
       const h = (location.hash || "#/").replace(/^#\/?/, "").split("?")[0].split("/").filter(Boolean);
       const name = h[0] || "home";
       this.route = { name, id: h[1] || null, run: h[2] || null };
-      this.menu = false; this.ask.open = false; this.source = null; this.sheet = false;
+      this.menu = false; this.ask.open = false; this.source = null; this.sheet = false; this.feedback = [];
+      if (name === "credits" && !this.credits.length) fetch("static/img/credits.json").then((r) => r.ok ? r.json() : []).then((j) => (this.credits = j)).catch(() => {});
       if (name === "decision") this.prepDraft(new URLSearchParams((location.hash.split("?")[1]) || "").get("case"));
       if (name === "knowledge" && this.hasCase) this.fetchLive();
       if (name === "compare" && this.hasCase) this.cmpPick = this.runsOf(this.route.id).filter((r) => r.history.length).map((r) => r.id).slice(0, 4);
@@ -89,7 +90,21 @@ function app() {
       return s.replace(/\{home\}/g, p.home || (this.lang === "zh" ? "本国" : this.lang === "vi" ? "Quê nhà" : "Home Country"))
         .replace(/\{dest\}/g, p.dest || (this.lang === "zh" ? "目的国" : this.lang === "vi" ? "Nước đích" : "Destination Country"));
     },
-    scene(sc) { return S.render(sc); },
+    scene(sc) { return this.media(sc); },
+    // A real photo when the scene names one (self-hosted, licensed, see #/credits), otherwise procedural art.
+    media(sc, eager) {
+      sc = sc || {};
+      if (!sc.photo) return S.render(sc);
+      const al = (window.WI_ALT || {})[sc.photo]; const altText = al ? al[{ en: 0, zh: 1, vi: 2 }[this.lang] || 0] : sc.caption;
+      const alt = String(altText || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const b = "static/img/" + sc.photo;
+      return `<img src="${b}.jpg" srcset="${b}-800.jpg 800w, ${b}.jpg 1600w" sizes="(max-width: 800px) 100vw, 1600px" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+    },
+    stageScene() {
+      if (this.run.status === "active") { const ev = this.ev(); return ev ? ev.scene : this.kase.cover; }
+      const last = this.run.history[this.run.history.length - 1];
+      const p = this.pathOf(this.run); return (p && p.scene) || (last && this.kase.events[last.eventId].scene) || this.kase.cover;
+    },
     // ---- decision setup ----
     prepDraft(cid) {
       cid = CASE_IDS.includes(cid) ? cid : this.draft.caseId || "career";
@@ -148,7 +163,10 @@ function app() {
     choices() { return this.run && this.kase && this.run.status === "active" ? E.visibleChoices(this.kase, this.run) : []; },
     choose(cid) {
       const next = E.choose(this.kase, this.run, cid);
-      this.store.runs[next.id] = next; this.save(); this.lastDelta = next.history[next.history.length - 1].deltas;
+      this.store.runs[next.id] = next; this.save();
+      const h = next.history[next.history.length - 1]; const lbl = Object.fromEntries(this.kase.indicators.map((i) => [i.id, i.label]));
+      this.feedback = Object.entries(h.deltas).filter(([, v]) => v).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3).map(([id, v]) => ({ id, v, label: lbl[id] }));
+      this.feedbackLabel = h.label; clearTimeout(this.fbTimer); this.fbTimer = setTimeout(() => { this.feedback = []; }, 7000);
       this.ask.msgs = []; this.sheet = false;
       window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     },
