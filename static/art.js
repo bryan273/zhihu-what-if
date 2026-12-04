@@ -1,5 +1,5 @@
-/* WHAT IF? v5 Non-Human Visual Engine.
- * Stylized 2.5D axonometric architectural environments + art-directed hero objects.
+/* WHAT IF? v5 Non-Human Visual Engine (Enriched Studio Pass).
+ * Stylized 2.5D axonometric architectural environments + art-directed hero objects on a lit plinth.
  * Strict visual rule: ZERO human photography, ZERO cartoon people/avatars, ZERO blob mascots.
  * Pure SVG (viewBox 880x480), responsive, GPU-light CSS animations respecting prefers-reduced-motion. */
 (function () {
@@ -8,16 +8,14 @@
   const gid = (p) => p + (++uid);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  // Atmospheric palettes (Mineral Nocturne / Architectural Daylight / Dusk / Overcast)
   const ATM = {
-    dawn:     { sky1: "#121C2E", sky2: "#283D5C", glow: "#D4822A", accent: "#4E86FF", plane1: "#1B2840", plane2: "#141E30", floor: "#0E1624", line: "rgba(180,205,240,.18)" },
-    day:      { sky1: "#16243A", sky2: "#2C4568", glow: "#5EA0FF", accent: "#2F6BFF", plane1: "#20334E", plane2: "#17253B", floor: "#101A2B", line: "rgba(190,215,250,.20)" },
-    dusk:     { sky1: "#161B30", sky2: "#332E4D", glow: "#D4822A", accent: "#6F88FF", plane1: "#222640", plane2: "#181C32", floor: "#101324", line: "rgba(215,185,155,.18)" },
-    night:    { sky1: "#0A101B", sky2: "#162238", glow: "#1E5EFF", accent: "#3B82F6", plane1: "#141F33", plane2: "#0E1726", floor: "#090F1A", line: "rgba(130,170,235,.16)" },
-    overcast: { sky1: "#151D26", sky2: "#283442", glow: "#C73A40", accent: "#8FA3BF", plane1: "#1E2936", plane2: "#161F2A", floor: "#0E151D", line: "rgba(175,190,210,.16)" },
+    dawn:     { sky1: "#0F192B", sky2: "#263B5B", horizon: "#3B5275", glow: "#E59843", accent: "#4E86FF", plane1: "#1D2C46", plane2: "#142034", top: "#2B4166", floor: "#0C1422", line: "rgba(195,218,250,.22)" },
+    day:      { sky1: "#132238", sky2: "#2B466B", horizon: "#3E608C", glow: "#63A4FF", accent: "#2F6BFF", plane1: "#223654", plane2: "#17263D", top: "#314C73", floor: "#0E1829", line: "rgba(200,222,252,.24)" },
+    dusk:     { sky1: "#14192E", sky2: "#312C4D", horizon: "#4B3B5E", glow: "#E08B36", accent: "#748EFF", plane1: "#242845", plane2: "#191D34", top: "#35395E", floor: "#0E1122", line: "rgba(222,192,165,.21)" },
+    night:    { sky1: "#090F1A", sky2: "#15233A", horizon: "#223759", glow: "#2B6BFF", accent: "#3B82F6", plane1: "#162339", plane2: "#0F1929", top: "#223554", floor: "#080E18", line: "rgba(145,182,242,.20)" },
+    overcast: { sky1: "#131B24", sky2: "#263342", horizon: "#384859", glow: "#D44C52", accent: "#8FA3BF", plane1: "#1F2B39", plane2: "#16202B", top: "#2C3B4D", floor: "#0C131B", line: "rgba(182,198,218,.20)" },
   };
 
-  // Map legacy/AI template names to the 12 architectural environments + matching hero objects
   const ALIAS = {
     terminal: ["terminal", "boarding_pass"],
     office: ["office", "offer_letter"],
@@ -31,7 +29,6 @@
     ledger: ["ledger", "runway_ledger"],
     archive: ["archive", "thesis_volume"],
     horizon: ["horizon", "compass_node"],
-    // Custom AI template fallbacks
     crossroads: ["viaduct", "compass_node"],
     fly: ["terminal", "boarding_pass"],
     newcity: ["viaduct", "keycard_lease"],
@@ -60,271 +57,393 @@
   const NAMES = Object.keys(ALIAS);
 
   function backdrop(p, time) {
-    const sg = gid("sg"), rg = gid("rg");
+    const sg = gid("sg"), rg = gid("rg"), fg = gid("fg"), beam = gid("bm");
     const stars = time === "night" || time === "dusk"
-      ? `<g fill="#E2ECFF" opacity=".45">${[[110,58],[215,92],[340,46],[520,74],[675,52],[780,104],[440,122]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%2?1.3:1.8}"/>`).join("")}</g>`
+      ? `<g fill="#E2ECFF" opacity=".5">${[[95,48],[185,84],[295,38],[415,66],[545,42],[685,54],[790,88],[465,108]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%2?1.2:1.7}"/>`).join("")}</g>`
       : "";
     return `
       <defs>
         <linearGradient id="${sg}" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="${p.sky1}"/><stop offset="100%" stop-color="${p.sky2}"/>
+          <stop offset="0%" stop-color="${p.sky1}"/>
+          <stop offset="68%" stop-color="${p.sky2}"/>
+          <stop offset="100%" stop-color="${p.horizon}"/>
         </linearGradient>
-        <radialGradient id="${rg}" cx="72%" cy="28%" r="55%">
-          <stop offset="0%" stop-color="${p.glow}" stop-opacity=".28"/>
+        <radialGradient id="${rg}" cx="68%" cy="32%" r="58%">
+          <stop offset="0%" stop-color="${p.glow}" stop-opacity=".30"/>
           <stop offset="100%" stop-color="${p.glow}" stop-opacity="0"/>
         </radialGradient>
+        <linearGradient id="${fg}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${p.plane2}"/>
+          <stop offset="100%" stop-color="${p.floor}"/>
+        </linearGradient>
+        <linearGradient id="${beam}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".07"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
       </defs>
-      <rect width="880" height="480" fill="url(#${sg})"/>
+      <rect width="880" height="332" fill="url(#${sg})"/>
       <rect width="880" height="480" fill="url(#${rg})"/>
       ${stars}
-      <g stroke="${p.line}" stroke-width="1" fill="none" opacity=".55">
-        <path d="M0,330 L880,330 M0,385 L880,385 M0,440 L880,440"/>
-        <path d="M120,330 L40,480 M280,330 L220,480 M440,330 L440,480 M600,330 L660,480 M760,330 L840,480"/>
-      </g>`;
+      <polygon points="0,332 880,332 880,480 0,480" fill="url(#${fg})"/>
+      <line x1="0" y1="332" x2="880" y2="332" stroke="${p.line}" stroke-width="1.2"/>
+      <!-- Isometric perspective floor grid -->
+      <g stroke="${p.line}" stroke-width="0.9" fill="none" opacity=".5">
+        <path d="M0,362 L880,362 M0,398 L880,398 M0,438 L880,438"/>
+        <path d="M90,332 L-10,480 M210,332 L135,480 M330,332 L285,480 M440,332 L440,480 M550,332 L595,480 M670,332 L745,480 M790,332 L890,480"/>
+      </g>
+      <!-- Subtle volumetric architectural light shaft -->
+      <polygon points="180,0 380,0 560,332 290,332" fill="url(#${beam})"/>`;
   }
 
-  // Isometric box helper: origin (cx, cy) = bottom-center vertex, w/d = iso half-spans, h = vertical height
   function isoBox(cx, cy, w, d, h, topC, leftC, rightC, stroke) {
     const s = stroke ? ` stroke="${stroke}" stroke-width="1"` : "";
+    const shadow = `<polygon points="${cx - w - 8},${cy + 4} ${cx},${cy + d + 8} ${cx + w + 10},${cy + 4} ${cx},${cy - d}" fill="rgba(4,9,18,.42)"/>`;
     const pTop = `${cx},${cy - h - d} ${cx + w},${cy - h} ${cx},${cy - h + d} ${cx - w},${cy - h}`;
     const pLeft = `${cx - w},${cy - h} ${cx},${cy - h + d} ${cx},${cy + d} ${cx - w},${cy}`;
     const pRight = `${cx + w},${cy - h} ${cx},${cy - h + d} ${cx},${cy + d} ${cx + w},${cy}`;
-    return `<polygon points="${pLeft}" fill="${leftC}"${s}/><polygon points="${pRight}" fill="${rightC}"${s}/><polygon points="${pTop}" fill="${topC}"${s}/>`;
+    return `${shadow}<polygon points="${pLeft}" fill="${leftC}"${s}/><polygon points="${pRight}" fill="${rightC}"${s}/><polygon points="${pTop}" fill="${topC}"${s}/>`;
   }
 
-  // ---------- 12 Architectural Environments ----------
+  function isoSlab(cx, cy, w, d, h, p) {
+    return isoBox(cx, cy, w, d, h, p.top, p.plane1, p.plane2, p.line);
+  }
+
+  // ---------- 12 Enriched Architectural Environments ----------
   function envSvg(name, p) {
     switch (name) {
       case "terminal":
         return `
-          <polygon points="0,330 880,330 880,480 0,480" fill="${p.floor}"/>
-          <path d="M40,330 L120,120 L760,120 L840,330 Z" fill="${p.plane2}" stroke="${p.line}" stroke-width="1.5"/>
-          <g stroke="${p.line}" stroke-width="1.5" opacity=".7">
-            <line x1="220" y1="120" x2="180" y2="330"/><line x1="360" y1="120" x2="345" y2="330"/>
-            <line x1="520" y1="120" x2="535" y2="330"/><line x1="660" y1="120" x2="700" y2="330"/>
-            <line x1="90" y1="210" x2="790" y2="210"/>
+          <!-- Distant runway & control tower silhouette -->
+          <rect x="135" y="218" width="12" height="114" fill="${p.plane1}" opacity=".75"/>
+          <polygon points="122,218 160,218 154,204 128,204" fill="${p.top}" stroke="${p.line}"/>
+          <line x1="70" y1="308" x2="790" y2="308" stroke="${p.glow}" stroke-width="1.5" stroke-dasharray="3 12" opacity=".55"/>
+          <!-- Soaring glass concourse truss -->
+          <path d="M36,332 L112,102 L768,102 L844,332 Z" fill="${p.plane2}" fill-opacity=".62" stroke="${p.line}" stroke-width="1.5"/>
+          <path d="M92,162 L788,162 M66,242 L814,242" stroke="${p.line}" stroke-width="1.1" opacity=".7"/>
+          <g stroke="${p.line}" stroke-width="1.5" opacity=".78">
+            <line x1="210" y1="102" x2="165" y2="332"/><line x1="335" y1="102" x2="318" y2="332"/>
+            <line x1="465" y1="102" x2="472" y2="332"/><line x1="595" y1="102" x2="630" y2="332"/>
           </g>
-          <rect x="290" y="142" width="300" height="48" rx="6" fill="#0B1220" stroke="${p.accent}" stroke-opacity=".5"/>
-          <g fill="${p.glow}" opacity=".85">
-            <rect x="310" y="156" width="64" height="6" rx="2"/><rect x="388" y="156" width="96" height="6" rx="2" fill="#E2ECFF" opacity=".7"/>
-            <rect x="310" y="170" width="48" height="5" rx="2" fill="#78A9FF"/><rect x="388" y="170" width="130" height="5" rx="2" fill="#E2ECFF" opacity=".45"/>
+          <!-- Departure split-flap telemetry board -->
+          <rect x="215" y="122" width="320" height="66" rx="6" fill="#0A1220" stroke="${p.accent}" stroke-opacity=".65" stroke-width="1.4"/>
+          <g fill="${p.glow}" opacity=".9">
+            <rect x="233" y="136" width="54" height="6" rx="2"/><rect x="298" y="136" width="112" height="6" rx="2" fill="#E2ECFF" opacity=".82"/>
+            <rect x="424" y="136" width="42" height="6" rx="2" fill="#14B88A"/>
+            <rect x="233" y="152" width="46" height="5" rx="2" fill="#60A5FA"/><rect x="298" y="152" width="136" height="5" rx="2" fill="#E2ECFF" opacity=".55"/>
+            <rect x="233" y="167" width="62" height="5" rx="2" fill="#FBBF24"/><rect x="298" y="167" width="94" height="5" rx="2" fill="#E2ECFF" opacity=".45"/>
           </g>
-          <path class="obs-drift" d="M160,255 Q440,195 740,235" stroke="${p.accent}" stroke-width="2" stroke-dasharray="6 8" fill="none" opacity=".65"/>
-          <circle cx="740" cy="235" r="4" fill="${p.glow}"/>`;
+          ${isoSlab(295, 392, 145, 42, 12, p)}
+          <path class="obs-drift" d="M125,274 Q375,186 585,222" stroke="${p.accent}" stroke-width="2.2" stroke-dasharray="6 7" fill="none" opacity=".85"/>
+          <circle cx="585" cy="222" r="4.5" fill="${p.glow}"/>`;
+
       case "office":
         return `
-          <polygon points="0,330 880,330 880,480 0,480" fill="${p.floor}"/>
-          ${isoBox(210, 345, 72, 36, 195, "#2A3E5E", p.plane1, p.plane2, p.line)}
-          ${isoBox(350, 355, 86, 42, 235, "#324A70", "#1E304B", p.plane2, p.line)}
-          ${isoBox(690, 348, 76, 38, 175, "#283C5B", p.plane1, p.plane2, p.line)}
-          <g fill="${p.glow}" opacity=".35">
-            ${[0,1,2,3,4,5].map(r=>`<rect x="305" y="${155+r*24}" width="32" height="8" rx="1"/><rect x="362" y="${165+r*24}" width="34" height="8" rx="1" fill="#8CC0FF" opacity=".5"/>`).join("")}
+          ${isoBox(155, 344, 62, 30, 178, p.top, p.plane1, p.plane2, p.line)}
+          ${isoBox(295, 356, 86, 42, 244, "#37537D", "#223654", p.plane2, p.line)}
+          ${isoBox(455, 346, 70, 34, 196, p.top, p.plane1, p.plane2, p.line)}
+          <!-- Illuminated architectural tower windows -->
+          <g opacity=".55">
+            ${[0,1,2,3,4,5,6].map(r=>`
+              <rect x="236" y="${142+r*24}" width="42" height="7" rx="1" fill="${r%3===0?p.glow:'#8CC0FF'}"/>
+              <rect x="308" y="${152+r*24}" width="48" height="7" rx="1" fill="${r%2===0?'#93C5FD':p.glow}" opacity=".75"/>
+              <rect x="406" y="${176+r*22}" width="34" height="6" rx="1" fill="#93C5FD" opacity=".6"/>
+            `).join("")}
           </g>
-          <polygon points="110,410 470,350 770,405 410,468" fill="${p.plane1}" stroke="${p.line}" opacity=".9"/>`;
+          <!-- Foreground executive terrace & glass balustrade -->
+          ${isoSlab(335, 412, 210, 62, 14, p)}
+          <polyline points="125,392 335,336 545,392" fill="none" stroke="${p.accent}" stroke-opacity=".45" stroke-width="1.5"/>`;
+
       case "campus":
         return `
-          <polygon points="0,335 880,335 880,480 0,480" fill="${p.floor}"/>
-          ${isoBox(440, 348, 220, 76, 26, "#283B57", p.plane1, p.plane2, p.line)}
-          ${isoBox(440, 322, 175, 58, 128, "#314768", "#20324D", "#17253A", p.line)}
-          <g stroke="${p.line}" stroke-width="1.5" opacity=".75">
-            ${[-110,-65,-20,25,70,115].map(dx=>`<line x1="${440+dx}" y1="215" x2="${440+dx}" y2="335"/>`).join("")}
+          <!-- Terraced quadrangle podium -->
+          ${isoSlab(355, 386, 235, 78, 14, p)}
+          ${isoSlab(355, 368, 195, 64, 14, p)}
+          <!-- Cantilevered library pavilion -->
+          ${isoBox(355, 346, 156, 52, 134, "#385278", "#233754", "#18273E", p.line)}
+          <!-- Colonnade ribs & warm reading-room glow -->
+          <rect x="235" y="232" width="240" height="78" fill="${p.glow}" opacity=".12"/>
+          <g stroke="${p.line}" stroke-width="2">
+            ${[-115,-78,-41,-4,33,70,107].map(dx=>`<line x1="${355+dx}" y1="216" x2="${355+dx}" y2="338"/>`).join("")}
           </g>
-          <polygon points="265,194 440,136 615,194 440,252" fill="#3B547A" stroke="${p.line}"/>
-          <circle cx="440" cy="182" r="14" fill="none" stroke="${p.glow}" stroke-width="2" opacity=".75"/>`;
+          <!-- Roof clerestory & clock emblem -->
+          ${isoBox(355, 206, 92, 30, 24, "#44628F", p.top, p.plane1, p.line)}
+          <circle cx="355" cy="196" r="10" fill="#0E1726" stroke="${p.glow}" stroke-width="2"/>`;
+
       case "studio":
         return `
-          <polygon points="0,330 880,330 880,480 0,480" fill="${p.floor}"/>
-          <rect x="110" y="96" width="660" height="234" rx="4" fill="${p.plane2}" stroke="${p.line}"/>
-          <rect x="150" y="132" width="230" height="142" rx="4" fill="${p.sky1}" stroke="${p.line}"/>
-          <g stroke="${p.line}" opacity=".55"><line x1="265" y1="132" x2="265" y2="274"/><line x1="150" y1="203" x2="380" y2="203"/></g>
-          <polygon points="560,115 690,330 430,330" fill="${p.glow}" opacity=".09"/>
-          <path d="M560,96 L560,122 M540,122 L580,122" stroke="${p.glow}" stroke-width="2.5"/>
-          <polygon points="160,395 450,342 740,395 450,452" fill="${p.plane1}" stroke="${p.line}"/>`;
+          <!-- Architectural study interior -->
+          <rect x="76" y="84" width="690" height="248" rx="4" fill="${p.plane2}" stroke="${p.line}"/>
+          <!-- Panoramic night/dusk window -->
+          <rect x="114" y="114" width="256" height="156" rx="4" fill="${p.sky1}" stroke="${p.line}" stroke-width="1.5"/>
+          <g fill="${p.plane1}">
+            <rect x="136" y="206" width="34" height="64"/><rect x="178" y="182" width="42" height="88"/>
+            <rect x="228" y="196" width="36" height="74"/><rect x="274" y="168" width="48" height="102"/>
+          </g>
+          <g fill="${p.glow}" opacity=".55">
+            <rect x="188" y="196" width="8" height="5"/><rect x="202" y="212" width="8" height="5"/>
+            <rect x="286" y="184" width="10" height="5"/><rect x="302" y="204" width="10" height="5"/>
+          </g>
+          <line x1="242" y1="114" x2="242" y2="270" stroke="${p.line}" stroke-width="2"/>
+          <line x1="114" y1="192" x2="370" y2="192" stroke="${p.line}" stroke-width="2"/>
+          <!-- Bookshelf & warm task-lamp cone -->
+          <g stroke="${p.line}" fill="${p.plane1}">
+            <rect x="415" y="122" width="150" height="14"/><rect x="415" y="162" width="150" height="14"/>
+          </g>
+          <polygon points="495,108 615,332 375,332" fill="${p.glow}" opacity=".11"/>
+          <path d="M495,84 L495,108 M474,108 L516,108" stroke="${p.glow}" stroke-width="2.5"/>
+          ${isoSlab(360, 404, 215, 58, 16, p)}`;
+
       case "lab":
         return `
-          <polygon points="0,330 880,330 880,480 0,480" fill="${p.floor}"/>
-          ${isoBox(250, 355, 110, 52, 130, "#2A3E5D", p.plane1, p.plane2, p.line)}
-          ${isoBox(635, 352, 95, 46, 155, "#263956", p.plane1, p.plane2, p.line)}
-          <rect x="330" y="138" width="220" height="132" rx="8" fill="#0B1322" stroke="${p.accent}" stroke-opacity=".55" stroke-width="1.5"/>
-          <path d="M352,238 L392,216 L434,224 L476,184 L528,168" fill="none" stroke="#14B88A" stroke-width="2.5"/>
-          <path d="M352,246 L402,240 L452,232 L500,218 L528,225" fill="none" stroke="${p.glow}" stroke-width="2" stroke-dasharray="5 5"/>
-          <circle cx="476" cy="184" r="4" fill="#14B88A"/><circle cx="528" cy="168" r="4" fill="#14B88A"/>`;
+          ${isoBox(185, 362, 92, 42, 138, p.top, p.plane1, p.plane2, p.line)}
+          <!-- Server / build status blades -->
+          <g fill="#14B88A" opacity=".8">
+            ${[0,1,2,3].map(i=>`<rect x="122" y="${252+i*18}" width="36" height="4" rx="1"/><circle cx="168" cy="${254+i*18}" r="2.2" fill="${i===2?p.glow:'#14B88A'}"/>`).join("")}
+          </g>
+          <!-- Central telemetry glass wall -->
+          <rect x="275" y="116" width="268" height="164" rx="8" fill="#091220" stroke="${p.accent}" stroke-opacity=".65" stroke-width="1.6"/>
+          <g stroke="rgba(148,163,184,.15)" stroke-width="1">
+            <line x1="295" y1="156" x2="523" y2="156"/><line x1="295" y1="196" x2="523" y2="196"/><line x1="295" y1="236" x2="523" y2="236"/>
+          </g>
+          <path d="M298,244 L342,222 L386,228 L434,178 L482,162 L518,144" fill="none" stroke="#14B88A" stroke-width="2.6"/>
+          <path d="M298,254 L352,246 L406,236 L462,216 L518,222" fill="none" stroke="${p.glow}" stroke-width="2" stroke-dasharray="5 5"/>
+          <circle cx="434" cy="178" r="4.2" fill="#14B88A"/><circle cx="518" cy="144" r="4.5" fill="#F8FAFC"/>
+          ${isoSlab(365, 408, 190, 54, 14, p)}`;
+
       case "consulate":
         return `
-          <polygon points="0,330 880,330 880,480 0,480" fill="${p.floor}"/>
-          <rect x="130" y="108" width="620" height="222" fill="${p.plane2}" stroke="${p.line}"/>
-          ${[185,285,385,495,595,695].map(x=>`<rect x="${x-14}" y="122" width="28" height="208" fill="${p.plane1}" stroke="${p.line}"/>`).join("")}
-          <rect x="115" y="96" width="650" height="22" fill="#2D4262" stroke="${p.line}"/>
-          <circle cx="440" cy="175" r="24" fill="none" stroke="${p.glow}" stroke-width="2" opacity=".7"/>
-          <circle cx="440" cy="175" r="14" fill="none" stroke="${p.line}" stroke-width="1.5"/>`;
+          <!-- Monumental civic colonnade -->
+          <rect x="96" y="104" width="640" height="228" fill="${p.plane2}" stroke="${p.line}"/>
+          <rect x="82" y="86" width="668" height="24" fill="${p.top}" stroke="${p.line}"/>
+          ${[145,235,325,415,505,595,685].map(x=>`
+            <rect x="${x-14}" y="110" width="28" height="222" fill="${p.plane1}" stroke="${p.line}"/>
+            <line x1="${x-6}" y1="116" x2="${x-6}" y2="326" stroke="${p.line}" opacity=".45"/>
+          `).join("")}
+          <!-- Illuminated registry counter & seal -->
+          ${isoBox(365, 378, 185, 48, 36, "#2E4569", p.plane1, "#132036", p.line)}
+          <circle cx="365" cy="176" r="28" fill="#0D1728" stroke="${p.glow}" stroke-width="2"/>
+          <polygon points="365,158 379,176 365,194 351,176" fill="none" stroke="${p.accent}" stroke-width="1.8"/>`;
+
       case "viaduct":
         return `
-          <polygon points="0,335 880,335 880,480 0,480" fill="${p.floor}"/>
-          ${isoBox(150, 335, 48, 22, 120, "#23344F", p.plane1, p.plane2, p.line)}
-          ${isoBox(730, 335, 56, 26, 145, "#23344F", p.plane1, p.plane2, p.line)}
-          <path d="M0,418 Q300,368 440,340 Q580,312 880,256" fill="none" stroke="${p.accent}" stroke-width="4" opacity=".75"/>
-          <path d="M0,418 Q310,378 440,352 Q590,348 880,344" fill="none" stroke="#14B88A" stroke-width="3" opacity=".65"/>
-          <path d="M0,418 Q300,388 440,366 Q580,392 880,430" fill="none" stroke="${p.glow}" stroke-width="3" stroke-dasharray="7 6" opacity=".75"/>
-          <circle cx="440" cy="348" r="8" fill="#0E1520" stroke="#fff" stroke-width="2.5"/>`;
+          <!-- Background skyline towers -->
+          ${isoBox(135, 332, 46, 22, 132, p.top, p.plane1, p.plane2, p.line)}
+          ${isoBox(235, 332, 38, 18, 96, p.top, p.plane1, p.plane2, p.line)}
+          ${isoBox(495, 332, 52, 24, 154, p.top, p.plane1, p.plane2, p.line)}
+          <!-- Elevated diverging 3-way viaduct -->
+          <path d="M0,422 Q245,374 375,346" fill="none" stroke="#93C5FD" stroke-width="6" opacity=".35"/>
+          <path d="M0,422 Q245,374 375,346 Q525,302 880,228" fill="none" stroke="${p.accent}" stroke-width="3.6"/>
+          <path d="M375,346 Q545,344 880,338" fill="none" stroke="#14B88A" stroke-width="3.2"/>
+          <path d="M375,346 Q535,388 880,434" fill="none" stroke="${p.glow}" stroke-width="3" stroke-dasharray="8 6"/>
+          <circle class="viz-pulse" cx="375" cy="346" r="14" fill="none" stroke="#60A5FA" stroke-width="1.5"/>
+          <circle cx="375" cy="346" r="7" fill="#F8FAFC" stroke="${p.accent}" stroke-width="3"/>`;
+
       case "apartment":
         return `
-          <polygon points="0,330 880,330 880,480 0,480" fill="${p.floor}"/>
-          <rect x="90" y="90" width="700" height="240" fill="${p.plane2}" stroke="${p.line}"/>
-          <rect x="145" y="118" width="590" height="175" fill="${p.sky1}" stroke="${p.line}"/>
-          ${[190,260,330,430,520,610,670].map((x,i)=>`<rect x="${x}" y="${225-(i%3)*26}" width="${38+(i%2)*14}" height="${68+(i%3)*26}" fill="${p.plane1}" opacity=".85"/>`).join("")}
-          <line x1="145" y1="262" x2="735" y2="262" stroke="${p.line}" stroke-width="2"/>
-          <line x1="145" y1="278" x2="735" y2="278" stroke="${p.line}" stroke-width="1.5"/>`;
+          <rect x="74" y="82" width="690" height="250" fill="${p.plane2}" stroke="${p.line}"/>
+          <rect x="122" y="108" width="540" height="186" fill="${p.sky1}" stroke="${p.line}" stroke-width="1.5"/>
+          <!-- Distant skyline with lit windows -->
+          ${[155,220,285,365,445,525,590].map((x,i)=>`
+            <rect x="${x}" y="${214-(i%3)*28}" width="${44+(i%2)*14}" height="${80+(i%3)*28}" fill="${p.plane1}"/>
+            <rect x="${x+10}" y="${228-(i%3)*22}" width="8" height="5" fill="${i%2?p.glow:'#93C5FD'}" opacity=".65"/>
+            <rect x="${x+24}" y="${244-(i%2)*18}" width="8" height="5" fill="#93C5FD" opacity=".5"/>
+          `).join("")}
+          <!-- Glass balcony railing -->
+          <rect x="122" y="248" width="540" height="46" fill="#60A5FA" opacity=".08"/>
+          <line x1="122" y1="248" x2="662" y2="248" stroke="${p.line}" stroke-width="2"/>
+          ${[190,280,370,460,550].map(x=>`<line x1="${x}" y1="248" x2="${x}" y2="294" stroke="${p.line}"/>`).join("")}
+          ${isoSlab(345, 404, 195, 52, 14, p)}`;
+
       case "boardroom":
         return `
-          <polygon points="0,330 880,330 880,480 0,480" fill="${p.floor}"/>
-          <polygon points="150,380 440,315 730,380 440,448" fill="#1E2F49" stroke="${p.line}" stroke-width="1.5"/>
-          <polygon points="240,368 440,324 640,368 440,414" fill="#132036" stroke="${p.accent}" stroke-opacity=".5"/>
-          <path d="M295,250 Q440,190 585,220" fill="none" stroke="${p.accent}" stroke-width="2" opacity=".7"/>
-          <path d="M295,250 Q440,240 585,268" fill="none" stroke="${p.glow}" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/>
-          <circle cx="295" cy="250" r="4" fill="#fff"/><circle cx="585" cy="220" r="4" fill="${p.accent}"/><circle cx="585" cy="268" r="4" fill="${p.glow}"/>`;
+          <!-- Architectural glass wall panels -->
+          <g stroke="${p.line}" fill="${p.plane2}" opacity=".75">
+            <rect x="120" y="108" width="160" height="190"/><rect x="290" y="108" width="160" height="190"/><rect x="460" y="108" width="160" height="190"/>
+          </g>
+          <!-- Isometric briefing table + holographic trajectory projection -->
+          ${isoBox(355, 396, 205, 64, 22, "#243858", p.plane1, "#121E33", p.line)}
+          <polygon points="225,366 355,326 485,366 355,406" fill="#0D192B" stroke="${p.accent}" stroke-opacity=".6"/>
+          <path d="M245,268 Q355,198 485,222" fill="none" stroke="${p.accent}" stroke-width="2.4"/>
+          <path d="M245,268 Q355,254 485,274" fill="none" stroke="#14B88A" stroke-width="2"/>
+          <path d="M245,268 Q355,292 485,310" fill="none" stroke="${p.glow}" stroke-width="2" stroke-dasharray="5 5"/>
+          <circle cx="245" cy="268" r="4.5" fill="#F8FAFC"/>
+          <circle cx="485" cy="222" r="4" fill="${p.accent}"/><circle cx="485" cy="274" r="4" fill="#14B88A"/>`;
+
       case "ledger":
         return `
-          <polygon points="0,330 880,330 880,480 0,480" fill="${p.floor}"/>
-          ${[0,1,2,3,4,5,6].map(i=>isoBox(190+i*82, 355, 26, 14, 48 + ((i*37)%115), i===4?"#D4822A":"#2D466D", p.plane1, p.plane2, p.line)).join("")}
-          <path d="M160,260 L272,225 L354,242 L436,192 L518,168 L600,206 L682,175" fill="none" stroke="${p.glow}" stroke-width="2.5"/>`;
+          <!-- Calibrated isometric capital & runway columns -->
+          ${[
+            [145, 62, p.top], [220, 88, p.top], [295, 74, p.top],
+            [370, 128, "#2563EB"], [445, 152, "#14B88A"], [520, 96, "#D4822A"]
+          ].map(([x, h, c]) => isoBox(x, 368, 28, 15, h, c, p.plane1, p.plane2, p.line)).join("")}
+          <path d="M145,292 L220,264 L295,278 L370,224 L445,198 L520,256" fill="none" stroke="#F8FAFC" stroke-width="2.2" opacity=".88"/>
+          ${[ [145,292],[220,264],[295,278],[370,224],[445,198],[520,256] ].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.8" fill="${p.glow}"/>`).join("")}
+          <line x1="105" y1="242" x2="565" y2="242" stroke="#D4822A" stroke-width="1.3" stroke-dasharray="5 5" opacity=".7"/>`;
+
       case "archive":
         return `
-          <polygon points="0,330 880,330 880,480 0,480" fill="${p.floor}"/>
-          ${[0,1,2,3].map(i=>`<rect x="${120+i*42}" y="${105+i*14}" width="26" height="${225-i*14}" fill="${p.plane1}" stroke="${p.line}"/><rect x="${734-i*42}" y="${105+i*14}" width="26" height="${225-i*14}" fill="${p.plane1}" stroke="${p.line}"/>`).join("")}
-          <rect x="330" y="152" width="220" height="178" fill="#101B2D" stroke="${p.accent}" stroke-opacity=".45"/>
-          <line x1="360" y1="200" x2="520" y2="200" stroke="${p.line}"/><line x1="360" y1="235" x2="520" y2="235" stroke="${p.line}"/><line x1="360" y1="270" x2="520" y2="270" stroke="${p.line}"/>`;
+          <!-- Deep symmetrical evidence stacks -->
+          ${[0,1,2,3].map(i=>`
+            ${isoBox(125+i*54, 344+i*6, 22, 12, 198-i*16, p.top, p.plane1, p.plane2, p.line)}
+            <g fill="${i%2?p.glow:'#60A5FA'}" opacity=".55">
+              <rect x="${112+i*54}" y="${178+i*12}" width="16" height="4"/><rect x="${112+i*54}" y="${208+i*12}" width="16" height="4"/><rect x="${112+i*54}" y="${238+i*12}" width="16" height="4"/>
+            </g>
+          `).join("")}
+          <!-- Central illuminated dossier monolith -->
+          <rect x="335" y="128" width="210" height="196" rx="6" fill="#0D182A" stroke="${p.accent}" stroke-opacity=".6" stroke-width="1.5"/>
+          <rect x="358" y="152" width="68" height="8" rx="2" fill="${p.accent}"/>
+          <g fill="rgba(226,236,255,.32)">
+            <rect x="358" y="174" width="164" height="5" rx="2"/><rect x="358" y="190" width="142" height="5" rx="2"/>
+            <rect x="358" y="216" width="164" height="5" rx="2"/><rect x="358" y="232" width="128" height="5" rx="2"/>
+            <rect x="358" y="258" width="152" height="5" rx="2"/><rect x="358" y="274" width="110" height="5" rx="2"/>
+          </g>
+          ${isoSlab(440, 398, 165, 44, 12, p)}`;
+
       default: // horizon
         return `
-          <polygon points="0,335 880,335 880,480 0,480" fill="${p.floor}"/>
-          <circle cx="440" cy="335" r="145" fill="none" stroke="${p.line}" stroke-width="1"/>
-          <circle cx="440" cy="335" r="220" fill="none" stroke="${p.line}" stroke-width="1" stroke-dasharray="4 6"/>
-          <path d="M120,390 Q340,265 760,145" fill="none" stroke="${p.accent}" stroke-width="2.5" opacity=".8"/>
-          <path d="M120,390 Q390,310 760,245" fill="none" stroke="#14B88A" stroke-width="2" opacity=".7"/>
-          <path d="M120,390 Q410,355 760,340" fill="none" stroke="${p.glow}" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/>`;
+          <!-- Observatory astrolabe terrace -->
+          ${isoSlab(345, 388, 205, 62, 14, p)}
+          <circle cx="345" cy="332" r="138" fill="none" stroke="${p.line}" stroke-width="1.2"/>
+          <circle cx="345" cy="332" r="210" fill="none" stroke="${p.line}" stroke-width="1" stroke-dasharray="4 7"/>
+          <path d="M115,382 Q315,248 615,134" fill="none" stroke="${p.accent}" stroke-width="2.8"/>
+          <path d="M115,382 Q345,298 625,232" fill="none" stroke="#14B88A" stroke-width="2.4"/>
+          <path d="M115,382 Q365,346 620,324" fill="none" stroke="${p.glow}" stroke-width="2.2" stroke-dasharray="7 5"/>
+          <circle cx="115" cy="382" r="5" fill="#F8FAFC"/>
+          <circle cx="615" cy="134" r="4.5" fill="${p.accent}"/><circle cx="625" cy="232" r="4.5" fill="#14B88A"/>`;
     }
   }
 
-  // ---------- 12 Art-Directed Foreground Hero Objects ----------
+  // ---------- 12 Art-Directed Foreground Hero Objects on Lit Plinth ----------
   function objectSvg(obj, p) {
-    const base = `<ellipse cx="0" cy="76" rx="108" ry="22" fill="rgba(5,10,18,.55)"/>`;
+    const gGlow = gid("og");
+    const plinth = `
+      <defs>
+        <radialGradient id="${gGlow}" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="${p.accent}" stop-opacity=".28"/>
+          <stop offset="100%" stop-color="${p.accent}" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="0" cy="0" r="98" fill="url(#${gGlow})"/>
+      <ellipse cx="0" cy="84" rx="104" ry="20" fill="rgba(4,9,18,.62)"/>
+      <polygon points="-96,68 0,42 96,68 0,94" fill="#16243B" stroke="rgba(180,208,248,.32)" stroke-width="1.2"/>`;
     let inner = "";
     switch (obj) {
       case "visa_dossier":
         inner = `
-          <rect x="-78" y="-58" width="156" height="112" rx="8" fill="#1B2B44" stroke="#6E94C9" stroke-width="1.5"/>
-          <rect x="-66" y="-44" width="132" height="84" rx="4" fill="#F4F6F9"/>
-          <rect x="-54" y="-30" width="52" height="8" rx="2" fill="#1E5EFF"/>
-          <rect x="-54" y="-14" width="96" height="5" rx="2" fill="#94A3B8"/>
-          <rect x="-54" y="-2" width="76" height="5" rx="2" fill="#CBD5E1"/>
-          <circle cx="38" cy="18" r="18" fill="none" stroke="#D4822A" stroke-width="2.5"/>
-          <circle cx="38" cy="18" r="12" fill="none" stroke="#D4822A" stroke-width="1" stroke-dasharray="3 2"/>`;
+          <rect x="-76" y="-56" width="152" height="108" rx="8" fill="#1B2D48" stroke="#7BA2DA" stroke-width="1.5"/>
+          <rect x="-64" y="-42" width="128" height="80" rx="4" fill="#F8FAFC"/>
+          <rect x="-52" y="-28" width="52" height="8" rx="2" fill="#1E5EFF"/>
+          <rect x="-52" y="-13" width="94" height="5" rx="2" fill="#94A3B8"/>
+          <rect x="-52" y="-1" width="74" height="5" rx="2" fill="#CBD5E1"/>
+          <circle cx="36" cy="16" r="17" fill="#FEF3C7" stroke="#D4822A" stroke-width="2.2"/>
+          <circle cx="36" cy="16" r="11" fill="none" stroke="#D4822A" stroke-width="1" stroke-dasharray="3 2"/>`;
         break;
       case "offer_letter":
         inner = `
-          <rect x="-64" y="-68" width="128" height="132" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
-          <rect x="-48" y="-50" width="46" height="8" rx="2" fill="#111827"/>
-          <rect x="-48" y="-32" width="96" height="5" rx="2" fill="#CBD5E1"/>
-          <rect x="-48" y="-20" width="84" height="5" rx="2" fill="#CBD5E1"/>
-          <rect x="-48" y="-4" width="96" height="28" rx="4" fill="#EEF3FA" stroke="#DCE3EE"/>
-          <rect x="-38" y="6" width="38" height="6" rx="2" fill="#0E8A64"/>
-          <path d="M-46,44 Q-22,34 -4,44 T38,40" fill="none" stroke="#1E5EFF" stroke-width="2.2" stroke-linecap="round"/>`;
+          <rect x="-62" y="-66" width="124" height="126" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="-46" y="-48" width="46" height="8" rx="2" fill="#0F172A"/>
+          <rect x="-46" y="-31" width="92" height="5" rx="2" fill="#CBD5E1"/>
+          <rect x="-46" y="-19" width="80" height="5" rx="2" fill="#CBD5E1"/>
+          <rect x="-46" y="-4" width="92" height="26" rx="4" fill="#EBF2FF" stroke="#B8CFFF"/>
+          <rect x="-36" y="6" width="40" height="6" rx="2" fill="#0E8A64"/>
+          <path d="M-44,40 Q-20,30 -2,40 T38,36" fill="none" stroke="#1E5EFF" stroke-width="2.2" stroke-linecap="round"/>`;
         break;
       case "runway_ledger":
         inner = `
-          <rect x="-84" y="-52" width="168" height="106" rx="10" fill="#121C2E" stroke="#3C547A" stroke-width="1.5"/>
-          <rect x="-68" y="-34" width="56" height="7" rx="2" fill="#94A3B8"/>
-          <rect x="-68" y="-12" width="136" height="10" rx="5" fill="#1E2D45"/>
-          <rect x="-68" y="-12" width="84" height="10" rx="5" fill="#D4822A"/>
-          <path d="M-68,36 L-34,26 L4,30 L42,12 L68,20" fill="none" stroke="#14B88A" stroke-width="2.5"/>
-          <line x1="-68" y1="36" x2="68" y2="36" stroke="rgba(255,255,255,.2)"/>`;
+          <rect x="-82" y="-50" width="164" height="102" rx="10" fill="#101B2E" stroke="#4D6FA3" stroke-width="1.5"/>
+          <rect x="-66" y="-32" width="56" height="7" rx="2" fill="#94A3B8"/>
+          <rect x="-66" y="-12" width="132" height="10" rx="5" fill="#1E2F4A"/>
+          <rect x="-66" y="-12" width="82" height="10" rx="5" fill="#D4822A"/>
+          <path d="M-66,32 L-32,22 L6,26 L42,8 L66,16" fill="none" stroke="#14B88A" stroke-width="2.5"/>
+          <line x1="-66" y1="34" x2="66" y2="34" stroke="rgba(255,255,255,.2)"/>`;
         break;
       case "laptop_build":
         inner = `
-          <polygon points="-92,48 92,48 74,62 -74,62" fill="#33455E"/>
-          <rect x="-74" y="-52" width="148" height="98" rx="7" fill="#0F1827" stroke="#5A759D" stroke-width="1.5"/>
-          <rect x="-64" y="-42" width="128" height="78" rx="3" fill="#15233A"/>
-          <rect x="-54" y="-32" width="46" height="6" rx="2" fill="#1E5EFF"/>
-          <rect x="-54" y="-20" width="94" height="4" rx="2" fill="#64748B"/>
-          <rect x="-54" y="-10" width="72" height="4" rx="2" fill="#64748B"/>
-          <rect x="-54" y="4" width="38" height="22" rx="3" fill="#0E8A64" opacity=".8"/>
-          <rect x="-8" y="4" width="60" height="22" rx="3" fill="#1E2F4A"/>`;
+          <polygon points="-88,44 88,44 72,58 -72,58" fill="#3B4F6B"/>
+          <rect x="-72" y="-50" width="144" height="94" rx="7" fill="#0D1626" stroke="#6888B8" stroke-width="1.5"/>
+          <rect x="-62" y="-40" width="124" height="74" rx="3" fill="#15243C"/>
+          <rect x="-52" y="-30" width="44" height="6" rx="2" fill="#1E5EFF"/>
+          <rect x="-52" y="-18" width="90" height="4" rx="2" fill="#64748B"/>
+          <rect x="-52" y="-8" width="68" height="4" rx="2" fill="#64748B"/>
+          <rect x="-52" y="5" width="38" height="20" rx="3" fill="#0E8A64" opacity=".88"/>
+          <rect x="-8" y="5" width="58" height="20" rx="3" fill="#1F3352"/>`;
         break;
       case "dual_clock":
         inner = `
-          <circle cx="-38" cy="0" r="44" fill="#132035" stroke="#5272A0" stroke-width="2"/>
-          <line x1="-38" y1="0" x2="-38" y2="-24" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="-38" y1="0" x2="-18" y2="8" stroke="#1E5EFF" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="38" cy="0" r="44" fill="#182740" stroke="#D4822A" stroke-width="2"/>
-          <line x1="38" y1="0" x2="54" y2="-16" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="38" y1="0" x2="26" y2="20" stroke="#D4822A" stroke-width="2" stroke-linecap="round"/>`;
+          <circle cx="-36" cy="-2" r="42" fill="#122036" stroke="#6085B8" stroke-width="2"/>
+          <line x1="-36" y1="-2" x2="-36" y2="-24" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="-36" y1="-2" x2="-17" y2="6" stroke="#1E5EFF" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="36" cy="-2" r="42" fill="#182740" stroke="#D4822A" stroke-width="2"/>
+          <line x1="36" y1="-2" x2="51" y2="-17" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="36" y1="-2" x2="25" y2="17" stroke="#D4822A" stroke-width="2" stroke-linecap="round"/>`;
         break;
       case "term_sheet":
         inner = `
-          <rect x="-72" y="-60" width="144" height="120" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
-          <rect x="-72" y="-60" width="144" height="16" rx="6" fill="#1E293B"/>
-          <rect x="-56" y="-32" width="54" height="7" rx="2" fill="#1E5EFF"/>
-          <rect x="-56" y="-16" width="112" height="24" rx="3" fill="#FEF3C7" stroke="#D4822A"/>
-          <rect x="-46" y="-7" width="76" height="6" rx="2" fill="#92400E"/>
-          <rect x="-56" y="18" width="90" height="5" rx="2" fill="#CBD5E1"/>
-          <rect x="-56" y="30" width="68" height="5" rx="2" fill="#CBD5E1"/>`;
+          <rect x="-70" y="-58" width="140" height="114" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="-70" y="-58" width="140" height="16" rx="6" fill="#1E293B"/>
+          <rect x="-54" y="-31" width="52" height="7" rx="2" fill="#1E5EFF"/>
+          <rect x="-54" y="-16" width="108" height="22" rx="3" fill="#FEF3C7" stroke="#D4822A"/>
+          <rect x="-44" y="-8" width="72" height="6" rx="2" fill="#92400E"/>
+          <rect x="-54" y="16" width="88" height="5" rx="2" fill="#CBD5E1"/>
+          <rect x="-54" y="28" width="66" height="5" rx="2" fill="#CBD5E1"/>`;
         break;
       case "boarding_pass":
         inner = `
-          <rect x="-92" y="-42" width="184" height="84" rx="9" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
-          <rect x="-92" y="-42" width="184" height="20" rx="9" fill="#1E5EFF"/>
-          <line x1="34" y1="-42" x2="34" y2="42" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <rect x="-74" y="-8" width="32" height="14" rx="2" fill="#111827"/>
-          <path d="M-32,-1 L-6,-1 M-12,-6 L-6,-1 L-12,4" stroke="#1E5EFF" stroke-width="2" fill="none"/>
-          <rect x="0" y="-8" width="26" height="14" rx="2" fill="#111827"/>
-          <rect x="-74" y="16" width="84" height="6" rx="2" fill="#CBD5E1"/>
-          <g fill="#1E293B">${[48,54,60,64,70,76].map((x,i)=>`<rect x="${x}" y="-8" width="${i%2?2:3}" height="32"/>`).join("")}</g>`;
+          <rect x="-88" y="-40" width="176" height="80" rx="9" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="-88" y="-40" width="176" height="19" rx="9" fill="#1E5EFF"/>
+          <line x1="32" y1="-40" x2="32" y2="40" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <rect x="-70" y="-8" width="30" height="13" rx="2" fill="#0F172A"/>
+          <path d="M-32,-2 L-6,-2 M-12,-7 L-6,-2 L-12,3" stroke="#1E5EFF" stroke-width="2" fill="none"/>
+          <rect x="0" y="-8" width="24" height="13" rx="2" fill="#0F172A"/>
+          <rect x="-70" y="14" width="80" height="6" rx="2" fill="#CBD5E1"/>
+          <g fill="#1E293B">${[46,52,58,62,68,74].map((x,i)=>`<rect x="${x}" y="-8" width="${i%2?2:3}" height="30"/>`).join("")}</g>`;
         break;
       case "thesis_volume":
         inner = `
-          <rect x="-62" y="-66" width="124" height="132" rx="6" fill="#1B3052" stroke="#688CC4" stroke-width="1.5"/>
-          <rect x="-62" y="-66" width="18" height="132" rx="3" fill="#10203A"/>
-          <rect x="-32" y="-38" width="76" height="8" rx="2" fill="#F8FAFC"/>
-          <rect x="-32" y="-22" width="56" height="5" rx="2" fill="#93C5FD"/>
-          <line x1="-32" y1="18" x2="44" y2="18" stroke="#D4822A" stroke-width="2.5"/>
-          <rect x="-32" y="30" width="44" height="5" rx="2" fill="#94A3B8"/>`;
+          <rect x="-60" y="-62" width="120" height="122" rx="6" fill="#1B3258" stroke="#769BD0" stroke-width="1.5"/>
+          <rect x="-60" y="-62" width="18" height="122" rx="3" fill="#10203A"/>
+          <rect x="-30" y="-36" width="72" height="8" rx="2" fill="#F8FAFC"/>
+          <rect x="-30" y="-20" width="52" height="5" rx="2" fill="#93C5FD"/>
+          <line x1="-30" y1="16" x2="42" y2="16" stroke="#D4822A" stroke-width="2.5"/>
+          <rect x="-30" y="28" width="42" height="5" rx="2" fill="#94A3B8"/>`;
         break;
       case "admission_letter":
         inner = `
-          <rect x="-70" y="-62" width="140" height="124" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
-          <polygon points="0,-46 16,-30 0,-14 -16,-30" fill="#1E5EFF" opacity=".9"/>
-          <rect x="-48" y="-2" width="96" height="6" rx="2" fill="#111827"/>
-          <rect x="-42" y="12" width="84" height="5" rx="2" fill="#94A3B8"/>
-          <rect x="-34" y="24" width="68" height="5" rx="2" fill="#CBD5E1"/>
-          <rect x="-48" y="38" width="46" height="12" rx="6" fill="#FEF3C7" stroke="#D4822A"/>`;
+          <rect x="-68" y="-60" width="136" height="118" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+          <polygon points="0,-44 15,-29 0,-14 -15,-29" fill="#1E5EFF"/>
+          <rect x="-46" y="-3" width="92" height="6" rx="2" fill="#0F172A"/>
+          <rect x="-40" y="10" width="80" height="5" rx="2" fill="#94A3B8"/>
+          <rect x="-32" y="21" width="64" height="5" rx="2" fill="#CBD5E1"/>
+          <rect x="-46" y="34" width="46" height="12" rx="6" fill="#FEF3C7" stroke="#D4822A"/>`;
         break;
       case "keycard_lease":
         inner = `
-          <rect x="-82" y="-44" width="164" height="94" rx="10" fill="#1E2F4A" stroke="#6482B0" stroke-width="1.5"/>
-          <rect x="-64" y="-24" width="28" height="22" rx="4" fill="#D4822A"/>
-          <rect x="-24" y="-22" width="78" height="6" rx="2" fill="#E2ECFF"/>
-          <rect x="-24" y="-10" width="52" height="5" rx="2" fill="#94A3B8"/>
-          <path d="M-64,28 L-10,28 L-10,12 L42,12 L42,28 L64,28" fill="none" stroke="#60A5FA" stroke-width="1.5" opacity=".75"/>`;
+          <rect x="-80" y="-42" width="160" height="88" rx="10" fill="#1D304D" stroke="#6E8FC0" stroke-width="1.5"/>
+          <rect x="-62" y="-22" width="26" height="20" rx="4" fill="#D4822A"/>
+          <rect x="-24" y="-20" width="74" height="6" rx="2" fill="#E2ECFF"/>
+          <rect x="-24" y="-8" width="50" height="5" rx="2" fill="#94A3B8"/>
+          <path d="M-62,24 L-10,24 L-10,10 L40,10 L40,24 L62,24" fill="none" stroke="#60A5FA" stroke-width="1.5" opacity=".82"/>`;
         break;
       case "contract_scroll":
         inner = `
-          <rect x="-68" y="-62" width="136" height="124" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
-          <rect x="-50" y="-44" width="64" height="7" rx="2" fill="#111827"/>
-          <rect x="-50" y="-28" width="100" height="5" rx="2" fill="#CBD5E1"/>
-          <rect x="-50" y="-16" width="92" height="5" rx="2" fill="#CBD5E1"/>
-          <rect x="-50" y="-4" width="80" height="5" rx="2" fill="#CBD5E1"/>
-          <rect x="-50" y="22" width="42" height="20" rx="3" fill="#E8F0FE" stroke="#1E5EFF"/>
-          <rect x="4" y="22" width="46" height="20" rx="3" fill="#ECFDF5" stroke="#0E8A64"/>`;
+          <rect x="-66" y="-60" width="132" height="118" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="-48" y="-42" width="62" height="7" rx="2" fill="#0F172A"/>
+          <rect x="-48" y="-26" width="96" height="5" rx="2" fill="#CBD5E1"/>
+          <rect x="-48" y="-14" width="88" height="5" rx="2" fill="#CBD5E1"/>
+          <rect x="-48" y="-2" width="76" height="5" rx="2" fill="#CBD5E1"/>
+          <rect x="-48" y="20" width="40" height="19" rx="3" fill="#E8F0FE" stroke="#1E5EFF"/>
+          <rect x="4" y="20" width="44" height="19" rx="3" fill="#ECFDF5" stroke="#0E8A64"/>`;
         break;
       default: // compass_node
         inner = `
-          <circle cx="0" cy="0" r="54" fill="#111C2E" stroke="#4D73B3" stroke-width="2"/>
-          <circle cx="0" cy="0" r="36" fill="none" stroke="rgba(190,215,250,.28)" stroke-dasharray="4 4"/>
-          <path d="M-42,18 Q-6,4 34,-24" fill="none" stroke="#1E5EFF" stroke-width="3" stroke-linecap="round"/>
-          <path d="M-42,18 Q0,14 40,12" fill="none" stroke="#14B88A" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M-42,18 Q-4,26 30,34" fill="none" stroke="#D4822A" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round"/>
-          <circle cx="0" cy="0" r="6" fill="#F8FAFC"/>`;
+          <circle cx="0" cy="-2" r="50" fill="#101C2F" stroke="#5B82C4" stroke-width="2"/>
+          <circle cx="0" cy="-2" r="34" fill="none" stroke="rgba(190,215,250,.32)" stroke-dasharray="4 4"/>
+          <path d="M-38,16 Q-6,2 32,-24" fill="none" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+          <path d="M-38,16 Q0,12 38,10" fill="none" stroke="#14B88A" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M-38,16 Q-4,24 28,32" fill="none" stroke="#D4822A" stroke-width="2.4" stroke-dasharray="4 4" stroke-linecap="round"/>
+          <circle cx="0" cy="-2" r="6" fill="#F8FAFC"/>`;
     }
-    return `<g transform="translate(655,248)" class="obs-obj">${base}${inner}</g>`;
+    return `<g transform="translate(652,238)" class="obs-obj">${plinth}${inner}</g>`;
   }
 
   function scene(name, _avatarUnused, opts, caption) {
@@ -338,7 +457,6 @@
     return `<svg class="scene-svg" viewBox="0 0 880 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(caption || envName)}">${body}</svg>`;
   }
 
-  // ---------- Clean Geometric Indicator Icons (No Emoji, No Cartoon) ----------
   const COLOR = {
     rise: "#1E5EFF", coin: "#D4822A", check: "#0E8A64", heart: "#C73A40",
     door: "#6366F1", target: "#0E8A64", star: "#D4822A", book: "#1E5EFF",
@@ -376,7 +494,6 @@
     return "rise";
   }
 
-  // Minimal geometric Observatory Compass emblem (replaces cartoon Wi mascot)
   function wiIcon() {
     return `<svg class="wi-icon" viewBox="0 0 40 40" aria-hidden="true">
       <rect x="2" y="2" width="36" height="36" rx="10" fill="#132036" stroke="#2D4A7C" stroke-width="1.5"/>

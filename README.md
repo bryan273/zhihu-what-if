@@ -1,93 +1,73 @@
-# Zhihu What If?
+# WHAT IF? (v5)
 
-**v4 (current): a decision game.** Live at https://getunfoldia.com/whatif/ .
+**Probabilistic Multi-Path Life-Decision Simulator · Zhihu Hackathon Season 3 (`AI × 知识与探索`)**
 
-- `static/index.html` + `game.js` / `game.css` / `i18n4.js`: Alpine.js shell, hash routes (`#/`, `#/setup/:case`, `#/voices/:case`, `#/roads/:case`, `#/play/:case/:run`, `#/own`, `#/compare/:case`, `#/plan/:case`, `#/saves`, `#/about`).
-- `static/engine.js`: pure event-graph engine (shared with tests). `static/data/<lang>/*.json`: the three authored stories.
-- `static/art.js` + `art.css`: 24 animated SVG templates with the player's avatar in each; characters and props are drawn in code. `static/bg.js` holds 18 backgrounds drawn once by GPT (`scripts/gen_backgrounds.py` ran in a temporary GitHub workflow, `scripts/pack_backgrounds.py` packs `assets/bg/*.svg`). `static/story.js` maps each authored moment to a scene.
-- AI: Supabase edge function `whatif-ai` in the Unfoldia project (source: `C:/w/v2push/supabase/functions/whatif-ai/index.ts`, deployed by that repo's CI on push to main). Routes: `health`, `roads` (streamed JSON Lines), `moment`, `voices`, `react`, `ask`, `sources`, `hot`, `zhida`, `zhihu`. Prompts are fixed server side; keys live only in Supabase secrets; providers race (DeepSeek direct, RKAPI, Paratera). The page calls it with `?forceFunctionRegion=ap-southeast-1`, which is much faster than the default region.
-- "Your own question": roads stream in (first road ~3 s), each moment is written from the player's previous choice (ids grow with the choices: `A1`, `A1.c2`, `A1.c2.c1`), and the next moments are prefetched while the player reads, so a step waits ~0.1 s.
-- Older shells (v2 Flask AI flow `static/custom.html`, v3 photo build `static/v3_index.html`) are kept in git but not built.
+- **Live Demo:** https://getunfoldia.com/whatif/
+- **Languages:** English (`en`), 简体中文 (`zh`), Tiếng Việt (`vi`)
+- **Team What If?:** 刁峻 · Bryan Tjandra · Phan Ngoc Anh
 
-```
-python scripts/build_static.py         # -> dist/whatif/ (asset URLs get ?v=<content hash>, noindex kept)
-node scripts/check_cases.js en         # graph + random-walk checks (also run by pytest)
-pytest -q
-# deploy: copy dist/whatif to C:/w/unfoldia-site/whatif, commit, push; wait until index.html shows the new WHATIF_V
-```
-Zhihu features (`sources`, `hot`, `zhida` routes: real posts with AI summaries, hot-list choices, Zhida second opinion) turn on when the Supabase secret `ZHIHU_ACCESS_SECRET` is set; the page reads this from `health`. See `docs/DEPLOY_PLAN.md`, `docs/PRODUCT_PLAN_ZH.md`, `docs/DEMO_SCRIPT.md`.
-
-Authoring a case: add `static/data/en/<id>.json` (indicators, paths, events with choices/deltas/next, variants, stress events, endings, evidence with provenance), list its id in `CASE_IDS` in `static/game.js`, map its moments to scenes in `static/story.js`, run `check_cases.js`, then `translate_cases.py`.
-
-Evidence cards of the three stories are real Zhihu posts: `python scripts/collect_zhihu.py` (collect into `data/zhihu_evidence.json`), review by eye, then `--apply`. Handoff notes for the next agent or developer: `HANDOFF.md`.
-
-Known limits: story events and figures are written simulations; each Zhihu card is one writer's account, summarised by AI from the returned excerpt only; zh/vi are machine translated; no access test from mainland China.
+WHAT IF? helps students, young professionals, and founders rehearse complex life decisions before committing. Your choices shift resources and conditional odds, while timing, constraints, and external environment seeds shape how each run unfolds. It explores consequences and trade-offs grounded in real Zhihu experiences; it never predicts the future, fabricates statistical success rates, or recommends a "best" path.
 
 ---
-(v1/v2 notes below)
 
+## Core Architecture (v5)
 
-AI decision simulation. You describe a decision, the app grounds it in evidence, builds three
-divergent paths, lets you walk each path through 4 interactive events, then compares them and
-produces a Personal Decision Blueprint. It explores consequences. It does not predict the future.
+- **Seeded 3-Layer Probabilistic Engine ([static/engine.js](static/engine.js)):**
+  Pure UMD JavaScript module shared identically between the browser and Node/Pytest suites (`probModelVersion: "2.0-illustrative"`):
+  - Dual-stream `mulberry32` PRNG (`worldSeed` for market/funding/admin environment + keyed per-step `seed` for outcome draws).
+  - Strict separation between **hard prerequisites** (`all`, `any`, `none`, `min`, `max`, categorical `status`, `world`, `profile`) and **conditional outcome weights** (normalized to `100.0%` with documented modifiers and anti-streak shock dampening).
+  - **Four Replay Modes:** *Fresh Future* (new world seed), *Same World / New Choices* (identical `worldSeed` & `worldContext`), *Stress Test* (adverse external assumptions), and *Branch from Here* (immutable checkpoint branching).
+- **98-Node Multilingual Scenario Library (`static/data/{en,zh,vi}/*.json`):**
+  - **Case 01 (`career`):** *Career Abroad vs Staying vs Dual-Market Search* (30 nodes, 222 outcomes, 8 endings).
+  - **Case 02 (`startup`):** *Quit & Go All-In vs Build on the Side vs Validate & Co-founder First* (32 nodes, 194 outcomes, 8 endings).
+  - **Case 03 (`masters`):** *Master's Abroad First vs Work First vs Work + Prepare* (36 nodes, 232 outcomes, 9 endings; strict lifecycle isolation between work and academic tracks).
+- **Non-Human Observatory Visual System ([static/art.js](static/art.js), [static/viz.js](static/viz.js), [static/game.css](static/game.css)):**
+  - Zero human photography, zero cartoon avatars, zero mascots.
+  - 12 stylized 2.5D axonometric architectural SVG scenes + 12 art-directed foreground objects (visa dossiers, offer letters, runway ledgers, term sheets, boarding passes, thesis volumes) + live generative trajectory cones and 3x2 multi-run state sparklines.
+  - Self-hosted variable `Space Grotesk` and `Plus Jakarta Sans` typography ([static/fonts.css](static/fonts.css)).
+- **Official Zhihu Open Platform Integrations + Single-Language Custom Scenarios (`whatif-ai` Edge Function):**
+  - **Live Zhihu Search (`zhihu_search`):** Retrieves real Zhihu posts, filters out agency/seller accounts by name, and generates cross-lingual AI digests with author attribution and original `zhihu.com` links.
+  - **21 Verified Built-in Zhihu Cards (`data/zhihu_evidence.json`):** Collected via the official API, verified verbatim, manually reviewed, and linked across all three built-in cases.
+  - **Live Zhihu Hot List (`hot_list`):** Reframes today's non-sensitive hot topics into playable personal dilemmas on the home screen.
+  - **Zhihu Zhida (`zhida-fast-1p5`):** Provides an independent second opinion on what to verify first at the end of a run.
+  - **Single-Language Custom Lock (`#/own`):** Users select their scenario language once before generating; AI builds and locks that custom scenario in the chosen language (`kase.lang`) without redundant multi-language generation.
 
-UI and AI output: English, 简体中文, Tiếng Việt.
+---
 
-## Flow
+## Specification & QA Documentation
 
-1. Decision: free text plus category.
-2. Context: 3 to 6 follow-up questions made by the Decision Analyst agent.
-3. Evidence: Knowledge Researcher agent selects items and perspectives from the evidence provider.
-4. Paths: Scenario Architect makes 3 scenarios, Critical Evaluator checks them (one regeneration).
-5. Simulation: 4 stages per path, you choose, the Simulation Engine returns consequence and next event.
-6. Blueprint: comparison table, risks, assumptions, experiments, 7/30/90-day plan, markdown export and print.
+- [docs/CONTENT_AUDIT_REPORT.md](docs/CONTENT_AUDIT_REPORT.md): v4 baseline audit and structural defect inventory.
+- [docs/SCENARIO_ARCHITECTURE.md](docs/SCENARIO_ARCHITECTURE.md): Complete 98-node branching architecture and 12 shared event families.
+- [docs/PROBABILITY_ENGINE_SPEC.md](docs/PROBABILITY_ENGINE_SPEC.md): PRNG streams, conditional weight math, probability snapshots, and replay modes.
+- [docs/STATE_TRANSITION_SPEC.md](docs/STATE_TRANSITION_SPEC.md): 6-dimensional state vectors, categorical status constraints, and hard gates.
+- [docs/QA_REPORT.md](docs/QA_REPORT.md): 540-run seeded walk matrix, 648 forced-outcome fixtures, pytest, and live Playwright E2E results.
+- [docs/PRODUCT_PLAN_ZH.md](docs/PRODUCT_PLAN_ZH.md) & [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md): Contest product plan and walkthrough script.
 
-## Run locally
+---
 
+## Local Verification & Build Commands
+
+```bash
+# 1. Validate scenario graphs, 20-seed-per-path walks, forced outcomes & parity (en, zh, vi)
+node scripts/check_cases.js en
+node scripts/check_cases.js zh
+node scripts/check_cases.js vi
+
+# 2. Run Python unit & probabilistic engine tests (no network required)
+.venv/Scripts/python -m pytest -q
+
+# 3. Build static production bundle into dist/whatif/
+python scripts/build_static.py
+
+# 4. Serve locally (connects to live whatif-ai Edge Function; built-in cases also work 100% offline)
+python -m http.server 8766 -d dist
 ```
-python -m venv .venv
-.venv/Scripts/pip install -r requirements.txt     # Linux/macOS: .venv/bin/pip
-cp .env.example .env                              # fill in at least one key
-.venv/Scripts/python app.py                       # http://127.0.0.1:5055
-.venv/Scripts/python -m pytest -q                 # 14 tests, fake LLM, no network
-python scripts/browser_e2e.py http://127.0.0.1:5055 en   # Playwright, real LLM
-```
 
-## Configuration (env)
+---
 
-| Variable | Meaning |
-|---|---|
-| RKAPI_KEY, RKAPI_BASE, RKAPI_MODELS | first provider (OpenAI-compatible) |
-| DEEPSEEK_KEY, DEEPSEEK_BASE, DEEPSEEK_MODELS | fallback provider |
-| LLM_PROVIDER_ORDER | e.g. `rkapi,deepseek` |
-| LLM_CONNECT_TIMEOUT / LLM_IDLE_TIMEOUT / LLM_TOTAL_TIMEOUT | 10 / 25 / 120 s |
-| RATE_PER_IP_HOURLY, RATE_GLOBAL_DAILY | abuse limits, default 80 and 4000 |
-| ZHIHU_ACCESS_SECRET | Zhihu open platform Access Secret; enables real Zhihu search (zhihu_search). Optional ZHIHU_DAILY_BUDGET (default 3000) |
+## Honesty & Safety Guardrails
 
-## Deploy
-
-`Dockerfile` (gunicorn) and `render.yaml` are included. Set the keys as secrets. Health: `/api/health`.
-The server is stateless; the browser keeps the session in localStorage.
-
-## Architecture
-
-- `app.py`: Flask routes, error mapping, rate limit.
-- `whatif/agents.py`: five role agents behind one orchestrator, schema validation plus one repair retry.
-- `whatif/llm.py`: streaming client, provider chain, circuit breaker.
-- `whatif/providers.py`: evidence provider interface. `DemoProvider` serves `data/evidence_demo*.json`.
-- `static/`: Alpine.js SPA, no build step. `static/recorded/*.json`: recorded sessions for the offline demo button.
-
-## Guardrails (enforced in code, not only in prompts)
-
-- Evidence ids returned by the LLM are checked against the pack; unknown ids are dropped.
-- A claim marked evidence-based without a valid source is demoted to hypothetical.
-- Every item carries a provenance tag; no numeric probabilities or scores.
-- Legal, visa and immigration points are marked "verify with official sources".
-
-## Honest limits
-
-- The evidence is a **labelled demo dataset**, not real Zhihu content. No scraping. The official
-  Zhihu API terms are unconfirmed, so `ZhihuProvider` is a stub and the UI shows a demo-data banner.
-- Demo topics: stay in China after graduation, startup vs job, study vs work. Other topics run with no evidence and say so.
-- The simulation model can add details that are not in the evidence; they are labelled as assumptions, not verified.
-- "Recorded demo" sessions were generated earlier by the AI and are labelled as such in the UI.
+- **Official APIs only:** Zero scraping. All Zhihu items preserve author attribution and direct `zhihu.com` links.
+- **Simulation transparency:** Scenario events, numbers, and conditional weights (`2.0-illustrative`) are authored simulation assumptions framed via qualitative likelihood bands, never presented as real-world forecasts or success rates.
+- **Safety gate:** Self-harm, immediate danger, harm to others, and medication changes are blocked from simulation; crisis inputs surface emergency and psychological support helplines (`12356`, `120`, `110`).
+- **Zero client secrets:** API keys and `ZHIHU_ACCESS_SECRET` live strictly in server-side secrets, never in source code or browser responses.

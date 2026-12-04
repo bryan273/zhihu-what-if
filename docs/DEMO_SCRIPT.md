@@ -1,23 +1,24 @@
-# Demo script (5 min) and Q&A
+# WHAT IF? v5 Demo Script & Judge Q&A
 
-Open https://getunfoldia.com/whatif/ . Rehearse once on the same day: Zhihu results and the hot list change.
+Live URL: https://getunfoldia.com/whatif/
+Public Repo: https://github.com/bryan273/zhihu-what-if
+*(Rehearse once on demo day: live Zhihu search results, hot topics, and daily quotas refresh daily.)*
 
-| Time | Do | Say |
+## Walkthrough Flow (~2 to 4 min)
+
+| Time | Action on Screen | Key Talking Point |
 |---|---|---|
-| 0:00 | Home: headline, scroll to "Hot on Zhihu today" | Big decisions are made with scattered advice. Here you walk through them first. |
-| 0:25 | "Your own question": type one, or tap a hot topic, press build | AI writes three different roads in a few seconds; the first moment is ready before you finish reading. |
-| 0:50 | "What people report": real Zhihu cards, open one original | Real posts, summarised into the player's language, always with the link. Perspectives, not a verdict. |
-| 1:30 | Choose a road, play two moments; point at the Zhihu card beside the result | Every choice costs something. The next moment is written from your choice. |
-| 2:40 | Finish; "Ask Zhihu Zhida for a second opinion" | A second model, from Zhihu, says what to check first. It does not decide for you. |
-| 3:15 | Tap an earlier dot, rewind, choose differently; Compare | What if: a new branch, the original stays. |
-| 3:50 | My plan | Small experiments for this week, this month, three months. |
-| 4:20 | Switch to 中文 / Tiếng Việt; open a ready-made story | Same product in three languages; ready-made stories run on a deterministic engine, and every evidence card behind them is a real Zhihu post. |
+| 0:00 | **Home Observatory Hero** -> scroll through the 3 built-in scenarios (`30 / 32 / 36 nodes`) to **Hot on Zhihu today** | Big life choices are usually made from scattered advice. In WHAT IF?, you rehearse diverging futures under uncertainty first, grounded in real Zhihu accounts. |
+| 0:20 | **Custom scenario (`#/own`)**: pick scenario language (`English` / `简体中文` / `Tiếng Việt`), enter a dilemma, click *Build simulation* | Choose your target language once up front. AI streams three distinct strategic paths in seconds while locking that scenario to your chosen language. |
+| 0:45 | **What people report (`#/voices`)**: inspect live Zhihu posts + scope limits + original `zhihu.com` links | Official Zhihu Search API retrieves first-hand posts, drops promotional/agency accounts, and summarises each into your language while keeping author attribution and original links. |
+| 1:15 | **Play a Built-in Probabilistic Case (`masters` or `startup`)**: calibrate baseline -> launch path -> make a choice -> inspect **Two-Beat Outcome Resolution** & **Simulation Model Inspector** | Every choice shifts state and conditional odds, then the seeded engine samples how the external world responds. Qualitative likelihood bands and illustrative model modifiers stay transparent, never claiming real-world forecasts. |
+| 2:00 | **Horizon Reached (Ending)**: click **Request second opinion from Zhihu Zhida** | Zhihu Zhida (`zhida-fast-1p5`) highlights two concrete facts to verify first and one overlooked cost, without deciding for you. |
+| 2:30 | **4 Replay Modes & Compare**: click **Fresh future** or **Same world, new choices** (or tap a past checkpoint dot to **Branch from here**), then open **Compare trajectories** | Same decision, different worlds: compare seeds, first divergence points, and 6-dimensional state curves side by side without overwriting your original run. |
+| 3:05 | **Action Plan (`#/plan`) & Multilingual Switch (`中文` / `Tiếng Việt`)** | Leave with a concrete 7/30/90-day experiment checklist, backed by 21 verified real Zhihu evidence cards across English, Chinese, and Vietnamese. |
 
-## Likely questions
-- **Is it real Zhihu data?** The cards under "Real posts from Zhihu" are results of the official search API, with links. The summaries are AI-written. The 21 evidence cards in the ready-made stories are also real posts, collected through the same API on 3 Dec; the story itself (people, amounts, deadlines) is a written simulation. No scraping.
-- **Does it predict?** No. No success rates, no recommended road.
-- **What stops hallucination?** A summary is written only from the returned excerpt and sits next to the original link. For the stored cards the quoted sentence is checked to appear in the post and a second model call checks the summary against it. Ready-made stories are an authored event graph run by code. Generated stories are labelled AI.
-- **What about sensitive questions?** Self-harm, danger, serious harm, medicine changes and non-decisions are not turned into a game; self-harm shows help lines. The model makes this call, so it cannot be guaranteed.
-- **What if Zhihu or the model is down?** A clear message with retry; ready-made stories still play.
-- **Privacy?** No accounts. Saves stay in the browser. Questions go to the model and to Zhihu's API.
-- **Next?** Zhihu login, more stories, user testing.
+## Judge Q&A Reference
+
+- **Is the Zhihu content real?** Yes. Live cards come directly from the official Zhihu Search (`zhihu_search`), Hot List (`hot_list`), and Zhida (`zhida-fast-1p5`) APIs. The 21 built-in evidence cards are also real Zhihu posts collected via the official API, verified verbatim, and linked to `zhihu.com`. Zero scraping.
+- **How does the probability engine work without hallucinating?** Built-in scenarios run on a pure client/Node JavaScript engine (`static/engine.js` v2.0) with 98 authored nodes and 648 conditional outcomes. Hard prerequisites block impossible states (for example, Work First never enters a university semester unless re-entry, admission, funding, and visa gates clear), while `mulberry32` dual-stream seeds ensure exact reproducibility. Weights are explicitly labelled as illustrative simulation assumptions, never real-world statistics.
+- **Why only generate one language on custom scenarios?** Users select their desired scenario language up front on `#/own`. The app generates and locks that custom scenario in one language (`kase.lang`), saving latency and API tokens while keeping built-in scenarios pre-authored in all three languages (`en`, `zh`, `vi`).
+- **How are sensitive inputs handled?** Inputs involving self-harm, immediate danger, harming others, or changing medication are stopped before building a simulation; crisis inputs surface emergency and psychological support helplines (`12356`, `120`, `110`).

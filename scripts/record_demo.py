@@ -161,17 +161,16 @@ def main():
 
         # 5. Ending + Zhihu Zhida second opinion
         pg.wait_for_selector(".end", timeout=60000)
+        smooth_scroll(pg, 140)
         mark("At the ending, ask Zhihu Zhida for a second opinion on what to verify first.")
-        pg.wait_for_timeout(1800)
+        pg.wait_for_timeout(1600)
         if pg.locator(".zhida button").is_visible():
-            pg.locator(".zhida button").scroll_into_view_if_needed()
-            pg.wait_for_timeout(600)
             pg.click(".zhida button")
             pg.wait_for_function(f"['ok','err','limit'].includes({APP}.zdNow().state)", timeout=90000)
-            pg.wait_for_timeout(1200)
+            pg.wait_for_timeout(800)
             if pg.locator(".zhida-a").is_visible():
-                pg.locator(".zhida-a").scroll_into_view_if_needed()
-                pg.wait_for_timeout(3500)
+                smooth_scroll(pg, 230)
+                pg.wait_for_timeout(3600)
 
         # 6. Rewind to earlier dot, choose differently, then Compare
         smooth_scroll(pg, 0)
@@ -211,18 +210,29 @@ def main():
         smooth_scroll(pg, 450)
         pg.wait_for_timeout(2500)
 
-        # 8. Switch to 中文 + ready-made story with 21 real Zhihu evidence cards
+        # 8. Switch to 中文 + built-in probabilistic simulation + 21 verified Zhihu cards
         smooth_scroll(pg, 0)
         pg.goto(BASE + "#/")
         pg.wait_for_selector("#lang", timeout=30000)
-        mark("Full support for English, Chinese, and Vietnamese, with 21 verified Zhihu evidence cards.")
+        mark("Three built-in scenarios (98 nodes in EN, ZH, VI) run on a seeded probabilistic engine.")
         pg.select_option("#lang", "zh")
-        pg.wait_for_timeout(1800)
-        pg.goto(BASE + "#/voices/career")
-        pg.wait_for_selector(".zh-card, .vcard", timeout=30000)
+        pg.wait_for_timeout(1500)
+        pg.goto(BASE + "#/voices/masters")
+        pg.wait_for_selector(".vcard", timeout=30000)
+        pg.wait_for_timeout(1600)
+        smooth_scroll(pg, 420)
         pg.wait_for_timeout(2000)
-        smooth_scroll(pg, 460)
-        pg.wait_for_timeout(2800)
+        pg.goto(BASE + "#/roads/masters")
+        pg.wait_for_selector(".road .btn.primary", timeout=30000)
+        pg.locator(".road .btn.primary").first.click()
+        pg.wait_for_selector(".choice", timeout=30000)
+        pg.wait_for_timeout(1500)
+        pg.locator(".choice").first.click()
+        pg.wait_for_selector(".beat", timeout=30000)
+        mark("Same choice, different worlds: conditional outcome draws with transparent illustrative weights.")
+        if pg.locator(".model-box summary").count():
+            pg.locator(".model-box summary").click()
+        pg.wait_for_timeout(3200)
 
         end_t = time.time() - t0
         if cues:
