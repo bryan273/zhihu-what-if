@@ -69,7 +69,7 @@ def main():
     errs, leaks = [], []
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel="msedge", headless=True)
+        browser = p.chromium.launch(channel="msedge", headless=True, args=["--use-gl=angle", "--use-angle=swiftshader"])
         ctx = browser.new_context(
             viewport={"width": 1280, "height": 720},
             locale="en-US",
@@ -119,11 +119,15 @@ def main():
         pg.locator("#ownq").type(QUESTION, delay=35)
         pg.wait_for_timeout(800)
         pg.click("form.card .btn.primary.big")
-        pg.wait_for_function("document.querySelectorAll('.road:not(.ghost-road)').length >= 3", timeout=90000)
-        pg.wait_for_timeout(2000)
-        # Wait for real Zhihu sources to finish loading
-        pg.wait_for_function(f"['ok','empty','err','limit'].includes({APP}.src().state)", timeout=90000)
+        pg.wait_for_function("location.hash.includes('/voices/') || location.hash.includes('/setup/') || location.hash.includes('/roads/')", timeout=90000)
         cid = pg.evaluate(f"{APP}.route.id")
+        if "setup" in pg.url:
+            for _ in range(5):
+                if "setup" not in pg.url:
+                    break
+                pg.click(".setup-foot .btn.primary")
+                pg.wait_for_timeout(400)
+        pg.wait_for_function(f"['ok','empty','err','limit'].includes({APP}.src().state)", timeout=90000)
         pg.wait_for_timeout(1500)
 
         # 3. What people report: real Zhihu cards
@@ -131,13 +135,14 @@ def main():
         pg.wait_for_selector(".zh", timeout=30000)
         mark("Real Zhihu posts, summarized into the player's language, always with author and original link.")
         pg.wait_for_timeout(2200)
-        smooth_scroll(pg, 520)
-        pg.wait_for_timeout(2600)
+        smooth_scroll(pg, 480)
+        pg.wait_for_timeout(2200)
         smooth_scroll(pg, 0)
-        pg.wait_for_timeout(800)
+        pg.wait_for_timeout(600)
 
-        # 4. Choose a road and play through moments
+        # 4. Choose a road and play through 3D narrative world
         pg.goto(BASE + "#/roads/" + cid)
+        pg.wait_for_function("document.querySelectorAll('.road:not(.ghost-road)').length >= 3", timeout=90000)
         pg.wait_for_selector(".road .btn.primary", timeout=30000)
         mark("Pick a road. Every choice costs something, and the next moment adapts to what you chose.")
         pg.wait_for_timeout(1800)
@@ -197,20 +202,12 @@ def main():
         # Compare view
         pg.goto(BASE + "#/compare/" + cid)
         pg.wait_for_timeout(1500)
-        mark("Compare branches side by side to see trade-offs across your five indicators.")
+        mark("Compare branches side by side to see trade-offs across your indicators.")
         pg.wait_for_timeout(2500)
         smooth_scroll(pg, 360)
         pg.wait_for_timeout(2000)
 
-        # 7. My Plan
-        pg.goto(BASE + "#/plan/" + cid)
-        pg.wait_for_timeout(1500)
-        mark("Leave with a concrete 7-day, 30-day, and 90-day experiment plan.")
-        pg.wait_for_timeout(2000)
-        smooth_scroll(pg, 450)
-        pg.wait_for_timeout(2500)
-
-        # 8. Switch to 中文 + built-in probabilistic simulation + 21 verified Zhihu cards
+        # 7. Switch to 中文 + built-in 3D probabilistic simulation + 21 verified Zhihu cards
         smooth_scroll(pg, 0)
         pg.goto(BASE + "#/")
         pg.wait_for_selector("#lang", timeout=30000)

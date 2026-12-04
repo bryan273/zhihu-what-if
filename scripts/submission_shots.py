@@ -6,7 +6,7 @@ OUT = "C:/w/zhihu-what-if/docs/submission"
 APP = "document.querySelector('[x-data]')._x_dataStack[0]"
 
 with sync_playwright() as p:
-    b = p.chromium.launch(channel="msedge", headless=True)
+    b = p.chromium.launch(channel="msedge", headless=True, args=["--use-gl=angle", "--use-angle=swiftshader"])
     pg = b.new_context(viewport={"width": 1280, "height": 800}, locale="zh-CN").new_page()
     pg.on("dialog", lambda d: d.accept())
 
@@ -39,20 +39,17 @@ with sync_playwright() as p:
             pg.locator(".choice").first.click()
             pg.wait_for_selector(".beat", timeout=30000)
             if i == 0:
-                if pg.locator(".model-box summary").count():
-                    pg.locator(".model-box summary").click()
                 pg.wait_for_timeout(1200)
                 pg.screenshot(path=f"{OUT}/beat.png")
             pg.click(".nextbtn")
             pg.wait_for_function("document.querySelector('.choice') || document.querySelector('.end')", timeout=60000)
 
-    # 5. Ending + Zhihu Zhida + 4-Mode Replay Hub
+    # 5. Ending + Decision Conclusion + Zhihu Zhida + 4-Mode Replay Hub
     pg.wait_for_selector(".end", timeout=60000)
     pg.click(".zhida button")
     pg.wait_for_function(f"['ok','err','limit'].includes({APP}.zdNow().state)", timeout=90000)
     print("zhida", pg.evaluate(f"{APP}.zdNow().state"))
-    pg.evaluate("document.querySelector('.zhida')?.scrollIntoView({block:'center'})")
-    pg.wait_for_timeout(1000)
+    pg.wait_for_timeout(900)
     pg.screenshot(path=f"{OUT}/end.png")
     b.close()
-print("Saved 5 live v5 submission screenshots.")
+print("Saved 5 live v7 3D submission screenshots.")

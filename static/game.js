@@ -1,6 +1,6 @@
-/* WHAT IF? v5 Application Shell (Alpine.js + Hash Routes).
- * Engine: static/engine.js (seeded probabilistic v2). Art: static/art.js (non-human 2.5D isometric).
- * Viz: static/viz.js (generative trajectory cones). AI: whatif-ai Edge Function (live Zhihu + single-language custom runs). */
+/* WHAT IF? v7 Application Shell (Alpine.js + Hash Routes + Full-Screen Three.js 3D World).
+ * Engine: static/engine.js (seeded probabilistic v2). 3D World: static/world3d.js (Three.js + SVG fallback).
+ * AI: whatif-ai Edge Function (deep intake, multi-keyword Zhihu, 6-turn pushback, personalized conclusion). */
 const CASE_IDS = ["career", "startup", "masters"];
 const STORE = "wi5";
 const AI_URL = (window.WHATIF_AI || "https://wzdkroxbfrlqijbeiwpk.supabase.co/functions/v1/whatif-ai").replace(/\/$/, "");
@@ -33,18 +33,23 @@ async function aiCall(kind, body, timeout) {
   } finally { clearTimeout(t); }
 }
 
+let _worldHero = null;
+let _worldPlay = null;
+
 function app() {
   return {
     lang: "en", cases: {}, ready: false, loadErr: false, route: { name: "home", id: null, run: null }, menu: false,
     store: { profiles: {}, runs: {}, custom: {}, lang: null, quests: {} },
-    ai: { ok: false, zhihu: false, checked: false }, srcs: {}, hots: {}, zd: { key: "", state: "idle", text: "" },
+    ai: { ok: false, zhihu: false, checked: false, v7: false }, srcs: {}, hots: {}, zd: { key: "", state: "idle", text: "" },
     setup: { step: 0, draft: {} }, stress: false, starting: null, roadErr: null, pend: {},
-    beat: null, waitNext: false, hoverChoice: null, more: false, worldOpen: false,
+    beat: null, waitNext: false, hoverChoice: null, more: false, expPost: {},
+    concluding: false, has3d: false, walking: false,
     ask: { open: false, msgs: [], q: "", busy: false },
     own: { q: "", lang: "en", busy: false, step: 0, err: "", caseId: null, stop: null },
     cmpPick: [], copied: false,
 
     async init() {
+      this.has3d = !!(window.WhatIfWorld3D && window.WhatIfWorld3D.available());
       this.load();
       const nav = (navigator.language || "en").toLowerCase();
       this.lang = this.store.lang || (nav.startsWith("zh") ? "zh" : nav.startsWith("vi") ? "vi" : "en");
@@ -82,7 +87,7 @@ function app() {
       const all = Object.assign({}, this.store.custom);
       for (const [id, k] of Object.entries(all)) {
         if (!k.streaming) continue;
-        if (k.paths.length) k.streaming = false;
+        if (k.paths.length || (k.profile && k.profile.length)) k.streaming = false;
         else delete all[id];
       }
       this.store.custom = all; this.save();
@@ -104,11 +109,49 @@ function app() {
       try {
         const r = await fetch(AI_URL + "/health?" + REGION, { cache: "no-store" });
         const j = await r.json();
-        this.ai = { ok: !!j.llm, zhihu: !!j.zhihu, checked: true };
+        this.ai = { ok: !!j.llm, zhihu: !!j.zhihu, checked: true, v7: Number(j.v || 0) >= 7 };
       } catch (e) {
-        this.ai = { ok: false, zhihu: false, checked: true };
+        this.ai = { ok: false, zhihu: false, checked: true, v7: false };
       }
       this.zhihuFor(this.route.name);
+    },
+
+    // ---------- 3D World Lifecycle ----------
+    dispose3d() {
+      if (_worldHero) { _worldHero.dispose(); _worldHero = null; }
+      if (_worldPlay) { _worldPlay.dispose(); _worldPlay = null; }
+    },
+    mount3dFor(name) {
+      this.dispose3d();
+      if (!this.has3d || !window.WhatIfWorld3D) return;
+      this.$nextTick(() => {
+        setTimeout(() => {
+          if (this.route.name !== name) return;
+          if (name === "home") {
+            const el = document.getElementById("hero3d");
+            if (el) _worldHero = window.WhatIfWorld3D.mountHero(el);
+          } else if (name === "play" && this.hasRun) {
+            const el = document.getElementById("play3d");
+            if (el) {
+              const ev = this.ev(), path = this.pathOf(this.run);
+              const zone = (ev && ev.zone) || (path && path.zone) || "home_desk";
+              const action = (ev && ev.action) || "look_horizon";
+              const mood = (ev && ev.mood) || (path && path.mood) || "day";
+              _worldPlay = window.WhatIfWorld3D.mountPlay(el, zone, action, mood);
+            }
+          }
+        }, 40);
+      });
+    },
+    heroLook(idx) { if (_worldHero) _worldHero.lookAtPath(idx); },
+    onHoverChoice(c, idx) {
+      this.hoverChoice = c;
+      if (!_worldPlay) return;
+      if (!c) { _worldPlay.preview("", 1); return; }
+      const ds = Object.values(c.deltas || {}).filter(Boolean);
+      const pos = ds.filter((v) => v > 0).length, neg = ds.filter((v) => v < 0).length;
+      const react = pos && !neg ? "up" : neg && !pos ? "down" : ds.length ? "mix" : "";
+      _worldPlay.preview(react, idx);
     },
 
     // ---------- Routing ----------
@@ -117,7 +160,7 @@ function app() {
       const name = parts[0] || "home";
       this.route = { name, id: parts[1] || null, run: parts[2] || null };
       this.menu = false; this.ask.open = false; this.beat = null; this.waitNext = false;
-      this.hoverChoice = null; this.more = false; this.worldOpen = false;
+      this.hoverChoice = null; this.more = false; this.expPost = {};
       if (name === "setup" && this.hasCase) this.startSetup();
       if (name === "own" && !this.own.q.trim() && !this.own.busy) this.own.lang = this.lang;
       this.zhihuFor(name);
@@ -127,7 +170,9 @@ function app() {
       if (name === "play" && this.hasRun) {
         this.ask.msgs = [];
         this.prefetchCustom();
+        if (this.run.status === "ended" && this.kase.custom && !this.run.conclusion) this.loadConclusion();
       }
+      this.mount3dFor(name);
       window.scrollTo(0, 0);
       this.$nextTick && this.$nextTick(() => { const m = document.getElementById("main"); if (m) m.focus({ preventScroll: true }); });
     },
@@ -140,14 +185,23 @@ function app() {
     runsOf(cid) { return Object.values(this.store.runs).filter((r) => r.caseId === cid).sort((a, b) => a.createdAt - b.createdAt); },
     allRuns() { return Object.values(this.store.runs).filter((r) => this.caseById(r.caseId)).sort((a, b) => b.updatedAt - a.updatedAt); },
     latestActive() { return this.allRuns().find((r) => r.status === "active"); },
+    customCases() {
+      return Object.values(this.store.custom || {}).filter((k) => k && k.id).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    },
+    delCustom(id) {
+      delete this.store.custom[id];
+      for (const [rid, r] of Object.entries(this.store.runs)) if (r.caseId === id) delete this.store.runs[rid];
+      this.store.custom = Object.assign({}, this.store.custom);
+      this.save();
+    },
 
-    // ---------- Scenes & Generative Visualizations ----------
+    // ---------- Scenes & Visualizations ----------
     heroViz() { return VIZ ? VIZ.heroCanvas() : ""; },
     trajectorySvg() { return VIZ && this.hasRun ? VIZ.trajectoryMap(this.kase, this.run, this.runsOf(this.kase.id)) : ""; },
     cmpSpark(indId) {
       if (!VIZ) return "";
       const rs = this.cmpRuns();
-      const colors = ["#1E5EFF", "#0E8A64", "#D4822A"];
+      const colors = ["#2563EB", "#10B981", "#D97706"];
       return VIZ.sparkline(rs.map((r) => E.series(this.kase, r)[indId] || []), colors);
     },
     prof(cid) { return this.store.profiles[cid] || {}; },
@@ -174,12 +228,10 @@ function app() {
     stage() {
       const k = this.kase, r = this.run;
       const extra = {};
-      if (this.beat && this.beat.outcomeBand) {
-        extra.react = this.beat.outcomeBand;
-      } else if (this.hoverChoice) {
+      if (this.beat && this.beat.outcomeBand) extra.react = this.beat.outcomeBand;
+      else if (this.hoverChoice) {
         const ds = Object.values(this.hoverChoice.deltas || {}).filter(Boolean);
-        const pos = ds.filter((v) => v > 0).length;
-        const neg = ds.filter((v) => v < 0).length;
+        const pos = ds.filter((v) => v > 0).length, neg = ds.filter((v) => v < 0).length;
         extra.react = pos && !neg ? "up" : neg && !pos ? "down" : ds.length ? "mix" : "";
       }
       if (r.status === "active") return this.sceneFor(k, "event", r.eventId, extra);
@@ -187,7 +239,7 @@ function app() {
       return this.sceneFor(k, "ending", r.endingId, extra);
     },
     hoverPreview(indId) {
-      if (this.beat || !this.hoverChoice) return 0;
+      if (this.beat || !this.hoverChoice || this.run.status !== "active") return 0;
       return Number((this.hoverChoice.deltas || {})[indId] || 0);
     },
     shortNarrative(text) {
@@ -195,22 +247,18 @@ function app() {
       const s = String(text).trim();
       const parts = s.match(/[^.!?。！？]+[.!?。！？]+/g);
       if (parts && parts.length > 2) return parts.slice(0, 2).join(" ").trim();
-      if (parts && parts.length === 2 && s.length > 170) return parts[0].trim();
-      if (s.length > 170) return s.slice(0, 168).trim() + "...";
+      if (parts && parts.length === 2 && s.length > 180) return parts[0].trim();
+      if (s.length > 180) return s.slice(0, 178).trim() + "...";
       return s;
     },
     hasLongNarrative(text) {
       if (!text) return false;
       return this.shortNarrative(text).length + 12 < String(text).trim().length;
     },
-    stageCaption() {
-      const ev = this.ev();
-      return ev && ev.scene && ev.scene.caption ? this.f(ev.scene.caption) : "";
-    },
     icon(ind, size) { const kind = ART.kindOf(ind); return `<span class="si" style="color:${ART.COLOR[kind] || "#2563EB"}">${ART.icon(kind, size)}</span>`; },
     wiIcon() { return ART.wiIcon(); },
 
-    // ---------- Setup (Snappy 1-Question-Per-Screen Flow) ----------
+    // ---------- Setup (Snappy 1-Question-Per-Screen) ----------
     startSetup() {
       const k = this.kase; const saved = this.prof(k.id);
       const d = {};
@@ -235,7 +283,7 @@ function app() {
     },
     setupBack() {
       if (this.setup.step > 0) this.setup.step -= 1;
-      else this.go("#/");
+      else this.go(this.kase.custom ? "#/own" : "#/");
     },
     toggleMulti(f, v) {
       const a = Array.isArray(this.setup.draft[f.id]) ? this.setup.draft[f.id] : (this.setup.draft[f.id] = []);
@@ -245,18 +293,25 @@ function app() {
     },
     countries() { return COUNTRIES[this.lang] || COUNTRIES.en; },
     finishSetup() {
-      this.store.profiles[this.kase.id] = JSON.parse(JSON.stringify(this.setup.draft));
+      const k = this.kase;
+      this.store.profiles[k.id] = JSON.parse(JSON.stringify(this.setup.draft));
       this.save();
-      this.go("#/voices/" + this.kase.id);
+      if (k.custom && !k.paths.length && !k.streaming) this.streamCustomRoads(k.id);
+      this.go("#/voices/" + k.id);
     },
-    beginCase(id) { const k = this.caseById(id); if (!k) return; if (k.custom) this.go("#/voices/" + id); else this.go("#/setup/" + id); },
+    beginCase(id) {
+      const k = this.caseById(id); if (!k) return;
+      if (k.custom && k.paths && k.paths.length) this.go("#/roads/" + id);
+      else if (k.profile && k.profile.length) this.go("#/setup/" + id);
+      else this.go("#/voices/" + id);
+    },
 
-    // ---------- Zhihu APIs ----------
-    voiceTypeColor(t) { return { opportunity: "#1E5EFF", challenge: "#D4822A", risk: "#C73A40", contradiction: "#6366F1", experience: "#0E8A64", open_question: "#64748B" }[t] || "#64748B"; },
+    // ---------- Zhihu APIs + Action-Relevant Matching ----------
+    voiceTypeColor(t) { return { opportunity: "#2563EB", challenge: "#D97706", risk: "#EF4444", contradiction: "#6366F1", experience: "#10B981", open_question: "#64748B" }[t] || "#64748B"; },
     zhihuFor(name) {
       if (!this.ai.zhihu) return;
       if (name === "home") this.loadHot();
-      if (["voices", "roads", "play"].includes(name) && this.hasCase) this.loadSources(this.route.id);
+      if (["setup", "voices", "roads", "play"].includes(name) && this.hasCase) this.loadSources(this.route.id);
     },
     srcKey(cid) {
       const k = this.caseById(cid);
@@ -274,23 +329,57 @@ function app() {
       if (cur && (cur.state === "loading" || cur.state === "ok" || !retry)) return;
       this.putSrc(key, { state: "loading", items: [] });
       try {
-        const d = await zhCall("sources", { lang: k.custom ? k.lang : this.lang, question: k.question || k.title, queries: k.custom ? [] : (k.queries || []).slice(0, 2) });
-        const items = (d.items || []).filter((x) => /^https:\/\//.test(x.url)).slice(0, 6);
+        const d = await zhCall("sources", { lang: k.custom ? k.lang : this.lang, question: k.question || k.title, queries: k.custom ? [] : (k.queries || []).slice(0, 4) });
+        const items = (d.items || []).filter((x) => /^https:\/\//.test(x.url)).slice(0, 8);
         this.putSrc(key, { state: items.length ? "ok" : "empty", items, at: d.at });
         if (k.custom && items.length) this.putCase(cid, (c) => { c.zh = { items, at: d.at }; });
       } catch (e) { this.putSrc(key, { state: e.limit ? "limit" : "err", items: [] }); }
     },
     srcNotes(k) {
       const s = k.custom && k.zh ? k.zh.items : (this.srcs[this.srcKey(k.id)] || {}).items || [];
-      return (s.length ? s : this.cardPosts(k)).filter((x) => x.claim).slice(0, 4).map((x) => x.claim).join(" | ").slice(0, 800);
+      return (s.length ? s : this.cardPosts(k)).filter((x) => x.claim).slice(0, 5).map((x) => x.claim).join(" | ").slice(0, 900);
     },
-    cardPosts(k) { return (k.evidence || []).filter((e) => e.source_url).map((e) => ({ url: e.source_url, title: e.source_title, claim: e.claim, author: e.author_name })); },
+    cardPosts(k) {
+      return (k.evidence || []).filter((e) => e.source_url).map((e) => ({
+        id: e.id, url: e.source_url, title: e.source_title, claim: e.claim,
+        detail: e.detail || e.claim, author: e.author_name, tags: e.tags || [],
+      }));
+    },
     showAngles() { return !this.kase.custom || ["off", "empty", "err", "limit"].includes(this.src().state); },
-    postNow() {
-      let s = this.src().items.filter((x) => x.claim);
-      if (!s.length) s = this.cardPosts(this.kase);
-      return s.length ? s[this.run.history.length % s.length] : null;
+    /** Rank & return 2-3 genuinely relevant Zhihu posts for the current event + chosen action (never modulo!) */
+    relevantPosts(ev, choice) {
+      const live = (this.src().items || []).filter((x) => x.claim);
+      const cards = this.cardPosts(this.kase);
+      const pool = [];
+      const seen = new Set();
+      for (const x of [...live, ...cards]) {
+        const u = x.url || x.id;
+        if (!u || seen.has(u)) continue;
+        seen.add(u); pool.push(x);
+      }
+      if (!pool.length) return [];
+      const evIds = new Set(((ev && ev.why && ev.why.evidence) || []));
+      const kwSet = new Set([
+        ...((choice && choice.zhTags) || []),
+        ...((ev && ev.tags) || []),
+        ...String((choice && choice.label) || "").toLowerCase().split(/\W+/),
+        ...String((ev && ev.title) || "").toLowerCase().split(/\W+/),
+      ].filter((w) => w && w.length >= 3));
+
+      const scored = pool.map((p, idx) => {
+        let score = 0;
+        if (p.id && evIds.has(p.id)) score += 10;
+        const pTags = (p.tags || []).map((t) => String(t).toLowerCase());
+        const blob = (p.claim + " " + (p.detail || "") + " " + (p.title || "")).toLowerCase();
+        for (const kw of kwSet) {
+          if (pTags.includes(kw)) score += 5;
+          else if (blob.includes(kw)) score += 2;
+        }
+        return { p, score, idx };
+      }).sort((a, b) => b.score - a.score || a.idx - b.idx);
+      return scored.slice(0, 3).map((x) => x.p);
     },
+    togglePost(key) { this.expPost = Object.assign({}, this.expPost, { [key]: !this.expPost[key] }); },
     async loadHot() {
       const L = this.lang; if (this.hots[L]) return;
       this.hots = Object.assign({}, this.hots, { [L]: { items: [] } });
@@ -335,23 +424,12 @@ function app() {
       const ev = this.ev();
       if (ev && this.kase.custom) for (const c of ev.choices || []) if (c.next !== "@end") this.genMoment(this.kase.id, c.next).catch(() => {});
     },
-    dots(c) {
-      const k = this.kase;
-      return Object.entries(c.deltas || {}).filter(([, v]) => v).map(([id, v]) => ({ ind: k.indicators.find((i) => i.id === id), big: Math.abs(v) >= 8 })).filter((x) => x.ind);
-    },
-    statusEntries() {
-      const sm = this.run.statusMap || {};
-      return Object.entries(sm).filter(([, v]) => v && v !== "none" && v !== "unassessed").map(([k, v]) => {
-        const key = "sv_" + String(v);
-        const tr = this.t(key);
-        return { k, label: this.t("st_" + k), v: tr !== key ? tr : String(v).replace(/_/g, " ") };
-      });
-    },
     async choose(cid) {
       if (this.beat || this.waitNext) return;
-      this.hoverChoice = null; this.more = false; this.worldOpen = false;
       const k = this.kase, run = this.run, ev = this.ev(); if (!ev) return;
       const c = this.choices().find((x) => x.id === cid); if (!c) return;
+      this.hoverChoice = null; this.more = false; this.expPost = {};
+
       const defer = k.custom && c.next !== "@end";
       if (defer) this.genMoment(k.id, c.next).catch(() => {});
       let deltas, h = null;
@@ -363,23 +441,37 @@ function app() {
         h = next.history[next.history.length - 1];
         deltas = Object.entries(h.deltas).filter(([, v]) => v).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).map(([id, v]) => ({ ind: k.indicators.find((i) => i.id === id), v })).filter((x) => x.ind);
       }
+
+      // Move 3D Protagonist to the next 3D zone & show brief cinematic walk cutscene!
+      const nextEv = !defer && this.run.eventId ? k.events[this.run.eventId] : null;
+      const targetZone = c.zone || (nextEv && nextEv.zone) || (ev && ev.zone) || "transit_bridge";
+      const targetAct = c.action || (nextEv && nextEv.action) || "look_horizon";
+      const targetMood = c.mood || (nextEv && nextEv.mood) || "day";
+      if (_worldPlay) {
+        _worldPlay.walkTo(targetZone, targetAct, targetMood);
+        _worldPlay.preview((h && h.outcomeBand) || c.band || "moderate", 1);
+        this.walking = true;
+        setTimeout(() => { this.walking = false; }, 650);
+      }
+
       const why = ((ev.why || {}).text || "");
       this.beat = {
         cid: defer ? cid : null,
         wait: false,
         label: this.f(c.label),
         tradeoff: this.f(c.tradeoff),
-        outcomeTitle: h ? h.outcomeTitle : null,
-        outcomeText: h ? h.outcomeText : "",
-        outcomeBand: h ? h.outcomeBand : null,
+        outcomeTitle: (h && h.outcomeTitle) || c.outcomeTitle || null,
+        outcomeText: (h && h.outcomeText) || c.outcomeText || "",
+        outcomeBand: (h && h.outcomeBand) || c.band || "moderate",
         snapshot: h ? h.probabilitySnapshot : null,
+        zhPosts: this.relevantPosts(ev, c),
         deltas,
         wi: "",
         wiAi: false,
-        wiBusy: this.ai.ok && k.custom,
+        wiBusy: this.ai.ok && k.custom && !c.outcomeText,
         fallback: why,
       };
-      if (this.ai.ok && k.custom) {
+      if (this.beat.wiBusy) {
         const myBeat = this.beat;
         aiCall("react", { lang: k.lang || this.lang, case: k.title, event: this.f(ev.title), text: this.f(ev.narrative), choice: this.f(c.label), tradeoff: this.f(c.tradeoff), effects: deltas.map((d) => `${d.ind.label} ${d.v > 0 ? "+" : ""}${d.v}`).join(", "), profile: this.profileText(k) }, 15000)
           .then((d) => { if (this.beat === myBeat) { myBeat.wi = String(d.text || "").slice(0, 300); myBeat.wiAi = !!myBeat.wi; myBeat.wiBusy = false; } })
@@ -402,7 +494,40 @@ function app() {
       }
       this.beat = null;
       this.hoverChoice = null; this.more = false;
-      this.prefetchCustom();
+      if (this.run.status === "ended") {
+        if (_worldPlay) _worldPlay.walkTo("horizon_overlook", "look_horizon", "dawn");
+        if (this.kase.custom && this.ai.v7 && !this.run.conclusion) this.loadConclusion();
+      } else {
+        this.prefetchCustom();
+      }
+    },
+    async loadConclusion() {
+      if (this.concluding || !this.hasRun || !this.ai.ok) return;
+      const k = this.kase, r = this.run;
+      this.concluding = true;
+      try {
+        const meters = (k.indicators || []).map((i) => `${i.label}: ${r.vars[i.id]}`).join(", ");
+        const hist = (r.history || []).map((h) => `${this.eventTitle(r, h.eventId)}: ${this.f(h.label)} -> ${h.outcomeTitle || ""}`).join(" | ");
+        const d = await aiCall("conclude", {
+          lang: k.lang || this.lang,
+          question: k.question || k.title,
+          road: (this.pathOf(r) || {}).title || r.pathId,
+          profile: this.profileText(k),
+          meters,
+          history: hist,
+          notes: this.srcNotes(k),
+        }, 45000);
+        if (this.store.runs[r.id]) {
+          this.store.runs[r.id].conclusion = d;
+          this.save();
+        }
+      } catch (e) { /* fallback to built-in ending */ }
+      this.concluding = false;
+    },
+    activeConclusion() {
+      if (this.run.conclusion) return this.run.conclusion;
+      const e = this.ending();
+      return (e && e.conclusion) || null;
     },
     replay(mode) {
       if (!this.hasRun) return;
@@ -425,10 +550,10 @@ function app() {
         const lab = (x) => ((f.options || []).find((o) => o[0] === x) || [x, x])[1];
         out.push(`${f.label}: ${Array.isArray(v) ? v.map(lab).join(", ") : f.options ? lab(v) : v}`);
       }
-      return out.join("; ").slice(0, 280);
+      return out.join("; ").slice(0, 420);
     },
     journey() {
-      const r = this.run, k = this.kase; if (!this.hasRun) return [];
+      const r = this.run; if (!this.hasRun) return [];
       const done = r.history.map((h, i) => ({ i, title: this.eventTitle(r, h.eventId, h.variantId), label: this.f(h.label), state: "done", stress: !!h.shock || !!h.stress }));
       if (r.status === "active") {
         const ev = this.ev();
@@ -484,7 +609,7 @@ function app() {
             lang: L,
             question: q,
             scene: ev ? `${this.f(ev.title)}. ${this.f(ev.narrative)} ${this.f((ev.why || {}).text)}` : "",
-            notes: [...this.notes(ev).map((x) => `${x.source_url ? "[summary of a real Zhihu post] " : ""}${x.claim} (${x.limitations || ""})`), ...this.src().items.filter((x) => x.claim).slice(0, 3).map((x) => `[summary of a real Zhihu post] ${x.claim}`)].join(" | "),
+            notes: [...this.notes(ev).map((x) => `${x.source_url ? "[summary of a real Zhihu post] " : ""}${x.claim} (${x.limitations || ""})`), ...this.src().items.filter((x) => x.claim).slice(0, 4).map((x) => `[summary of a real Zhihu post] ${x.claim}`)].join(" | "),
             history: this.run.history.map((h) => this.f(h.label)).join(" > "),
           }, 20000);
           this.ask.msgs.push({ text: d.answer, ai: true });
@@ -494,7 +619,7 @@ function app() {
       this.ask.msgs.push({ text: this.localAnswer(n === undefined ? 9 : n) });
     },
 
-    // ---------- Custom Scenario (Single-Language Lock) ----------
+    // ---------- Custom Scenario (Deep Intake + 6 Turns + Single-Language Lock) ----------
     customInds(L) {
       const dict = window.WI4[L] || window.WI4.en;
       return [["progress", "rise"], ["money", "coin"], ["readiness", "check"], ["wellbeing", "heart"], ["options", "door"]].map(([id, icon]) => ({ id, icon, label: dict["ind_" + id] || id, hint: "", start: 50 }));
@@ -510,63 +635,85 @@ function app() {
       for (let i = 1; i < n; i++) {
         const anc = k0.events[parts.slice(0, i).join(".")]; if (!anc) continue;
         const ch = anc.choices.find((c) => c.id === parts[i]);
-        story.push(`${anc.title}: ${anc.narrative} -> chose "${ch ? ch.label : "?"}" (${ch ? ch.tradeoff : ""})`);
+        story.push(`${anc.title}: ${anc.narrative} -> chose "${ch ? ch.label : "?"}" (${ch && ch.outcomeTitle ? ch.outcomeTitle : (ch ? ch.tradeoff : "")})`);
       }
-      const last = n >= 4;
+      const last = n >= (this.ai.v7 ? 6 : 4);
       const L = k0.lang || "en";
+      const inds = k0.indicators && k0.indicators.length ? k0.indicators : this.customInds(L);
+      const indDesc = inds.map((x) => `${x.id} (${x.label})`).join(", ");
       const job = async () => {
         let d = null;
         for (let tries = 0; tries < 2 && !d; tries++) {
-          try { d = await aiCall("moment", { lang: L, n, question: k0.question, title: path.title, summary: path.summary, story: story.join(" | "), notes: this.srcNotes(this.caseById(cid) || k0) }, 40000); } catch (e) { if (tries) throw e; }
+          try {
+            d = await aiCall("moment", {
+              lang: L, n, question: k0.question, title: path.title, summary: path.summary,
+              indicators: indDesc, profile: this.profileText(k0), story: story.join(" | "),
+              notes: this.srcNotes(this.caseById(cid) || k0),
+            }, 45000);
+          } catch (e) { if (tries) throw e; }
           if (d && (!Array.isArray(d.choices) || d.choices.length < 2)) d = null;
         }
-        const ids = this.customInds(L).map((x) => x.id);
-        const choices = d.choices.slice(0, 4).map((c, j) => {
-          const dd = {}; for (const [kk, v] of Object.entries(c.d || {})) if (ids.includes(kk)) dd[kk] = Math.max(-10, Math.min(10, Math.round(Number(v) || 0)));
-          return { id: "c" + (j + 1), label: String(c.label || "").slice(0, 70), tradeoff: String(c.tradeoff || "").slice(0, 130) || "...", deltas: dd, next: last ? "@end" : eid + ".c" + (j + 1) };
+        const ids = inds.map((x) => x.id);
+        const choices = d.choices.slice(0, 3).map((c, j) => {
+          const dd = {}; for (const [kk, v] of Object.entries(c.d || {})) if (ids.includes(kk)) dd[kk] = Math.max(-12, Math.min(12, Math.round(Number(v) || 0)));
+          return {
+            id: "c" + (j + 1),
+            label: String(c.label || "").slice(0, 80),
+            tradeoff: String(c.tradeoff || "").slice(0, 140) || "...",
+            deltas: dd,
+            zone: c.zone || d.zone || "transit_bridge",
+            action: c.action || d.action || "look_horizon",
+            mood: c.mood || d.mood || "day",
+            outcomeTitle: String(c.outcomeTitle || "").slice(0, 90),
+            outcomeText: String(c.outcomeText || "").slice(0, 320),
+            band: ["high", "moderate", "low"].includes(c.band) ? c.band : "moderate",
+            zhTags: Array.isArray(c.zhTags) ? c.zhTags.slice(0, 4) : [],
+            next: last ? "@end" : eid + ".c" + (j + 1),
+          };
         }).filter((c) => c.label);
-        const ev = { id: eid, chapter: String(d.chapter || "").slice(0, 30), title: String(d.title || "").slice(0, 60), narrative: String(d.text || "").slice(0, 420), prompt: String(d.prompt || "").slice(0, 90), anim: [ART.NAMES.includes(d.anim) ? d.anim : "viaduct", {}], choices, why: { text: "", evidence: [] }, tags: [] };
+        const ev = {
+          id: eid, chapter: String(d.chapter || "").slice(0, 30), title: String(d.title || "").slice(0, 70),
+          narrative: String(d.text || "").slice(0, 480), prompt: String(d.prompt || "").slice(0, 100),
+          zone: d.zone || "transit_bridge", action: d.action || "look_horizon", mood: d.mood || "day",
+          anim: ["viaduct", { time: d.mood || "day" }], choices, why: { text: "", evidence: [] }, tags: [],
+        };
         const mid = last ? (d.endings || []).find((x) => x.kind === "mid" && x.title) : null;
-        const ends = last ? (d.endings || []).filter((x) => x.kind !== "mid" && ids.includes(x.ind)).slice(0, 2).map((x) => ({ id: eid + "_" + (x.kind === "high" ? "h" : "l"), title: String(x.title || "").slice(0, 70), summary: String(x.summary || "").slice(0, 240), uncertain: [], if: x.kind === "high" ? { path: P, visited: eid, min: { [x.ind]: 55 } } : { path: P, visited: eid, max: { [x.ind]: 45 } }, anim: [x.kind === "high" ? "horizon" : "viaduct", { time: x.kind === "high" ? "dawn" : "overcast" }] })) : [];
+        const ends = last ? (d.endings || []).filter((x) => x.kind !== "mid" && ids.includes(x.ind)).slice(0, 2).map((x) => ({ id: eid + "_" + (x.kind === "high" ? "h" : "l"), title: String(x.title || "").slice(0, 70), summary: String(x.summary || "").slice(0, 240), uncertain: [], if: x.kind === "high" ? { path: P, visited: eid, min: { [x.ind]: 55 } } : { path: P, visited: eid, max: { [x.ind]: 45 } }, anim: ["horizon", { time: "dawn" }] })) : [];
         if (mid) ends.push({ id: eid + "_m", title: String(mid.title).slice(0, 70), summary: String(mid.summary || "").slice(0, 240), uncertain: [], if: { path: P, visited: eid }, anim: ["viaduct", {}] });
         this.putCase(cid, (cur) => { cur.events = Object.assign({}, cur.events, { [eid]: ev }); if (ends.length) cur.endings = [...ends, ...cur.endings]; });
       };
       const pr = job().finally(() => { delete this.pend[key]; });
       this.pend[key] = pr; return pr;
     },
-    async buildOwn() {
-      const q = this.own.q.trim(); if (q.length < 8 || this.own.busy) return;
-      const L = this.own.lang || this.lang;
-      const dict = window.WI4[L] || window.WI4.en;
-      this.own = { q, lang: L, busy: true, step: 1, err: "", caseId: null, stop: null };
-      const id = "u" + Date.now().toString(36);
-      const k = {
-        id, custom: true, lang: L, title: q.slice(0, 90), question: q, category: dict.own_h, minutes: 4, blurb: q, profile: [], indicators: this.customInds(L), stress: [], queries: [],
-        anim: ["viaduct", {}], paths: [], events: {}, evidence: [], streaming: true,
-        endings: [{ id: "mixed", title: dict.mixed_t, summary: dict.mixed_s, uncertain: [], anim: ["horizon", { time: "night" }] }],
-      };
-      this.store.custom = Object.assign({}, this.store.custom, { [id]: k }); this.save(); this.own.caseId = id;
-      aiCall("voices", { lang: L, question: q }, 45000).then((v) => this.putCase(id, (cur) => {
-        cur.evidence = (v.voices || []).slice(0, 6).map((x, i) => ({ id: "v" + i, provenance: "ai_generated", insight_type: ["opportunity", "challenge", "risk", "contradiction", "experience", "open_question"].includes(x.type) ? x.type : "experience", claim: String(x.claim || "").slice(0, 160), context: String(x.context || "").slice(0, 100), limitations: String(x.limit || "").slice(0, 140), confidence_label: "hypothesis" }));
-      })).catch(() => {});
-      this.loadSources(id);
-      let went = false, buf = "", n = 0, stop = null, limited = false;
+    async streamCustomRoads(id) {
+      const k0 = this.caseById(id); if (!k0) return;
+      const L = k0.lang || "en";
+      this.putCase(id, (cur) => { cur.streaming = true; });
+      let buf = "", n = 0, stop = null;
       const take = (line) => {
         let o; try { o = JSON.parse(line.trim().replace(/^```(json)?|```$/g, "")); } catch (e) { return; }
         if (o.t === "stop" && !n) stop = { reason: ["crisis", "harm", "medical", "unclear"].includes(o.reason) ? o.reason : "unclear", try: String(o.try || "").slice(0, 120) };
         if (stop) return;
-        if (o.t === "meta") { this.putCase(id, (cur) => { cur.title = String(o.title || q).slice(0, 90); cur.category = String(o.category || "").slice(0, 20) || cur.category; }); this.own.step = 2; }
+        if (o.t === "meta") this.putCase(id, (cur) => { cur.title = String(o.title || cur.title).slice(0, 100); cur.category = String(o.category || cur.category).slice(0, 24); });
         if (o.t === "road" && n < 3) {
           const P = "ABC"[n++];
-          this.putCase(id, (cur) => { cur.paths = [...cur.paths, { id: P, title: String(o.title || "").slice(0, 60), summary: String(o.summary || "").slice(0, 150), best: [o.best].filter(Boolean), costs: [o.cost].filter(Boolean), assumptions: [o.assume].filter(Boolean), start_event: P + "1", anim: [ART.NAMES.includes(o.anim) ? o.anim : "viaduct", {}], start: {} }]; });
+          this.putCase(id, (cur) => {
+            cur.paths = [...cur.paths, {
+              id: P, title: String(o.title || "").slice(0, 70), summary: String(o.summary || "").slice(0, 180),
+              best: [o.best].filter(Boolean), costs: [o.cost].filter(Boolean), assumptions: [o.assume].filter(Boolean),
+              prologue: String(o.prologue || "").slice(0, 360),
+              zone: o.zone || "transit_bridge", mood: o.mood || "day",
+              start_event: P + "1", anim: ["viaduct", { time: o.mood || "day" }], start: {},
+            }];
+          });
           this.genMoment(id, P + "1").catch(() => {});
-          this.own.step = 3;
-          if (!went) { went = true; this.go("#/roads/" + id); }
         }
       };
       try {
-        const r = await fetch(`${AI_URL}/roads?${REGION}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang: L, question: q }) });
-        if (r.status === 429) limited = true;
+        const r = await fetch(`${AI_URL}/roads?${REGION}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ lang: L, question: k0.question, profile: this.profileText(k0), notes: this.srcNotes(k0) }),
+        });
         if (!r.ok || !r.body) throw new Error("http " + r.status);
         const rd = r.body.getReader(), dec = new TextDecoder();
         for (;;) {
@@ -575,87 +722,100 @@ function app() {
           const lines = buf.split("\n"); buf = lines.pop(); lines.forEach(take);
         }
         if (buf.trim()) take(buf);
-      } catch (e) { /* handled below */ }
+      } catch (e) { /* handled */ }
       this.putCase(id, (cur) => { cur.streaming = false; });
+      return { n, stop };
+    },
+    async buildOwn() {
+      const q = this.own.q.trim(); if (q.length < 6 || this.own.busy) return;
+      const L = this.own.lang || this.lang;
+      const dict = window.WI4[L] || window.WI4.en;
+      this.own = { q, lang: L, busy: true, step: 1, err: "", caseId: null, stop: null };
+      const id = "u" + Date.now().toString(36);
+      const k = {
+        id, custom: true, lang: L, createdAt: Date.now(), title: q.slice(0, 90), question: q,
+        category: dict.own_h, minutes: 6, blurb: q, profile: [], indicators: this.customInds(L),
+        pros: [], cons: [], contextNote: "", stress: [], queries: [],
+        anim: ["viaduct", {}], paths: [], events: {}, evidence: [], streaming: false,
+        endings: [{ id: "mixed", title: dict.mixed_t, summary: dict.mixed_s, uncertain: [], anim: ["horizon", { time: "dawn" }] }],
+      };
+      this.store.custom = Object.assign({}, this.store.custom, { [id]: k }); this.save(); this.own.caseId = id;
+
+      // Kick off multi-keyword Zhihu search & voices in parallel
+      this.loadSources(id);
+      aiCall("voices", { lang: L, question: q }, 45000).then((v) => this.putCase(id, (cur) => {
+        cur.evidence = (v.voices || []).slice(0, 6).map((x, i) => ({
+          id: "v" + i, provenance: "ai_generated",
+          insight_type: ["opportunity", "challenge", "risk", "contradiction", "experience", "open_question"].includes(x.type) ? x.type : "experience",
+          claim: String(x.claim || "").slice(0, 180), detail: String(x.detail || x.claim || "").slice(0, 420),
+          context: String(x.context || "").slice(0, 100), limitations: String(x.limit || "").slice(0, 140),
+          tags: Array.isArray(x.tags) ? x.tags : [], confidence_label: "hypothesis",
+        }));
+      })).catch(() => {});
+
+      if (this.ai.v7) {
+      try {
+        const intake = await aiCall("intake", { lang: L, question: q }, 45000);
+        if (intake && intake.stop) {
+          delete this.store.custom[id]; this.save();
+          this.own.busy = false;
+          this.own.stop = { reason: ["crisis", "harm", "medical", "unclear"].includes(intake.stop.reason) ? intake.stop.reason : "unclear", try: String(intake.stop.try || "").slice(0, 120) };
+          if (this.own.stop.reason === "crisis") this.own.q = "";
+          return;
+        }
+        if (intake && Array.isArray(intake.profile) && intake.profile.length) {
+          const inds = Array.isArray(intake.indicators) && intake.indicators.length >= 4
+            ? intake.indicators.slice(0, 5).map((x) => ({ id: String(x.id || "m" + Math.random()).replace(/[^a-z0-9_]/gi, "_").slice(0, 20), label: String(x.label || "").slice(0, 28), icon: x.icon || "rise", hint: String(x.hint || ""), start: 50 }))
+            : this.customInds(L);
+          const prof = intake.profile.slice(0, 4).map((f, i) => ({
+            id: String(f.id || "q" + i).replace(/[^a-z0-9_]/gi, "_"),
+            label: String(f.label || ""), why: String(f.why || ""),
+            type: "select",
+            options: Array.isArray(f.options) ? f.options.slice(0, 4).map((o, j) => Array.isArray(o) ? [String(o[0] || "o" + j), String(o[1] || o[0] || "")] : ["o" + j, String(o)]) : [],
+            default: f.default || (Array.isArray(f.options) && f.options[0] ? f.options[0][0] : "o0"),
+          })).filter((f) => f.label && f.options.length >= 2);
+
+          this.putCase(id, (cur) => {
+            cur.title = String(intake.reframedTitle || q).slice(0, 100);
+            cur.category = String(intake.category || cur.category).slice(0, 24);
+            cur.contextNote = String(intake.contextNote || "").slice(0, 200);
+            cur.pros = Array.isArray(intake.pros) ? intake.pros.slice(0, 2) : [];
+            cur.cons = Array.isArray(intake.cons) ? intake.cons.slice(0, 2) : [];
+            cur.indicators = inds;
+            cur.profile = prof;
+          });
+          this.own.busy = false;
+          this.go("#/setup/" + id);
+          return;
+        }
+      } catch (e) { /* fallback directly to roads below */ }
+      }
+
+      // Fallback if /intake unavailable (e.g. older backend): stream roads directly
+      const res = await this.streamCustomRoads(id);
       this.own.busy = false;
-      if (stop) { delete this.store.custom[id]; this.own.stop = stop; if (stop.reason === "crisis") this.own.q = ""; this.save(); return; }
-      if (n === 0) { delete this.store.custom[id]; this.save(); this.own.err = this.t(limited ? "busy_err" : "gen_err"); if (went) this.go("#/own"); }
+      if (res && res.stop) { delete this.store.custom[id]; this.own.stop = res.stop; if (res.stop.reason === "crisis") this.own.q = ""; this.save(); return; }
+      if (!res || res.n === 0) { delete this.store.custom[id]; this.save(); this.own.err = this.t("gen_err"); return; }
+      this.go("#/voices/" + id);
     },
 
-    // ---------- Compare & Plan ----------
+    // ---------- Compare ----------
     cmpRuns() { return this.cmpPick.map((id) => this.store.runs[id]).filter(Boolean); },
     toggleCmp(id) { const i = this.cmpPick.indexOf(id); if (i >= 0) this.cmpPick.splice(i, 1); else if (this.cmpPick.length < 3) this.cmpPick.push(id); },
-    endTitle(r) { const k = this.caseById(r.caseId); const e = r.endingId && k.endings.find((x) => x.id === r.endingId); return e ? e.title : this.t("in_progress"); },
+    endTitle(r) {
+      if (r.conclusion && r.conclusion.title) return r.conclusion.title;
+      const k = this.caseById(r.caseId);
+      const e = r.endingId && k && k.endings.find((x) => x.id === r.endingId);
+      return e ? e.title : this.t("in_progress");
+    },
     split(runs) {
       if (runs.length < 2) return null; const [a, b] = runs;
       if (a.pathId !== b.pathId) return { at: this.t("roads_h"), a: this.pathOf(a).title, b: this.pathOf(b).title };
       for (let i = 0; i < Math.min(a.history.length, b.history.length); i++) {
-        if (a.history[i].choiceId !== b.history[i].choiceId) {
-          return { at: this.eventTitle(a, a.history[i].eventId), a: this.f(a.history[i].label), b: this.f(b.history[i].label) };
-        }
-        if (a.history[i].outcomeId !== b.history[i].outcomeId) {
-          return { at: this.eventTitle(a, a.history[i].eventId), a: this.f(a.history[i].outcomeTitle || a.history[i].label), b: this.f(b.history[i].outcomeTitle || b.history[i].label) };
-        }
+        if (a.history[i].choiceId !== b.history[i].choiceId) return { at: this.eventTitle(a, a.history[i].eventId), a: this.f(a.history[i].label), b: this.f(b.history[i].label) };
+        if (a.history[i].outcomeId !== b.history[i].outcomeId) return { at: this.eventTitle(a, a.history[i].eventId), a: this.f(a.history[i].outcomeTitle || a.history[i].label), b: this.f(b.history[i].outcomeTitle || b.history[i].label) };
       }
       return null;
-    },
-    planRun() { const rs = this.runsOf(this.route.id).filter((r) => r.history.length); return rs.filter((r) => r.status === "ended").pop() || rs.pop() || null; },
-    quests() {
-      const L = this.kase.custom ? this.kase.lang : this.lang, id = this.route.id;
-      const T = {
-        career: {
-          en: ["Write down the three non-negotiable terms you need (visa sponsorship, net pay, probation scope) and ask for each in writing.", "Speak with two peers who relocated in the last two years; ask what surprised them about taxes, housing, and meetings.", "Set a dated decision checkpoint: define what concrete offer evidence makes you move and what makes you stay."],
-          zh: ["写下三条不可妥协的条款（工签担保、税后净收入、试用期职责），并要求书面确认。", "找两位近两年出境工作的同行交流，重点了解税费、租房与英文会议中的真实摩擦。", "设定带日期的决策检查点：写清哪些具体证据会让你出发，哪些会让你留下。"],
-          vi: ["Viết ra ba điều khoản cốt lõi cần xác minh (bảo lãnh thị thực, thu nhập ròng, phạm vi thử việc) và yêu cầu xác nhận bằng văn bản.", "Trò chuyện với hai người đã chuyển ra nước ngoài trong hai năm qua về thuế, nhà ở và giao tiếp công việc.", "Đặt mốc thời gian cụ thể: bằng chứng nào đủ để bạn đi, và điều kiện nào khiến bạn ở lại."],
-        },
-        startup: {
-          en: ["Schedule five problem-discovery calls with target buyers and ask how much they spent solving this last quarter.", "Run the smallest paid test possible (pre-order, pilot invoice, or manual service) before writing more code.", "Write your hard cash-runway floor and your Go/No-Go validation threshold with a fixed calendar review date."],
-          zh: ["约五位目标付费用户做需求访谈，重点核实他们上季度为此花了多少钱。", "在继续写代码前，先做最小付费验证（预售、试点发票或人工交付）。", "写下个人现金流底线和全职投入的验证门槛，并绑定固定复盘日期。"],
-          vi: ["Hẹn năm cuộc phỏng vấn khách hàng mục tiêu và hỏi họ đã chi bao nhiêu cho vấn đề này trong quý trước.", "Chạy thử nghiệm trả phí nhỏ nhất (đặt cọc, hóa đơn thí điểm hoặc làm thủ công) trước khi viết thêm tính năng.", "Ghi rõ mức dự phòng tài chính tối thiểu và ngưỡng xác thực Go/No-Go kèm ngày đánh giá cố định."],
-        },
-        masters: {
-          en: ["Contact two recent graduates from your target program to verify real employment outcomes and hidden living expenses.", "Build a one-page all-in funding ledger (tuition, housing, insurance, visa, emergency buffer) with a Plan B if aid is partial.", "Compare two programs against one realistic Work-First alternative on identical criteria before paying application fees."],
-          zh: ["联系目标项目的两位近届校友，核实真实就业去向与隐性生活开支。", "制作一页全口径预算表（学费、房租、保险、签证与应急储备），并准备奖学金未中时的备选方案。", "在支付申请费前，用同一套标准把两个硕士项目与“先工作一年”方案并排对比。"],
-          vi: ["Liên hệ hai cựu sinh viên mới tốt nghiệp của chương trình mục tiêu để kiểm chứng đầu ra việc làm và chi phí ẩn.", "Lập bảng ngân sách tổng thể một trang (học phí, sinh hoạt, bảo hiểm, visa, quỹ dự phòng) kèm phương án B nếu chỉ có học bổng bán phần.", "So sánh hai chương trình với phương án đi làm trước theo cùng bộ tiêu chí trước khi nộp lệ phí."],
-        },
-        any: {
-          en: ["Write down the single assumption that would reverse your decision, and find a primary source to verify it.", "Run a small, reversible two-week experiment on one path before burning bridges.", "Pick a fixed date to decide and list the exact observations you will review on that day."],
-          zh: ["写下最可能推翻你当前想法的一条假设，并找到一手信息源核实。", "在做出不可逆承诺前，先用两周时间测试一个可撤回的小版本。", "定好决策日期，并写下届时用来判断的具体依据。"],
-          vi: ["Viết ra một giả định có thể đảo ngược quyết định của bạn và tìm nguồn tin chính thống để kiểm chứng.", "Thử một phiên bản nhỏ, có thể quay lại trong hai tuần trước khi cam kết hoàn toàn.", "Chọn ngày ra quyết định cụ thể và liệt kê bằng chứng bạn sẽ xem xét vào ngày đó."],
-        },
-      };
-      const k = this.kase, run = k.custom && this.planRun();
-      if (run) {
-        const road = this.pathOf(run) || {};
-        const dict = window.WI4[L] || window.WI4.en;
-        const rep = (key, a) => (dict[key] || "").replace("{a}", a);
-        const mine = [["q_check", (road.assumptions || [])[0]], ["q_try", road.title], ["q_cost", (road.costs || [])[0]]];
-        return mine.map(([key, a], i) => ({ id: i, when: [dict.d7, dict.d30, dict.d90][i], text: a ? rep(key, a) : (T.any[L] || T.any.en)[i] }));
-      }
-      const set = T[id] || T.any;
-      return (set[L] || set.en).map((text, i) => ({ id: i, when: [this.t("d7"), this.t("d30"), this.t("d90")][i], text }));
-    },
-    questDone(i) { return !!((this.store.quests || {})[this.route.id] || {})[i]; },
-    toggleQuest(i) { this.store.quests = this.store.quests || {}; const q = this.store.quests[this.route.id] = this.store.quests[this.route.id] || {}; q[i] = !q[i]; this.store.quests = Object.assign({}, this.store.quests); this.save(); },
-    checks(run) {
-      const k = this.caseById(run.caseId), ids = new Set();
-      for (const h of run.history) for (const id of ((k.events[h.eventId] || {}).why || {}).evidence || []) ids.add(id);
-      return [...ids].map((id) => k.evidence.find((e) => e.id === id)).filter(Boolean).slice(0, 5);
-    },
-    planText() {
-      const r = this.planRun(), k = this.kase; if (!r) return "";
-      const L = ["WHAT IF? · " + this.f(k.title), "", (this.pathOf(r)?.title || r.pathId) + " -> " + this.endTitle(r)];
-      for (const h of r.history) L.push("- " + this.eventTitle(r, h.eventId) + ": " + this.f(h.label) + (h.outcomeTitle ? " [" + h.outcomeTitle + "]" : ""));
-      L.push("", this.t("plan_h"));
-      for (const q of this.quests()) L.push(`[ ] ${q.when}: ${q.text}`);
-      const c = this.checks(r);
-      if (c.length) { L.push("", this.t("check_h")); for (const x of c) L.push("- " + x.claim); }
-      L.push("", this.t("plan_disclaimer"));
-      return L.join("\n");
-    },
-    async copyPlan() {
-      try { await navigator.clipboard.writeText(this.planText()); this.copied = true; setTimeout(() => (this.copied = false), 1600); }
-      catch (e) { window.prompt("", this.planText()); }
     },
   };
 }

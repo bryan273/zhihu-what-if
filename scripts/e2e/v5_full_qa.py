@@ -19,7 +19,7 @@ if os.path.exists(".env"):
 errs, leaks, results = [], [], {}
 
 with sync_playwright() as p:
-    b = p.chromium.launch(channel="msedge", headless=True)
+    b = p.chromium.launch(channel="msedge", headless=True, args=["--use-gl=angle", "--use-angle=swiftshader"])
     ctx = b.new_context(viewport={"width": 1366, "height": 800}, locale="en-US")
     pg = ctx.new_page()
     pg.on("dialog", lambda d: d.accept())
@@ -129,8 +129,16 @@ with sync_playwright() as p:
     pg.fill("#ownq", "Co nen nghi viec on dinh de chuyen sang thanh pho khac lam startup khong?")
     t0 = time.time()
     pg.click("form.card .btn.primary.big")
-    pg.wait_for_function("document.querySelectorAll('.road:not(.ghost-road)').length >= 3", timeout=90000)
+    pg.wait_for_function("location.hash.includes('/voices/') || location.hash.includes('/setup/') || location.hash.includes('/roads/')", timeout=90000)
     cid = pg.evaluate(f"{APP}.route.id")
+    if "setup" in pg.url:
+        for _ in range(5):
+            if "setup" not in pg.url:
+                break
+            pg.click(".setup-foot .btn.primary")
+            pg.wait_for_timeout(300)
+    pg.goto(BASE + "#/roads/" + cid)
+    pg.wait_for_function("document.querySelectorAll('.road:not(.ghost-road)').length >= 3", timeout=90000)
     k_lang_before = pg.evaluate(f"{APP}.caseById('{cid}').lang")
     title_before = pg.evaluate(f"{APP}.caseById('{cid}').title")
     # Switch global UI language to Chinese
