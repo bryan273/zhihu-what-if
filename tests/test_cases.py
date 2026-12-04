@@ -16,8 +16,11 @@ def _case(lang, cid):
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
-def test_engine_graph_walks():
-    r = subprocess.run(["node", str(ROOT / "scripts" / "check_cases.js"), "en"], capture_output=True, text=True, timeout=120)
+@pytest.mark.parametrize("lang", ["en", "zh", "vi"])
+def test_engine_graph_walks(lang):
+    if not (DATA / lang / "career.json").exists():
+        pytest.skip(f"{lang} not generated yet")
+    r = subprocess.run(["node", str(ROOT / "scripts" / "check_cases.js"), lang], capture_output=True, text=True, timeout=120)
     assert r.returncode == 0, r.stdout + r.stderr
     for cid in CASES:
         assert f"{cid}:" in r.stdout
@@ -28,33 +31,43 @@ def test_cases_have_required_shape():
         k = _case("en", cid)
         assert 4 <= len(k["indicators"]) <= 6
         assert len(k["paths"]) == 3
-        assert len(k["endings"]) >= 5
-        assert k["endings"][-1]["if"] == {}              # a default ending always exists
+        assert len(k["endings"]) >= 8
+        assert k["endings"][-1]["if"] == {}  # default fallback ending always exists
         for e in k["evidence"]:
             assert e["limitations"]
-            assert e["provenance"] == "zhihu_official_api"       # every card is a real post with its source
+            assert e["provenance"] == "zhihu_official_api"  # every card is a real Zhihu post
             assert e["source_url"].startswith("https://") and "zhihu.com/" in e["source_url"]
             assert e["excerpt"] and e["source_title"]
-        text = json.dumps(k, ensure_ascii=False).lower()
-        assert "probability of success" not in text.replace("not a probability of success", "")
+        authored = json.dumps({x: k.get(x) for x in ("title", "question", "blurb", "paths", "events", "endings", "indicators", "profile")}, ensure_ascii=False)
+        assert "\u2014" not in authored
+        text = json.dumps(k, ensure_ascii=False)
+        low = text.lower()
+        assert "probability of success" not in low.replace("not a probability of success", "")
         for banned in ("recommended", "best choice", "% of people"):
-            assert banned not in text
+            assert banned not in low
 
 
 @pytest.mark.parametrize("lang", ["zh", "vi"])
 def test_translations_keep_structure(lang):
-    for cid in CASES:      # translations must point at the same posts as the English cards
-        assert [e["source_url"] for e in _case("en", cid)["evidence"]] == [e["source_url"] for e in _case(lang, cid)["evidence"]]
     if not (DATA / lang / "career.json").exists():
         pytest.skip("translation not generated yet")
     for cid in CASES:
         en, tr = _case("en", cid), _case(lang, cid)
+        assert [e["source_url"] for e in en["evidence"]] == [e["source_url"] for e in tr["evidence"]]
         assert set(en["events"]) == set(tr["events"])
         for eid, ev in en["events"].items():
-            assert [c["id"] for c in ev["choices"]] == [c["id"] for c in tr["events"][eid]["choices"]]
-            assert [c.get("next") for c in ev["choices"]] == [c.get("next") for c in tr["events"][eid]["choices"]]
-            assert [c.get("deltas") for c in ev["choices"]] == [c.get("deltas") for c in tr["events"][eid]["choices"]]
-            assert ev["why"]["evidence"] == tr["events"][eid]["why"]["evidence"]
+            tev = tr["events"][eid]
+            assert [c["id"] for c in ev["choices"]] == [c["id"] for c in tev["choices"]]
+            assert [c.get("deltas") for c in ev["choices"]] == [c.get("deltas") for c in tev["choices"]]
+            assert ev["why"]["evidence"] == tev["why"]["evidence"]
+            for ec, tc in zip(ev["choices"], tev["choices"]):
+                e_outs = ec.get("outcomes") or []
+                t_outs = tc.get("outcomes") or []
+                assert [o["id"] for o in e_outs] == [o["id"] for o in t_outs]
+                assert [o.get("next") for o in e_outs] == [o.get("next") for o in t_outs]
+                assert [o.get("baseWeight") for o in e_outs] == [o.get("baseWeight") for o in t_outs]
         assert [e["id"] for e in en["evidence"]] == [e["id"] for e in tr["evidence"]]
         assert [e["if"] for e in en["endings"]] == [e["if"] for e in tr["endings"]]
         assert "{home}" in json.dumps(tr, ensure_ascii=False) or cid != "career"
+        authored_tr = json.dumps({x: tr.get(x) for x in ("title", "question", "blurb", "paths", "events", "endings", "indicators", "profile")}, ensure_ascii=False)
+        assert "\u2014" not in authored_tr

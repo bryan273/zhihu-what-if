@@ -24,7 +24,7 @@ if out.exists():
 for item in (ROOT / "static").iterdir():
     # v4 ships only the game; older shells (v2 AI flow, v3 photo build) stay in git history
     if item.name in {"index.html", "custom.html", "v3_index.html", "_gallery.html", "img", "recorded", "app.js", "i18n.js", "style.css",
-                     "v3.js", "v3.css", "v3-i18n.js", "scenes.js"}:
+                     "v3.js", "v3.css", "v3-i18n.js", "scenes.js", "bg.js"}:
         continue
     if item.is_dir():
         shutil.copytree(item, out / "static" / item.name)

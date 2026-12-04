@@ -1,337 +1,704 @@
 {
  "id": "startup",
  "order": 2,
- "category": "商业",
- "minutes": 7,
- "cover": {
-  "env": "office",
-  "time": "night",
-  "props": [
-   "laptop",
-   "chart"
-  ],
-  "photo": "team_table"
+ "category": "创业",
+ "minutes": 10,
+ "version": "2.0",
+ "probModelVersion": "2.0-illustrative",
+ "title": "辞职全职创业，还是先验证再出发？",
+ "question": "我有一个很在意的创业想法。应该辞职全力以赴、先做副业试水，还是先验证需求并找好合伙人再离职？",
+ "blurb": "一场为期十二个月的创业推演：个人现金流储备、真实客户付费、雇主合规边界、合伙人磨合，以及体面的退路与止损方案。",
+ "anim": [
+  "lab",
+  {
+   "time": "night",
+   "obj": "runway_ledger"
+  }
+ ],
+ "initialStatus": {
+  "employment": "employed",
+  "funding": "unassessed",
+  "commitment": "exploring"
  },
- "title": "自己创业，还是保住工作？",
- "question": "我有一个自己相信的想法。我应该辞职全职去做，还是先兼职起步，或者继续上班再等等？",
- "blurb": "第一次创业：你的资金能撑多久，客户实际怎么说，以及你保护了什么。",
  "profile": [
   {
+   "id": "runway_months",
+   "label": "个人现金储备（可支撑月数）",
+   "type": "select",
+   "options": [
+    [
+     "short",
+     "较短（4 个月以内）"
+    ],
+    [
+     "medium",
+     "适中（4 至 10 个月）"
+    ],
+    [
+     "long",
+     "充裕（10 个月以上）"
+    ]
+   ],
+   "default": "medium",
+   "why": "决定在生活成本开始施压前，你拥有多厚的起始现金缓冲。"
+  },
+  {
    "id": "stage",
-   "label": "这个想法目前进展到哪一步",
+   "label": "想法目前所处阶段",
    "type": "select",
    "options": [
     [
      "idea",
-     "只是一个想法"
+     "还只是一个想法"
     ],
     [
      "prototype",
-     "一个粗略的原型"
+     "有一个粗糙的可用原型"
     ],
     [
-     "users",
-     "几个早期用户"
+     "early_users",
+     "已有少量活跃早期用户"
     ]
    ],
    "default": "idea",
-   "why": "决定你目前已经有多少证据。"
+   "why": "决定你在起步阶段已掌握多少真实客户证据。"
   },
   {
-   "id": "experience",
-   "label": "构建或销售的经验",
+   "id": "cofounder",
+   "label": "合伙人情况",
    "type": "select",
    "options": [
     [
-     "none",
-     "还没有"
+     "solo",
+     "独自一人推进"
     ],
     [
-     "some",
-     "有一些"
+     "looking",
+     "正在积极寻找合伙人"
     ],
     [
-     "lots",
-     "很多"
+     "aligned",
+     "已有志同道合、可共同试跑的合伙人"
     ]
    ],
-   "default": "some",
-   "why": "影响早期步骤推进的速度。"
-  },
-  {
-   "id": "risk",
-   "label": "风险承受能力",
-   "type": "select",
-   "options": [
-    [
-     "low",
-     "低"
-    ],
-    [
-     "medium",
-     "中"
-    ],
-    [
-     "high",
-     "高"
-    ]
-   ],
-   "default": "medium",
-   "why": "影响你对不确定选择的感受。"
-  },
-  {
-   "id": "savings",
-   "label": "储蓄缓冲",
-   "type": "select",
-   "options": [
-    [
-     "private",
-     "不愿透露"
-    ],
-    [
-     "low",
-     "薄弱（不足3个月）"
-    ],
-    [
-     "medium",
-     "中等（3到9个月）"
-    ],
-    [
-     "high",
-     "宽裕（9个月以上）"
-    ]
-   ],
-   "default": "private",
-   "optional": true,
-   "why": "可选。决定现金压力多快到来。仅存储在此浏览器中。"
-  },
-  {
-   "id": "priorities",
-   "label": "最重要的是什么（最多选三项）",
-   "type": "multi",
-   "options": [
-    [
-     "income",
-     "收入"
-    ],
-    [
-     "autonomy",
-     "自主"
-    ],
-    [
-     "impact",
-     "影响力"
-    ],
-    [
-     "stability",
-     "稳定"
-    ],
-    [
-     "learning",
-     "学习"
-    ],
-    [
-     "family",
-     "家庭时间"
-    ]
-   ],
-   "default": [
-    "autonomy",
-    "stability"
-   ],
-   "max": 3,
-   "why": "用于蓝图，描述你的取舍。"
+   "default": "solo",
+   "why": "影响早期的关系信任、执行精力以及团队协作走向。"
   },
   {
    "id": "constraints",
-   "label": "约束条件（可选）",
+   "label": "个人现实约束（可选）",
    "type": "multi",
    "options": [
     [
      "dependents",
-     "有人依赖我的收入"
+     "有家人依赖我的收入"
     ],
     [
-     "cofounder",
-     "我有联合创始人"
+     "ip_clause",
+     "雇主有严格的知识产权或兼职限制条款"
     ],
     [
-     "time_limit",
-     "我只能尝试有限的时间"
+     "debt",
+     "每月有固定房贷、车贷或其他债务支出"
     ]
    ],
    "default": [],
    "optional": true,
-   "why": "可选。会添加相关场景。"
+   "why": "为你叠加贴近现实的资金、时间与合规摩擦。"
+  },
+  {
+   "id": "risk",
+   "label": "风险承受度",
+   "type": "select",
+   "options": [
+    [
+     "low",
+     "偏低"
+    ],
+    [
+     "medium",
+     "中等"
+    ],
+    [
+     "high",
+     "偏高"
+    ]
+   ],
+   "default": "medium",
+   "why": "反映你如何在不确定跃迁与稳定收入之间权衡取舍。"
+  }
+ ],
+ "profileEffects": [
+  {
+   "if": {
+    "profile": {
+     "runway_months": "short"
+    }
+   },
+   "deltas": {
+    "cash_runway": -14
+   },
+   "flags": [
+    "thin_starting_runway"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "runway_months": "long"
+    }
+   },
+   "deltas": {
+    "cash_runway": 14
+   },
+   "flags": [
+    "strong_starting_runway"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "stage": "prototype"
+    }
+   },
+   "deltas": {
+    "validation": 8,
+    "skill_readiness": 5
+   }
+  },
+  {
+   "if": {
+    "profile": {
+     "stage": "early_users"
+    }
+   },
+   "deltas": {
+    "validation": 15,
+    "skill_readiness": 8,
+    "network_trust": 4
+   }
+  },
+  {
+   "if": {
+    "profile": {
+     "cofounder": "looking"
+    }
+   },
+   "deltas": {
+    "network_trust": 4
+   }
+  },
+  {
+   "if": {
+    "profile": {
+     "cofounder": "aligned"
+    }
+   },
+   "deltas": {
+    "network_trust": 10,
+    "time_capacity": 6
+   },
+   "flags": [
+    "has_cofounder"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "constraints": "dependents"
+    }
+   },
+   "deltas": {
+    "cash_runway": -8,
+    "time_capacity": -10
+   }
+  },
+  {
+   "if": {
+    "profile": {
+     "constraints": "ip_clause"
+    }
+   },
+   "flags": [
+    "ip_clause_risk"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "constraints": "debt"
+    }
+   },
+   "deltas": {
+    "cash_runway": -10,
+    "wellbeing": -4
+   }
   }
  ],
  "indicators": [
   {
-   "id": "runway",
-   "label": "资金续航",
-   "hint": "在这个场景中你的资源能维持多久。不是财务预测。",
-   "start": 50
+   "id": "cash_runway",
+   "label": "资金与现金流",
+   "icon": "wallet",
+   "hint": "在本次推演中，你的个人及项目储备能承担多久的开支。并非财务预测。",
+   "start": 55
+  },
+  {
+   "id": "time_capacity",
+   "label": "时间与精力",
+   "icon": "clock",
+   "hint": "每周在不透支执行质量的前提下，真正可投入的专注时长。",
+   "start": 55
+  },
+  {
+   "id": "skill_readiness",
+   "label": "能力储备",
+   "icon": "wrench",
+   "hint": "在本场景中通过实战积累的产品、销售与运营熟练度。",
+   "start": 52
   },
   {
    "id": "validation",
-   "label": "验证",
-   "hint": "有多少真实证据表明客户需要这个。不是成功概率。",
-   "start": 30
+   "label": "需求验证",
+   "icon": "check",
+   "hint": "关于真实客户痛点、付费意愿与留存的具体证据。仅为推演参考信号。",
+   "start": 28
   },
   {
-   "id": "focus",
-   "label": "专注",
-   "hint": "你的努力在重要事情上的集中程度。不是生产力评分。",
+   "id": "network_trust",
+   "label": "人脉与信任",
+   "icon": "users",
+   "hint": "在潜在买家、同行、雇主及潜在合伙人中积累的口碑与善意。",
    "start": 50
   },
   {
    "id": "wellbeing",
-   "label": "身心健康",
-   "hint": "这个场景中的精力与可持续性。不是健康评估。",
-   "start": 55
-  },
-  {
-   "id": "flexibility",
-   "label": "灵活性",
-   "hint": "还保留多少可行的选择。不是客观的自由度评分。",
-   "start": 50
+   "label": "身心状态",
+   "icon": "heart",
+   "hint": "贯穿十二个月周期的体力、睡眠与情绪可持续性。",
+   "start": 54
   }
  ],
  "paths": [
   {
    "id": "A",
-   "title": "辞职并全职创业",
-   "summary": "离开你的工作，把所有时间投入到创业中。",
-   "scene": {
-    "env": "office",
-    "time": "dawn",
-    "props": [
-     "laptop",
-     "door"
-    ],
-    "photo": "empty_meeting"
-   },
+   "title": "辞职全职投入",
+   "summary": "辞去现有工作，把全部工作时间投入到需求验证、产品交付与融资或营收拓展中。",
    "best": [
-    "最大速度与专注",
-    "从客户那里快速学习",
-    "对合作伙伴的明确承诺"
+    "白天可全心投入客户沟通与快速迭代",
+    "向早期买家和合作伙伴传递明确的投入决心",
+    "反馈闭环极快，且没有雇主知识产权重叠隐患"
    ],
    "costs": [
-    "收入中断",
-    "快速出成果的压力",
-    "备选方案更少"
+    "工资立刻中断，但日常固定开支仍在继续",
+    "早期进展缓慢时会承受较大的情绪压力",
+    "可能在跑通产品市场契合度前就耗薄现金储备"
    ],
    "assumptions": [
-    "你的资金续航如你所想的那样持久",
-    "你选择的问题确实有客户",
-    "没有薪水你也能保持动力"
+    "个人储备足以撑过最初的试错期",
+    "真实买家存在迫切且有预算的痛点，且你能触达他们",
+    "没有外部职场约束时，你依然能保持高度自律"
    ],
-   "start_event": "leap_a",
+   "start_event": "st_a1",
+   "anim": [
+    "lab",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
    "start": {
-    "runway": 42,
-    "validation": 30,
-    "focus": 70,
-    "wellbeing": 50,
-    "flexibility": 36
+    "cash_runway": 44,
+    "time_capacity": 76,
+    "skill_readiness": 52,
+    "validation": 28,
+    "network_trust": 48,
+    "wellbeing": 52
+   },
+   "flags": [
+    "path_a_quit"
+   ],
+   "initialStatus": {
+    "employment": "founder",
+    "funding": "unassessed",
+    "commitment": "solo_founder"
    }
   },
   {
    "id": "B",
-   "title": "先兼职做起来",
-   "summary": "保住工作，利用晚上和周末验证这个想法。",
-   "scene": {
-    "env": "home",
-    "time": "night",
-    "props": [
-     "laptop",
-     "clock"
-    ],
-    "photo": "typing_dark"
-   },
+   "title": "在职做副业试水",
+   "summary": "保留工资收入，利用晚上和周末推进项目，直到真实付费订单足以支撑去留决策。",
    "best": [
-    "收入持续",
-    "先验证再行动",
-    "个人风险较低"
+    "稳定薪资让个人储蓄持续增长",
+    "在拿生计冒险前先拿到真实付费证据",
+    "若市场需求偏弱，可体面退回主业轨道"
    ],
    "costs": [
-    "进展缓慢",
-    "疲惫",
-    "注意力分散"
+    "业余时间上限很紧，拖慢产品研发与销售节奏",
+    "主业季度冲刺撞上线上故障时极易长期疲惫",
+    "必须谨慎处理雇主知识产权与兼职边界"
    ],
    "assumptions": [
-    "你的雇主允许你做副业",
-    "你下班后还有精力",
-    "能在办公时间之外联系到客户"
+    "你的劳动合同允许不构成竞争的业余项目",
+    "目标客户可以通过异步沟通触达并交付服务",
+    "你能每周守住十小时专注时间而不至于透支"
    ],
-   "start_event": "leap_b",
+   "start_event": "st_b1",
+   "anim": [
+    "apartment",
+    {
+     "time": "night",
+     "obj": "dual_clock"
+    }
+   ],
    "start": {
-    "runway": 62,
-    "validation": 30,
-    "focus": 40,
-    "wellbeing": 48,
-    "flexibility": 62
+    "cash_runway": 64,
+    "time_capacity": 44,
+    "skill_readiness": 54,
+    "validation": 28,
+    "network_trust": 50,
+    "wellbeing": 50
+   },
+   "flags": [
+    "path_b_side"
+   ],
+   "initialStatus": {
+    "employment": "employed",
+    "funding": "unassessed",
+    "commitment": "dual_track"
    }
   },
   {
    "id": "C",
-   "title": "继续工作，等待时机",
-   "summary": "保住工作，学习，等待更好的时机。",
-   "scene": {
-    "env": "city",
-    "time": "day",
-    "props": [
-     "chart",
-     "calendar"
-    ],
-    "photo": "city_day"
-   },
+   "title": "先验证并寻找合伙人",
+   "summary": "在职并设定明确的十二个月时间表，通过实战试跑检验合伙人默契并拿下付费试点，再决定是否离职。",
    "best": [
-    "稳定",
-    "有时间储蓄和学习",
-    "没有做决定的压力"
+    "在正式跳出前先分担执行压力并补齐能力短板",
+    "在薪资兜底的情况下完成真实的合作试跑",
+    "规范的股权成熟机制与付费试点可降低盲目风险"
    ],
    "costs": [
-    "想法可能会冷掉",
-    "别人可能会先做出来",
-    "等待可能变成习惯"
+    "找到真正同频的合伙人往往需要数月时间",
+    "合作磨合中的摩擦可能在上线前就拖慢势头",
+    "若缺乏硬性截止日期，等待很容易演变为拖延逃避"
    ],
    "assumptions": [
-    "更好的时机真的会到来",
-    "工作一直在教你东西",
-    "问题不会消失"
+    "你会严守既定的决策节点，而不是无限期观望",
+    "谈股权前先用短期试跑看清真实工作习惯",
+    "寻找与验证期间，你的本职工作保持稳定"
    ],
-   "start_event": "leap_c",
+   "start_event": "st_c1",
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "compass_node"
+    }
+   ],
    "start": {
-    "runway": 66,
-    "validation": 28,
-    "focus": 50,
-    "wellbeing": 62,
-    "flexibility": 58
+    "cash_runway": 66,
+    "time_capacity": 56,
+    "skill_readiness": 52,
+    "validation": 26,
+    "network_trust": 54,
+    "wellbeing": 58
+   },
+   "flags": [
+    "path_c_validate"
+   ],
+   "initialStatus": {
+    "employment": "employed",
+    "funding": "unassessed",
+    "commitment": "exploring"
    }
   }
  ],
  "events": {
-  "leap_a": {
-   "id": "leap_a",
-   "chapter": "第 0 个月 · 迈出一步",
-   "title": "迈出一步",
+  "st_a1": {
+   "id": "st_a1",
+   "path": "A",
+   "chapter_id": "ch1",
+   "chapter": "第 0 个月 · 离职跃迁与资金基线",
+   "timeline": "第 0 个月",
+   "difficulty": 2,
    "tags": [
-    "decision"
+    "decision",
+    "runway"
+   ],
+   "anim": [
+    "lab",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
    ],
    "scene": {
-    "env": "office",
-    "time": "dawn",
-    "props": [
-     "door",
-     "box"
-    ],
-    "caption": "清晨的光线里，办公室门口放着一箱个人物品。",
-    "photo": "empty_meeting"
+    "caption": "黎明时分整洁的书桌，打包好的办公纸箱旁摊着一张银行余额表。"
    },
-   "narrative": "你递交了辞呈。最后一周是交接和告别的奇怪混合，每个人都问同一个问题：“你打算做什么？”你有一个想法、一些积蓄和长长一串假设。第一个不用通勤的早晨安静得让你有些措手不及。",
-   "prompt": "你如何度过最初几周？",
+   "title": "离职跃迁与资金基线",
+   "narrative": "离职交接在周五结束，周一清晨到来时，既没有通勤，也没有了工资入账。你打开一张空白表格，逐项列出房租、医保、软件工具以及不可动用的应急底线。在写下每月固定消耗之前，所有设想都显得乐观。现在定下硬底线会放慢早期花销节奏；而放宽预算虽能给你更多试错空间，却也可能让资金比预期更快见底。",
+   "prompt": "在写第一行代码或做第一次路演前，你打算如何规划个人资金储备？",
    "why": {
-    "text": "最初几周会定下节奏。先和潜在客户交谈再动手做，是常见的建议，也很容易被推迟。",
+    "text": "把不可动用的个人生活储备与创业开支严格隔离，能在早期增长慢于预期时避免恐慌决策。",
+    "evidence": [
+     "c2_e6",
+     "c2_e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "lock_floor",
+     "label": "专门隔离出六个月的生活费底线",
+     "tradeoff": "守住个人安全底线，但工具与外包预算会明显收紧。",
+     "risk_tags": [
+      "disciplined",
+      "low_burn"
+     ],
+     "deltas": {
+      "cash_runway": 8,
+      "wellbeing": 4,
+      "time_capacity": -4
+     },
+     "flags": [
+      "runway_ringfenced"
+     ],
+     "setStatus": {
+      "funding": "partial"
+     },
+     "outcomes": [
+      {
+       "id": "floor_holds",
+       "title": "精简预算稳步撑住节奏",
+       "text": "尽早砍掉非必要的周期性开支，让你的实际可用时间多出两个月，日常焦虑也明显下降。",
+       "baseWeight": 60,
+       "modifiers": [
+        {
+         "if": {
+          "profile": {
+           "runway_months": "long"
+          }
+         },
+         "add": 15,
+         "reason": "较充裕的储蓄缓冲"
+        },
+        {
+         "if": {
+          "profile": {
+           "constraints": "dependents"
+          }
+         },
+         "add": -15,
+         "reason": "固定的家庭生活开支"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 4,
+        "wellbeing": 3
+       },
+       "flags": [
+        "lean_ops"
+       ],
+       "next": "st_a2"
+      },
+      {
+       "id": "hidden_exit_costs",
+       "title": "自费社保与税务支出超出预期",
+       "text": "离职后的自费医疗保障与税务筹划切走了比预想更大的一块预算，账面依然偏紧。",
+       "baseWeight": 40,
+       "modifiers": [
+        {
+         "if": {
+          "profile": {
+           "constraints": "debt"
+          }
+         },
+         "add": 15,
+         "reason": "每月固定债务还款"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -5,
+        "wellbeing": -2
+       },
+       "next": "st_a2"
+      }
+     ]
+    },
+    {
+     "id": "invest_speed",
+     "label": "早期花钱采购工具并雇佣自由职业者提速",
+     "tradeoff": "首月推进更快，但每月现金消耗明显加快。",
+     "risk_tags": [
+      "high_burn",
+      "speed"
+     ],
+     "deltas": {
+      "cash_runway": -10,
+      "time_capacity": 8,
+      "skill_readiness": 4
+     },
+     "flags": [
+      "spent_for_speed"
+     ],
+     "setStatus": {
+      "funding": "strained"
+     },
+     "outcomes": [
+      {
+       "id": "fast_setup",
+       "title": "基础环境整洁，起步迅速",
+       "text": "付费基础设施与设计外包省下了两周搭建时间，让你能直接把精力放到用户身上。",
+       "baseWeight": 50,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 15,
+         "reason": "充裕的初始资金储备"
+        }
+       ],
+       "deltas": {
+        "skill_readiness": 4,
+        "time_capacity": 4
+       },
+       "next": "st_a2"
+      },
+      {
+       "id": "burn_creep",
+       "title": "订阅费与外包修改迅速吞噬现金",
+       "text": "零散的 SaaS 工具费和外包反复修改，在你还没聊过一个买家前就花掉了一笔钱。",
+       "baseWeight": 50,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 40
+          }
+         },
+         "add": 20,
+         "reason": "起始资金储备偏薄"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -6,
+        "wellbeing": -3
+       },
+       "flags": [
+        "early_burn_creep"
+       ],
+       "next": "st_a2"
+      }
+     ]
+    },
+    {
+     "id": "keep_retainer",
+     "label": "先签一份轻量顾问协议托底",
+     "tradeoff": "缓解烧钱速度，但会分散首月的注意力。",
+     "risk_tags": [
+      "bridge",
+      "split_focus"
+     ],
+     "deltas": {
+      "cash_runway": 6,
+      "time_capacity": -8,
+      "network_trust": 5
+     },
+     "flags": [
+      "early_retainer"
+     ],
+     "setStatus": {
+      "funding": "partial"
+     },
+     "outcomes": [
+      {
+       "id": "retainer_signed",
+       "title": "每月两天顾问工作覆盖房租",
+       "text": "一位老客户签下轻量月度顾问合同，既能覆盖核心账单，又不会吞掉你的整周时间。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "network_trust": 50
+          }
+         },
+         "add": 15,
+         "reason": "深厚的职业信任基础"
+        },
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": -15,
+         "reason": "客户预算收紧"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 6,
+        "wellbeing": 3
+       },
+       "flags": [
+        "consulting_bridge"
+       ],
+       "next": "st_a2"
+      },
+      {
+       "id": "retainer_stalls",
+       "title": "客户采购流程拖延数周",
+       "text": "客户本季度暂停了外部顾问预算，让你白白搭进准备时间却没开出一张发票。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": 15,
+         "reason": "客户预算冻结"
+        }
+       ],
+       "deltas": {
+        "time_capacity": -4,
+        "wellbeing": -3
+       },
+       "next": "st_a2"
+      }
+     ]
+    }
+   ]
+  },
+  "st_a2": {
+   "id": "st_a2",
+   "path": "A",
+   "chapter_id": "ch2",
+   "chapter": "第 1 个月 · 客户需求探索",
+   "timeline": "第 1 个月",
+   "difficulty": 2,
+   "tags": [
+    "evidence",
+    "customers"
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "compass_node"
+    }
+   ],
+   "scene": {
+    "caption": "玻璃墙上贴满访谈笔记，一旁排着密密麻麻的用户通话日程。"
+   },
+   "title": "客户需求探索",
+   "narrative": "没有工资进账后，每一周的流逝都格外清晰。你的本能是打开编辑器赶紧做出点看得见的东西，但你手里目前只有自己对买家付费意愿的猜测。陌生破冰消耗情绪且常换来尴尬沉默，而闷头开发至少让人感觉很充实，哪怕做出来没人需要。距离你给自己设定的第一个复盘节点还有三周。",
+   "prompt": "第一个月，你打算如何开展客户需求探索？",
+   "why": {
+    "text": "口头夸奖既廉价又常出于礼貌。追问过去的真实花销与卡壳的工作流，比展示原型图更能暴露真痛点。",
     "evidence": [
      "c2_e1",
      "c2_e2"
@@ -339,260 +706,1212 @@
    },
    "choices": [
     {
-     "id": "talk_customers",
-     "label": "先访谈潜在客户",
-     "tradeoff": "学得快，但感觉慢。",
+     "id": "workflow_interviews",
+     "label": "完成二十场结构化的工作流深度访谈",
+     "tradeoff": "能拿到高纯度的痛点信号，但暂时一行代码还没上线。",
+     "risk_tags": [
+      "validation",
+      "slow_build"
+     ],
      "deltas": {
-      "validation": 12,
-      "focus": 3
+      "validation": 10,
+      "time_capacity": -5,
+      "network_trust": 6
      },
      "flags": [
-      "interviewed"
+      "interviewed_customers"
      ],
-     "next": "interviews"
+     "outcomes": [
+      {
+       "id": "pain_with_budget",
+       "title": "发现明确痛点与现有预算",
+       "text": "六位买家向你展示了让他们头疼的混乱表格，并直接说出了目前正在付费使用的工具。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "profile": {
+           "stage": "early_users"
+          }
+         },
+         "add": 15,
+         "reason": "已有早期用户触达渠道"
+        },
+        {
+         "if": {
+          "min": {
+           "network_trust": 50
+          }
+         },
+         "add": 10,
+         "reason": "熟人引荐关系"
+        }
+       ],
+       "deltas": {
+        "validation": 8,
+        "skill_readiness": 4
+       },
+       "flags": [
+        "pain_budget_confirmed"
+       ],
+       "next": "st_a3"
+      },
+      {
+       "id": "polite_praise",
+       "title": "收获礼貌点头，却缺少紧迫感",
+       "text": "大家纷纷称赞想法很有意思，但没人记得自己曾为解决这件事花过钱或时间。",
+       "baseWeight": 35,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": 10,
+         "reason": "买家决策偏谨慎"
+        }
+       ],
+       "deltas": {
+        "validation": 2,
+        "wellbeing": -3
+       },
+       "flags": [
+        "polite_praise_signal"
+       ],
+       "next": "st_a3"
+      },
+      {
+       "id": "no_demand_found",
+       "title": "目标客群反应冷淡",
+       "text": "陌生触达回复率很低，约到的几场通话也显示买家早已在内部自行解决了问题。",
+       "baseWeight": 20,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "network_trust": 44
+          }
+         },
+         "add": 12,
+         "reason": "外部触达人脉偏薄"
+        }
+       ],
+       "deltas": {
+        "validation": -4,
+        "wellbeing": -5
+       },
+       "flags": [
+        "weak_initial_demand"
+       ],
+       "next": "st_a3"
+      }
+     ]
     },
     {
-     "id": "build_prototype",
-     "label": "先做一个原型",
-     "tradeoff": "有东西可以展示，但也有做错方向的风险。",
+     "id": "build_clickable",
+     "label": "先做可点击演示原型，再找五个人试用反馈",
+     "tradeoff": "有具体实物便于讨论，但容易过早锚定在错误方案上。",
+     "risk_tags": [
+      "build_first",
+      "bias"
+     ],
      "deltas": {
+      "skill_readiness": 6,
       "validation": 4,
-      "focus": 6,
-      "runway": -3
+      "cash_runway": -4
      },
      "flags": [
-      "built_first"
+      "built_demo_first"
      ],
-     "next": "interviews"
+     "outcomes": [
+      {
+       "id": "demo_sparks_use",
+       "title": "演示原型引出更锐利的切入点",
+       "text": "展示界面激发出非常直白的反馈，帮你锁定了一个值得单独切出来的具体环节。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "profile": {
+           "stage": [
+            "prototype",
+            "early_users"
+           ]
+          }
+         },
+         "add": 15,
+         "reason": "已有前期原型积累"
+        }
+       ],
+       "deltas": {
+        "validation": 6,
+        "skill_readiness": 3
+       },
+       "next": "st_a3"
+      },
+      {
+       "id": "demo_misses_mark",
+       "title": "界面精致，却瞄错了问题",
+       "text": "用户夸赞页面做得很漂亮，紧接着却问能不能对接另一套完全不同的工作流。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "profile": {
+           "stage": "idea"
+          }
+         },
+         "add": 12,
+         "reason": "基于未经验证的假设开发"
+        }
+       ],
+       "deltas": {
+        "validation": -4,
+        "time_capacity": -4
+       },
+       "flags": [
+        "solution_mismatch"
+       ],
+       "next": "st_a3"
+      }
+     ]
     },
     {
-     "id": "find_cofounder",
-     "label": "寻找联合创始人",
-     "tradeoff": "分担压力，也要经历艰难的寻找。",
+     "id": "presell_pilot",
+     "label": "直接推销付费的人工代办试点服务",
+     "tradeoff": "最早检验真实付费意愿，但拒绝率极高。",
+     "risk_tags": [
+      "sales_first",
+      "rejection"
+     ],
      "deltas": {
-      "wellbeing": 4,
-      "focus": -3,
-      "flexibility": 3
+      "validation": 8,
+      "wellbeing": -4,
+      "network_trust": 4
      },
      "flags": [
-      "cofounder_search"
+      "pitched_presale"
      ],
-     "next": "interviews"
-    },
-    {
-     "id": "plan_money",
-     "label": "制定预算和融资计划",
-     "tradeoff": "思路清晰，但还没有接触客户。",
-     "deltas": {
-      "runway": 8,
-      "validation": -2
-     },
-     "flags": [
-      "budgeted"
-     ],
-     "next": "interviews"
+     "outcomes": [
+      {
+       "id": "deposit_secured",
+       "title": "两位买家支付了小额定金",
+       "text": "两支团队同意只要你能在三十天内交付结果，就愿意为人工月度方案付费。",
+       "baseWeight": 35,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_readiness": 55
+          }
+         },
+         "add": 12,
+         "reason": "可信的领域执行力"
+        },
+        {
+         "if": {
+          "world": {
+           "market_climate": "expanding"
+          }
+         },
+         "add": 10,
+         "reason": "买家预算相对宽松"
+        }
+       ],
+       "deltas": {
+        "validation": 10,
+        "cash_runway": 5,
+        "wellbeing": 4
+       },
+       "flags": [
+        "paid_pilot_won"
+       ],
+       "next": "st_a3"
+      },
+      {
+       "id": "buyers_hesitate",
+       "title": "买家要求先看到成品再谈付费",
+       "text": "潜在客户拒绝在没有线上产品前预付费用，但有几位愿意等可用版本出来后再评估。",
+       "baseWeight": 65,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": 15,
+         "reason": "采购审批严格"
+        }
+       ],
+       "deltas": {
+        "validation": 3,
+        "wellbeing": -3
+       },
+       "next": "st_a3"
+      }
+     ]
     }
    ]
   },
-  "leap_b": {
-   "id": "leap_b",
-   "chapter": "第 0 个月 · 晚上和周末",
-   "title": "晚上和周末",
+  "st_a3": {
+   "id": "st_a3",
+   "path": "A",
+   "chapter_id": "ch3",
+   "chapter": "第 2 个月 · 问题验证关卡",
+   "timeline": "第 2 个月",
+   "difficulty": 3,
    "tags": [
-    "decision"
+    "decision",
+    "validation"
+   ],
+   "anim": [
+    "archive",
+    {
+     "time": "dusk",
+     "obj": "compass_node"
+    }
    ],
    "scene": {
-    "env": "home",
-    "time": "night",
-    "props": [
-     "laptop",
-     "clock"
-    ],
-    "caption": "晚上十一点，一盏台灯和一台笔记本电脑。",
-    "photo": "typing_dark"
+    "caption": "暮色下，三张索引卡片上分别草绘着三个相互竞争的问题定义。"
    },
-   "narrative": "你保留着本职工作，挤出时间：每周两个晚上和一个周末上午。想法在一点点推进。同事注意到你很疲惫。你的劳动合同里有一条关于兼职的条款，你还没完整读过，心里有个声音说，是时候读一读了。",
-   "prompt": "你如何开始？",
+   "title": "问题验证关卡",
+   "narrative": "两个月的储蓄已经花掉，你的笔记本里装满了互相矛盾的反馈。一个狭窄细分场景存在迫切痛点和适度预算，而你最初设想的宏大平台听起来更让朋友和投资人兴奋，却只换来礼貌的点头。转向意味着推翻数周的构思；坚持宏大愿景能保住面子，却也大大增加了做出无人急需产品的风险。",
+   "prompt": "首版开发，你决定锁定哪一个问题定义？",
    "why": {
-    "text": "副业项目能降低财务风险，也会分散注意力。尽早查看合同可以避免以后出问题。",
+    "text": "聚焦一个让人头疼的具体工作流，是用表面市场空间换取更快的真实付费验证。",
     "evidence": [
-     "c2_e3",
-     "c2_e1"
+     "c2_e1",
+     "c2_e2"
     ]
    },
    "choices": [
     {
-     "id": "read_contract",
-     "label": "阅读合同并询问人力资源部门",
-     "tradeoff": "更稳妥，但可能会引来一些问题。",
+     "id": "narrow_wedge",
+     "label": "聚焦买家反复提到的单一痛点工作流",
+     "tradeoff": "买家画像更清晰、开发更快，但初期市场故事显得偏小。",
+     "risk_tags": [
+      "focused",
+      "niche"
+     ],
      "deltas": {
-      "flexibility": 4,
-      "wellbeing": 2
+      "validation": 9,
+      "skill_readiness": 5,
+      "time_capacity": 4
      },
      "flags": [
-      "contract_checked"
+      "narrowed_wedge"
      ],
-     "next": "interviews"
+     "outcomes": [
+      {
+       "id": "wedge_clicks",
+       "title": "精准定位赢得积极回复",
+       "text": "买家一眼就从你的单句介绍里认出了自己的瓶颈，爽快答应参与测试。",
+       "baseWeight": 60,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "pain_budget_confirmed"
+         },
+         "add": 18,
+         "reason": "有前期预算访谈支撑"
+        }
+       ],
+       "deltas": {
+        "validation": 6,
+        "network_trust": 4
+       },
+       "next": "st_a4"
+      },
+      {
+       "id": "niche_too_small",
+       "title": "痛点真实，但触达决策者较慢",
+       "text": "需求确实存在，但在这个细分垂直领域触达足够多拍板人比预想更耗时。",
+       "baseWeight": 40,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "timing_window": "crowded"
+          }
+         },
+         "add": 10,
+         "reason": "买家收件箱信息过载"
+        }
+       ],
+       "deltas": {
+        "validation": 2,
+        "time_capacity": -3
+       },
+       "next": "st_a4"
+      }
+     ]
     },
     {
-     "id": "talk_customers_b",
-     "label": "周末访谈客户",
-     "tradeoff": "能拿到真实证据，但时间很零碎。",
+     "id": "pivot_adjacent",
+     "label": "转向相邻的数据集成痛点",
+     "tradeoff": "顺应最新的买家证据，但需重置两周的准备工作。",
+     "risk_tags": [
+      "pivot",
+      "reset"
+     ],
      "deltas": {
-      "validation": 10,
+      "validation": 6,
+      "cash_runway": -4,
+      "time_capacity": -5,
+      "skill_readiness": 4
+     },
+     "flags": [
+      "pivoted_early"
+     ],
+     "outcomes": [
+      {
+       "id": "pivot_lands",
+       "title": "相邻痛点立刻引发迫切兴趣",
+       "text": "三位受访者主动追问新集成方案的排期，并直接发来了样本文件。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "interviewed_customers"
+         },
+         "add": 15,
+         "reason": "扎根于真实访谈记录"
+        }
+       ],
+       "deltas": {
+        "validation": 8,
+        "network_trust": 5
+       },
+       "next": "st_a4"
+      },
+      {
+       "id": "pivot_unclear",
+       "title": "新方向带来更重的技术复杂度",
+       "text": "数据集成痛点很真实，但历史遗留格式让首版开发难度远超预期。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "skill_readiness": 50
+          }
+         },
+         "add": 15,
+         "reason": "技术学习曲线更陡"
+        }
+       ],
+       "deltas": {
+        "time_capacity": -5,
+        "skill_readiness": 3
+       },
+       "flags": [
+        "heavy_tech_scope"
+       ],
+       "next": "st_a4"
+      }
+     ]
+    },
+    {
+     "id": "keep_broad_vision",
+     "label": "坚持最初的宏大平台愿景",
+     "tradeoff": "保留大市场野心，但背负未经验证的需求风险。",
+     "risk_tags": [
+      "high_risk",
+      "broad_scope"
+     ],
+     "deltas": {
+      "validation": -5,
+      "wellbeing": 3,
+      "time_capacity": -4
+     },
+     "flags": [
+      "kept_broad_vision"
+     ],
+     "outcomes": [
+      {
+       "id": "vision_attracts_curious",
+       "title": "好奇者众多，承诺却很模糊",
+       "text": "早期注册数字账面不错，但很少有人说得清自己第一步到底要拿它干什么。",
+       "baseWeight": 40,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "expanding"
+          }
+         },
+         "add": 15,
+         "reason": "市场情绪偏乐观"
+        }
+       ],
+       "deltas": {
+        "network_trust": 4,
+        "validation": -2
+       },
+       "next": "st_a4"
+      },
+      {
+       "id": "scope_sprawls",
+       "title": "上线前功能清单翻了一倍",
+       "text": "试图同时讨好三类不同角色把路线图拉得很长，又平白烧掉了一个月。",
+       "baseWeight": 60,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "polite_praise_signal"
+         },
+         "add": 15,
+         "reason": "建立在礼貌却无承诺的夸奖上"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -6,
+        "time_capacity": -6,
+        "validation": -4
+       },
+       "flags": [
+        "scope_creep"
+       ],
+       "next": "st_a4"
+      }
+     ]
+    }
+   ]
+  },
+  "st_a4": {
+   "id": "st_a4",
+   "path": "A",
+   "chapter_id": "ch4",
+   "chapter": "第 3 个月 · 极简 MVP 与范围蔓延",
+   "timeline": "第 3 个月",
+   "difficulty": 3,
+   "tags": [
+    "execution",
+    "product"
+   ],
+   "anim": [
+    "lab",
+    {
+     "time": "night",
+     "obj": "laptop_build"
+    }
+   ],
+   "scene": {
+    "caption": "午夜亮着屏幕的笔记本电脑，周围散落着架构草图与咖啡杯。"
+   },
+   "title": "极简 MVP 与范围蔓延",
+   "narrative": "第三个月，代码写了一半，待办清单的增长速度却比你清空任务还快。一个粗糙的核心功能已经能完成主任务，但计费、权限和细节打磨还没收尾。把简陋版本放出去怕在潜在客户面前丢脸；再花六周打磨看似稳妥，可瞄一眼银行余额，又听闻同行正在上线类似工具，心里顿时沉了下来。",
+   "prompt": "你打算如何从原型跨向首个可交付版本？",
+   "why": {
+    "text": "为未经验证的功能反复打磨会持续消耗资金，却无法检验用户是否愿意为了解决真痛点而容忍粗糙。",
+    "evidence": [
+     "c2_e1",
+     "c2_e5"
+    ]
+   },
+   "choices": [
+    {
+     "id": "ship_lean_mvp",
+     "label": "砍掉次要功能，立刻上线核心工作流",
+     "tradeoff": "能提前数周触达用户，但边角细节显得粗糙。",
+     "risk_tags": [
+      "lean",
+      "fast_feedback"
+     ],
+     "deltas": {
+      "validation": 7,
+      "time_capacity": 5,
+      "skill_readiness": 4
+     },
+     "flags": [
+      "shipped_lean"
+     ],
+     "outcomes": [
+      {
+       "id": "mvp_live_fast",
+       "title": "简陋版本按期上线运行",
+       "text": "核心流程足够稳定地处理真实任务，缺失的页面先靠人工引导补齐。",
+       "baseWeight": 60,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "narrowed_wedge"
+         },
+         "add": 15,
+         "reason": "前期关卡锁定了聚焦范围"
+        }
+       ],
+       "deltas": {
+        "validation": 5,
+        "cash_runway": 2
+       },
+       "next": "st_a5"
+      },
+      {
+       "id": "buggy_edge_cases",
+       "title": "数据边界情况引发早期崩溃",
+       "text": "真实用户文件击穿了你本地没测过的假设，逼得你连续熬了两晚紧急修复。",
+       "baseWeight": 40,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "heavy_tech_scope"
+         },
+         "add": 15,
+         "reason": "历史遗留系统集成复杂"
+        }
+       ],
+       "deltas": {
+        "wellbeing": -5,
+        "time_capacity": -4,
+        "skill_readiness": 4
+       },
+       "next": "st_a5"
+      }
+     ]
+    },
+    {
+     "id": "polish_six_weeks",
+     "label": "再花六周打磨体验与计费系统",
+     "tradeoff": "第一印象更体面，但现金消耗更重且学习变慢。",
+     "risk_tags": [
+      "overbuild",
+      "runway_drain"
+     ],
+     "deltas": {
+      "cash_runway": -9,
+      "skill_readiness": 5,
+      "validation": -3,
       "wellbeing": -3
      },
      "flags": [
-      "interviewed"
+      "polished_before_launch"
      ],
-     "next": "interviews"
+     "outcomes": [
+      {
+       "id": "smooth_onboarding",
+       "title": "整洁的产品赢得早期测试者好评",
+       "text": "自助注册与清爽视觉大幅减少了上手困惑，正式开放时衔接顺畅。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_readiness": 58
+          }
+         },
+         "add": 12,
+         "reason": "扎实的产品打磨功底"
+        }
+       ],
+       "deltas": {
+        "validation": 5,
+        "network_trust": 4
+       },
+       "next": "st_a5"
+      },
+      {
+       "id": "rival_ships_first",
+       "title": "延期烧钱期间被对手抢先发布",
+       "text": "等你终于做好计费系统，声势更大的竞争对手已经占领了发布社区，你的资金缓冲也明显变薄。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "timing_window": "crowded"
+          }
+         },
+         "add": 18,
+         "reason": "市场窗口竞争拥挤"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -5,
+        "validation": -3,
+        "wellbeing": -4
+       },
+       "flags": [
+        "late_to_market"
+       ],
+       "next": "st_a5"
+      }
+     ]
     },
     {
-     "id": "tiny_test",
-     "label": "做一个简单的落地页测试",
-     "tradeoff": "成本低，但信号很微弱。",
+     "id": "manual_hybrid",
+     "label": "后台先用人工顶替自动化，手工引导十位用户",
+     "tradeoff": "零代码浪费且学习最快，但人工交付极为耗神。",
+     "risk_tags": [
+      "concierge",
+      "labor_heavy"
+     ],
      "deltas": {
-      "validation": 6,
-      "runway": -1
+      "validation": 9,
+      "time_capacity": -8,
+      "cash_runway": 3
      },
      "flags": [
-      "landing_test"
+      "concierge_mvp"
      ],
-     "next": "interviews"
-    },
-    {
-     "id": "tell_nobody",
-     "label": "悄悄做事，不告诉任何人",
-     "tradeoff": "阻力小，但没有外部反馈。",
-     "deltas": {
-      "focus": 3,
-      "validation": -2,
-      "wellbeing": -2
-     },
-     "next": "interviews"
+     "outcomes": [
+      {
+       "id": "manual_reveals_gold",
+       "title": "人工交付暴露出买家的真实习惯",
+       "text": "亲手在后台跑通流程，让你看清了用户真正在乎的三个步骤，以及根本不必开发的五个功能。",
+       "baseWeight": 60,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "time_capacity": 50
+          }
+         },
+         "add": 12,
+         "reason": "创始人精力尚有余量"
+        }
+       ],
+       "deltas": {
+        "validation": 7,
+        "skill_readiness": 4
+       },
+       "next": "st_a5"
+      },
+      {
+       "id": "manual_overload",
+       "title": "人工履约塞满了你的全部日程",
+       "text": "手工维护十个账号吞掉了晚上和周末，让你彻底没精力做自动化或拓客。",
+       "baseWeight": 40,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_capacity": 45
+          }
+         },
+         "add": 18,
+         "reason": "精力本就捉襟见肘"
+        }
+       ],
+       "deltas": {
+        "wellbeing": -6,
+        "time_capacity": -5
+       },
+       "next": "st_a5"
+      }
+     ]
     }
    ]
   },
-  "leap_c": {
-   "id": "leap_c",
-   "chapter": "第 0 个月 · 等待室",
-   "title": "等待室",
+  "st_a5": {
+   "id": "st_a5",
+   "path": "A",
+   "chapter_id": "ch5",
+   "chapter": "第 4 个月 · 首次发布与早期获客",
+   "timeline": "第 4 个月",
+   "difficulty": 3,
    "tags": [
-    "decision"
+    "launch",
+    "growth"
+   ],
+   "anim": [
+    "viaduct",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
    ],
    "scene": {
-    "env": "city",
-    "time": "day",
-    "props": [
-     "calendar",
-     "chart"
-    ],
-    "caption": "日历上有一个提醒，标注着“重新审视这个想法”。",
-    "photo": "window_table"
+    "caption": "上线检查清单旁，一块缓慢跳动增长的实时数据看板。"
    },
-   "narrative": "你决定等待。你的工作还不错，存款每月略有增长，你的想法躺在一个笔记文件里。每隔几周你会重读一遍，想到新的角度。你也注意到有竞争对手推出了相关产品，而你不确定该如何面对这个消息。",
-   "prompt": "你如何利用这段等待时间？",
+   "title": "首次发布与早期获客",
+   "narrative": "上线日到来时，远没有你想象中那么波澜壮阔。你发出链接、通知了早期的受访者，然后盯着数据后台。零星几个人注册进来，点看三分钟便悄然离开。一位陌生人发来一封认真的故障反馈邮件。付费广告能立刻买来流量，直接外呼考验耐力，打磨新手引导则需要静下心来。你没有余力同时做好这三件事。",
+   "prompt": "上线后的第一个月，你把主要精力押在哪里？",
    "why": {
-    "text": "等待如果有目的和期限，可以是一种策略。没有这两样，它就可能变成一种不做决定的方式。",
+    "text": "早期上线数据通常体量小且噪音多。真实用户的具体反馈远胜过虚高的流量脉冲。",
     "evidence": [
-     "c2_e4"
+     "c2_e5",
+     "c2_e2"
     ]
    },
    "choices": [
     {
-     "id": "learn_skills",
-     "label": "学习创业所需的技能",
-     "tradeoff": "有用，但进展缓慢。",
+     "id": "direct_outreach_calls",
+     "label": "回访每一位注册用户并开展精准外联",
+     "tradeoff": "转化洞察极深，但情绪消耗大且难以规模化。",
+     "risk_tags": [
+      "outbound",
+      "high_touch"
+     ],
      "deltas": {
-      "focus": 4,
-      "validation": 2,
-      "wellbeing": 2
+      "validation": 8,
+      "network_trust": 6,
+      "wellbeing": -4
      },
      "flags": [
-      "upskilled"
+      "called_early_users"
      ],
-     "next": "interviews"
+     "outcomes": [
+      {
+       "id": "early_adopters_convert",
+       "title": "五位活跃用户成为高频反馈者",
+       "text": "一对一上手通话扫清了令人困惑的配置步骤，把五位注册者转化成了每周活跃用户。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "validation": 48
+          }
+         },
+         "add": 15,
+         "reason": "前期痛点验证扎实"
+        },
+        {
+         "if": {
+          "flag": "shipped_lean"
+         },
+         "add": 8,
+         "reason": "核心流程足够聚焦"
+        }
+       ],
+       "deltas": {
+        "validation": 7,
+        "network_trust": 5
+       },
+       "flags": [
+        "active_early_adopters"
+       ],
+       "next": "st_a6"
+      },
+      {
+       "id": "low_conversion_silence",
+       "title": "多数注册者在首日后销声匿迹",
+       "text": "只有极少数人回复了邮件，说明出于好奇的注册很难自然转化为日常习惯。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "kept_broad_vision"
+         },
+         "add": 15,
+         "reason": "核心价值主张不够清晰"
+        }
+       ],
+       "deltas": {
+        "validation": -2,
+        "wellbeing": -4
+       },
+       "next": "st_a6"
+      }
+     ]
     },
     {
-     "id": "save_hard",
-     "label": "积极储蓄",
-     "tradeoff": "以后有更长的跑道，当下也更安静。",
+     "id": "paid_ads_test",
+     "label": "小额投放付费广告测试真实需求",
+     "tradeoff": "流量数据来得快，但若转化偏弱会迅速烧钱。",
+     "risk_tags": [
+      "paid_ads",
+      "cash_burn"
+     ],
      "deltas": {
-      "runway": 10,
-      "wellbeing": -2
+      "cash_runway": -9,
+      "validation": 4,
+      "time_capacity": 3
      },
      "flags": [
-      "saved"
+      "ran_paid_ads"
      ],
-     "next": "interviews"
+     "outcomes": [
+      {
+       "id": "ad_channel_works",
+       "title": "搜索广告精准捕获高意向买家",
+       "text": "高意向关键词带来了陌生访客，并以可衡量的单线索成本完成了转化。",
+       "baseWeight": 35,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "narrowed_wedge"
+         },
+         "add": 15,
+         "reason": "关键词定位清晰"
+        },
+        {
+         "if": {
+          "world": {
+           "market_climate": "expanding"
+          }
+         },
+         "add": 10,
+         "reason": "获客成本相对友好"
+        }
+       ],
+       "deltas": {
+        "validation": 8,
+        "cash_runway": -2
+       },
+       "flags": [
+        "repeatable_channel"
+       ],
+       "next": "st_a6"
+      },
+      {
+       "id": "ads_burn_cash",
+       "title": "点击进来了，却在落地页直接跳出",
+       "text": "广告费切走了一块现金储备，而访客甚至没走完初始化就关掉了页面。",
+       "baseWeight": 65,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "timing_window": "crowded"
+          }
+         },
+         "add": 15,
+         "reason": "广告竞价偏高"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -6,
+        "validation": -2,
+        "wellbeing": -4
+       },
+       "next": "st_a6"
+      }
+     ]
     },
     {
-     "id": "watch_competitor",
-     "label": "研究竞争对手",
-     "tradeoff": "能了解什么有效，但有照搬的风险。",
+     "id": "content_community",
+     "label": "在垂直专业社区发布深度拆解指南",
+     "tradeoff": "零广告成本且能积累信任，但传播慢且不可控。",
+     "risk_tags": [
+      "organic",
+      "slow_growth"
+     ],
      "deltas": {
-      "validation": 5,
-      "focus": 1
+      "network_trust": 7,
+      "skill_readiness": 4,
+      "time_capacity": -5
      },
      "flags": [
-      "studied_rival"
+      "community_launch"
      ],
-     "next": "interviews"
-    },
-    {
-     "id": "set_date",
-     "label": "设定一个六个月后的决策日期",
-     "tradeoff": "给等待一个形状。",
-     "deltas": {
-      "focus": 4,
-      "flexibility": 3
-     },
-     "flags": [
-      "dated"
-     ],
-     "next": "interviews"
+     "outcomes": [
+      {
+       "id": "post_resonates",
+       "title": "一篇技术拆解文引来精准自然线索",
+       "text": "一线从业者在私密交流群里转发了你的指南，带来了高质量的自然注册。",
+       "baseWeight": 50,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_readiness": 55
+          }
+         },
+         "add": 12,
+         "reason": "可信的专业领域深度"
+        }
+       ],
+       "deltas": {
+        "validation": 6,
+        "network_trust": 6
+       },
+       "next": "st_a6"
+      },
+      {
+       "id": "distribution_silence",
+       "title": "帖子沉入海底，几乎无人问津",
+       "text": "社区版主严格限制推广内容，你的发布帖在几小时内就被淹没了。",
+       "baseWeight": 50,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "network_trust": 45
+          }
+         },
+         "add": 15,
+         "reason": "缺少既有受众基础"
+        }
+       ],
+       "deltas": {
+        "validation": -3,
+        "wellbeing": -3
+       },
+       "next": "st_a6"
+      }
+     ]
     }
    ]
   },
-  "interviews": {
-   "id": "interviews",
-   "chapter": "第2个月 · 客户怎么说",
-   "title": "客户怎么说",
+  "st_a6": {
+   "id": "st_a6",
+   "path": "A",
+   "chapter_id": "ch6",
+   "chapter": "第 6 个月 · 营收现实检验",
+   "timeline": "第 6 个月",
+   "difficulty": 3,
    "tags": [
-    "evidence"
+    "revenue",
+    "pricing"
    ],
-   "scene": {
-    "env": "cafe",
-    "time": "day",
-    "props": [
-     "two_people",
-     "chat"
-    ],
-    "caption": "两个人隔着咖啡馆的小桌子交谈。",
-    "photo": "cafe_window"
-   },
-   "narrative": "你和可能使用你所做产品的人交谈。有些人礼貌地点头，说听起来很棒。有几个人用你没想到的措辞描述了这个问题。有一个人直白地说，他们用电子表格就已经解决了。很难判断这些声音中该相信哪一个，也很容易只听到你希望听到的话。",
-   "prompt": "你如何处理听到的内容？",
-   "variants": [
+   "anim": [
+    "ledger",
     {
-     "id": "int_a",
-     "if": {
-      "path": "A"
-     },
-     "title": "客户怎么说，没有薪水",
-     "narrative": "你和可能使用你所做产品的人交谈，同时储蓄的时钟在你脑后滴答作响。有些人礼貌地点头，说听起来很棒。有一个人直白地说，他们用电子表格就已经解决了。现在每次对话都感觉承载着更多分量，你注意到自己在留意好消息。"
-    },
-    {
-     "id": "int_b",
-     "if": {
-      "path": "B"
-     },
-     "title": "客户怎么说，在零碎时段里",
-     "narrative": "你在日常工作之余安排了几次对话。人们很友善，但时间不多。有几个人用你没想到的措辞描述了这个问题，还有一个人说他们已经在用电子表格处理了。你得到的数据点比你希望的少，而且每一个都建立在大量假设之上。"
+     "time": "day",
+     "obj": "runway_ledger"
     }
    ],
+   "scene": {
+    "caption": "月度支出曲线旁，并排摆着几张收款单与退款申请。"
+   },
+   "title": "营收现实检验",
+   "narrative": "半年没有工资进账，彻底改变了你看待每一张收款单的心态。已有几位用户付了费，但这点收入远不足以覆盖生活开支。两位买家提出了更像外包咨询而非标准产品的定制需求，另有一位早期客户申请了退款。最初的进账证明有人愿意掏钱包，但零散的一次性成交并不自动等于可复制的产品市场契合度。",
+   "prompt": "接下来六十天，你打算如何设计定价与营收结构？",
    "why": {
-    "text": "礼貌的兴趣不等于愿意付费。询问过去的行为通常比询问未来的意图更有信息量。",
+    "text": "早期收入是关键试金石，但如果把定制服务费误当成产品需求，很容易掩盖核心留存偏弱的真相。",
+    "evidence": [
+     "c2_e2",
+     "c2_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "raise_price_annual",
+     "label": "提高定价，并向认真评估的团队推销年付方案",
+     "tradeoff": "直面真实付费意愿并补充现金，但会流失小微用户。",
+     "risk_tags": [
+      "pricing",
+      "cash_flow"
+     ],
+     "deltas": {
+      "validation": 7,
+      "cash_runway": 4,
+      "network_trust": -2
+     },
+     "flags": [
+      "tested_higher_price"
+     ],
+     "outcomes": [
+      {
+       "id": "paying_cohort_forms",
+       "title": "三支团队接受了更高定价",
+       "text": "严肃买家对高价档位毫不犹豫，不仅带来预付现金，也验证了清晰的商业价值。",
+       "baseWeight": 42,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "validation": 54
+          }
+         },
+         "add": 18,
+         "reason": "痛点紧迫度已验证"
+        },
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": -12,
+         "reason": "买家预算偏紧"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 9,
+        "validation": 8
+       },
+       "flags": [
+        "recurring_revenue"
+       ],
+       "next": "st_a7"
+      },
+      {
+       "id": "price_pushback",
+       "title": "买家抵触涨价并要求打折",
+       "text": "多位潜在客户在结算页停步，说明产品目前更像锦上添花，而非刚需。",
+       "baseWeight": 58,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "validation": 48
+          }
+         },
+         "add": 15,
+         "reason": "投资回报率尚未证明"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -2,
+        "validation": 2,
+        "wellbeing": -3
+       },
+       "next": "st_a7"
+      }
+     ]
+    },
+    {
+     "id": "custom_setup_fees",
+     "label": "在标准产品外附加收费的定制实施服务",
+     "tradeoff": "立刻带来现金流入，但有滑向外包公司的风险。",
+     "risk_tags": [
+      "services",
+      "cash_bridge"
+     ],
+     "deltas": {
+      "cash_runway": 9,
+      "time_capacity": -7,
+      "validation": 3
+     },
+     "flags": [
+      "sold_custom_setup"
+     ],
+     "outcomes": [
+      {
+       "id": "setup_funds_product",
+       "title": "实施费拉长了现金流，还摸清了真实流程",
+       "text": "两单付费部署覆盖了三个月开支，并暴露出可以沉淀进产品的共性模式。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_readiness": 54
+          }
+         },
+         "add": 12,
+         "reason": "交付执行能力扎实"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 6,
+        "validation": 4
+       },
+       "flags": [
+        "consulting_bridge"
+       ],
+       "next": "st_a7"
+      },
+      {
+       "id": "agency_trap",
+       "title": "定制需求绑架了产品路线图",
+       "text": "每个客户都要互不兼容的专属功能，核心产品迭代陷入停滞，精力也被掏空。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_capacity": 48
+          }
+         },
+         "add": 15,
+         "reason": "交付人手过于吃紧"
+        }
+       ],
+       "deltas": {
+        "time_capacity": -6,
+        "validation": -3,
+        "wellbeing": -4
+       },
+       "next": "st_a7"
+      }
+     ]
+    },
+    {
+     "id": "keep_free_tier",
+     "label": "维持低价甚至免费，以换取更大采用规模",
+     "tradeoff": "降低注册门槛，但让现金流承压且容易吸引低意向用户。",
+     "risk_tags": [
+      "freemium",
+      "runway_risk"
+     ],
+     "deltas": {
+      "cash_runway": -7,
+      "validation": 2,
+      "network_trust": 4
+     },
+     "flags": [
+      "low_price_volume"
+     ],
+     "outcomes": [
+      {
+       "id": "word_of_mouth_grows",
+       "title": "同行之间开始自然口碑传播",
+       "text": "低门槛带来一批活跃用户并主动邀请同事，只是账面收入依然微薄。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "active_early_adopters"
+         },
+         "add": 15,
+         "reason": "首批用户参与度高"
+        }
+       ],
+       "deltas": {
+        "validation": 6,
+        "network_trust": 5
+       },
+       "next": "st_a7"
+      },
+      {
+       "id": "support_without_cash",
+       "title": "客服工单激增，收入却纹丝不动",
+       "text": "免费和低价用户每周消耗大量支持时间，你的银行账户却在持续缩水。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 42
+          }
+         },
+         "add": 15,
+         "reason": "现金缓冲偏低"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -5,
+        "time_capacity": -6,
+        "wellbeing": -4
+       },
+       "next": "st_a7"
+      }
+     ]
+    }
+   ]
+  },
+  "st_a7": {
+   "id": "st_a7",
+   "path": "A",
+   "chapter_id": "ch7",
+   "chapter": "第 8 个月 · 留存与 PMF 信号",
+   "timeline": "第 8 个月",
+   "difficulty": 4,
+   "tags": [
+    "retention",
+    "product"
+   ],
+   "anim": [
+    "lab",
+    {
+     "time": "dusk",
+     "obj": "laptop_build"
+    }
+   ],
+   "scene": {
+    "caption": "午后渐暗的光线下，显示器上呈现着一条趋于平缓的留存曲线。"
+   },
+   "title": "留存与 PMF 信号",
+   "narrative": "第八个月，虚荣指标已经给不了你安慰。同期群日志讲出了更直白的事实：上季度注册的人里有一半在第三周后就不再登录，但有一小群深度用户每天都在高频使用其中一个极窄的功能。解决深层流程卡点需要暂停拉新，并砍掉你花了好几个月写出来的功能；而无视流失，就等于不停往漏水的桶里倒水。",
+   "prompt": "面对这份留存数据，你打算如何应对？",
+   "why": {
+    "text": "小群体的高频复购与复用，远比漏斗顶部的注册量更有说服力。砍掉没人用的功能，往往能让真正有价值的部分浮出水面。",
     "evidence": [
      "c2_e2",
      "c2_e5"
@@ -600,76 +1919,224 @@
    },
    "choices": [
     {
-     "id": "pivot_problem",
-     "label": "聚焦到人们描述最多的问题",
-     "tradeoff": "更清晰，但想法更小。",
+     "id": "product_surgery",
+     "label": "围绕深度用户反复使用的单一功能重构产品",
+     "tradeoff": "显著夯实留存，但短期内新增注册会停滞。",
+     "risk_tags": [
+      "focus",
+      "refactor"
+     ],
      "deltas": {
-      "validation": 8,
-      "focus": 5,
-      "flexibility": -2
+      "validation": 9,
+      "skill_readiness": 5,
+      "time_capacity": -5
      },
      "flags": [
-      "narrowed"
+      "focused_retention"
      ],
-     "next": "launch"
+     "outcomes": [
+      {
+       "id": "retention_stabilizes",
+       "title": "核心客群稳步留存并扩大使用",
+       "text": "剥离冗余功能后，核心客群的周回访率翻倍，并开始带来转介绍。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "validation": 55
+          }
+         },
+         "add": 18,
+         "reason": "清晰的核心用户证据"
+        }
+       ],
+       "deltas": {
+        "validation": 8,
+        "wellbeing": 4
+       },
+       "flags": [
+        "niche_profit"
+       ],
+       "next": "st_a8"
+      },
+      {
+       "id": "churn_persists",
+       "title": "流程阻力比界面问题更深",
+       "text": "哪怕精简了产品，用户依然流失，因为替换旧工具需要整个团队协同拍板。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "validation": 50
+          }
+         },
+         "add": 15,
+         "reason": "底层使用习惯偏弱"
+        }
+       ],
+       "deltas": {
+        "validation": -2,
+        "wellbeing": -4
+       },
+       "next": "st_a8"
+      }
+     ]
     },
     {
-     "id": "ask_pay",
-     "label": "询问他们是否愿意付费，以及付多少",
-     "tradeoff": "更难的问题，但答案更真实。",
+     "id": "chase_new_leads",
+     "label": "继续猛推外联销售，用新增盖过流失",
+     "tradeoff": "账面流水还能往前走，但会加速烧钱并掩盖产品短板。",
+     "risk_tags": [
+      "leaky_bucket",
+      "burnout"
+     ],
      "deltas": {
-      "validation": 10,
-      "wellbeing": -2
+      "cash_runway": -6,
+      "wellbeing": -5,
+      "validation": -2
      },
      "flags": [
-      "asked_price"
+      "pushed_top_of_funnel"
      ],
-     "next": "launch"
+     "outcomes": [
+      {
+       "id": "sales_buy_time",
+       "title": "新签单让收入继续小幅攀升",
+       "text": "密集外联签下几个新客户，暂时稳住了士气，却没能解决老用户为何离开。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "expanding"
+          }
+         },
+         "add": 12,
+         "reason": "市场买家需求活跃"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 4,
+        "time_capacity": -5
+       },
+       "next": "st_a8"
+      },
+      {
+       "id": "leaky_bucket_bites",
+       "title": "退订速度追平了新签速度",
+       "text": "每签下一个新客户就刚好抵消一个流失客户，净增长停滞，日程也被彻底榨干。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "wellbeing": 46
+          }
+         },
+         "add": 12,
+         "reason": "创始人疲惫拖累跟进质量"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -5,
+        "wellbeing": -5
+       },
+       "next": "st_a10"
+      }
+     ]
     },
     {
-     "id": "keep_vision",
-     "label": "坚持你最初的愿景",
-     "tradeoff": "忠于你的想法，但风险更高。",
+     "id": "interview_churned",
+     "label": "与每一位流失客户做坦诚的退订访谈",
+     "tradeoff": "过程刺耳扎心，但能挖出结构性卡点。",
+     "risk_tags": [
+      "evidence",
+      "emotional_cost"
+     ],
      "deltas": {
-      "validation": -4,
-      "focus": 3,
-      "wellbeing": 2
+      "validation": 7,
+      "wellbeing": -4,
+      "network_trust": 4
      },
-     "next": "launch"
-    },
-    {
-     "id": "more_interviews",
-     "label": "再做十次访谈",
-     "tradeoff": "更多数据，但发布更晚。",
-     "deltas": {
-      "validation": 6,
-      "runway": -3
-     },
-     "next": "launch"
+     "flags": [
+      "churn_audited"
+     ],
+     "outcomes": [
+      {
+       "id": "fixable_blocker",
+       "title": "缺失一项导出功能卡住了团队续费",
+       "text": "流失用户直接指出了让主管放弃续费的报表缺口，给了你极其明确的修复方向。",
+       "baseWeight": 60,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "called_early_users"
+         },
+         "add": 12,
+         "reason": "与用户保持直接沟通"
+        }
+       ],
+       "deltas": {
+        "validation": 7,
+        "skill_readiness": 4
+       },
+       "next": "st_a8"
+      },
+      {
+       "id": "structural_mismatch",
+       "title": "痛点一年只发生一次",
+       "text": "退订通话揭示这是低频偶发痛点而非每周刚需，订阅制续费在结构上很难成立。",
+       "baseWeight": 40,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": 10,
+         "reason": "客户严审低频工具预算"
+        }
+       ],
+       "deltas": {
+        "validation": 3,
+        "cash_runway": -3,
+        "wellbeing": -3
+       },
+       "next": "st_a8"
+      }
+     ]
     }
    ]
   },
-  "launch": {
-   "id": "launch",
-   "chapter": "第4个月 · 发布",
-   "title": "发布",
+  "st_a8": {
+   "id": "st_a8",
+   "path": "A",
+   "chapter_id": "ch8",
+   "chapter": "第 9 个月 · 团队与合伙磨合",
+   "timeline": "第 9 个月",
+   "difficulty": 4,
    "tags": [
-    "decision"
+    "team",
+    "capacity"
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "night",
+     "obj": "contract_scroll"
+    }
    ],
    "scene": {
-    "env": "city",
-    "time": "day",
-    "props": [
-     "rocket",
-     "laptop"
-    ],
-    "caption": "一台笔记本电脑在清晨显示着第一个发布页面。",
-    "photo": "desk_topdown"
+    "caption": "深夜桌前相对的两把椅子，桌面摊着一份股权分配草案。"
    },
-   "narrative": "是时候把东西摆到人们面前了。你有一个能用的版本，大体上能用。几天内有几个用户注册，然后大多数人就没动静了。一条评论说它“有前景但令人困惑”。你可以打磨、做广告或更多倾听，但你无法三样都做。",
-   "prompt": "发布周是什么样子？",
+   "title": "团队与合伙磨合",
+   "narrative": "连续九个月单打独斗或小团队高压运转，把执行中的每道裂缝都暴露了出来。销售、客服与研发每周都在打架，一位关键协作者或潜在合伙人也开始就工作量、节奏和股权提出尖锐问题。拉人入伙能分担重压、补齐能力，但预期错位比单干更能拖垮公司；继续独行能保持决策迅速，却会把个人精力逼到墙角。",
+   "prompt": "你打算如何应对眼前的团队与精力瓶颈？",
    "why": {
-    "text": "早期的牵引力往往很小且嘈杂。你如何解读最初的信号，比第一个数字更重要。",
+    "text": "清晰的分工、股权成熟条款以及坦诚的节奏对齐，能在压力见顶时避免团队中途撕裂。",
     "evidence": [
      "c2_e5",
      "c2_e6"
@@ -677,185 +2144,807 @@
    },
    "choices": [
     {
-     "id": "fix_confusion",
-     "label": "修复让用户困惑的地方",
-     "tradeoff": "更好的产品，但没有新的触达。",
+     "id": "align_vesting_roles",
+     "label": "与合伙人正式敲定职责分工及四年股权成熟机制",
+     "tradeoff": "分担执行负荷并分享股权，但必须直面严肃的法务谈判。",
+     "risk_tags": [
+      "equity",
+      "alignment"
+     ],
      "deltas": {
-      "validation": 6,
-      "focus": 4
+      "time_capacity": 8,
+      "network_trust": 6,
+      "cash_runway": -3
      },
      "flags": [
-      "fixed_ux"
+      "partner_aligned"
      ],
-     "next": "cash"
+     "setStatus": {
+      "commitment": "cofounder_aligned"
+     },
+     "outcomes": [
+      {
+       "id": "team_clicks",
+       "title": "权责明晰释放出执行速度",
+       "text": "把产品与销售边界划清并签下规范的成熟期条款后，团队节奏与士气同步回升。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "network_trust": 52
+          }
+         },
+         "add": 15,
+         "reason": "高度互信基础"
+        },
+        {
+         "if": {
+          "profile": {
+           "cofounder": "aligned"
+          }
+         },
+         "add": 15,
+         "reason": "前期已有合伙人共识"
+        }
+       ],
+       "deltas": {
+        "time_capacity": 6,
+        "wellbeing": 5,
+        "validation": 4
+       },
+       "next": "st_a9"
+      },
+      {
+       "id": "partner_friction",
+       "title": "数周内便暴露出节奏落差",
+       "text": "双方在销售紧迫感与投入时长上分歧不断，在资金吃紧时反倒拖慢了决策。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "profile": {
+           "cofounder": "solo"
+          }
+         },
+         "add": 15,
+         "reason": "合伙关系未经高压检验"
+        }
+       ],
+       "deltas": {
+        "wellbeing": -6,
+        "time_capacity": -4,
+        "network_trust": -4
+       },
+       "next": "st_a9"
+      }
+     ]
     },
     {
-     "id": "spend_ads",
-     "label": "把钱花在广告上",
-     "tradeoff": "快速触达，但现金流出。",
+     "id": "hire_parttime_contractor",
+     "label": "保持独自持股，雇佣范围明确的外包协助",
+     "tradeoff": "保住全部股权和干脆的决策权，但每周都要真金白银付账。",
+     "risk_tags": [
+      "cash_burn",
+      "autonomy"
+     ],
      "deltas": {
-      "validation": 3,
-      "runway": -8
+      "cash_runway": -8,
+      "time_capacity": 9,
+      "wellbeing": 4
      },
      "flags": [
-      "spent_ads"
+      "used_contractor"
      ],
-     "next": "cash"
+     "outcomes": [
+      {
+       "id": "contractor_delivers",
+       "title": "明确范围的冲刺清空了技术积压",
+       "text": "一位资深自由开发者在三周内稳妥交付了计费与接口里程碑，几乎没有沟通内耗。",
+       "baseWeight": 60,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 42
+          }
+         },
+         "add": 12,
+         "reason": "预算足以聘请资深人手"
+        }
+       ],
+       "deltas": {
+        "skill_readiness": 5,
+        "validation": 4
+       },
+       "next": "st_a9"
+      },
+      {
+       "id": "contractor_rework",
+       "title": "交接缺陷反倒吃掉了省下的时间",
+       "text": "需求边界模糊导致代码脆弱不堪，你付完账单后还得亲自动手重写一遍。",
+       "baseWeight": 40,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 36
+          }
+         },
+         "add": 15,
+         "reason": "预算受限被迫选择最低报价"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -4,
+        "time_capacity": -5,
+        "wellbeing": -4
+       },
+       "next": "st_a10"
+      }
+     ]
     },
     {
-     "id": "call_users",
-     "label": "给每一位注册用户打电话",
-     "tradeoff": "深度学习，而且耗时费力。",
+     "id": "stay_solo_cut_scope",
+     "label": "继续单干，主动削减路线图以保护精力",
+     "tradeoff": "零资金流出、零股权稀释，但功能迭代速度放缓。",
+     "risk_tags": [
+      "lean",
+      "capacity_cap"
+     ],
      "deltas": {
-      "validation": 8,
-      "wellbeing": -3
+      "cash_runway": 4,
+      "wellbeing": 5,
+      "time_capacity": -4
      },
      "flags": [
-      "called_users"
+      "solo_disciplined"
      ],
-     "next": "cash"
-    },
-    {
-     "id": "hold_launch",
-     "label": "暂缓发布，继续改进",
-     "tradeoff": "更稳妥，但时间在流逝。",
-     "deltas": {
-      "focus": 2,
-      "runway": -4,
-      "validation": -1
-     },
-     "next": "cash"
+     "outcomes": [
+      {
+       "id": "lean_solo_rhythm",
+       "title": "可持续的个人节奏稳住了阵脚",
+       "text": "砍掉非核心功能后，你每周都能稳定交付，没有再陷入透支状态。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "wellbeing": 48
+          }
+         },
+         "add": 12,
+         "reason": "基础精力状态良好"
+        }
+       ],
+       "deltas": {
+        "wellbeing": 4,
+        "skill_readiness": 4
+       },
+       "next": "st_a9"
+      },
+      {
+       "id": "solo_bottleneck",
+       "title": "客服与销售被研发工作拖在后面",
+       "text": "一个人兼顾所有角色，导致高意向线索等上五天才收到回复，推进势头受挫。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_capacity": 44
+          }
+         },
+         "add": 15,
+         "reason": "可用精力余量偏低"
+        }
+       ],
+       "deltas": {
+        "validation": -3,
+        "wellbeing": -5
+       },
+       "next": "st_a10"
+      }
+     ]
     }
    ]
   },
-  "cash": {
-   "id": "cash",
-   "chapter": "第7个月 · 现金压力",
-   "title": "现金压力",
+  "st_a9": {
+   "id": "st_a9",
+   "path": "A",
+   "chapter_id": "ch9",
+   "chapter": "第 10 个月 · 投资人与融资接触",
+   "timeline": "第 10 个月",
+   "difficulty": 4,
    "tags": [
-    "cost",
-    "risk"
+    "funding",
+    "negotiation"
    ],
-   "scene": {
-    "env": "home",
-    "time": "night",
-    "props": [
-     "coins",
-     "laptop"
-    ],
-    "caption": "夜里，笔记本电脑旁放着收据和计算器。",
-    "photo": "stressed_laptop"
-   },
-   "narrative": "时间过得比工作进展还快。你打开表格，最下面的数字比你记忆中更小。收入即便有，也少得可怜。朋友问起进展，你用半真半假的乐观话回答。下一个决定取决于你如何解读自己的数字。",
-   "prompt": "你如何应对这些数字？",
-   "variants": [
+   "anim": [
+    "boardroom",
     {
-     "id": "cash_a",
-     "if": {
-      "path": "A",
-      "max": {
-       "runway": 40
-      }
-     },
-     "title": "现金紧张，没有薪水",
-     "narrative": "没有薪水，表格是你每天早上打开的第一样东西。最下面的数字比你记忆中更小。收入少得可怜。朋友问起进展，你用半真半假的乐观话回答。你心里有一部分已经在起草另一个版本的故事，在那个版本里你回去上班了。"
-    },
-    {
-     "id": "cash_b",
-     "if": {
-      "path": "B"
-     },
-     "title": "现金尚可，精力不足",
-     "narrative": "你的薪水能覆盖开销，所以现金不是问题。精力才是。每天晚上你都得在休息和创业之间做选择。一位同事问你还好吗。收入不多，进展真实但缓慢，你开始问自己，副业这条路能否达到这个想法所需的速度。"
+     "time": "day",
+     "obj": "term_sheet"
     }
    ],
+   "scene": {
+    "caption": "玻璃会议桌上放着一份纸质投资意向书，控制权条款被荧光笔标出。"
+   },
+   "title": "投资人与融资接触",
+   "narrative": "第十个月，一家天使合投组织和一只小型种子基金看到你的早期进展后约了面谈。投资人的兴趣让人倍感鼓舞，但礼貌的合伙人会议很少直接变成到账资金。正式启动融资会把你从产品和销售中抽离数周，且其中一位有意向的投资人在金额不大的支票上附加了苛刻的控制条款。继续自力更生能守住控制权，但容错空间会更小。",
+   "prompt": "当下你打算如何处理外部融资？",
    "why": {
-    "text": "许多创业项目在想法耗尽之前就先缺了钱。削减成本、融资或找到付费客户，是同一个问题的不同答案。",
+    "text": "投资人的热情不等于资金到账。融资往往耗时数月，苛刻条款或漫长尽调可能比预期更快耗尽现金。",
     "evidence": [
-     "c2_e3",
-     "c2_e6"
+     "c2_e6",
+     "c2_e2"
     ]
    },
    "choices": [
     {
-     "id": "cut_costs",
-     "label": "削减成本，延长跑道",
-     "tradeoff": "争取时间，但拖慢增长。",
+     "id": "run_tight_raise",
+     "label": "开展为期六周、设好上限的紧凑天使轮融资",
+     "tradeoff": "有机会换来十八个月现金流，但会分散服务客户的精力。",
+     "risk_tags": [
+      "fundraising",
+      "distraction"
+     ],
      "deltas": {
-      "runway": 10,
-      "focus": 2,
-      "wellbeing": -2
+      "time_capacity": -8,
+      "network_trust": 5,
+      "validation": -2
      },
      "flags": [
-      "cut_costs"
+      "pitched_investors"
      ],
-     "next": "review"
+     "outcomes": [
+      {
+       "id": "clean_round_closes",
+       "title": "实干派天使以干净条款完成交割",
+       "text": "四位行业实干派按标准条款支持你的细分方向，既拉长了资金储备，又没有苛刻控制权。",
+       "if": {
+        "min": {
+         "validation": 54
+        }
+       },
+       "baseWeight": 32,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "funding_climate": "open"
+          }
+         },
+         "add": 20,
+         "reason": "融资环境相对开放"
+        },
+        {
+         "if": {
+          "min": {
+           "network_trust": 55
+          }
+         },
+         "add": 15,
+         "reason": "行业前辈熟人引荐"
+        },
+        {
+         "if": {
+          "world": {
+           "funding_climate": "constrained"
+          }
+         },
+         "add": -15,
+         "reason": "投资人出手偏谨慎"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 20,
+        "wellbeing": 5,
+        "network_trust": 6
+       },
+       "flags": [
+        "funding_closed"
+       ],
+       "setStatus": {
+        "funding": "verified"
+       },
+       "next": "st_a11"
+      },
+      {
+       "id": "harsh_term_sheet",
+       "title": "拿到的意向书附带沉重控制条款",
+       "text": "领投方只愿在附带高额清算优先权和一票否决权的前提下出资，逼你直面控制权取舍。",
+       "baseWeight": 28,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "funding_climate": "constrained"
+          }
+         },
+         "add": 15,
+         "reason": "偏向投资方的买方市场"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -3,
+        "wellbeing": -4
+       },
+       "flags": [
+        "saw_harsh_terms"
+       ],
+       "next": "st_a10"
+      },
+      {
+       "id": "polite_passes",
+       "title": "漫长尽调最终换来礼貌婉拒",
+       "text": "投资人表示很看好赛道，但希望看到留存翻倍后再聊，白白耗掉你六周势头。",
+       "baseWeight": 40,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "funding_climate": "constrained"
+          }
+         },
+         "add": 20,
+         "reason": "种子轮筛选严苛"
+        },
+        {
+         "if": {
+          "max": {
+           "validation": 50
+          }
+         },
+         "add": 15,
+         "reason": "留存证据尚显单薄"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -7,
+        "wellbeing": -5,
+        "time_capacity": -4
+       },
+       "flags": [
+        "investors_passed"
+       ],
+       "next": "st_a10"
+      }
+     ]
     },
     {
-     "id": "seek_funding",
-     "label": "寻求外部融资",
-     "tradeoff": "可能有帮助，但要花几个月，且没有保证。",
+     "id": "strategic_pilot_deal",
+     "label": "暂不找风投，转向大客户推销付费战略试点",
+     "tradeoff": "不稀释股权且能拿到真金白银和背书，但大企业采购流程缓慢。",
+     "risk_tags": [
+      "enterprise",
+      "non_dilutive"
+     ],
      "deltas": {
-      "runway": 4,
-      "focus": -6,
-      "flexibility": -3
+      "validation": 6,
+      "network_trust": 5,
+      "time_capacity": -5
      },
      "flags": [
-      "sought_funding"
+      "pitched_strategic_pilot"
      ],
-     "next": "review"
+     "outcomes": [
+      {
+       "id": "strategic_deal_signed",
+       "title": "中型客户预付了年度试点合同",
+       "text": "一家区域龙头预付了整年费用，在不让渡股权的情况下解了燃眉之急。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "validation": 52
+          }
+         },
+         "add": 15,
+         "reason": "流程回报率已获证实"
+        },
+        {
+         "if": {
+          "world": {
+           "market_climate": "expanding"
+          }
+         },
+         "add": 10,
+         "reason": "企业级采购预算健康"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 14,
+        "validation": 7,
+        "wellbeing": 4
+       },
+       "flags": [
+        "paid_pilot_won",
+        "niche_profit"
+       ],
+       "setStatus": {
+        "funding": "verified"
+       },
+       "next": "st_a11"
+      },
+      {
+       "id": "procurement_delays",
+       "title": "安全审查让签约一拖数月",
+       "text": "内部推动者非常认可产品，但法务与信息安全评审把实际打款拖过了你的现金舒适区。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "admin_friction": "delayed"
+          }
+         },
+         "add": 18,
+         "reason": "大企业采购审批迟缓"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -5,
+        "time_capacity": -4,
+        "wellbeing": -3
+       },
+       "next": "st_a10"
+      }
+     ]
     },
     {
-     "id": "freelance",
-     "label": "接有偿工作来资助创业",
-     "tradeoff": "钱更稳妥，创业时间更少。",
+     "id": "bootstrap_focus",
+     "label": "婉拒投资人约见，全力死磕单位经济效益",
+     "tradeoff": "保住全部专注力与控制权，但增长速度受限于手头现金。",
+     "risk_tags": [
+      "bootstrapped",
+      "cash_tight"
+     ],
      "deltas": {
-      "runway": 8,
-      "focus": -4,
-      "wellbeing": 1
+      "validation": 6,
+      "time_capacity": 6,
+      "cash_runway": 2
      },
      "flags": [
-      "freelanced"
+      "stayed_bootstrapped"
      ],
-     "next": "review"
-    },
-    {
-     "id": "push_sales",
-     "label": "更用力地争取付费客户",
-     "tradeoff": "解决根本原因，但结果不确定。",
-     "deltas": {
-      "validation": 7,
-      "wellbeing": -4,
-      "runway": -2
-     },
-     "flags": [
-      "sales_push"
-     ],
-     "next": "review"
+     "outcomes": [
+      {
+       "id": "breakeven_sight",
+       "title": "精益细分业务逼近月度盈亏平衡",
+       "text": "少了融资干扰，稳定的续费与更紧的成本让月度净消耗接近归零。",
+       "if": {
+        "min": {
+         "validation": 56,
+         "cash_runway": 40
+        }
+       },
+       "baseWeight": 48,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "lean_ops"
+         },
+         "add": 15,
+         "reason": "固定开支维持低位"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 8,
+        "wellbeing": 6
+       },
+       "flags": [
+        "niche_profit",
+        "scaled_lean"
+       ],
+       "setStatus": {
+        "funding": "verified"
+       },
+       "next": "st_a11"
+      },
+      {
+       "id": "cash_still_tight",
+       "title": "进展真实，但储蓄仍在缓慢缩水",
+       "text": "老客户满意度不错，只是自然增长速度还略微跑不赢每月生活账单。",
+       "baseWeight": 52,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 42
+          }
+         },
+         "add": 15,
+         "reason": "剩余储备已然偏薄"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -5,
+        "wellbeing": -3
+       },
+       "next": "st_a10"
+      }
+     ]
     }
    ]
   },
-  "review": {
-   "id": "review",
-   "chapter": "第10个月 · 战略复盘",
-   "title": "战略复盘",
+  "st_a10": {
+   "id": "st_a10",
+   "path": "A",
+   "chapter_id": "ch9",
+   "chapter": "第 11 个月 · 现金流危机与过渡方案",
+   "timeline": "第 11 个月",
+   "difficulty": 5,
    "tags": [
-    "decision"
+    "runway",
+    "recovery"
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "night",
+     "obj": "runway_ledger"
+    }
    ],
    "scene": {
-    "env": "street",
-    "time": "dusk",
-    "props": [
-     "map",
-     "person"
-    ],
-    "caption": "黄昏时分，一个人在人行横道前驻足。",
-    "photo": "crossing_dusk"
+    "caption": "餐桌上摆着票据、手机银行界面，以及标出三个月后红线的日历。"
    },
-   "narrative": "你留出一个下午，退后一步看全局：你学到了什么，花了什么，感受如何。证据比开始时更多，而且指向不止一个方向。此时，坚持原路、改变方向或停下来，都是诚实的选择。",
-   "prompt": "你决定怎么做？",
+   "title": "现金流危机与过渡方案",
+   "narrative": "表格里已经没有乐观修饰的余地。如果没有新资金入账，九十天内就会击穿你的个人应急底线。朋友们还以为你风生水起，而你正对着实打实的家庭开支，权衡一个仍有生机的产品。盲目负债硬撑可能需要好几年才能填平；接咨询过渡、大幅降本，或体面规划退路，都是诚实的求生之举。",
+   "prompt": "在跌破个人底线前，你如何应对这次资金吃紧？",
    "why": {
-    "text": "定期复盘让停止、转向和继续成为平等的选项，而不是默认选项。",
+    "text": "守住最后三个月的生活底线能保住清醒判断与体面，无论你接下来选择过渡、转向还是重返职场。",
+    "evidence": [
+     "c2_e6",
+     "c2_e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "sell_consulting_bridge",
+     "label": "接一份每周三天的顾问合同作为现金流过渡",
+     "tradeoff": "立刻止住资金失血，但产品推进速度会大幅放慢。",
+     "risk_tags": [
+      "bridge",
+      "slower_growth"
+     ],
+     "deltas": {
+      "cash_runway": 14,
+      "time_capacity": -8,
+      "wellbeing": 4
+     },
+     "flags": [
+      "consulting_bridge"
+     ],
+     "setStatus": {
+      "funding": "partial"
+     },
+     "outcomes": [
+      {
+       "id": "bridge_stabilizes",
+       "title": "咨询回款迅速止住现金失血",
+       "text": "付费客户工作覆盖了每月生活费，让你能在稳住局面的同时继续打磨产品定价。",
+       "baseWeight": 65,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_readiness": 52
+          }
+         },
+         "add": 15,
+         "reason": "具备市场认可的专业技能"
+        },
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": -15,
+         "reason": "自由职业市场偏冷"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 8,
+        "wellbeing": 5
+       },
+       "next": "st_a11"
+      },
+      {
+       "id": "bridge_drains_energy",
+       "title": "客户项目保住了账单，产品却陷入停滞",
+       "text": "合同足够交房租，但紧迫的客户交付节点让你几乎无暇顾及自己的产品用户。",
+       "baseWeight": 35,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_capacity": 42
+          }
+         },
+         "add": 15,
+         "reason": "创始人日程已严重透支"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 4,
+        "wellbeing": -4,
+        "validation": -3
+       },
+       "next": "st_a11"
+      }
+     ]
+    },
+    {
+     "id": "cut_burn_final_sprint",
+     "label": "砍掉全部非必要开支，做一次六十天聚焦销售冲刺",
+     "tradeoff": "保住最后两个月的全情投入，但若业绩未达标个人压力极大。",
+     "risk_tags": [
+      "high_stakes",
+      "austerity"
+     ],
+     "deltas": {
+      "cash_runway": 6,
+      "wellbeing": -7,
+      "validation": 5
+     },
+     "flags": [
+      "austerity_sprint"
+     ],
+     "outcomes": [
+      {
+       "id": "sprint_lands_renewals",
+       "title": "聚焦销售冲刺拿下关键年付续约",
+       "text": "屏蔽一切杂念让你签下四笔年度续费，把现金流稳稳拉进了下一年。",
+       "baseWeight": 42,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "validation": 54
+          }
+         },
+         "add": 18,
+         "reason": "用户认可核心产品价值"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 10,
+        "validation": 6,
+        "wellbeing": 3
+       },
+       "flags": [
+        "niche_profit"
+       ],
+       "next": "st_a11"
+      },
+      {
+       "id": "sprint_falls_short",
+       "title": "回款未能覆盖月度生活开支",
+       "text": "两单合同拖到了下个季度，储备依然单薄，逼着你在第十二个月做出诚实抉择。",
+       "baseWeight": 58,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": 15,
+         "reason": "客户审批签字缓慢"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -7,
+        "wellbeing": -5
+       },
+       "next": "st_a11"
+      }
+     ]
+    },
+    {
+     "id": "prepare_orderly_exit",
+     "label": "守住应急底线，体面准备重返职场",
+     "tradeoff": "保住储蓄与口碑，但结束这一阶段的全职冲刺。",
+     "risk_tags": [
+      "recovery",
+      "reputation"
+     ],
+     "deltas": {
+      "cash_runway": 8,
+      "wellbeing": 8,
+      "validation": -4
+     },
+     "flags": [
+      "orderly_shutdown"
+     ],
+     "setStatus": {
+      "employment": "searching",
+      "commitment": "paused"
+     },
+     "outcomes": [
+      {
+       "id": "soft_landing_interviews",
+       "title": "创业实战经历为你打开资深岗位面试",
+       "text": "写下坦诚的复盘笔记并为客户做好数据导出，赢得了同行尊重与猎头的快速联系。",
+       "baseWeight": 65,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "network_trust": 48
+          }
+         },
+         "add": 15,
+         "reason": "良好的职业口碑积累"
+        }
+       ],
+       "deltas": {
+        "network_trust": 6,
+        "wellbeing": 5
+       },
+       "flags": [
+        "returned_to_job"
+       ],
+       "next": "st_a11"
+      },
+      {
+       "id": "slow_reentry",
+       "title": "求职周期比预想更长",
+       "text": "干脆止损立刻停住了烧钱，但招聘流程运转缓慢，考验着你的耐心。",
+       "baseWeight": 35,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": 15,
+         "reason": "招聘市场整体偏冷"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -3,
+        "wellbeing": -2
+       },
+       "flags": [
+        "returned_to_job"
+       ],
+       "next": "st_a11"
+      }
+     ]
+    }
+   ]
+  },
+  "st_a11": {
+   "id": "st_a11",
+   "path": "A",
+   "chapter_id": "ch10",
+   "chapter": "第 12 个月 · 首年战略复盘",
+   "timeline": "第 12 个月",
+   "difficulty": 4,
+   "tags": [
+    "decision",
+    "review"
+   ],
+   "anim": [
+    "horizon",
+    {
+     "time": "dusk",
+     "obj": "compass_node"
+    }
+   ],
+   "scene": {
+    "caption": "暮色中城市灯火渐起，安静阳台上的年终账本摊开在手边。"
+   },
+   "title": "首年战略复盘",
+   "narrative": "交还工牌整整十二个月后，你摊开完整的年终账本：真实付费用户、流失记录、剩余现金以及自己的身心状态。第零个月的幻想早已褪去，取而代之的是实战换来的硬证据。继续深耕盈利的细分市场、以咨询加产品的混合模式稳步前行，或体面收官带着更锐利的判断重返行业，都是站得住脚的选择。唯有不作决定地随波逐流，才会让你付出更大代价。",
+   "prompt": "面对第二年，你做出怎样的决定？",
+   "why": {
+    "text": "定期的年度复盘把扩张、过渡与体面收尾视为平等的战略选项，而不是被迫接受的默认结果。",
     "evidence": [
      "c2_e4",
      "c2_e6"
@@ -863,230 +2952,4985 @@
    },
    "choices": [
     {
-     "id": "double_down",
-     "label": "加倍投入有效的事",
-     "tradeoff": "保持势头，也承担更多风险。",
+     "id": "scale_niche_year2",
+     "label": "在第二年全力深耕已验证的细分市场",
+     "tradeoff": "放大来之不易的增长势能，但继续承担个人财务敞口。",
+     "risk_tags": [
+      "commit",
+      "growth"
+     ],
      "deltas": {
-      "focus": 4,
-      "validation": 4,
-      "runway": -4,
-      "flexibility": -3
+      "validation": 6,
+      "skill_readiness": 4,
+      "cash_runway": -3
      },
      "flags": [
-      "doubled"
+      "scaled_lean"
      ],
-     "next": "@end"
+     "outcomes": [
+      {
+       "id": "niche_compounds",
+       "title": "克制的细分业务站稳脚跟进入第二年",
+       "text": "清晰的定位、干净的成本与稳定的老客户，为第二年打下了扎实的运营地基。",
+       "if": {
+        "min": {
+         "validation": 54,
+         "cash_runway": 42
+        }
+       },
+       "baseWeight": 60,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "niche_profit"
+         },
+         "add": 20,
+         "reason": "留存与定价均已验证"
+        }
+       ],
+       "deltas": {
+        "validation": 5,
+        "wellbeing": 4
+       },
+       "flags": [
+        "niche_profit"
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "year2_tight_grind",
+       "title": "带着真实教训与偏紧余量步入第二年",
+       "text": "你以更清晰的聚焦留在场上，也清楚接下来每个季度仍离不开严苛的现金管理。",
+       "baseWeight": 40,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 40
+          }
+         },
+         "add": 20,
+         "reason": "现金缓冲依然偏薄"
+        }
+       ],
+       "deltas": {
+        "wellbeing": -2
+       },
+       "next": "@end"
+      }
+     ]
     },
     {
-     "id": "pivot",
-     "label": "转向更窄的用途",
-     "tradeoff": "利用你学到的东西，并重新开始部分工作。",
-     "deltas": {
-      "validation": 3,
-      "focus": 3,
-      "flexibility": 2
-     },
-     "flags": [
-      "pivoted"
+     "id": "run_hybrid_bridge",
+     "label": "转为从容的混合模式：咨询托底配合产品迭代",
+     "tradeoff": "稳住收入与健康，但放弃爆发式扩张速度。",
+     "risk_tags": [
+      "hybrid",
+      "sustainable"
      ],
-     "next": "@end"
-    },
-    {
-     "id": "go_part_time",
-     "label": "回到兼职工作，让它继续运转",
-     "tradeoff": "可持续，但更慢。",
      "deltas": {
-      "runway": 8,
-      "wellbeing": 5,
-      "focus": -4
-     },
-     "flags": [
-      "part_time"
-     ],
-     "next": "@end"
-    },
-    {
-     "id": "wind_down",
-     "label": "逐步收尾，保留经验教训",
-     "tradeoff": "一个干净的结束，和一个未完成的想法。",
-     "deltas": {
+      "cash_runway": 9,
       "wellbeing": 6,
-      "flexibility": 8,
-      "validation": -4
+      "time_capacity": -4
      },
      "flags": [
-      "wound_down"
+      "consulting_bridge"
      ],
-     "next": "@end"
+     "outcomes": [
+      {
+       "id": "calm_hybrid_works",
+       "title": "混合模式稳步滋养产品迭代",
+       "text": "顾问协议稳稳覆盖账单，软件业务在没有投资人催促的情况下扎实生长。",
+       "baseWeight": 65,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "network_trust": 48
+          }
+         },
+         "add": 15,
+         "reason": "老客户持续复购信任"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 5,
+        "wellbeing": 5
+       },
+       "next": "@end"
+      },
+      {
+       "id": "hybrid_stays_small",
+       "title": "个人收入迅速恢复，产品保持小而美",
+       "text": "财务状况很快回暖，只是软件产品仍是一条比当初设想更温和的副线收入。",
+       "baseWeight": 35,
+       "modifiers": [],
+       "deltas": {
+        "cash_runway": 4,
+        "validation": -2
+       },
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "wind_down_reenter",
+     "label": "体面收尾项目，平稳过渡回职场",
+     "tradeoff": "恢复稳定薪资与休息，主动为这一章画上句号。",
+     "risk_tags": [
+      "clean_exit",
+      "recovery"
+     ],
+     "deltas": {
+      "cash_runway": 10,
+      "wellbeing": 8,
+      "network_trust": 4
+     },
+     "flags": [
+      "orderly_shutdown",
+      "returned_to_job"
+     ],
+     "setStatus": {
+      "employment": "employed",
+      "commitment": "paused"
+     },
+     "outcomes": [
+      {
+       "id": "clean_reentry_role",
+       "title": "凭借更敏锐的操盘直觉拿下优质岗位",
+       "text": "你妥善退还了剩余余额并沉淀了复盘经验，顺利入职一个更看重产品全局观的资深职位。",
+       "baseWeight": 70,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_readiness": 54
+          }
+         },
+         "add": 15,
+         "reason": "全栈式创业能力显著拓宽"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 6,
+        "wellbeing": 6
+       },
+       "next": "@end"
+      },
+      {
+       "id": "quiet_reset",
+       "title": "有序收尾，为下一章守住储蓄底气",
+       "text": "在触碰债务前收手保住了应急基金，也给了自己休整蓄力、重新出发的空间。",
+       "baseWeight": 30,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": 4
+       },
+       "next": "@end"
+      }
+     ]
     }
    ]
   },
-  "st_s1": {
-   "id": "st_s1",
-   "stress": true,
-   "chapter": "压力测试 · 关键客户离开",
-   "title": "关键客户离开",
+  "st_b1": {
+   "id": "st_b1",
+   "path": "B",
+   "chapter_id": "ch1",
+   "chapter": "第 0 个月 · 时间预算与雇主合规排查",
+   "timeline": "第 0 个月",
+   "difficulty": 2,
    "tags": [
-    "risk"
+    "compliance",
+    "planning"
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "night",
+     "obj": "dual_clock"
+    }
    ],
    "scene": {
-    "env": "office",
-    "time": "night",
-    "props": [
-     "alert",
-     "letter"
-    ],
-    "caption": "黑暗房间里屏幕上的一封取消邮件。",
-    "photo": "laptop_dark"
+    "caption": "夜色台灯下，一份劳动合同与一张每周时间分配表并排摊开。"
    },
-   "narrative": "为你带来大部分早期收入的客户取消了合作。他们态度礼貌，并且已经找到了另一个解决方案。数字看起来比昨天更糟，你对自己讲述的关于这个创业项目的说法也动摇了。这是一个假设性的压力事件，用来测试你的计划。它并不说明这种情况发生的频率。",
-   "prompt": "你如何回应？",
+   "title": "时间预算与雇主合规排查",
+   "narrative": "保住工资消除了眼前的恐慌，却也带来了两个隐蔽陷阱：合同里的隐藏条款与长期透支。在写下第一行代码前，你翻出劳动合同，并算清下班、通勤和睡眠后真正剩下的时间。提前核查知识产权与兼职边界看似繁琐刻板，可一旦忽视，很可能在项目刚赚到真钱时埋下致命隐患。",
+   "prompt": "第一周，你打算如何划定副业项目的合规与时间边界？",
    "why": {
-    "text": "依赖单一客户是常见的早期脆弱点。压力测试能揭示它，而不是预测它。",
+    "text": "提前确认知识产权边界、坚持使用个人设备并限定每周工时，能同时护住主业收入与未来的项目归属权。",
     "evidence": [
+     "c2_e3",
      "c2_e6"
     ]
    },
    "choices": [
     {
-     "id": "diversify",
-     "label": "寻找几个更小的客户",
-     "tradeoff": "更安全，但增长更慢。",
+     "id": "audit_ip_and_cap",
+     "label": "排查知识产权条款、只用个人设备，并将副业上限锁在每周十小时",
+     "tradeoff": "法律基础干净、节奏可持续，但早期推进速度偏慢。",
+     "risk_tags": [
+      "compliant",
+      "sustainable"
+     ],
+     "deltas": {
+      "time_capacity": 5,
+      "wellbeing": 4,
+      "skill_readiness": 2
+     },
+     "flags": [
+      "ip_audited",
+      "hours_capped"
+     ],
+     "outcomes": [
+      {
+       "id": "clean_boundaries",
+       "title": "清晰切割让本职工作稳如泰山",
+       "text": "严格在个人设备上做非重叠领域，既避免了利益冲突，也让工作日状态保持在线。",
+       "baseWeight": 65,
+       "modifiers": [
+        {
+         "if": {
+          "noflag": "ip_clause_risk"
+         },
+         "add": 15,
+         "reason": "常规非重叠劳动合同"
+        },
+        {
+         "if": {
+          "flag": "ip_clause_risk"
+         },
+         "add": -15,
+         "reason": "存在严格的兼职限制条款"
+        }
+       ],
+       "deltas": {
+        "wellbeing": 4,
+        "network_trust": 3
+       },
+       "flags": [
+        "ip_clean"
+       ],
+       "next": "st_b2"
+      },
+      {
+       "id": "clause_needs_waiver",
+       "title": "合同要求任何外部开发均需书面报备",
+       "text": "条款覆盖了所有外部软件工作，促使你把想法进一步收窄到远离雇主业务的领域。",
+       "baseWeight": 35,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "ip_clause_risk"
+         },
+         "add": 20,
+         "reason": "宽泛的雇主知识产权条款"
+        }
+       ],
+       "deltas": {
+        "time_capacity": -3,
+        "validation": 2
+       },
+       "flags": [
+        "sector_separated"
+       ],
+       "next": "st_b2"
+      }
+     ]
+    },
+    {
+     "id": "sprint_nights_weekends",
+     "label": "利用晚上和周末每周硬挤出二十小时冲刺",
+     "tradeoff": "早期搭建更快，但会背上沉重睡眠债并拖累主业精力。",
+     "risk_tags": [
+      "overwork",
+      "fast_start"
+     ],
+     "deltas": {
+      "time_capacity": -10,
+      "wellbeing": -8,
+      "skill_readiness": 6
+     },
+     "flags": [
+      "heavy_side_hours"
+     ],
+     "outcomes": [
+      {
+       "id": "fast_side_progress",
+       "title": "早期原型很快拼装成型",
+       "text": "连续熬夜让你在三周内做出了可用测试页，只是每个周一早晨都昏沉吃力。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "profile": {
+           "constraints": "dependents"
+          }
+         },
+         "add": -15,
+         "reason": "家庭时间事务牵扯"
+        }
+       ],
+       "deltas": {
+        "validation": 5,
+        "wellbeing": -4
+       },
+       "next": "st_b2"
+      },
+      {
+       "id": "fatigue_hits_early",
+       "title": "第三周便遭遇睡眠债反噬",
+       "text": "双线连轴转掏空了白天的专注度，逼得你不得不计划外停工一周缓口气。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_capacity": 40
+          }
+         },
+         "add": 15,
+         "reason": "可用精力余量偏低"
+        }
+       ],
+       "deltas": {
+        "wellbeing": -6,
+        "time_capacity": -4
+       },
+       "next": "st_b2"
+      }
+     ]
+    },
+    {
+     "id": "ask_hr_transparently",
+     "label": "尽早向人事部门坦诚报备这一非竞争副业",
+     "tradeoff": "长期权属最明晰，但可能面临漫长审批或额外关注。",
+     "risk_tags": [
+      "transparent",
+      "admin_delay"
+     ],
+     "deltas": {
+      "network_trust": 5,
+      "time_capacity": -3,
+      "wellbeing": 3
+     },
+     "flags": [
+      "hr_disclosed"
+     ],
+     "outcomes": [
+      {
+       "id": "hr_clears_project",
+       "title": "拿到书面确认，证实无业务重叠",
+       "text": "人事部门两周内签字放行，让你能够安心以真实姓名公开推广销售。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "admin_friction": "smooth"
+          }
+         },
+         "add": 15,
+         "reason": "内部合规流程顺畅"
+        },
+        {
+         "if": {
+          "world": {
+           "admin_friction": "delayed"
+          }
+         },
+         "add": -15,
+         "reason": "企业法务审核偏慢"
+        }
+       ],
+       "deltas": {
+        "wellbeing": 5,
+        "network_trust": 4
+       },
+       "flags": [
+        "ip_clean"
+       ],
+       "next": "st_b2"
+      },
+      {
+       "id": "hr_stalls_review",
+       "title": "法务审核拖延并抛出谨慎质询",
+       "text": "合规团队拖了六周才回复，还顺带提醒你的主管留意精力分配是否冲突。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "admin_friction": "delayed"
+          }
+         },
+         "add": 18,
+         "reason": "合规审查摩擦较重"
+        }
+       ],
+       "deltas": {
+        "time_capacity": -4,
+        "wellbeing": -3
+       },
+       "next": "st_b2"
+      }
+     ]
+    }
+   ]
+  },
+  "st_b2": {
+   "id": "st_b2",
+   "path": "B",
+   "chapter_id": "ch2",
+   "chapter": "第 2 个月 · 在职微实验",
+   "timeline": "第 2 个月",
+   "difficulty": 2,
+   "tags": [
+    "evidence",
+    "side_project"
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "night",
+     "obj": "laptop_build"
+    }
+   ],
+   "scene": {
+    "caption": "周末访谈笔记旁，屏幕上开着一个轻巧的落地页测试。"
+   },
+   "title": "在职微实验",
+   "narrative": "晚上和周末的窗口极其有限，你经不起花四个月做出错误产品的代价。你需要一种能在每周十小时内跑通、且不必在上班时间打电话给客户的验证方法。落地页省事但信号偏弱；周末访谈需要耐心约时间；人工服务测试能直接验证付费，却会吃掉整个周六。",
+   "prompt": "在保住本职工作的前提下，你选择先跑哪一项微实验？",
+   "why": {
+    "text": "在晚上和周末运行小而具体的测试，能在不拿一分钱工资冒险的前提下，先看清真实买家到底在不在意。",
+    "evidence": [
+     "c2_e1",
+     "c2_e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "weekend_interviews",
+     "label": "约十位目标从业者做周末深度访谈",
+     "tradeoff": "单位时间的信息密度最高，但邀约排期很考验韧性。",
+     "risk_tags": [
+      "validation",
+      "scheduling"
+     ],
+     "deltas": {
+      "validation": 9,
+      "network_trust": 6,
+      "time_capacity": -4
+     },
+     "flags": [
+      "interviewed_customers"
+     ],
+     "outcomes": [
+      {
+       "id": "sharp_side_pain",
+       "title": "从业者吐露出明确的高频痛点",
+       "text": "七位受访者都在抱怨同一个每周重复的手工活，并追问什么时候能试用工具。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "profile": {
+           "stage": [
+            "prototype",
+            "early_users"
+           ]
+          }
+         },
+         "add": 12,
+         "reason": "已有早期用户背景积累"
+        }
+       ],
+       "deltas": {
+        "validation": 7,
+        "skill_readiness": 3
+       },
+       "flags": [
+        "pain_budget_confirmed"
+       ],
+       "next": "st_b3"
+      },
+      {
+       "id": "thin_weekend_response",
+       "title": "非工作时间很难约到真实买家",
+       "text": "许多潜在客户直接忽略了周末消息，导致样本偏小、反馈也冷热不均。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "network_trust": 46
+          }
+         },
+         "add": 12,
+         "reason": "纯陌生触达难度高"
+        }
+       ],
+       "deltas": {
+        "validation": 2,
+        "wellbeing": -2
+       },
+       "next": "st_b3"
+      }
+     ]
+    },
+    {
+     "id": "concierge_weekend_test",
+     "label": "在周六提供付费的人工代办交付服务",
+     "tradeoff": "最快验证真实掏钱意愿，但会占用宝贵的周末休息。",
+     "risk_tags": [
+      "paid_test",
+      "energy_cost"
+     ],
+     "deltas": {
+      "validation": 8,
+      "cash_runway": 4,
+      "wellbeing": -5,
+      "time_capacity": -5
+     },
+     "flags": [
+      "concierge_mvp"
+     ],
+     "outcomes": [
+      {
+       "id": "first_side_orders",
+       "title": "两位客户为周末服务付了费",
+       "text": "收件箱里躺着实打实的订单，证明哪怕还没写软件，买家也愿意为结果买单。",
+       "baseWeight": 48,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_readiness": 52
+          }
+         },
+         "add": 12,
+         "reason": "扎实的服务交付功底"
+        }
+       ],
+       "deltas": {
+        "validation": 8,
+        "cash_runway": 5
+       },
+       "flags": [
+        "paid_pilot_won"
+       ],
+       "next": "st_b3"
+      },
+      {
+       "id": "pricing_too_fuzzy",
+       "title": "一提到付费，兴趣便停在口头",
+       "text": "大家认可这个概念，但对向一位没有成品软件的兼职个人付款仍有顾虑。",
+       "baseWeight": 52,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": 12,
+         "reason": "小微企业支出偏谨慎"
+        }
+       ],
+       "deltas": {
+        "validation": 3,
+        "wellbeing": -2
+       },
+       "next": "st_b3"
+      }
+     ]
+    },
+    {
+     "id": "landing_waitlist",
+     "label": "上线一个极简落地页并开放候补名单",
+     "tradeoff": "启动快、负担轻，但说服力远弱于真实付费订单。",
+     "risk_tags": [
+      "low_effort",
+      "thin_signal"
+     ],
      "deltas": {
       "validation": 4,
-      "focus": -2
+      "time_capacity": 4,
+      "cash_runway": -1
      },
-     "next": "@return"
+     "flags": [
+      "landing_test"
+     ],
+     "outcomes": [
+      {
+       "id": "waitlist_tricks_in",
+       "title": "精准发帖带来四十个真实预约",
+       "text": "垂直论坛的一篇分享带来稳定登记，还有十条详尽回复指出了关键缺失功能。",
+       "baseWeight": 50,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "timing_window": "early"
+          }
+         },
+         "add": 15,
+         "reason": "话题在社区中较具新鲜感"
+        }
+       ],
+       "deltas": {
+        "validation": 5,
+        "network_trust": 4
+       },
+       "next": "st_b3"
+      },
+      {
+       "id": "waitlist_quiet",
+       "title": "页面冷清，几乎没有访客",
+       "text": "缺乏主动推广时，页面大多是朋友出于好奇的点开，几乎没拿到买家反馈。",
+       "baseWeight": 50,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "timing_window": "crowded"
+          }
+         },
+         "add": 12,
+         "reason": "发布渠道噪音过大"
+        }
+       ],
+       "deltas": {
+        "validation": -2,
+        "wellbeing": -2
+       },
+       "next": "st_b3"
+      }
+     ]
+    }
+   ]
+  },
+  "st_b3": {
+   "id": "st_b3",
+   "path": "B",
+   "chapter_id": "ch4",
+   "chapter": "第 4 个月 · 主业冲突与精力摩擦",
+   "timeline": "第 4 个月",
+   "difficulty": 3,
+   "tags": [
+    "workload",
+    "conflict"
+   ],
+   "anim": [
+    "office",
+    {
+     "time": "dusk",
+     "obj": "dual_clock"
+    }
+   ],
+   "scene": {
+    "caption": "傍晚的办公桌上，主业冲刺看板旁摆着不停震动的私人手机。"
+   },
+   "title": "主业冲突与精力摩擦",
+   "narrative": "第四个月迎来了副业创业者最经典的正面碰撞。你的本职工作突然进入高强度季度冲刺，偏偏早期副业测试用户就在此时报了一个阻断性故障。守住主业能保住工资和持续增长的储蓄，但暂停副业可能辜负好不容易攒下的用户信任；如果每天只睡五小时硬扛两边，很可能两头一起出纰漏。",
+   "prompt": "面对主业冲刺与副业故障的撞车，你如何处理？",
+   "why": {
+    "text": "双轨推进能否走远，关键在于护住主业收入和精力节律，而不是在第四个月就把自己燃尽。",
+    "evidence": [
+     "c2_e3",
+     "c2_e5"
+    ]
+   },
+   "choices": [
+    {
+     "id": "protect_dayjob_pause",
+     "label": "优先保住本职工作，坦诚告知测试者两周后恢复更新",
+     "tradeoff": "守住工资与身心健康，但副业势头会暂时放缓。",
+     "risk_tags": [
+      "steady",
+      "slower"
+     ],
+     "deltas": {
+      "wellbeing": 6,
+      "network_trust": 4,
+      "validation": -2,
+      "time_capacity": 5
+     },
+     "flags": [
+      "protected_dayjob"
+     ],
+     "outcomes": [
+      {
+       "id": "testers_respect_honesty",
+       "title": "测试者体谅排期，耐心等待周末修复",
+       "text": "坦诚说明节奏既保住了职场口碑，也让核心测试者继续留了下来。",
+       "baseWeight": 60,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "validation": 44
+          }
+         },
+         "add": 15,
+         "reason": "测试者兴趣较为浓厚"
+        }
+       ],
+       "deltas": {
+        "wellbeing": 4,
+        "cash_runway": 4
+       },
+       "next": "st_b4"
+      },
+      {
+       "id": "momentum_cools",
+       "title": "两周停更让早期活跃度降温",
+       "text": "主业安然过关，但在安静的两周里，有一半副业测试者悄悄流失了。",
+       "baseWeight": 40,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "validation": 40
+          }
+         },
+         "add": 15,
+         "reason": "早期使用习惯尚脆弱"
+        }
+       ],
+       "deltas": {
+        "validation": -4,
+        "cash_runway": 3
+       },
+       "next": "st_b6"
+      }
+     ]
     },
     {
-     "id": "ask_why",
-     "label": "询问客户为什么离开",
-     "tradeoff": "难以入耳，但值得了解。",
+     "id": "push_both_hard",
+     "label": "靠深夜加班与周日冲刺把两边一起硬扛过去",
+     "tradeoff": "保住了副业在线，但面临透支与工作出错的风险。",
+     "risk_tags": [
+      "burnout",
+      "fatigue"
+     ],
      "deltas": {
       "validation": 6,
+      "wellbeing": -9,
+      "time_capacity": -8
+     },
+     "flags": [
+      "pushed_through_crunch"
+     ],
+     "outcomes": [
+      {
+       "id": "bugs_fixed_tired",
+       "title": "副业勉强稳住，精力代价沉重",
+       "text": "你及时替测试者打上了补丁，但主管在晨会上已经注意到你满脸疲惫。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "wellbeing": 48
+          }
+         },
+         "add": 12,
+         "reason": "初始精力底子较好"
+        }
+       ],
+       "deltas": {
+        "validation": 5,
+        "wellbeing": -4
+       },
+       "next": "st_b4"
+      },
+      {
+       "id": "burnout_wall",
+       "title": "过度透支触发季度中段停摆",
+       "text": "主业漏掉了一项交付物引发严肃约谈，你不得不暂时搁置副业。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_capacity": 38
+          }
+         },
+         "add": 18,
+         "reason": "精力透支缺口严重"
+        }
+       ],
+       "deltas": {
+        "wellbeing": -6,
+        "network_trust": -5
+       },
+       "flags": [
+        "work_friction_noted"
+       ],
+       "next": "st_b6"
+      }
+     ]
+    },
+    {
+     "id": "use_pto_sprint",
+     "label": "请三天年假，心无旁骛把副业版本稳住",
+     "tradeoff": "不占雇主一分钟工时、专注度高，但消耗了自己的休假额度。",
+     "risk_tags": [
+      "pto_tradeoff",
+      "clean"
+     ],
+     "deltas": {
+      "validation": 7,
+      "skill_readiness": 4,
       "wellbeing": -3
      },
-     "next": "@return"
-    },
+     "flags": [
+      "used_pto_cleanly"
+     ],
+     "outcomes": [
+      {
+       "id": "clean_sprint_ships",
+       "title": "三天专注冲刺彻底稳住了工具",
+       "text": "整块不受打扰的白天让你修好了核心故障，还顺手搭好了自动引导流程。",
+       "baseWeight": 68,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_readiness": 52
+          }
+         },
+         "add": 12,
+         "reason": "技术执行效率高"
+        }
+       ],
+       "deltas": {
+        "validation": 6,
+        "time_capacity": 4
+       },
+       "next": "st_b4"
+      },
+      {
+       "id": "scope_still_unfinished",
+       "title": "三天转瞬即逝，核心问题仍未收尾",
+       "text": "没能真正休息就回到了工位，后续还得再搭进两个周末才算发版完成。",
+       "baseWeight": 32,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": -4,
+        "time_capacity": -2
+       },
+       "next": "st_b4"
+      }
+     ]
+    }
+   ]
+  },
+  "st_b4": {
+   "id": "st_b4",
+   "path": "B",
+   "chapter_id": "ch5",
+   "chapter": "第 6 个月 · 副业 MVP 与首个付费试点",
+   "timeline": "第 6 个月",
+   "difficulty": 3,
+   "tags": [
+    "revenue",
+    "validation"
+   ],
+   "anim": [
+    "apartment",
     {
-     "id": "cut_hard",
-     "label": "立即削减成本",
-     "tradeoff": "生存优先。",
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "scene": {
+    "caption": "周末书桌的屏幕上开着收款链接，弹出了第一批付款通知。"
+   },
+   "title": "副业 MVP 与首个付费试点",
+   "narrative": "走完半年双轨之路，稳定工资悄然增厚了你的储蓄缓冲，副业产品也终于跑通了端到端流程。真正的考验来了：向陌生人收取费用，让他们为你在周末做出的工具买单。继续免费可以躲开工作日的售后压力，但只有收真钱，才能看清订单是否终有一天足以支撑你离开职场。",
+   "prompt": "你打算如何在周末节奏下推出首个付费版本？",
+   "why": {
+    "text": "靠真实订单而非一厢情愿离职，前提是在工资仍能兜底时就先验证付费转化。",
+    "evidence": [
+     "c2_e3",
+     "c2_e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "charge_founding_cohort",
+     "label": "开放十个付费创始席位，明确采用异步邮件支持",
+     "tradeoff": "既能拿到真实付费证据又兼容主业，但限制了高接触销售。",
+     "risk_tags": [
+      "async",
+      "paid_proof"
+     ],
      "deltas": {
-      "runway": 8,
-      "focus": -2
+      "validation": 9,
+      "cash_runway": 5,
+      "time_capacity": -3
      },
-     "next": "@return"
+     "flags": [
+      "launched_paid_side"
+     ],
+     "outcomes": [
+      {
+       "id": "founding_slots_sell",
+       "title": "两周内签下六位付费用户",
+       "text": "用户无需白天通话就直接完成了付款，证明痛点足够急迫，完全支持异步自助模式。",
+       "baseWeight": 52,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "pain_budget_confirmed"
+         },
+         "add": 15,
+         "reason": "买家痛点已充分验证"
+        },
+        {
+         "if": {
+          "min": {
+           "validation": 48
+          }
+         },
+         "add": 12,
+         "reason": "前期证据基础扎实"
+        }
+       ],
+       "deltas": {
+        "validation": 8,
+        "cash_runway": 6,
+        "wellbeing": 4
+       },
+       "flags": [
+        "paid_pilot_won",
+        "indie_revenue"
+       ],
+       "next": "st_b5"
+      },
+      {
+       "id": "slow_paid_trickle",
+       "title": "只成交一单，其余人在付款页犹豫",
+       "text": "大家喜欢免费演示，到了绑卡界面却止步不前，说明定位或背书还不够锐利。",
+       "baseWeight": 48,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": 12,
+         "reason": "客户预算偏紧"
+        }
+       ],
+       "deltas": {
+        "validation": 2,
+        "wellbeing": -2
+       },
+       "next": "st_b6"
+      }
+     ]
     },
     {
-     "id": "ignore",
-     "label": "照旧继续",
-     "tradeoff": "保持节奏，但忽视了信号。",
+     "id": "sell_small_b2b_pilot",
+     "label": "向小微企业推销试点方案，约定周末集中上手",
+     "tradeoff": "单客客单价更高，但更难严丝合缝地卡在主业缝隙里。",
+     "risk_tags": [
+      "b2b",
+      "schedule_risk"
+     ],
      "deltas": {
-      "runway": -6,
+      "validation": 8,
+      "cash_runway": 6,
+      "time_capacity": -6
+     },
+     "flags": [
+      "pitched_side_b2b"
+     ],
+     "outcomes": [
+      {
+       "id": "b2b_pilot_closes",
+       "title": "两家小微企业签下月度付费合作",
+       "text": "老板看重结果而不是你在不在工位，为你带来了颇具分量的副业收入。",
+       "baseWeight": 48,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "network_trust": 52
+          }
+         },
+         "add": 15,
+         "reason": "熟人商业引荐"
+        }
+       ],
+       "deltas": {
+        "validation": 9,
+        "cash_runway": 8
+       },
+       "flags": [
+        "paid_pilot_won",
+        "indie_revenue"
+       ],
+       "next": "st_b5"
+      },
+      {
+       "id": "daytime_support_clash",
+       "title": "客户要求工作日随时语音排查，你无法响应",
+       "text": "对方发现你白天没法参加线上排障会议后，干脆撤回了合作意向。",
+       "baseWeight": 52,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_capacity": 44
+          }
+         },
+         "add": 12,
+         "reason": "工作日可用时间过紧"
+        }
+       ],
+       "deltas": {
+        "validation": -2,
+        "wellbeing": -3
+       },
+       "next": "st_b6"
+      }
+     ]
+    },
+    {
+     "id": "stay_free_beta",
+     "label": "再免费开放两个月，专注收集使用日志",
+     "tradeoff": "零售后压力，但推迟了真实付费意愿的检验。",
+     "risk_tags": [
+      "delay_revenue",
+      "safe"
+     ],
+     "deltas": {
+      "wellbeing": 4,
+      "validation": 2,
+      "time_capacity": 3
+     },
+     "flags": [
+      "extended_free_beta"
+     ],
+     "outcomes": [
+      {
+       "id": "beta_feedback_helps",
+       "title": "使用日志帮你理顺了核心流程",
+       "text": "免费测试者指出了两处上手卡点，但你依然不知道到底谁愿意掏钱。",
+       "baseWeight": 50,
+       "modifiers": [],
+       "deltas": {
+        "validation": 4,
+        "skill_readiness": 3
+       },
+       "next": "st_b5"
+      },
+      {
+       "id": "free_users_churn",
+       "title": "缺少付费承诺，免费用户很快失去兴趣",
+       "text": "零成本注册的人陆续停止登录，副业在模糊的需求信号里开始漂移。",
+       "baseWeight": 50,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "validation": 44
+          }
+         },
+         "add": 15,
+         "reason": "需求紧迫度未经证实"
+        }
+       ],
+       "deltas": {
+        "validation": -3,
+        "wellbeing": -2
+       },
+       "next": "st_b6"
+      }
+     ]
+    }
+   ]
+  },
+  "st_b5": {
+   "id": "st_b5",
+   "path": "B",
+   "chapter_id": "ch7",
+   "chapter": "第 8 个月 · 增长势头与精力天花板",
+   "timeline": "第 8 个月",
+   "difficulty": 4,
+   "tags": [
+    "capacity",
+    "growth"
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "night",
+     "obj": "dual_clock"
+    }
+   ],
+   "scene": {
+    "caption": "排满工作日会议的日历旁，用户支持消息一条接一条堆了起来。"
+   },
+   "title": "增长势头与精力天花板",
+   "narrative": "好消息带来了新瓶颈：付费用户不断提出新功能、新集成和更快的响应要求，远超每周十小时的承载极限。本职工作依然稳稳支付账单并增厚储备，但你能明显感到增长撞上了硬天花板。收缩范围能护住精力，请兼职帮手要花掉副业利润，而向雇主申请每周四天工作制则考验着职场信任。",
+   "prompt": "你打算如何应对业余时间的精力天花板？",
+   "why": {
+    "text": "因为真实付费用户增多而撞上精力上限，是一个健康的压力信号，但化解它时切忌把本职工作一起拖下水。",
+    "evidence": [
+     "c2_e3",
+     "c2_e5"
+    ]
+   },
+   "choices": [
+    {
+     "id": "narrow_and_automate",
+     "label": "将新手引导自动化，并限制新增注册以保住服务品质",
+     "tradeoff": "维持可持续的独立节奏，但主动放掉了一部分眼前收入。",
+     "risk_tags": [
+      "sustainable",
+      "capped_growth"
+     ],
+     "deltas": {
+      "time_capacity": 8,
+      "wellbeing": 6,
+      "validation": 4
+     },
+     "flags": [
+      "automated_side"
+     ],
+     "outcomes": [
+      {
+       "id": "calm_side_machine",
+       "title": "自动化流程每周仅需八小时便运转顺畅",
+       "text": "自助文档与自动计费让老客户平稳续费，你的个人储蓄也在持续增长。",
+       "baseWeight": 62,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_readiness": 54
+          }
+         },
+         "add": 12,
+         "reason": "系统工程能力扎实"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 6,
+        "validation": 5,
+        "wellbeing": 4
+       },
+       "flags": [
+        "indie_revenue"
+       ],
+       "next": "st_b7"
+      },
+      {
+       "id": "waitlist_cools",
+       "title": "主动限流放慢了口碑扩散",
+       "text": "你的压力立刻减轻了，但几位急切的买家不愿排队，转身投向了替代品。",
+       "baseWeight": 38,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "timing_window": "crowded"
+          }
+         },
+         "add": 15,
+         "reason": "竞争对手动作活跃"
+        }
+       ],
+       "deltas": {
+        "validation": -2,
+        "wellbeing": 3
+       },
+       "next": "st_b7"
+      }
+     ]
+    },
+    {
+     "id": "hire_side_contractor",
+     "label": "把副业收入再投入，雇一位兼职客服兼开发帮手",
+     "tradeoff": "不辞职也能扩充产能，但会增加沟通与管理负担。",
+     "risk_tags": [
+      "delegation",
+      "cost"
+     ],
+     "deltas": {
+      "time_capacity": 7,
+      "cash_runway": -4,
+      "validation": 5
+     },
+     "flags": [
+      "hired_side_help"
+     ],
+     "outcomes": [
+      {
+       "id": "contractor_scales_side",
+       "title": "兼职帮手稳稳接住日常工单与小修复",
+       "text": "剥离琐碎缺陷后，你的周末终于能专注在高价值发版和客户续费上。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "paid_pilot_won"
+         },
+         "add": 15,
+         "reason": "副业现金流足以请到靠谱帮手"
+        }
+       ],
+       "deltas": {
+        "validation": 6,
+        "wellbeing": 4
+       },
+       "next": "st_b7"
+      },
+      {
+       "id": "management_overhead",
+       "title": "晚上管外包反倒吞掉了利润与精力",
+       "text": "每晚十点审查代码提交像多了一份管理岗工作，副业利润也所剩无几。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_capacity": 44
+          }
+         },
+         "add": 12,
+         "reason": "晚间本就排得过满"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -4,
+        "wellbeing": -4
+       },
+       "next": "st_b7"
+      }
+     ]
+    },
+    {
+     "id": "negotiate_four_day_week",
+     "label": "向雇主申请降薪两成，改为每周四天工作制",
+     "tradeoff": "换来一整天工作日投入创业，但会向公司释放精力分散的信号。",
+     "risk_tags": [
+      "employer_risk",
+      "time_gain"
+     ],
+     "deltas": {
+      "time_capacity": 10,
+      "cash_runway": -5,
+      "network_trust": -2
+     },
+     "flags": [
+      "requested_part_time"
+     ],
+     "outcomes": [
+      {
+       "id": "four_day_approved",
+       "title": "主管批准了为期半年的四天工作制试行",
+       "text": "过往的扎实业绩为你换来了周五自主时间，既加速了验证，又保住了社保福利。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "network_trust": 54
+          }
+         },
+         "add": 18,
+         "reason": "雇主信任度高"
+        },
+        {
+         "if": {
+          "flag": "work_friction_noted"
+         },
+         "add": -20,
+         "reason": "近期有过工作状态摩擦"
+        }
+       ],
+       "deltas": {
+        "time_capacity": 8,
+        "validation": 7,
+        "wellbeing": 5
+       },
+       "next": "st_b7"
+      },
+      {
+       "id": "four_day_declined",
+       "title": "申请被拒，还引来了管理层审视",
+       "text": "管理层回绝了缩减工时的提议，并开始旁敲侧击追问你的外部精力去向。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": 15,
+         "reason": "岗位编制要求严格"
+        }
+       ],
+       "deltas": {
+        "network_trust": -6,
+        "wellbeing": -4
+       },
+       "flags": [
+        "work_friction_noted"
+       ],
+       "next": "st_b7"
+      }
+     ]
+    }
+   ]
+  },
+  "st_b6": {
+   "id": "st_b6",
+   "path": "B",
+   "chapter_id": "ch7",
+   "chapter": "第 9 个月 · 副业停滞复盘",
+   "timeline": "第 9 个月",
+   "difficulty": 3,
+   "tags": [
+    "recovery",
+    "diagnosis"
+   ],
+   "anim": [
+    "archive",
+    {
+     "time": "night",
+     "obj": "compass_node"
+    }
+   ],
+   "scene": {
+    "caption": "久未更新的代码提交记录旁，列着几条直白的诊断问题。"
+   },
+   "title": "副业停滞复盘",
+   "narrative": "接连三个周末过去了，既没有像样的代码提交，也没有新单进账。正因为工资覆盖着全部开销，一个停滞的副业很容易像个令人内疚的后台标签一样一直挂着。停下来诚实诊断究竟是获客渠道问题、需求太弱，还是纯粹累了，才能把沉寂变成有效数据。你可以做一次限时外联冲刺、把产品缩成极简工具，或干脆利落地暂停。",
+   "prompt": "面对副业陷入停滞，你如何破局？",
+   "why": {
+    "text": "坦诚诊断停滞原因，能避免陷入长达数月的“僵尸项目”内耗，把精力留给更锐利的测试或主业发展。",
+    "evidence": [
+     "c2_e4",
+     "c2_e5"
+    ]
+   },
+   "choices": [
+    {
+     "id": "timeboxed_outreach_revival",
+     "label": "开展四周限时推广冲刺，发出二十条精准私信",
+     "tradeoff": "倒逼出清晰的需求结论，但需要实打实的周末执行力。",
+     "risk_tags": [
+      "distribution",
+      "clarity"
+     ],
+     "deltas": {
+      "validation": 8,
+      "time_capacity": -4,
+      "wellbeing": -2
+     },
+     "flags": [
+      "ran_revival_sprint"
+     ],
+     "outcomes": [
+      {
+       "id": "revival_finds_buyers",
+       "title": "直接外联盘活了三位付费意向客户",
+       "text": "直面一线从业者证明产品本身站得住，之前的冷清只是分发出了问题。",
+       "baseWeight": 52,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "network_trust": 50
+          }
+         },
+         "add": 15,
+         "reason": "具备可信的同行人脉"
+        }
+       ],
+       "deltas": {
+        "validation": 8,
+        "cash_runway": 4,
+        "wellbeing": 4
+       },
+       "flags": [
+        "paid_pilot_won"
+       ],
+       "next": "st_b7"
+      },
+      {
+       "id": "revival_confirms_weak_pull",
+       "title": "外联结果证实买家紧迫度偏低",
+       "text": "礼貌的回复印证了痛点不足以推动切换成本，让你在第十一个月前拿到清晰结论。",
+       "baseWeight": 48,
+       "modifiers": [],
+       "deltas": {
+        "validation": 2,
+        "wellbeing": 2
+       },
+       "next": "st_b7"
+      }
+     ]
+    },
+    {
+     "id": "shrink_to_microtool",
+     "label": "把项目大刀阔斧精简成一个单一用途的付费小工具",
+     "tradeoff": "周末维护轻松得多，但收入天花板随之变小。",
+     "risk_tags": [
+      "micro_product",
+      "lean"
+     ],
+     "deltas": {
+      "skill_readiness": 5,
+      "validation": 6,
+      "time_capacity": 4
+     },
+     "flags": [
+      "micro_utility_pivot"
+     ],
+     "outcomes": [
+      {
+       "id": "microtool_clicks",
+       "title": "聚焦小工具开始带来稳定周末进账",
+       "text": "只把一件事做透的轻量工具带来了温和的持续付费，且不再拖垮工作日。",
+       "baseWeight": 60,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_readiness": 52
+          }
+         },
+         "add": 12,
+         "reason": "干净利落的产品执行力"
+        }
+       ],
+       "deltas": {
+        "validation": 7,
+        "cash_runway": 5,
+        "wellbeing": 4
+       },
+       "flags": [
+        "indie_revenue"
+       ],
+       "next": "st_b7"
+      },
+      {
+       "id": "microtool_too_niche",
+       "title": "工具好用，但收入停留在零花钱体量",
+       "text": "一小群买家非常喜欢它，只是总收入还远远谈不上替代全职薪资。",
+       "baseWeight": 40,
+       "modifiers": [],
+       "deltas": {
+        "validation": 2,
+        "cash_runway": 2
+       },
+       "next": "st_b7"
+      }
+     ]
+    },
+    {
+     "id": "pause_cleanly_b",
+     "label": "干脆暂停开发六十天，专心攒钱休整",
+     "tradeoff": "恢复健康与职场状态，但项目热度会自然冷却。",
+     "risk_tags": [
+      "recovery",
+      "pause"
+     ],
+     "deltas": {
+      "wellbeing": 10,
+      "cash_runway": 7,
       "validation": -4
      },
-     "next": "@return"
+     "flags": [
+      "paused_side_cleanly"
+     ],
+     "outcomes": [
+      {
+       "id": "rest_brings_clarity",
+       "title": "休整让主业重回正轨，也看清了下一步",
+       "text": "抽离出来打破了内疚循环，让你能在年终节点更客观地评估项目去留。",
+       "baseWeight": 70,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": 5,
+        "time_capacity": 6
+       },
+       "next": "st_b7"
+      },
+      {
+       "id": "idea_fades",
+       "title": "拉开距离后，发现自己并不想念这个项目",
+       "text": "两个安静的月让你明白精力本该投向别处，避免了一次勉强的离职跃迁。",
+       "baseWeight": 30,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": 4,
+        "validation": -2
+       },
+       "flags": [
+        "sunset_clean"
+       ],
+       "next": "st_b7"
+      }
+     ]
+    }
+   ]
+  },
+  "st_b7": {
+   "id": "st_b7",
+   "path": "B",
+   "chapter_id": "ch8",
+   "chapter": "第 10 个月 · 雇主冲突与合规核查",
+   "timeline": "第 10 个月",
+   "difficulty": 4,
+   "tags": [
+    "compliance",
+    "employer"
+   ],
+   "anim": [
+    "office",
+    {
+     "time": "day",
+     "obj": "contract_scroll"
+    }
+   ],
+   "scene": {
+    "caption": "一间关着门的会议室，桌上放着笔记本电脑和员工手册。"
+   },
+   "title": "雇主冲突与合规核查",
+   "narrative": "第十个月，一位同事刷到了你的产品发布帖，随口在工作群里提了一句。主管随即约了一场简短的一对一沟通，确认你没有动用公司工时、代码或客户名单。哪怕你的副业干干净净，面对公司审视也难免紧绷。坦荡应对能护住口碑与知识产权；一旦情绪抵触，例行核查很容易升级为正式纠纷。",
+   "prompt": "面对雇主的合规核查，你如何应对？",
+   "why": {
+    "text": "个人设备记录、非工作时间提交记录以及不重叠的客户群体，足以干净利落地化解大多数雇主审查。",
+    "evidence": [
+     "c2_e3",
+     "c2_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "show_clean_audit",
+     "label": "坦诚向主管展示个人工时记录与知识产权隔离情况",
+     "tradeoff": "若本身干净能迅速建立信任，但若有任何模糊重叠也会当场暴露。",
+     "risk_tags": [
+      "transparent",
+      "compliance"
+     ],
+     "deltas": {
+      "network_trust": 6,
+      "wellbeing": 3
+     },
+     "flags": [
+      "resolved_compliance"
+     ],
+     "outcomes": [
+      {
+       "id": "manager_reassured",
+       "title": "清晰的记录让审查顺利结案",
+       "text": "周末提交时间戳与完全非竞争的客户名单让公司放心，你的职场信誉也保住了。",
+       "baseWeight": 62,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "ip_clean"
+         },
+         "add": 20,
+         "reason": "从第零个月起就保留了合规隔离记录"
+        },
+        {
+         "if": {
+          "flag": "work_friction_noted"
+         },
+         "add": -15,
+         "reason": "前期曾出现过精力疲惫隐患"
+        }
+       ],
+       "deltas": {
+        "network_trust": 6,
+        "wellbeing": 5
+       },
+       "next": "st_b8"
+      },
+      {
+       "id": "policy_restriction",
+       "title": "公司要求在职期间暂停公开推广",
+       "text": "法务确认不存在侵权，但要求你在离职或关停项目前不得以个人名义对外宣传。",
+       "baseWeight": 38,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "ip_clause_risk"
+         },
+         "add": 18,
+         "reason": "严格的兼职限制条款"
+        }
+       ],
+       "deltas": {
+        "validation": -3,
+        "wellbeing": -3
+       },
+       "flags": [
+        "marketing_restricted"
+       ],
+       "next": "st_b8"
+      }
+     ]
+    },
+    {
+     "id": "consult_employment_lawyer",
+     "label": "回复前先自费请劳动法律师审阅合同",
+     "tradeoff": "最严谨地保护知识产权归属，但需花钱且会让气氛更正式。",
+     "risk_tags": [
+      "legal",
+      "cost"
+     ],
+     "deltas": {
+      "cash_runway": -5,
+      "skill_readiness": 4,
+      "wellbeing": 4
+     },
+     "flags": [
+      "legal_reviewed"
+     ],
+     "outcomes": [
+      {
+       "id": "legal_confirms_rights",
+       "title": "律师确认权属清晰，并协助拟定冷静说明",
+       "text": "简短的法律咨询帮你理清了职务发明边界，让你从容有力地回应了公司核查。",
+       "baseWeight": 70,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "ip_audited"
+         },
+         "add": 15,
+         "reason": "早期合规纪律到位"
+        }
+       ],
+       "deltas": {
+        "wellbeing": 5,
+        "network_trust": 3
+       },
+       "flags": [
+        "ip_clean"
+       ],
+       "next": "st_b8"
+      },
+      {
+       "id": "grey_area_flagged",
+       "title": "律师指出一处模糊条款，建议扩张前先理清",
+       "text": "律师提醒在融资或签大单前最好拿到书面豁免，让你对离职节点更加审慎。",
+       "baseWeight": 30,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "ip_clause_risk"
+         },
+         "add": 18,
+         "reason": "宽泛的职务成果归属措辞"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -2,
+        "wellbeing": -3
+       },
+       "next": "st_b8"
+      }
+     ]
+    },
+    {
+     "id": "sunset_to_protect_career",
+     "label": "主动提出关停副业，把重心收回到本职发展",
+     "tradeoff": "立刻消除职场冲突，但就此结束这一副业尝试。",
+     "risk_tags": [
+      "career_first",
+      "sunset"
+     ],
+     "deltas": {
+      "network_trust": 7,
+      "wellbeing": 6,
+      "validation": -6
+     },
+     "flags": [
+      "sunset_clean"
+     ],
+     "outcomes": [
+      {
+       "id": "career_trust_rebounds",
+       "title": "管理层赞赏你干脆利落的取舍",
+       "text": "妥善收尾副业迅速恢复了团队信任，也让你重新进入内部职责扩张的候选名单。",
+       "baseWeight": 70,
+       "modifiers": [],
+       "deltas": {
+        "cash_runway": 6,
+        "network_trust": 5
+       },
+       "flags": [
+        "stayed_employed_focus"
+       ],
+       "next": "st_b8"
+      },
+      {
+       "id": "lingering_what_if",
+       "title": "冲突平息了，心底却留下一丝不甘",
+       "text": "工作重新稳固下来，只是向那几位付费用户交代收尾时，心里难免闪过“如果当时”的念头。",
+       "baseWeight": 30,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": 2
+       },
+       "flags": [
+        "stayed_employed_focus"
+       ],
+       "next": "st_b8"
+      }
+     ]
+    }
+   ]
+  },
+  "st_b8": {
+   "id": "st_b8",
+   "path": "B",
+   "chapter_id": "ch9",
+   "chapter": "第 11 个月 · 离职去留决策关口",
+   "timeline": "第 11 个月",
+   "difficulty": 5,
+   "tags": [
+    "decision",
+    "gate"
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "dusk",
+     "obj": "runway_ledger"
+    }
+   ],
+   "scene": {
+    "caption": "一封折好的辞职信，压在十二个月的副业收入与储蓄曲线图旁。"
+   },
+   "title": "离职去留决策关口",
+   "narrative": "第十一个月是你最初定下的真正决策关口。你的本职工作依然稳固，银行余额也映照出近一年稳定领薪的积累。此刻你权衡的不再是白日梦，而是硬邦邦的事实：真实付费续约、未动用的个人储备，以及这个项目是否真的需要每周四十小时投入。在需求未经证实前辞职，等于亲手把一手好牌换成不必要的慌乱。",
+   "prompt": "站在去留决策关口，你做出什么选择？",
+   "why": {
+    "text": "当真实客户订单与经过核验的现金缓冲同时到位时，离职才是水到渠成的跃迁，而不是被逼上梁山。",
+    "evidence": [
+     "c2_e3",
+     "c2_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "resign_for_venture",
+     "label": "递交辞呈，带着已验证的项目转入全职",
+     "tradeoff": "若证据与资金均过关即可全情投入，但将彻底告别固定薪资。",
+     "risk_tags": [
+      "resignation",
+      "earned_leap"
+     ],
+     "deltas": {
+      "time_capacity": 12,
+      "cash_runway": -8,
+      "validation": 4
+     },
+     "flags": [
+      "attempted_resignation_gate"
+     ],
+     "outcomes": [
+      {
+       "id": "earned_fulltime_leap",
+       "title": "证据与储备双双跨过自定门槛",
+       "text": "持续复购订单与扎实储蓄托住了你的交接期，让你带着势能体面告别职场。",
+       "if": {
+        "min": {
+         "validation": 52,
+         "cash_runway": 48
+        },
+        "noflag": "sunset_clean"
+       },
+       "baseWeight": 70,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "paid_pilot_won"
+         },
+         "add": 15,
+         "reason": "已验证的付费客群"
+        },
+        {
+         "if": {
+          "flag": "ip_clean"
+         },
+         "add": 10,
+         "reason": "干净的知识产权隔离"
+        }
+       ],
+       "deltas": {
+        "validation": 6,
+        "wellbeing": 5
+       },
+       "flags": [
+        "transitioned_fulltime"
+       ],
+       "setStatus": {
+        "employment": "founder",
+        "funding": "verified",
+        "commitment": "solo_founder"
+       },
+       "next": "st_b9"
+      },
+      {
+       "id": "gate_checks_hold_back",
+       "title": "复核数据未达到你自定的离职标准",
+       "text": "算完真实流失与生活开支后，你发现现在跳出去为时过早，决定先留任并延长验证。",
+       "baseWeight": 30,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "validation": 51
+          }
+         },
+         "add": 30,
+         "reason": "验证进度未达去留红线"
+        },
+        {
+         "if": {
+          "max": {
+           "cash_runway": 47
+          }
+         },
+         "add": 25,
+         "reason": "资金储备低于安全底线"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 6,
+        "wellbeing": 4
+       },
+       "flags": [
+        "deferred_resignation"
+       ],
+       "setStatus": {
+        "employment": "employed",
+        "commitment": "dual_track"
+       },
+       "next": "st_b9"
+      }
+     ]
+    },
+    {
+     "id": "keep_indie_side_track",
+     "label": "保留本职工作，把产品当作从容的独立副业收入",
+     "tradeoff": "主业薪资叠加副业进账，但接受更平缓的项目增速。",
+     "risk_tags": [
+      "sustainable",
+      "indie"
+     ],
+     "deltas": {
+      "cash_runway": 8,
+      "wellbeing": 7,
+      "time_capacity": 3
+     },
+     "flags": [
+      "kept_indie_side"
+     ],
+     "setStatus": {
+      "employment": "employed",
+      "commitment": "dual_track"
+     },
+     "outcomes": [
+      {
+       "id": "dual_income_thrives",
+       "title": "薪资叠加独立收入静静复利增长",
+       "text": "自动化的副业工具每月带来可观的额外现金流，既不危及主业也不透支睡眠。",
+       "baseWeight": 65,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "indie_revenue"
+         },
+         "add": 18,
+         "reason": "活跃的付费独立客群"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 7,
+        "wellbeing": 5
+       },
+       "flags": [
+        "indie_revenue"
+       ],
+       "next": "st_b9"
+      },
+      {
+       "id": "steady_small_side",
+       "title": "小体量副业保持轻松有趣、毫无压力",
+       "text": "卸下必须辞职的包袱后，做产品重新变得愉快，本职发展也稳稳向前。",
+       "baseWeight": 35,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": 4,
+        "cash_runway": 3
+       },
+       "next": "st_b9"
+      }
+     ]
+    },
+    {
+     "id": "close_side_focus_career",
+     "label": "体面关停副业，把精力全部投回主业进阶",
+     "tradeoff": "夺回完整周末与职场专注度，结束这门副业生意。",
+     "risk_tags": [
+      "career_focus",
+      "clean_close"
+     ],
+     "deltas": {
+      "wellbeing": 9,
+      "time_capacity": 10,
+      "cash_runway": 5
+     },
+     "flags": [
+      "sunset_clean",
+      "stayed_employed_focus"
+     ],
+     "setStatus": {
+      "employment": "employed",
+      "commitment": "paused"
+     },
+     "outcomes": [
+      {
+       "id": "career_jump_with_skills",
+       "title": "实战历练帮你赢得职场更高台阶",
+       "text": "你摸透的客户洞察与交付能力，直接转化成了主业里的资深晋升筹码。",
+       "baseWeight": 70,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_readiness": 54
+          }
+         },
+         "add": 15,
+         "reason": "产品实战能力显著精进"
+        }
+       ],
+       "deltas": {
+        "network_trust": 6,
+        "cash_runway": 5
+       },
+       "next": "st_b9"
+      },
+      {
+       "id": "peaceful_reset",
+       "title": "干脆收尾，完整周末重回手中",
+       "text": "你零负债关停了服务器，带走了真实的市场经验与更厚实的存款余额。",
+       "baseWeight": 30,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": 5
+       },
+       "next": "st_b9"
+      }
+     ]
+    }
+   ]
+  },
+  "st_b9": {
+   "id": "st_b9",
+   "path": "B",
+   "chapter_id": "ch10",
+   "chapter": "第 12 个月 · 副业年度落点",
+   "timeline": "第 12 个月",
+   "difficulty": 3,
+   "tags": [
+    "review",
+    "outcome"
+   ],
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn",
+     "obj": "dual_clock"
+    }
+   ],
+   "scene": {
+    "caption": "晨光洒在整洁的书桌上，储蓄账本与产品路线图并排而放。"
+   },
+   "title": "副业年度落点",
+   "narrative": "选择在职试水满一年后，你盘点保住工资究竟为你换来了什么。你躲开了恐慌烧钱，检验了真实买家，也亲身量出了双轨并行的精力成本。无论你最终凭借真实订单迈入全职、打磨出从容的独立收入流，还是把全部精力收回职场，这个结果都源于清醒的关卡把控，而非盲目赌运。",
+   "prompt": "接下来一年，你打算如何固化自己的运转节奏？",
+   "why": {
+    "text": "同时审视财务缓冲与个人可持续性，才能确保下一个十二个月真正贴合你想要的生活。",
+    "evidence": [
+     "c2_e3",
+     "c2_e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "lock_growth_milestones",
+     "label": "为第二年设定清晰的季度营收与身心健康检查点",
+     "tradeoff": "纪律性极强，但必须果断拒绝杂念与诱惑。",
+     "risk_tags": [
+      "disciplined",
+      "structured"
+     ],
+     "deltas": {
+      "validation": 5,
+      "wellbeing": 4,
+      "skill_readiness": 3
+     },
+     "flags": [
+      "quarterly_checkpoints"
+     ],
+     "outcomes": [
+      {
+       "id": "disciplined_year2",
+       "title": "明确检查点稳稳锚定第二年",
+       "text": "清晰的季度指标在项目走向成熟的同时，牢牢护住了你的存款与精力。",
+       "baseWeight": 70,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 52
+          }
+         },
+         "add": 15,
+         "reason": "健康的财务储备"
+        }
+       ],
+       "deltas": {
+        "validation": 4,
+        "cash_runway": 4
+       },
+       "next": "@end"
+      },
+      {
+       "id": "adjusting_pace",
+       "title": "增速温和，但手中选择权依然充沛",
+       "text": "增长比光鲜故事里慢得多，可桌面上的每一张好牌都还在你手里。",
+       "baseWeight": 30,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": 3
+       },
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "reinvest_profits_slowly",
+     "label": "只把赚到的利润滚入项目，绝不动用个人存款",
+     "tradeoff": "个人财务零下行风险，但市场扩张节奏较慢。",
+     "risk_tags": [
+      "zero_debt",
+      "calm"
+     ],
+     "deltas": {
+      "cash_runway": 6,
+      "wellbeing": 5
+     },
+     "flags": [
+      "self_funded_rule"
+     ],
+     "outcomes": [
+      {
+       "id": "calm_compounding",
+       "title": "自给自足的纪律彻底消除了财务焦虑",
+       "text": "只花客户付进来的钱，让每一次决策都从容且可持续。",
+       "baseWeight": 75,
+       "modifiers": [],
+       "deltas": {
+        "cash_runway": 5,
+        "wellbeing": 4
+       },
+       "next": "@end"
+      },
+      {
+       "id": "modest_ceiling",
+       "title": "稳妥边界限制了短期声量",
+       "text": "你彻底护住了家庭底线，也坦然接受拿了融资的对手声势更大。",
+       "baseWeight": 25,
+       "modifiers": [],
+       "deltas": {
+        "validation": -2,
+        "wellbeing": 3
+       },
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "archive_and_level_up",
+     "label": "沉淀这一年的复盘经验，在职场争取更高杠杆岗位",
+     "tradeoff": "薪资曲线稳健上扬，暂时搁置创业计划。",
+     "risk_tags": [
+      "career_growth",
+      "clean_archive"
+     ],
+     "deltas": {
+      "cash_runway": 8,
+      "wellbeing": 6,
+      "network_trust": 4
+     },
+     "flags": [
+      "stayed_employed_focus"
+     ],
+     "setStatus": {
+      "employment": "employed"
+     },
+     "outcomes": [
+      {
+       "id": "stronger_operator",
+       "title": "副业历练显著加速了你的主业成长",
+       "text": "真实的客户探索经验让你在产品与管理讨论中脱颖而出。",
+       "baseWeight": 70,
+       "modifiers": [],
+       "deltas": {
+        "skill_readiness": 5,
+        "cash_runway": 4
+       },
+       "next": "@end"
+      },
+      {
+       "id": "door_stays_open",
+       "title": "能力与储蓄俱在，静待更锐利的未来机会",
+       "text": "你保住了温热的人脉与完好的资金储备，若日后遇上更值得解决的问题随时可以再出发。",
+       "baseWeight": 30,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": 4
+       },
+       "next": "@end"
+      }
+     ]
+    }
+   ]
+  },
+  "st_c1": {
+   "id": "st_c1",
+   "path": "C",
+   "chapter_id": "ch1",
+   "chapter": "第 0 个月 · 创业准备度自查",
+   "timeline": "第 0 个月",
+   "difficulty": 2,
+   "tags": [
+    "planning",
+    "alignment"
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "compass_node"
+    }
+   ],
+   "scene": {
+    "caption": "白板被分成三栏：已有能力、待补短板以及硬性时间节点。"
+   },
+   "title": "创业准备度自查",
+   "narrative": "你没有凭一时冲动辞职，而是决定先保住工作，集中补齐两块具体短板：真实买家验证，以及一位能力互补的合伙人。等待只有在配上明确课表和截止日期时才算策略，否则很快会滑向无休止的空想。你坐下来逐条列出自己的筹码、软肋，以及绝不逾越的财务底线。",
+   "prompt": "你打算如何规划启动前的需求验证与寻人节奏？",
+   "why": {
+    "text": "带着固定复盘日期和具体里程碑的等待是策略；没有截止日期的观望往往只是逃避。",
+    "evidence": [
+     "c2_e4",
+     "c2_e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "set_hard_calendar",
+     "label": "定下十二个月决策日历，每两周设一个具体节点",
+     "tradeoff": "杜绝漫无目的的拖延，但会带来持续的自律压力。",
+     "risk_tags": [
+      "structured",
+      "deadline"
+     ],
+     "deltas": {
+      "skill_readiness": 5,
+      "time_capacity": 4,
+      "validation": 3
+     },
+     "flags": [
+      "hard_review_date"
+     ],
+     "outcomes": [
+      {
+       "id": "clear_criteria_set",
+       "title": "白纸黑字的去留标准让每次沟通都更高效",
+       "text": "写明能力缺口与决策日期后，无论是聊客户还是谈合伙，都直切要害得多。",
+       "baseWeight": 68,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_readiness": 50
+          }
+         },
+         "add": 12,
+         "reason": "清晰的自我评估"
+        }
+       ],
+       "deltas": {
+        "validation": 4,
+        "network_trust": 4
+       },
+       "next": "st_c2"
+      },
+      {
+       "id": "calendar_feels_tight",
+       "title": "既定节点撞上了本职加班月",
+       "text": "计划很清楚，但在加班缝隙里挤出时间约人喝咖啡，比预想更考验定力。",
+       "baseWeight": 32,
+       "modifiers": [
+        {
+         "if": {
+          "profile": {
+           "constraints": "dependents"
+          }
+         },
+         "add": 15,
+         "reason": "家庭日程约束"
+        }
+       ],
+       "deltas": {
+        "time_capacity": -4,
+        "wellbeing": -2
+       },
+       "next": "st_c2"
+      }
+     ]
+    },
+    {
+     "id": "save_and_upskill",
+     "label": "先集中用力攒钱，并主动补齐销售短板",
+     "tradeoff": "资金底气和单兵能力更强，但延后了寻找合伙人的进度。",
+     "risk_tags": [
+      "runway",
+      "upskill"
+     ],
+     "deltas": {
+      "cash_runway": 9,
+      "skill_readiness": 7,
+      "time_capacity": -3
+     },
+     "flags": [
+      "upskilled_early"
+     ],
+     "outcomes": [
+      {
+       "id": "stronger_foundation",
+       "title": "储蓄明显增厚，打客户电话也不再发怵",
+       "text": "反复练习访谈话术并压缩开支，让你在后续谈判中站上了更从容的位置。",
+       "baseWeight": 65,
+       "modifiers": [
+        {
+         "if": {
+          "profile": {
+           "runway_months": "short"
+          }
+         },
+         "add": 12,
+         "reason": "早期高储蓄率回报显著"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 5,
+        "skill_readiness": 4
+       },
+       "next": "st_c2"
+      },
+      {
+       "id": "prep_overhang",
+       "title": "准备让人安心，想法却原地踏步",
+       "text": "银行账户好看多了，但两个月过去，你还没有测试过一位真实买家。",
+       "baseWeight": 35,
+       "modifiers": [
+        {
+         "if": {
+          "profile": {
+           "risk": "low"
+          }
+         },
+         "add": 15,
+         "reason": "偏爱更高的安全感"
+        }
+       ],
+       "deltas": {
+        "validation": -3,
+        "wellbeing": 2
+       },
+       "next": "st_c2"
+      }
+     ]
+    },
+    {
+     "id": "map_complementary_roles",
+     "label": "写一份直白的合伙人招募说明，发给信得过的同行",
+     "tradeoff": "能迅速吸引认真做事的实干派，也会引来对想法的犀利质疑。",
+     "risk_tags": [
+      "network",
+      "outreach"
+     ],
+     "deltas": {
+      "network_trust": 8,
+      "validation": 4,
+      "wellbeing": -2
+     },
+     "flags": [
+      "shared_partner_brief"
+     ],
+     "outcomes": [
+      {
+       "id": "warm_intros_arrive",
+       "title": "三位信得过的同事推荐了靠谱实干派",
+       "text": "把价值观和缺失技能写透，自动筛掉了看热闹的人，浮出几位严肃人选。",
+       "baseWeight": 58,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "network_trust": 52
+          }
+         },
+         "add": 15,
+         "reason": "良好的同行口碑"
+        }
+       ],
+       "deltas": {
+        "network_trust": 6,
+        "validation": 3
+       },
+       "next": "st_c2"
+      },
+      {
+       "id": "sparse_matches",
+       "title": "同行认可你的说明，但很少有人真愿下场",
+       "text": "大多数资深朋友依然看重眼前的稳定高薪，提醒你同频合伙人有多稀缺。",
+       "baseWeight": 42,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": 12,
+         "reason": "人才市场风险偏好偏低"
+        }
+       ],
+       "deltas": {
+        "wellbeing": -2,
+        "validation": 2
+       },
+       "next": "st_c2"
+      }
+     ]
+    }
+   ]
+  },
+  "st_c2": {
+   "id": "st_c2",
+   "path": "C",
+   "chapter_id": "ch2",
+   "chapter": "第 2 个月 · 寻找合伙人",
+   "timeline": "第 2 个月",
+   "difficulty": 3,
+   "tags": [
+    "network",
+    "cofounder"
+   ],
+   "anim": [
+    "campus",
+    {
+     "time": "dusk",
+     "obj": "compass_node"
+    }
+   ],
+   "scene": {
+    "caption": "傍晚创业者交流会外，桌上放着两杯渐渐微凉的咖啡。"
+   },
+   "title": "寻找合伙人",
+   "narrative": "找一个愿意共同承担数年财务风险的人，比招员工难得多。两个月里你见了三位人选：一位业务功底扎实的前同事、一位在建造者聚会上认识的干劲十足的陌生人，还有一位经验老到的实干派，对方给了直白反馈，但希望先看到需求证据。因为孤单而仓促搭伙往往埋下撕裂祸根，可苦等完美搭档又会让你一直停在原地。",
+   "prompt": "你打算邀请谁进入结构化的短期试跑？",
+   "why": {
+    "text": "围绕一个有时限的真实任务并肩作战，比喝十次咖啡更能看清沟通习惯与靠谱程度。",
+    "evidence": [
+     "c2_e1",
+     "c2_e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "former_colleague_trial",
+     "label": "邀请能力互补的前同事进行四周试跑",
+     "tradeoff": "知根知底、信任度高，但外部新圈子拓展有限。",
+     "risk_tags": [
+      "trusted_peer",
+      "alignment"
+     ],
+     "deltas": {
+      "network_trust": 8,
+      "time_capacity": 4,
+      "validation": 3
+     },
+     "flags": [
+      "partner_from_network"
+     ],
+     "outcomes": [
+      {
+       "id": "colleague_commits_trial",
+       "title": "前同事爽快答应四周结构化测试",
+       "text": "既有的协作默契省去了客套磨合，两人立刻分工推进客户触达。",
+       "baseWeight": 62,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "network_trust": 52
+          }
+         },
+         "add": 15,
+         "reason": "已建立的深厚互信"
+        },
+        {
+         "if": {
+          "profile": {
+           "cofounder": "aligned"
+          }
+         },
+         "add": 15,
+         "reason": "已有高度同频的合伙人"
+        }
+       ],
+       "deltas": {
+        "network_trust": 5,
+        "time_capacity": 5,
+        "wellbeing": 3
+       },
+       "flags": [
+        "trial_partner_active"
+       ],
+       "next": "st_c3"
+      },
+      {
+       "id": "colleague_hesitates",
+       "title": "前同事看好想法，但晚间时间有限",
+       "text": "对方以轻量角色参与进来，是很坦诚的智囊，只是执行提速有限。",
+       "baseWeight": 38,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": 10,
+         "reason": "对放弃稳定状态存有顾虑"
+        }
+       ],
+       "deltas": {
+        "time_capacity": -3,
+        "wellbeing": -2
+       },
+       "flags": [
+        "trial_partner_active",
+        "pace_risk"
+       ],
+       "next": "st_c3"
+      }
+     ]
+    },
+    {
+     "id": "community_builder_trial",
+     "label": "与本地社群里一位野心勃勃的实干者组队试跑",
+     "tradeoff": "冲劲十足、带来新圈层，但协作默契尚未经过检验。",
+     "risk_tags": [
+      "new_partner",
+      "chemistry_risk"
+     ],
+     "deltas": {
+      "validation": 5,
+      "network_trust": 4,
+      "time_capacity": 5
+     },
+     "flags": [
+      "partner_from_community"
+     ],
+     "outcomes": [
+      {
+       "id": "community_spark",
+       "title": "迅速擦出火花，原型推进飞快",
+       "text": "新搭档补上了你缺少的商业冲劲，把客户通话节奏一下子拉了起来。",
+       "baseWeight": 48,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "timing_window": "early"
+          }
+         },
+         "add": 12,
+         "reason": "活跃的本地创业社群"
+        }
+       ],
+       "deltas": {
+        "validation": 6,
+        "skill_readiness": 4
+       },
+       "flags": [
+        "trial_partner_active"
+       ],
+       "next": "st_c3"
+      },
+      {
+       "id": "style_clash_early",
+       "title": "风险偏好差异很快浮出水面",
+       "text": "对方想下个月就辞职去融资，而你坚持先拿到真实付费证据再说。",
+       "baseWeight": 52,
+       "modifiers": [
+        {
+         "if": {
+          "profile": {
+           "risk": "low"
+          }
+         },
+         "add": 15,
+         "reason": "双方风险承受度落差"
+        }
+       ],
+       "deltas": {
+        "wellbeing": -4,
+        "network_trust": -3
+       },
+       "flags": [
+        "trial_partner_active",
+        "pace_risk"
+       ],
+       "next": "st_c3"
+      }
+     ]
+    },
+    {
+     "id": "validate_solo_first",
+     "label": "暂不急着定合伙人，先独自跑完一轮买家验证",
+     "tradeoff": "手握证据后更容易吸引强搭档，但眼下全部工作量得自己扛。",
+     "risk_tags": [
+      "solo_validation",
+      "slower"
+     ],
+     "deltas": {
+      "validation": 8,
+      "time_capacity": -5,
+      "skill_readiness": 5
+     },
+     "flags": [
+      "solo_prevalidation"
+     ],
+     "outcomes": [
+      {
+       "id": "proof_attracts_operator",
+       "title": "扎实的买家笔记打动了一位资深实干派",
+       "text": "看到真实访谈记录后，一位原本持怀疑态度的行业同行同意加入试跑冲刺。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "validation": 36
+          }
+         },
+         "add": 15,
+         "reason": "扎实的前期验证证据"
+        }
+       ],
+       "deltas": {
+        "validation": 5,
+        "network_trust": 6
+       },
+       "flags": [
+        "trial_partner_active"
+       ],
+       "next": "st_c3"
+      },
+      {
+       "id": "still_solo_search",
+       "title": "需求认知加深了，合伙人座位依然空着",
+       "text": "你摸清了买家最讨厌什么，只是下一阶段大概率还得先靠自己顶上。",
+       "baseWeight": 45,
+       "modifiers": [],
+       "deltas": {
+        "validation": 4,
+        "time_capacity": -4
+       },
+       "next": "st_c3"
+      }
+     ]
+    }
+   ]
+  },
+  "st_c3": {
+   "id": "st_c3",
+   "path": "C",
+   "chapter_id": "ch4",
+   "chapter": "第 4 个月 · 默契试跑冲刺",
+   "timeline": "第 4 个月",
+   "difficulty": 3,
+   "tags": [
+    "cofounder",
+    "execution"
+   ],
+   "anim": [
+    "lab",
+    {
+     "time": "night",
+     "obj": "laptop_build"
+    }
+   ],
+   "scene": {
+    "caption": "周末冲刺期间，一块共享任务看板旁摊开着两本笔记本。"
+   },
+   "title": "默契试跑冲刺",
+   "narrative": "第四个月把合作关系放到了真正的显微镜下。你们约定在暂不承诺股权的前提下，利用晚上和周末跑一次四周冲刺：交付一个具体成果、完成十场客户沟通，并每周复盘一次。压力会暴露出喝咖啡时藏得很好的习惯：谁会默默扛下枯燥琐事、分歧怎么化解，以及本职工作一忙起来，双方是不是还能如约出现。",
+   "prompt": "你打算如何组织这四周的默契试跑？",
+   "why": {
+    "text": "在签股权协议前先检验真实执行力，能在抽身还毫无成本时看清靠谱程度与价值观契合度。",
+    "evidence": [
+     "c2_e1",
+     "c2_e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "joint_sales_and_build",
+     "label": "要求双方共同参与客户通话，并合力交付一个演示版",
+     "tradeoff": "同时检验商业韧性与协作默契，但这个月强度很高。",
+     "risk_tags": [
+      "high_signal",
+      "intense"
+     ],
+     "deltas": {
+      "validation": 8,
+      "skill_readiness": 5,
+      "time_capacity": -5
+     },
+     "flags": [
+      "completed_trial_sprint"
+     ],
+     "outcomes": [
+      {
+       "id": "sprint_builds_trust",
+       "title": "双方在真实的周末压力下都交出了答卷",
+       "text": "分歧始终围绕客户证据展开，演示版也顺利赢得三场后续试点会谈。",
+       "baseWeight": 58,
+       "modifiers": [
+        {
+         "if": {
+          "noflag": "pace_risk"
+         },
+         "add": 15,
+         "reason": "节奏与习惯高度合拍"
+        },
+        {
+         "if": {
+          "flag": "pace_risk"
+         },
+         "add": -18,
+         "reason": "潜在的工作节奏落差"
+        }
+       ],
+       "deltas": {
+        "network_trust": 7,
+        "validation": 7,
+        "wellbeing": 4
+       },
+       "flags": [
+        "partner_proven"
+       ],
+       "next": "st_c4"
+      },
+      {
+       "id": "sprint_exposes_cracks",
+       "title": "接连爽约暴露出投入度错位",
+       "text": "两次周末交接掉链子引发了烦躁，让你看清在谈股权前必须先坦诚校准。",
+       "baseWeight": 42,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "pace_risk"
+         },
+         "add": 20,
+         "reason": "未化解的时间排期摩擦"
+        }
+       ],
+       "deltas": {
+        "wellbeing": -5,
+        "network_trust": -4
+       },
+       "flags": [
+        "partnership_friction"
+       ],
+       "next": "st_c5"
+      }
+     ]
+    },
+    {
+     "id": "split_lanes_strictly",
+     "label": "严格分道推进：一人开发、一人销售，周日集中对齐",
+     "tradeoff": "分工效率极高，但可能掩盖沟通盲区。",
+     "risk_tags": [
+      "efficient",
+      "silo_risk"
+     ],
+     "deltas": {
+      "time_capacity": 4,
+      "validation": 6,
+      "skill_readiness": 4
+     },
+     "flags": [
+      "split_lanes_trial"
+     ],
+     "outcomes": [
+      {
+       "id": "lanes_click",
+       "title": "清晰边界让周末产出直接翻倍",
+       "text": "互不越位减少了很多摩擦，周日复盘也始终干脆高效。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "partner_from_network"
+         },
+         "add": 12,
+         "reason": "过往已有共事熟悉度"
+        }
+       ],
+       "deltas": {
+        "validation": 6,
+        "network_trust": 5
+       },
+       "flags": [
+        "partner_proven"
+       ],
+       "next": "st_c4"
+      },
+      {
+       "id": "silo_disconnect",
+       "title": "产品与销售各自偏航，越走越远",
+       "text": "到了第四周，对外推销的方案和实际做出来的东西早已对不上号，互相指责随之而来。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "partner_from_community"
+         },
+         "add": 15,
+         "reason": "彼此沟通风格不够熟悉"
+        }
+       ],
+       "deltas": {
+        "validation": -2,
+        "wellbeing": -4
+       },
+       "flags": [
+        "partnership_friction"
+       ],
+       "next": "st_c5"
+      }
+     ]
+    },
+    {
+     "id": "slow_low_pressure_trial",
+     "label": "刻意放轻试跑强度，优先护住两人的本职工作",
+     "tradeoff": "透支风险低，但较难测出高压下的抗压与担当。",
+     "risk_tags": [
+      "low_stress",
+      "thin_test"
+     ],
+     "deltas": {
+      "wellbeing": 6,
+      "cash_runway": 4,
+      "validation": 3
+     },
+     "flags": [
+      "light_trial"
+     ],
+     "outcomes": [
+      {
+       "id": "pleasant_progress",
+       "title": "平和节奏产出了扎实的访谈记录",
+       "text": "两人的主业都没受影响，士气不错，攒下了足够信号去推进下一步付费试点。",
+       "baseWeight": 55,
+       "modifiers": [],
+       "deltas": {
+        "validation": 4,
+        "network_trust": 4
+       },
+       "next": "st_c4"
+      },
+      {
+       "id": "too_slow_to_decide",
+       "title": "紧迫感偏弱，关键问题仍未触及",
+       "text": "因为还没遇到真正的硬骨头，一切都客客气气，真正关于投入度的考验被推迟了。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "profile": {
+           "risk": "low"
+          }
+         },
+         "add": 12,
+         "reason": "推进节奏偏保守"
+        }
+       ],
+       "deltas": {
+        "validation": -2,
+        "wellbeing": 2
+       },
+       "next": "st_c5"
+      }
+     ]
+    }
+   ]
+  },
+  "st_c4": {
+   "id": "st_c4",
+   "path": "C",
+   "chapter_id": "ch5",
+   "chapter": "第 6 个月 · 联合客户付费试点",
+   "timeline": "第 6 个月",
+   "difficulty": 3,
+   "tags": [
+    "validation",
+    "revenue"
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "contract_scroll"
+    }
+   ],
+   "scene": {
+    "caption": "咖啡馆桌上，两台笔记本电脑旁放着一份已签字的试点协议。"
+   },
+   "title": "联合客户付费试点",
+   "narrative": "十二个月的验证期走过一半，本职工作依然覆盖着全部账单，你的储蓄也很健康。现在该测试区分真创业与业余爱好的唯一标尺了：有没有买家愿意为你们的联合试点付钱？口头夸奖随手可得，而一张签字的试点收款单，会同时检验市场紧迫度，以及真金白银摆上桌面时你和搭档如何共担商业责任。",
+   "prompt": "你们打算如何设计这场付费试点测试？",
+   "why": {
+    "text": "辞职前一起测试真实付费意愿，既能验证市场需求，也能看清面对真金白银时合伙人的定力。",
+    "evidence": [
+     "c2_e2",
+     "c2_e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "signed_paid_pilot",
+     "label": "向三位高意向客户提出为期六十天的付费试点",
+     "tradeoff": "证据含金量最高，但也必须直面真实的拒绝。",
+     "risk_tags": [
+      "paid_proof",
+      "rejection_risk"
+     ],
+     "deltas": {
+      "validation": 10,
+      "network_trust": 5,
+      "time_capacity": -4
+     },
+     "flags": [
+      "pitched_joint_pilot"
+     ],
+     "outcomes": [
+      {
+       "id": "joint_pilot_signed",
+       "title": "两位买家签下付费试点协议",
+       "text": "真实款项到账，用户每周稳定登录，给你们两人都吃下了实打实的定心丸。",
+       "baseWeight": 52,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "partner_proven"
+         },
+         "add": 15,
+         "reason": "双方联合执行力强"
+        },
+        {
+         "if": {
+          "min": {
+           "validation": 46
+          }
+         },
+         "add": 12,
+         "reason": "痛点切入点已验证"
+        }
+       ],
+       "deltas": {
+        "validation": 9,
+        "cash_runway": 6,
+        "wellbeing": 4
+       },
+       "flags": [
+        "paid_pilot_won"
+       ],
+       "next": "st_c6"
+      },
+      {
+       "id": "pilot_stalls_on_price",
+       "title": "买家要求先免费试用再谈签约",
+       "text": "客户在预算上反复摇摆，也引发了你和搭档之间关于要不要打折的激烈争论。",
+       "baseWeight": 48,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": 15,
+         "reason": "买家预算收紧"
+        }
+       ],
+       "deltas": {
+        "validation": 2,
+        "wellbeing": -3
+       },
+       "next": "st_c5"
+      }
+     ]
+    },
+    {
+     "id": "prepaid_waitlist_offer",
+     "label": "向十位用户推出可退还的早鸟定金计划",
+     "tradeoff": "比企业试点门槛更低，但单笔营收证明力度偏小。",
+     "risk_tags": [
+      "low_friction",
+      "deposit"
+     ],
+     "deltas": {
+      "validation": 7,
+      "cash_runway": 3,
+      "time_capacity": 2
+     },
+     "flags": [
+      "ran_deposit_test"
+     ],
+     "outcomes": [
+      {
+       "id": "deposits_validate_demand",
+       "title": "七位用户爽快付了可退定金",
+       "text": "真实的刷卡授权证明了市场拉动力，也帮你明确了首个商业版本的范围。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "network_trust": 54
+          }
+         },
+         "add": 12,
+         "reason": "早期社群信任度高"
+        }
+       ],
+       "deltas": {
+        "validation": 7,
+        "cash_runway": 4
+       },
+       "flags": [
+        "paid_pilot_won"
+       ],
+       "next": "st_c6"
+      },
+      {
+       "id": "deposits_trickle",
+       "title": "一个月后只收到两笔定金",
+       "text": "偏低的转化率逼着你们诚实复盘：当前的价值主张到底够不够锐利。",
+       "baseWeight": 45,
+       "modifiers": [],
+       "deltas": {
+        "validation": -2,
+        "wellbeing": -2
+       },
+       "next": "st_c5"
+      }
+     ]
+    },
+    {
+     "id": "free_case_study_pilot",
+     "label": "做一单免费试点，换取对方的公开案例背书",
+     "tradeoff": "买家很容易点头，但无法直接证明定价能力。",
+     "risk_tags": [
+      "unpaid",
+      "case_study"
+     ],
+     "deltas": {
+      "network_trust": 6,
+      "validation": 4,
+      "time_capacity": -4
+     },
+     "flags": [
+      "unpaid_case_study"
+     ],
+     "outcomes": [
+      {
+       "id": "case_study_opens_doors",
+       "title": "试点客户成了热情的口碑推荐人",
+       "text": "客户分享了真实提效数据，还介绍了两位愿意在下季度付费的同行。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_readiness": 54
+          }
+         },
+         "add": 12,
+         "reason": "试点交付扎实可靠"
+        }
+       ],
+       "deltas": {
+        "network_trust": 6,
+        "validation": 5
+       },
+       "next": "st_c6"
+      },
+      {
+       "id": "free_client_low_priority",
+       "title": "没花钱的客户把试点排在优先级最末",
+       "text": "因为没有资金约束，对方接连取消了两次复盘会，给出的反馈也敷衍模糊。",
+       "baseWeight": 45,
+       "modifiers": [],
+       "deltas": {
+        "validation": -2,
+        "time_capacity": -3
+       },
+       "next": "st_c5"
+      }
+     ]
+    }
+   ]
+  },
+  "st_c5": {
+   "id": "st_c5",
+   "path": "C",
+   "chapter_id": "ch6",
+   "chapter": "第 7 个月 · 合伙摩擦修复",
+   "timeline": "第 7 个月",
+   "difficulty": 4,
+   "tags": [
+    "recovery",
+    "cofounder"
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dusk",
+     "obj": "contract_scroll"
+    }
+   ],
+   "scene": {
+    "caption": "两把椅子正对着一块白板，上面写着调整后的分工与坦诚的取舍。"
+   },
+   "title": "合伙摩擦修复",
+   "narrative": "第七个月迎来了大多数早期团队最想躲开的对话。关于节奏、定价，或谁该扛下客户拒绝的摩擦，让周日例会变得剑拔弩张。正因为两人都还没辞职，现在依然可以干干净净地解决问题，不留法务烂摊子。此刻掩盖预期错位，几乎注定会在辞职后演变成一场伤筋动骨的决裂。",
+   "prompt": "面对合伙摩擦，你打算如何处理？",
+   "why": {
+    "text": "在辞职前直面并解决或结束不合拍的合伙关系，能同时保住情谊与个人积蓄。",
+    "evidence": [
+     "c2_e4",
+     "c2_e6"
+    ]
+   },
+   "choices": [
+    {
+     "id": "candid_reset_rules",
+     "label": "开一次直白的校准会，把工时、定价和拍板权摊开谈透",
+     "tradeoff": "有机会锻造出更硬核的团队，也可能当场谈崩散伙。",
+     "risk_tags": [
+      "candor",
+      "reset"
+     ],
+     "deltas": {
+      "network_trust": 6,
+      "wellbeing": 3,
+      "validation": 3
+     },
+     "flags": [
+      "candid_partner_reset"
+     ],
+     "outcomes": [
+      {
+       "id": "reset_realigns_team",
+       "title": "坦诚校准扫清阴霾，立下清晰规则",
+       "text": "把各自的期待大声说出来消除了暗中积怨，起草股权前先锁定了明确的周度权责。",
+       "baseWeight": 58,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "network_trust": 50
+          }
+         },
+         "add": 15,
+         "reason": "双方有扎实的基本尊重"
+        }
+       ],
+       "deltas": {
+        "network_trust": 6,
+        "wellbeing": 5,
+        "time_capacity": 4
+       },
+       "flags": [
+        "partner_proven"
+       ],
+       "next": "st_c6"
+      },
+      {
+       "id": "amicable_parting",
+       "title": "校准后看清时间表不兼容，双方体面分手",
+       "text": "你们意识到彼此想要的风险等级不同，零法务纠葛地做回朋友，你继续独自推进验证。",
+       "baseWeight": 42,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "pace_risk"
+         },
+         "add": 18,
+         "reason": "深层时间预期错位"
+        }
+       ],
+       "deltas": {
+        "wellbeing": 4,
+        "time_capacity": -4
+       },
+       "flags": [
+        "dissolved_amicably",
+        "solo_prevalidation"
+       ],
+       "next": "st_c7"
+      }
+     ]
+    },
+    {
+     "id": "rebalance_with_advisor",
+     "label": "请一位中立的资深创业者介入调解分工",
+     "tradeoff": "外部视角能给情绪降温，但会多耽搁一周进度。",
+     "risk_tags": [
+      "mentorship",
+      "mediation"
+     ],
+     "deltas": {
+      "network_trust": 5,
+      "skill_readiness": 4,
+      "time_capacity": -2
+     },
+     "flags": [
+      "used_mediator"
+     ],
+     "outcomes": [
+      {
+       "id": "advisor_unblocks_team",
+       "title": "资深实干派把分歧重构成了可落地的治理清单",
+       "text": "听完真实团队如何切分决策权，原本的人际摩擦转化成了清晰可执行的协作机制。",
+       "baseWeight": 65,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "network_trust": 52
+          }
+         },
+         "add": 12,
+         "reason": "身边有资深同行可请教"
+        }
+       ],
+       "deltas": {
+        "network_trust": 5,
+        "wellbeing": 4,
+        "validation": 3
+       },
+       "flags": [
+        "partner_proven"
+       ],
+       "next": "st_c6"
+      },
+      {
+       "id": "partner_steps_back",
+       "title": "搭档选择退居顾问，不再担任联合创始人",
+       "text": "对方坦承明年确实无法全职投入，主动转为轻量顾问角色，避免后续硬撑。",
+       "baseWeight": 35,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": 3,
+        "time_capacity": -4
+       },
+       "flags": [
+        "solo_prevalidation"
+       ],
+       "next": "st_c7"
+      }
+     ]
+    },
+    {
+     "id": "part_ways_early",
+     "label": "趁早体面结束合作，独自重新评估",
+     "tradeoff": "彻底告别后续内耗，但全部工作量回到你一人肩上。",
+     "risk_tags": [
+      "clean_split",
+      "solo"
+     ],
+     "deltas": {
+      "wellbeing": 7,
+      "time_capacity": -5,
+      "network_trust": 3
+     },
+     "flags": [
+      "dissolved_amicably",
+      "solo_prevalidation"
+     ],
+     "outcomes": [
+      {
+       "id": "clean_solo_focus",
+       "title": "干脆散伙恢复了清晰度与推进速度",
+       "text": "没有股权纠纷牵绊，你保住了完整储蓄，直接面向剩余的买家信号做判断。",
+       "baseWeight": 70,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": 4,
+        "validation": 3
+       },
+       "next": "st_c7"
+      },
+      {
+       "id": "solo_fatigue_c",
+       "title": "独自推进才体会到有个商量对象多珍贵",
+       "text": "分手很体面，但在全职工作之外独自扛起验证，肩头确实更沉了。",
+       "baseWeight": 30,
+       "modifiers": [],
+       "deltas": {
+        "time_capacity": -3,
+        "wellbeing": -2
+       },
+       "next": "st_c7"
+      }
+     ]
+    }
+   ]
+  },
+  "st_c6": {
+   "id": "st_c6",
+   "path": "C",
+   "chapter_id": "ch7",
+   "chapter": "第 8 个月 · 分工、股权与成熟机制",
+   "timeline": "第 8 个月",
+   "difficulty": 4,
+   "tags": [
+    "legal",
+    "equity"
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "contract_scroll"
+    }
+   ],
+   "scene": {
+    "caption": "一份清晰的创始人协议草案，成熟期悬崖条款与知识产权部分被重点标出。"
+   },
+   "title": "分工、股权与成熟机制",
+   "narrative": "手握真实试点信号后，终于到了在任何人提离职前把合伙条款落到纸面的时刻。口头平分听起来很讲义气，直到某位创始人四个月后退出却仍拿着一半股份。设定四年成熟期加一年悬崖期、清晰的知识产权归属以及僵局化解机制看似显得生分，但省掉法务把关，很容易把小误会拖成无法融资的死结。",
+   "prompt": "你们打算如何敲定分工、股权与知识产权规则？",
+   "why": {
+    "text": "标准的股权成熟悬崖与核验过的知识产权归属，能在启动后生活生变时保护双方。具体规则务必向当地专业律师核实。",
+    "evidence": [
+     "c2_e6",
+     "c2_e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "formal_vesting_counsel",
+     "label": "聘请律师起草四年成熟期、一年悬崖期及僵局条款",
+     "tradeoff": "长期保护最稳固，但前期需支付律师费用。",
+     "risk_tags": [
+      "legal_clean",
+      "cost"
+     ],
+     "deltas": {
+      "cash_runway": -5,
+      "network_trust": 7,
+      "skill_readiness": 4,
+      "wellbeing": 4
+     },
+     "flags": [
+      "vesting_signed"
+     ],
+     "setStatus": {
+      "commitment": "cofounder_aligned"
+     },
+     "outcomes": [
+      {
+       "id": "agreement_builds_confidence",
+       "title": "规范的创始人协议让双方吃下定心丸",
+       "text": "两人签下公平的成熟期与知识产权条款，在离职决定前彻底消除了模糊地带。",
+       "baseWeight": 72,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "partner_proven"
+         },
+         "add": 15,
+         "reason": "经过实战验证的协作信任"
+        }
+       ],
+       "deltas": {
+        "network_trust": 6,
+        "wellbeing": 5
+       },
+       "next": "st_c7"
+      },
+      {
+       "id": "ip_cleanup_needed",
+       "title": "律师在注册公司前查出一处雇主知识产权隐患",
+       "text": "法务审查及时发现了隐蔽的兼职条款，让你在接触外部资金前干干净净地清理妥当。",
+       "baseWeight": 28,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "ip_clause_risk"
+         },
+         "add": 20,
+         "reason": "存在既有的雇主知识产权条款"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -2,
+        "skill_readiness": 3
+       },
+       "next": "st_c7"
+      }
+     ]
+    },
+    {
+     "id": "milestone_based_equity",
+     "label": "先将股权成熟与已验证的试点里程碑直接挂钩",
+     "tradeoff": "奖励真实交付而非口头承诺，但需要额外协商细节。",
+     "risk_tags": [
+      "performance",
+      "negotiation"
+     ],
+     "deltas": {
+      "validation": 5,
+      "network_trust": 4,
+      "time_capacity": -2
+     },
+     "flags": [
+      "milestone_vesting"
+     ],
+     "setStatus": {
+      "commitment": "cofounder_aligned"
+     },
+     "outcomes": [
+      {
+       "id": "milestones_motivate",
+       "title": "里程碑机制让双方都保持敏锐执行",
+       "text": "清晰的客户与产品交付指标，把合作牢牢锚定在可衡量的实战产出上。",
+       "baseWeight": 60,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "paid_pilot_won"
+         },
+         "add": 12,
+         "reason": "已有扎实的商业基线"
+        }
+       ],
+       "deltas": {
+        "validation": 5,
+        "network_trust": 4
+       },
+       "next": "st_c7"
+      },
+      {
+       "id": "milestone_debates",
+       "title": "细抠边界权重略微拖慢了节奏",
+       "text": "试图给每项贡献打分引发了些许摩擦，好在最终还是敲定了可执行的方案。",
+       "baseWeight": 40,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": -3,
+        "time_capacity": -2
+       },
+       "next": "st_c7"
+      }
+     ]
+    },
+    {
+     "id": "defer_paperwork",
+     "label": "先口头约定五五平分，等正式上线后再补法律文件",
+     "tradeoff": "当下省钱也省去尴尬，但埋下了真实的法律脆弱性。",
+     "risk_tags": [
+      "legal_risk",
+      "fast"
+     ],
+     "deltas": {
+      "cash_runway": 3,
+      "time_capacity": 3,
+      "wellbeing": -2
+     },
+     "flags": [
+      "informal_split"
+     ],
+     "outcomes": [
+      {
+       "id": "handshake_holds_for_now",
+       "title": "口头约定暂时没耽误往前跑",
+       "text": "这个月省下了律师费，但两人都心知肚明，融资或离职前这道坎终究绕不开。",
+       "baseWeight": 55,
+       "modifiers": [],
+       "deltas": {
+        "time_capacity": 2
+       },
+       "next": "st_c7"
+      },
+      {
+       "id": "ambiguity_creates_doubt",
+       "title": "未落纸面的条款滋生出暗中犹豫",
+       "text": "没有书面成熟期兜底，双方在往共用工具里掏个人腰包时都下意识收了手。",
+       "baseWeight": 45,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "admin_friction": "delayed"
+          }
+         },
+         "add": 12,
+         "reason": "当地公司设立与合规规则复杂"
+        }
+       ],
+       "deltas": {
+        "network_trust": -4,
+        "wellbeing": -3
+       },
+       "next": "st_c7"
+      }
+     ]
+    }
+   ]
+  },
+  "st_c7": {
+   "id": "st_c7",
+   "path": "C",
+   "chapter_id": "ch8",
+   "chapter": "第 10 个月 · 投入前现实压力测试",
+   "timeline": "第 10 个月",
+   "difficulty": 4,
+   "tags": [
+    "audit",
+    "runway"
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "dusk",
+     "obj": "runway_ledger"
+    }
+   ],
+   "scene": {
+    "caption": "左右两栏并列对比：一侧是已验证的创业进展，另一侧是当前职场稳定性。"
+   },
+   "title": "投入前现实压力测试",
+   "narrative": "十个月克制而有纪律的准备，换来了实打实的硬数字。稳定薪资悄然加固了你的资金缓冲，你手里也握着真实客户数据而非空想。与此同时，你的本职工作下个季度正好迎来晋升周期。把真实付费留存、个人现金流、搭档准备度与稳定职场轨道并排摆在一起，逼着你跳出沉没成本看全局。",
+   "prompt": "在下个月正式表决前，你如何对自己的准备度做一次压力测试？",
+   "why": {
+    "text": "把真实存款、家庭开支与客户留存并排核对，能防止自己凭一厢情愿迈出不可逆的一步。",
+    "evidence": [
+     "c2_e6",
+     "c2_e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "stress_test_household_budget",
+     "label": "跑一遍为期十二个月的最坏情况家庭现金流模拟",
+     "tradeoff": "换来冷酷的财务清醒，但也可能浇灭情绪热度。",
+     "risk_tags": [
+      "financial_audit",
+      "realism"
+     ],
+     "deltas": {
+      "cash_runway": 5,
+      "skill_readiness": 4,
+      "wellbeing": 3
+     },
+     "flags": [
+      "household_audited"
+     ],
+     "outcomes": [
+      {
+       "id": "runway_verified_c",
+       "title": "账本确认你手握十二个月从容缓冲",
+       "text": "砍掉弹性消费后留出的扎实底线，让你能心平气和地评估是否跃迁。",
+       "baseWeight": 60,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 58
+          }
+         },
+         "add": 18,
+         "reason": "储蓄积累充裕"
+        },
+        {
+         "if": {
+          "profile": {
+           "constraints": "dependents"
+          }
+         },
+         "add": -15,
+         "reason": "家庭固定月开支偏高"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 5,
+        "wellbeing": 5
+       },
+       "setStatus": {
+        "funding": "verified"
+       },
+       "next": "st_c8"
+      },
+      {
+       "id": "runway_gap_revealed",
+       "title": "核查暴露出实际缓冲比以为的更窄",
+       "text": "把税费与医保算全后，原本以为的十二个月其实只有七个月，决策标准瞬间收紧。",
+       "baseWeight": 40,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 50
+          }
+         },
+         "add": 18,
+         "reason": "储蓄基数偏紧"
+        }
+       ],
+       "deltas": {
+        "wellbeing": -2,
+        "skill_readiness": 3
+       },
+       "setStatus": {
+        "funding": "partial"
+       },
+       "next": "st_c8"
+      }
+     ]
+    },
+    {
+     "id": "ask_pilot_renewals",
+     "label": "在辞职前向试点买家争取书面续约意向",
+     "tradeoff": "商业说服力最强，但有吓跑摇摆买家的风险。",
+     "risk_tags": [
+      "renewal_test",
+      "evidence"
+     ],
+     "deltas": {
+      "validation": 8,
+      "network_trust": 4,
+      "wellbeing": -2
+     },
+     "flags": [
+      "tested_renewals"
+     ],
+     "outcomes": [
+      {
+       "id": "renewals_confirmed",
+       "title": "试点买家书面确认继续付费",
+       "text": "落到纸面的续费意向，把一场有趣的业余实验变成了靠谱的起跳板。",
+       "baseWeight": 52,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "paid_pilot_won"
+         },
+         "add": 18,
+         "reason": "已有付费试点客群"
+        }
+       ],
+       "deltas": {
+        "validation": 8,
+        "wellbeing": 4
+       },
+       "flags": [
+        "niche_profit"
+       ],
+       "next": "st_c8"
+      },
+      {
+       "id": "renewals_conditional",
+       "title": "买家希望先拿到全职响应承诺再续费",
+       "text": "客户认可产品价值，但担心工作日响应不够快，暂缓了续约签字。",
+       "baseWeight": 48,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": 12,
+         "reason": "客户续费预算偏谨慎"
+        }
+       ],
+       "deltas": {
+        "validation": 2,
+        "wellbeing": -2
+       },
+       "next": "st_c8"
+      }
+     ]
+    },
+    {
+     "id": "benchmark_career_track",
+     "label": "将创业前景与公司内部的晋升路径做直接对标",
+     "tradeoff": "看清真实的机会成本，但也可能把你拉向求稳一侧。",
+     "risk_tags": [
+      "opportunity_cost",
+      "career"
+     ],
+     "deltas": {
+      "network_trust": 5,
+      "wellbeing": 4,
+      "validation": -2
+     },
+     "flags": [
+      "benchmarked_career"
+     ],
+     "outcomes": [
+      {
+       "id": "opportunity_cost_clear",
+       "title": "直白对比让你看清自己真正在乎什么",
+       "text": "把晋升时间表与试点数据摆在一起，取舍从抽象纠结变成了具体选择。",
+       "baseWeight": 65,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": 4,
+        "skill_readiness": 3
+       },
+       "next": "st_c8"
+      },
+      {
+       "id": "golden_handcuffs_pull",
+       "title": "留任加薪预期抬高了离职门槛",
+       "text": "主管暗示下季度会有可观调薪，无形中把创业项目必须跨过的标准拔高了一截。",
+       "baseWeight": 35,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "expanding"
+          }
+         },
+         "add": 12,
+         "reason": "公司核心人才留任预算充足"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 5,
+        "wellbeing": 2
+       },
+       "next": "st_c8"
+      }
+     ]
+    }
+   ]
+  },
+  "st_c8": {
+   "id": "st_c8",
+   "path": "C",
+   "chapter_id": "ch9",
+   "chapter": "第 11 个月 · 正式承诺决策",
+   "timeline": "第 11 个月",
+   "difficulty": 5,
+   "tags": [
+    "decision",
+    "gate"
+   ],
+   "anim": [
+    "viaduct",
+    {
+     "time": "dawn",
+     "obj": "offer_letter"
+    }
+   ],
+   "scene": {
+    "caption": "黎明中的一座分叉桥，一端通往独立工作室，另一端通向熟悉的写字楼。"
+   },
+   "title": "正式承诺决策",
+   "narrative": "第十一个月如期而至，这正是你当初在日历上圈出的复盘日。你仍在职，储蓄完好，而且对市场和搭档的了解远胜第一天。现在全职投入，意味着踩在经验证的地基上离职；延长副业验证能保住收入，却考验耐心；体面解散则能零负债、无怨尤地画上句号。",
+   "prompt": "在既定的承诺关口，你做出怎样的决定？",
+   "why": {
+    "text": "尊重自己提前定好的决策日期，能确保无论你是带着默契起航还是主动留在职场，都是清醒选择。",
+    "evidence": [
+     "c2_e4",
+     "c2_e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "commit_fulltime_together",
+     "label": "递交辞呈，全职投入已验证的创业项目",
+     "tradeoff": "手握证据与缓冲起跑，但正式走出受薪阶梯。",
+     "risk_tags": [
+      "commit",
+      "resignation"
+     ],
+     "deltas": {
+      "time_capacity": 12,
+      "cash_runway": -7,
+      "validation": 6
+     },
+     "flags": [
+      "attempted_commit_c"
+     ],
+     "outcomes": [
+      {
+       "id": "aligned_launch_go",
+       "title": "扎实增长与资金缓冲托起干脆的全职起步",
+       "text": "你体面完成交接，带着核验过的资金储备切入创始人模式，迈入首个全职运营季度。",
+       "if": {
+        "min": {
+         "validation": 48,
+         "cash_runway": 48
+        }
+       },
+       "baseWeight": 72,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "vesting_signed"
+         },
+         "add": 15,
+         "reason": "已签署创始人股权成熟协议"
+        },
+        {
+         "if": {
+          "flag": "paid_pilot_won"
+         },
+         "add": 15,
+         "reason": "已有付费试点客户"
+        }
+       ],
+       "deltas": {
+        "validation": 6,
+        "wellbeing": 5
+       },
+       "flags": [
+        "committed_fulltime"
+       ],
+       "setStatus": {
+        "employment": "founder",
+        "funding": "verified",
+        "commitment": "cofounder_aligned"
+       },
+       "next": "st_c9"
+      },
+      {
+       "id": "commit_deferred_for_proof",
+       "title": "最终复核让你决定先补强留存再辞职",
+       "text": "对照自己的底线后，你判断再多跑一个季度的付费验证更稳妥，于是先留任继续精益打磨。",
+       "baseWeight": 28,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "validation": 47
+          }
+         },
+         "add": 25,
+         "reason": "验证进度低于启动门槛"
+        },
+        {
+         "if": {
+          "max": {
+           "cash_runway": 47
+          }
+         },
+         "add": 20,
+         "reason": "现金储备低于安全底线"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 6,
+        "wellbeing": 4
+       },
+       "flags": [
+        "extended_validation"
+       ],
+       "setStatus": {
+        "employment": "employed",
+        "commitment": "dual_track"
+       },
+       "next": "st_c9"
+      }
+     ]
+    },
+    {
+     "id": "extend_side_validation",
+     "label": "继续在职，将副业验证再延长六个月",
+     "tradeoff": "零薪资风险且储蓄持续滚雪球，但起飞节奏更慢。",
+     "risk_tags": [
+      "dual_track",
+      "patient"
+     ],
+     "deltas": {
+      "cash_runway": 8,
+      "wellbeing": 5,
+      "time_capacity": -3
+     },
+     "flags": [
+      "extended_validation"
+     ],
+     "setStatus": {
+      "employment": "employed",
+      "commitment": "dual_track"
+     },
+     "outcomes": [
+      {
+       "id": "patient_traction_grows",
+       "title": "拉长周期让副业收入从容走向成熟",
+       "text": "在职状态消除了仓促感，稳定的周末发版持续加深着客户信任。",
+       "baseWeight": 65,
+       "modifiers": [
+        {
+         "if": {
+          "flag": "paid_pilot_won"
+         },
+         "add": 15,
+         "reason": "活跃的付费试点"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 6,
+        "validation": 5
+       },
+       "flags": [
+        "indie_revenue"
+       ],
+       "next": "st_c9"
+      },
+      {
+       "id": "partner_moves_on",
+       "title": "再度延期让搭档的紧迫感降温",
+       "text": "你的财务状况固若金汤，但再等半年也考验着这个想法是否还足够迫切。",
+       "baseWeight": 35,
+       "modifiers": [],
+       "deltas": {
+        "validation": -2,
+        "wellbeing": 2
+       },
+       "next": "st_c9"
+      }
+     ]
+    },
+    {
+     "id": "dissolve_stay_employed",
+     "label": "体面解散项目，留在更扎实的职场轨道继续深耕",
+     "tradeoff": "保住储蓄、口碑与休息，正式关闭这一创业想法。",
+     "risk_tags": [
+      "clean_exit",
+      "career"
+     ],
+     "deltas": {
+      "wellbeing": 10,
+      "cash_runway": 8,
+      "network_trust": 5
+     },
+     "flags": [
+      "dissolved_amicably",
+      "stayed_employed_focus"
+     ],
+     "setStatus": {
+      "employment": "employed",
+      "commitment": "paused"
+     },
+     "outcomes": [
+      {
+       "id": "amicable_close_strong",
+       "title": "体面退场保住了情谊与积蓄",
+       "text": "每个人离开时都带着真实的市场认知、零负债，以及更深厚的职业情谊。",
+       "baseWeight": 75,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": 5,
+        "network_trust": 5
+       },
+       "next": "st_c9"
+      },
+      {
+       "id": "quiet_closure",
+       "title": "克制说不省下了一整年不必要的消耗",
+       "text": "先验证再辞职证明了自身价值：你以极低成本摸清了市场，丝毫没伤及职业根基。",
+       "baseWeight": 25,
+       "modifiers": [],
+       "deltas": {
+        "cash_runway": 4,
+        "wellbeing": 3
+       },
+       "next": "st_c9"
+      }
+     ]
+    }
+   ]
+  },
+  "st_c9": {
+   "id": "st_c9",
+   "path": "C",
+   "chapter_id": "ch10",
+   "chapter": "第 12 个月 · 对齐后的年度复盘",
+   "timeline": "第 12 个月",
+   "difficulty": 3,
+   "tags": [
+    "review",
+    "outcome"
+   ],
+   "anim": [
+    "horizon",
+    {
+     "time": "day",
+     "obj": "compass_node"
+    }
+   ],
+   "scene": {
+    "caption": "明朗日光洒在书桌上，上面静静放着一本记满十二个月的决策日志。"
+   },
+   "title": "对齐后的年度复盘",
+   "narrative": "选择先验证与对齐满十二个月后，你通读了整年的记录。在职测试买家与合伙人，帮你避开了盲目烧钱，也把最该说透的对话提前到了筹码尚可逆转之时。无论你最终迈向扎实的全职起航、保持从容的副业节奏，还是零负债、更清醒地留在职场，这一决定都建立在真实证据之上。",
+   "prompt": "迈入下一章时，你最想带走哪一条行动原则？",
+   "why": {
+    "text": "把一年的结构化实验沉淀成明确的操作准则，会让你的判断力在未来的每次职业或创业押注中持续复利。",
+    "evidence": [
+     "c2_e4",
+     "c2_e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "codify_quarterly_gates",
+     "label": "对今后的每一次新尝试都坚持严格的九十天证据关卡",
+     "tradeoff": "杜绝拖延与沉没成本陷阱，但要求自己敢于执行止损标准。",
+     "risk_tags": [
+      "disciplined",
+      "evidence"
+     ],
+     "deltas": {
+      "validation": 5,
+      "skill_readiness": 4,
+      "wellbeing": 4
+     },
+     "flags": [
+      "evidence_gates_kept"
+     ],
+     "outcomes": [
+      {
+       "id": "durable_operating_habit",
+       "title": "证据优先的节律在第二年持续复利",
+       "text": "无论全职创业还是职场进阶，先测试再跃迁的习惯始终让你保持敏锐。",
+       "baseWeight": 75,
+       "modifiers": [],
+       "deltas": {
+        "validation": 4,
+        "wellbeing": 4
+       },
+       "next": "@end"
+      },
+      {
+       "id": "measured_next_step",
+       "title": "稳健的立足点让未来选项始终敞开",
+       "text": "你的存款与人脉都比一年前更厚实，为下一步行动攒足了从容筹码。",
+       "baseWeight": 25,
+       "modifiers": [],
+       "deltas": {
+        "cash_runway": 4
+       },
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "double_down_network",
+     "label": "持续经营这一年结识的实干派人脉圈",
+     "tradeoff": "拓宽未来的合作机会与盟友，但需要持续投入社交精力。",
+     "risk_tags": [
+      "network",
+      "long_term"
+     ],
+     "deltas": {
+      "network_trust": 8,
+      "wellbeing": 3,
+      "time_capacity": -2
+     },
+     "flags": [
+      "network_compounded"
+     ],
+     "outcomes": [
+      {
+       "id": "network_pays_dividends",
+       "title": "彼此信任的同行带来更优质的机会",
+       "text": "通过坦诚试跑结识的买家与建造者，成了未来多年里你最核心的同行圈。",
+       "baseWeight": 70,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "network_trust": 55
+          }
+         },
+         "add": 15,
+         "reason": "高度的同行信任"
+        }
+       ],
+       "deltas": {
+        "network_trust": 5,
+        "validation": 3
+       },
+       "next": "@end"
+      },
+      {
+       "id": "quiet_circle",
+       "title": "一个精干坦诚的同行小圈子保持长期交流",
+       "text": "三位敢说真话的实干派每季度都会和你复盘近况，帮你照出思维盲区。",
+       "baseWeight": 30,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": 4
+       },
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "protect_personal_floor",
+     "label": "为未来每一次大变动守住不可动摇的六个月现金底线",
+     "tradeoff": "换来长久的财务定力，但承担风险的步伐会更稳慢。",
+     "risk_tags": [
+      "runway_rule",
+      "resilience"
+     ],
+     "deltas": {
+      "cash_runway": 7,
+      "wellbeing": 6
+     },
+     "flags": [
+      "runway_ringfenced"
+     ],
+     "outcomes": [
+      {
+       "id": "financial_calm_locked",
+       "title": "不可逾越的储备底线让每次决策都头脑清醒",
+       "text": "明知家庭底线安稳，让你在职场谈判和商业决策中都不会因恐慌变形。",
+       "baseWeight": 75,
+       "modifiers": [],
+       "deltas": {
+        "cash_runway": 5,
+        "wellbeing": 4
+       },
+       "next": "@end"
+      },
+      {
+       "id": "cautious_balance",
+       "title": "守住稳健底盘，同时保留探索的好奇心",
+       "text": "你锁死了下行风险，也保住了跃跃欲试的锐气，只等真证据出现便果断出手。",
+       "baseWeight": 25,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": 3
+       },
+       "next": "@end"
+      }
+     ]
+    }
+   ]
+  },
+  "st_sh_churn": {
+   "id": "st_sh_churn",
+   "path": "shared",
+   "chapter_id": "ch_shock",
+   "chapter": "突发事件 · 核心大客户流失",
+   "timeline": "中途突发",
+   "difficulty": 4,
+   "tags": [
+    "shock",
+    "retention"
+   ],
+   "shock": true,
+   "stress": true,
+   "anim": [
+    "ledger",
+    {
+     "time": "night",
+     "obj": "runway_ledger"
+    }
+   ],
+   "scene": {
+    "caption": "安静房间里，笔记本屏幕上亮着一封措辞礼貌的退订邮件。"
+   },
+   "title": "关键早期客户流失",
+   "narrative": "你最活跃的一位早期付费客户发来一封礼貌的解约邮件。对方内部的推动者跳槽离职，新任主管正为了降本精简工具。失去一家标杆客户，既砸低了月度曲线，也打击了信心。过度依赖单一客户是早期最典型的脆弱点；你如何复盘这次流失，决定着自己是顺利分散风险，还是陷入焦虑循环。",
+   "prompt": "面对核心大客户离开，你打算如何应对？",
+   "why": {
+    "text": "早期收入高度集中会让单个客户的流失显得像灭顶之灾。把流失转化为退订洞察并拓宽客群，才能筑起韧性。",
+    "evidence": [
+     "c2_e6",
+     "c2_e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "run_exit_call_diversify",
+     "label": "约一次坦诚的退订回访，并转向拓展五个中小客户",
+     "tradeoff": "直面刺耳反馈且销售节奏偏慢，但能显著降低单客依赖风险。",
+     "risk_tags": [
+      "diversify",
+      "evidence"
+     ],
+     "deltas": {
+      "validation": 6,
+      "time_capacity": -4,
+      "wellbeing": -2
+     },
+     "flags": [
+      "diversified_after_churn"
+     ],
+     "outcomes": [
+      {
+       "id": "exit_reveals_gap",
+       "title": "回访挖出了一处可修复的交接缺口",
+       "text": "即将离职的对接人给了诚恳建议，帮你顺利签下两家更稳健的中小替代客户。",
+       "baseWeight": 60,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "network_trust": 50
+          }
+         },
+         "add": 15,
+         "reason": "良好的客户关系基础"
+        }
+       ],
+       "deltas": {
+        "validation": 6,
+        "cash_runway": 3
+       },
+       "next": "@return"
+      },
+      {
+       "id": "replacement_takes_time",
+       "title": "好聚好散，但补回营收仍需数周",
+       "text": "你确认了对方纯粹是预算削减而非产品失灵，只是眼前的收入缺口依然扎眼。",
+       "baseWeight": 40,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": 15,
+         "reason": "买家预算收紧"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -4,
+        "wellbeing": -3
+       },
+       "next": "@return"
+      }
+     ]
+    },
+    {
+     "id": "offer_steep_discount",
+     "label": "给出五折大幅优惠，力争保住标杆客户名头",
+     "tradeoff": "或许能暂时留住招牌，但会削弱定价权与利润空间。",
+     "risk_tags": [
+      "discount",
+      "margin_loss"
+     ],
+     "deltas": {
+      "cash_runway": -3,
+      "validation": -3,
+      "wellbeing": -2
+     },
+     "flags": [
+      "discounted_to_retain"
+     ],
+     "outcomes": [
+      {
+       "id": "discount_holds_quarter",
+       "title": "客户以折扣价多留了一个季度",
+       "text": "保住招牌为你换来九十天向新主管证明价值的时间，只是利润明显变薄。",
+       "baseWeight": 45,
+       "modifiers": [],
+       "deltas": {
+        "cash_runway": 2,
+        "validation": 2
+       },
+       "next": "@return"
+      },
+      {
+       "id": "client_still_leaves",
+       "title": "对方谢绝折扣，依然决定解约",
+       "text": "对方内部早已拍板，你既没留住客户，还白白搭进了情绪和时间。",
+       "baseWeight": 55,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "market_climate": "tight"
+          }
+         },
+         "add": 12,
+         "reason": "严格的供应商整合政策"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -5,
+        "wellbeing": -4
+       },
+       "next": "@return"
+      }
+     ]
+    },
+    {
+     "id": "trim_costs_immediately",
+     "label": "坦然接受解约，立刻削减月度固定消耗",
+     "tradeoff": "立刻护住现金流，但会放慢增长投入。",
+     "risk_tags": [
+      "runway_first",
+      "calm"
+     ],
+     "deltas": {
+      "cash_runway": 7,
+      "wellbeing": 2,
+      "validation": -2
+     },
+     "flags": [
+      "trimmed_burn_on_churn"
+     ],
+     "outcomes": [
+      {
+       "id": "burn_cut_absorbs_hit",
+       "title": "更低的固定开销平稳消化了收入回落",
+       "text": "砍掉闲置工具抵消了流失的账单，你的个人应急底线毫发无损。",
+       "baseWeight": 70,
+       "modifiers": [],
+       "deltas": {
+        "cash_runway": 4,
+        "wellbeing": 3
+       },
+       "next": "@return"
+      },
+      {
+       "id": "morale_dips_briefly",
+       "title": "账面稳住了，但推进势头低迷了一个月",
+       "text": "银行账户保持安全，你借机重整旗鼓并重建外联名单。",
+       "baseWeight": 30,
+       "modifiers": [],
+       "deltas": {
+        "wellbeing": -2
+       },
+       "next": "@return"
+      }
+     ]
+    }
+   ]
+  },
+  "st_sh_comp": {
+   "id": "st_sh_comp",
+   "path": "shared",
+   "chapter_id": "ch_shock",
+   "chapter": "突发事件 · 资金雄厚的对手入场",
+   "timeline": "中途突发",
+   "difficulty": 4,
+   "tags": [
+    "shock",
+    "market"
+   ],
+   "shock": true,
+   "stress": true,
+   "anim": [
+    "viaduct",
+    {
+     "time": "dusk",
+     "obj": "laptop_build"
+    }
+   ],
+   "scene": {
+    "caption": "你的路线图旁，浏览器标签页正刷屏着竞争对手的融资发布消息。"
+   },
+   "title": "资金雄厚的竞争对手上线",
+   "narrative": "一家刚拿到融资的新创公司高调发布了一款瞄准你所在大赛道的精致产品，配有精良宣传片和重金推广。收件箱里很快挤满热心朋友发来的链接，纷纷问你紧不紧张。照抄对方的功能清单是一场你烧不起钱的陷阱，但完全忽视他们如何改写买家预期也会让你陷入被动。与此同时，对手入场本身也印证了这个市场是真实的。",
+   "prompt": "面对资金雄厚的对手，你如何出招？",
+   "why": {
+    "text": "小团队几乎不可能靠拼通用功能打赢融资对手，胜机在于死磕更锐利的细分场景、更贴身的客户服务或更轻快的流程。",
+    "evidence": [
+     "c2_e1",
+     "c2_e5"
+    ]
+   },
+   "choices": [
+    {
+     "id": "sharpen_niche_wedge",
+     "label": "加倍深耕对方忽略的一个细分垂直客群",
+     "tradeoff": "避开正面广告烧钱战，但表面市场故事会显得更窄。",
+     "risk_tags": [
+      "positioning",
+      "focused"
+     ],
+     "deltas": {
+      "validation": 7,
+      "skill_readiness": 4,
+      "time_capacity": -3
+     },
+     "flags": [
+      "differentiated_niche"
+     ],
+     "outcomes": [
+      {
+       "id": "niche_stands_out",
+       "title": "对手的声势反倒把细分买家引到了你门前",
+       "text": "被大而全工具折腾得烦躁的用户发现了你的聚焦流程，转化反倒更快了。",
+       "baseWeight": 60,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "validation": 48
+          }
+         },
+         "add": 15,
+         "reason": "深度的客户洞察"
+        }
+       ],
+       "deltas": {
+        "validation": 7,
+        "network_trust": 4
+       },
+       "next": "@return"
+      },
+      {
+       "id": "buyers_compare_closely",
+       "title": "潜在客户开始提出更尖锐的横向对比问题",
+       "text": "细分定位依然成立，只是往后每场销售沟通都得清晰证明为何简单胜过庞大。",
+       "baseWeight": 40,
+       "modifiers": [
+        {
+         "if": {
+          "world": {
+           "timing_window": "crowded"
+          }
+         },
+         "add": 15,
+         "reason": "赛道宣传噪音过大"
+        }
+       ],
+       "deltas": {
+        "validation": 2,
+        "wellbeing": -2
+       },
+       "next": "@return"
+      }
+     ]
+    },
+    {
+     "id": "match_feature_checklist",
+     "label": "紧急赶工，补齐对方刚刚发布的主打功能",
+     "tradeoff": "能勾上对比表格的选项，但极易透支并导致产品臃肿。",
+     "risk_tags": [
+      "reactive",
+      "scope_creep"
+     ],
+     "deltas": {
+      "time_capacity": -8,
+      "wellbeing": -6,
+      "cash_runway": -4
+     },
+     "flags": [
+      "chased_competitor"
+     ],
+     "outcomes": [
+      {
+       "id": "parity_reassures_some",
+       "title": "快速对齐冲刺稳住了两位意向客户",
+       "text": "补上一项缺失接口保住了快签的单子，代价是连熬了两周高强度苦战。",
+       "baseWeight": 40,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_readiness": 56
+          }
+         },
+         "add": 12,
+         "reason": "快速的技术交付能力"
+        }
+       ],
+       "deltas": {
+        "validation": 3,
+        "wellbeing": -3
+       },
+       "next": "@return"
+      },
+      {
+       "id": "reactive_trap",
+       "title": "追着对手路线图跑，耗干精力却没换来订单",
+       "text": "你花了三周抄出一个自家用户压根没提过的功能，白白错失了自身节奏。",
+       "baseWeight": 60,
+       "modifiers": [],
+       "deltas": {
+        "validation": -4,
+        "wellbeing": -5,
+        "time_capacity": -4
+       },
+       "next": "@return"
+      }
+     ]
+    },
+    {
+     "id": "study_their_gaps",
+     "label": "亲自注册试用对方产品、细读评价，保持冷静",
+     "tradeoff": "零恐慌花费，但外界看来动作偏慢。",
+     "risk_tags": [
+      "analytical",
+      "calm"
+     ],
+     "deltas": {
+      "skill_readiness": 5,
+      "wellbeing": 4,
+      "validation": 3
+     },
+     "flags": [
+      "studied_competitor"
+     ],
+     "outcomes": [
+      {
+       "id": "gaps_spotted_cleanly",
+       "title": "亲手拆解发现对方上手繁琐且定价高昂",
+       "text": "看清对方的真实定价与笨重配置后，你确认精益轻快的替代方案大有可为。",
+       "baseWeight": 65,
+       "modifiers": [],
+       "deltas": {
+        "validation": 5,
+        "wellbeing": 4
+       },
+       "next": "@return"
+      },
+      {
+       "id": "rival_is_strong",
+       "title": "实测发现对方核心产品确实功底扎实",
+       "text": "尽早直面现实虽让士气短暂受挫，却避免了在对方的主场硬碰硬。",
+       "baseWeight": 35,
+       "modifiers": [],
+       "deltas": {
+        "validation": 2,
+        "wellbeing": -3
+       },
+       "next": "@return"
+      }
+     ]
+    }
+   ]
+  },
+  "st_sh_cost": {
+   "id": "st_sh_cost",
+   "path": "shared",
+   "chapter_id": "ch_shock",
+   "chapter": "突发事件 · 个人突发开支冲击",
+   "timeline": "中途突发",
+   "difficulty": 4,
+   "tags": [
+    "shock",
+    "runway"
+   ],
+   "shock": true,
+   "stress": true,
+   "anim": [
+    "apartment",
+    {
+     "time": "night",
+     "obj": "runway_ledger"
+    }
+   ],
+   "scene": {
+    "caption": "一张意料之外的医疗或家庭账单，正正压在月度预算表上。"
+   },
+   "title": "个人意外开支冲击",
+   "narrative": "现实生活从不按创业排期出牌。一笔突如其来的家庭开支、医疗账单或房租骤涨，一次性砸到了你的个人账户上。即便项目本身推进顺利，家庭层面的财务冲击也会立刻压缩你的真实可用周期，考验你的情绪承压极限。把个人财务与创业风险拆开在纸面上很容易，到了周五必须付账时却避无可避。",
+   "prompt": "你打算如何消化这笔意外的个人开支？",
+   "why": {
+    "text": "保留一笔绝不挪用的个人应急金，正是为了承接创业之外的生活冲击，不让一次倒霉月份逼出孤注一掷的商业昏招。",
+    "evidence": [
+     "c2_e6",
+     "c2_e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "draw_emergency_rebudget",
+     "label": "动用应急储备结清账单，同时收紧项目开支",
+     "tradeoff": "干脆利落地解决家庭账单，但项目预算随之吃紧。",
+     "risk_tags": [
+      "reserve",
+      "tight_budget"
+     ],
+     "deltas": {
+      "cash_runway": -9,
+      "wellbeing": 3,
+      "time_capacity": -2
+     },
+     "flags": [
+      "absorbed_cost_shock"
+     ],
+     "outcomes": [
+      {
+       "id": "reserve_does_its_job",
+       "title": "应急底线稳稳接住了这笔账单",
+       "text": "手头留有专款让你冷静处理完家事，下周便平稳回到了工作节奏。",
+       "baseWeight": 65,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 18,
+         "reason": "充裕的初始储备"
+        },
+        {
+         "if": {
+          "flag": "runway_ringfenced"
+         },
+         "add": 15,
+         "reason": "提前隔离的个人生活底线"
+        }
+       ],
+       "deltas": {
+        "wellbeing": 4,
+        "cash_runway": 2
+       },
+       "next": "@return"
+      },
+      {
+       "id": "cushion_thins_noticeably",
+       "title": "账单付清了，但现金余量薄得让人不安",
+       "text": "你避开了借债，只是变薄的账户余额给接下来的每次选择都添了一层隐形压力。",
+       "baseWeight": 35,
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 40
+          }
+         },
+         "add": 20,
+         "reason": "起始资金缓冲偏薄"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -4,
+        "wellbeing": -4
+       },
+       "next": "@return"
+      }
+     ]
+    },
+    {
+     "id": "take_short_freelance_gig",
+     "label": "接一个两周的短期付费外包把现金补回来",
+     "tradeoff": "护住了储蓄底线，但项目进度需暂停两周。",
+     "risk_tags": [
+      "freelance",
+      "cash_recovery"
+     ],
+     "deltas": {
+      "cash_runway": 5,
+      "time_capacity": -7,
+      "wellbeing": -3
+     },
+     "flags": [
+      "consulting_bridge"
+     ],
+     "outcomes": [
+      {
+       "id": "gig_covers_shock",
+       "title": "干脆的短期交付正好填平意外账单",
+       "text": "两周专注的付费外包重新蓄满了储备，你的创业时间线几乎没被打乱。",
+       "baseWeight": 60,
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "network_trust": 50
+          }
+         },
+         "add": 15,
+         "reason": "熟人外包引荐"
+        }
+       ],
+       "deltas": {
+        "cash_runway": 6,
+        "wellbeing": 3
+       },
+       "next": "@return"
+      },
+      {
+       "id": "gig_runs_over",
+       "title": "客户反复修改把工期拖进了第三周",
+       "text": "回款确实帮了大忙，但额外返工让你疲惫不堪，产品更新也落下了进度。",
+       "baseWeight": 40,
+       "modifiers": [],
+       "deltas": {
+        "cash_runway": 3,
+        "wellbeing": -4,
+        "time_capacity": -3
+       },
+       "next": "@return"
+      }
+     ]
+    },
+    {
+     "id": "put_on_credit_keep_pushing",
+     "label": "先刷信用额度垫付，绝不放慢项目进度",
+     "tradeoff": "眼前零停顿，但叠加了月度债务负担与心理压力。",
+     "risk_tags": [
+      "debt",
+      "high_risk"
+     ],
+     "deltas": {
+      "cash_runway": -6,
+      "wellbeing": -7,
+      "time_capacity": 2
+     },
+     "flags": [
+      "used_credit_shock"
+     ],
+     "outcomes": [
+      {
+       "id": "momentum_kept_debt_looms",
+       "title": "排期未受打断，但月度利息开始累积",
+       "text": "你没落下哪怕一周的开发，只是新增的欠款收窄了未来的容错空间。",
+       "baseWeight": 50,
+       "modifiers": [],
+       "deltas": {
+        "cash_runway": -4,
+        "wellbeing": -3
+       },
+       "next": "@return"
+      },
+      {
+       "id": "debt_weighs_judgment",
+       "title": "债务压力开始影响你接下来的销售心态",
+       "text": "背着个人债务让每一个进展缓慢的星期都显得格外漫长，也明显拖累了睡眠。",
+       "baseWeight": 50,
+       "modifiers": [
+        {
+         "if": {
+          "profile": {
+           "constraints": "debt"
+          }
+         },
+         "add": 18,
+         "reason": "已有既有债务负担"
+        }
+       ],
+       "deltas": {
+        "cash_runway": -6,
+        "wellbeing": -6
+       },
+       "next": "@return"
+      }
+     ]
     }
    ]
   }
  },
+ "sharedEvents": [
+  {
+   "id": "se_comp",
+   "eventId": "st_sh_comp",
+   "shock": true,
+   "before": [
+    "st_a6",
+    "st_b4",
+    "st_c4"
+   ],
+   "baseChance": 0.16,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "timing_window": "crowded"
+      }
+     },
+     "add": 0.14
+    },
+    {
+     "if": {
+      "world": {
+       "market_climate": "expanding"
+      }
+     },
+     "add": 0.06
+    }
+   ]
+  },
+  {
+   "id": "se_churn",
+   "eventId": "st_sh_churn",
+   "shock": true,
+   "before": [
+    "st_a7",
+    "st_b5",
+    "st_c6"
+   ],
+   "baseChance": 0.16,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    },
+    {
+     "if": {
+      "max": {
+       "validation": 46
+      }
+     },
+     "add": 0.08
+    }
+   ]
+  },
+  {
+   "id": "se_cost",
+   "eventId": "st_sh_cost",
+   "shock": true,
+   "before": [
+    "st_a8",
+    "st_b7",
+    "st_c7"
+   ],
+   "baseChance": 0.14,
+   "modifiers": [
+    {
+     "if": {
+      "profile": {
+       "constraints": "dependents"
+      }
+     },
+     "add": 0.1
+    },
+    {
+     "if": {
+      "profile": {
+       "constraints": "debt"
+      }
+     },
+     "add": 0.08
+    }
+   ]
+  }
+ ],
  "stress": [
   {
-   "event": "st_s1",
-   "before": "review"
+   "event": "st_sh_comp",
+   "before": "st_a6"
+  },
+  {
+   "event": "st_sh_churn",
+   "before": "st_a7"
+  },
+  {
+   "event": "st_sh_cost",
+   "before": "st_a10"
+  },
+  {
+   "event": "st_sh_comp",
+   "before": "st_b4"
+  },
+  {
+   "event": "st_sh_churn",
+   "before": "st_b8"
+  },
+  {
+   "event": "st_sh_cost",
+   "before": "st_c7"
   }
  ],
  "endings": [
   {
-   "id": "grounded",
-   "title": "建立在证据之上的创业项目",
+   "id": "niche_profitable",
+   "title": "精益细分市场盈利",
    "if": {
     "min": {
-     "validation": 55
+     "validation": 58,
+     "cash_runway": 48
     },
-    "flag": [
-     "interviewed"
+    "anyFlag": [
+     "niche_profit",
+     "scaled_lean"
     ]
    },
-   "summary": "你先倾听，再建设。这个项目比愿景更小，也更真实。你收集的证据给了你立足之处，无论你接下来走向哪个方向。",
+   "summary": "你将问题收窄到真实且有预算的痛点，同时守住了成本结构。生意规模虽小于早期的宏大蓝图，但客户愿意自主续费，你的个人储备也安然无恙。",
    "uncertain": [
-    "需求是否会增长到早期用户之外",
-    "在规模化时经济上是否可行",
-    "你是否愿意经营这件事多年"
+    "这一细分市场未来能否自然延展到相邻客群",
+    "获客成本上升时，单位经济模型能否依然站得住",
+    "后续你是想保持小而美，还是扩招更大团队"
    ]
   },
   {
-   "id": "fragile",
-   "title": "资金跑道很薄时的势头",
-   "if": {
-    "max": {
-     "runway": 38
-    }
-   },
-   "summary": "你行动很快，缓冲变薄了。进展是真实的，每个决策上的压力也是真实的。",
-   "uncertain": [
-    "下一个结果是否会在现金耗尽之前到来",
-    "在压力较小的情况下你会怎么做",
-    "压力在多大程度上影响你的判断"
-   ]
-  },
-  {
-   "id": "waiting",
-   "title": "一个仍在等待的决定",
-   "if": {
-    "path": "C",
-    "max": {
-     "validation": 40
-    }
-   },
-   "summary": "你保持了安全，但对这个想法的了解比你本可以获得的要少。没有失去什么，也还没有任何已知。",
-   "uncertain": [
-    "这个想法是否仍然值得去构建",
-    "什么会触发真正的开始",
-    "等待是否已经变成一种习惯"
-   ]
-  },
-  {
-   "id": "sustainable",
-   "title": "一条更慢、可持续的路径",
+   "id": "backed_venture",
+   "title": "扎实的全身心创业起步",
    "if": {
     "min": {
-     "wellbeing": 58,
-     "runway": 55
-    }
-   },
-   "summary": "你保护了自己的精力和收入。进展更慢但更稳，这个事业能挺过一个糟糕的季度。",
-   "uncertain": [
-    "更慢的节奏对这个想法来说是否足够快",
-    "竞争对手是否会先行动",
-    "你以后是否会想要全力投入"
-   ]
-  },
-  {
-   "id": "closed",
-   "title": "一个带着教训的已结束篇章",
-   "if": {
-    "flag": [
-     "wound_down"
+     "validation": 52
+    },
+    "anyFlag": [
+     "funding_closed",
+     "committed_fulltime",
+     "transitioned_fulltime"
     ]
    },
-   "summary": "你有意停下，对问题和对自己都有了更清晰的认识。这是一个结果，而不只是终点。",
+   "summary": "在放大投入前，你跨过了严格的证据与资金门槛。无论是拿到了实干派天使的支持，还是依靠经验证的个人储备与同频合伙人，你都带着真实增长而非臆测进入第二年。",
    "uncertain": [
-    "这个想法本来是否会成功",
-    "接下来如何运用你学到的东西",
-    "以后重新开始是否有意义"
+    "客户规模翻三倍后，早期留存率能否保持稳定",
+    "更高增长目标下，合伙关系会如何演变",
+    "未来十八个月融资环境与买家预算将如何变化"
    ]
   },
   {
-   "id": "mixed",
-   "title": "一幅混合的图景，仍然开放",
-   "if": {},
-   "summary": "有些信号很强，有些则不强。剩下的问题比任何单个数字都更重要。",
+   "id": "consulting_bridge",
+   "title": "以咨询现金流托底的创业延续",
+   "if": {
+    "flag": [
+     "consulting_bridge"
+    ],
+    "noflag": [
+     "orderly_shutdown"
+    ]
+   },
+   "summary": "付费客户服务止住了现金失血，守住了家庭底线，也让产品得以继续生长。推进节奏虽不及融资冲刺那般迅猛，但你账面健康且牢牢掌握主动权。",
    "uncertain": [
-    "哪些假设是错的",
-    "接下来要测试什么",
-    "你还能坚持多久"
+    "产品收入最终能否完全替代按小时计费的咨询业务",
+    "你还能在客户交付期限与产品迭代之间平衡多久",
+    "未来是把某个客户流程产品化，还是转型精品工作室"
+   ]
+  },
+  {
+   "id": "side_sustainable",
+   "title": "从容的双轨独立收入",
+   "if": {
+    "status": {
+     "employment": "employed"
+    },
+    "min": {
+     "cash_runway": 54,
+     "validation": 44
+    },
+    "noflag": [
+     "sunset_clean",
+     "dissolved_amicably"
+    ]
+   },
+   "summary": "主业薪资让储蓄稳步累积，副业也收获了真实付费用户，同时没有透支健康或触碰雇主红线。你手握真正的主动权，可以自己决定何时跃迁。",
+   "uncertain": [
+    "较慢的业余推进节奏能否跟上全职竞争对手的步伐",
+    "具体达到哪一营收里程碑时才触发离职决定",
+    "当前本职工作还能与副业兼容多久"
+   ]
+  },
+  {
+   "id": "orderly_shutdown",
+   "title": "体面收尾，口碑与底线无损",
+   "if": {
+    "anyFlag": [
+     "orderly_shutdown",
+     "sunset_clean",
+     "dissolved_amicably"
+    ],
+    "noflag": [
+     "returned_to_job"
+    ]
+   },
+   "summary": "在债务或怨气失控前，你主动按下了停止键。客户、同事与合作伙伴都得到了妥善交代，你带着实战换来的市场判断力和完好的个人财务底线转身离开。",
+   "uncertain": [
+    "这一年的经验会如何塑造你的下一份工作或下一次创业",
+    "未来是否会有更锐利的问题再次吸引你下场",
+    "压力卸下后，你的精力与热情多久能完全恢复"
+   ]
+  },
+  {
+   "id": "return_to_employment",
+   "title": "克制而清醒地回归职场",
+   "if": {
+    "anyFlag": [
+     "returned_to_job",
+     "stayed_employed_focus"
+    ]
+   },
+   "summary": "你诚实地验证了创业想法，守住了储蓄底线，并带着比一年前更敏锐的产品与客户直觉，重新步入一条扎实的职业轨道。",
+   "uncertain": [
+    "下一份受薪工作能给你多大的自主空间",
+    "未来在人脉更厚实后，你是否会再次考虑创业",
+    "经历十二个月的实战实验后，个人储蓄多久能重新蓄满"
+   ]
+  },
+  {
+   "id": "thin_runway_grind",
+   "title": "现金缓冲偏薄的在场苦战",
+   "if": {
+    "max": {
+     "cash_runway": 40
+    }
+   },
+   "summary": "你留在了牌桌上并攒下了真实教训，但财务缓冲已明显变薄。接下来的每一周筹码都更重，严苛的现金控制与诚实的阶段评估已是刚需。",
+   "uncertain": [
+    "在触及储备底线前，续费现金流能否及时到位",
+    "财务压力在多大程度上收窄了你的产品判断力",
+    "下个季度是否需要短期咨询过渡，或做一次干脆的转向"
+   ]
+  },
+  {
+   "id": "open_crossroads",
+   "title": "信号喜忧参半，选项依然敞开",
+   "if": {},
+   "summary": "十二个月用具体证据替代了空想。有些假设成立，有些被推翻，但你如今手握更清晰的判断标尺，对下一年的去向仍保有真实选择空间。",
+   "uncertain": [
+    "哪一个细分客群最值得投入接下来的九十天",
+    "下一步是加码投入、用客户服务过渡，还是重心回归主业成长",
+    "什么具体里程碑将触发你的下一次重大承诺节点"
    ]
   }
  ],
