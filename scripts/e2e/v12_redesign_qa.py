@@ -32,7 +32,7 @@ with sync_playwright() as p:
     results["1_landing_slogan"] = f"PASS ('{h1}')"
 
     # Step 2: Click Explore Scenarios CTA -> Explore Library + 7 Categories + Search + Shelf Dedup
-    pg.locator(".ed-hero-ctas a", has_text="Explore Scenarios").click()
+    pg.locator(".ed-hero-ctas a", has_text="Explore Scenarios").first.click()
     pg.wait_for_selector(".ed-rail .ed-card", timeout=20000)
     cat_pills = pg.locator(".ed-cat-strip .ed-cat-pill").count()
     assert cat_pills == 8, f"Expected 8 category pills (All + 7), got {cat_pills}"
