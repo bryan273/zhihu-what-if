@@ -38,8 +38,8 @@ function app() {
     lang: "en", cases: {}, ready: false, loadErr: false, route: { name: "home", id: null, run: null }, menu: false,
     store: { profiles: {}, runs: {}, custom: {}, lang: null, quests: {} },
     ai: { ok: false, zhihu: false, checked: false }, srcs: {}, hots: {}, zd: { key: "", state: "idle", text: "" },
-    setup: { draft: {} }, stress: false, starting: null, roadErr: null, pend: {},
-    beat: null, waitNext: false,
+    setup: { step: 0, draft: {} }, stress: false, starting: null, roadErr: null, pend: {},
+    beat: null, waitNext: false, hoverChoice: null, more: false, worldOpen: false,
     ask: { open: false, msgs: [], q: "", busy: false },
     own: { q: "", lang: "en", busy: false, step: 0, err: "", caseId: null, stop: null },
     cmpPick: [], copied: false,
@@ -117,6 +117,7 @@ function app() {
       const name = parts[0] || "home";
       this.route = { name, id: parts[1] || null, run: parts[2] || null };
       this.menu = false; this.ask.open = false; this.beat = null; this.waitNext = false;
+      this.hoverChoice = null; this.more = false; this.worldOpen = false;
       if (name === "setup" && this.hasCase) this.startSetup();
       if (name === "own" && !this.own.q.trim() && !this.own.busy) this.own.lang = this.lang;
       this.zhihuFor(name);
@@ -172,23 +173,69 @@ function app() {
     },
     stage() {
       const k = this.kase, r = this.run;
-      if (r.status === "active") return this.sceneFor(k, "event", r.eventId);
-      if (!r.endingId) return this.sceneFor(k, "cover");
-      return this.sceneFor(k, "ending", r.endingId);
+      const extra = {};
+      if (this.beat && this.beat.outcomeBand) {
+        extra.react = this.beat.outcomeBand;
+      } else if (this.hoverChoice) {
+        const ds = Object.values(this.hoverChoice.deltas || {}).filter(Boolean);
+        const pos = ds.filter((v) => v > 0).length;
+        const neg = ds.filter((v) => v < 0).length;
+        extra.react = pos && !neg ? "up" : neg && !pos ? "down" : ds.length ? "mix" : "";
+      }
+      if (r.status === "active") return this.sceneFor(k, "event", r.eventId, extra);
+      if (!r.endingId) return this.sceneFor(k, "cover", null, extra);
+      return this.sceneFor(k, "ending", r.endingId, extra);
+    },
+    hoverPreview(indId) {
+      if (this.beat || !this.hoverChoice) return 0;
+      return Number((this.hoverChoice.deltas || {})[indId] || 0);
+    },
+    shortNarrative(text) {
+      if (!text) return "";
+      const s = String(text).trim();
+      const parts = s.match(/[^.!?。！？]+[.!?。！？]+/g);
+      if (parts && parts.length > 2) return parts.slice(0, 2).join(" ").trim();
+      if (parts && parts.length === 2 && s.length > 170) return parts[0].trim();
+      if (s.length > 170) return s.slice(0, 168).trim() + "...";
+      return s;
+    },
+    hasLongNarrative(text) {
+      if (!text) return false;
+      return this.shortNarrative(text).length + 12 < String(text).trim().length;
     },
     stageCaption() {
       const ev = this.ev();
       return ev && ev.scene && ev.scene.caption ? this.f(ev.scene.caption) : "";
     },
-    icon(ind, size) { const kind = ART.kindOf(ind); return `<span class="si" style="color:${ART.COLOR[kind] || "#1E5EFF"}">${ART.icon(kind, size)}</span>`; },
+    icon(ind, size) { const kind = ART.kindOf(ind); return `<span class="si" style="color:${ART.COLOR[kind] || "#2563EB"}">${ART.icon(kind, size)}</span>`; },
     wiIcon() { return ART.wiIcon(); },
 
-    // ---------- Setup (Single-Screen Baseline Configurator) ----------
+    // ---------- Setup (Snappy 1-Question-Per-Screen Flow) ----------
     startSetup() {
       const k = this.kase; const saved = this.prof(k.id);
       const d = {};
       for (const f of k.profile || []) d[f.id] = saved[f.id] !== undefined ? saved[f.id] : (Array.isArray(f.default) ? f.default.slice() : f.default);
-      this.setup = { draft: d };
+      this.setup = { step: 0, draft: d };
+    },
+    setupFields() { return this.kase.profile || []; },
+    curField() { return this.setupFields()[this.setup.step] || null; },
+    setupPct() {
+      const n = Math.max(1, this.setupFields().length);
+      return Math.round(((this.setup.step + 1) / n) * 100) + "%";
+    },
+    setOpt(fl, v) {
+      this.setup.draft[fl.id] = v;
+      if (fl.type === "select") {
+        setTimeout(() => { if (this.route.name === "setup" && this.curField()?.id === fl.id) this.setupNext(); }, 180);
+      }
+    },
+    setupNext() {
+      if (this.setup.step + 1 < this.setupFields().length) this.setup.step += 1;
+      else this.finishSetup();
+    },
+    setupBack() {
+      if (this.setup.step > 0) this.setup.step -= 1;
+      else this.go("#/");
     },
     toggleMulti(f, v) {
       const a = Array.isArray(this.setup.draft[f.id]) ? this.setup.draft[f.id] : (this.setup.draft[f.id] = []);
@@ -302,6 +349,7 @@ function app() {
     },
     async choose(cid) {
       if (this.beat || this.waitNext) return;
+      this.hoverChoice = null; this.more = false; this.worldOpen = false;
       const k = this.kase, run = this.run, ev = this.ev(); if (!ev) return;
       const c = this.choices().find((x) => x.id === cid); if (!c) return;
       const defer = k.custom && c.next !== "@end";
@@ -353,6 +401,7 @@ function app() {
         this.store.runs[next.id] = next; this.save();
       }
       this.beat = null;
+      this.hoverChoice = null; this.more = false;
       this.prefetchCustom();
     },
     replay(mode) {

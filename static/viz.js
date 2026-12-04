@@ -5,54 +5,53 @@
   "use strict";
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  /** Home Observatory Hero generative multi-path backdrop */
+  /** Home Daylight Observatory Hero generative multi-path backdrop */
   function heroCanvas() {
     return `<svg class="hero-viz-svg" viewBox="0 0 960 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="hvBg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#0B1220"/><stop offset="55%" stop-color="#111D33"/><stop offset="100%" stop-color="#17243D"/>
+          <stop offset="0%" stop-color="#F8FAFC"/><stop offset="55%" stop-color="#EFF6FF"/><stop offset="100%" stop-color="#FEF3C7"/>
         </linearGradient>
-        <radialGradient id="hvGlow" cx="74%" cy="46%" r="48%">
-          <stop offset="0%" stop-color="#1E5EFF" stop-opacity=".26"/><stop offset="100%" stop-color="#1E5EFF" stop-opacity="0"/>
+        <radialGradient id="hvGlow" cx="76%" cy="42%" r="48%">
+          <stop offset="0%" stop-color="#2563EB" stop-opacity=".14"/><stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
         </radialGradient>
-        <radialGradient id="hvOchre" cx="82%" cy="76%" r="36%">
-          <stop offset="0%" stop-color="#D4822A" stop-opacity=".18"/><stop offset="100%" stop-color="#D4822A" stop-opacity="0"/>
+        <radialGradient id="hvOchre" cx="84%" cy="78%" r="36%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity=".14"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
         </radialGradient>
+        <linearGradient id="hvScrim" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#F8FAFC" stop-opacity=".96"/>
+          <stop offset="48%" stop-color="#F8FAFC" stop-opacity=".82"/>
+          <stop offset="68%" stop-color="#F8FAFC" stop-opacity="0"/>
+        </linearGradient>
       </defs>
       <rect width="960" height="440" fill="url(#hvBg)"/>
       <rect width="960" height="440" fill="url(#hvGlow)"/>
       <rect width="960" height="440" fill="url(#hvOchre)"/>
-      <g stroke="rgba(165,195,240,.08)" stroke-width="1">
+      <g stroke="rgba(15,23,42,.05)" stroke-width="1">
         ${[80,160,240,320,400].map(y=>`<line x1="0" y1="${y}" x2="960" y2="${y}"/>`).join("")}
         ${[140,280,420,560,700,840].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="440"/>`).join("")}
       </g>
-      <!-- Soft left-side reading scrim so hero typography stays razor-sharp -->
-      <linearGradient id="hvScrim" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#0B1220" stop-opacity=".92"/>
-        <stop offset="46%" stop-color="#0B1220" stop-opacity=".72"/>
-        <stop offset="66%" stop-color="#0B1220" stop-opacity="0"/>
-      </linearGradient>
-      <!-- Uncertainty cone (positioned cleanly in right viewport) -->
-      <path d="M545,222 C655,148 780,104 950,74 L950,378 C780,346 655,298 545,222 Z" fill="rgba(30,94,255,.09)"/>
+      <!-- Uncertainty cone -->
+      <path d="M545,222 C655,148 780,104 950,74 L950,378 C780,346 655,298 545,222 Z" fill="rgba(37,99,235,.07)"/>
       <!-- Primary diverging trajectories -->
-      <path d="M440,226 L545,222 C660,214 765,138 945,104" fill="none" stroke="#3B82F6" stroke-width="2.5" opacity=".92"/>
-      <path d="M545,222 C665,224 775,218 945,210" fill="none" stroke="#14B88A" stroke-width="2.2" opacity=".85"/>
-      <path d="M545,222 C655,248 765,302 945,334" fill="none" stroke="#D4822A" stroke-width="2" stroke-dasharray="6 6" opacity=".88"/>
+      <path d="M440,226 L545,222 C660,214 765,138 945,104" fill="none" stroke="#2563EB" stroke-width="3" opacity=".88"/>
+      <path d="M545,222 C665,224 775,218 945,210" fill="none" stroke="#10B981" stroke-width="2.6" opacity=".85"/>
+      <path d="M545,222 C655,248 765,302 945,334" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-dasharray="7 6" opacity=".88"/>
       <!-- Secondary sub-branches -->
-      <path d="M695,168 C770,132 850,146 945,154" fill="none" stroke="#60A5FA" stroke-width="1.3" stroke-dasharray="4 4" opacity=".58"/>
-      <path d="M710,220 C790,252 865,268 945,274" fill="none" stroke="#34D399" stroke-width="1.3" stroke-dasharray="4 4" opacity=".52"/>
+      <path d="M695,168 C770,132 850,146 945,154" fill="none" stroke="#60A5FA" stroke-width="1.6" stroke-dasharray="4 4" opacity=".7"/>
+      <path d="M710,220 C790,252 865,268 945,274" fill="none" stroke="#34D399" stroke-width="1.6" stroke-dasharray="4 4" opacity=".68"/>
       <!-- Committed checkpoint nodes -->
-      <circle cx="470" cy="225" r="4.5" fill="#0E1520" stroke="#60A5FA" stroke-width="2"/>
+      <circle cx="470" cy="225" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
       <!-- Active decision fork -->
-      <circle class="viz-pulse" cx="545" cy="222" r="15" fill="none" stroke="#3B82F6" stroke-width="1.5"/>
-      <circle cx="545" cy="222" r="7" fill="#F8FAFC" stroke="#1E5EFF" stroke-width="3"/>
+      <circle class="viz-pulse" cx="545" cy="222" r="16" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+      <circle cx="545" cy="222" r="7.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="3.2"/>
       <!-- Conditional milestone & shock nodes -->
-      <circle cx="695" cy="168" r="5" fill="#1E5EFF"/>
-      <circle cx="710" cy="220" r="5" fill="#14B88A"/>
-      <polygon points="700,268 707,275 700,282 693,275" fill="#D4822A"/>
-      <circle cx="845" cy="122" r="4" fill="#93C5FD"/>
-      <circle cx="855" cy="215" r="4" fill="#6EE7B7"/>
-      <circle cx="850" cy="318" r="4" fill="#FBBF24"/>
+      <circle cx="695" cy="168" r="5.5" fill="#2563EB"/>
+      <circle cx="710" cy="220" r="5.5" fill="#10B981"/>
+      <polygon points="700,268 707,275 700,282 693,275" fill="#F59E0B"/>
+      <circle cx="845" cy="122" r="4.5" fill="#3B82F6"/>
+      <circle cx="855" cy="215" r="4.5" fill="#10B981"/>
+      <circle cx="850" cy="318" r="4.5" fill="#F59E0B"/>
       <rect width="960" height="440" fill="url(#hvScrim)"/>
     </svg>`;
   }

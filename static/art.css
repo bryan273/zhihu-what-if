@@ -1,22 +1,32 @@
-/* WHAT IF? v5 Visual & Generative Motion Layer (Respects prefers-reduced-motion) */
+/* WHAT IF? v6 Interactive Game Motion (Respects prefers-reduced-motion) */
 .scene-svg { display: block; width: 100%; height: 100%; }
-.obs-obj { animation: obsFloat 6.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.obs-drift { animation: obsDash 18s linear infinite; }
-.viz-pulse { animation: vizPulse 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.hero-prop { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); animation: propFloat 5.5s ease-in-out infinite; }
+.hero-prop.react-up, .hero-prop.react-high { animation: propLift 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.hero-prop.react-down, .hero-prop.react-low { animation: propTilt 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.hero-prop.react-mix, .hero-prop.react-moderate { animation: propHover 0.35s ease-out forwards; }
+.hero-aura { animation: auraPulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 
-@keyframes obsFloat {
-  0%, 100% { transform: translate(652px, 238px); }
-  50% { transform: translate(652px, 232px); }
+@keyframes propFloat {
+  0%, 100% { transform: translate(400px, 224px); }
+  50% { transform: translate(400px, 217px); }
 }
-@keyframes obsDash {
-  from { stroke-dashoffset: 0; }
-  to { stroke-dashoffset: -140; }
+@keyframes propLift {
+  from { transform: translate(400px, 228px) scale(0.97); }
+  to { transform: translate(400px, 214px) scale(1.03); }
 }
-@keyframes vizPulse {
-  0%, 100% { opacity: 0.95; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(1.22); }
+@keyframes propTilt {
+  from { transform: translate(400px, 224px) rotate(0deg); }
+  to { transform: translate(400px, 224px) rotate(-2.2deg) scale(1.01); }
+}
+@keyframes propHover {
+  from { transform: translate(400px, 224px) scale(1); }
+  to { transform: translate(400px, 219px) scale(1.02); }
+}
+@keyframes auraPulse {
+  0%, 100% { opacity: 0.14; transform: scale(1); }
+  50% { opacity: 0.24; transform: scale(1.05); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .obs-obj, .obs-drift, .viz-pulse { animation: none !important; }
+  .hero-prop, .hero-aura { animation: none !important; }
 }
