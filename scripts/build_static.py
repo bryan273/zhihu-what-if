@@ -45,6 +45,16 @@ ver = h.hexdigest()[:10]
 idx = re.sub(r'((?:href|src)="static/[^"?]+\.(?:css|js))"', rf'\1?v={ver}"', idx)
 idx = idx.replace("window.WHATIF_AI = ", f'window.WHATIF_V = "{ver}"; window.WHATIF_AI = ', 1)
 (out / "index.html").write_text(idx, encoding="utf-8")
+# Direct /whatif/admin route -> redirects cleanly to /whatif/#/admin (zero 404 on GitHub Pages)
+admin_dir = out / "admin"
+admin_dir.mkdir(exist_ok=True)
+(admin_dir / "index.html").write_text(
+    '<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+    '<title>WHAT IF? Admin</title>'
+    '<script>var p=location.pathname.replace(/\\/admin\\/?$/,"/");location.replace(p+"#/admin");</script></head>'
+    '<body><a href="/whatif/#/admin">Opening WHAT IF? Admin...</a></body></html>\n',
+    encoding="utf-8",
+)
 
 (out / ".nojekyll").write_text("", encoding="utf-8")
 n = sum(1 for _ in out.rglob("*") if _.is_file())

@@ -47,6 +47,10 @@ for (const f of caseFiles) {
   if (!Array.isArray(k.endings) || k.endings.length < 5) {
     fail(`${k.id}: only ${(k.endings || []).length} endings, expected >= 5`);
   }
+  const roadAnims = new Set((k.paths || []).map((p) => JSON.stringify(p.anim || [])));
+  if (Array.isArray(k.paths) && k.paths.length >= 3 && roadAnims.size < 3) {
+    fail(`${k.id}: duplicate road cover art across paths A/B/C (only ${roadAnims.size} distinct)`);
+  }
   const authoredJson = JSON.stringify({ title: k.title, question: k.question, blurb: k.blurb, paths: k.paths, events: k.events, endings: k.endings, indicators: k.indicators, profile: k.profile });
   if (authoredJson.includes("\u2014")) fail(`${k.id}: contains forbidden em dash in authored text`);
   const lower = raw.toLowerCase();

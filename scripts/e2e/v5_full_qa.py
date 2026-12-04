@@ -42,15 +42,15 @@ with sync_playwright() as p:
     pg.wait_for_selector(".cat-tab", timeout=20000)
     pg.wait_for_selector(".hot-card", timeout=45000)
     all_cnt = pg.locator(".levels .portal-card").count()
-    assert all_cnt >= 31, f"expected >=31 portal cards (30 built-in + 1 custom), got {all_cnt}"
-    # Verify Love tab renders 5 distinct scenarios with zero duplication + log live WHATIF_V
+    assert all_cnt >= 34, f"expected >=34 portal cards (33 built-in + 1 custom), got {all_cnt}"
+    # Verify Love tab renders >=6 distinct scenarios with zero duplication + log live WHATIF_V
     live_v = pg.evaluate("window.WHATIF_V || ''")
     pg.locator(".cat-tab", has_text="Love").first.click()
     pg.wait_for_timeout(300)
     love_cards = [c.strip() for c in pg.locator(".levels .portal-card:not(.portal-custom)").all_inner_texts() if c.strip()]
-    assert len(love_cards) >= 5 and len(set(love_cards)) == len(love_cards), f"duplicate or missing Love scenarios: {love_cards}"
+    assert len(love_cards) >= 6 and len(set(love_cards)) == len(love_cards), f"duplicate or missing Love scenarios: {love_cards}"
     pg.locator(".cat-tab").first.click()
-    results["catalog_30"] = f"PASS (v={live_v}, {all_cnt - 1} built-in scenarios + 6 category tabs, {len(love_cards)} unique Love scenarios)"
+    results["catalog_33"] = f"PASS (v={live_v}, {all_cnt - 1} built-in scenarios + 6 category tabs, {len(love_cards)} unique Love scenarios)"
     results["hot_list"] = f"PASS ({pg.locator('.hot-card').count()} cards in {time.time()-t0:.1f}s)"
 
     # 2. Live Zhihu Sources on Career

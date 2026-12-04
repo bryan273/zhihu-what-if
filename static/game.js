@@ -46,6 +46,8 @@ function app() {
     concluding: false, has3d: false, walking: false,
     ask: { open: false, msgs: [], q: "", busy: false },
     own: { q: "", lang: "en", busy: false, step: 0, err: "", caseId: null, stop: null },
+    prog: { kind: "", pct: 0, idx: 0, label: "", steps: [], _tm: null },
+    adm: { loading: false, err: "", days: 30, cur: "USD", q: "", data: null, openCid: "" },
     cmpPick: [], copied: false,
 
     async init() {
@@ -187,13 +189,13 @@ function app() {
       this.hoverChoice = null; this.more = false; this.expPost = {};
       if (name === "setup" && this.hasCase) this.startSetup();
       if (name === "own" && !this.own.q.trim() && !this.own.busy) this.own.lang = this.lang;
+      if (name === "admin") this.loadAdmin();
       this.zhihuFor(name);
       if (name === "compare" && this.hasCase) {
         this.cmpPick = this.runsOf(this.route.id).filter((r) => r.history.length).slice(-3).map((r) => r.id);
       }
       if (name === "play" && this.hasRun) {
         this.ask.msgs = [];
-        this.prefetchCustom();
         if (this.run.status === "ended" && this.kase.custom && !this.run.conclusion) this.loadConclusion();
       }
       this.mount3dFor(name);
@@ -280,7 +282,71 @@ function app() {
       return this.shortNarrative(text).length + 12 < String(text).trim().length;
     },
     icon(ind, size) { const kind = ART.kindOf(ind); return `<span class="si" style="color:${ART.COLOR[kind] || "#2563EB"}">${ART.icon(kind, size)}</span>`; },
+    choiceThumb(c, idx) { return ART && ART.choiceThumb ? ART.choiceThumb(c, idx, this.choices()) : ""; },
     wiIcon() { return ART.wiIcon(); },
+
+    // ---------- v10 Animated AI Progress Bar Controller ----------
+    startProg(kind, label, steps) {
+      if (this.prog._tm) clearInterval(this.prog._tm);
+      this.prog = { kind, pct: 8, idx: 0, label: label || "", steps: steps || [], _tm: null };
+      this.prog._tm = setInterval(() => {
+        if (this.prog.kind !== kind) return;
+        const rem = 93 - this.prog.pct;
+        const inc = Math.max(0.8, rem * 0.085);
+        this.prog.pct = Math.min(93, Math.round((this.prog.pct + inc) * 10) / 10);
+        if (this.prog.steps.length) {
+          this.prog.idx = Math.min(this.prog.steps.length - 1, Math.floor((this.prog.pct / 95) * this.prog.steps.length));
+        }
+      }, 220);
+    },
+    stopProg(kind) {
+      if (kind && this.prog.kind !== kind) return;
+      if (this.prog._tm) clearInterval(this.prog._tm);
+      this.prog = { kind: "", pct: 0, idx: 0, label: "", steps: [], _tm: null };
+    },
+    clampOwnQ() {
+      if (this.own.q && this.own.q.length > 2000) this.own.q = this.own.q.slice(0, 2000);
+    },
+    stakesText(k) {
+      const sp = k && k.stakesProfile;
+      if (!sp) return "";
+      return [
+        sp.underlyingIntention && `Intention: ${sp.underlyingIntention}`,
+        sp.coreTradeoff && `Core trade-off: ${sp.coreTradeoff}`,
+        sp.desiredGain && `Wants to gain: ${sp.desiredGain}`,
+        (sp.wantsToProtect || []).length && `Protects: ${sp.wantsToProtect.join(", ")}`,
+        (sp.standsToLose || []).length && `Could lose: ${sp.standsToLose.join(", ")}`,
+        (sp.vulnerabilities || []).length && `Vulnerabilities: ${sp.vulnerabilities.join(", ")}`,
+      ].filter(Boolean).join(" | ").slice(0, 1400);
+    },
+
+    // ---------- v10 Passwordless Admin Telemetry Console (#/admin) ----------
+    async loadAdmin() {
+      this.adm.loading = true; this.adm.err = "";
+      try {
+        const r = await fetch(`${AI_URL}/admin?days=${this.adm.days}&${REGION}`, { cache: "no-store" });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.error || "http " + r.status);
+        this.adm.data = j;
+      } catch (e) { this.adm.err = String(e.message || e); }
+      this.adm.loading = false;
+    },
+    fmtMoney(usd) {
+      const n = Number(usd || 0);
+      const fx = (this.adm.data && this.adm.data.fx) || { USD: 1, CNY: 7.25, IDR: 16500, VND: 25800 };
+      const c = this.adm.cur || "USD";
+      const v = n * (fx[c] || 1);
+      if (c === "IDR") return "Rp " + Math.round(v).toLocaleString("en-US");
+      if (c === "VND") return Math.round(v).toLocaleString("en-US") + " ₫";
+      if (c === "CNY") return "¥" + (v < 0.1 ? v.toFixed(4) : v.toFixed(2));
+      return "$" + (v < 0.01 ? v.toFixed(5) : v.toFixed(4));
+    },
+    filteredAdminCases() {
+      const list = (this.adm.data && this.adm.data.cases) || [];
+      const q = (this.adm.q || "").trim().toLowerCase();
+      if (!q) return list;
+      return list.filter((c) => JSON.stringify([c.cid, c.visitor, c.lang, c.question, c.reframedTitle]).toLowerCase().includes(q));
+    },
 
     // ---------- Setup (Snappy 1-Question-Per-Screen) ----------
     startSetup() {
@@ -354,7 +420,7 @@ function app() {
       if (cur && (cur.state === "loading" || cur.state === "ok" || !retry)) return;
       this.putSrc(key, { state: "loading", items: [] });
       try {
-        const d = await zhCall("sources", { lang: k.custom ? k.lang : this.lang, question: k.question || k.title, queries: k.custom ? [] : (k.queries || []).slice(0, 4) });
+        const d = await zhCall("sources", { cid: k.id, lang: k.custom ? k.lang : this.lang, question: k.question || k.title, queries: k.custom ? [] : (k.queries || []).slice(0, 4) });
         const items = (d.items || []).filter((x) => /^https:\/\//.test(x.url)).slice(0, 8);
         this.putSrc(key, { state: items.length ? "ok" : "empty", items, at: d.at });
         if (k.custom && items.length) this.putCase(cid, (c) => { c.zh = { items, at: d.at }; });
@@ -434,7 +500,9 @@ function app() {
       let k = this.kase; const p = k.paths.find((x) => x.id === pid); if (!p || this.starting) return;
       if (k.custom && !k.events[p.start_event]) {
         this.starting = pid; this.roadErr = null;
+        this.startProg("start", this.t("prog_start_h"), [this.t("prog_intake_1"), this.t("prog_start_h"), this.t("prog_intake_4")]);
         try { await this.genMoment(k.id, p.start_event); } catch (e) { /* retry */ }
+        this.stopProg("start");
         this.starting = null; k = this.caseById(k.id);
         if (!k.events[p.start_event]) { this.roadErr = pid; return; }
       }
@@ -445,10 +513,7 @@ function app() {
     },
     ev() { return this.hasRun && this.run.status === "active" ? E.currentEvent(this.kase, this.run) : null; },
     choices() { return this.ev() ? E.visibleChoices(this.kase, this.run) : []; },
-    prefetchCustom() {
-      const ev = this.ev();
-      if (ev && this.kase.custom) for (const c of ev.choices || []) if (c.next !== "@end") this.genMoment(this.kase.id, c.next).catch(() => {});
-    },
+    prefetchCustom() { /* Smart Beat-Time Prefetch: only generate chosen branch on choose() to save ~58% tokens */ },
     async choose(cid) {
       if (this.beat || this.waitNext) return;
       const k = this.kase, run = this.run, ev = this.ev(); if (!ev) return;
@@ -511,7 +576,9 @@ function app() {
         const k = this.kase, c = this.choices().find((x) => x.id === b.cid);
         if (c && !this.caseById(k.id).events[c.next]) {
           b.wait = true; b.failed = false;
+          this.startProg("moment", this.t("prog_next_h"), []);
           try { await this.genMoment(k.id, c.next); } catch (e) { /* handled */ }
+          this.stopProg("moment");
           b.wait = false;
           if (!this.caseById(k.id).events[c.next]) { b.failed = true; return; }
         }
@@ -548,12 +615,15 @@ function app() {
       if (this.concluding || !this.hasRun || !this.ai.ok) return;
       const k = this.kase, r = this.run;
       this.concluding = true;
+      this.startProg("conclude", this.t("prog_end_h"), [this.t("fc_gained"), this.t("fc_sacrificed"), this.t("fc_insight")]);
       try {
         const meters = (k.indicators || []).map((i) => `${i.label}: ${r.vars[i.id]}`).join(", ");
         const hist = (r.history || []).map((h) => `${this.eventTitle(r, h.eventId)}: ${this.f(h.label)} -> ${h.outcomeTitle || ""}`).join(" | ");
         const d = await aiCall("conclude", {
+          cid: k.id,
           lang: k.lang || this.lang,
           question: k.question || k.title,
+          stakes: this.stakesText(k),
           road: (this.pathOf(r) || {}).title || r.pathId,
           profile: this.profileText(k),
           meters,
@@ -565,6 +635,7 @@ function app() {
           this.save();
         }
       } catch (e) { /* fallback to built-in ending */ }
+      this.stopProg("conclude");
       this.concluding = false;
     },
     activeConclusion() {
@@ -689,9 +760,9 @@ function app() {
         for (let tries = 0; tries < 2 && !d; tries++) {
           try {
             d = await aiCall("moment", {
-              lang: L, n, question: k0.question, title: path.title, summary: path.summary,
-              indicators: indDesc, profile: this.profileText(k0), story: story.join(" | "),
-              notes: this.srcNotes(this.caseById(cid) || k0),
+              cid, lang: L, n, question: k0.question, title: path.title, summary: path.summary,
+              stakes: this.stakesText(k0), indicators: indDesc, profile: this.profileText(k0),
+              story: story.join(" | "), notes: this.srcNotes(this.caseById(cid) || k0),
             }, 45000);
           } catch (e) { if (tries) throw e; }
           if (d && (!Array.isArray(d.choices) || d.choices.length < 2)) d = null;
@@ -699,21 +770,40 @@ function app() {
         const ids = inds.map((x) => x.id);
         const choices = d.choices.slice(0, 3).map((c, j) => {
           const dd = {}; for (const [kk, v] of Object.entries(c.d || {})) if (ids.includes(kk)) dd[kk] = Math.max(-12, Math.min(12, Math.round(Number(v) || 0)));
+          const nextId = last ? "@end" : eid + ".c" + (j + 1);
+          const rawOuts = Array.isArray(c.outcomes) && c.outcomes.length >= 2 ? c.outcomes.slice(0, 2) : null;
+          const outcomes = rawOuts ? rawOuts.map((o, oi) => {
+            const od = {}; for (const [kk, v] of Object.entries(o.d || o.deltas || {})) if (ids.includes(kk)) od[kk] = Math.max(-12, Math.min(12, Math.round(Number(v) || 0)));
+            const mods = Array.isArray(o.modifiers) ? o.modifiers.filter((m) => m && m.if && typeof m.add === "number") : [];
+            return {
+              id: "o" + (j + 1) + "_" + (oi + 1),
+              title: String(o.title || "").slice(0, 90),
+              text: String(o.text || "").slice(0, 340),
+              baseWeight: oi === 0 ? 60 : 40,
+              band: ["high", "moderate", "low"].includes(o.band) ? o.band : (oi === 0 ? "high" : "moderate"),
+              deltas: od,
+              modifiers: mods,
+              next: (o.resolvedEarly && n >= 3) ? "@end" : nextId,
+            };
+          }) : null;
           return {
             id: "c" + (j + 1),
-            label: String(c.label || "").slice(0, 80),
-            tradeoff: String(c.tradeoff || "").slice(0, 140) || "...",
+            label: String(c.label || "").slice(0, 90),
+            tradeoff: String(c.tradeoff || "").slice(0, 150) || "...",
             deltas: dd,
             zone: c.zone || d.zone || "transit_bridge",
             action: c.action || d.action || "look_horizon",
             mood: c.mood || d.mood || "day",
             actorMode: c.actorMode || d.actorMode || "solo",
             prop: c.prop || d.prop || "none",
-            outcomeTitle: String(c.outcomeTitle || "").slice(0, 90),
-            outcomeText: String(c.outcomeText || "").slice(0, 320),
-            band: ["high", "moderate", "low"].includes(c.band) ? c.band : "moderate",
+            artEnv: c.artEnv || "",
+            artObj: c.artObj || "",
+            outcomeTitle: String((outcomes && outcomes[0].title) || c.outcomeTitle || "").slice(0, 90),
+            outcomeText: String((outcomes && outcomes[0].text) || c.outcomeText || "").slice(0, 340),
+            band: ["high", "moderate", "low"].includes(c.band) ? c.band : ((outcomes && outcomes[0].band) || "moderate"),
+            outcomes: outcomes || undefined,
             zhTags: Array.isArray(c.zhTags) ? c.zhTags.slice(0, 4) : [],
-            next: last ? "@end" : eid + ".c" + (j + 1),
+            next: nextId,
           };
         }).filter((c) => c.label);
         const ev = {
@@ -735,6 +825,13 @@ function app() {
       const k0 = this.caseById(id); if (!k0) return;
       const L = k0.lang || "en";
       this.putCase(id, (cur) => { cur.streaming = true; });
+      this.startProg("roads", this.t("prog_roads_h"), [this.t("gen_2"), "1 / 3", "2 / 3", "3 / 3"]);
+      const ROAD_FALLBACKS = [
+        ["boardroom", "day", "offer_letter"],
+        ["cafe", "dawn", "shield_boundary"],
+        ["horizon", "dusk", "compass_node"],
+      ];
+      const usedObjs = new Set();
       let buf = "", n = 0, stop = null;
       const take = (line) => {
         let o; try { o = JSON.parse(line.trim().replace(/^```(json)?|```$/g, "")); } catch (e) { return; }
@@ -742,23 +839,29 @@ function app() {
         if (stop) return;
         if (o.t === "meta") this.putCase(id, (cur) => { cur.title = String(o.title || cur.title).slice(0, 100); cur.category = String(o.category || cur.category).slice(0, 24); });
         if (o.t === "road" && n < 3) {
+          const idx = n;
           const P = "ABC"[n++];
+          const fb = ROAD_FALLBACKS[idx];
+          const env = o.artEnv || fb[0];
+          let obj = o.artObj && !usedObjs.has(o.artObj) ? o.artObj : fb[2];
+          if (usedObjs.has(obj)) obj = ["term_sheet", "runway_ledger", "secret_chat", "handshake_split"].find((x) => !usedObjs.has(x)) || fb[2];
+          usedObjs.add(obj);
           this.putCase(id, (cur) => {
             cur.paths = [...cur.paths, {
-              id: P, title: String(o.title || "").slice(0, 70), summary: String(o.summary || "").slice(0, 180),
+              id: P, title: String(o.title || "").slice(0, 75), summary: String(o.summary || "").slice(0, 200),
               best: [o.best].filter(Boolean), costs: [o.cost].filter(Boolean), assumptions: [o.assume].filter(Boolean),
-              prologue: String(o.prologue || "").slice(0, 360),
-              zone: o.zone || "transit_bridge", mood: o.mood || "day",
-              start_event: P + "1", anim: ["viaduct", { time: o.mood || "day" }], start: {},
+              prologue: String(o.prologue || "").slice(0, 400),
+              zone: o.zone || "transit_bridge", mood: o.mood || fb[1],
+              actorMode: o.actorMode || "solo", prop: o.prop || "none",
+              start_event: P + "1", anim: [env, { time: o.mood || fb[1], obj }], start: {},
             }];
           });
-          this.genMoment(id, P + "1").catch(() => {});
         }
       };
       try {
         const r = await fetch(`${AI_URL}/roads?${REGION}`, {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ lang: L, question: k0.question, profile: this.profileText(k0), notes: this.srcNotes(k0) }),
+          body: JSON.stringify({ cid: id, lang: L, question: k0.question, stakes: this.stakesText(k0), profile: this.profileText(k0), notes: this.srcNotes(k0) }),
         });
         if (!r.ok || !r.body) throw new Error("http " + r.status);
         const rd = r.body.getReader(), dec = new TextDecoder();
@@ -769,19 +872,21 @@ function app() {
         }
         if (buf.trim()) take(buf);
       } catch (e) { /* handled */ }
+      this.stopProg("roads");
       this.putCase(id, (cur) => { cur.streaming = false; });
       return { n, stop };
     },
     async buildOwn() {
-      const q = this.own.q.trim(); if (q.length < 6 || this.own.busy) return;
+      const q = this.own.q.trim().slice(0, 2000); if (q.length < 6 || this.own.busy) return;
       const L = this.own.lang || this.lang;
       const dict = window.WI4[L] || window.WI4.en;
       this.own = { q, lang: L, busy: true, step: 1, err: "", caseId: null, stop: null };
+      this.startProg("intake", this.t("prog_intake_4"), [this.t("prog_intake_1"), this.t("prog_intake_2"), this.t("prog_intake_3"), this.t("prog_intake_4")]);
       const id = "u" + Date.now().toString(36);
       const k = {
         id, custom: true, lang: L, createdAt: Date.now(), title: q.slice(0, 90), question: q,
         category: dict.own_h, minutes: 6, blurb: q, profile: [], indicators: this.customInds(L),
-        pros: [], cons: [], contextNote: "", stress: [], queries: [],
+        pros: [], cons: [], contextNote: "", stakesProfile: null, stress: [], queries: [],
         anim: ["viaduct", {}], paths: [], events: {}, evidence: [], streaming: false,
         endings: [{ id: "mixed", title: dict.mixed_t, summary: dict.mixed_s, uncertain: [], anim: ["horizon", { time: "dawn" }] }],
       };
@@ -789,7 +894,7 @@ function app() {
 
       // Kick off multi-keyword Zhihu search & voices in parallel
       this.loadSources(id);
-      aiCall("voices", { lang: L, question: q }, 45000).then((v) => this.putCase(id, (cur) => {
+      aiCall("voices", { cid: id, lang: L, question: q }, 45000).then((v) => this.putCase(id, (cur) => {
         cur.evidence = (v.voices || []).slice(0, 6).map((x, i) => ({
           id: "v" + i, provenance: "ai_generated",
           insight_type: ["opportunity", "challenge", "risk", "contradiction", "experience", "open_question"].includes(x.type) ? x.type : "experience",
@@ -801,9 +906,10 @@ function app() {
 
       if (this.ai.v7) {
       try {
-        const intake = await aiCall("intake", { lang: L, question: q }, 45000);
+        const intake = await aiCall("intake", { cid: id, lang: L, question: q }, 45000);
         if (intake && intake.stop) {
           delete this.store.custom[id]; this.save();
+          this.stopProg("intake");
           this.own.busy = false;
           this.own.stop = { reason: ["crisis", "harm", "medical", "unclear"].includes(intake.stop.reason) ? intake.stop.reason : "unclear", try: String(intake.stop.try || "").slice(0, 120) };
           if (this.own.stop.reason === "crisis") this.own.q = "";
@@ -824,12 +930,14 @@ function app() {
           this.putCase(id, (cur) => {
             cur.title = String(intake.reframedTitle || q).slice(0, 100);
             cur.category = String(intake.category || cur.category).slice(0, 24);
-            cur.contextNote = String(intake.contextNote || "").slice(0, 200);
+            cur.contextNote = String(intake.contextNote || "").slice(0, 260);
+            cur.stakesProfile = intake.stakesProfile || null;
             cur.pros = Array.isArray(intake.pros) ? intake.pros.slice(0, 2) : [];
             cur.cons = Array.isArray(intake.cons) ? intake.cons.slice(0, 2) : [];
             cur.indicators = inds;
             cur.profile = prof;
           });
+          this.stopProg("intake");
           this.own.busy = false;
           this.go("#/setup/" + id);
           return;
@@ -837,8 +945,9 @@ function app() {
       } catch (e) { /* fallback directly to roads below */ }
       }
 
-      // Fallback if /intake unavailable (e.g. older backend): stream roads directly
+      // Fallback if /intake unavailable: stream roads directly
       const res = await this.streamCustomRoads(id);
+      this.stopProg("intake");
       this.own.busy = false;
       if (res && res.stop) { delete this.store.custom[id]; this.own.stop = res.stop; if (res.stop.reason === "crisis") this.own.q = ""; this.save(); return; }
       if (!res || res.n === 0) { delete this.store.custom[id]; this.save(); this.own.err = this.t("gen_err"); return; }

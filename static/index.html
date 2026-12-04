@@ -111,10 +111,14 @@
         </span>
       </a>
       <template x-for="(item, idx) in filteredCatalog()" :key="item.id">
-        <button class="level portal-card" @click="beginCase(item.id)" @mouseenter="heroLook(idx)">
+        <button class="level portal-card" :class="{'is-featured': item.featured}" @click="beginCase(item.id)" @mouseenter="heroLook(idx)">
           <span class="level-art" x-html="sceneFor(item,'cover')"></span>
           <span class="level-body">
-            <span class="level-meta"><span x-text="item.category"></span><span class="mono" x-text="(item.nodes||15) + ' ' + t('nodes_unit') + ' · ' + item.minutes + ' ' + t('min')"></span></span>
+            <span class="level-meta">
+              <span x-show="item.featured" class="feat-badge" x-text="'🔥 '+t('feat_badge')"></span>
+              <span x-show="!item.featured" x-text="item.category"></span>
+              <span class="mono" x-text="(item.nodes||15) + ' ' + t('nodes_unit') + ' · ' + item.minutes + ' ' + t('min')"></span>
+            </span>
             <strong class="level-title" x-text="item.title"></strong>
             <span class="level-blurb" x-text="item.blurb"></span>
             <span class="level-go" x-text="t('play_story')"></span>
@@ -193,8 +197,34 @@
     </div>
     <div class="setup-prog" aria-hidden="true"><span :style="'width:'+setupPct()"></span></div>
 
+    <!-- v10 Contextual Stakes Recognition Card (Step 1 for Custom Scenarios) -->
+    <template x-if="setup.step===0 && kase.stakesProfile">
+      <div class="stakes-card">
+        <p class="kicker" style="margin:0 0 4px" x-text="t('stakes_h')"></p>
+        <p class="stakes-q" x-show="kase.stakesProfile.personalizedQuestion" x-text="kase.stakesProfile.personalizedQuestion"></p>
+        <div class="stakes-grid">
+          <div class="stakes-pill" x-show="kase.stakesProfile.desiredGain">
+            <strong x-text="t('stakes_gain')"></strong>
+            <span x-text="kase.stakesProfile.desiredGain"></span>
+          </div>
+          <div class="stakes-pill" x-show="(kase.stakesProfile.wantsToProtect||[]).length">
+            <strong x-text="t('stakes_protect')"></strong>
+            <span x-text="(kase.stakesProfile.wantsToProtect||[]).join(' · ')"></span>
+          </div>
+          <div class="stakes-pill warn" x-show="(kase.stakesProfile.standsToLose||[]).length">
+            <strong x-text="t('stakes_lose')"></strong>
+            <span x-text="(kase.stakesProfile.standsToLose||[]).join(' · ')"></span>
+          </div>
+          <div class="stakes-pill warn" x-show="kase.stakesProfile.overlooked">
+            <strong x-text="t('stakes_overlooked')"></strong>
+            <span x-text="kase.stakesProfile.overlooked"></span>
+          </div>
+        </div>
+      </div>
+    </template>
+
     <!-- AI-inferred Pros/Cons breakdown on Step 1 for Custom Scenarios -->
-    <template x-if="setup.step===0 && kase.pros && kase.pros.length">
+    <template x-if="setup.step===0 && !kase.stakesProfile && kase.pros && kase.pros.length">
       <div class="intake-box">
         <p class="small" style="margin:0 0 8px;font-weight:600" x-show="kase.contextNote" x-text="kase.contextNote"></p>
         <div class="intake-cols">
@@ -377,6 +407,23 @@
   </div>
   <p class="stress-banner" x-show="stress" x-text="t('hard_p')"></p>
 
+  <template x-if="kase.stakesProfile && kase.stakesProfile.personalizedQuestion">
+    <div class="stakes-card" style="margin-bottom:14px">
+      <p class="kicker" style="margin:0 0 4px" x-text="t('stakes_h')"></p>
+      <p class="stakes-q" style="margin:0" x-text="kase.stakesProfile.personalizedQuestion"></p>
+    </div>
+  </template>
+
+  <template x-if="prog.kind==='roads' || prog.kind==='start'">
+    <div class="ai-prog">
+      <div class="ai-prog-head">
+        <span x-text="prog.label"></span>
+        <span class="mono" x-text="Math.round(prog.pct)+'%'"></span>
+      </div>
+      <div class="ai-prog-track"><div class="ai-prog-fill" :style="'width:'+prog.pct+'%'"></div></div>
+    </div>
+  </template>
+
   <div class="roads">
     <template x-for="p in kase.paths" :key="p.id">
       <article class="road">
@@ -471,9 +518,9 @@
         <div class="choices">
           <template x-for="(c,j) in choices()" :key="run.eventId+c.id">
             <button class="choice" @click="choose(c.id)" @mouseenter="onHoverChoice(c, j)" @mouseleave="onHoverChoice(null, 1)" @focus="onHoverChoice(c, j)" @blur="onHoverChoice(null, 1)" :disabled="waitNext">
-              <span class="key" x-text="j+1"></span>
+              <span class="c-thumb" x-html="choiceThumb(c, j)"></span>
               <span class="c-main">
-                <strong x-text="f(c.label)"></strong>
+                <strong x-text="(j+1)+'. '+f(c.label)"></strong>
                 <span class="c-trade" x-text="f(c.tradeoff)"></span>
               </span>
             </button>
@@ -534,6 +581,12 @@
         </template>
 
         <p class="banner" x-show="beat?.failed" x-text="t('gen_err')"></p>
+        <template x-if="beat?.wait && prog.kind==='moment'">
+          <div class="ai-prog">
+            <div class="ai-prog-head"><span x-text="prog.label"></span><span class="mono" x-text="Math.round(prog.pct)+'%'"></span></div>
+            <div class="ai-prog-track"><div class="ai-prog-fill" :style="'width:'+prog.pct+'%'"></div></div>
+          </div>
+        </template>
         <template x-if="atMilestone()">
           <div class="milestone-gate">
             <p class="small" style="margin:0 0 8px;font-weight:700;color:#1E3A8A" x-text="t('milestone_h')"></p>
@@ -549,27 +602,94 @@
       </div>
     </template>
 
-    <!-- Ending + Integrated Personalized Decision Conclusion (No Weak Action Plan!) -->
+    <!-- Ending + Mandatory 9-Element / 7-Part Deep Conclusion Final Chapter -->
     <template x-if="run.status==='ended' && !beat && (ending() || run.conclusion)">
       <div class="game-dock end">
-        <p class="kicker" x-text="t('conclusion_h')"></p>
+        <div class="fc-head">
+          <p class="kicker" style="margin:0" x-text="t('conclusion_h')"></p>
+          <template x-if="activeConclusion() && activeConclusion().classification">
+            <span class="fc-badge" :class="'fc-'+activeConclusion().classification" x-text="t('fc_cls_'+activeConclusion().classification)"></span>
+          </template>
+        </div>
         <h2 class="end-title" x-text="(run.conclusion && run.conclusion.title) || (ending() && ending().title)"></h2>
-        <p class="muted small" x-show="concluding" x-text="t('concluding')"></p>
+
+        <template x-if="concluding">
+          <div class="ai-prog">
+            <div class="ai-prog-head"><span x-text="prog.label || t('concluding')"></span><span class="mono" x-text="Math.round(prog.pct||40)+'%'"></span></div>
+            <div class="ai-prog-track"><div class="ai-prog-fill" :style="'width:'+(prog.pct||40)+'%'"></div></div>
+          </div>
+        </template>
 
         <template x-if="activeConclusion()">
           <div class="conc-box">
-            <p class="conc-head" x-text="activeConclusion().headline"></p>
-            <p x-text="(run.conclusion && run.conclusion.summary) || (ending() && ending().summary)"></p>
-            <div class="conc-cols">
-              <div class="conc-col good">
-                <strong x-text="t('fit_when')"></strong>
-                <p x-text="activeConclusion().fitWhen"></p>
+            <p class="conc-head" x-show="activeConclusion().headline" x-text="activeConclusion().headline"></p>
+            <p x-text="activeConclusion().whatHappened || (run.conclusion && run.conclusion.summary) || (ending() && ending().summary)"></p>
+
+            <!-- v10 Structured Gain vs Immediate/Long-Term/Hidden Sacrifice Ledger -->
+            <template x-if="(activeConclusion().gained||[]).length || activeConclusion().sacrificed">
+              <div class="fc-ledger">
+                <div class="fc-box gain" x-show="(activeConclusion().gained||[]).length">
+                  <h4 x-text="t('fc_gained')"></h4>
+                  <ul>
+                    <template x-for="(g, gi) in (activeConclusion().gained||[])" :key="gi">
+                      <li><strong x-text="typeof g==='string' ? g : g.item"></strong><span x-show="g && g.whyItMatters" x-text="': '+g.whyItMatters"></span></li>
+                    </template>
+                  </ul>
+                </div>
+                <div class="fc-box cost" x-show="activeConclusion().sacrificed">
+                  <h4 x-text="t('fc_sacrificed')"></h4>
+                  <ul>
+                    <li x-show="activeConclusion().sacrificed?.immediate"><span class="fc-cost-tag" x-text="t('fc_imm')"></span><span x-text="activeConclusion().sacrificed.immediate"></span></li>
+                    <li x-show="activeConclusion().sacrificed?.longTerm"><span class="fc-cost-tag" x-text="t('fc_long')"></span><span x-text="activeConclusion().sacrificed.longTerm"></span></li>
+                    <li x-show="activeConclusion().sacrificed?.hidden"><span class="fc-cost-tag" x-text="t('fc_hidden')"></span><span x-text="activeConclusion().sacrificed.hidden"></span></li>
+                  </ul>
+                </div>
               </div>
-              <div class="conc-col warn">
-                <strong x-text="t('watch_out')"></strong>
-                <p x-text="activeConclusion().watchOut"></p>
+            </template>
+
+            <!-- Remaining Uncertainty Tags -->
+            <template x-if="(activeConclusion().uncertain||[]).length">
+              <div>
+                <h3 class="h4" style="margin:6px 0 4px" x-text="t('fc_uncertain')"></h3>
+                <div class="fc-uncertain">
+                  <template x-for="(u, ui) in (activeConclusion().uncertain||[])" :key="ui">
+                    <span class="fc-u-item">
+                      <span x-text="typeof u==='string' ? u : u.question"></span>
+                      <span class="fc-u-ctl" x-show="u && u.control" x-text="u.control==='external' ? t('fc_ext') : t('fc_inf')"></span>
+                    </span>
+                  </template>
+                </div>
               </div>
-            </div>
+            </template>
+
+            <!-- Highlighted Deeper Insight + Single Reflection Question -->
+            <template x-if="activeConclusion().deeperInsight">
+              <div class="fc-insight">
+                <strong x-text="t('fc_insight')"></strong>
+                <p x-text="activeConclusion().deeperInsight"></p>
+              </div>
+            </template>
+            <template x-if="activeConclusion().reflectionQuestion">
+              <div class="fc-question">
+                <strong x-text="t('fc_question')"></strong>
+                <p x-text="activeConclusion().reflectionQuestion"></p>
+              </div>
+            </template>
+
+            <!-- Classic fitWhen / watchOut fallback for v9 built-in scenarios -->
+            <template x-if="!activeConclusion().sacrificed && (activeConclusion().fitWhen || activeConclusion().watchOut)">
+              <div class="conc-cols">
+                <div class="conc-col good">
+                  <strong x-text="t('fit_when')"></strong>
+                  <p x-text="activeConclusion().fitWhen"></p>
+                </div>
+                <div class="conc-col warn">
+                  <strong x-text="t('watch_out')"></strong>
+                  <p x-text="activeConclusion().watchOut"></p>
+                </div>
+              </div>
+            </template>
+
             <div x-show="(activeConclusion().takeaways||[]).length">
               <h3 class="h4" x-text="t('takeaways_h')"></h3>
               <ul class="drivers"><template x-for="tk in activeConclusion().takeaways"><li x-text="tk"></li></template></ul>
@@ -696,10 +816,15 @@
       </div>
       <p class="why" x-text="t('own_lang_note')"></p>
 
-      <textarea id="ownq" class="input area" x-model="own.q" :placeholder="t('own_ph')" maxlength="360" :disabled="own.busy"></textarea>
+      <textarea id="ownq" class="input area" x-model="own.q" @input="clampOwnQ()" :placeholder="t('own_ph')" maxlength="2000" :disabled="own.busy"></textarea>
+      <div class="char-bar" :class="{'char-full': own.q.length >= 2000, 'char-warn': own.q.length >= 1800 && own.q.length < 2000}">
+        <span x-text="own.q.length >= 2000 ? t('char_limit_full') : t('char_limit_ok', {n: own.q.length})"></span>
+        <span class="mono" x-text="Math.max(0, 2000 - own.q.length) + ' left'"></span>
+      </div>
 
       <div class="chips" x-show="!own.busy">
         <span class="muted small" style="align-self:center" x-text="t('own_ex')+':'"></span>
+        <button type="button" class="chip" style="border-color:#FDA4AF;background:#FFF1F2;color:#BE123C;font-weight:600" @click="own.q=t('own_ex_viral')" x-text="'🔥 Jaycent & Elyssa Huang'"></button>
         <button type="button" class="chip" @click="own.q=t('own_ex1')" x-text="t('own_ex1')"></button>
         <button type="button" class="chip" @click="own.q=t('own_ex2')" x-text="t('own_ex2')"></button>
         <button type="button" class="chip" @click="own.q=t('own_ex3')" x-text="t('own_ex3')"></button>
@@ -707,7 +832,21 @@
 
       <p class="banner" x-show="own.err" x-text="own.err"></p>
       <p class="banner" x-show="ai.checked && !ai.ok" x-text="t('ai_off')"></p>
-      <p class="muted small" x-show="own.busy" x-text="t('gen_'+(own.step||1))"></p>
+
+      <template x-if="own.busy && prog.kind==='intake'">
+        <div class="ai-prog">
+          <div class="ai-prog-head">
+            <span x-text="prog.steps[prog.idx] || prog.label"></span>
+            <span class="mono" x-text="Math.round(prog.pct)+'%'"></span>
+          </div>
+          <div class="ai-prog-track"><div class="ai-prog-fill" :style="'width:'+prog.pct+'%'"></div></div>
+          <div class="ai-prog-steps">
+            <template x-for="(st, si) in prog.steps" :key="si">
+              <span class="ai-prog-step" :class="si < prog.idx ? 'done' : (si === prog.idx ? 'now' : '')" x-text="(si < prog.idx ? '✓ ' : (si === prog.idx ? '● ' : '')) + st"></span>
+            </template>
+          </div>
+        </div>
+      </template>
 
       <div class="row between">
         <a class="btn ghost" href="#/" x-text="t('back')"></a>
@@ -819,6 +958,137 @@
 </section>
 </template>
 
+<!-- ================= ADMIN: Passwordless Telemetry & Unit-Cost Inspector (/whatif/admin) ================= -->
+<template x-if="route.name==='admin'">
+<section class="wrap pad">
+  <div class="adm-bar">
+    <div>
+      <p class="kicker" style="margin:0">WHAT IF? v10 · LIVE TELEMETRY &amp; UNIT ECONOMICS</p>
+      <h1 class="h2" style="margin:2px 0 0">Admin Cost &amp; Guest Case Console</h1>
+    </div>
+    <div class="row" style="margin-top:0">
+      <div class="lang-seg" style="margin:0">
+        <template x-for="cur in ['USD','IDR','CNY','VND']" :key="cur">
+          <button type="button" :class="{on: adm.cur===cur}" @click="adm.cur=cur" x-text="cur"></button>
+        </template>
+      </div>
+      <select class="lang" x-model.number="adm.days" @change="loadAdmin()">
+        <option value="7">Last 7d</option><option value="30">Last 30d</option><option value="90">Last 90d</option>
+      </select>
+      <button type="button" class="btn primary sm" @click="loadAdmin()" x-text="adm.loading ? 'Refreshing...' : '↻ Refresh'"></button>
+    </div>
+  </div>
+
+  <p class="banner" x-show="adm.err" x-text="adm.err"></p>
+  <p class="muted" x-show="adm.loading && !adm.data">Loading live telemetry from Supabase...</p>
+
+  <template x-if="adm.data">
+    <div>
+      <div class="adm-kpis">
+        <div class="adm-kpi">
+          <span>Avg Cost / 1 Custom AI Case</span>
+          <strong x-text="fmtMoney(adm.data.summary.avg_cost_per_custom_case_usd)"></strong>
+          <small x-text="'Optimized target: ' + fmtMoney(adm.data.summary.estimated_optimized_case_usd)"></small>
+        </div>
+        <div class="adm-kpi">
+          <span>Last 24h AI Spend</span>
+          <strong x-text="fmtMoney(adm.data.summary.usd_24h)"></strong>
+          <small x-text="adm.data.summary.calls_24h + ' LLM calls today'"></small>
+        </div>
+        <div class="adm-kpi">
+          <span x-text="'Total Spend ('+adm.data.days+'d)'"></span>
+          <strong x-text="fmtMoney(adm.data.summary.total_usd)"></strong>
+          <small x-text="Math.round((adm.data.summary.total_prompt_tokens + adm.data.summary.total_completion_tokens)/1000).toLocaleString() + 'k total tokens'"></small>
+        </div>
+        <div class="adm-kpi">
+          <span>Guest Custom Cases Logged</span>
+          <strong x-text="adm.data.summary.custom_cases_count"></strong>
+          <small x-text="adm.data.summary.total_llm_calls + ' total LLM calls'"></small>
+        </div>
+        <div class="adm-kpi">
+          <span>Zhihu API Today (vs Cap)</span>
+          <strong x-text="adm.data.summary.zhihu_today.zhihu_search + ' / ' + adm.data.summary.zhihu_caps.zhihu_search"></strong>
+          <small x-text="'Hot: ' + adm.data.summary.zhihu_today.zhihu_hot + '/' + adm.data.summary.zhihu_caps.zhihu_hot + ' · Zhida: ' + adm.data.summary.zhihu_today.zhihu_zhida + '/' + adm.data.summary.zhihu_caps.zhihu_zhida"></small>
+        </div>
+      </div>
+
+      <div class="head-row" style="margin:18px 0 10px;align-items:center">
+        <h2 class="h3" style="margin:0" x-text="'Guest Custom Scenarios ('+filteredAdminCases().length+')'"></h2>
+        <input class="input" style="max-width:320px;padding:7px 12px" x-model="adm.q" placeholder="Filter by question, guest ID, lang...">
+      </div>
+
+      <p class="muted" x-show="!filteredAdminCases().length">No custom AI guest cases logged in this window yet. Create one in Custom Scenario to see it appear here live.</p>
+
+      <div class="adm-cases">
+        <template x-for="c in filteredAdminCases()" :key="c.cid">
+          <article class="adm-case">
+            <div class="adm-case-head" @click="adm.openCid = (adm.openCid === c.cid ? '' : c.cid)">
+              <div style="flex:1;min-width:240px">
+                <div class="row" style="margin:0 0 4px;gap:6px">
+                  <span class="lang-pill" x-text="(c.lang||'en').toUpperCase()"></span>
+                  <span class="pill" x-text="'Guest #' + (c.visitor||'').slice(0,8)"></span>
+                  <span class="pill" x-show="c.stop" style="background:#FEF2F2;color:#DC2626" x-text="'STOP: '+c.stop?.reason"></span>
+                  <span class="muted small mono" x-text="new Date(c.updated_at).toLocaleString()"></span>
+                </div>
+                <strong style="font-size:15px" x-text="c.reframedTitle || c.question || c.cid"></strong>
+                <p class="muted small" style="margin:3px 0 0" x-show="c.question && c.question !== c.reframedTitle" x-text="c.question"></p>
+              </div>
+              <div style="text-align:right">
+                <strong class="mono" style="color:#059669;font-size:15px" x-text="fmtMoney(c.cost_usd)"></strong>
+                <div class="muted small mono" x-text="c.calls + ' calls · ' + ((c.pt+c.ct)).toLocaleString() + ' tok'"></div>
+                <span class="link-btn" x-text="adm.openCid === c.cid ? 'Hide full trace ▲' : 'Inspect full trace ▼'"></span>
+              </div>
+            </div>
+
+            <template x-if="adm.openCid === c.cid">
+              <div class="adm-detail">
+                <div><strong>Providers:</strong> <span class="mono" x-text="(c.providers||[]).join(', ') || 'n/a'"></span> · <strong>Tokens:</strong> <span class="mono" x-text="c.pt.toLocaleString() + ' in / ' + c.ct.toLocaleString() + ' out'"></span></div>
+                <template x-if="c.stakesProfile">
+                  <div class="stakes-card" style="margin:0">
+                    <p class="kicker" style="margin:0 0 4px">Extracted Contextual Stakes</p>
+                    <p class="small" style="margin:0 0 4px"><strong>Core Trade-off:</strong> <span x-text="c.stakesProfile.coreTradeoff"></span></p>
+                    <p class="small" style="margin:0 0 4px"><strong>Wants to Gain:</strong> <span x-text="c.stakesProfile.desiredGain"></span></p>
+                    <p class="small" style="margin:0"><strong>Stands to Lose:</strong> <span x-text="(c.stakesProfile.standsToLose||[]).join(' | ')"></span></p>
+                  </div>
+                </template>
+                <div x-show="c.profileAnswers"><strong>Guest Background Answers:</strong> <span x-text="c.profileAnswers"></span></div>
+                <div x-show="(c.roads||[]).length">
+                  <strong>Generated Strategic Roads:</strong>
+                  <ul style="margin:4px 0 0;padding-left:18px">
+                    <template x-for="(rd, ri) in c.roads" :key="ri">
+                      <li><strong x-text="rd.title"></strong>: <span x-text="rd.summary"></span></li>
+                    </template>
+                  </ul>
+                </div>
+                <div x-show="(c.turns||[]).length">
+                  <strong>Turns Played (<span x-text="c.turns.length"></span>):</strong>
+                  <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
+                    <template x-for="(tn, ti) in c.turns" :key="ti">
+                      <div class="adm-turn">
+                        <div><strong x-text="'Turn '+tn.n+' ('+tn.road+'): '+tn.title"></strong></div>
+                        <div class="muted small" x-text="tn.prompt"></div>
+                        <div class="small" x-show="(tn.choices||[]).length" x-text="'Options: ' + tn.choices.join(' | ')"></div>
+                      </div>
+                    </template>
+                  </div>
+                </div>
+                <template x-if="c.conclusion">
+                  <div class="fc-insight" style="margin:0">
+                    <strong x-text="'Conclusion ('+(c.conclusion.classification||'mixed')+'): '+c.conclusion.title"></strong>
+                    <p x-text="c.conclusion.headline"></p>
+                    <p class="small" style="margin-top:4px" x-text="c.conclusion.deeperInsight"></p>
+                  </div>
+                </template>
+              </div>
+            </template>
+          </article>
+        </template>
+      </div>
+    </div>
+  </template>
+</section>
+</template>
+
 </div>
 </template>
 </main>
@@ -826,7 +1096,7 @@
 <footer class="foot" x-show="route.name!=='play'">
   <div class="foot-in">
     <span x-text="t('foot')"></span>
-    <span>WHAT IF? v8 · Zhihu Hackathon S3</span>
+    <span>WHAT IF? v10 · Zhihu Hackathon S3</span>
   </div>
 </footer>
 </body>
