@@ -26,28 +26,34 @@
         ${[80,160,240,320,400].map(y=>`<line x1="0" y1="${y}" x2="960" y2="${y}"/>`).join("")}
         ${[140,280,420,560,700,840].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="440"/>`).join("")}
       </g>
-      <!-- Uncertainty cone -->
-      <path d="M460,230 C590,150 740,100 940,70 L940,385 C740,350 590,305 460,230 Z" fill="rgba(30,94,255,.07)"/>
+      <!-- Soft left-side reading scrim so hero typography stays razor-sharp -->
+      <linearGradient id="hvScrim" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#0B1220" stop-opacity=".92"/>
+        <stop offset="46%" stop-color="#0B1220" stop-opacity=".72"/>
+        <stop offset="66%" stop-color="#0B1220" stop-opacity="0"/>
+      </linearGradient>
+      <!-- Uncertainty cone (positioned cleanly in right viewport) -->
+      <path d="M545,222 C655,148 780,104 950,74 L950,378 C780,346 655,298 545,222 Z" fill="rgba(30,94,255,.09)"/>
       <!-- Primary diverging trajectories -->
-      <path d="M40,255 C190,255 310,240 460,230 C600,220 720,140 930,105" fill="none" stroke="#3B82F6" stroke-width="2.5" opacity=".9"/>
-      <path d="M460,230 C610,232 730,225 930,215" fill="none" stroke="#14B88A" stroke-width="2.2" opacity=".82"/>
-      <path d="M460,230 C595,255 725,310 930,342" fill="none" stroke="#D4822A" stroke-width="2" stroke-dasharray="6 6" opacity=".85"/>
+      <path d="M440,226 L545,222 C660,214 765,138 945,104" fill="none" stroke="#3B82F6" stroke-width="2.5" opacity=".92"/>
+      <path d="M545,222 C665,224 775,218 945,210" fill="none" stroke="#14B88A" stroke-width="2.2" opacity=".85"/>
+      <path d="M545,222 C655,248 765,302 945,334" fill="none" stroke="#D4822A" stroke-width="2" stroke-dasharray="6 6" opacity=".88"/>
       <!-- Secondary sub-branches -->
-      <path d="M645,172 C730,132 820,148 930,156" fill="none" stroke="#60A5FA" stroke-width="1.3" stroke-dasharray="4 4" opacity=".55"/>
-      <path d="M660,226 C750,258 835,274 930,278" fill="none" stroke="#34D399" stroke-width="1.3" stroke-dasharray="4 4" opacity=".5"/>
+      <path d="M695,168 C770,132 850,146 945,154" fill="none" stroke="#60A5FA" stroke-width="1.3" stroke-dasharray="4 4" opacity=".58"/>
+      <path d="M710,220 C790,252 865,268 945,274" fill="none" stroke="#34D399" stroke-width="1.3" stroke-dasharray="4 4" opacity=".52"/>
       <!-- Committed checkpoint nodes -->
-      <circle cx="235" cy="249" r="5" fill="#0E1520" stroke="#60A5FA" stroke-width="2"/>
-      <circle cx="355" cy="239" r="5" fill="#0E1520" stroke="#60A5FA" stroke-width="2"/>
+      <circle cx="470" cy="225" r="4.5" fill="#0E1520" stroke="#60A5FA" stroke-width="2"/>
       <!-- Active decision fork -->
-      <circle class="viz-pulse" cx="460" cy="230" r="15" fill="none" stroke="#3B82F6" stroke-width="1.5"/>
-      <circle cx="460" cy="230" r="7" fill="#F8FAFC" stroke="#1E5EFF" stroke-width="3"/>
+      <circle class="viz-pulse" cx="545" cy="222" r="15" fill="none" stroke="#3B82F6" stroke-width="1.5"/>
+      <circle cx="545" cy="222" r="7" fill="#F8FAFC" stroke="#1E5EFF" stroke-width="3"/>
       <!-- Conditional milestone & shock nodes -->
-      <circle cx="645" cy="172" r="5" fill="#1E5EFF"/>
-      <circle cx="660" cy="226" r="5" fill="#14B88A"/>
-      <polygon points="650,274 657,281 650,288 643,281" fill="#D4822A"/>
-      <circle cx="815" cy="122" r="4" fill="#93C5FD"/>
-      <circle cx="825" cy="220" r="4" fill="#6EE7B7"/>
-      <circle cx="820" cy="326" r="4" fill="#FBBF24"/>
+      <circle cx="695" cy="168" r="5" fill="#1E5EFF"/>
+      <circle cx="710" cy="220" r="5" fill="#14B88A"/>
+      <polygon points="700,268 707,275 700,282 693,275" fill="#D4822A"/>
+      <circle cx="845" cy="122" r="4" fill="#93C5FD"/>
+      <circle cx="855" cy="215" r="4" fill="#6EE7B7"/>
+      <circle cx="850" cy="318" r="4" fill="#FBBF24"/>
+      <rect width="960" height="440" fill="url(#hvScrim)"/>
     </svg>`;
   }
 

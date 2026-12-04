@@ -324,7 +324,7 @@
           <path d="M-42,18 Q-4,26 30,34" fill="none" stroke="#D4822A" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round"/>
           <circle cx="0" cy="0" r="6" fill="#F8FAFC"/>`;
     }
-    return `<g transform="translate(650,315)" class="obs-obj">${base}${inner}</g>`;
+    return `<g transform="translate(655,248)" class="obs-obj">${base}${inner}</g>`;
   }
 
   function scene(name, _avatarUnused, opts, caption) {

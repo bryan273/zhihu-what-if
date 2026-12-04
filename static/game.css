@@ -446,14 +446,13 @@ a:hover { color: var(--cobalt-d); }
 }
 .zh-title { font-weight: 600; }
 .dock {
-  position: sticky;
-  bottom: 0;
-  z-index: 10;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 12px;
-  padding: 14px 0;
-  background: linear-gradient(transparent, var(--stone-bg) 35%);
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--stone-line);
 }
 
 /* Strategic Roads */
@@ -844,7 +843,7 @@ a:hover { color: var(--cobalt-d); }
 
 /* Compare & Plan */
 .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
-.spark-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 16px; }
+.spark-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
 .spark-card { background: var(--stone-card); border: 1px solid var(--stone-line); border-radius: var(--rs); padding: 12px 14px; }
 .spark-svg { width: 100%; height: 52px; display: block; margin-top: 6px; }
 .quest { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: var(--stone-card); border: 1px solid var(--stone-line); border-radius: var(--rs); cursor: pointer; }
@@ -869,6 +868,7 @@ a:hover { color: var(--cobalt-d); }
 /* Responsive Mobile (390px+) */
 @media (max-width: 1024px) {
   .levels, .hot-list { grid-template-columns: repeat(2, 1fr); }
+  .spark-grid { grid-template-columns: repeat(2, 1fr); }
   .roads { grid-template-columns: 1fr; }
   .hud { grid-template-columns: repeat(3, 1fr); }
   .playgrid { grid-template-columns: 1fr; }
@@ -877,7 +877,7 @@ a:hover { color: var(--cobalt-d); }
 @media (max-width: 680px) {
   .wrap, .play, .bar { padding-left: 16px; padding-right: 16px; }
   .hero { padding: 40px 0 48px; }
-  .levels, .hot-list, .steps, .replay-grid { grid-template-columns: 1fr; }
+  .levels, .hot-list, .steps, .replay-grid, .spark-grid { grid-template-columns: 1fr; }
   .hud { grid-template-columns: repeat(2, 1fr); }
   .burger { display: flex; }
   .nav {

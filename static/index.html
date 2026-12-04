@@ -94,7 +94,7 @@
         <button class="level" @click="beginCase(id)">
           <span class="level-art" x-html="sceneFor(cases[id],'cover')"></span>
           <span class="level-body">
-            <span class="level-meta"><span x-text="cases[id].category"></span><span class="mono" x-text="Object.keys(cases[id].events||{}).length + ' nodes · ' + cases[id].minutes + ' ' + t('min')"></span></span>
+            <span class="level-meta"><span x-text="cases[id].category"></span><span class="mono" x-text="Object.keys(cases[id].events||{}).length + ' ' + t('nodes_unit') + ' · ' + cases[id].minutes + ' ' + t('min')"></span></span>
             <strong class="level-title" x-text="cases[id].title"></strong>
             <span class="level-blurb" x-text="cases[id].blurb"></span>
             <span class="level-go" x-text="t('play_story')"></span>
@@ -435,23 +435,23 @@
         <div class="beat">
           <div class="beat-card">
             <p class="kicker" x-text="t('you_chose')"></p>
-            <strong x-text="beat.label"></strong>
-            <p class="muted small" style="margin:4px 0 0" x-text="beat.tradeoff"></p>
+            <strong x-text="beat?.label"></strong>
+            <p class="muted small" style="margin:4px 0 0" x-text="beat?.tradeoff"></p>
           </div>
 
-          <template x-if="beat.outcomeTitle">
+          <template x-if="beat?.outcomeTitle">
             <div class="beat-outcome">
               <div class="row between" style="margin-top:0">
                 <span class="kicker" style="color:#93C5FD;margin:0" x-text="t('world_outcome')"></span>
-                <span class="pill" :class="'band-'+(beat.outcomeBand||'moderate')" x-text="t('band_'+(beat.outcomeBand||'moderate'))"></span>
+                <span class="pill" :class="'band-'+(beat?.outcomeBand||'moderate')" x-text="t('band_'+(beat?.outcomeBand||'moderate'))"></span>
               </div>
-              <h3 x-text="f(beat.outcomeTitle)"></h3>
-              <p x-text="f(beat.outcomeText)"></p>
+              <h3 x-text="f(beat?.outcomeTitle)"></h3>
+              <p x-text="f(beat?.outcomeText)"></p>
             </div>
           </template>
 
-          <div class="b-deltas" x-show="(beat.deltas||[]).length">
-            <template x-for="(d,j) in (beat.deltas||[])" :key="j">
+          <div class="b-deltas" x-show="(beat?.deltas||[]).length">
+            <template x-for="(d,j) in (beat?.deltas||[])" :key="j">
               <span class="dchip" :class="d.v>0?'up':'down'">
                 <span x-html="icon(d.ind,14)"></span>
                 <span x-text="d.ind.label"></span>
@@ -460,11 +460,11 @@
             </template>
           </div>
 
-          <template x-if="beat.snapshot && beat.snapshot.distribution && beat.snapshot.distribution.length">
+          <template x-if="beat?.snapshot && beat?.snapshot.distribution && beat?.snapshot.distribution.length">
             <details class="model-box">
               <summary x-text="t('model_inspect')"></summary>
               <p class="fine" style="margin:6px 0 8px" x-text="t('model_note')"></p>
-              <template x-for="item in beat.snapshot.distribution" :key="item.id">
+              <template x-for="item in (beat?.snapshot?.distribution||[])" :key="item.id">
                 <div class="dist-row">
                   <span><strong x-text="item.title"></strong> <span class="muted" x-show="item.reasons && item.reasons.length" x-text="'(' + item.reasons.join(', ') + ')'"></span></span>
                   <span class="pill" :class="'band-'+item.band" x-text="t('band_'+item.band)"></span>
@@ -473,11 +473,11 @@
             </details>
           </template>
 
-          <div class="wi-says" x-show="beat.wi || beat.fallback || beat.wiBusy">
+          <div class="wi-says" x-show="beat?.wi || beat?.fallback || beat?.wiBusy">
             <p>
-              <span x-show="beat.wiBusy" class="muted" x-text="t('wi_thinking')"></span>
-              <span x-show="!beat.wiBusy" x-text="beat.wi || beat.fallback"></span>
-              <template x-if="beat.wiAi"><span class="ai-pill sm">AI</span></template>
+              <span x-show="beat?.wiBusy" class="muted" x-text="t('wi_thinking')"></span>
+              <span x-show="!beat?.wiBusy" x-text="beat?.wi || beat?.fallback"></span>
+              <template x-if="beat?.wiAi"><span class="ai-pill sm">AI</span></template>
             </p>
           </div>
 
@@ -489,8 +489,8 @@
             </a>
           </template>
 
-          <p class="banner" x-show="beat.failed" x-text="t('gen_err')"></p>
-          <button class="btn primary big block nextbtn" @click="nextMoment()" :disabled="beat.wait" x-text="beat.wait ? t('writing_moment') : (beat.failed ? t('retry') : (run.status==='ended' ? t('ending') : t('next_moment')))"></button>
+          <p class="banner" x-show="beat?.failed" x-text="t('gen_err')"></p>
+          <button class="btn primary big block nextbtn" @click="nextMoment()" :disabled="beat?.wait" x-text="beat?.wait ? t('writing_moment') : (beat?.failed ? t('retry') : (run.status==='ended' ? t('ending') : t('next_moment')))"></button>
         </div>
       </template>
 
@@ -677,7 +677,7 @@
     <div>
       <div class="chips">
         <template x-for="(r,i) in runsOf(kase.id).filter(r=>r.history.length)" :key="r.id">
-          <button class="chip" :class="{on: cmpPick.includes(r.id)}" @click="toggleCmp(r.id)" x-text="'#'+(i+1)+' · '+(pathOf(r)?pathOf(r).title:r.pathId)+' ('+(r.mode||'standard')+')'"></button>
+          <button class="chip" :class="{on: cmpPick.includes(r.id)}" @click="toggleCmp(r.id)" x-text="'#'+(i+1)+' · '+(pathOf(r)?pathOf(r).title:r.pathId)+' ('+t('mode_'+(r.mode||'standard')+'_s')+')'"></button>
         </template>
       </div>
 
@@ -705,7 +705,7 @@
           <article class="card">
             <p class="kicker" x-text="pathOf(r)?pathOf(r).title:r.pathId"></p>
             <h3 class="h3" x-text="endTitle(r)"></h3>
-            <p class="mono small muted" x-text="t('seed_lbl')+' #'+(r.seed||0).toString(16).slice(0,6)+' · '+(r.mode||'standard')"></p>
+            <p class="mono small muted" x-text="t('seed_lbl')+' #'+(r.seed||0).toString(16).slice(0,6)+' · '+t('mode_'+(r.mode||'standard')+'_s')"></p>
             <ol class="small" style="padding-left:18px;color:var(--ink-2)">
               <template x-for="h in r.history" :key="h.eventId+h.choiceId">
                 <li><strong x-text="f(h.label)"></strong><span x-show="h.outcomeTitle" x-text="' -> '+h.outcomeTitle"></span></li>
@@ -777,7 +777,7 @@
               <template x-if="caseById(r.caseId).custom"><span class="lang-pill" x-text="langBadge(caseById(r.caseId).lang)"></span></template>
             </p>
             <strong x-text="(pathOf(r)?pathOf(r).title:r.pathId)+' · '+endTitle(r)"></strong>
-            <div class="muted small mono" x-text="t('seed_lbl')+' #'+(r.seed||0).toString(16).slice(0,6)+' · '+(r.mode||'standard')"></div>
+            <div class="muted small mono" x-text="t('seed_lbl')+' #'+(r.seed||0).toString(16).slice(0,6)+' · '+t('mode_'+(r.mode||'standard')+'_s')"></div>
           </div>
           <div class="row" style="margin-top:0">
             <a class="btn primary sm" :href="'#/play/'+r.caseId+'/'+r.id" x-text="t('open')"></a>

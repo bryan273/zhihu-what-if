@@ -294,7 +294,11 @@ function app() {
     },
     statusEntries() {
       const sm = this.run.statusMap || {};
-      return Object.entries(sm).filter(([, v]) => v && v !== "none" && v !== "unassessed").map(([k, v]) => ({ k, label: this.t("st_" + k), v: String(v).replace(/_/g, " ") }));
+      return Object.entries(sm).filter(([, v]) => v && v !== "none" && v !== "unassessed").map(([k, v]) => {
+        const key = "sv_" + String(v);
+        const tr = this.t(key);
+        return { k, label: this.t("st_" + k), v: tr !== key ? tr : String(v).replace(/_/g, " ") };
+      });
     },
     async choose(cid) {
       if (this.beat || this.waitNext) return;
@@ -537,8 +541,11 @@ function app() {
       if (runs.length < 2) return null; const [a, b] = runs;
       if (a.pathId !== b.pathId) return { at: this.t("roads_h"), a: this.pathOf(a).title, b: this.pathOf(b).title };
       for (let i = 0; i < Math.min(a.history.length, b.history.length); i++) {
-        if (a.history[i].choiceId !== b.history[i].choiceId || a.history[i].outcomeId !== b.history[i].outcomeId) {
+        if (a.history[i].choiceId !== b.history[i].choiceId) {
           return { at: this.eventTitle(a, a.history[i].eventId), a: this.f(a.history[i].label), b: this.f(b.history[i].label) };
+        }
+        if (a.history[i].outcomeId !== b.history[i].outcomeId) {
+          return { at: this.eventTitle(a, a.history[i].eventId), a: this.f(a.history[i].outcomeTitle || a.history[i].label), b: this.f(b.history[i].outcomeTitle || b.history[i].label) };
         }
       }
       return null;

@@ -94,9 +94,9 @@ def main():
         t0 = time.time()
 
         # 1. Home + Hot on Zhihu today
-        mark("Big decisions are made with scattered advice. In WHAT IF?, you walk through them first.")
+        mark("Big decisions are made with scattered advice. In WHAT IF?, you rehearse diverging futures first.")
         pg.goto(BASE + "#/", wait_until="domcontentloaded")
-        pg.wait_for_selector(".hero-card", timeout=60000)
+        pg.wait_for_selector(".hero-copy", timeout=60000)
         pg.wait_for_timeout(2500)
         try:
             pg.wait_for_selector(".hot-card", timeout=45000)
