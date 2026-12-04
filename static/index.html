@@ -22,6 +22,7 @@
 <script src="static/viz.js"></script>
 <script src="static/story.js"></script>
 <script src="static/i18n4.js"></script>
+<script src="static/share.js"></script>
 <script>window.WHATIF_AI = window.WHATIF_AI || "";</script>
 <script src="static/game.js"></script>
 <script defer src="static/vendor/alpine.min.js"></script>
@@ -41,6 +42,16 @@
     <nav class="nav" :class="{open: menu}">
       <a href="#/saves" x-text="t('saves')"></a>
       <a href="#/about" x-text="t('about')"></a>
+      <template x-if="!auth.user">
+        <button type="button" class="auth-chip" @click="auth.open=true; auth.err=''" x-text="t('auth_signin')"></button>
+      </template>
+      <template x-if="auth.user">
+        <span class="row" style="margin:0;gap:6px;align-items:center">
+          <span class="auth-chip" @click="syncToCloud()" :title="auth.syncedAt ? t('auth_synced') : ''" x-text="'👤 ' + auth.user.display"></span>
+          <span class="sync-dot" x-show="auth.syncing || auth.syncedAt" x-text="auth.syncing ? t('auth_syncing') : t('auth_synced')"></span>
+          <button type="button" class="btn ghost xs" @click="logout()" x-text="t('auth_signout')"></button>
+        </span>
+      </template>
       <label class="sr" for="lang" x-text="t('lang')"></label>
       <select id="lang" class="lang" :value="lang" @change="setLang($event.target.value)">
         <option value="en">EN</option><option value="zh">中文</option><option value="vi">VI</option>
@@ -138,7 +149,10 @@
           <template x-for="ck in customCases()" :key="ck.id">
             <article class="card custom-card">
               <div class="row between" style="margin-top:0">
-                <span class="lang-pill" x-text="langBadge(ck.lang)"></span>
+                <div class="row" style="margin:0;gap:6px">
+                  <span class="lang-pill" x-text="langBadge(ck.lang)"></span>
+                  <button type="button" class="vis-pill" :class="{pub: ck.visibility==='public'}" @click="togglePublic(ck.id)" x-text="ck.visibility==='public' ? ('🌐 ' + t('vis_public')) : ('🔒 ' + t('vis_private'))"></button>
+                </div>
                 <button type="button" class="btn ghost xs" @click="delCustom(ck.id)" x-text="t('del')"></button>
               </div>
               <strong class="level-title" x-text="ck.title"></strong>
@@ -146,6 +160,31 @@
               <div class="row" style="margin-top:auto">
                 <button type="button" class="btn primary sm" @click="beginCase(ck.id)" x-text="t('play')"></button>
                 <a class="btn ghost sm" :href="'#/voices/'+ck.id" x-text="t('voices_link')"></a>
+                <button type="button" class="btn ghost sm" @click="openShare(ck)" x-text="t('share_zhihu')"></button>
+              </div>
+            </article>
+          </template>
+        </div>
+      </div>
+    </template>
+
+    <!-- Opt-in Public Community Scenarios -->
+    <template x-if="pubList.length">
+      <div class="custom-lib">
+        <div class="head-row" style="margin:24px 0 10px;align-items:center">
+          <h3 class="h3" style="margin:0" x-text="'🌐 ' + t('cat_community') + ' (' + pubList.length + ')'"></h3>
+        </div>
+        <div class="custom-grid">
+          <template x-for="pk in pubList" :key="pk.id">
+            <article class="card">
+              <div class="row between" style="margin-top:0">
+                <span class="lang-pill" x-text="langBadge(pk.lang)"></span>
+                <span class="muted small" x-text="pk.author"></span>
+              </div>
+              <strong class="level-title" x-text="pk.title"></strong>
+              <p class="muted small" style="margin:2px 0 8px" x-text="pk.subtitle || pk.question"></p>
+              <div class="row" style="margin-top:auto">
+                <a class="btn primary sm" :href="'#/public/'+pk.id" x-text="t('play')"></a>
               </div>
             </article>
           </template>
@@ -166,7 +205,7 @@
               <span x-text="h.ask"></span>
               <span class="level-go" x-text="t('hot_play')"></span>
             </button>
-            <a class="hot-topic" :href="h.url" target="_blank" rel="noopener noreferrer"><span lang="zh-CN" x-text="h.topic"></span> ↗</a>
+            <a class="hot-topic" :href="h.url" target="_blank" rel="noopener noreferrer"><span x-text="lang==='zh' ? h.topic : (h.topic_local || h.topic)"></span> ↗</a>
           </article>
         </template>
       </div>
@@ -316,8 +355,14 @@
         <span x-text="t('live_err')"></span>
         <button class="link" @click="loadSources(kase.id, true)" x-text="t('retry')"></button>
       </div>
-      <div class="zh-grid" x-show="src().items.length">
-        <template x-for="(x, xi) in src().items" :key="x.id||x.url">
+      <div class="zh-filters" x-show="src().items.length > 3">
+        <button type="button" class="zh-fbtn" :class="{on: zhFilter==='all'}" @click="zhFilter='all'" x-text="t('zh_filter_all') + ' (' + src().items.length + ')'"></button>
+        <template x-for="tp in ['experience','opportunity','risk','challenge','contradiction']" :key="tp">
+          <button type="button" class="zh-fbtn" :class="{on: zhFilter===tp}" x-show="src().items.some(i => (i.type||'experience')===tp)" @click="zhFilter=tp" x-text="t('t_'+tp)"></button>
+        </template>
+      </div>
+      <div class="zh-grid" x-show="filteredSources().length">
+        <template x-for="(x, xi) in filteredSources()" :key="x.id||x.url">
           <article class="zh-card" :style="'--vc:'+voiceTypeColor(x.type)">
             <span class="vtype" x-text="t('t_'+(x.type||'experience'))"></span>
             <p class="vclaim" x-text="x.claim || x.excerpt"></p>
@@ -332,9 +377,15 @@
               <div x-show="x.limit"><strong x-text="t('limits')+': '"></strong><span x-text="x.limit"></span></div>
             </div>
             <a class="zh-src" :href="x.url" target="_blank" rel="noopener noreferrer">
-              <span class="zh-title" lang="zh-CN" x-text="x.title"></span>
+              <span class="zh-title" x-text="lang==='zh' ? x.title : (x.title_local || x.claim || x.title)"></span>
               <span class="muted small" x-text="[x.author, x.votes ? x.votes+' ▲' : '', t('view_original')+' ↗'].filter(Boolean).join(' · ')"></span>
             </a>
+            <template x-if="lang!=='zh' && x.title && x.title_local && x.title !== x.title_local">
+              <div style="margin-top:4px">
+                <button type="button" class="link-btn" style="font-size:11px" @click="showOrigZh[x.id]=!showOrigZh[x.id]" x-text="showOrigZh[x.id] ? t('zh_hide_orig') : t('zh_show_orig')"></button>
+                <div class="muted small" lang="zh-CN" x-show="showOrigZh[x.id]" x-text="x.title"></div>
+              </div>
+            </template>
           </article>
         </template>
       </div>
@@ -743,13 +794,15 @@
         </template>
 
         <div class="end-actions">
-          <a class="btn primary" :href="'#/roads/'+kase.id" x-text="t('try_road')"></a>
+          <button type="button" class="btn primary" @click="openShare()" x-text="'📤 ' + t('share_zhihu')"></button>
+          <a class="btn" :href="'#/roads/'+kase.id" x-text="t('try_road')"></a>
           <a class="btn" :href="'#/compare/'+kase.id" x-text="t('compare')"></a>
           <a class="btn ghost" href="#/" x-text="t('home')"></a>
         </div>
       </div>
     </template>
   </div>
+  <a class="play-studio-pill" href="https://getunfoldia.com" target="_blank" rel="noopener"><span x-text="t('powered_by')"></span> <b x-text="t('unfoldia_studio')"></b></a>
 
   <!-- Scenario Analyst Drawer -->
   <template x-if="ask.open">
@@ -958,132 +1011,185 @@
 </section>
 </template>
 
-<!-- ================= ADMIN: Passwordless Telemetry & Unit-Cost Inspector (/whatif/admin) ================= -->
+<!-- ================= ADMIN: Protected Telemetry, Unit Cost & Users Console (/whatif/admin) ================= -->
 <template x-if="route.name==='admin'">
 <section class="wrap pad">
-  <div class="adm-bar">
-    <div>
-      <p class="kicker" style="margin:0">WHAT IF? v10 · LIVE TELEMETRY &amp; UNIT ECONOMICS</p>
-      <h1 class="h2" style="margin:2px 0 0">Admin Cost &amp; Guest Case Console</h1>
+  <template x-if="!adm.authed">
+    <div class="adm-login-box">
+      <p class="kicker" style="margin:0">WHAT IF? v11 · ADMIN</p>
+      <h1 class="h2" style="margin:4px 0 8px" x-text="t('adm_login_h')"></h1>
+      <p class="muted small" style="margin:0 0 18px" x-text="t('adm_login_sub')"></p>
+      <form @submit.prevent="adminLoginSubmit()">
+        <input class="adm-input" type="email" required x-model="adm.email" :placeholder="t('adm_email_ph')">
+        <input class="adm-input" type="password" required x-model="adm.pass" :placeholder="t('adm_pass_ph')">
+        <p class="banner" style="margin:0 0 12px" x-show="adm.loginErr" x-text="adm.loginErr"></p>
+        <button type="submit" class="btn primary" style="width:100%" :disabled="adm.loginBusy" x-text="adm.loginBusy ? '...' : t('adm_login_btn')"></button>
+      </form>
     </div>
-    <div class="row" style="margin-top:0">
-      <div class="lang-seg" style="margin:0">
-        <template x-for="cur in ['USD','IDR','CNY','VND']" :key="cur">
-          <button type="button" :class="{on: adm.cur===cur}" @click="adm.cur=cur" x-text="cur"></button>
-        </template>
-      </div>
-      <select class="lang" x-model.number="adm.days" @change="loadAdmin()">
-        <option value="7">Last 7d</option><option value="30">Last 30d</option><option value="90">Last 90d</option>
-      </select>
-      <button type="button" class="btn primary sm" @click="loadAdmin()" x-text="adm.loading ? 'Refreshing...' : '↻ Refresh'"></button>
-    </div>
-  </div>
+  </template>
 
-  <p class="banner" x-show="adm.err" x-text="adm.err"></p>
-  <p class="muted" x-show="adm.loading && !adm.data">Loading live telemetry from Supabase...</p>
-
-  <template x-if="adm.data">
+  <template x-if="adm.authed">
     <div>
-      <div class="adm-kpis">
-        <div class="adm-kpi">
-          <span>Avg Cost / 1 Custom AI Case</span>
-          <strong x-text="fmtMoney(adm.data.summary.avg_cost_per_custom_case_usd)"></strong>
-          <small x-text="'Optimized target: ' + fmtMoney(adm.data.summary.estimated_optimized_case_usd)"></small>
+      <div class="adm-bar">
+        <div>
+          <p class="kicker" style="margin:0">WHAT IF? v11 · LIVE TELEMETRY, USERS &amp; UNIT ECONOMICS</p>
+          <h1 class="h2" style="margin:2px 0 0">Admin Cost, Guest Cases &amp; Users Console</h1>
         </div>
-        <div class="adm-kpi">
-          <span>Last 24h AI Spend</span>
-          <strong x-text="fmtMoney(adm.data.summary.usd_24h)"></strong>
-          <small x-text="adm.data.summary.calls_24h + ' LLM calls today'"></small>
-        </div>
-        <div class="adm-kpi">
-          <span x-text="'Total Spend ('+adm.data.days+'d)'"></span>
-          <strong x-text="fmtMoney(adm.data.summary.total_usd)"></strong>
-          <small x-text="Math.round((adm.data.summary.total_prompt_tokens + adm.data.summary.total_completion_tokens)/1000).toLocaleString() + 'k total tokens'"></small>
-        </div>
-        <div class="adm-kpi">
-          <span>Guest Custom Cases Logged</span>
-          <strong x-text="adm.data.summary.custom_cases_count"></strong>
-          <small x-text="adm.data.summary.total_llm_calls + ' total LLM calls'"></small>
-        </div>
-        <div class="adm-kpi">
-          <span>Zhihu API Today (vs Cap)</span>
-          <strong x-text="adm.data.summary.zhihu_today.zhihu_search + ' / ' + adm.data.summary.zhihu_caps.zhihu_search"></strong>
-          <small x-text="'Hot: ' + adm.data.summary.zhihu_today.zhihu_hot + '/' + adm.data.summary.zhihu_caps.zhihu_hot + ' · Zhida: ' + adm.data.summary.zhihu_today.zhihu_zhida + '/' + adm.data.summary.zhihu_caps.zhihu_zhida"></small>
+        <div class="row" style="margin-top:0">
+          <div class="lang-seg" style="margin:0">
+            <template x-for="cur in ['USD','IDR','CNY','VND']" :key="cur">
+              <button type="button" :class="{on: adm.cur===cur}" @click="adm.cur=cur" x-text="cur"></button>
+            </template>
+          </div>
+          <select class="lang" x-model.number="adm.days" @change="loadAdmin()">
+            <option value="7">Last 7d</option><option value="30">Last 30d</option><option value="90">Last 90d</option>
+          </select>
+          <button type="button" class="btn primary sm" @click="loadAdmin()" x-text="adm.loading ? 'Refreshing...' : '↻ Refresh'"></button>
+          <button type="button" class="btn ghost sm" @click="adminLogout()" x-text="t('auth_signout')"></button>
         </div>
       </div>
 
-      <div class="head-row" style="margin:18px 0 10px;align-items:center">
-        <h2 class="h3" style="margin:0" x-text="'Guest Custom Scenarios ('+filteredAdminCases().length+')'"></h2>
-        <input class="input" style="max-width:320px;padding:7px 12px" x-model="adm.q" placeholder="Filter by question, guest ID, lang...">
-      </div>
+      <p class="banner" x-show="adm.err" x-text="adm.err"></p>
+      <p class="muted" x-show="adm.loading && !adm.data">Loading live telemetry from Supabase...</p>
 
-      <p class="muted" x-show="!filteredAdminCases().length">No custom AI guest cases logged in this window yet. Create one in Custom Scenario to see it appear here live.</p>
-
-      <div class="adm-cases">
-        <template x-for="c in filteredAdminCases()" :key="c.cid">
-          <article class="adm-case">
-            <div class="adm-case-head" @click="adm.openCid = (adm.openCid === c.cid ? '' : c.cid)">
-              <div style="flex:1;min-width:240px">
-                <div class="row" style="margin:0 0 4px;gap:6px">
-                  <span class="lang-pill" x-text="(c.lang||'en').toUpperCase()"></span>
-                  <span class="pill" x-text="'Guest #' + (c.visitor||'').slice(0,8)"></span>
-                  <span class="pill" x-show="c.stop" style="background:#FEF2F2;color:#DC2626" x-text="'STOP: '+c.stop?.reason"></span>
-                  <span class="muted small mono" x-text="new Date(c.updated_at).toLocaleString()"></span>
-                </div>
-                <strong style="font-size:15px" x-text="c.reframedTitle || c.question || c.cid"></strong>
-                <p class="muted small" style="margin:3px 0 0" x-show="c.question && c.question !== c.reframedTitle" x-text="c.question"></p>
-              </div>
-              <div style="text-align:right">
-                <strong class="mono" style="color:#059669;font-size:15px" x-text="fmtMoney(c.cost_usd)"></strong>
-                <div class="muted small mono" x-text="c.calls + ' calls · ' + ((c.pt+c.ct)).toLocaleString() + ' tok'"></div>
-                <span class="link-btn" x-text="adm.openCid === c.cid ? 'Hide full trace ▲' : 'Inspect full trace ▼'"></span>
-              </div>
+      <template x-if="adm.data">
+        <div>
+          <div class="adm-kpis">
+            <div class="adm-kpi">
+              <span>Avg Cost / 1 Custom AI Case</span>
+              <strong x-text="fmtMoney(adm.data.summary.avg_cost_per_custom_case_usd)"></strong>
+              <small x-text="'Optimized target: ' + fmtMoney(adm.data.summary.estimated_optimized_case_usd)"></small>
             </div>
+            <div class="adm-kpi">
+              <span>Last 24h AI Spend</span>
+              <strong x-text="fmtMoney(adm.data.summary.usd_24h)"></strong>
+              <small x-text="adm.data.summary.calls_24h + ' LLM calls today'"></small>
+            </div>
+            <div class="adm-kpi">
+              <span x-text="'Total Spend ('+adm.data.days+'d)'"></span>
+              <strong x-text="fmtMoney(adm.data.summary.total_usd)"></strong>
+              <small x-text="Math.round((adm.data.summary.total_prompt_tokens + adm.data.summary.total_completion_tokens)/1000).toLocaleString() + 'k total tokens'"></small>
+            </div>
+            <div class="adm-kpi">
+              <span>Registered Users / Public</span>
+              <strong x-text="(adm.data.summary.registered_users_count||0) + ' / ' + (adm.data.summary.public_cases_count||0)"></strong>
+              <small x-text="adm.data.summary.custom_cases_count + ' custom cases logged'"></small>
+            </div>
+            <div class="adm-kpi">
+              <span>Zhihu API Today (vs Cap)</span>
+              <strong x-text="adm.data.summary.zhihu_today.zhihu_search + ' / ' + adm.data.summary.zhihu_caps.zhihu_search"></strong>
+              <small x-text="'Hot: ' + adm.data.summary.zhihu_today.zhihu_hot + '/' + adm.data.summary.zhihu_caps.zhihu_hot + ' · Zhida: ' + adm.data.summary.zhihu_today.zhihu_zhida + '/' + adm.data.summary.zhihu_caps.zhihu_zhida"></small>
+            </div>
+          </div>
 
-            <template x-if="adm.openCid === c.cid">
-              <div class="adm-detail">
-                <div><strong>Providers:</strong> <span class="mono" x-text="(c.providers||[]).join(', ') || 'n/a'"></span> · <strong>Tokens:</strong> <span class="mono" x-text="c.pt.toLocaleString() + ' in / ' + c.ct.toLocaleString() + ' out'"></span></div>
-                <template x-if="c.stakesProfile">
-                  <div class="stakes-card" style="margin:0">
-                    <p class="kicker" style="margin:0 0 4px">Extracted Contextual Stakes</p>
-                    <p class="small" style="margin:0 0 4px"><strong>Core Trade-off:</strong> <span x-text="c.stakesProfile.coreTradeoff"></span></p>
-                    <p class="small" style="margin:0 0 4px"><strong>Wants to Gain:</strong> <span x-text="c.stakesProfile.desiredGain"></span></p>
-                    <p class="small" style="margin:0"><strong>Stands to Lose:</strong> <span x-text="(c.stakesProfile.standsToLose||[]).join(' | ')"></span></p>
+          <div class="adm-tabs">
+            <button type="button" class="zh-fbtn" :class="{on: adm.tab==='cases'}" @click="adm.tab='cases'" x-text="t('adm_tab_cases') + ' (' + filteredAdminCases().length + ')'"></button>
+            <button type="button" class="zh-fbtn" :class="{on: adm.tab==='users'}" @click="adm.tab='users'" x-text="t('adm_tab_users') + ' (' + ((adm.data.users||[]).length) + ')'"></button>
+          </div>
+
+          <template x-if="adm.tab==='users'">
+            <div class="adm-cases">
+              <p class="muted" x-show="!(adm.data.users||[]).length">No registered accounts yet.</p>
+              <template x-for="u in (adm.data.users||[])" :key="u.username">
+                <article class="adm-case">
+                  <div class="adm-case-head">
+                    <div>
+                      <strong x-text="'👤 ' + u.display"></strong>
+                      <span class="muted small mono" style="margin-left:8px" x-text="u.username"></span>
+                      <div class="muted small" x-text="'Joined: ' + new Date(u.created_at).toLocaleString() + (u.last_sync ? (' · Last cloud sync: ' + new Date(u.last_sync).toLocaleString()) : '')"></div>
+                    </div>
+                    <div style="text-align:right">
+                      <span class="pill" x-text="u.custom_count + ' custom · ' + u.runs_count + ' runs'"></span>
+                    </div>
                   </div>
-                </template>
-                <div x-show="c.profileAnswers"><strong>Guest Background Answers:</strong> <span x-text="c.profileAnswers"></span></div>
-                <div x-show="(c.roads||[]).length">
-                  <strong>Generated Strategic Roads:</strong>
-                  <ul style="margin:4px 0 0;padding-left:18px">
-                    <template x-for="(rd, ri) in c.roads" :key="ri">
-                      <li><strong x-text="rd.title"></strong>: <span x-text="rd.summary"></span></li>
-                    </template>
-                  </ul>
-                </div>
-                <div x-show="(c.turns||[]).length">
-                  <strong>Turns Played (<span x-text="c.turns.length"></span>):</strong>
-                  <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
-                    <template x-for="(tn, ti) in c.turns" :key="ti">
-                      <div class="adm-turn">
-                        <div><strong x-text="'Turn '+tn.n+' ('+tn.road+'): '+tn.title"></strong></div>
-                        <div class="muted small" x-text="tn.prompt"></div>
-                        <div class="small" x-show="(tn.choices||[]).length" x-text="'Options: ' + tn.choices.join(' | ')"></div>
+                  <div class="adm-detail" x-show="(u.custom_cases||[]).length">
+                    <template x-for="uc in u.custom_cases" :key="uc.id">
+                      <div class="row between" style="margin:2px 0">
+                        <span x-text="uc.title || uc.id"></span>
+                        <span class="vis-pill" :class="{pub: uc.visibility==='public'}" x-text="uc.visibility==='public' ? '🌐 Public' : '🔒 Private'"></span>
                       </div>
                     </template>
                   </div>
-                </div>
-                <template x-if="c.conclusion">
-                  <div class="fc-insight" style="margin:0">
-                    <strong x-text="'Conclusion ('+(c.conclusion.classification||'mixed')+'): '+c.conclusion.title"></strong>
-                    <p x-text="c.conclusion.headline"></p>
-                    <p class="small" style="margin-top:4px" x-text="c.conclusion.deeperInsight"></p>
-                  </div>
+                </article>
+              </template>
+            </div>
+          </template>
+
+          <template x-if="adm.tab==='cases'">
+            <div>
+              <div class="head-row" style="margin:10px 0;align-items:center">
+                <h2 class="h3" style="margin:0" x-text="'Guest Custom Scenarios ('+filteredAdminCases().length+')'"></h2>
+                <input class="input" style="max-width:320px;padding:7px 12px" x-model="adm.q" placeholder="Filter by question, guest ID, lang...">
+              </div>
+              <p class="muted" x-show="!filteredAdminCases().length">No custom AI guest cases logged in this window yet.</p>
+              <div class="adm-cases">
+                <template x-for="c in filteredAdminCases()" :key="c.cid">
+                  <article class="adm-case">
+                    <div class="adm-case-head" @click="adm.openCid = (adm.openCid === c.cid ? '' : c.cid)">
+                      <div style="flex:1;min-width:240px">
+                        <div class="row" style="margin:0 0 4px;gap:6px">
+                          <span class="lang-pill" x-text="(c.lang||'en').toUpperCase()"></span>
+                          <span class="pill" x-text="'Guest #' + (c.visitor||'').slice(0,8)"></span>
+                          <span class="pill" x-show="c.stop" style="background:#FEF2F2;color:#DC2626" x-text="'STOP: '+c.stop?.reason"></span>
+                          <span class="muted small mono" x-text="new Date(c.updated_at).toLocaleString()"></span>
+                        </div>
+                        <strong style="font-size:15px" x-text="c.reframedTitle || c.question || c.cid"></strong>
+                        <p class="muted small" style="margin:3px 0 0" x-show="c.question && c.question !== c.reframedTitle" x-text="c.question"></p>
+                      </div>
+                      <div style="text-align:right">
+                        <strong class="mono" style="color:#059669;font-size:15px" x-text="fmtMoney(c.cost_usd)"></strong>
+                        <div class="muted small mono" x-text="c.calls + ' calls · ' + ((c.pt+c.ct)).toLocaleString() + ' tok'"></div>
+                        <span class="link-btn" x-text="adm.openCid === c.cid ? 'Hide full trace ▲' : 'Inspect full trace ▼'"></span>
+                      </div>
+                    </div>
+                    <template x-if="adm.openCid === c.cid">
+                      <div class="adm-detail">
+                        <div><strong>Providers:</strong> <span class="mono" x-text="(c.providers||[]).join(', ') || 'n/a'"></span> · <strong>Tokens:</strong> <span class="mono" x-text="c.pt.toLocaleString() + ' in / ' + c.ct.toLocaleString() + ' out'"></span></div>
+                        <template x-if="c.stakesProfile">
+                          <div class="stakes-card" style="margin:0">
+                            <p class="kicker" style="margin:0 0 4px">Extracted Contextual Stakes</p>
+                            <p class="small" style="margin:0 0 4px"><strong>Core Trade-off:</strong> <span x-text="c.stakesProfile.coreTradeoff"></span></p>
+                            <p class="small" style="margin:0 0 4px"><strong>Wants to Gain:</strong> <span x-text="c.stakesProfile.desiredGain"></span></p>
+                            <p class="small" style="margin:0"><strong>Stands to Lose:</strong> <span x-text="(c.stakesProfile.standsToLose||[]).join(' | ')"></span></p>
+                          </div>
+                        </template>
+                        <div x-show="c.profileAnswers"><strong>Guest Background Answers:</strong> <span x-text="c.profileAnswers"></span></div>
+                        <div x-show="(c.roads||[]).length">
+                          <strong>Generated Strategic Roads:</strong>
+                          <ul style="margin:4px 0 0;padding-left:18px">
+                            <template x-for="(rd, ri) in c.roads" :key="ri">
+                              <li><strong x-text="rd.title"></strong>: <span x-text="rd.summary"></span></li>
+                            </template>
+                          </ul>
+                        </div>
+                        <div x-show="(c.turns||[]).length">
+                          <strong>Turns Played (<span x-text="c.turns.length"></span>):</strong>
+                          <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
+                            <template x-for="(tn, ti) in c.turns" :key="ti">
+                              <div class="adm-turn">
+                                <div><strong x-text="'Turn '+tn.n+' ('+tn.road+'): '+tn.title"></strong></div>
+                                <div class="muted small" x-text="tn.prompt"></div>
+                                <div class="small" x-show="(tn.choices||[]).length" x-text="'Options: ' + tn.choices.join(' | ')"></div>
+                              </div>
+                            </template>
+                          </div>
+                        </div>
+                        <template x-if="c.conclusion">
+                          <div class="fc-insight" style="margin:0">
+                            <strong x-text="'Conclusion ('+(c.conclusion.classification||'mixed')+'): '+c.conclusion.title"></strong>
+                            <p x-text="c.conclusion.headline"></p>
+                            <p class="small" style="margin-top:4px" x-text="c.conclusion.deeperInsight"></p>
+                          </div>
+                        </template>
+                      </div>
+                    </template>
+                  </article>
                 </template>
               </div>
-            </template>
-          </article>
-        </template>
-      </div>
+            </div>
+          </template>
+        </div>
+      </template>
     </div>
   </template>
 </section>
@@ -1093,10 +1199,74 @@
 </template>
 </main>
 
+<!-- ================= SIMPLE ACCOUNT LOGIN / REGISTER MODAL ================= -->
+<template x-if="auth.open">
+  <div class="modal-bg" @click.self="auth.open=false" @keydown.escape.window="auth.open=false">
+    <div class="modal-card modal-sm" role="dialog" aria-modal="true">
+      <div class="row between" style="margin-top:0;align-items:center">
+        <h2 class="h3" style="margin:0" x-text="t('auth_title')"></h2>
+        <button type="button" class="x" @click="auth.open=false" aria-label="Close">×</button>
+      </div>
+      <p class="muted small" style="margin:6px 0 14px" x-text="t('auth_sub')"></p>
+      <div class="lang-seg" style="margin-bottom:14px">
+        <button type="button" :class="{on: auth.mode==='login'}" @click="auth.mode='login'; auth.err=''" x-text="t('auth_signin')"></button>
+        <button type="button" :class="{on: auth.mode==='register'}" @click="auth.mode='register'; auth.err=''" x-text="t('auth_register')"></button>
+      </div>
+      <form @submit.prevent="submitAuth()">
+        <input class="adm-input" type="text" required minlength="3" maxlength="64" x-model="auth.username" :placeholder="t('auth_user_ph')">
+        <input class="adm-input" type="password" required minlength="6" maxlength="64" x-model="auth.password" :placeholder="t('auth_pass_ph')">
+        <p class="banner" style="margin:0 0 12px" x-show="auth.err" x-text="auth.err"></p>
+        <button type="submit" class="btn primary" style="width:100%" :disabled="auth.busy" x-text="auth.busy ? '...' : (auth.mode==='register' ? t('auth_register') : t('auth_signin'))"></button>
+      </form>
+    </div>
+  </div>
+</template>
+
+<!-- ================= SHARE TO ZHIHU & WATERMARKED PNG MODAL ================= -->
+<template x-if="share.open">
+  <div class="modal-bg" @click.self="share.open=false" @keydown.escape.window="share.open=false">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="row between" style="margin-top:0;align-items:center">
+        <h2 class="h3" style="margin:0" x-text="t('share_title')"></h2>
+        <button type="button" class="x" @click="share.open=false" aria-label="Close">×</button>
+      </div>
+      <div class="row between" style="margin:10px 0 0;flex-wrap:wrap;gap:8px">
+        <div class="lang-seg" style="margin:0">
+          <button type="button" :class="{on: share.mode==='result'}" @click="share.mode='result'; refreshShare()" x-text="t('share_mode_result')"></button>
+          <button type="button" :class="{on: share.mode==='ask'}" @click="share.mode='ask'; refreshShare()" x-text="t('share_mode_ask')"></button>
+        </div>
+        <template x-if="caseById(share.caseId) && caseById(share.caseId).custom">
+          <button type="button" class="vis-pill" :class="{pub: caseById(share.caseId).visibility==='public'}" @click="togglePublic(share.caseId)" x-text="caseById(share.caseId).visibility==='public' ? ('🌐 ' + t('vis_public')) : ('🔒 ' + t('vis_make_pub'))"></button>
+        </template>
+      </div>
+      <p class="muted small" style="margin:6px 0 0" x-show="caseById(share.caseId) && caseById(share.caseId).custom && caseById(share.caseId).visibility!=='public'" x-text="t('share_public_hint')"></p>
+      <div class="share-grid">
+        <div>
+          <img class="share-preview" :src="share.dataUrl" alt="WHAT IF? Watermarked Share Card">
+          <div class="row" style="margin-top:10px;flex-direction:column;gap:6px">
+            <button type="button" class="btn sm" style="width:100%" @click="downloadSharePng()" x-text="'⬇ ' + t('share_dl_png')"></button>
+            <button type="button" class="btn ghost sm" style="width:100%" @click="copySharePng()" x-text="'📋 ' + t('share_copy_png')"></button>
+          </div>
+        </div>
+        <div>
+          <textarea class="share-text" x-model="share.text"></textarea>
+          <p class="sync-dot" style="margin:6px 0" x-show="share.copied" x-text="t('share_copied')"></p>
+          <div class="row" style="margin-top:10px">
+            <button type="button" class="btn primary" style="width:100%" @click="copyAndOpenZhihu()" x-text="t('share_open_zhihu')"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
 <footer class="foot" x-show="route.name!=='play'">
   <div class="foot-in">
     <span x-text="t('foot')"></span>
-    <span>WHAT IF? v10 · Zhihu Hackathon S3</span>
+    <span class="row" style="margin:0;gap:10px;align-items:center">
+      <a class="studio-foot" href="https://getunfoldia.com" target="_blank" rel="noopener"><span x-text="t('powered_by')"></span> <b x-text="t('unfoldia_studio')"></b></a>
+      <span>WHAT IF? v11 · Zhihu Hackathon S3</span>
+    </span>
   </div>
 </footer>
 </body>

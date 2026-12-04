@@ -47,12 +47,16 @@ function app() {
     ask: { open: false, msgs: [], q: "", busy: false },
     own: { q: "", lang: "en", busy: false, step: 0, err: "", caseId: null, stop: null },
     prog: { kind: "", pct: 0, idx: 0, label: "", steps: [], _tm: null },
-    adm: { loading: false, err: "", days: 30, cur: "USD", q: "", data: null, openCid: "" },
+    adm: { loading: false, err: "", days: 30, cur: "USD", q: "", data: null, openCid: "", tab: "cases", token: "", email: "", pass: "", authed: false, loginErr: "", loginBusy: false },
+    auth: { open: false, mode: "login", username: "", password: "", busy: false, err: "", user: null, token: "", syncing: false, syncedAt: "", _tm: null },
+    share: { open: false, mode: "result", dataUrl: "", text: "", copied: false, opts: null, caseId: "" },
+    pubList: [], zhFilter: "all", showOrigZh: {},
     cmpPick: [], copied: false,
 
     async init() {
       this.has3d = !!(window.WhatIfWorld3D && window.WhatIfWorld3D.available());
       this.load();
+      this.loadAuthSession();
       const nav = (navigator.language || "en").toLowerCase();
       this.lang = this.store.lang || (nav.startsWith("zh") ? "zh" : nav.startsWith("vi") ? "vi" : "en");
       this.own.lang = this.lang;
@@ -63,6 +67,8 @@ function app() {
       await this.loadCases();
       this.parse();
       this.health();
+      this.loadPublic();
+      if (this.auth.token) this.syncFromCloud();
     },
     t(k, v) {
       let s = (window.WI4[this.lang] || {})[k] ?? window.WI4.en[k] ?? k;
@@ -84,6 +90,7 @@ function app() {
     },
     save() {
       try { localStorage.setItem(STORE, JSON.stringify(this.store)); } catch (e) { /* blocked */ }
+      if (this.auth && this.auth.token) this.scheduleCloudSave();
     },
     recover() {
       const all = Object.assign({}, this.store.custom);
@@ -181,6 +188,10 @@ function app() {
       const parts = (location.hash || "#/").replace(/^#\/?/, "").split("?")[0].split("/").filter(Boolean);
       const name = parts[0] || "home";
       const id = parts[1] || null;
+      if (name === "public" && id) {
+        const ok = await this.openPublicCase(id);
+        if (ok) { this.go("#/roads/" + id); return; }
+      }
       if (id && !this.caseById(id) && ["setup", "voices", "roads", "play", "compare"].includes(name)) {
         await this.ensureCase(id);
       }
@@ -320,13 +331,40 @@ function app() {
       ].filter(Boolean).join(" | ").slice(0, 1400);
     },
 
-    // ---------- v10 Passwordless Admin Telemetry Console (#/admin) ----------
+    // ---------- v11 Admin Login, Telemetry & Users Console (#/admin) ----------
+    async adminLoginSubmit() {
+      this.adm.loginBusy = true; this.adm.loginErr = "";
+      try {
+        const r = await fetch(`${AI_URL}/admin/login?${REGION}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: this.adm.email, password: this.adm.pass }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok || !j.token) throw new Error(j.error || "Invalid admin credentials");
+        this.adm.token = j.token; this.adm.authed = true; this.adm.pass = "";
+        try { localStorage.setItem("wi_adm_tok", j.token); } catch (e) { /* blocked */ }
+        await this.loadAdmin();
+      } catch (e) { this.adm.loginErr = String(e.message || e); }
+      this.adm.loginBusy = false;
+    },
+    adminLogout() {
+      this.adm.token = ""; this.adm.authed = false; this.adm.data = null;
+      try { localStorage.removeItem("wi_adm_tok"); } catch (e) { /* blocked */ }
+    },
     async loadAdmin() {
+      if (!this.adm.token) {
+        try { this.adm.token = localStorage.getItem("wi_adm_tok") || ""; } catch (e) { /* blocked */ }
+      }
+      if (!this.adm.token) { this.adm.authed = false; this.adm.loading = false; return; }
       this.adm.loading = true; this.adm.err = "";
       try {
-        const r = await fetch(`${AI_URL}/admin?days=${this.adm.days}&${REGION}`, { cache: "no-store" });
+        const r = await fetch(`${AI_URL}/admin?days=${this.adm.days}&${REGION}`, {
+          cache: "no-store", headers: { "x-whatif-admin": this.adm.token },
+        });
         const j = await r.json().catch(() => ({}));
+        if (r.status === 401) { this.adminLogout(); this.adm.loading = false; return; }
         if (!r.ok || !j.ok) throw new Error(j.error || "http " + r.status);
+        this.adm.authed = true;
         this.adm.data = j;
       } catch (e) { this.adm.err = String(e.message || e); }
       this.adm.loading = false;
@@ -346,6 +384,173 @@ function app() {
       const q = (this.adm.q || "").trim().toLowerCase();
       if (!q) return list;
       return list.filter((c) => JSON.stringify([c.cid, c.visitor, c.lang, c.question, c.reframedTitle]).toLowerCase().includes(q));
+    },
+
+    // ---------- v11 Simple Account Auth & Cloud Sync (No Verification Needed) ----------
+    loadAuthSession() {
+      try {
+        const tok = localStorage.getItem("wi_user_tok") || "";
+        const usr = JSON.parse(localStorage.getItem("wi_user_obj") || "null");
+        if (tok && usr && usr.username) { this.auth.token = tok; this.auth.user = usr; }
+      } catch (e) { /* blocked */ }
+    },
+    async submitAuth() {
+      this.auth.busy = true; this.auth.err = "";
+      const ep = this.auth.mode === "register" ? "auth/register" : "auth/login";
+      try {
+        const r = await fetch(`${AI_URL}/${ep}?${REGION}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: this.auth.username, password: this.auth.password }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok || !j.token) throw new Error(j.error || "Authentication failed");
+        this.auth.token = j.token; this.auth.user = j.user; this.auth.password = ""; this.auth.open = false;
+        try { localStorage.setItem("wi_user_tok", j.token); localStorage.setItem("wi_user_obj", JSON.stringify(j.user)); } catch (e) { /* blocked */ }
+        await this.syncFromCloud();
+        await this.syncToCloud();
+      } catch (e) { this.auth.err = String(e.message || e); }
+      this.auth.busy = false;
+    },
+    logout() {
+      this.auth.token = ""; this.auth.user = null; this.auth.syncedAt = "";
+      try { localStorage.removeItem("wi_user_tok"); localStorage.removeItem("wi_user_obj"); } catch (e) { /* blocked */ }
+    },
+    scheduleCloudSave() {
+      if (this.auth._tm) clearTimeout(this.auth._tm);
+      this.auth._tm = setTimeout(() => this.syncToCloud(), 1400);
+    },
+    async syncFromCloud() {
+      if (!this.auth.token) return;
+      this.auth.syncing = true;
+      try {
+        const r = await fetch(`${AI_URL}/sync/load?${REGION}`, { headers: { "x-whatif-token": this.auth.token }, cache: "no-store" });
+        const j = await r.json().catch(() => ({}));
+        if (r.status === 401) { this.logout(); return; }
+        if (j.ok && j.state) {
+          this.store.custom = Object.assign({}, j.state.custom || {}, this.store.custom || {});
+          this.store.runs = Object.assign({}, j.state.runs || {}, this.store.runs || {});
+          try { localStorage.setItem(STORE, JSON.stringify(this.store)); } catch (e) { /* blocked */ }
+          this.auth.syncedAt = j.savedAt || new Date().toISOString();
+        }
+      } catch (e) { /* offline */ }
+      this.auth.syncing = false;
+    },
+    async syncToCloud() {
+      if (!this.auth.token) return;
+      this.auth.syncing = true;
+      try {
+        const r = await fetch(`${AI_URL}/sync/save?${REGION}`, {
+          method: "POST", headers: { "Content-Type": "application/json", "x-whatif-token": this.auth.token },
+          body: JSON.stringify({ custom: this.store.custom || {}, runs: this.store.runs || {} }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (j.ok) this.auth.syncedAt = j.savedAt || new Date().toISOString();
+      } catch (e) { /* offline */ }
+      this.auth.syncing = false;
+    },
+
+    // ---------- v11 Private-by-Default & Opt-in Public Community ----------
+    async loadPublic() {
+      try {
+        const r = await fetch(`${AI_URL}/public/list?${REGION}`, { cache: "no-store" });
+        const j = await r.json().catch(() => ({}));
+        if (j.ok && Array.isArray(j.items)) this.pubList = j.items;
+      } catch (e) { /* offline */ }
+    },
+    async openPublicCase(id) {
+      if (this.caseById(id)) return true;
+      try {
+        const r = await fetch(`${AI_URL}/public/get?id=${encodeURIComponent(id)}&${REGION}`, { cache: "no-store" });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok || !j.kase) return false;
+        this.cases = Object.assign({}, this.cases, { [id]: j.kase });
+        return true;
+      } catch (e) { return false; }
+    },
+    async togglePublic(cid) {
+      const k = this.caseById(cid);
+      if (!k || !k.custom) return;
+      const nextVis = k.visibility === "public" ? "private" : "public";
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (this.auth.token) headers["x-whatif-token"] = this.auth.token;
+        const r = await fetch(`${AI_URL}/public/publish?${REGION}`, {
+          method: "POST", headers,
+          body: JSON.stringify({ cid, visibility: nextVis, author: (this.auth.user && this.auth.user.display) || "Community", kase: k }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.ok) {
+          this.putCase(cid, (cur) => { cur.visibility = nextVis; });
+          this.loadPublic();
+          if (this.share.open && this.share.caseId === cid) this.refreshShare();
+        }
+      } catch (e) { /* ignore */ }
+    },
+    filteredSources() {
+      const items = this.src().items || [];
+      if (!this.zhFilter || this.zhFilter === "all") return items;
+      return items.filter((x) => (x.type || "experience") === this.zhFilter);
+    },
+
+    // ---------- v11 Watermarked Share Card PNG & Direct Share to Zhihu ----------
+    openShare(kOverride) {
+      const k = kOverride || this.kase;
+      const r = this.hasRun && this.run.caseId === k.id ? this.run : null;
+      const end = r && r.status === "ended" ? this.ending() : null;
+      const road = r ? this.pathOf(r) : null;
+      const shareUrl = (k.custom && k.visibility === "public")
+        ? `https://getunfoldia.com/whatif/#/public/${k.id}`
+        : (k.custom ? "https://getunfoldia.com/whatif/" : `https://getunfoldia.com/whatif/#/roads/${k.id}`);
+      const metrics = (k.indicators || []).slice(0, 5).map((ind) => ({
+        id: ind.id, label: ind.label || ind.id, value: r ? (r.vars[ind.id] ?? 50) : (ind.start ?? 50),
+      }));
+      this.share.caseId = k.id;
+      this.share.mode = end ? "result" : "ask";
+      this.share.copied = false;
+      this.share.opts = {
+        lang: k.custom ? k.lang : this.lang,
+        caseTitle: k.title,
+        question: k.question || k.title,
+        roadTitle: road ? road.title : "",
+        badge: end ? (end.classification || "SIMULATION OUTCOME") : "WHAT IF? DILEMMA",
+        endTitle: end ? end.title : k.title,
+        headline: end ? (end.headline || end.title) : k.title,
+        insight: end ? (end.deeperInsight || end.summary || "") : (k.blurb || k.question || ""),
+        gained: end ? (end.gained || []) : [],
+        sacrificed: end ? (end.sacrificed || []) : [],
+        metrics,
+        shareUrl,
+      };
+      this.share.open = true;
+      this.refreshShare();
+    },
+    refreshShare() {
+      if (!this.share.opts || !window.WhatIfShare) return;
+      const k = this.caseById(this.share.caseId);
+      if (k && k.custom) {
+        this.share.opts.shareUrl = k.visibility === "public"
+          ? `https://getunfoldia.com/whatif/#/public/${k.id}`
+          : "https://getunfoldia.com/whatif/";
+      }
+      const { dataUrl } = window.WhatIfShare.renderCard(this.share.opts);
+      this.share.dataUrl = dataUrl;
+      this.share.text = window.WhatIfShare.buildZhihuPost(this.share.opts, this.share.mode);
+    },
+    downloadSharePng() {
+      if (!this.share.opts || !window.WhatIfShare) return;
+      window.WhatIfShare.downloadPng(this.share.opts, `whatif-${this.share.caseId || "card"}.png`);
+    },
+    async copySharePng() {
+      if (!this.share.opts || !window.WhatIfShare) return;
+      const ok = await window.WhatIfShare.copyPng(this.share.opts);
+      this.share.copied = ok;
+      if (!ok) this.downloadSharePng();
+    },
+    async copyAndOpenZhihu() {
+      try { await navigator.clipboard.writeText(this.share.text || ""); } catch (e) { /* fallback */ }
+      this.share.copied = true;
+      const target = this.share.mode === "ask" ? "https://www.zhihu.com/question/ask" : "https://www.zhihu.com/write";
+      window.open(target, "_blank", "noopener,noreferrer");
     },
 
     // ---------- Setup (Snappy 1-Question-Per-Screen) ----------
@@ -420,8 +625,8 @@ function app() {
       if (cur && (cur.state === "loading" || cur.state === "ok" || !retry)) return;
       this.putSrc(key, { state: "loading", items: [] });
       try {
-        const d = await zhCall("sources", { cid: k.id, lang: k.custom ? k.lang : this.lang, question: k.question || k.title, queries: k.custom ? [] : (k.queries || []).slice(0, 4) });
-        const items = (d.items || []).filter((x) => /^https:\/\//.test(x.url)).slice(0, 8);
+        const d = await zhCall("sources", { cid: k.id, lang: k.custom ? k.lang : this.lang, question: k.question || k.title, queries: k.custom ? [] : (k.queries || []).slice(0, 6) });
+        const items = (d.items || []).filter((x) => /^https:\/\//.test(x.url)).slice(0, 15);
         this.putSrc(key, { state: items.length ? "ok" : "empty", items, at: d.at });
         if (k.custom && items.length) this.putCase(cid, (c) => { c.zh = { items, at: d.at }; });
       } catch (e) { this.putSrc(key, { state: e.limit ? "limit" : "err", items: [] }); }
