@@ -39,7 +39,8 @@ let _worldPlay = null;
 function app() {
   return {
     lang: "en", cases: {}, catalog: [], cat: "all", ready: false, loadErr: false, route: { name: "home", id: null, run: null }, menu: false,
-    store: { profiles: {}, runs: {}, custom: {}, lang: null, quests: {} },
+    catMenu: false, searchQ: "", myTab: "all",
+    store: { profiles: {}, runs: {}, custom: {}, lang: null, quests: {}, savedIds: [] },
     ai: { ok: false, zhihu: false, checked: false, v7: false }, srcs: {}, hots: {}, zd: { key: "", state: "idle", text: "" },
     setup: { step: 0, draft: {} }, stress: false, starting: null, roadErr: null, pend: {},
     beat: null, waitNext: false, hoverChoice: null, more: false, expPost: {},
@@ -132,6 +133,64 @@ function app() {
       if (!this.catalog.length) return CASE_IDS.map((id) => this.cases[id]).filter(Boolean);
       return this.cat === "all" ? this.catalog : this.catalog.filter((x) => x.cat === this.cat);
     },
+    catList() {
+      return ["career_power", "love_relationships", "marriage_family", "money_survival", "ethics_dilemmas", "identity_life", "unexpected_situations"];
+    },
+    catItems(slug) { return this.catalog.filter((x) => x.cat === slug); },
+    catCount(slug) { return this.catItems(slug).length; },
+    catalogItem(id) { return this.catalog.find((x) => x.id === id) || null; },
+    featuredItems() {
+      const f = this.catalog.filter((x) => x.featured);
+      const extra = this.catalog.find((x) => x.id === "aging_parents" && !x.featured);
+      return extra ? [...f, extra] : f;
+    },
+    popularItems() {
+      const featIds = new Set(this.featuredItems().map((x) => x.id));
+      return this.catalog.filter((x) => x.popular && !featIds.has(x.id));
+    },
+    recentItems() {
+      const exclude = new Set([
+        ...this.featuredItems().map((x) => x.id),
+        ...this.popularItems().slice(0, 4).map((x) => x.id),
+      ]);
+      const rec = this.catalog.filter((x) => x.recent && !exclude.has(x.id));
+      if (rec.length >= 6) return rec;
+      const filler = this.catalog.filter((x) => !exclude.has(x.id) && !rec.some((r) => r.id === x.id));
+      return [...rec, ...filler].slice(0, 6);
+    },
+    displayTitle(k) {
+      if (!k) return "";
+      const item = this.catalogItem(k.id);
+      return (item && item.title) || this.f(k.title, k.id);
+    },
+    searchResults() {
+      const q = (this.searchQ || "").trim().toLowerCase();
+      if (!q) return this.catalog;
+      return this.catalog.filter((x) => `${x.title} ${x.blurb} ${x.category} ${x.cat}`.toLowerCase().includes(q));
+    },
+    activeRuns() { return this.allRuns().filter((r) => r.status === "active"); },
+    doneRuns() { return this.allRuns().filter((r) => r.status === "ended"); },
+    activeRunFor(cid) { return this.activeRuns().find((r) => r.caseId === cid) || null; },
+    isSaved(cid) { return Array.isArray(this.store.savedIds) && this.store.savedIds.includes(cid); },
+    toggleSave(cid) {
+      if (!cid) return;
+      const list = Array.isArray(this.store.savedIds) ? this.store.savedIds.slice() : [];
+      const i = list.indexOf(cid);
+      if (i >= 0) list.splice(i, 1); else list.unshift(cid);
+      this.store.savedIds = list;
+      this.save();
+    },
+    savedCatalogItems() {
+      const ids = Array.isArray(this.store.savedIds) ? this.store.savedIds : [];
+      return ids.map((id) => this.catalogItem(id) || this.caseById(id)).filter(Boolean);
+    },
+    myCount() { return this.activeRuns().length + this.savedCatalogItems().length + this.customCases().length + this.doneRuns().length; },
+    scrollToHow() {
+      const el = document.getElementById("how-it-works");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    },
+    heroVisual() { return ART && ART.heroVisual ? ART.heroVisual() : this.heroViz(); },
+    stepVisual(n) { return ART && ART.stepVisual ? ART.stepVisual(n) : ""; },
     async health() {
       try {
         const r = await fetch(AI_URL + "/health?" + REGION, { cache: "no-store" });
@@ -192,11 +251,11 @@ function app() {
         const ok = await this.openPublicCase(id);
         if (ok) { this.go("#/roads/" + id); return; }
       }
-      if (id && !this.caseById(id) && ["setup", "voices", "roads", "play", "compare"].includes(name)) {
+      if (id && !this.caseById(id) && ["scenario", "setup", "voices", "roads", "play", "compare"].includes(name)) {
         await this.ensureCase(id);
       }
       this.route = { name, id, run: parts[2] || null };
-      this.menu = false; this.ask.open = false; this.beat = null; this.waitNext = false;
+      this.menu = false; this.catMenu = false; this.ask.open = false; this.beat = null; this.waitNext = false;
       this.hoverChoice = null; this.more = false; this.expPost = {};
       if (name === "setup" && this.hasCase) this.startSetup();
       if (name === "own" && !this.own.q.trim() && !this.own.busy) this.own.lang = this.lang;
@@ -260,7 +319,12 @@ function app() {
       else if (which === "event") { const ev = k.events[key]; spec = (ev && ev.anim) || (st.events || {})[key]; }
       else if (which === "ending") { const en = k.endings.find((x) => x.id === key); spec = (en && en.anim) || (st.endings || {})[key]; }
       spec = Array.isArray(spec) ? spec : [spec || "viaduct", {}];
-      return ART.scene(spec[0], null, Object.assign({}, spec[1] || {}, extra || {}), "");
+      const opts = Object.assign({}, spec[1] || {}, extra || {});
+      if (which === "cover" || which === "path") {
+        const catSlug = k.cat || (this.catalogItem(k.id) || {}).cat;
+        if (catSlug) opts.cat = catSlug;
+      }
+      return ART.scene(spec[0], null, opts, "");
     },
     stage() {
       const k = this.kase, r = this.run;
@@ -500,7 +564,7 @@ function app() {
       const road = r ? this.pathOf(r) : null;
       const shareUrl = (k.custom && k.visibility === "public")
         ? `https://getunfoldia.com/whatif/#/public/${k.id}`
-        : (k.custom ? "https://getunfoldia.com/whatif/" : `https://getunfoldia.com/whatif/#/roads/${k.id}`);
+        : (k.custom ? "https://getunfoldia.com/whatif/" : `https://getunfoldia.com/whatif/#/scenario/${k.id}`);
       const metrics = (k.indicators || []).slice(0, 5).map((ind) => ({
         id: ind.id, label: ind.label || ind.id, value: r ? (r.vars[ind.id] ?? 50) : (ind.start ?? 50),
       }));
@@ -578,7 +642,7 @@ function app() {
     },
     setupBack() {
       if (this.setup.step > 0) this.setup.step -= 1;
-      else this.go(this.kase.custom ? "#/own" : "#/");
+      else this.go(this.kase.custom ? "#/own" : "#/scenario/" + this.kase.id);
     },
     toggleMulti(f, v) {
       const a = Array.isArray(this.setup.draft[f.id]) ? this.setup.draft[f.id] : (this.setup.draft[f.id] = []);
@@ -606,8 +670,8 @@ function app() {
     voiceTypeColor(t) { return { opportunity: "#2563EB", challenge: "#D97706", risk: "#EF4444", contradiction: "#6366F1", experience: "#10B981", open_question: "#64748B" }[t] || "#64748B"; },
     zhihuFor(name) {
       if (!this.ai.zhihu) return;
-      if (name === "home") this.loadHot();
-      if (["setup", "voices", "roads", "play"].includes(name) && this.hasCase) this.loadSources(this.route.id);
+      if (name === "home" || name === "explore") this.loadHot();
+      if (["scenario", "setup", "voices", "roads", "play"].includes(name) && this.hasCase) this.loadSources(this.route.id);
     },
     srcKey(cid) {
       const k = this.caseById(cid);
@@ -901,7 +965,7 @@ function app() {
     sign(n) { return (n > 0 ? "+" : "") + n; },
     pathOf(run) { const k = this.caseById(run.caseId); return k ? k.paths.find((p) => p.id === run.pathId) : null; },
     delRun(id) { delete this.store.runs[id]; this.save(); },
-    resetAll() { if (!confirm(this.t("reset_q"))) return; this.store = { profiles: {}, runs: {}, custom: {}, lang: this.lang, quests: {} }; this.save(); this.go("#/"); },
+    resetAll() { if (!confirm(this.t("reset_q"))) return; this.store = { profiles: {}, runs: {}, custom: {}, lang: this.lang, quests: {}, savedIds: [] }; this.save(); this.go("#/"); },
 
     // ---------- Scenario Analyst Drawer ----------
     askOpen() { this.ask.open = true; this.$nextTick(() => { const i = document.getElementById("askq"); if (i) i.focus(); }); },

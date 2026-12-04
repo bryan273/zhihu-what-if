@@ -14,6 +14,7 @@
     day:   { top: 0x1D4ED8, mid: 0x93C5FD, bot: 0xEFF6FF, fog: 0xDBEAFE, hemiSky: 0xFFFFFF, hemiGnd: 0x94A3B8, sun: 0xFFFBEB, sunInt: 1.50, amb: 0.78, sunPos: [16, 26, -18] },
     dusk:  { top: 0x312E81, mid: 0xC084FC, bot: 0xFDBA74, fog: 0xE9D5FF, hemiSky: 0xFDE68A, hemiGnd: 0x475569, sun: 0xFB923C, sunInt: 1.40, amb: 0.66, sunPos: [-18, 12, -22] },
     night: { top: 0x0F172A, mid: 0x1E3A8A, bot: 0x334155, fog: 0x1E293B, hemiSky: 0x93C5FD, hemiGnd: 0x0F172A, sun: 0x93C5FD, sunInt: 1.00, amb: 0.58, sunPos: [-14, 18, -20] },
+    cinematic: { top: 0x080D18, mid: 0x13203B, bot: 0x261B2A, fog: 0x0E1628, hemiSky: 0x60A5FA, hemiGnd: 0x0B1220, sun: 0xF07167, sunInt: 1.35, amb: 0.62, sunPos: [16, 15, 10] },
     storm: { top: 0x334155, mid: 0x64748B, bot: 0xCBD5E1, fog: 0x94A3B8, hemiSky: 0xE2E8F0, hemiGnd: 0x334155, sun: 0xCBD5E1, sunInt: 0.95, amb: 0.62, sunPos: [10, 20, -16] },
   };
 
@@ -402,8 +403,8 @@
   function mountHero(el) {
     if (!el || !available()) return null;
     const scene = new THREE.Scene();
-    const m = MOOD_PRESETS.dawn;
-    scene.fog = new THREE.FogExp2(m.fog, 0.015);
+    const m = MOOD_PRESETS.cinematic;
+    scene.fog = new THREE.FogExp2(m.fog, 0.017);
 
     const w = el.clientWidth || 1200, h = el.clientHeight || 480;
     const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 200);
@@ -457,11 +458,11 @@
       if (center.userData.crystal) center.userData.crystal.rotation.y = t * 0.8;
       protagonist.rotation.y += (targetYaw - protagonist.rotation.y) * 0.08;
       pts.rotation.y = t * 0.03;
-      const cx = 1.4 + mx * 1.9 + Math.sin(t * 0.25) * 0.45;
-      const cy = 6.0 - my * 0.75;
+      const cx = -0.8 + mx * 1.6 + Math.sin(t * 0.25) * 0.4;
+      const cy = 6.2 - my * 0.7;
       camera.position.x += (cx - camera.position.x) * 0.05;
       camera.position.y += (cy - camera.position.y) * 0.05;
-      camera.lookAt(3.6, 1.1, -3.8);
+      camera.lookAt(1.2, 1.0, -3.8);
       renderer.render(scene, camera);
     };
     tick();

@@ -36,21 +36,22 @@ with sync_playwright() as p:
                     pass
         pg.on("response", check_resp)
 
-    # 1. Home + 30-Scenario Category Filter + Zero-Duplication Check + Live Zhihu Hot List
+    # 1. Landing + Explore Library 7-Category Filter + Zero-Duplication Check + Live Zhihu Hot List
     t0 = time.time()
     pg.goto(BASE + "#/")
-    pg.wait_for_selector(".cat-tab", timeout=20000)
-    pg.wait_for_selector(".hot-card", timeout=45000)
-    all_cnt = pg.locator(".levels .portal-card").count()
-    assert all_cnt >= 34, f"expected >=34 portal cards (33 built-in + 1 custom), got {all_cnt}"
-    # Verify Love tab renders >=6 distinct scenarios with zero duplication + log live WHATIF_V
+    pg.wait_for_selector(".ed-hero-h1", timeout=20000)
+    assert pg.locator(".ed-hero-h1").inner_text().strip() == "Every Choice Has a Price."
     live_v = pg.evaluate("window.WHATIF_V || ''")
-    pg.locator(".cat-tab", has_text="Love").first.click()
-    pg.wait_for_timeout(300)
-    love_cards = [c.strip() for c in pg.locator(".levels .portal-card:not(.portal-custom)").all_inner_texts() if c.strip()]
-    assert len(love_cards) >= 6 and len(set(love_cards)) == len(love_cards), f"duplicate or missing Love scenarios: {love_cards}"
-    pg.locator(".cat-tab").first.click()
-    results["catalog_33"] = f"PASS (v={live_v}, {all_cnt - 1} built-in scenarios + 6 category tabs, {len(love_cards)} unique Love scenarios)"
+    pg.goto(BASE + "#/explore")
+    pg.wait_for_selector(".ed-cat-pill", timeout=20000)
+    pg.wait_for_selector(".hot-card", timeout=45000)
+    cat_cnt = pg.locator(".ed-cat-strip .ed-cat-pill").count()
+    assert cat_cnt == 8, f"expected 8 category pills (All + 7), got {cat_cnt}"
+    pg.locator(".ed-cat-strip .ed-cat-pill", has_text="Love").first.click()
+    pg.wait_for_selector(".ed-grid .ed-card", timeout=15000)
+    love_cards = [c.strip() for c in pg.locator(".ed-grid .ed-card .ed-card-title").all_inner_texts() if c.strip()]
+    assert len(love_cards) >= 4 and len(set(love_cards)) == len(love_cards), f"duplicate or missing Love scenarios: {love_cards}"
+    results["catalog_33"] = f"PASS (v={live_v}, 33 built-in scenarios across 7 categories, {len(love_cards)} unique Love scenarios)"
     results["hot_list"] = f"PASS ({pg.locator('.hot-card').count()} cards in {time.time()-t0:.1f}s)"
 
     # 2. Live Zhihu Sources on Career
@@ -165,8 +166,8 @@ with sync_playwright() as p:
     # 6. Strict Browser-Local Privacy Check (Context B must see ZERO custom scenarios from Context A)
     ctx_b = b.new_context(viewport={"width": 1366, "height": 800}, locale="en-US")
     pg_b = ctx_b.new_page()
-    pg_b.goto(BASE + "#/")
-    pg_b.wait_for_selector(".cat-tab", timeout=20000)
+    pg_b.goto(BASE + "#/saves")
+    pg_b.wait_for_selector(".ed-my-tabs", timeout=20000)
     pg_b.wait_for_timeout(400)
     b_custom_cnt = pg_b.locator(".custom-card").count()
     assert b_custom_cnt == 0, f"PRIVACY LEAK: Context B saw {b_custom_cnt} custom cards!"

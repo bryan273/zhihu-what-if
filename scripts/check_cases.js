@@ -23,15 +23,20 @@ if (fs.existsSync(catPath)) {
   if (!Array.isArray(cat) || cat.length < 30) {
     fail(`catalog.json(${lang}): expected >= 30 scenarios, got ${Array.isArray(cat) ? cat.length : "non-array"}`);
   } else {
+    const EXPECTED_CATS = ["career_power", "love_relationships", "marriage_family", "money_survival", "ethics_dilemmas", "identity_life", "unexpected_situations"];
     const byCat = {};
     for (const item of cat) {
-      byCat[item.category] = (byCat[item.category] || 0) + 1;
+      byCat[item.cat] = (byCat[item.cat] || 0) + 1;
+      if (String(item.title || "").includes("\u2014") || String(item.blurb || "").includes("\u2014")) {
+        fail(`catalog.json(${lang}): ${item.id} contains forbidden em dash`);
+      }
       if (!fs.existsSync(path.join(dir, `${item.id}.json`))) {
         fail(`catalog.json(${lang}): missing file ${item.id}.json`);
       }
     }
-    for (const [c, cnt] of Object.entries(byCat)) {
-      if (cnt < 5) fail(`catalog.json(${lang}): category '${c}' has only ${cnt} scenarios (expected >= 5)`);
+    for (const c of EXPECTED_CATS) {
+      const cnt = byCat[c] || 0;
+      if (cnt < 4) fail(`catalog.json(${lang}): category '${c}' has only ${cnt} scenarios (expected >= 4)`);
     }
   }
 }

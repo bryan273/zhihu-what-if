@@ -14,6 +14,14 @@
     overcast: { sky1: "#D5DFEC", sky2: "#EEF2F7", desk: "#DFE6EF", deskLine: "#C3CEDD", sun: "#94A3B8", accent: "#475569", warm: "#DC2626", ink: "#1E293B" },
     love:     { sky1: "#FFE4E6", sky2: "#FFF7ED", desk: "#F9ECEC", deskLine: "#EBD3D6", sun: "#F43F5E", accent: "#E11D48", warm: "#F59E0B", ink: "#1E293B" },
     storm:    { sky1: "#CBD5E1", sky2: "#E2E8F0", desk: "#D6DEE9", deskLine: "#B8C4D4", sun: "#64748B", accent: "#334155", warm: "#DC2626", ink: "#1E293B" },
+    // v12 Category-Directed Editorial Cinematic Palettes
+    career_power:          { dark: true, sky1: "#0B1220", sky2: "#1B2E4B", desk: "#111A2B", deskLine: "#243757", sun: "#3B82F6", accent: "#3B82F6", warm: "#F59E0B", ink: "#F8FAFC" },
+    love_relationships:    { dark: true, sky1: "#181326", sky2: "#3E2233", desk: "#1E1729", deskLine: "#472C3D", sun: "#E05A47", accent: "#E05A47", warm: "#F59E0B", ink: "#F8FAFC" },
+    marriage_family:       { dark: true, sky1: "#141A29", sky2: "#332B29", desk: "#1B202E", deskLine: "#3D383A", sun: "#E8A85A", accent: "#E05A47", warm: "#E8A85A", ink: "#F8FAFC" },
+    money_survival:        { dark: true, sky1: "#0B141D", sky2: "#16303B", desk: "#101B25", deskLine: "#213E4A", sun: "#10B981", accent: "#10B981", warm: "#F59E0B", ink: "#F8FAFC" },
+    ethics_dilemmas:       { dark: true, sky1: "#10131C", sky2: "#262D40", desk: "#161A26", deskLine: "#343D54", sun: "#E05A47", accent: "#E05A47", warm: "#60A5FA", ink: "#F8FAFC" },
+    identity_life:         { dark: true, sky1: "#111830", sky2: "#293B6B", desk: "#171F3A", deskLine: "#35497A", sun: "#FDBA74", accent: "#60A5FA", warm: "#FDBA74", ink: "#F8FAFC" },
+    unexpected_situations: { dark: true, sky1: "#0C1522", sky2: "#21354C", desk: "#121D2D", deskLine: "#2C4561", sun: "#38BDF8", accent: "#38BDF8", warm: "#E05A47", ink: "#F8FAFC" },
   };
 
   const ALIAS = {
@@ -62,51 +70,57 @@
 
   function envBackdrop(envName, p) {
     const sg = gid("sky"), glow = gid("gl");
-    const sunEl = `<circle cx="670" cy="82" r="34" fill="${p.sun}" opacity=".55"/>`;
+    const isDark = !!p.dark;
+    const archFill = isDark ? "rgba(255,255,255,.06)" : "#FFFFFF";
+    const archOp = isDark ? "1" : ".58";
+    const colFill = isDark ? "rgba(255,255,255,.09)" : "#D6E2F3";
+    const sunEl = `<circle cx="670" cy="88" r="${isDark ? 68 : 34}" fill="${p.sun}" opacity="${isDark ? ".24" : ".55"}"/>${isDark ? `<circle cx="670" cy="88" r="22" fill="${p.sun}" opacity=".55"/>` : ""}`;
     let bg = "";
     if (envName === "terminal" || envName === "viaduct" || envName === "horizon" || envName === "harbor") {
       bg = `
-        <path d="M0,305 Q200,270 400,295 T800,280 L800,340 L0,340 Z" fill="#D4E1F5" opacity=".75"/>
-        <path d="M120,340 Q320,278 680,190" fill="none" stroke="${p.accent}" stroke-width="2.5" stroke-dasharray="6 7" opacity=".45"/>
-        <rect x="70" y="215" width="46" height="125" rx="4" fill="#CBD9EE" opacity=".65"/>
-        <rect x="690" y="195" width="54" height="145" rx="4" fill="#CBD9EE" opacity=".65"/>`;
+        <path d="M0,305 Q200,270 400,295 T800,280 L800,340 L0,340 Z" fill="${colFill}" opacity=".75"/>
+        <path d="M120,340 Q320,278 680,190" fill="none" stroke="${p.accent}" stroke-width="2.5" stroke-dasharray="6 7" opacity=".55"/>
+        <rect x="70" y="215" width="46" height="125" rx="4" fill="${colFill}" opacity=".7"/>
+        <rect x="690" y="195" width="54" height="145" rx="4" fill="${colFill}" opacity=".7"/>`;
     } else if (envName === "campus" || envName === "consulate" || envName === "archive" || envName === "senate") {
       bg = `
-        <rect x="115" y="110" width="570" height="230" rx="8" fill="#FFFFFF" fill-opacity=".55" stroke="${p.deskLine}"/>
-        ${[160, 260, 540, 640].map((x) => `<rect x="${x}" y="120" width="24" height="220" rx="3" fill="#DCE6F5" opacity=".78"/>`).join("")}
-        <polygon points="100,112 400,52 700,112" fill="#D1DFF2" opacity=".72"/>`;
+        <rect x="115" y="110" width="570" height="230" rx="8" fill="${archFill}" fill-opacity="${archOp}" stroke="${p.deskLine}"/>
+        ${[160, 260, 540, 640].map((x) => `<rect x="${x}" y="120" width="24" height="220" rx="3" fill="${colFill}" opacity=".78"/>`).join("")}
+        <polygon points="100,112 400,52 700,112" fill="${colFill}" opacity=".68"/>`;
     } else if (envName === "hearth" || envName === "cafe") {
       bg = `
-        <rect x="110" y="74" width="580" height="256" rx="22" fill="#FFFFFF" fill-opacity=".58" stroke="${p.deskLine}" stroke-width="2"/>
-        <path d="M150,110 Q400,62 650,110" fill="none" stroke="${p.warm}" stroke-width="3" opacity=".38"/>
-        <circle cx="220" cy="148" r="24" fill="${p.warm}" opacity=".16"/>
-        <circle cx="580" cy="148" r="24" fill="${p.accent}" opacity=".14"/>`;
+        <rect x="110" y="74" width="580" height="256" rx="22" fill="${archFill}" fill-opacity="${archOp}" stroke="${p.deskLine}" stroke-width="2"/>
+        <path d="M150,110 Q400,62 650,110" fill="none" stroke="${p.warm}" stroke-width="3" opacity=".42"/>
+        <circle cx="220" cy="148" r="28" fill="${p.warm}" opacity=".2"/>
+        <circle cx="580" cy="148" r="28" fill="${p.accent}" opacity=".18"/>`;
     } else if (envName === "penthouse") {
       bg = `
-        <rect x="70" y="54" width="660" height="260" rx="16" fill="#FFFFFF" fill-opacity=".52" stroke="${p.deskLine}" stroke-width="2"/>
-        ${[110, 175, 240, 520, 585, 650].map((x, i) => `<rect x="${x}" y="${150 - (i % 3) * 26}" width="40" height="${164 + (i % 3) * 26}" rx="4" fill="#C7D2FE" opacity=".62"/>`).join("")}
-        <line x1="70" y1="242" x2="730" y2="242" stroke="${p.accent}" stroke-width="2" opacity=".25"/>`;
+        <rect x="70" y="54" width="660" height="260" rx="16" fill="${archFill}" fill-opacity="${archOp}" stroke="${p.deskLine}" stroke-width="2"/>
+        ${[110, 175, 240, 520, 585, 650].map((x, i) => `<rect x="${x}" y="${150 - (i % 3) * 26}" width="40" height="${164 + (i % 3) * 26}" rx="4" fill="${colFill}" opacity=".72"/>`).join("")}
+        <line x1="70" y1="242" x2="730" y2="242" stroke="${p.accent}" stroke-width="2" opacity=".32"/>`;
     } else {
       bg = `
-        <rect x="88" y="62" width="624" height="238" rx="14" fill="#FFFFFF" fill-opacity=".65" stroke="${p.deskLine}" stroke-width="2"/>
-        ${[130, 195, 255, 515, 575, 635].map((x, i) => `<rect x="${x}" y="${190 - (i % 3) * 28}" width="44" height="${110 + (i % 3) * 28}" rx="4" fill="#D6E2F3" opacity=".78"/>`).join("")}
+        <rect x="88" y="62" width="624" height="238" rx="14" fill="${archFill}" fill-opacity="${archOp}" stroke="${p.deskLine}" stroke-width="2"/>
+        ${[130, 195, 255, 515, 575, 635].map((x, i) => `<rect x="${x}" y="${190 - (i % 3) * 28}" width="44" height="${110 + (i % 3) * 28}" rx="4" fill="${colFill}" opacity=".75"/>`).join("")}
         <line x1="88" y1="210" x2="712" y2="210" stroke="${p.deskLine}" stroke-width="1.5" opacity=".6"/>`;
     }
+    const gridLines = isDark ? `<line x1="0" y1="90" x2="800" y2="90" stroke="rgba(255,255,255,.04)" stroke-width="1"/><line x1="400" y1="0" x2="400" y2="330" stroke="rgba(255,255,255,.04)" stroke-width="1"/>` : "";
     return `
       <defs>
         <linearGradient id="${sg}" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="${p.sky1}"/><stop offset="100%" stop-color="${p.sky2}"/>
         </linearGradient>
-        <radialGradient id="${glow}" cx="50%" cy="48%" r="44%">
-          <stop offset="0%" stop-color="${p.accent}" stop-opacity=".18"/><stop offset="100%" stop-color="${p.accent}" stop-opacity="0"/>
+        <radialGradient id="${glow}" cx="50%" cy="48%" r="48%">
+          <stop offset="0%" stop-color="${p.accent}" stop-opacity="${isDark ? ".28" : ".18"}"/><stop offset="100%" stop-color="${p.accent}" stop-opacity="0"/>
         </radialGradient>
       </defs>
       <rect width="800" height="460" fill="url(#${sg})"/>
+      ${gridLines}
       ${sunEl}
       ${bg}
       <rect y="330" width="800" height="130" fill="${p.desk}"/>
       <line x1="0" y1="330" x2="800" y2="330" stroke="${p.deskLine}" stroke-width="2"/>
-      <circle cx="400" cy="220" r="210" fill="url(#${glow})"/>`;
+      <circle cx="400" cy="220" r="220" fill="url(#${glow})"/>`;
   }
 
   function centerpiece(obj, p, react) {
@@ -204,7 +218,7 @@
     const mapped = ALIAS[name] || ALIAS.viaduct;
     const envName = mapped[0];
     const objName = opts.obj || mapped[1];
-    const time = opts.time || (name === "storm" ? "overcast" : name === "night" ? "night" : "day");
+    const time = (opts.cat && MOODS[opts.cat]) ? opts.cat : (opts.time || (name === "storm" ? "overcast" : name === "night" ? "night" : "day"));
     const p = MOODS[time] || MOODS.day;
     const body = envBackdrop(envName, p) + centerpiece(objName, p, opts.react || "");
     return `<svg class="scene-svg" viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(caption || envName)}">${body}</svg>`;
@@ -296,5 +310,65 @@
     </svg>`;
   }
 
-  window.WhatIfArt = { NAMES, COLOR, scene, choiceThumb, icon, kindOf, wiIcon };
+  function heroVisual() {
+    const g1 = gid("hv1"), g2 = gid("hv2");
+    return `<svg class="hero-branch-svg" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="${g1}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0B1220"/><stop offset="55%" stop-color="#131F36"/><stop offset="100%" stop-color="#1D1B2A"/>
+        </linearGradient>
+        <radialGradient id="${g2}" cx="72%" cy="46%" r="44%">
+          <stop offset="0%" stop-color="#3B82F6" stop-opacity=".28"/><stop offset="55%" stop-color="#E05A47" stop-opacity=".12"/><stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1200" height="620" fill="url(#${g1})"/>
+      <rect width="1200" height="620" fill="url(#${g2})"/>
+      <g stroke="rgba(255,255,255,.06)" stroke-width="1">
+        <line x1="0" y1="155" x2="1200" y2="155"/><line x1="0" y1="310" x2="1200" y2="310"/><line x1="0" y1="465" x2="1200" y2="465"/>
+        <line x1="620" y1="0" x2="620" y2="620"/><line x1="860" y1="0" x2="860" y2="620"/><line x1="1080" y1="0" x2="1080" y2="620"/>
+      </g>
+      <path d="M560,340 C690,340 760,170 1120,120" fill="none" stroke="#3B82F6" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
+      <path d="M560,340 C720,340 830,315 1140,305" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-dasharray="7 8" stroke-linecap="round" opacity=".7"/>
+      <path d="M560,340 C695,340 770,485 1110,515" fill="none" stroke="#E05A47" stroke-width="3.2" stroke-linecap="round" opacity=".88"/>
+      <circle cx="560" cy="340" r="16" fill="#0B1220" stroke="#F8FAFC" stroke-width="3"/>
+      <circle cx="560" cy="340" r="6" fill="#3B82F6"/>
+      <circle cx="810" cy="212" r="7" fill="#3B82F6"/>
+      <circle cx="965" cy="148" r="9" fill="#0B1220" stroke="#60A5FA" stroke-width="2.5"/>
+      <circle cx="835" cy="442" r="7" fill="#E05A47"/>
+      <circle cx="980" cy="492" r="9" fill="#0B1220" stroke="#F07167" stroke-width="2.5"/>
+    </svg>`;
+  }
+
+  function stepVisual(step) {
+    if (step === 1) {
+      return `<svg class="step-svg" viewBox="0 0 280 140" aria-hidden="true">
+        <rect width="280" height="140" rx="12" fill="#0F172A"/>
+        <rect x="34" y="24" width="60" height="92" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+        <rect x="110" y="18" width="60" height="104" rx="6" fill="#1D4ED8" fill-opacity=".26" stroke="#3B82F6" stroke-width="2"/>
+        <rect x="186" y="24" width="60" height="92" rx="6" fill="#1E293B" stroke="#E05A47" stroke-opacity=".55" stroke-width="1.5"/>
+        <circle cx="140" cy="70" r="12" fill="#3B82F6"/>
+        <path d="M135 70h10M141 66l4 4-4 4" stroke="#FFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+    }
+    if (step === 2) {
+      return `<svg class="step-svg" viewBox="0 0 280 140" aria-hidden="true">
+        <rect width="280" height="140" rx="12" fill="#0F172A"/>
+        <path d="M36 72 H112" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M112 72 Q158 72 228 34" fill="none" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+        <path d="M112 72 Q158 72 228 108" fill="none" stroke="#E05A47" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="112" cy="72" r="9" fill="#F8FAFC"/>
+        <circle cx="228" cy="34" r="7" fill="#3B82F6"/>
+        <circle cx="228" cy="108" r="7" fill="#E05A47"/>
+      </svg>`;
+    }
+    return `<svg class="step-svg" viewBox="0 0 280 140" aria-hidden="true">
+      <rect width="280" height="140" rx="12" fill="#0F172A"/>
+      <rect x="44" y="34" width="84" height="72" rx="8" fill="#10B981" fill-opacity=".16" stroke="#10B981" stroke-width="1.8"/>
+      <rect x="152" y="34" width="84" height="72" rx="8" fill="#E05A47" fill-opacity=".16" stroke="#E05A47" stroke-width="1.8"/>
+      <path d="M68 70l12 12 24-24" fill="none" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M178 58l32 24M210 58l-32 24" fill="none" stroke="#F07167" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  window.WhatIfArt = { NAMES, COLOR, scene, choiceThumb, icon, kindOf, wiIcon, heroVisual, stepVisual };
 })();

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#F7F8FA">
-<title>WHAT IF? 3D Life-Decision Simulator</title>
-<meta name="description" content="Step into a 3D life-decision world: weigh real Zhihu experiences, walk diverging paths, and uncover clear personal trade-offs.">
-<meta property="og:title" content="WHAT IF? 3D Life-Decision Simulator">
-<meta property="og:description" content="Rehearse diverging life futures in an interactive 3D world grounded in real Zhihu experiences.">
+<meta name="theme-color" content="#0B1220">
+<title>WHAT IF | Every Choice Has a Price.</title>
+<meta name="description" content="Experience the possibilities. Understand the trade-offs. Discover what you're willing to lose.">
+<meta property="og:title" content="WHAT IF | Every Choice Has a Price.">
+<meta property="og:description" content="Interactive scenario exploration platform. Experience the possibilities before you commit.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563EB'/><path d='M8 21 Q15 15 24 9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/><path d='M8 21 Q16 20 24 19' fill='none' stroke='%2393C5FD' stroke-width='2.2' stroke-linecap='round'/><circle cx='8' cy='21' r='2.5' fill='white'/></svg>">
 <script>if(/\/index\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
@@ -32,16 +32,34 @@
 
 <header class="top">
   <div class="bar">
-    <a class="logo" href="#/" aria-label="WHAT IF? home">
+    <a class="logo" href="#/" aria-label="WHAT IF home">
       <span class="logo-mark" x-html="wiIcon()"></span>
-      <span>WHAT IF?</span>
+      <span>WHAT IF</span>
     </a>
     <template x-if="route.name==='play' && hasRun">
-      <p class="top-title"><span x-text="f(kase.title)"></span></p>
+      <p class="top-title"><span x-text="displayTitle(kase)"></span></p>
     </template>
     <nav class="nav" :class="{open: menu}">
-      <a href="#/saves" x-text="t('saves')"></a>
-      <a href="#/about" x-text="t('about')"></a>
+      <a href="#/explore" :class="{on: route.name==='explore'}" x-text="t('nav_explore')"></a>
+      <div class="nav-dd" @click.outside="catMenu=false">
+        <button type="button" class="nav-dd-btn" @click="catMenu=!catMenu" :aria-expanded="catMenu">
+          <span x-text="t('nav_categories')"></span>
+          <span style="font-size:10px;opacity:.7">▾</span>
+        </button>
+        <div class="nav-dd-menu" x-show="catMenu" x-cloak>
+          <template x-for="slug in catList()" :key="slug">
+            <a :href="'#/category/'+slug" @click="catMenu=false">
+              <span x-text="t('cat_'+slug)"></span>
+              <small x-text="catCount(slug)"></small>
+            </a>
+          </template>
+        </div>
+      </div>
+      <a href="#/own" :class="{on: route.name==='own'}" x-text="t('nav_create')"></a>
+      <a href="#/saves" :class="{on: route.name==='saves'}">
+        <span x-text="t('nav_my')"></span>
+        <span class="nav-badge" x-show="myCount() > 0" x-text="myCount()"></span>
+      </a>
       <template x-if="!auth.user">
         <button type="button" class="auth-chip" @click="auth.open=true; auth.err=''" x-text="t('auth_signin')"></button>
       </template>
@@ -59,6 +77,7 @@
     </nav>
     <button class="burger" @click="menu=!menu" :aria-expanded="menu" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
+  <div class="nav-scrim" x-show="menu" @click="menu=false" x-cloak></div>
 </header>
 
 <main id="main" tabindex="-1">
@@ -68,157 +87,489 @@
 <template x-if="ready">
 <div>
 
-<!-- ================= HOME: 3D CROSSROADS GAME LOBBY ================= -->
+<!-- ================= SURFACE 1: SEPARATE CINEMATIC LANDING PAGE (#/) ================= -->
 <template x-if="route.name==='home'">
 <div>
-  <section class="hero hero-3d">
-    <div id="hero3d" class="hero-3d-canvas" x-show="has3d"></div>
-    <div class="hero-bg" x-show="!has3d" x-html="heroViz()"></div>
-    <div class="hero-scrim"></div>
-    <div class="hero-inner">
-      <div class="hero-copy glass-hero">
-        <p class="kicker" x-text="t('hero_kicker')"></p>
-        <h1 x-text="t('hero_h')"></h1>
-        <p class="lead" x-text="t('hero_p')"></p>
-        <div class="row">
-          <a class="btn primary big" href="#stories" @click.prevent="document.getElementById('stories').scrollIntoView({behavior:'smooth'})" x-text="t('hero_cta')"></a>
-          <a class="btn big" href="#/own" x-text="t('own_h')"></a>
+  <section class="ed-hero">
+    <div id="hero3d" class="ed-hero-bg" x-show="has3d"></div>
+    <div class="ed-hero-bg" x-show="!has3d" x-html="heroVisual()"></div>
+    <div class="ed-hero-scrim"></div>
+    <div class="ed-hero-inner">
+      <div class="ed-hero-copy">
+        <p class="ed-brand-eyebrow" x-text="t('hero_kicker')"></p>
+        <h1 class="ed-hero-h1" x-text="t('hero_h')"></h1>
+        <p class="ed-hero-sub" x-text="t('hero_p')"></p>
+        <div class="ed-hero-ctas">
+          <a class="btn ed-primary" href="#/explore" x-text="t('hero_cta')"></a>
+          <a class="btn ed-outline-light" href="#how-it-works" @click.prevent="scrollToHow()" x-text="t('hero_how')"></a>
         </div>
       </div>
     </div>
   </section>
 
-  <template x-if="latestActive()">
-    <section class="wrap">
-      <a class="resume" :href="'#/play/'+latestActive().caseId+'/'+latestActive().id">
-        <span class="resume-art" x-html="sceneFor(caseById(latestActive().caseId),'event',latestActive().eventId)"></span>
-        <span class="grow">
-          <span class="kicker" x-text="t('continue_h')"></span>
-          <strong x-text="f(caseById(latestActive().caseId).title, latestActive().caseId)"></strong>
-          <span class="muted small" x-text="pathOf(latestActive()) ? pathOf(latestActive()).title : ''"></span>
-        </span>
-        <span class="btn primary" x-text="t('continue_btn')"></span>
-      </a>
-    </section>
-  </template>
-
-  <section class="wrap pad" id="stories">
-    <div class="head-row" style="align-items:center">
-      <h2 style="margin:0" x-text="t('stories_h')+' ('+(catalog.length||3)+')'"></h2>
-      <div class="cat-tabs" role="tablist">
-        <template x-for="c in ['all','career','love','study','money','startup','life']" :key="c">
-          <button type="button" class="cat-tab" :class="{on: cat===c}" @click="cat=c" x-text="t('cat_'+c)"></button>
-        </template>
+  <!-- Visual 3-Step Strip: EXPLORE -> DECIDE -> DISCOVER -->
+  <section class="ed-sec" id="how-it-works">
+    <div class="wrap">
+      <div class="ed-sec-head">
+        <div>
+          <h2 x-text="t('how_h')"></h2>
+          <p class="ed-sec-sub" x-text="t('how_sub')"></p>
+        </div>
+      </div>
+      <div class="ed-how-grid">
+        <article class="ed-how-card">
+          <div class="ed-how-art" x-html="stepVisual(1)"></div>
+          <span class="ed-how-num">01</span>
+          <h3 x-text="t('how1')"></h3>
+          <p x-text="t('how1p')"></p>
+        </article>
+        <article class="ed-how-card">
+          <div class="ed-how-art" x-html="stepVisual(2)"></div>
+          <span class="ed-how-num">02</span>
+          <h3 x-text="t('how2')"></h3>
+          <p x-text="t('how2p')"></p>
+        </article>
+        <article class="ed-how-card">
+          <div class="ed-how-art" x-html="stepVisual(3)"></div>
+          <span class="ed-how-num">03</span>
+          <h3 x-text="t('how3')"></h3>
+          <p x-text="t('how3p')"></p>
+        </article>
       </div>
     </div>
-    <div class="levels">
-      <a class="level own portal-card" href="#/own">
-        <span class="own-art" x-html="wiIcon()"></span>
-        <span class="level-body">
-          <span class="level-meta"><span class="ai-pill" x-text="t('own_badge')"></span></span>
-          <strong class="level-title" x-text="t('own_h')"></strong>
-          <span class="level-blurb" x-text="t('own_p')"></span>
-          <span class="level-go" x-text="t('play')"></span>
-        </span>
-      </a>
-      <template x-for="(item, idx) in filteredCatalog()" :key="item.id">
-        <button class="level portal-card" :class="{'is-featured': item.featured}" @click="beginCase(item.id)" @mouseenter="heroLook(idx)">
-          <span class="level-art" x-html="sceneFor(item,'cover')"></span>
-          <span class="level-body">
-            <span class="level-meta">
-              <span x-show="item.featured" class="feat-badge" x-text="'🔥 '+t('feat_badge')"></span>
-              <span x-show="!item.featured" x-text="item.category"></span>
-              <span class="mono" x-text="(item.nodes||15) + ' ' + t('nodes_unit') + ' · ' + item.minutes + ' ' + t('min')"></span>
-            </span>
-            <strong class="level-title" x-text="item.title"></strong>
-            <span class="level-blurb" x-text="item.blurb"></span>
-            <span class="level-go" x-text="t('play_story')"></span>
-          </span>
-        </button>
+  </section>
+
+  <!-- Asymmetric Featured Scenarios Showcase -->
+  <section class="ed-sec" style="padding-top:12px">
+    <div class="wrap">
+      <div class="ed-sec-head">
+        <div>
+          <h2 x-text="t('feat_h')"></h2>
+          <p class="ed-sec-sub" x-text="t('feat_sub')"></p>
+        </div>
+        <a class="ed-shelf-link" href="#/explore" x-text="t('hero_cta') + ' →'"></a>
+      </div>
+      <template x-if="featuredItems().length">
+        <div class="ed-feat-grid">
+          <a class="ed-feat-lead" :href="'#/scenario/'+featuredItems()[0].id" @mouseenter="heroLook(0)">
+            <div class="ed-feat-lead-art" x-html="sceneFor(featuredItems()[0],'cover')"></div>
+            <div class="ed-feat-lead-body">
+              <div class="ed-detail-meta" style="margin:0">
+                <span class="ed-detail-pill cat" x-text="featuredItems()[0].category"></span>
+                <span class="ed-detail-pill" x-text="featuredItems()[0].minutes + ' ' + t('min')"></span>
+              </div>
+              <h3 x-text="featuredItems()[0].title"></h3>
+              <p x-text="featuredItems()[0].blurb"></p>
+            </div>
+          </a>
+          <div class="ed-feat-stack">
+            <template x-for="(item, idx) in featuredItems().slice(1, 4)" :key="item.id">
+              <a class="ed-feat-mini" :href="'#/scenario/'+item.id" @mouseenter="heroLook(idx+1)">
+                <div class="ed-feat-mini-art" x-html="sceneFor(item,'cover')"></div>
+                <div class="ed-feat-mini-body">
+                  <span class="kicker" style="margin:0;font-size:10.5px" x-text="item.category + ' · ' + item.minutes + ' ' + t('min')"></span>
+                  <h3 x-text="item.title"></h3>
+                  <p x-text="item.blurb"></p>
+                </div>
+              </a>
+            </template>
+          </div>
+        </div>
       </template>
     </div>
-
-    <!-- Persistent User Custom Scenarios Library (100% Browser-Local Privacy) -->
-    <template x-if="customCases().length">
-      <div class="custom-lib">
-        <div class="head-row" style="margin:24px 0 10px;align-items:center">
-          <h3 class="h3" style="margin:0" x-text="t('my_custom_h')"></h3>
-          <span class="privacy-pill" x-text="'🔒 ' + t('local_only_badge')"></span>
-        </div>
-        <div class="custom-grid">
-          <template x-for="ck in customCases()" :key="ck.id">
-            <article class="card custom-card">
-              <div class="row between" style="margin-top:0">
-                <div class="row" style="margin:0;gap:6px">
-                  <span class="lang-pill" x-text="langBadge(ck.lang)"></span>
-                  <button type="button" class="vis-pill" :class="{pub: ck.visibility==='public'}" @click="togglePublic(ck.id)" x-text="ck.visibility==='public' ? ('🌐 ' + t('vis_public')) : ('🔒 ' + t('vis_private'))"></button>
-                </div>
-                <button type="button" class="btn ghost xs" @click="delCustom(ck.id)" x-text="t('del')"></button>
-              </div>
-              <strong class="level-title" x-text="ck.title"></strong>
-              <p class="muted small" style="margin:2px 0 8px" x-text="ck.contextNote || ck.question"></p>
-              <div class="row" style="margin-top:auto">
-                <button type="button" class="btn primary sm" @click="beginCase(ck.id)" x-text="t('play')"></button>
-                <a class="btn ghost sm" :href="'#/voices/'+ck.id" x-text="t('voices_link')"></a>
-                <button type="button" class="btn ghost sm" @click="openShare(ck)" x-text="t('share_zhihu')"></button>
-              </div>
-            </article>
-          </template>
-        </div>
-      </div>
-    </template>
-
-    <!-- Opt-in Public Community Scenarios -->
-    <template x-if="pubList.length">
-      <div class="custom-lib">
-        <div class="head-row" style="margin:24px 0 10px;align-items:center">
-          <h3 class="h3" style="margin:0" x-text="'🌐 ' + t('cat_community') + ' (' + pubList.length + ')'"></h3>
-        </div>
-        <div class="custom-grid">
-          <template x-for="pk in pubList" :key="pk.id">
-            <article class="card">
-              <div class="row between" style="margin-top:0">
-                <span class="lang-pill" x-text="langBadge(pk.lang)"></span>
-                <span class="muted small" x-text="pk.author"></span>
-              </div>
-              <strong class="level-title" x-text="pk.title"></strong>
-              <p class="muted small" style="margin:2px 0 8px" x-text="pk.subtitle || pk.question"></p>
-              <div class="row" style="margin-top:auto">
-                <a class="btn primary sm" :href="'#/public/'+pk.id" x-text="t('play')"></a>
-              </div>
-            </article>
-          </template>
-        </div>
-      </div>
-    </template>
-    <p class="fine" x-text="t('stories_note')"></p>
   </section>
 
-  <template x-if="hotItems().length">
-    <section class="wrap pad hot">
-      <h2 x-text="t('hot_h')"></h2>
-      <p class="muted small" x-text="t('hot_p')"></p>
-      <div class="hot-list">
-        <template x-for="h in hotItems()" :key="h.url">
-          <article class="hot-card">
-            <button class="hot-ask" @click="pickHot(h)">
-              <span x-text="h.ask"></span>
-              <span class="level-go" x-text="t('hot_play')"></span>
-            </button>
-            <a class="hot-topic" :href="h.url" target="_blank" rel="noopener noreferrer"><span x-text="lang==='zh' ? h.topic : (h.topic_local || h.topic)"></span> ↗</a>
-          </article>
+  <!-- Product Value Trio + Personalization Band -->
+  <section class="ed-sec" style="padding-top:18px">
+    <div class="wrap">
+      <div class="ed-sec-head">
+        <h2 x-text="t('val_h')"></h2>
+      </div>
+      <div class="ed-val-grid">
+        <div class="ed-val-item">
+          <div class="ed-val-bar"></div>
+          <h3 x-text="t('val1')"></h3>
+          <p x-text="t('val1p')"></p>
+        </div>
+        <div class="ed-val-item">
+          <div class="ed-val-bar"></div>
+          <h3 x-text="t('val2')"></h3>
+          <p x-text="t('val2p')"></p>
+        </div>
+        <div class="ed-val-item">
+          <div class="ed-val-bar"></div>
+          <h3 x-text="t('val3')"></h3>
+          <p x-text="t('val3p')"></p>
+        </div>
+      </div>
+
+      <div class="ed-pers-band">
+        <div>
+          <span class="ed-brand-eyebrow" style="margin-bottom:8px" x-text="t('pers_kicker')"></span>
+          <h3 x-text="t('pers_h')"></h3>
+          <p x-text="t('pers_p')"></p>
+        </div>
+        <a class="btn ed-coral" href="#/own" x-text="t('pers_cta')"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="ed-final-cta">
+    <div class="wrap">
+      <h2 x-text="t('final_h')"></h2>
+      <p x-text="t('final_p')"></p>
+      <div class="ed-hero-ctas" style="justify-content:center">
+        <a class="btn ed-primary" href="#/explore" x-text="t('hero_cta')"></a>
+        <a class="btn ed-outline-light" href="#/own" x-text="t('own_h')"></a>
+      </div>
+    </div>
+  </section>
+</div>
+</template>
+
+<!-- ================= SURFACE 2: EXPLORE / SCENARIO LIBRARY (#/explore) ================= -->
+<template x-if="route.name==='explore'">
+<div>
+  <section class="ed-lib-head">
+    <div class="wrap">
+      <div class="ed-lib-top">
+        <div>
+          <h1 x-text="t('stories_h')"></h1>
+          <p x-text="t('feat_sub')"></p>
+        </div>
+        <a class="btn ed-coral" href="#/own" x-text="'+ ' + t('own_h')"></a>
+      </div>
+      <div class="ed-search-row">
+        <div class="ed-search-box">
+          <input type="search" x-model="searchQ" :placeholder="t('search_ph')" aria-label="Search scenarios">
+          <button type="button" class="ed-search-clear" x-show="searchQ" @click="searchQ=''" aria-label="Clear search">×</button>
+        </div>
+      </div>
+      <div class="ed-cat-strip">
+        <a class="ed-cat-pill on" href="#/explore" @click.prevent="searchQ=''" x-text="t('cat_all') + ' (' + catalog.length + ')'"></a>
+        <template x-for="slug in catList()" :key="slug">
+          <a class="ed-cat-pill" :href="'#/category/'+slug" x-text="t('cat_'+slug) + ' (' + catCount(slug) + ')'"></a>
         </template>
       </div>
-    </section>
-  </template>
+    </div>
+  </section>
+
+  <div class="wrap pad">
+    <!-- Live Search Results Mode -->
+    <template x-if="searchQ.trim()">
+      <section class="ed-shelf" style="margin-top:6px">
+        <div class="ed-shelf-head">
+          <h2 x-text="searchResults().length + ' results for \"' + searchQ.trim() + '\"'"></h2>
+        </div>
+        <template x-if="!searchResults().length">
+          <div class="card center" style="padding:36px">
+            <p class="muted" x-text="t('search_empty')"></p>
+            <a class="btn primary" href="#/own" x-text="t('own_h')"></a>
+          </div>
+        </template>
+        <div class="ed-grid" x-show="searchResults().length">
+          <template x-for="item in searchResults()" :key="item.id">
+            <a class="ed-card" :href="'#/scenario/'+item.id">
+              <div class="ed-card-art">
+                <div x-html="sceneFor(item,'cover')" style="width:100%;height:100%"></div>
+                <span class="ed-card-tag" :class="{hot: item.featured}" x-text="item.category"></span>
+                <span class="ed-card-dur" x-text="item.minutes + ' ' + t('min')"></span>
+              </div>
+              <div class="ed-card-body">
+                <h3 class="ed-card-title" x-text="item.title"></h3>
+                <p class="ed-card-premise" x-text="item.blurb"></p>
+              </div>
+            </a>
+          </template>
+        </div>
+      </section>
+    </template>
+
+    <!-- Curated Shelves Mode -->
+    <template x-if="!searchQ.trim()">
+      <div>
+        <!-- Continue Exploring (Only when real active runs exist) -->
+        <template x-if="activeRuns().length">
+          <section class="ed-shelf" style="margin-top:4px">
+            <div class="ed-shelf-head">
+              <h2 x-text="t('shelf_continue')"></h2>
+              <a class="ed-shelf-link" href="#/saves" x-text="t('see_all') + ' →'"></a>
+            </div>
+            <div class="ed-rail">
+              <template x-for="r in activeRuns().slice(0, 6)" :key="r.id">
+                <a class="ed-card" :href="'#/play/'+r.caseId+'/'+r.id">
+                  <div class="ed-card-art">
+                    <div x-html="sceneFor(catalogItem(r.caseId) || caseById(r.caseId),'cover')" style="width:100%;height:100%"></div>
+                    <span class="ed-card-tag hot" x-text="t('in_progress')"></span>
+                  </div>
+                  <div class="ed-card-body">
+                    <h3 class="ed-card-title" x-text="f((catalogItem(r.caseId) || caseById(r.caseId)).title, r.caseId)"></h3>
+                    <p class="ed-card-premise" x-text="pathOf(r) ? pathOf(r).title : t('continue_btn')"></p>
+                  </div>
+                </a>
+              </template>
+            </div>
+          </section>
+        </template>
+
+        <!-- Featured Shelf -->
+        <section class="ed-shelf">
+          <div class="ed-shelf-head">
+            <h2 x-text="t('shelf_featured')"></h2>
+          </div>
+          <div class="ed-rail">
+            <template x-for="item in featuredItems()" :key="'feat-'+item.id">
+              <a class="ed-card" :href="'#/scenario/'+item.id">
+                <div class="ed-card-art">
+                  <div x-html="sceneFor(item,'cover')" style="width:100%;height:100%"></div>
+                  <span class="ed-card-tag hot" x-text="item.category"></span>
+                  <span class="ed-card-dur" x-text="item.minutes + ' ' + t('min')"></span>
+                </div>
+                <div class="ed-card-body">
+                  <h3 class="ed-card-title" x-text="item.title"></h3>
+                  <p class="ed-card-premise" x-text="item.blurb"></p>
+                </div>
+              </a>
+            </template>
+          </div>
+        </section>
+
+        <!-- Popular Scenarios Shelf -->
+        <section class="ed-shelf">
+          <div class="ed-shelf-head">
+            <h2 x-text="t('shelf_popular')"></h2>
+          </div>
+          <div class="ed-rail">
+            <template x-for="item in popularItems()" :key="'pop-'+item.id">
+              <a class="ed-card" :href="'#/scenario/'+item.id">
+                <div class="ed-card-art">
+                  <div x-html="sceneFor(item,'cover')" style="width:100%;height:100%"></div>
+                  <span class="ed-card-tag" x-text="item.category"></span>
+                  <span class="ed-card-dur" x-text="item.minutes + ' ' + t('min')"></span>
+                </div>
+                <div class="ed-card-body">
+                  <h3 class="ed-card-title" x-text="item.title"></h3>
+                  <p class="ed-card-premise" x-text="item.blurb"></p>
+                </div>
+              </a>
+            </template>
+          </div>
+        </section>
+
+        <!-- Recently Added Shelf -->
+        <section class="ed-shelf">
+          <div class="ed-shelf-head">
+            <h2 x-text="t('shelf_recent')"></h2>
+          </div>
+          <div class="ed-rail">
+            <template x-for="item in recentItems()" :key="'rec-'+item.id">
+              <a class="ed-card" :href="'#/scenario/'+item.id">
+                <div class="ed-card-art">
+                  <div x-html="sceneFor(item,'cover')" style="width:100%;height:100%"></div>
+                  <span class="ed-card-tag" x-text="item.category"></span>
+                  <span class="ed-card-dur" x-text="item.minutes + ' ' + t('min')"></span>
+                </div>
+                <div class="ed-card-body">
+                  <h3 class="ed-card-title" x-text="item.title"></h3>
+                  <p class="ed-card-premise" x-text="item.blurb"></p>
+                </div>
+              </a>
+            </template>
+          </div>
+        </section>
+
+        <!-- 7 Curated Category Shelves -->
+        <template x-for="slug in catList()" :key="'shelf-'+slug">
+          <section class="ed-shelf">
+            <div class="ed-shelf-head">
+              <h2 x-text="t('cat_'+slug)"></h2>
+              <a class="ed-shelf-link" :href="'#/category/'+slug" x-text="t('see_all') + ' (' + catCount(slug) + ') →'"></a>
+            </div>
+            <div class="ed-rail">
+              <template x-for="item in catItems(slug)" :key="slug+'-'+item.id">
+                <a class="ed-card" :href="'#/scenario/'+item.id">
+                  <div class="ed-card-art">
+                    <div x-html="sceneFor(item,'cover')" style="width:100%;height:100%"></div>
+                    <span class="ed-card-tag" x-text="item.category"></span>
+                    <span class="ed-card-dur" x-text="item.minutes + ' ' + t('min')"></span>
+                  </div>
+                  <div class="ed-card-body">
+                    <h3 class="ed-card-title" x-text="item.title"></h3>
+                    <p class="ed-card-premise" x-text="item.blurb"></p>
+                  </div>
+                </a>
+              </template>
+            </div>
+          </section>
+        </template>
+
+        <!-- Trending on Zhihu Dilemmas -->
+        <template x-if="hotItems().length">
+          <section class="ed-shelf">
+            <div class="ed-shelf-head">
+              <h2 x-text="t('shelf_hot')"></h2>
+            </div>
+            <div class="hot-list">
+              <template x-for="h in hotItems()" :key="h.url">
+                <article class="hot-card">
+                  <button class="hot-ask" @click="pickHot(h)">
+                    <span x-text="h.ask"></span>
+                    <span class="level-go" x-text="t('hot_play') + ' →'"></span>
+                  </button>
+                  <a class="hot-topic" :href="h.url" target="_blank" rel="noopener noreferrer"><span x-text="lang==='zh' ? h.topic : (h.topic_local || h.topic)"></span> ↗</a>
+                </article>
+              </template>
+            </div>
+          </section>
+        </template>
+
+        <!-- Public Community Scenarios -->
+        <template x-if="pubList.length">
+          <section class="ed-shelf">
+            <div class="ed-shelf-head">
+              <h2 x-text="'🌐 ' + t('cat_community') + ' (' + pubList.length + ')'"></h2>
+            </div>
+            <div class="custom-grid">
+              <template x-for="pk in pubList" :key="pk.id">
+                <article class="card">
+                  <div class="row between" style="margin-top:0">
+                    <span class="lang-pill" x-text="langBadge(pk.lang)"></span>
+                    <span class="muted small" x-text="pk.author"></span>
+                  </div>
+                  <strong class="level-title" x-text="pk.title"></strong>
+                  <p class="muted small" style="margin:2px 0 8px" x-text="pk.subtitle || pk.question"></p>
+                  <div class="row" style="margin-top:auto">
+                    <a class="btn primary sm" :href="'#/public/'+pk.id" x-text="t('play')"></a>
+                  </div>
+                </article>
+              </template>
+            </div>
+          </section>
+        </template>
+      </div>
+    </template>
+  </div>
+</div>
+</template>
+
+<!-- ================= SURFACE 3: DEDICATED CATEGORY PAGE (#/category/:slug) ================= -->
+<template x-if="route.name==='category'">
+<div>
+  <section class="ed-cat-hero">
+    <div class="wrap">
+      <a class="ed-shelf-link" style="color:#93C5FD" href="#/explore" x-text="'← ' + t('detail_back')"></a>
+      <h1 x-text="t('cat_'+(route.id||'career_power'))"></h1>
+      <p x-text="t('cat_desc_'+(route.id||'career_power'))"></p>
+      <div class="ed-cat-strip">
+        <a class="ed-cat-pill" href="#/explore" x-text="t('cat_all') + ' (' + catalog.length + ')'"></a>
+        <template x-for="slug in catList()" :key="'cp-'+slug">
+          <a class="ed-cat-pill" :class="{on: route.id===slug}" :href="'#/category/'+slug" x-text="t('cat_'+slug) + ' (' + catCount(slug) + ')'"></a>
+        </template>
+      </div>
+    </div>
+  </section>
 
   <section class="wrap pad">
-    <h2 x-text="t('how_h')"></h2>
-    <ol class="steps">
-      <li><span class="step-n">01</span><strong x-text="t('how1')"></strong><span x-text="t('how1p')"></span></li>
-      <li><span class="step-n">02</span><strong x-text="t('how2')"></strong><span x-text="t('how2p')"></span></li>
-      <li><span class="step-n">03</span><strong x-text="t('how3')"></strong><span x-text="t('how3p')"></span></li>
-    </ol>
+    <div class="ed-grid">
+      <template x-for="item in catItems(route.id)" :key="'cg-'+item.id">
+        <a class="ed-card" :href="'#/scenario/'+item.id">
+          <div class="ed-card-art">
+            <div x-html="sceneFor(item,'cover')" style="width:100%;height:100%"></div>
+            <span class="ed-card-tag" x-text="item.category"></span>
+            <span class="ed-card-dur" x-text="item.minutes + ' ' + t('min')"></span>
+          </div>
+          <div class="ed-card-body">
+            <h3 class="ed-card-title" x-text="item.title"></h3>
+            <p class="ed-card-premise" x-text="item.blurb"></p>
+          </div>
+        </a>
+      </template>
+    </div>
+    <div class="ed-pers-band" style="margin-top:34px">
+      <div>
+        <span class="ed-brand-eyebrow" style="margin-bottom:6px" x-text="t('own_badge')"></span>
+        <h3 x-text="t('own_h')"></h3>
+        <p x-text="t('own_p')"></p>
+      </div>
+      <a class="btn ed-coral" href="#/own" x-text="t('pers_cta')"></a>
+    </div>
+  </section>
+</div>
+</template>
+
+<!-- ================= SURFACE 4: SCENARIO DETAIL PAGE (#/scenario/:id) ================= -->
+<template x-if="route.name==='scenario' && hasCase">
+<div>
+  <section class="ed-detail-hero">
+    <div class="wrap">
+      <div class="row" style="margin:0;gap:8px;align-items:center">
+        <a class="ed-shelf-link" style="color:#93C5FD" href="#/explore" x-text="'← ' + t('detail_back')"></a>
+        <template x-if="catalogItem(kase.id)">
+          <span style="color:#64748B">/</span>
+        </template>
+        <template x-if="catalogItem(kase.id)">
+          <a class="ed-shelf-link" style="color:#CBD5E1" :href="'#/category/'+catalogItem(kase.id).cat" x-text="catalogItem(kase.id).category"></a>
+        </template>
+      </div>
+      <div class="ed-detail-grid">
+        <div class="ed-detail-cover" x-html="sceneFor(catalogItem(kase.id) || kase, 'cover')"></div>
+        <div>
+          <div class="ed-detail-meta">
+            <span class="ed-detail-pill cat" x-text="(catalogItem(kase.id) && catalogItem(kase.id).category) || kase.category"></span>
+            <span class="ed-detail-pill" x-text="(kase.minutes || 6) + ' ' + t('min')"></span>
+            <span class="ed-detail-pill" x-text="t('detail_paths_meta', {p: (kase.paths||[]).length || 3, e: (kase.endings||[]).length || 5})"></span>
+          </div>
+          <h1 x-text="(catalogItem(kase.id) && catalogItem(kase.id).title) || f(kase.title)"></h1>
+          <p class="ed-detail-premise" x-text="(catalogItem(kase.id) && catalogItem(kase.id).blurb) || f(kase.blurb)"></p>
+          <div class="ed-detail-actions">
+            <button type="button" class="btn ed-primary" @click="beginCase(kase.id)" x-text="t('detail_start')"></button>
+            <template x-if="activeRunFor(kase.id)">
+              <a class="btn ed-coral" :href="'#/play/'+kase.id+'/'+activeRunFor(kase.id).id" x-text="t('detail_resume')"></a>
+            </template>
+            <button type="button" class="btn ed-outline-light" @click="toggleSave(kase.id)" x-text="isSaved(kase.id) ? ('✓ ' + t('detail_saved')) : ('+ ' + t('detail_save'))"></button>
+            <a class="btn ed-outline-light" :href="'#/voices/'+kase.id" x-text="t('voices_link')"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ed-stakes-sec">
+    <div class="wrap">
+      <div class="ed-stakes-wrap">
+        <div class="ed-stakes-card">
+          <h2 x-text="t('detail_stakes')"></h2>
+          <div class="ed-stake-list">
+            <template x-for="ind in (kase.indicators || [])" :key="ind.id">
+              <div class="ed-stake-row">
+                <span x-html="icon(ind, 18)"></span>
+                <div>
+                  <strong x-text="ind.label"></strong>
+                  <span x-show="ind.hint" x-text="ind.hint"></span>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+        <div class="ed-stakes-card">
+          <h2 x-text="t('roads_h')"></h2>
+          <div class="ed-path-list">
+            <template x-for="p in (kase.paths || [])" :key="p.id">
+              <button type="button" class="ed-path-item" @click="beginCase(kase.id)">
+                <strong x-text="p.title"></strong>
+                <p x-text="p.summary"></p>
+              </button>
+            </template>
+          </div>
+          <template x-if="runsOf(kase.id).filter(r=>r.history.length).length >= 2">
+            <div class="row" style="margin-top:14px">
+              <a class="btn sm" :href="'#/compare/'+kase.id" x-text="t('compare')"></a>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
   </section>
 </div>
 </template>
@@ -435,27 +786,32 @@
 </section>
 </template>
 
-<!-- ================= ROADS (With Role Prologue & Top Stress Switch) ================= -->
+<!-- ================= ROADS (Editorial Masthead + Concise 3 Strategic Paths) ================= -->
 <template x-if="route.name==='roads' && hasCase">
-<section class="wrap pad">
-  <div class="roads-head">
-    <div>
-      <p class="kicker">
-        <span x-text="f(kase.title)"></span>
-        <template x-if="kase.custom"><span class="ai-pill" x-text="t('ai_badge')"></span></template>
-        <template x-if="kase.custom"><span class="lang-pill" x-text="langBadge(kase.lang)"></span></template>
-      </p>
-      <h1 class="h2" x-text="t('roads_h')"></h1>
-      <p class="muted small" style="margin:2px 0 0" x-text="t('roads_p')"></p>
-    </div>
+<div>
+  <section class="ed-cat-hero">
+    <div class="wrap">
+      <div class="roads-head" style="margin-bottom:0">
+        <div>
+          <p class="ed-brand-eyebrow" style="margin-bottom:8px">
+            <span x-text="displayTitle(kase)"></span>
+            <template x-if="kase.custom"><span class="ai-pill" x-text="t('ai_badge')"></span></template>
+            <template x-if="kase.custom"><span class="lang-pill" x-text="langBadge(kase.lang)"></span></template>
+          </p>
+          <h1 style="margin:0 0 6px" x-text="t('roads_h')"></h1>
+          <p style="margin:0;color:#CBD5E1;font-size:14.5px" x-text="t('roads_p')"></p>
+        </div>
 
-    <template x-if="(kase.stress||[]).length || !kase.custom">
-      <div class="mode-switch" role="group" :aria-label="t('mode_label')">
-        <button type="button" :class="{on: !stress}" @click="stress=false" x-text="t('mode_standard_s')"></button>
-        <button type="button" class="stress-opt" :class="{on: stress}" @click="stress=true" x-text="t('stress_badge')"></button>
+        <template x-if="(kase.stress||[]).length || !kase.custom">
+          <div class="mode-switch" role="group" :aria-label="t('mode_label')" :title="t('hard_p')">
+            <button type="button" :class="{on: !stress}" @click="stress=false" x-text="t('mode_standard_s')"></button>
+            <button type="button" class="stress-opt" :class="{on: stress}" @click="stress=true" x-text="t('stress_badge')"></button>
+          </div>
+        </template>
       </div>
-    </template>
-  </div>
+    </div>
+  </section>
+<section class="wrap pad">
   <p class="stress-banner" x-show="stress" x-text="t('hard_p')"></p>
 
   <template x-if="kase.stakesProfile && kase.stakesProfile.personalizedQuestion">
@@ -482,7 +838,6 @@
         <div class="road-body">
           <h3 x-text="p.title"></h3>
           <p class="muted small" x-text="p.summary"></p>
-          <p class="road-prologue" x-show="p.prologue" x-text="p.prologue"></p>
           <ul class="road-facts">
             <li class="good"><span class="rf-i">+</span><span><span class="rf-k" x-text="t('best')"></span><span x-text="(p.best||[])[0]"></span></span></li>
             <li class="bad"><span class="rf-i">-</span><span><span class="rf-k" x-text="t('cost')"></span><span x-text="(p.costs||[])[0]"></span></span></li>
@@ -502,6 +857,7 @@
     <a class="btn ghost sm" :href="'#/voices/'+kase.id" x-text="t('voices_link')+(src().items.length ? ' ('+t('zh_n',{n:src().items.length})+')' : '')"></a>
   </div>
 </section>
+</div>
 </template>
 
 <!-- ================= PLAY: FULL-SCREEN 3D NARRATIVE GAME ================= -->
@@ -547,7 +903,7 @@
         <span class="chapter-pill" x-text="chapter()"></span>
         <span class="pill hard-pill" x-show="run.stress" x-text="t('stress_badge')"></span>
         <button type="button" class="btn glass xs" @click="askOpen()" x-text="t('ask')"></button>
-        <a class="btn glass xs" href="#/" x-text="t('exit')"></a>
+        <a class="btn glass xs" href="#/explore" x-text="t('exit')"></a>
       </div>
     </div>
   </div>
@@ -572,7 +928,7 @@
               <span class="c-thumb" x-html="choiceThumb(c, j)"></span>
               <span class="c-main">
                 <strong x-text="(j+1)+'. '+f(c.label)"></strong>
-                <span class="c-trade" x-text="f(c.tradeoff)"></span>
+                <span class="c-trade" x-show="c.tradeoff && f(c.tradeoff).trim() !== f(c.label).trim()" x-text="f(c.tradeoff)"></span>
               </span>
             </button>
           </template>
@@ -797,7 +1153,7 @@
           <button type="button" class="btn primary" @click="openShare()" x-text="'📤 ' + t('share_zhihu')"></button>
           <a class="btn" :href="'#/roads/'+kase.id" x-text="t('try_road')"></a>
           <a class="btn" :href="'#/compare/'+kase.id" x-text="t('compare')"></a>
-          <a class="btn ghost" href="#/" x-text="t('home')"></a>
+          <a class="btn ghost" href="#/explore" x-text="t('hero_cta')"></a>
         </div>
       </div>
     </template>
@@ -838,9 +1194,15 @@
 
 <!-- ================= YOUR OWN QUESTION (Single-Language Lock) ================= -->
 <template x-if="route.name==='own'">
+<div>
+  <section class="ed-cat-hero">
+    <div class="wrap narrow">
+      <p class="ed-brand-eyebrow" style="margin-bottom:8px" x-text="t('own_badge')"></p>
+      <h1 style="margin:0 0 8px" x-text="t('own_h')"></h1>
+      <p style="margin:0;color:#CBD5E1;font-size:15px" x-text="t('pers_p')"></p>
+    </div>
+  </section>
 <section class="wrap pad narrow">
-  <p class="kicker" x-text="t('own_badge')"></p>
-  <h1 class="h2" x-text="t('own_title')"></h1>
 
   <template x-if="own.stop && !own.busy">
     <div class="card stopcard" :class="own.stop.reason" role="alert">
@@ -877,10 +1239,10 @@
 
       <div class="chips" x-show="!own.busy">
         <span class="muted small" style="align-self:center" x-text="t('own_ex')+':'"></span>
-        <button type="button" class="chip" style="border-color:#FDA4AF;background:#FFF1F2;color:#BE123C;font-weight:600" @click="own.q=t('own_ex_viral')" x-text="'🔥 Jaycent & Elyssa Huang'"></button>
         <button type="button" class="chip" @click="own.q=t('own_ex1')" x-text="t('own_ex1')"></button>
         <button type="button" class="chip" @click="own.q=t('own_ex2')" x-text="t('own_ex2')"></button>
         <button type="button" class="chip" @click="own.q=t('own_ex3')" x-text="t('own_ex3')"></button>
+        <button type="button" class="chip" @click="own.q=t('own_ex_viral')" x-text="'Should I risk a 30-year marriage and board trust for a $4B partner?'"></button>
       </div>
 
       <p class="banner" x-show="own.err" x-text="own.err"></p>
@@ -902,13 +1264,14 @@
       </template>
 
       <div class="row between">
-        <a class="btn ghost" href="#/" x-text="t('back')"></a>
+        <a class="btn" href="#/explore" x-text="t('back')"></a>
         <button type="submit" class="btn primary big" :disabled="own.busy || own.q.trim().length < 6" x-text="own.busy ? t('own_wait') : t('own_go')"></button>
       </div>
       <p class="fine" x-text="t('own_note')"></p>
     </form>
   </template>
 </section>
+</div>
 </template>
 
 <!-- ================= COMPARE ================= -->
@@ -968,34 +1331,154 @@
 </section>
 </template>
 
-<!-- ================= SAVES ================= -->
+<!-- ================= SURFACE 6: MY SCENARIOS / SAVED SCENARIOS (#/saves) ================= -->
 <template x-if="route.name==='saves'">
-<section class="wrap pad narrow">
-  <div class="row between" style="margin-top:0">
-    <h1 class="h2" x-text="t('saves_h')"></h1>
-    <button class="btn ghost sm" x-show="allRuns().length" @click="resetAll()" x-text="t('reset')"></button>
-  </div>
-  <p class="muted" x-show="!allRuns().length" x-text="t('saves_none')"></p>
-  <div class="setup-grid">
-    <template x-for="r in allRuns()" :key="r.id">
-      <div class="card">
-        <div class="row between" style="margin-top:0">
-          <div>
-            <p class="kicker" style="margin:0">
-              <span x-text="f(caseById(r.caseId).title, r.caseId)"></span>
-              <template x-if="caseById(r.caseId).custom"><span class="lang-pill" x-text="langBadge(caseById(r.caseId).lang)"></span></template>
-            </p>
-            <strong x-text="(pathOf(r)?pathOf(r).title:r.pathId)+' · '+endTitle(r)"></strong>
-          </div>
-          <div class="row" style="margin-top:0">
-            <a class="btn primary sm" :href="'#/play/'+r.caseId+'/'+r.id" x-text="t('open')"></a>
-            <button class="btn ghost sm" @click="delRun(r.id)" x-text="t('del')"></button>
-          </div>
+<div>
+  <section class="ed-cat-hero">
+    <div class="wrap">
+      <div class="row between" style="margin-top:0;align-items:flex-end">
+        <div>
+          <h1 style="margin:0 0 6px" x-text="t('nav_my')"></h1>
+          <p style="margin:0;color:#CBD5E1;font-size:14.5px" x-text="t('private')"></p>
+        </div>
+        <div class="row" style="margin-top:0">
+          <a class="btn ed-coral" href="#/own" x-text="'+ ' + t('own_h')"></a>
+          <button class="btn ed-outline-light sm" x-show="allRuns().length || savedCatalogItems().length || customCases().length" @click="resetAll()" x-text="t('reset')"></button>
         </div>
       </div>
-    </template>
+    </div>
+  </section>
+<section class="wrap pad">
+
+  <div class="ed-my-tabs">
+    <button type="button" class="ed-my-tab" :class="{on: myTab==='all'}" @click="myTab='all'" x-text="t('my_tab_all')"></button>
+    <button type="button" class="ed-my-tab" :class="{on: myTab==='active'}" @click="myTab='active'" x-text="t('my_tab_active') + ' (' + activeRuns().length + ')'"></button>
+    <button type="button" class="ed-my-tab" :class="{on: myTab==='saved'}" @click="myTab='saved'" x-text="t('my_tab_saved') + ' (' + savedCatalogItems().length + ')'"></button>
+    <button type="button" class="ed-my-tab" :class="{on: myTab==='custom'}" @click="myTab='custom'" x-text="t('my_tab_custom') + ' (' + customCases().length + ')'"></button>
+    <button type="button" class="ed-my-tab" :class="{on: myTab==='done'}" @click="myTab='done'" x-text="t('my_tab_done') + ' (' + doneRuns().length + ')'"></button>
   </div>
+
+  <!-- In Progress Runs -->
+  <template x-if="(myTab==='all' || myTab==='active') && activeRuns().length">
+    <div style="margin-bottom:28px">
+      <h2 class="h3" x-text="t('my_tab_active')"></h2>
+      <div class="setup-grid">
+        <template x-for="r in activeRuns()" :key="r.id">
+          <div class="card">
+            <div class="row between" style="margin-top:0">
+              <div>
+                <p class="kicker" style="margin:0">
+                  <span x-text="f((catalogItem(r.caseId)||caseById(r.caseId)).title, r.caseId)"></span>
+                  <template x-if="caseById(r.caseId).custom"><span class="lang-pill" x-text="langBadge(caseById(r.caseId).lang)"></span></template>
+                </p>
+                <strong x-text="(pathOf(r)?pathOf(r).title:r.pathId)+' · '+t('in_progress')"></strong>
+              </div>
+              <div class="row" style="margin-top:0">
+                <a class="btn primary sm" :href="'#/play/'+r.caseId+'/'+r.id" x-text="t('continue_btn')"></a>
+                <button class="btn ghost sm" @click="delRun(r.id)" x-text="t('del')"></button>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </template>
+
+  <!-- Saved Bookmarks -->
+  <template x-if="myTab==='all' || myTab==='saved'">
+    <div style="margin-bottom:28px" x-show="savedCatalogItems().length || myTab==='saved'">
+      <h2 class="h3" x-text="t('my_tab_saved')"></h2>
+      <p class="muted" x-show="!savedCatalogItems().length" x-text="t('my_saved_empty')"></p>
+      <div class="ed-grid" x-show="savedCatalogItems().length">
+        <template x-for="item in savedCatalogItems()" :key="'sv-'+item.id">
+          <article class="ed-card">
+            <a :href="'#/scenario/'+item.id" style="text-decoration:none;color:inherit">
+              <div class="ed-card-art">
+                <div x-html="sceneFor(item,'cover')" style="width:100%;height:100%"></div>
+                <span class="ed-card-tag" x-text="item.category"></span>
+              </div>
+            </a>
+            <div class="ed-card-body">
+              <a :href="'#/scenario/'+item.id" style="text-decoration:none;color:inherit"><h3 class="ed-card-title" x-text="item.title"></h3></a>
+              <p class="ed-card-premise" x-text="item.blurb"></p>
+              <div class="row between" style="margin-top:8px">
+                <a class="btn primary sm" :href="'#/scenario/'+item.id" x-text="t('play_story')"></a>
+                <button type="button" class="btn danger-ghost xs" @click="toggleSave(item.id)" x-text="t('remove')"></button>
+              </div>
+            </div>
+          </article>
+        </template>
+      </div>
+    </div>
+  </template>
+
+  <!-- My Custom Scenarios -->
+  <template x-if="(myTab==='all' || myTab==='custom') && (customCases().length || myTab==='custom')">
+    <div style="margin-bottom:28px">
+      <div class="head-row" style="align-items:center">
+        <h2 class="h3" style="margin:0" x-text="t('my_custom_h')"></h2>
+        <span class="privacy-pill" x-text="'🔒 ' + t('local_only_badge')"></span>
+      </div>
+      <p class="muted" x-show="!customCases().length" x-text="t('my_custom_empty')"></p>
+      <div class="custom-grid" x-show="customCases().length">
+        <template x-for="ck in customCases()" :key="ck.id">
+          <article class="card custom-card">
+            <div class="row between" style="margin-top:0">
+              <div class="row" style="margin:0;gap:6px">
+                <span class="lang-pill" x-text="langBadge(ck.lang)"></span>
+                <button type="button" class="vis-pill" :class="{pub: ck.visibility==='public'}" @click="togglePublic(ck.id)" x-text="ck.visibility==='public' ? ('🌐 ' + t('vis_public')) : ('🔒 ' + t('vis_private'))"></button>
+              </div>
+              <button type="button" class="btn ghost xs" @click="delCustom(ck.id)" x-text="t('del')"></button>
+            </div>
+            <strong class="level-title" x-text="ck.title"></strong>
+            <p class="muted small" style="margin:2px 0 8px" x-text="ck.contextNote || ck.question"></p>
+            <div class="row" style="margin-top:auto">
+              <button type="button" class="btn primary sm" @click="beginCase(ck.id)" x-text="t('play')"></button>
+              <a class="btn ghost sm" :href="'#/voices/'+ck.id" x-text="t('voices_link')"></a>
+              <button type="button" class="btn ghost sm" @click="openShare(ck)" x-text="t('share_zhihu')"></button>
+            </div>
+          </article>
+        </template>
+      </div>
+    </div>
+  </template>
+
+  <!-- Completed Runs -->
+  <template x-if="(myTab==='all' || myTab==='done') && doneRuns().length">
+    <div>
+      <h2 class="h3" x-text="t('my_tab_done')"></h2>
+      <div class="setup-grid">
+        <template x-for="r in doneRuns()" :key="r.id">
+          <div class="card">
+            <div class="row between" style="margin-top:0;align-items:center">
+              <div>
+                <div class="row" style="margin:0 0 4px;gap:8px;align-items:center">
+                  <span class="pill band-high" x-text="t('finished')"></span>
+                  <span class="kicker" style="margin:0" x-text="f((catalogItem(r.caseId)||caseById(r.caseId)).title, r.caseId)"></span>
+                  <template x-if="caseById(r.caseId).custom"><span class="lang-pill" x-text="langBadge(caseById(r.caseId).lang)"></span></template>
+                </div>
+                <strong style="font-size:15.5px" x-text="endTitle(r)"></strong>
+                <div class="muted small" x-text="(pathOf(r)?pathOf(r).title:r.pathId) + ' · ' + (r.history||[]).length + ' decisions'"></div>
+              </div>
+              <div class="row" style="margin-top:0">
+                <a class="btn primary sm" :href="'#/play/'+r.caseId+'/'+r.id" x-text="t('open')"></a>
+                <button class="btn danger-ghost sm" @click="delRun(r.id)" x-text="t('remove')"></button>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </template>
+
+  <template x-if="myTab==='all' && !allRuns().length && !savedCatalogItems().length && !customCases().length">
+    <div class="card center" style="padding:36px">
+      <p class="muted" x-text="t('saves_none')"></p>
+      <a class="btn primary" href="#/explore" x-text="t('hero_cta')"></a>
+    </div>
+  </template>
 </section>
+</div>
 </template>
 
 <!-- ================= ABOUT ================= -->
@@ -1265,7 +1748,7 @@
     <span x-text="t('foot')"></span>
     <span class="row" style="margin:0;gap:10px;align-items:center">
       <a class="studio-foot" href="https://getunfoldia.com" target="_blank" rel="noopener"><span x-text="t('powered_by')"></span> <b x-text="t('unfoldia_studio')"></b></a>
-      <span>WHAT IF? v11 · Zhihu Hackathon S3</span>
+      <span>WHAT IF · Interactive Scenarios</span>
     </span>
   </div>
 </footer>
