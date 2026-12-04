@@ -92,19 +92,15 @@
   </template>
 
   <section class="wrap pad" id="stories">
-    <h2 x-text="t('stories_h')"></h2>
+    <div class="head-row" style="align-items:center">
+      <h2 style="margin:0" x-text="t('stories_h')+' ('+(catalog.length||3)+')'"></h2>
+      <div class="cat-tabs" role="tablist">
+        <template x-for="c in ['all','career','love','study','money','startup','life']" :key="c">
+          <button type="button" class="cat-tab" :class="{on: cat===c}" @click="cat=c" x-text="t('cat_'+c)"></button>
+        </template>
+      </div>
+    </div>
     <div class="levels">
-      <template x-for="(id, idx) in ['career','startup','masters']" :key="id">
-        <button class="level portal-card" @click="beginCase(id)" @mouseenter="heroLook(idx)">
-          <span class="level-art" x-html="sceneFor(cases[id],'cover')"></span>
-          <span class="level-body">
-            <span class="level-meta"><span x-text="cases[id].category"></span><span class="mono" x-text="Object.keys(cases[id].events||{}).length + ' ' + t('nodes_unit') + ' · ' + cases[id].minutes + ' ' + t('min')"></span></span>
-            <strong class="level-title" x-text="cases[id].title"></strong>
-            <span class="level-blurb" x-text="cases[id].blurb"></span>
-            <span class="level-go" x-text="t('play_story')"></span>
-          </span>
-        </button>
-      </template>
       <a class="level own portal-card" href="#/own">
         <span class="own-art" x-html="wiIcon()"></span>
         <span class="level-body">
@@ -114,12 +110,26 @@
           <span class="level-go" x-text="t('play')"></span>
         </span>
       </a>
+      <template x-for="(item, idx) in filteredCatalog()" :key="item.id">
+        <button class="level portal-card" @click="beginCase(item.id)" @mouseenter="heroLook(idx)">
+          <span class="level-art" x-html="sceneFor(item,'cover')"></span>
+          <span class="level-body">
+            <span class="level-meta"><span x-text="item.category"></span><span class="mono" x-text="(item.nodes||15) + ' ' + t('nodes_unit') + ' · ' + item.minutes + ' ' + t('min')"></span></span>
+            <strong class="level-title" x-text="item.title"></strong>
+            <span class="level-blurb" x-text="item.blurb"></span>
+            <span class="level-go" x-text="t('play_story')"></span>
+          </span>
+        </button>
+      </template>
     </div>
 
-    <!-- Persistent User Custom Scenarios Library -->
+    <!-- Persistent User Custom Scenarios Library (100% Browser-Local Privacy) -->
     <template x-if="customCases().length">
       <div class="custom-lib">
-        <h3 class="h3" style="margin:24px 0 10px" x-text="t('my_custom_h')"></h3>
+        <div class="head-row" style="margin:24px 0 10px;align-items:center">
+          <h3 class="h3" style="margin:0" x-text="t('my_custom_h')"></h3>
+          <span class="privacy-pill" x-text="'🔒 ' + t('local_only_badge')"></span>
+        </div>
         <div class="custom-grid">
           <template x-for="ck in customCases()" :key="ck.id">
             <article class="card custom-card">
@@ -524,7 +534,18 @@
         </template>
 
         <p class="banner" x-show="beat?.failed" x-text="t('gen_err')"></p>
-        <button class="btn primary big block nextbtn" @click="nextMoment()" :disabled="beat?.wait" x-text="beat?.wait ? t('writing_moment') : (beat?.failed ? t('retry') : (run.status==='ended' ? t('ending') : t('next_moment')))"></button>
+        <template x-if="atMilestone()">
+          <div class="milestone-gate">
+            <p class="small" style="margin:0 0 8px;font-weight:700;color:#1E3A8A" x-text="t('milestone_h')"></p>
+            <div class="milestone-btns">
+              <button class="btn primary big nextbtn" @click="nextMoment()" :disabled="beat?.wait" x-text="beat?.wait ? t('writing_moment') : t('milestone_continue')"></button>
+              <button class="btn big milestone-stop" @click="finishNow()" :disabled="beat?.wait" x-text="t('milestone_stop')"></button>
+            </div>
+          </div>
+        </template>
+        <template x-if="!atMilestone()">
+          <button class="btn primary big block nextbtn" @click="nextMoment()" :disabled="beat?.wait" x-text="beat?.wait ? t('writing_moment') : (beat?.failed ? t('retry') : (run.status==='ended' ? t('ending') : t('next_moment')))"></button>
+        </template>
       </div>
     </template>
 
@@ -805,7 +826,7 @@
 <footer class="foot" x-show="route.name!=='play'">
   <div class="foot-in">
     <span x-text="t('foot')"></span>
-    <span>WHAT IF? v7 · Zhihu Hackathon S3</span>
+    <span>WHAT IF? v8 · Zhihu Hackathon S3</span>
   </div>
 </footer>
 </body>

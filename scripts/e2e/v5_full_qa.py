@@ -36,10 +36,14 @@ with sync_playwright() as p:
                     pass
         pg.on("response", check_resp)
 
-    # 1. Home + Live Zhihu Hot List
+    # 1. Home + 20-Scenario Category Filter + Live Zhihu Hot List
     t0 = time.time()
     pg.goto(BASE + "#/")
+    pg.wait_for_selector(".cat-tab", timeout=20000)
     pg.wait_for_selector(".hot-card", timeout=45000)
+    all_cnt = pg.locator(".levels .portal-card").count()
+    assert all_cnt >= 21, f"expected >=21 portal cards (20 built-in + 1 custom), got {all_cnt}"
+    results["catalog_20"] = f"PASS ({all_cnt - 1} built-in scenarios + category tabs)"
     results["hot_list"] = f"PASS ({pg.locator('.hot-card').count()} cards in {time.time()-t0:.1f}s)"
 
     # 2. Live Zhihu Sources on Career
@@ -150,6 +154,17 @@ with sync_playwright() as p:
     assert k_lang_before == k_lang_after == "vi", f"lang lock broke: {k_lang_before} -> {k_lang_after}"
     assert title_before == title_after, "custom title mutated on global lang switch"
     results["single_lang_lock"] = f"PASS (locked={k_lang_after}, badge={badge_txt}, built in {time.time()-t0:.1f}s)"
+
+    # 6. Strict Browser-Local Privacy Check (Context B must see ZERO custom scenarios from Context A)
+    ctx_b = b.new_context(viewport={"width": 1366, "height": 800}, locale="en-US")
+    pg_b = ctx_b.new_page()
+    pg_b.goto(BASE + "#/")
+    pg_b.wait_for_selector(".cat-tab", timeout=20000)
+    pg_b.wait_for_timeout(400)
+    b_custom_cnt = pg_b.locator(".custom-card").count()
+    assert b_custom_cnt == 0, f"PRIVACY LEAK: Context B saw {b_custom_cnt} custom cards!"
+    results["local_only_privacy"] = "PASS (isolated Context B sees 0 custom scenarios from Context A)"
+    ctx_b.close()
 
     b.close()
 

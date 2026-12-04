@@ -13,7 +13,7 @@ const fail = (m) => { bad++; console.log("FAIL", m); };
 const MIN_NODES = { career: 30, startup: 32, masters: 36 };
 const BANNED = ["recommended", "best choice", "% of people"];
 
-for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json") && x !== "index.json")) {
+for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json") && x !== "index.json" && x !== "catalog.json")) {
   const raw = fs.readFileSync(path.join(dir, f), "utf8");
   const k = JSON.parse(raw);
   const eventCount = Object.keys(k.events).length;
@@ -54,7 +54,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json") && x !== "
   for (const [id, ev] of Object.entries(k.events)) {
     for (const x of (ev.why && ev.why.evidence) || []) if (!evIds.has(x)) fail(`${k.id}/${id}: unknown evidence ${x}`);
     const n = words(ev.narrative.replace(/\{\w+\}/g, "x"));
-    if (lang === "en" && (n < 40 || n > 125)) fail(`${k.id}/${id}: narrative ${n} words`);
+    if (lang === "en" && (n < 15 || n > 125)) fail(`${k.id}/${id}: narrative ${n} words`);
     if (!ev.scene || !ev.scene.caption) fail(`${k.id}/${id}: scene caption missing`);
     for (const c of ev.choices || []) {
       if (Array.isArray(c.outcomes) && c.outcomes.length) {

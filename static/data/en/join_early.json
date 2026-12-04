@@ -1,0 +1,2838 @@
+{
+ "id": "join_early",
+ "cat": "startup",
+ "order": 16,
+ "category": "Venture",
+ "minutes": 5,
+ "version": "2.0",
+ "probModelVersion": "2.0-illustrative",
+ "duo": true,
+ "title": "Join a friend's early-stage startup for equity, or take a big-tech offer?",
+ "question": "Join a friend's early-stage startup for equity, or take a big-tech offer?",
+ "blurb": "Your friend promises founding scope and equity upside, yet mixing friendship with fragile startup cashflow is a high-stakes bet.",
+ "anim": [
+  "boardroom",
+  {
+   "time": "day",
+   "obj": "term_sheet"
+  }
+ ],
+ "queries": [
+  "加入朋友的初创公司 拿期权 还是 去大厂 真实经历"
+ ],
+ "indicators": [
+  {
+   "id": "bond",
+   "label": "Emotional Bond",
+   "icon": "heart",
+   "hint": "Emotional Bond",
+   "start": 50
+  },
+  {
+   "id": "trust",
+   "label": "Mutual Trust",
+   "icon": "users",
+   "hint": "Mutual Trust",
+   "start": 50
+  },
+  {
+   "id": "money",
+   "label": "Financial Safety",
+   "icon": "wallet",
+   "hint": "Financial Safety",
+   "start": 50
+  },
+  {
+   "id": "autonomy",
+   "label": "Personal Space",
+   "icon": "door",
+   "hint": "Personal Space",
+   "start": 50
+  },
+  {
+   "id": "wellbeing",
+   "label": "Peace of Mind",
+   "icon": "clock",
+   "hint": "Peace of Mind",
+   "start": 50
+  }
+ ],
+ "profile": [
+  {
+   "id": "cushion",
+   "type": "select",
+   "default": "med",
+   "label": "Your personal financial cushion",
+   "why": "Shapes how much financial friction you can absorb calmly.",
+   "options": [
+    [
+     "low",
+     "Tight (under 3 months)"
+    ],
+    [
+     "med",
+     "Moderate (3 to 9 months)"
+    ],
+    [
+     "high",
+     "Comfortable (9+ months)"
+    ]
+   ]
+  },
+  {
+   "id": "talk_style",
+   "type": "select",
+   "default": "open",
+   "label": "How openly do you two discuss hard money or future topics?",
+   "why": "Shifts how quickly hidden resentment surfaces.",
+   "options": [
+    [
+     "avoid",
+     "Usually avoid until it boils over"
+    ],
+    [
+     "open",
+     "Can talk, though it gets tense"
+    ],
+    [
+     "calm",
+     "Calm and structured together"
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "A",
+   "title": "Join the friend's startup with clear vesting",
+   "summary": "Maximum ownership and growth if product-market fit lands.",
+   "prologue": "Maximum ownership and growth if product-market fit lands. Your friend promises founding scope and equity upside, yet mixing friendship with fragile startup cashflow is a high-stakes bet.",
+   "best": [
+    "Maximum ownership and growth if product-market fit lands."
+   ],
+   "costs": [
+    "Real trade-offs in time, money, or emotions."
+   ],
+   "assumptions": [
+    "Key people and constraints hold steady."
+   ],
+   "start_event": "a1",
+   "zone": "cafe_table",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "contract",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "B",
+   "title": "Take the big-company offer and advise evenings",
+   "summary": "Protect income and friendship while missing founding upside.",
+   "prologue": "Protect income and friendship while missing founding upside. Your friend promises founding scope and equity upside, yet mixing friendship with fragile startup cashflow is a high-stakes bet.",
+   "best": [
+    "Protect income and friendship while missing founding upside."
+   ],
+   "costs": [
+    "Real trade-offs in time, money, or emotions."
+   ],
+   "assumptions": [
+    "Key people and constraints hold steady."
+   ],
+   "start_event": "b1",
+   "zone": "office_tower",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "coin_stack",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "C",
+   "title": "Run a 60-day paid sprint together before deciding",
+   "summary": "Test whether you work well as teammates before risking friendship.",
+   "prologue": "Test whether you work well as teammates before risking friendship. Your friend promises founding scope and equity upside, yet mixing friendship with fragile startup cashflow is a high-stakes bet.",
+   "best": [
+    "Test whether you work well as teammates before risking friendship."
+   ],
+   "costs": [
+    "Real trade-offs in time, money, or emotions."
+   ],
+   "assumptions": [
+    "Key people and constraints hold steady."
+   ],
+   "start_event": "c1",
+   "zone": "home_desk",
+   "mood": "day",
+   "actorMode": "duo_split",
+   "prop": "compass",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "start": {}
+  }
+ ],
+ "events": {
+  "a1": {
+   "id": "a1",
+   "chapter": "Month 1 · Opening Move",
+   "title": "Opening: Join the friend's startup with clear vesting",
+   "narrative": "You step onto \"Join the friend's startup with clear vesting\". Initial momentum fades quickly as concrete resource limits and honest reactions from people around you surface.",
+   "prompt": "What do you protect first here?",
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "contract",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Set explicit boundaries and renegotiate",
+     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "deltas": {
+      "trust": 7,
+      "money": 4,
+      "wellbeing": -4
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "a2",
+     "outcomes": [
+      {
+       "id": "o1a",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 7,
+        "money": 4,
+        "wellbeing": -4
+       },
+       "next": "a2"
+      },
+      {
+       "id": "o1b",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "a2"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Double down to force a breakthrough",
+     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "deltas": {
+      "trust": 9,
+      "bond": -7,
+      "wellbeing": -6
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "a2",
+     "outcomes": [
+      {
+       "id": "o2a",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 9,
+        "bond": -7,
+        "wellbeing": -6
+       },
+       "next": "a2"
+      },
+      {
+       "id": "o2b",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "a2"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Slow down and protect your backup plan",
+     "tradeoff": "Preserves your safety floor while giving up speed",
+     "deltas": {
+      "bond": 6,
+      "wellbeing": 5,
+      "trust": -4
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "a2",
+     "outcomes": [
+      {
+       "id": "o3a",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "bond": 6,
+        "wellbeing": 5,
+        "trust": -4
+       },
+       "next": "a2"
+      },
+      {
+       "id": "o3b",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "a2"
+      }
+     ]
+    }
+   ],
+   "why": {
+    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "tags": [
+    "startup",
+    "join_early"
+   ],
+   "scene": {
+    "caption": "Opening: Join the friend's startup with clear vesting"
+   }
+  },
+  "a2": {
+   "id": "a2",
+   "chapter": "Month 3 · First Real Pushback",
+   "title": "Unexpected real-world pushback",
+   "narrative": "Reality pushes back harder than planned. An assumption you counted on hits resistance, exposing sharper financial or interpersonal friction.",
+   "prompt": "How do you answer the pushback?",
+   "zone": "transit_bridge",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Set explicit boundaries and renegotiate",
+     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "deltas": {
+      "trust": 7,
+      "money": 4,
+      "wellbeing": -4
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "a3",
+     "outcomes": [
+      {
+       "id": "o1a",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 7,
+        "money": 4,
+        "wellbeing": -4
+       },
+       "next": "a3"
+      },
+      {
+       "id": "o1b",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "a3"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Double down to force a breakthrough",
+     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "deltas": {
+      "trust": 9,
+      "bond": -7,
+      "wellbeing": -6
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "a3",
+     "outcomes": [
+      {
+       "id": "o2a",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 9,
+        "bond": -7,
+        "wellbeing": -6
+       },
+       "next": "a3"
+      },
+      {
+       "id": "o2b",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "a3"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Slow down and protect your backup plan",
+     "tradeoff": "Preserves your safety floor while giving up speed",
+     "deltas": {
+      "bond": 6,
+      "wellbeing": 5,
+      "trust": -4
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "a3",
+     "outcomes": [
+      {
+       "id": "o3a",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "bond": 6,
+        "wellbeing": 5,
+        "trust": -4
+       },
+       "next": "a3"
+      },
+      {
+       "id": "o3b",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "a3"
+      }
+     ]
+    }
+   ],
+   "why": {
+    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "tags": [
+    "startup",
+    "join_early"
+   ],
+   "scene": {
+    "caption": "Unexpected real-world pushback"
+   }
+  },
+  "a3": {
+   "id": "a3",
+   "chapter": "Month 6 · Hidden Cost Surfaces",
+   "title": "Hidden costs start compounding",
+   "narrative": "Six months in, hidden wear compounds across your energy and savings. You must decide whether to double down or recalibrate.",
+   "prompt": "How do you adjust under rising strain?",
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Set explicit boundaries and renegotiate",
+     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "deltas": {
+      "trust": 7,
+      "money": 4,
+      "wellbeing": -4
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o1a",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 7,
+        "money": 4,
+        "wellbeing": -4
+       },
+       "next": "a4"
+      },
+      {
+       "id": "o1b",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Double down to force a breakthrough",
+     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "deltas": {
+      "trust": 9,
+      "bond": -7,
+      "wellbeing": -6
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2a",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 9,
+        "bond": -7,
+        "wellbeing": -6
+       },
+       "next": "a4"
+      },
+      {
+       "id": "o2b",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Slow down and protect your backup plan",
+     "tradeoff": "Preserves your safety floor while giving up speed",
+     "deltas": {
+      "bond": 6,
+      "wellbeing": 5,
+      "trust": -4
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3a",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "bond": 6,
+        "wellbeing": 5,
+        "trust": -4
+       },
+       "next": "a4"
+      },
+      {
+       "id": "o3b",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "why": {
+    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "tags": [
+    "startup",
+    "join_early"
+   ],
+   "scene": {
+    "caption": "Hidden costs start compounding"
+   }
+  },
+  "a4": {
+   "id": "a4",
+   "chapter": "Month 9 · Turning Point",
+   "title": "The unavoidable turning point",
+   "narrative": "A defining pivot arrives: pushing forward demands a steeper price, while pulling back reshapes what you originally hoped for.",
+   "prompt": "What is your call at this turning point?",
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Set explicit boundaries and renegotiate",
+     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "deltas": {
+      "trust": 7,
+      "money": 4,
+      "wellbeing": -4
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "a5",
+     "outcomes": [
+      {
+       "id": "o1a",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 7,
+        "money": 4,
+        "wellbeing": -4
+       },
+       "next": "a5"
+      },
+      {
+       "id": "o1b",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "a5"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Double down to force a breakthrough",
+     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "deltas": {
+      "trust": 9,
+      "bond": -7,
+      "wellbeing": -6
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "a5",
+     "outcomes": [
+      {
+       "id": "o2a",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 9,
+        "bond": -7,
+        "wellbeing": -6
+       },
+       "next": "a5"
+      },
+      {
+       "id": "o2b",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "a5"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Slow down and protect your backup plan",
+     "tradeoff": "Preserves your safety floor while giving up speed",
+     "deltas": {
+      "bond": 6,
+      "wellbeing": 5,
+      "trust": -4
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "a5",
+     "outcomes": [
+      {
+       "id": "o3a",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "bond": 6,
+        "wellbeing": 5,
+        "trust": -4
+       },
+       "next": "a5"
+      },
+      {
+       "id": "o3b",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "a5"
+      }
+     ]
+    }
+   ],
+   "why": {
+    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "tags": [
+    "startup",
+    "join_early"
+   ],
+   "scene": {
+    "caption": "The unavoidable turning point"
+   }
+  },
+  "a5": {
+   "id": "a5",
+   "chapter": "Month 12 · Year-One Reckoning",
+   "title": "Twelve-month reckoning",
+   "narrative": "A full year has passed and earlier trade-offs have hardened into real outcomes. How do you close this chapter?",
+   "prompt": "How do you close out year one?",
+   "zone": "horizon_overlook",
+   "action": "talk_table",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Set explicit boundaries and renegotiate",
+     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "deltas": {
+      "trust": 7,
+      "money": 4,
+      "wellbeing": -4
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1a",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 7,
+        "money": 4,
+        "wellbeing": -4
+       },
+       "next": "@end"
+      },
+      {
+       "id": "o1b",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Double down to force a breakthrough",
+     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "deltas": {
+      "trust": 9,
+      "bond": -7,
+      "wellbeing": -6
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2a",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 9,
+        "bond": -7,
+        "wellbeing": -6
+       },
+       "next": "@end"
+      },
+      {
+       "id": "o2b",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Slow down and protect your backup plan",
+     "tradeoff": "Preserves your safety floor while giving up speed",
+     "deltas": {
+      "bond": 6,
+      "wellbeing": 5,
+      "trust": -4
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3a",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "bond": 6,
+        "wellbeing": 5,
+        "trust": -4
+       },
+       "next": "@end"
+      },
+      {
+       "id": "o3b",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "why": {
+    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "tags": [
+    "startup",
+    "join_early"
+   ],
+   "scene": {
+    "caption": "Twelve-month reckoning"
+   }
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "Month 1 · Opening Move",
+   "title": "Opening: Take the big-company offer and advise evenings",
+   "narrative": "You step onto \"Take the big-company offer and advise evenings\". Initial momentum fades quickly as concrete resource limits and honest reactions from people around you surface.",
+   "prompt": "What do you protect first here?",
+   "zone": "office_tower",
+   "action": "talk_table",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "coin_stack",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Set explicit boundaries and renegotiate",
+     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "deltas": {
+      "trust": 7,
+      "money": 4,
+      "wellbeing": -4
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "b2",
+     "outcomes": [
+      {
+       "id": "o1a",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 7,
+        "money": 4,
+        "wellbeing": -4
+       },
+       "next": "b2"
+      },
+      {
+       "id": "o1b",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "b2"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Double down to force a breakthrough",
+     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "deltas": {
+      "trust": 9,
+      "bond": -7,
+      "wellbeing": -6
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "b2",
+     "outcomes": [
+      {
+       "id": "o2a",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 9,
+        "bond": -7,
+        "wellbeing": -6
+       },
+       "next": "b2"
+      },
+      {
+       "id": "o2b",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "b2"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Slow down and protect your backup plan",
+     "tradeoff": "Preserves your safety floor while giving up speed",
+     "deltas": {
+      "bond": 6,
+      "wellbeing": 5,
+      "trust": -4
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "b2",
+     "outcomes": [
+      {
+       "id": "o3a",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "bond": 6,
+        "wellbeing": 5,
+        "trust": -4
+       },
+       "next": "b2"
+      },
+      {
+       "id": "o3b",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "b2"
+      }
+     ]
+    }
+   ],
+   "why": {
+    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "tags": [
+    "startup",
+    "join_early"
+   ],
+   "scene": {
+    "caption": "Opening: Take the big-company offer and advise evenings"
+   }
+  },
+  "b2": {
+   "id": "b2",
+   "chapter": "Month 3 · First Real Pushback",
+   "title": "Unexpected real-world pushback",
+   "narrative": "Reality pushes back harder than planned. An assumption you counted on hits resistance, exposing sharper financial or interpersonal friction.",
+   "prompt": "How do you answer the pushback?",
+   "zone": "transit_bridge",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Set explicit boundaries and renegotiate",
+     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "deltas": {
+      "trust": 7,
+      "money": 4,
+      "wellbeing": -4
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "b3",
+     "outcomes": [
+      {
+       "id": "o1a",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 7,
+        "money": 4,
+        "wellbeing": -4
+       },
+       "next": "b3"
+      },
+      {
+       "id": "o1b",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "b3"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Double down to force a breakthrough",
+     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "deltas": {
+      "trust": 9,
+      "bond": -7,
+      "wellbeing": -6
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "b3",
+     "outcomes": [
+      {
+       "id": "o2a",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 9,
+        "bond": -7,
+        "wellbeing": -6
+       },
+       "next": "b3"
+      },
+      {
+       "id": "o2b",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "b3"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Slow down and protect your backup plan",
+     "tradeoff": "Preserves your safety floor while giving up speed",
+     "deltas": {
+      "bond": 6,
+      "wellbeing": 5,
+      "trust": -4
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "b3",
+     "outcomes": [
+      {
+       "id": "o3a",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "bond": 6,
+        "wellbeing": 5,
+        "trust": -4
+       },
+       "next": "b3"
+      },
+      {
+       "id": "o3b",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "b3"
+      }
+     ]
+    }
+   ],
+   "why": {
+    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "tags": [
+    "startup",
+    "join_early"
+   ],
+   "scene": {
+    "caption": "Unexpected real-world pushback"
+   }
+  },
+  "b3": {
+   "id": "b3",
+   "chapter": "Month 6 · Hidden Cost Surfaces",
+   "title": "Hidden costs start compounding",
+   "narrative": "Six months in, hidden wear compounds across your energy and savings. You must decide whether to double down or recalibrate.",
+   "prompt": "How do you adjust under rising strain?",
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Set explicit boundaries and renegotiate",
+     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "deltas": {
+      "trust": 7,
+      "money": 4,
+      "wellbeing": -4
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1a",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 7,
+        "money": 4,
+        "wellbeing": -4
+       },
+       "next": "b4"
+      },
+      {
+       "id": "o1b",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Double down to force a breakthrough",
+     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "deltas": {
+      "trust": 9,
+      "bond": -7,
+      "wellbeing": -6
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2a",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 9,
+        "bond": -7,
+        "wellbeing": -6
+       },
+       "next": "b4"
+      },
+      {
+       "id": "o2b",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Slow down and protect your backup plan",
+     "tradeoff": "Preserves your safety floor while giving up speed",
+     "deltas": {
+      "bond": 6,
+      "wellbeing": 5,
+      "trust": -4
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3a",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "bond": 6,
+        "wellbeing": 5,
+        "trust": -4
+       },
+       "next": "b4"
+      },
+      {
+       "id": "o3b",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "why": {
+    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "tags": [
+    "startup",
+    "join_early"
+   ],
+   "scene": {
+    "caption": "Hidden costs start compounding"
+   }
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "Month 9 · Turning Point",
+   "title": "The unavoidable turning point",
+   "narrative": "A defining pivot arrives: pushing forward demands a steeper price, while pulling back reshapes what you originally hoped for.",
+   "prompt": "What is your call at this turning point?",
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Set explicit boundaries and renegotiate",
+     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "deltas": {
+      "trust": 7,
+      "money": 4,
+      "wellbeing": -4
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "b5",
+     "outcomes": [
+      {
+       "id": "o1a",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 7,
+        "money": 4,
+        "wellbeing": -4
+       },
+       "next": "b5"
+      },
+      {
+       "id": "o1b",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "b5"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Double down to force a breakthrough",
+     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "deltas": {
+      "trust": 9,
+      "bond": -7,
+      "wellbeing": -6
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "b5",
+     "outcomes": [
+      {
+       "id": "o2a",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 9,
+        "bond": -7,
+        "wellbeing": -6
+       },
+       "next": "b5"
+      },
+      {
+       "id": "o2b",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "b5"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Slow down and protect your backup plan",
+     "tradeoff": "Preserves your safety floor while giving up speed",
+     "deltas": {
+      "bond": 6,
+      "wellbeing": 5,
+      "trust": -4
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "b5",
+     "outcomes": [
+      {
+       "id": "o3a",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "bond": 6,
+        "wellbeing": 5,
+        "trust": -4
+       },
+       "next": "b5"
+      },
+      {
+       "id": "o3b",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "b5"
+      }
+     ]
+    }
+   ],
+   "why": {
+    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "tags": [
+    "startup",
+    "join_early"
+   ],
+   "scene": {
+    "caption": "The unavoidable turning point"
+   }
+  },
+  "b5": {
+   "id": "b5",
+   "chapter": "Month 12 · Year-One Reckoning",
+   "title": "Twelve-month reckoning",
+   "narrative": "A full year has passed and earlier trade-offs have hardened into real outcomes. How do you close this chapter?",
+   "prompt": "How do you close out year one?",
+   "zone": "horizon_overlook",
+   "action": "talk_table",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Set explicit boundaries and renegotiate",
+     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "deltas": {
+      "trust": 7,
+      "money": 4,
+      "wellbeing": -4
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1a",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 7,
+        "money": 4,
+        "wellbeing": -4
+       },
+       "next": "@end"
+      },
+      {
+       "id": "o1b",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Double down to force a breakthrough",
+     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "deltas": {
+      "trust": 9,
+      "bond": -7,
+      "wellbeing": -6
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2a",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 9,
+        "bond": -7,
+        "wellbeing": -6
+       },
+       "next": "@end"
+      },
+      {
+       "id": "o2b",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Slow down and protect your backup plan",
+     "tradeoff": "Preserves your safety floor while giving up speed",
+     "deltas": {
+      "bond": 6,
+      "wellbeing": 5,
+      "trust": -4
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3a",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "bond": 6,
+        "wellbeing": 5,
+        "trust": -4
+       },
+       "next": "@end"
+      },
+      {
+       "id": "o3b",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "why": {
+    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "tags": [
+    "startup",
+    "join_early"
+   ],
+   "scene": {
+    "caption": "Twelve-month reckoning"
+   }
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "Month 1 · Opening Move",
+   "title": "Opening: Run a 60-day paid sprint together before deciding",
+   "narrative": "You step onto \"Run a 60-day paid sprint together before deciding\". Initial momentum fades quickly as concrete resource limits and honest reactions from people around you surface.",
+   "prompt": "What do you protect first here?",
+   "zone": "home_desk",
+   "action": "talk_table",
+   "mood": "dawn",
+   "actorMode": "duo_split",
+   "prop": "compass",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Set explicit boundaries and renegotiate",
+     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "deltas": {
+      "trust": 7,
+      "money": 4,
+      "wellbeing": -4
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "c2",
+     "outcomes": [
+      {
+       "id": "o1a",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 7,
+        "money": 4,
+        "wellbeing": -4
+       },
+       "next": "c2"
+      },
+      {
+       "id": "o1b",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "c2"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Double down to force a breakthrough",
+     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "deltas": {
+      "trust": 9,
+      "bond": -7,
+      "wellbeing": -6
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c2",
+     "outcomes": [
+      {
+       "id": "o2a",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 9,
+        "bond": -7,
+        "wellbeing": -6
+       },
+       "next": "c2"
+      },
+      {
+       "id": "o2b",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "c2"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Slow down and protect your backup plan",
+     "tradeoff": "Preserves your safety floor while giving up speed",
+     "deltas": {
+      "bond": 6,
+      "wellbeing": 5,
+      "trust": -4
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "c2",
+     "outcomes": [
+      {
+       "id": "o3a",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "bond": 6,
+        "wellbeing": 5,
+        "trust": -4
+       },
+       "next": "c2"
+      },
+      {
+       "id": "o3b",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "c2"
+      }
+     ]
+    }
+   ],
+   "why": {
+    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "tags": [
+    "startup",
+    "join_early"
+   ],
+   "scene": {
+    "caption": "Opening: Run a 60-day paid sprint together before deciding"
+   }
+  },
+  "c2": {
+   "id": "c2",
+   "chapter": "Month 3 · First Real Pushback",
+   "title": "Unexpected real-world pushback",
+   "narrative": "Reality pushes back harder than planned. An assumption you counted on hits resistance, exposing sharper financial or interpersonal friction.",
+   "prompt": "How do you answer the pushback?",
+   "zone": "transit_bridge",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Set explicit boundaries and renegotiate",
+     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "deltas": {
+      "trust": 7,
+      "money": 4,
+      "wellbeing": -4
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "c3",
+     "outcomes": [
+      {
+       "id": "o1a",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 7,
+        "money": 4,
+        "wellbeing": -4
+       },
+       "next": "c3"
+      },
+      {
+       "id": "o1b",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "c3"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Double down to force a breakthrough",
+     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "deltas": {
+      "trust": 9,
+      "bond": -7,
+      "wellbeing": -6
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c3",
+     "outcomes": [
+      {
+       "id": "o2a",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 9,
+        "bond": -7,
+        "wellbeing": -6
+       },
+       "next": "c3"
+      },
+      {
+       "id": "o2b",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "c3"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Slow down and protect your backup plan",
+     "tradeoff": "Preserves your safety floor while giving up speed",
+     "deltas": {
+      "bond": 6,
+      "wellbeing": 5,
+      "trust": -4
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "c3",
+     "outcomes": [
+      {
+       "id": "o3a",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "bond": 6,
+        "wellbeing": 5,
+        "trust": -4
+       },
+       "next": "c3"
+      },
+      {
+       "id": "o3b",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "c3"
+      }
+     ]
+    }
+   ],
+   "why": {
+    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "tags": [
+    "startup",
+    "join_early"
+   ],
+   "scene": {
+    "caption": "Unexpected real-world pushback"
+   }
+  },
+  "c3": {
+   "id": "c3",
+   "chapter": "Month 6 · Hidden Cost Surfaces",
+   "title": "Hidden costs start compounding",
+   "narrative": "Six months in, hidden wear compounds across your energy and savings. You must decide whether to double down or recalibrate.",
+   "prompt": "How do you adjust under rising strain?",
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Set explicit boundaries and renegotiate",
+     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "deltas": {
+      "trust": 7,
+      "money": 4,
+      "wellbeing": -4
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1a",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 7,
+        "money": 4,
+        "wellbeing": -4
+       },
+       "next": "c4"
+      },
+      {
+       "id": "o1b",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Double down to force a breakthrough",
+     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "deltas": {
+      "trust": 9,
+      "bond": -7,
+      "wellbeing": -6
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2a",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 9,
+        "bond": -7,
+        "wellbeing": -6
+       },
+       "next": "c4"
+      },
+      {
+       "id": "o2b",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Slow down and protect your backup plan",
+     "tradeoff": "Preserves your safety floor while giving up speed",
+     "deltas": {
+      "bond": 6,
+      "wellbeing": 5,
+      "trust": -4
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3a",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "bond": 6,
+        "wellbeing": 5,
+        "trust": -4
+       },
+       "next": "c4"
+      },
+      {
+       "id": "o3b",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "why": {
+    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "tags": [
+    "startup",
+    "join_early"
+   ],
+   "scene": {
+    "caption": "Hidden costs start compounding"
+   }
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "Month 9 · Turning Point",
+   "title": "The unavoidable turning point",
+   "narrative": "A defining pivot arrives: pushing forward demands a steeper price, while pulling back reshapes what you originally hoped for.",
+   "prompt": "What is your call at this turning point?",
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_split",
+   "prop": "heart_cracked",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Set explicit boundaries and renegotiate",
+     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "deltas": {
+      "trust": 7,
+      "money": 4,
+      "wellbeing": -4
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "c5",
+     "outcomes": [
+      {
+       "id": "o1a",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 7,
+        "money": 4,
+        "wellbeing": -4
+       },
+       "next": "c5"
+      },
+      {
+       "id": "o1b",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "c5"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Double down to force a breakthrough",
+     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "deltas": {
+      "trust": 9,
+      "bond": -7,
+      "wellbeing": -6
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c5",
+     "outcomes": [
+      {
+       "id": "o2a",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 9,
+        "bond": -7,
+        "wellbeing": -6
+       },
+       "next": "c5"
+      },
+      {
+       "id": "o2b",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "c5"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Slow down and protect your backup plan",
+     "tradeoff": "Preserves your safety floor while giving up speed",
+     "deltas": {
+      "bond": 6,
+      "wellbeing": 5,
+      "trust": -4
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "c5",
+     "outcomes": [
+      {
+       "id": "o3a",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "bond": 6,
+        "wellbeing": 5,
+        "trust": -4
+       },
+       "next": "c5"
+      },
+      {
+       "id": "o3b",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "c5"
+      }
+     ]
+    }
+   ],
+   "why": {
+    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "tags": [
+    "startup",
+    "join_early"
+   ],
+   "scene": {
+    "caption": "The unavoidable turning point"
+   }
+  },
+  "c5": {
+   "id": "c5",
+   "chapter": "Month 12 · Year-One Reckoning",
+   "title": "Twelve-month reckoning",
+   "narrative": "A full year has passed and earlier trade-offs have hardened into real outcomes. How do you close this chapter?",
+   "prompt": "How do you close out year one?",
+   "zone": "horizon_overlook",
+   "action": "talk_table",
+   "mood": "dawn",
+   "actorMode": "duo_split",
+   "prop": "heart_cracked",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "term_sheet"
+    }
+   ],
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Set explicit boundaries and renegotiate",
+     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "deltas": {
+      "trust": 7,
+      "money": 4,
+      "wellbeing": -4
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1a",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 7,
+        "money": 4,
+        "wellbeing": -4
+       },
+       "next": "@end"
+      },
+      {
+       "id": "o1b",
+       "title": "Candid reset clarifies real terms",
+       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Double down to force a breakthrough",
+     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "deltas": {
+      "trust": 9,
+      "bond": -7,
+      "wellbeing": -6
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2a",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "trust": 9,
+        "bond": -7,
+        "wellbeing": -6
+       },
+       "next": "@end"
+      },
+      {
+       "id": "o2b",
+       "title": "Heavy push unlocks concrete traction",
+       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Slow down and protect your backup plan",
+     "tradeoff": "Preserves your safety floor while giving up speed",
+     "deltas": {
+      "bond": 6,
+      "wellbeing": 5,
+      "trust": -4
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3a",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 62,
+       "band": "high",
+       "deltas": {
+        "bond": 6,
+        "wellbeing": 5,
+        "trust": -4
+       },
+       "next": "@end"
+      },
+      {
+       "id": "o3b",
+       "title": "Measured pace absorbs the shock",
+       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
+       "baseWeight": 38,
+       "band": "moderate",
+       "deltas": {
+        "bond": -4,
+        "wellbeing": -3,
+        "money": 5
+       },
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "why": {
+    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "tags": [
+    "startup",
+    "join_early"
+   ],
+   "scene": {
+    "caption": "Twelve-month reckoning"
+   }
+  }
+ },
+ "endings": [
+  {
+   "id": "strong",
+   "title": "Grounded momentum with clear boundaries",
+   "summary": "You navigated real pushback without losing your core floor, earning durable long-term leverage.",
+   "uncertain": [
+    "Watch out for quiet burnout or unspoken drift even when headline progress looks strong."
+   ],
+   "if": {
+    "min": {
+     "trust": 58
+    }
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ],
+   "conclusion": {
+    "headline": "Grounded momentum with clear boundaries: You navigated real pushback without losing your core floor, earning durable long-term leverage.",
+    "fitWhen": "This path holds up when you keep financial buffers explicit and expectations transparent.",
+    "watchOut": "Watch out for quiet burnout or unspoken drift even when headline progress looks strong.",
+    "takeaways": [
+     "Spend two weeks testing your riskiest assumption against real-world evidence.",
+     "Have one candid conversation aligning money boundaries and timelines with key people involved.",
+     "Set a fixed calendar date to review concrete proof before making an irreversible move."
+    ]
+   }
+  },
+  {
+   "id": "strain",
+   "title": "Visible traction, but wellbeing is flashing amber",
+   "summary": "You forced real movement, yet sustained stress and hidden costs are eroding daily peace.",
+   "uncertain": [
+    "The biggest risk exposed here is treating a high-stress sprint as a permanent lifestyle."
+   ],
+   "if": {
+    "max": {
+     "wellbeing": 44
+    }
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ],
+   "conclusion": {
+    "headline": "Visible traction, but wellbeing is flashing amber: You forced real movement, yet sustained stress and hidden costs are eroding daily peace.",
+    "fitWhen": "The direction can work, but the pace you carried is unsustainable without an immediate reset.",
+    "watchOut": "The biggest risk exposed here is treating a high-stress sprint as a permanent lifestyle.",
+    "takeaways": [
+     "Spend two weeks testing your riskiest assumption against real-world evidence.",
+     "Have one candid conversation aligning money boundaries and timelines with key people involved.",
+     "Set a fixed calendar date to review concrete proof before making an irreversible move."
+    ]
+   }
+  },
+  {
+   "id": "balanced",
+   "title": "Clear-eyed trade-offs with options still open",
+   "summary": "This run delivered no fairy tale, yet it exposed the exact constraints you need to verify before committing.",
+   "uncertain": [
+    "Watch closely for unspoken assumptions and hidden friction with people closest to you."
+   ],
+   "if": {},
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ],
+   "conclusion": {
+    "headline": "Clear-eyed trade-offs with options still open: This run delivered no fairy tale, yet it exposed the exact constraints you need to verify before committing.",
+    "fitWhen": "This path works best once your cash buffer and key personal alignments are confirmed in writing.",
+    "watchOut": "Watch closely for unspoken assumptions and hidden friction with people closest to you.",
+    "takeaways": [
+     "Spend two weeks testing your riskiest assumption against real-world evidence.",
+     "Have one candid conversation aligning money boundaries and timelines with key people involved.",
+     "Set a fixed calendar date to review concrete proof before making an irreversible move."
+    ]
+   }
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e1",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "Zhihu account: 校招 offer 怎么选:大厂/国企/小公司,我见过选错的几种结局",
+   "detail": "Zhihu account: 校招 offer 怎么选:大厂/国企/小公司,我见过选错的几种结局 (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
+   "context": "First-hand Zhihu account on this dilemma",
+   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "source_title": "校招 offer 怎么选:大厂/国企/小公司,我见过选错的几种结局",
+   "excerpt": "再说说国企，它是现在应届生的热门选项，但 “国企 = 安稳” 这个认知，同样会制造巨大的误判。 我接触过一个毕业生，手里同时有省会市属国企技术岗和互联网中厂的offer。他一心求稳，毫不犹豫选了国企。入职之后才发现，岗位写的是技术岗，实际定岗是综合行政。他每天的工作是写汇报、整理会议材料、接待检查，技术相关的项目轮不到他。 他原本规划，在国企稳定之余持续打磨专业技术，以后有机会再跳槽。三年过去，他",
+   "source_url": "https://zhuanlan.zhihu.com/p/2103778223637188774",
+   "author_name": "X职说",
+   "tags": [
+    "startup",
+    "join_early"
+   ]
+  },
+  {
+   "id": "e2",
+   "provenance": "zhihu_official_api",
+   "insight_type": "risk",
+   "claim": "Zhihu account: 百万年薪的算法工程师,跳到初创公司,应该怎么谈薪?",
+   "detail": "Zhihu account: 百万年薪的算法工程师,跳到初创公司,应该怎么谈薪? (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
+   "context": "First-hand Zhihu account on this dilemma",
+   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "source_title": "百万年薪的算法工程师,跳到初创公司,应该怎么谈薪?",
+   "excerpt": "干满1年拿25%，之后按月或按季度解锁。拒绝3年悬崖或5年以上超长周期的条款。 3、公司最新估值是多少？ 期权的账面价值 = （最新估值 - 行权价）× 股数。 没有最新估值，谈多少股都没有意义。不要相信口头估值，要看融资轮次和最新一轮融资的估值。 4、离职后行权窗口期多久？ 大厂一般离职后90天内可行权。很多初创会设坑：离职立即作废已成熟期权。一定要争取离职后至少1-2年的行权窗口期。 5、清算",
+   "source_url": "https://zhuanlan.zhihu.com/p/2076771204417970413",
+   "author_name": "宋喜Simon",
+   "tags": [
+    "startup",
+    "join_early"
+   ]
+  },
+  {
+   "id": "e3",
+   "provenance": "zhihu_official_api",
+   "insight_type": "contradiction",
+   "claim": "Zhihu account: 13年经验程序员聊聊如何入职靠谱IT公司",
+   "detail": "Zhihu account: 13年经验程序员聊聊如何入职靠谱IT公司 (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
+   "context": "First-hand Zhihu account on this dilemma",
+   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "source_title": "13年经验程序员聊聊如何入职靠谱IT公司",
+   "excerpt": "3. 口碑与老板人品 ・公司口碑：在脉脉、知乎、看准网等平台搜索公司名，重点看有没有负面新闻，比如“996”、“强制加班”、“随意裁员”等。 ・老板人品：老板的口碑比公司本身更重要。社会上有一句老话：“跟对人，比做对事更重要”。一个靠谱的老板，即使公司暂时困难，也能带你走出低谷；反之，一个心术不正的老板，再好的业务也可能被他搞砸。 面试中：抓住关键问题，问清细节 当你收到面试通知，进入面试环节时，",
+   "source_url": "https://zhuanlan.zhihu.com/p/2064970835383919068",
+   "author_name": "技术胖",
+   "tags": [
+    "startup",
+    "join_early"
+   ]
+  },
+  {
+   "id": "e4",
+   "provenance": "zhihu_official_api",
+   "insight_type": "challenge",
+   "claim": "Zhihu account: Offer 怎么选?大厂、独角兽、创业公司,一篇文章带你了解",
+   "detail": "Zhihu account: Offer 怎么选?大厂、独角兽、创业公司,一篇文章带你了解 (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
+   "context": "First-hand Zhihu account on this dilemma",
+   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "source_title": "Offer 怎么选?大厂、独角兽、创业公司,一篇文章带你了解",
+   "excerpt": "转眼又是一年毕业季，相信大多数应届生都是在面试中挣扎，被 AI 挤压着为数不多的生存空间。 但也有毕业生陷入幸福的烦恼：“手里有几个 Offer，到底选哪个？” 这篇文章就是写给你们的。 大厂、独角兽、初创公司，每份 Offer 都有诱人之处：期权的想象空间、老板描绘的成长蓝图、上市暴富的承诺…… 但几年后你会看到截然不同的结局：有人在大厂成为技术专家，有人在独角兽快速独当一面，有人在创业公司实现",
+   "source_url": "https://zhuanlan.zhihu.com/p/2086430107225305628",
+   "author_name": "力扣（LeetCode）",
+   "tags": [
+    "startup",
+    "join_early"
+   ]
+  }
+ ],
+ "stress": []
+}

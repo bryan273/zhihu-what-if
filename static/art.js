@@ -11,8 +11,9 @@
     day:      { sky1: "#CFE4FF", sky2: "#EFF6FF", desk: "#E4ECF7", deskLine: "#C8D6EA", sun: "#FBBF24", accent: "#2563EB", warm: "#F59E0B", ink: "#1E293B" },
     dawn:     { sky1: "#FDE3C8", sky2: "#FFF7ED", desk: "#EFE9E2", deskLine: "#DDD1C3", sun: "#F59E0B", accent: "#2563EB", warm: "#EA580C", ink: "#1E293B" },
     dusk:     { sky1: "#D9E2FA", sky2: "#FBE8D6", desk: "#E7E5F0", deskLine: "#CFCBDF", sun: "#F97316", accent: "#4F46E5", warm: "#D97706", ink: "#1E293B" },
-    night:    { sky1: "#1E2D4A", sky2: "#2F4368", desk: "#24324B", deskLine: "#3B4E70", sun: "#FDE68A", accent: "#60A5FA", warm: "#F59E0B", ink: "#F8FAFC" },
+    night:    { sky1: "#D9E4FF", sky2: "#F1F5FF", desk: "#E5EAF5", deskLine: "#C9D4E8", sun: "#F59E0B", accent: "#2563EB", warm: "#EA580C", ink: "#1E293B" },
     overcast: { sky1: "#D5DFEC", sky2: "#EEF2F7", desk: "#DFE6EF", deskLine: "#C3CEDD", sun: "#94A3B8", accent: "#475569", warm: "#DC2626", ink: "#1E293B" },
+    love:     { sky1: "#FFE4E6", sky2: "#FFF7ED", desk: "#F9ECEC", deskLine: "#EBD3D6", sun: "#F43F5E", accent: "#E11D48", warm: "#F59E0B", ink: "#1E293B" },
   };
 
   const ALIAS = {
@@ -56,7 +57,7 @@
 
   function envBackdrop(envName, p, time) {
     const sg = gid("sky"), glow = gid("gl");
-    const isNight = time === "night";
+    const isNight = false;
     const sunEl = isNight
       ? `<circle cx="670" cy="76" r="24" fill="#FEF3C7"/><circle cx="681" cy="69" r="22" fill="${p.sky1}"/>`
       : `<circle cx="670" cy="82" r="34" fill="${p.sun}" opacity=".55"/>`;

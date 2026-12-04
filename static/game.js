@@ -38,7 +38,7 @@ let _worldPlay = null;
 
 function app() {
   return {
-    lang: "en", cases: {}, ready: false, loadErr: false, route: { name: "home", id: null, run: null }, menu: false,
+    lang: "en", cases: {}, catalog: [], cat: "all", ready: false, loadErr: false, route: { name: "home", id: null, run: null }, menu: false,
     store: { profiles: {}, runs: {}, custom: {}, lang: null, quests: {} },
     ai: { ok: false, zhihu: false, checked: false, v7: false }, srcs: {}, hots: {}, zd: { key: "", state: "idle", text: "" },
     setup: { step: 0, draft: {} }, stress: false, starting: null, roadErr: null, pend: {},
@@ -96,6 +96,8 @@ function app() {
       this.ready = false; this.loadErr = false;
       try {
         const out = {}; const v = window.WHATIF_V ? "?v=" + window.WHATIF_V : "";
+        const catR = await fetch(`static/data/${this.lang}/catalog.json${v}`);
+        if (catR.ok) this.catalog = await catR.json();
         await Promise.all(CASE_IDS.map(async (id) => {
           let r = await fetch(`static/data/${this.lang}/${id}.json${v}`);
           if (!r.ok && this.lang !== "en") r = await fetch(`static/data/en/${id}.json${v}`);
@@ -104,6 +106,22 @@ function app() {
         }));
         this.cases = out; this.ready = true;
       } catch (e) { this.loadErr = true; }
+    },
+    async ensureCase(id) {
+      if (!id || this.caseById(id)) return true;
+      const v = window.WHATIF_V ? "?v=" + window.WHATIF_V : "";
+      try {
+        let r = await fetch(`static/data/${this.lang}/${id}.json${v}`);
+        if (!r.ok && this.lang !== "en") r = await fetch(`static/data/en/${id}.json${v}`);
+        if (!r.ok) return false;
+        const data = await r.json();
+        this.cases = Object.assign({}, this.cases, { [id]: data });
+        return true;
+      } catch (e) { return false; }
+    },
+    filteredCatalog() {
+      if (!this.catalog.length) return CASE_IDS.map((id) => this.cases[id]).filter(Boolean);
+      return this.cat === "all" ? this.catalog : this.catalog.filter((x) => x.cat === this.cat);
     },
     async health() {
       try {
@@ -137,7 +155,9 @@ function app() {
               const zone = (ev && ev.zone) || (path && path.zone) || "home_desk";
               const action = (ev && ev.action) || "look_horizon";
               const mood = (ev && ev.mood) || (path && path.mood) || "day";
-              _worldPlay = window.WhatIfWorld3D.mountPlay(el, zone, action, mood);
+              const actor = (ev && ev.actorMode) || (path && path.actorMode) || (this.kase.duo ? "duo_close" : "solo");
+              const prop = (ev && ev.prop) || (path && path.prop) || "none";
+              _worldPlay = window.WhatIfWorld3D.mountPlay(el, zone, action, mood, actor, prop);
             }
           }
         }, 40);
@@ -155,10 +175,14 @@ function app() {
     },
 
     // ---------- Routing ----------
-    parse() {
+    async parse() {
       const parts = (location.hash || "#/").replace(/^#\/?/, "").split("?")[0].split("/").filter(Boolean);
       const name = parts[0] || "home";
-      this.route = { name, id: parts[1] || null, run: parts[2] || null };
+      const id = parts[1] || null;
+      if (id && !this.caseById(id) && ["setup", "voices", "roads", "play", "compare"].includes(name)) {
+        await this.ensureCase(id);
+      }
+      this.route = { name, id, run: parts[2] || null };
       this.menu = false; this.ask.open = false; this.beat = null; this.waitNext = false;
       this.hoverChoice = null; this.more = false; this.expPost = {};
       if (name === "setup" && this.hasCase) this.startSetup();
@@ -299,7 +323,8 @@ function app() {
       if (k.custom && !k.paths.length && !k.streaming) this.streamCustomRoads(k.id);
       this.go("#/voices/" + k.id);
     },
-    beginCase(id) {
+    async beginCase(id) {
+      await this.ensureCase(id);
       const k = this.caseById(id); if (!k) return;
       if (k.custom && k.paths && k.paths.length) this.go("#/roads/" + id);
       else if (k.profile && k.profile.length) this.go("#/setup/" + id);
@@ -442,13 +467,15 @@ function app() {
         deltas = Object.entries(h.deltas).filter(([, v]) => v).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).map(([id, v]) => ({ ind: k.indicators.find((i) => i.id === id), v })).filter((x) => x.ind);
       }
 
-      // Move 3D Protagonist to the next 3D zone & show brief cinematic walk cutscene!
+      // Move 3D Protagonist (+ Companion in Duo mode) & spawn story prop!
       const nextEv = !defer && this.run.eventId ? k.events[this.run.eventId] : null;
       const targetZone = c.zone || (nextEv && nextEv.zone) || (ev && ev.zone) || "transit_bridge";
       const targetAct = c.action || (nextEv && nextEv.action) || "look_horizon";
       const targetMood = c.mood || (nextEv && nextEv.mood) || "day";
+      const targetActor = c.actorMode || (nextEv && nextEv.actorMode) || (ev && ev.actorMode) || (k.duo ? "duo_close" : "solo");
+      const targetProp = c.prop || (nextEv && nextEv.prop) || (ev && ev.prop) || "none";
       if (_worldPlay) {
-        _worldPlay.walkTo(targetZone, targetAct, targetMood);
+        _worldPlay.walkTo(targetZone, targetAct, targetMood, targetActor, targetProp);
         _worldPlay.preview((h && h.outcomeBand) || c.band || "moderate", 1);
         this.walking = true;
         setTimeout(() => { this.walking = false; }, 650);
@@ -500,6 +527,22 @@ function app() {
       } else {
         this.prefetchCustom();
       }
+    },
+    atMilestone() {
+      return this.run.status === "active" && (this.run.history.length === 4 || this.run.history.length === 7);
+    },
+    finishNow() {
+      if (!this.hasRun) return;
+      const b = this.beat;
+      let curRun = this.run;
+      if (b && b.cid) {
+        curRun = E.choose(this.caseById(this.kase.id), curRun, b.cid);
+      }
+      const ended = E.finishAtMilestone(this.kase, curRun);
+      this.store.runs = Object.assign({}, this.store.runs, { [ended.id]: ended }); this.save();
+      this.beat = null; this.hoverChoice = null; this.more = false; this.walking = false;
+      if (_worldPlay) _worldPlay.walkTo("horizon_overlook", "look_horizon", "dawn", this.kase.duo ? "duo_close" : "solo", "compass");
+      if (this.kase.custom && this.ai.v7 && !ended.conclusion) this.loadConclusion();
     },
     async loadConclusion() {
       if (this.concluding || !this.hasRun || !this.ai.ok) return;
@@ -637,7 +680,7 @@ function app() {
         const ch = anc.choices.find((c) => c.id === parts[i]);
         story.push(`${anc.title}: ${anc.narrative} -> chose "${ch ? ch.label : "?"}" (${ch && ch.outcomeTitle ? ch.outcomeTitle : (ch ? ch.tradeoff : "")})`);
       }
-      const last = n >= (this.ai.v7 ? 6 : 4);
+      const last = n >= (this.ai.v7 ? 7 : 4);
       const L = k0.lang || "en";
       const inds = k0.indicators && k0.indicators.length ? k0.indicators : this.customInds(L);
       const indDesc = inds.map((x) => `${x.id} (${x.label})`).join(", ");
@@ -664,6 +707,8 @@ function app() {
             zone: c.zone || d.zone || "transit_bridge",
             action: c.action || d.action || "look_horizon",
             mood: c.mood || d.mood || "day",
+            actorMode: c.actorMode || d.actorMode || "solo",
+            prop: c.prop || d.prop || "none",
             outcomeTitle: String(c.outcomeTitle || "").slice(0, 90),
             outcomeText: String(c.outcomeText || "").slice(0, 320),
             band: ["high", "moderate", "low"].includes(c.band) ? c.band : "moderate",
@@ -675,6 +720,7 @@ function app() {
           id: eid, chapter: String(d.chapter || "").slice(0, 30), title: String(d.title || "").slice(0, 70),
           narrative: String(d.text || "").slice(0, 480), prompt: String(d.prompt || "").slice(0, 100),
           zone: d.zone || "transit_bridge", action: d.action || "look_horizon", mood: d.mood || "day",
+          actorMode: d.actorMode || "solo", prop: d.prop || "none",
           anim: ["viaduct", { time: d.mood || "day" }], choices, why: { text: "", evidence: [] }, tags: [],
         };
         const mid = last ? (d.endings || []).find((x) => x.kind === "mid" && x.title) : null;

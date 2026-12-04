@@ -519,6 +519,16 @@
     return errs;
   }
 
+  function finishAtMilestone(kase, run) {
+    const next = JSON.parse(JSON.stringify(run));
+    next.status = "ended";
+    next.endingId = endingFor(kase, next).id;
+    next.eventId = null;
+    next.endedAtMilestone = true;
+    next.updatedAt = Date.now();
+    return next;
+  }
+
   return {
     MODEL_VERSION,
     clamp,
@@ -532,6 +542,7 @@
     visibleChoices,
     evaluateOutcomes,
     choose,
+    finishAtMilestone,
     endingFor,
     drivers,
     replayRun,
