@@ -1,0 +1,3878 @@
+{
+ "id": "debt_payoff",
+ "cat": "money",
+ "order": 20,
+ "category": "Money & Living",
+ "minutes": 6,
+ "version": "2.0",
+ "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
+ "duo": false,
+ "title": "The Debt Equation",
+ "question": "The Debt Equation",
+ "blurb": "A modest bonus lands in your account. Your student and consumer debt sits at 6.8% while your savings earn 1.2%. Three paths open: aggressive payoff, emergency fund first, or refinance and split. Each demands a different kind of courage.",
+ "anim": [
+  "ledger",
+  {
+   "time": "day",
+   "obj": "runway_ledger"
+  }
+ ],
+ "queries": [
+  "提前还贷 还是 留现金理财 真实选择"
+ ],
+ "indicators": [
+  {
+   "id": "cash_runway",
+   "icon": "wallet",
+   "start": 50,
+   "label": "Cash Runway",
+   "hint": "How many months you could cover essentials if income stopped tomorrow."
+  },
+  {
+   "id": "interest_drag",
+   "icon": "trending",
+   "start": 50,
+   "label": "Interest Drag",
+   "hint": "The weight of compounding interest working against you each month."
+  },
+  {
+   "id": "skill_capital",
+   "icon": "book",
+   "start": 50,
+   "label": "Skill Capital",
+   "hint": "Money and time invested in abilities that raise future earning power."
+  },
+  {
+   "id": "sleep_quality",
+   "icon": "heart",
+   "start": 50,
+   "label": "Sleep Quality",
+   "hint": "How well you rest knowing the debt and the safety net are balanced."
+  },
+  {
+   "id": "optionality",
+   "icon": "door",
+   "start": 50,
+   "label": "Optionality",
+   "hint": "Freedom to say no to bad work, move cities, or take a career risk."
+  }
+ ],
+ "profile": [
+  {
+   "id": "income_stability",
+   "label": "How stable is your income right now?",
+   "type": "select",
+   "why": "Stable income makes aggressive payoff safer. Volatile income makes a cash buffer non-negotiable.",
+   "options": [
+    [
+     "steady",
+     "Steady salary, low layoff risk"
+    ],
+    [
+     "variable",
+     "Freelance or commission based"
+    ],
+    [
+     "uncertain",
+     "Contract ending or job search ahead"
+    ]
+   ]
+  },
+  {
+   "id": "debt_type",
+   "label": "What kind of debt weighs most on you?",
+   "type": "select",
+   "why": "Student loans may offer income-driven plans. Credit cards punish delay brutally. The mix changes the math.",
+   "options": [
+    [
+     "student",
+     "Mostly student loans at moderate rates"
+    ],
+    [
+     "consumer",
+     "Credit cards or personal loans at high rates"
+    ],
+    [
+     "mixed",
+     "A blend of both, plus a car note"
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "A",
+   "title": "All-In Payoff",
+   "summary": "Throw the entire bonus and every spare dollar at the debt. Keep only a token cash cushion.",
+   "prologue": "You open the banking app at your home desk. The bonus clears. You move all of it to the loan portal, then set a recurring transfer for the day after each paycheck. The balance drops fast. The emergency fund stays at zero.",
+   "best": [
+    "Debt interest rate is above 6% and fixed",
+    "Income is steady and health insurance is covered"
+   ],
+   "costs": [
+    "No cash buffer for car repairs or medical bills",
+    "Forced to use credit cards if a surprise hits"
+   ],
+   "assumptions": [
+    "No major expense will appear in the next 12 months",
+    "Your job remains secure through the payoff window"
+   ],
+   "zone": "home_desk",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "contract",
+   "start_event": "a1",
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "B",
+   "title": "Safety Net First",
+   "summary": "Park the bonus in a high-yield savings account until you have six months of expenses, then pay steadily.",
+   "prologue": "At the cafe table you sketch a simple rule on a napkin: six months of rent, food, and transport in cash before any extra payment. You open a separate savings account and label it Do Not Touch. The debt minimums continue. The buffer grows.",
+   "best": [
+    "Income feels uncertain or you support others",
+    "You sleep better with a visible cash cushion"
+   ],
+   "costs": [
+    "Interest keeps accruing on the full balance",
+    "Savings yield is far below the debt rate"
+   ],
+   "assumptions": [
+    "A six-month buffer truly covers your essential costs",
+    "You will not raid the fund for lifestyle purchases"
+   ],
+   "zone": "cafe_table",
+   "mood": "day",
+   "actorMode": "solo",
+   "prop": "coin_stack",
+   "start_event": "b1",
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "C",
+   "title": "Refinance and Split",
+   "summary": "Refinance to a lower rate, then divide the surplus between debt principal, a small buffer, and skill or index investing.",
+   "prologue": "At the office tower you spread the refinance offer across the desk. The rate drops by two points. You build a three-way split: half to principal, a quarter to a starter emergency fund, a quarter to a certification course and a low-cost index fund. Nothing is maximized. Everything moves.",
+   "best": [
+    "You qualify for a materially lower refinance rate",
+    "You have the discipline to maintain a three-way split"
+   ],
+   "costs": [
+    "Refinance fees and paperwork take weeks",
+    "Splitting focus means slower progress on every front"
+   ],
+   "assumptions": [
+    "The new rate stays fixed long enough to recoup fees",
+    "Skill investment actually raises your income within two years"
+   ],
+   "zone": "office_tower",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "laptop",
+   "start_event": "c1",
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "start": {}
+  }
+ ],
+ "events": {
+  "a1": {
+   "id": "a1",
+   "chapter": "Month 1",
+   "title": "The First Transfer",
+   "narrative": "You tap 'confirm' and watch the bonus vanish into the loan portal. Your checking account shows a thin cushion. Your roommate asks if you're okay, and you nod, but your hand shakes slightly as you close the app.",
+   "prompt": "How do you handle the first month of all-in payoff?",
+   "scene": {
+    "caption": "Home desk at dawn, phone glowing with a zeroed savings account."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "The bonus is gone, and the emergency fund is zero. Every dollar now goes to the loan.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Automate the recurring transfer and cut all subscriptions.",
+     "tradeoff": "You gain momentum but lose small comforts and flexibility.",
+     "deltas": {
+      "cash_runway": -10,
+      "interest_drag": -12,
+      "skill_capital": -5,
+      "sleep_quality": -5,
+      "optionality": -10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Smooth Sailing",
+       "text": "The transfers clear without a hitch. You feel lighter seeing the balance drop.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": -10,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Unexpected Fee",
+       "text": "Your bank charges an overdraft fee, and you scramble to cover it.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -12,
+        "interest_drag": -5,
+        "skill_capital": 0,
+        "sleep_quality": -10,
+        "optionality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Pick up freelance gigs to replenish cash.",
+     "tradeoff": "You sacrifice sleep and free time for extra income.",
+     "deltas": {
+      "cash_runway": 10,
+      "interest_drag": -10,
+      "skill_capital": 10,
+      "sleep_quality": -12,
+      "optionality": 5
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Gigs Land",
+       "text": "You secure two clients and the extra cash eases the pressure.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": 0,
+        "skill_capital": 10,
+        "sleep_quality": -5,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Dry Spell",
+       "text": "No responses to your pitches. The silence stretches, and you worry.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": -5,
+        "skill_capital": 0,
+        "sleep_quality": -10,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "skill_capital": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ask your boss for a raise to boost income.",
+     "tradeoff": "You risk awkwardness and possible rejection.",
+     "deltas": {
+      "cash_runway": 0,
+      "interest_drag": -5,
+      "skill_capital": 5,
+      "sleep_quality": -5,
+      "optionality": 0
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Raise Granted",
+       "text": "Your boss nods and approves a 5% raise. You exhale.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 10,
+        "interest_drag": -10,
+        "skill_capital": 5,
+        "sleep_quality": 0,
+        "optionality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Raise Denied",
+       "text": "Your boss cites budget cuts. You leave feeling deflated.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "Month 4",
+   "title": "Momentum Builds",
+   "narrative": "The loan balance has dropped by a third. You've found a rhythm: packed lunches, no impulse buys, and a side gig that pays reliably. Friends notice your discipline, and you feel a quiet pride.",
+   "prompt": "With momentum on your side, how do you push forward?",
+   "scene": {
+    "caption": "Cafe table at dusk, laptop open to a declining loan balance."
+   },
+   "zone": "cafe_table",
+   "action": "work_laptop",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Your consistent transfers are working, but your cash cushion is still thin.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Increase the monthly transfer by 10%.",
+     "tradeoff": "You accelerate payoff but leave even less breathing room.",
+     "deltas": {
+      "cash_runway": -10,
+      "interest_drag": -12,
+      "skill_capital": 0,
+      "sleep_quality": -5,
+      "optionality": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Smooth Acceleration",
+       "text": "The higher transfers clear without issue. The balance plummets.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": -10,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Tight Squeeze",
+       "text": "An unexpected bill forces you to pause the extra transfer.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -12,
+        "interest_drag": -5,
+        "skill_capital": 0,
+        "sleep_quality": -10,
+        "optionality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Use the momentum to negotiate a lower interest rate.",
+     "tradeoff": "You spend time on hold and risk rejection.",
+     "deltas": {
+      "cash_runway": 0,
+      "interest_drag": -12,
+      "skill_capital": 5,
+      "sleep_quality": -5,
+      "optionality": 0
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Rate Reduced",
+       "text": "The lender agrees to lower your APR by 2%. You save hundreds.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": -12,
+        "skill_capital": 5,
+        "sleep_quality": 0,
+        "optionality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Negotiation Fails",
+       "text": "The rep politely declines. You hang up frustrated.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 0,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "skill_capital": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Celebrate small wins with a cheap dinner out.",
+     "tradeoff": "You spend a little cash but boost morale.",
+     "deltas": {
+      "cash_runway": -5,
+      "interest_drag": 0,
+      "skill_capital": 0,
+      "sleep_quality": 10,
+      "optionality": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Morale Boost",
+       "text": "The dinner recharges you. You return to the grind with renewed focus.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 0,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": 10,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Guilt Trip",
+       "text": "You obsess over the expense and lose sleep.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "Month 4",
+   "title": "Friction and Setback",
+   "narrative": "Your car breaks down. The repair bill wipes out your thin cushion. You put it on a credit card, and the interest drag climbs. The all-in plan feels like a trap.",
+   "prompt": "How do you respond to the setback?",
+   "scene": {
+    "caption": "Night apartment, bills spread on the table, a looming credit card statement."
+   },
+   "zone": "night_apartment",
+   "action": "read_contract",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "The emergency fund is zero, and the unexpected expense has set you back.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Pause debt payments and rebuild a small cushion.",
+     "tradeoff": "You lose momentum but regain stability.",
+     "deltas": {
+      "cash_runway": 12,
+      "interest_drag": 10,
+      "skill_capital": 0,
+      "sleep_quality": 5,
+      "optionality": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Stability Regained",
+       "text": "You save $500 in a month, and the anxiety eases.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": 5,
+        "skill_capital": 0,
+        "sleep_quality": 10,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Interest Piles Up",
+       "text": "The paused payments cause interest to accrue faster. You feel stuck.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": 12,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Take a short-term loan from a friend to cover the repair.",
+     "tradeoff": "You lean on a relationship and owe a favor.",
+     "deltas": {
+      "cash_runway": 10,
+      "interest_drag": 0,
+      "skill_capital": 0,
+      "sleep_quality": -5,
+      "optionality": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Friend Helps",
+       "text": "Your friend lends you the money interest-free. You promise to repay soon.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": -5,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Awkward Tension",
+       "text": "Your friend hesitates, and you sense discomfort. The help comes with strings.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -10,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Sell unused items to cover the repair.",
+     "tradeoff": "You part with possessions but avoid new debt.",
+     "deltas": {
+      "cash_runway": 10,
+      "interest_drag": 0,
+      "skill_capital": 0,
+      "sleep_quality": 0,
+      "optionality": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Quick Sales",
+       "text": "You sell old electronics and furniture, raising enough cash.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Low Offers",
+       "text": "Buyers lowball you, and you barely cover half the repair.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": 5,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "Month 8",
+   "title": "Recovery and Resolve",
+   "narrative": "You've weathered the setback. The loan balance is lower, but your cash cushion is still fragile. You've learned to anticipate surprises, and you're determined to finish strong.",
+   "prompt": "With the finish line in sight, how do you proceed?",
+   "scene": {
+    "caption": "Horizon overlook at dawn, city lights fading as you plan the final push."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "You've recovered from the setback, but the final stretch requires careful balance.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Stay the course with automated transfers.",
+     "tradeoff": "You maintain discipline but forgo flexibility.",
+     "deltas": {
+      "cash_runway": -5,
+      "interest_drag": -10,
+      "skill_capital": 0,
+      "sleep_quality": 0,
+      "optionality": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Steady Progress",
+       "text": "The transfers continue without issue. The balance drops steadily.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": -10,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Minor Hiccup",
+       "text": "A small expense forces you to adjust the transfer down temporarily.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -10,
+        "interest_drag": -5,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Take on a weekend side gig to accelerate.",
+     "tradeoff": "You sacrifice rest but boost income.",
+     "deltas": {
+      "cash_runway": 10,
+      "interest_drag": -5,
+      "skill_capital": 5,
+      "sleep_quality": -10,
+      "optionality": 0
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Gig Pays Off",
+       "text": "The extra income lets you make a lump-sum payment.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": -10,
+        "skill_capital": 5,
+        "sleep_quality": -5,
+        "optionality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Burnout",
+       "text": "The extra hours wear you down, and your performance slips.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -12,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Sell your car and use public transit.",
+     "tradeoff": "You free up cash but lose convenience.",
+     "deltas": {
+      "cash_runway": 12,
+      "interest_drag": -5,
+      "skill_capital": 0,
+      "sleep_quality": -5,
+      "optionality": -10
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Car Sold",
+       "text": "You sell the car for a decent price, boosting your payoff fund.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": -10,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Transit Struggles",
+       "text": "The commute is exhausting, and you miss the car's convenience.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -12,
+        "optionality": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "a4": {
+   "id": "a4",
+   "chapter": "Month 12 Reckoning",
+   "title": "The Final Reckoning",
+   "narrative": "One year in. The loan balance is dramatically lower, but your emergency fund is still thin. You've proven you can endure, but at what cost? You stare at the numbers, weighing pride against fragility.",
+   "prompt": "How do you assess the year and plan ahead?",
+   "scene": {
+    "caption": "Night apartment, laptop glow revealing a near-zero loan balance and a thin savings account."
+   },
+   "zone": "night_apartment",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "The all-in strategy has paid off the debt faster, but left little room for error.",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Keep pushing until the debt is zero.",
+     "tradeoff": "You finish the debt but remain vulnerable.",
+     "deltas": {
+      "cash_runway": -10,
+      "interest_drag": -12,
+      "skill_capital": 0,
+      "sleep_quality": -5,
+      "optionality": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Debt Free",
+       "text": "You make the final payment. The loan is gone, and you feel a surge of relief.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": -12,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Close Call",
+       "text": "An unexpected expense nearly derails you, but you scrape by.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -12,
+        "interest_drag": -10,
+        "skill_capital": 0,
+        "sleep_quality": -10,
+        "optionality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Shift focus to building an emergency fund.",
+     "tradeoff": "You slow debt payoff but gain security.",
+     "deltas": {
+      "cash_runway": 12,
+      "interest_drag": 5,
+      "skill_capital": 0,
+      "sleep_quality": 10,
+      "optionality": 10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Cushion Built",
+       "text": "You save three months of expenses. The anxiety fades.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": 10,
+        "optionality": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Slow Progress",
+       "text": "Saving is harder than expected. The cushion grows slowly.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 10,
+        "interest_drag": 5,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Refinance to lower interest and extend the term.",
+     "tradeoff": "You reduce monthly pressure but pay more over time.",
+     "deltas": {
+      "cash_runway": 10,
+      "interest_drag": -10,
+      "skill_capital": 0,
+      "sleep_quality": 5,
+      "optionality": 5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Refinance Approved",
+       "text": "You secure a lower rate, easing monthly pressure.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": -12,
+        "skill_capital": 0,
+        "sleep_quality": 5,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Refinance Denied",
+       "text": "Your application is rejected due to thin credit history.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 0,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "Month 1",
+   "title": "The Do Not Touch Account",
+   "narrative": "You open the high-yield savings account and nickname it Do Not Touch. The bonus lands and you move it there in one click. Your roommate laughs: 'You're saving to save?' You tape the napkin rule to your monitor.",
+   "prompt": "The first month of safety-net-first. How do you anchor the habit?",
+   "scene": {
+    "caption": "Home desk at dawn, laptop open to a savings account, a taped napkin rule on the monitor."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "You need a buffer before you can attack debt without fear. The rule on the napkin is your anchor.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Automate a fixed transfer on payday",
+     "tradeoff": "Less cash for fun now, but the buffer grows without willpower.",
+     "deltas": {
+      "cash_runway": 8,
+      "optionality": 3,
+      "sleep_quality": 2
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Set and forget",
+       "text": "The transfer clears before you can spend it. The buffer ticks up and you sleep a little easier.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "sleep_quality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "A small leak",
+       "text": "You forget to adjust the amount after a bill change. The transfer bounces once and you feel the sting.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 2,
+        "interest_drag": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Keep the bonus in checking for a month",
+     "tradeoff": "You can cover an emergency now, but the money is too easy to spend.",
+     "deltas": {
+      "cash_runway": 4,
+      "optionality": -2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "No emergency, no spend",
+       "text": "You resist the urge to upgrade your laptop. The bonus stays put, but it's not earning much.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 4,
+        "interest_drag": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "A tempting sale",
+       "text": "A flash sale on flights to see family. You dip into the bonus and the buffer shrinks.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -6,
+        "optionality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ask your boss for a cost-of-living raise",
+     "tradeoff": "More income helps the buffer, but the conversation is awkward.",
+     "deltas": {
+      "cash_runway": 5,
+      "skill_capital": 2,
+      "sleep_quality": -2
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "suitcase",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A small win",
+       "text": "Your boss nods: 'Let me see what I can do.' A 3% bump lands next paycheck.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 5,
+        "skill_capital": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Not now",
+       "text": "'We're on a freeze,' she says. You leave with a pit in your stomach and no raise.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -2,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "Month 4",
+   "title": "The Buffer Holds",
+   "narrative": "The savings account has three months of expenses. You feel a strange calm. Then your car's transmission slips. The mechanic quotes $1,800. You can cover it without touching debt, but it stings.",
+   "prompt": "The buffer is working. How do you handle the car repair?",
+   "scene": {
+    "caption": "Cafe table at dusk, a repair estimate on the table, your laptop showing the savings balance."
+   },
+   "zone": "cafe_table",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "The emergency fund exists for exactly this. But spending it feels like failure.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Pay from the buffer",
+     "tradeoff": "The buffer shrinks, but you avoid new debt.",
+     "deltas": {
+      "cash_runway": -10,
+      "interest_drag": -2,
+      "sleep_quality": 2
+     },
+     "zone": "cafe_table",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Crisis averted",
+       "text": "You swipe the card, wince, and drive home. The car runs. The buffer is thinner but intact.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -10,
+        "sleep_quality": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "A second opinion",
+       "text": "You find a cheaper mechanic, but the delay costs you a week of transit stress.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -6,
+        "sleep_quality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Put it on a credit card",
+     "tradeoff": "The buffer stays, but interest starts eating at you.",
+     "deltas": {
+      "cash_runway": 0,
+      "interest_drag": 5,
+      "sleep_quality": -2
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Plastic peace of mind",
+       "text": "You keep the buffer, but the new balance nags at you every time you open the app.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": 5,
+        "sleep_quality": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "A 0% offer",
+       "text": "You transfer the balance to a 0% card. The interest pauses, but the clock ticks.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": 1,
+        "optionality": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Borrow from a friend",
+     "tradeoff": "No interest, but the relationship carries the weight.",
+     "deltas": {
+      "cash_runway": -2,
+      "sleep_quality": -3,
+      "optionality": -2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A quiet favor",
+       "text": "Your friend transfers the money without a word. You feel grateful and small.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -2,
+        "sleep_quality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "An awkward ask",
+       "text": "They hesitate, then say yes. The pause echoes in your head for weeks.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": -3,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "Month 4",
+   "title": "The Buffer Breaks",
+   "narrative": "You kept the bonus in checking and now it's gone: a surprise tax bill, a vet visit, and a cracked phone. The savings account sits at one month of expenses. You feel exposed.",
+   "prompt": "The safety net has a hole. How do you repair it?",
+   "scene": {
+    "caption": "Night apartment, bills spread on the table, a phone with a cracked screen."
+   },
+   "zone": "night_apartment",
+   "action": "read_contract",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "You need to rebuild the buffer, but the debt minimums are due and your paycheck is already stretched.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Pause extra debt payments",
+     "tradeoff": "Interest grows, but you can rebuild cash fast.",
+     "deltas": {
+      "cash_runway": 6,
+      "interest_drag": 4,
+      "sleep_quality": -1
+     },
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Breathing room",
+       "text": "You skip the extra payment and the buffer creeps back up. The interest accrues quietly.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 6,
+        "interest_drag": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "A tighter budget",
+       "text": "You cut groceries to beans and rice. The buffer grows, but you're hungry and irritable.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 4,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Take a side gig",
+     "tradeoff": "More cash, but your evenings and weekends disappear.",
+     "deltas": {
+      "cash_runway": 8,
+      "skill_capital": 3,
+      "sleep_quality": -4
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Freelance flow",
+       "text": "A small design gig pays $500. You rebuild the buffer, but your eyes ache.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "skill_capital": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Burnout",
+       "text": "You take on too much and get sick. The buffer grows, but you miss a week of work.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 2,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ask family for a short loan",
+     "tradeoff": "The buffer rebounds, but the conversation is humbling.",
+     "deltas": {
+      "cash_runway": 10,
+      "sleep_quality": -2,
+      "optionality": -3
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A helping hand",
+       "text": "Your parents transfer the money with a sigh. You feel relieved and ashamed.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 10,
+        "sleep_quality": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "A lecture",
+       "text": "They help, but not before a long talk about responsibility. You feel like a teenager.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": -4,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "Month 8",
+   "title": "Steady As She Goes",
+   "narrative": "The buffer is back to four months. You've been paying minimums plus a little extra. A coworker mentions refinancing to a lower rate. You wonder if you should shake the tree.",
+   "prompt": "With the safety net holding, do you change course?",
+   "scene": {
+    "caption": "Transit bridge at dusk, you looking at your phone with a refinance offer."
+   },
+   "zone": "transit_bridge",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "The steady path is working, but you're curious if you can accelerate without losing safety.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Stay the course",
+     "tradeoff": "Slow and steady, but you miss a chance to save on interest.",
+     "deltas": {
+      "cash_runway": 4,
+      "interest_drag": -1,
+      "sleep_quality": 2
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Consistency pays",
+       "text": "You keep the rule. The buffer grows and the debt shrinks, inch by inch.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 4,
+        "interest_drag": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "A missed opportunity",
+       "text": "Rates drop further. You feel a pang of regret but stick to the plan.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Refinance to a lower rate",
+     "tradeoff": "Less interest, but paperwork and a temporary hit to your credit.",
+     "deltas": {
+      "interest_drag": -4,
+      "cash_runway": -2,
+      "sleep_quality": -1
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "A smoother road",
+       "text": "The new loan halves your interest. You breathe easier, despite the paperwork.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -5,
+        "cash_runway": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Fine print",
+       "text": "The new terms include a fee you missed. The savings are smaller than promised.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -2,
+        "cash_runway": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Split the surplus: half debt, half index fund",
+     "tradeoff": "You hedge your bets, but neither goal gets full force.",
+     "deltas": {
+      "cash_runway": 0,
+      "interest_drag": -1,
+      "optionality": 4,
+      "skill_capital": 2
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A balanced plate",
+       "text": "The debt drops a little, the index fund grows a little. You feel oddly satisfied.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "optionality": 5,
+        "interest_drag": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Market jitters",
+       "text": "The index fund dips. You second-guess the split and feel silly.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": 1,
+        "sleep_quality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "Month 12",
+   "title": "The Reckoning",
+   "narrative": "One year in. The savings account holds five months of expenses. The debt is smaller but still there. You sit at the airport gate, waiting to board a flight for a job interview that could change everything.",
+   "prompt": "With a solid safety net, do you take the leap?",
+   "scene": {
+    "caption": "Airport gate at dawn, you with a suitcase, looking at the departure board."
+   },
+   "zone": "airport_gate",
+   "action": "wait_luggage",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "suitcase",
+   "why": {
+    "text": "The buffer gives you the courage to consider a risk. But the debt still anchors you.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Take the job",
+     "tradeoff": "Higher pay, but relocation costs and uncertainty.",
+     "deltas": {
+      "cash_runway": -5,
+      "skill_capital": 8,
+      "optionality": 5,
+      "sleep_quality": -2
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Wings",
+       "text": "The interview goes well. You get the offer and a chance to start fresh.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "skill_capital": 8,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Not this time",
+       "text": "They choose another candidate. You fly home, deflated but still employed.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -3,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Stay put and pay down debt",
+     "tradeoff": "Stability, but you wonder what if.",
+     "deltas": {
+      "cash_runway": 2,
+      "interest_drag": -3,
+      "optionality": -2
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "The slow burn",
+       "text": "You funnel the extra into debt. The balance drops and you feel a quiet pride.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -3,
+        "cash_runway": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Restless",
+       "text": "You pay the debt, but a part of you feels stuck. The what-if lingers.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": -4,
+        "sleep_quality": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Negotiate a remote start",
+     "tradeoff": "You keep your safety net and test the new role.",
+     "deltas": {
+      "cash_runway": 3,
+      "skill_capital": 5,
+      "optionality": 3,
+      "sleep_quality": 1
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A bridge",
+       "text": "They agree to a three-month remote trial. You keep your buffer and gain a new skill.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "skill_capital": 5,
+        "optionality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "A firm no",
+       "text": "They want you on-site. You decline and stay put, wondering.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": -2,
+        "sleep_quality": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "Month 1",
+   "title": "The Three-Way Split",
+   "narrative": "You sign the refinance papers at the cafe table. Half the surplus goes to principal, a quarter to a starter emergency fund, a quarter to a certification course and an index fund. Your partner squints at the spreadsheet and asks if you're just spreading hope thin.",
+   "prompt": "How do you hold the split together?",
+   "scene": {
+    "caption": "A cafe table with a contract, a laptop, and a coin stack."
+   },
+   "zone": "cafe_table",
+   "action": "read_contract",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "The refinance lowers the rate, but the split only works if you defend it.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Show the math and hold the split",
+     "tradeoff": "You spend an evening explaining the plan, but your partner nods by the end.",
+     "deltas": {
+      "cash_runway": 5,
+      "interest_drag": -5,
+      "sleep_quality": 3
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Shared resolve",
+       "text": "Your partner helps you automate the transfers. The split feels like a team rule now.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "interest_drag": -6,
+        "sleep_quality": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Quiet doubt",
+       "text": "They agree for now, but you catch them checking the account twice that week.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 3,
+        "sleep_quality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Shift a slice to the emergency fund",
+     "tradeoff": "You ease the tension by padding the buffer, but the principal barely moves.",
+     "deltas": {
+      "cash_runway": 8,
+      "interest_drag": 3,
+      "sleep_quality": 2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "A softer landing",
+       "text": "The bigger buffer calms the room. You sleep better, even as interest ticks up.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 10,
+        "interest_drag": 4,
+        "sleep_quality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "The principal stalls",
+       "text": "Your partner relaxes, but the debt balance barely budges. You feel the drag.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": 6,
+        "optionality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Push for a tighter split",
+     "tradeoff": "You argue for more to principal, risking the peace you just bought.",
+     "deltas": {
+      "interest_drag": -8,
+      "sleep_quality": -4,
+      "optionality": 2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Hard-won focus",
+       "text": "The argument clears the air. You both agree to squeeze the buffer for now.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -10,
+        "cash_runway": -3,
+        "sleep_quality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "A raw evening",
+       "text": "Voices rise. The split holds, but the trust takes a dent you'll need to repair.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -6,
+        "sleep_quality": -6,
+        "cash_runway": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "Month 4",
+   "title": "Momentum on the Bridge",
+   "narrative": "Four months in, the split is working. The principal is down, the emergency fund has a pulse, and you finish the certification module on your commute. Your partner asks if you can finally loosen the reins a little.",
+   "prompt": "Do you protect the momentum or give yourselves some air?",
+   "scene": {
+    "caption": "A train bridge at dawn, laptop open on your knees."
+   },
+   "zone": "transit_bridge",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "laptop",
+   "why": {
+    "text": "The split is holding. Small wins are compounding, but so is the urge to relax.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Hold the split exactly",
+     "tradeoff": "You keep the discipline, but the routine starts to feel rigid.",
+     "deltas": {
+      "interest_drag": -6,
+      "cash_runway": 4,
+      "sleep_quality": -2
+     },
+     "zone": "transit_bridge",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Steady progress",
+       "text": "The numbers keep improving. You feel the quiet satisfaction of a plan that holds.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -8,
+        "cash_runway": 6,
+        "optionality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 35
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Restless routine",
+       "text": "The discipline pays off, but you catch yourself craving a little breathing room.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -5,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Loosen the buffer slightly",
+     "tradeoff": "You give yourselves a small cushion, but the principal slows.",
+     "deltas": {
+      "cash_runway": 6,
+      "interest_drag": 3,
+      "sleep_quality": 2
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "A little air",
+       "text": "The small cushion eases the pressure. You both breathe easier and keep going.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "sleep_quality": 4,
+        "interest_drag": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Slippery slope",
+       "text": "The cushion feels good, so you dip into it again. The principal stalls.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 2,
+        "interest_drag": 5,
+        "optionality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Double down on the certification",
+     "tradeoff": "You invest more in skill capital, but the debt gets less attention.",
+     "deltas": {
+      "skill_capital": 8,
+      "interest_drag": 4,
+      "cash_runway": -3
+     },
+     "zone": "transit_bridge",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "diploma",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A new door",
+       "text": "The certification opens a conversation with your manager about a raise.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "skill_capital": 10,
+        "optionality": 5,
+        "interest_drag": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Stretched thin",
+       "text": "The extra study hours eat into sleep. You pass the exam but feel frayed.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "skill_capital": 6,
+        "sleep_quality": -5,
+        "interest_drag": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "Month 4",
+   "title": "Friction at the Table",
+   "narrative": "The split is fraying. Your partner feels the buffer is too thin, and you both keep revisiting the same argument. The refinance saved money, but the tension is costing you sleep. Something has to give.",
+   "prompt": "How do you handle the pushback?",
+   "scene": {
+    "caption": "A kitchen table at night, contract pushed aside, faces tight."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "The split is causing friction. You need to either repair it or face a harder truth.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Pause and renegotiate the split",
+     "tradeoff": "You lose some momentum, but you might save the partnership.",
+     "deltas": {
+      "cash_runway": 4,
+      "interest_drag": 3,
+      "sleep_quality": 4
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "A new agreement",
+       "text": "You both give a little. The split shifts, but the tension eases.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 6,
+        "sleep_quality": 6,
+        "interest_drag": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Unresolved",
+       "text": "You agree to disagree. The plan holds, but the silence lingers.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 2,
+        "sleep_quality": -2,
+        "interest_drag": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Hold firm on the original split",
+     "tradeoff": "You protect the plan, but the pushback hardens.",
+     "deltas": {
+      "interest_drag": -4,
+      "sleep_quality": -5,
+      "optionality": -2
+     },
+     "zone": "night_apartment",
+     "action": "read_contract",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Stubborn progress",
+       "text": "The numbers improve, but the dinner table stays quiet for days.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -6,
+        "sleep_quality": -4,
+        "cash_runway": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "A cold war",
+       "text": "You win the argument. The split holds, but the partnership feels brittle.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -3,
+        "sleep_quality": -8,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Seek outside advice",
+     "tradeoff": "You bring in a counselor, spending money and pride.",
+     "deltas": {
+      "cash_runway": -5,
+      "sleep_quality": 5,
+      "optionality": 3
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A fresh frame",
+       "text": "The counselor helps you see the split as a shared goal, not a tug-of-war.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -3,
+        "sleep_quality": 8,
+        "optionality": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Costly detour",
+       "text": "The session drains your buffer and doesn't fully land. You leave unsure.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -8,
+        "sleep_quality": 2,
+        "optionality": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "Month 8",
+   "title": "The Horizon Check",
+   "narrative": "Eight months in, you stand at the office window and take stock. The split survived its rough patch. The principal is lower, the buffer is real, and the certification is nearly done. But you wonder if you've been too cautious.",
+   "prompt": "Do you stay the course or push for more?",
+   "scene": {
+    "caption": "A high office window at dusk, city lights beginning to show."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "The split has held. Now you must decide whether to protect it or stretch it.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Stay the course",
+     "tradeoff": "You keep the steady path, but wonder about missed upside.",
+     "deltas": {
+      "cash_runway": 5,
+      "interest_drag": -4,
+      "optionality": 2
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Quiet confidence",
+       "text": "The numbers are solid. You feel the calm of a plan that fits your life.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "interest_drag": -6,
+        "sleep_quality": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "A flicker of doubt",
+       "text": "You stay the course, but a small voice asks if you're playing it too safe.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 4,
+        "interest_drag": -3,
+        "optionality": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Push more to principal",
+     "tradeoff": "You accelerate debt payoff, thinning the buffer.",
+     "deltas": {
+      "interest_drag": -8,
+      "cash_runway": -5,
+      "sleep_quality": -2
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Debt shrinks fast",
+       "text": "The principal drops sharply. You feel lighter, even with a thinner cushion.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -10,
+        "cash_runway": -3,
+        "optionality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Thin ice",
+       "text": "The debt falls, but the buffer is dangerously low. One surprise and you're exposed.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -8,
+        "cash_runway": -8,
+        "sleep_quality": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Invest more in the index fund",
+     "tradeoff": "You bet on growth, accepting slower debt reduction.",
+     "deltas": {
+      "optionality": 6,
+      "interest_drag": 3,
+      "cash_runway": -2
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A growing stake",
+       "text": "The index fund grows. You feel the quiet thrill of owning a piece of the future.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "optionality": 8,
+        "cash_runway": 3,
+        "interest_drag": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Market jitters",
+       "text": "The fund dips. You second-guess the choice as the debt sits a little longer.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": 4,
+        "interest_drag": 4,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "Month 12 Reckoning",
+   "title": "The Ledger and the Life",
+   "narrative": "One year later, you sit at the kitchen table with the ledger open. The debt is smaller, the buffer exists, and the certification is done. But the year cost you something in sleep and certainty. You ask yourself if the split was worth it.",
+   "prompt": "What do you tell yourself about the year?",
+   "scene": {
+    "caption": "A kitchen table at dawn, ledger and coffee, a single coin stack."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "coin_stack",
+   "why": {
+    "text": "The year is done. You must weigh the split's gains against its costs.",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Celebrate the balance",
+     "tradeoff": "You honor the small wins, even if nothing was maximized.",
+     "deltas": {
+      "sleep_quality": 5,
+      "optionality": 3,
+      "cash_runway": 2
+     },
+     "zone": "home_desk",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "A life in balance",
+       "text": "You close the ledger with a sense of quiet pride. The split held, and so did you.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 8,
+        "optionality": 5,
+        "cash_runway": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Mixed feelings",
+       "text": "You see the progress, but the year's strain lingers. You wonder about the road not taken.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": 2,
+        "optionality": 2,
+        "interest_drag": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Commit to another year",
+     "tradeoff": "You double down on the split, hoping for deeper progress.",
+     "deltas": {
+      "interest_drag": -5,
+      "skill_capital": 4,
+      "sleep_quality": -3
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Renewed focus",
+       "text": "You map out year two with clearer eyes. The split becomes a lifestyle, not a sprint.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -8,
+        "skill_capital": 6,
+        "optionality": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 25
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Fatigue sets in",
+       "text": "You commit, but the thought of another year of discipline feels heavy.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -4,
+        "sleep_quality": -6,
+        "skill_capital": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Rethink the split",
+     "tradeoff": "You admit the plan needs a change, risking the progress you've made.",
+     "deltas": {
+      "optionality": 5,
+      "cash_runway": -3,
+      "sleep_quality": 2
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A wiser plan",
+       "text": "You and your partner redesign the split with what you've learned. It fits better now.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "optionality": 7,
+        "sleep_quality": 5,
+        "cash_runway": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Unsettled",
+       "text": "The rethinking opens old arguments. You end the year unsure of the path forward.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": 3,
+        "sleep_quality": -3,
+        "cash_runway": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  }
+ },
+ "endings": [
+  {
+   "id": "clean_break",
+   "title": "Clean Break",
+   "summary": "The debt vanishes faster than expected. You stand at the horizon with no balance and a thin but real cash cushion.",
+   "if": {
+    "min": {
+     "interest_drag": 70,
+     "cash_runway": 40
+    }
+   },
+   "uncertain": [
+    "Whether the lack of a full emergency fund will matter next year",
+    "If the discipline that paid off debt will transfer to saving"
+   ],
+   "conclusion": {
+    "headline": "You traded comfort for speed and won, but the safety net is thin.",
+    "fitWhen": "Your income is steady and the debt rate is high enough that every extra dollar saved interest.",
+    "watchOut": "One uninsured medical bill could force you back onto credit cards at a worse rate.",
+    "takeaways": [
+     "Redirect the old payment amount into savings automatically the month the debt hits zero.",
+     "Build the emergency fund to three months before celebrating with any spending.",
+     "Keep the loan payoff confirmation in a folder for your credit report review."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "cushioned_slowdown",
+   "title": "Cushioned Slowdown",
+   "summary": "Your emergency fund is healthy, but the debt balance barely moves. Interest quietly eats the difference.",
+   "if": {
+    "min": {
+     "cash_runway": 70,
+     "interest_drag": 30
+    }
+   },
+   "uncertain": [
+    "Whether the savings yield will ever approach the debt rate",
+    "If you are using the buffer as an excuse to avoid the payoff"
+   ],
+   "conclusion": {
+    "headline": "Safety came first, and it cost you. The buffer is real, the interest is real too.",
+    "fitWhen": "Your income is unpredictable or you support family members who depend on you.",
+    "watchOut": "A permanent six-month buffer with a 6% debt is a slow leak, not a strategy.",
+    "takeaways": [
+     "Once the buffer hits six months, switch every extra dollar to the highest-rate debt.",
+     "Move the buffer to a high-yield account so it at least fights inflation.",
+     "Set a calendar reminder every quarter to rebalance the buffer versus the debt."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "split_equilibrium",
+   "title": "Split Equilibrium",
+   "summary": "The refinance worked. Debt, buffer, and skill investment all move forward at once. Nothing is dramatic, everything is alive.",
+   "if": {
+    "min": {
+     "optionality": 65,
+     "skill_capital": 65
+    }
+   },
+   "uncertain": [
+    "Whether the lower refinance rate will last the full term",
+    "If the skill investment will pay off before the next rate reset"
+   ],
+   "conclusion": {
+    "headline": "You refused to choose one lane and built three. The pace is slower but the options are wider.",
+    "fitWhen": "You qualify for a lower rate and can stick to a written split without drifting.",
+    "watchOut": "Splitting attention can hide a growing debt if you stop tracking the principal.",
+    "takeaways": [
+     "Review the refinance terms for fees that could erase the rate savings.",
+     "Track the skill investment with a concrete income goal and a deadline.",
+     "Keep the split in writing and revisit it every six months."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "storm_buffer",
+   "title": "Storm Buffer",
+   "summary": "A layoff or medical event hits. The emergency fund absorbs the blow. The debt waits, but you do not spiral.",
+   "if": {
+    "max": {
+     "cash_runway": 35
+    }
+   },
+   "uncertain": [
+    "How long the buffer will last if the crisis extends",
+    "Whether the debt minimums can be paused without penalty"
+   ],
+   "conclusion": {
+    "headline": "The storm came. The buffer you built, or failed to build, decided how hard it hit.",
+    "fitWhen": "Your income is volatile or your household has a single earner.",
+    "watchOut": "A thin buffer plus high-rate debt is the most fragile position in this scenario.",
+    "takeaways": [
+     "Call the lender before missing a payment and ask about hardship forbearance.",
+     "Cut every non-essential subscription the same week the crisis begins.",
+     "Rebuild the buffer to three months before resuming extra debt payments."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "quiet_compounder",
+   "title": "Quiet Compounder",
+   "summary": "No single move was dramatic. Over two years the debt fell, the buffer grew, and a new certification raised your income. The balance sheet quietly healed.",
+   "if": {},
+   "uncertain": [
+    "Whether the income raise would have come without the certification",
+    "If a faster payoff would have been better in hindsight"
+   ],
+   "conclusion": {
+    "headline": "You chose patience over drama, and the numbers compounded in your favor.",
+    "fitWhen": "You have steady income, moderate debt, and the temperament for slow consistent action.",
+    "watchOut": "Patience can become drift if you stop reviewing the numbers every quarter.",
+    "takeaways": [
+     "Automate the three-way split so discipline does not depend on mood.",
+     "Raise the debt payment every time your income increases.",
+     "Keep one month of expenses in checking and the rest in a separate high-yield account."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e1",
+   "provenance": "zhihu_official_api",
+   "insight_type": "challenge",
+   "claim": "Compare your cash yield to the mortgage rate before deciding to prepay.",
+   "detail": "The post argues that a 3.1% mortgage rate looks low until you compare it with deposit and wealth-management yields. Three-year deposits pay under 2% and wealth products carry no guarantee, so idle cash likely earns less than the loan costs. The author walks through a one-million-yuan example to show the annual gap and urges readers to run their own numbers before prepaying.",
+   "context": "Mortgage rate versus deposit yield",
+   "limitations": "Assumes stable rates and no investment skill",
+   "source_title": "房贷利率都3.1%了,还有必要提前还房贷嘛?",
+   "excerpt": "是否要分开来算一算，通过计算就可以知道。 三点一的房贷利率看似不怎么高，但是你要是和手中的理财、存款比一比就会发现。目前三年期定期存款一般都在2%以下，而理财收益又没有保障。即你手上的现金，大概率赚不到房贷成本的钱，两者之间的差距每年都会亏损。 举例来说，就是某个具体的算法。贷款余额是100万元，年利率为3.1%，一年的利息大约为3万元。同样是存银行的一百万元，两年期也赚不到两万元，来来去去一年就",
+   "source_url": "https://www.zhihu.com/question/13151244182/answer/2111146037545063784",
+   "author_name": "上海融贷ALIEN",
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  {
+   "id": "e2",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "Prepaying is smart only if your cash reliably beats the loan rate.",
+   "detail": "The post reduces the prepayment question to one test: can your money consistently outearn the mortgage rate? The loan rate is fixed in the contract and certain, while investment returns float and should be judged on worst-case performance. If the gap is only a few tenths of a point, the real return from prepaying is peace of mind, not interest saved. Look at total interest over the full term.",
+   "context": "One test for prepayment",
+   "limitations": "Ignores liquidity needs and job risk",
+   "source_title": "提前还房贷是聪明还是糊涂?",
+   "excerpt": "提前还房贷划不划算，只看一条，你手里的钱能不能稳定跑赢房贷利率。 房贷利率写在合同里，是个确定的数，不用猜。 理财收益是浮动的，得按最差的情况算，不能按去年赚得最多那一年算。 两边一比，如果差额只有零点几个点，提前还贷赚的不是利息，是安心。 算账的时候别只看月供少了多少，要看整个还款期省下来的利息总额。 举个假设的例子，一百万贷款，利率百分之三点九，还剩二十年，提前还二十万，月供不变、按等额本息粗",
+   "source_url": "https://www.zhihu.com/question/650508084/answer/2105281499125831362",
+   "author_name": "玖有所思",
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  {
+   "id": "e3",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "Early loan years carry the most interest, so prepaying then pays best.",
+   "detail": "The post breaks a mortgage into five-year bands and shows interest share falling from over 75% in the first five years to under 35% after year sixteen. Prepaying in the early bands delivers the largest interest savings. The author prepaid in years four and five, calling that the sweet spot, and reminds readers that sunk interest is not a reason to avoid prepaying now.",
+   "context": "Interest share by loan year",
+   "limitations": "Specific to amortizing mortgage schedules",
+   "source_title": "为什么现在房贷利率这么低3.1%了,还有人提前还贷?",
+   "excerpt": "・前5年： 每月还款中利息占比75%以上——提前还，效果炸裂 ・第6-10年： 利息占比逐步从70%降至50%——提前还，效果优秀 ・第11-15年： 利息占比从50%降至35%——提前还，效果良好 ・第16年以后： 利息占比低于35%——提前还，效果递减 我的两笔操作分别在还贷第4年和第5年，都踩在了“极佳红利区”。 一个关键认知：沉没成本不是成本 很多人会说：“我都还了四五年利息了，现在提前还",
+   "source_url": "https://www.zhihu.com/question/12029496115/answer/2070906354311730599",
+   "author_name": "林林",
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  {
+   "id": "e4",
+   "provenance": "zhihu_official_api",
+   "insight_type": "risk",
+   "claim": "A wide deposit-loan spread pushes households to deleverage and prepay.",
+   "detail": "The post explains that when deposit yields sit near 2.5% and loan rates near 5.2%, the spread exceeds 200 basis points, so holding cash means paying the bank. With few attractive investment channels, households prepay to escape the negative carry. Banks then face a choice: accept faster prepayment and rising default risk, or cut existing loan rates to keep borrowers and protect margins.",
+   "context": "Spread-driven deleveraging",
+   "limitations": "Macro view, not personal advice",
+   "source_title": "手里有笔闲钱,选择提前还房贷还是用于投资更划算?",
+   "excerpt": "原因就在高杠杆+存款贷款利差上，存款收益2.5%，贷款利率5.2%，有闲钱且市场缺乏投资渠道的结果就是，手里的储备白白的给银行付利息，利差超过200bp，当然市场进入了一个自发去杠杆的过程。 给银行两个选择，要么高息下提前还贷，赚不到未来的利差，甚至还有违约风险提升，要么降低存量房贷利率，降低存款贷款的利差，防止提前还债，稳住预期利润，银行赚的就是吸储放贷的钱，贷款还了，新增的门槛又低，违约风险高",
+   "source_url": "https://www.zhihu.com/question/1978057953316733169/answer/1978915504270878582",
+   "author_name": "王克丹",
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  }
+ ],
+ "stress": []
+}

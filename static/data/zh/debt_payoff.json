@@ -1,0 +1,3878 @@
+{
+ "id": "debt_payoff",
+ "cat": "money",
+ "order": 20,
+ "category": "财务与安居",
+ "minutes": 6,
+ "version": "2.0",
+ "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
+ "duo": false,
+ "title": "债务方程式",
+ "question": "债务方程式",
+ "blurb": "一笔小奖金到账了。你的学生贷款和消费贷利率是6.8%，而储蓄利息只有1.2%。三条路摆在面前：全力还债、先建应急基金，或者再融资并分散配置。每条路都需要不同形式的勇气。",
+ "anim": [
+  "ledger",
+  {
+   "time": "day",
+   "obj": "runway_ledger"
+  }
+ ],
+ "queries": [
+  "提前还贷 还是 留现金理财 真实选择"
+ ],
+ "indicators": [
+  {
+   "id": "cash_runway",
+   "icon": "wallet",
+   "start": 50,
+   "label": "现金续航",
+   "hint": "如果明天收入断了，你的现金能覆盖几个月的基本开销。"
+  },
+  {
+   "id": "interest_drag",
+   "icon": "trending",
+   "start": 50,
+   "label": "利息拖累",
+   "hint": "每月复利利息对你形成的反向压力。"
+  },
+  {
+   "id": "skill_capital",
+   "icon": "book",
+   "start": 50,
+   "label": "技能资本",
+   "hint": "投入在提升未来赚钱能力上的金钱和时间。"
+  },
+  {
+   "id": "sleep_quality",
+   "icon": "heart",
+   "start": 50,
+   "label": "睡眠质量",
+   "hint": "知道债务和安全网平衡时，你休息得有多好。"
+  },
+  {
+   "id": "optionality",
+   "icon": "door",
+   "start": 50,
+   "label": "选择权",
+   "hint": "对烂工作说不、搬城市或冒职业风险的底气。"
+  }
+ ],
+ "profile": [
+  {
+   "id": "income_stability",
+   "label": "你现在的收入有多稳定？",
+   "type": "select",
+   "why": "稳定收入让激进还债更安全。波动收入让现金缓冲变得不可妥协。",
+   "options": [
+    [
+     "steady",
+     "固定工资，裁员风险低"
+    ],
+    [
+     "variable",
+     "自由职业或提成制"
+    ],
+    [
+     "uncertain",
+     "合同快到期或正在找工作"
+    ]
+   ]
+  },
+  {
+   "id": "debt_type",
+   "label": "哪种债务压得你最重？",
+   "type": "select",
+   "why": "学生贷款可能有收入驱动还款计划。信用卡逾期惩罚很狠。组合不同，算法就不同。",
+   "options": [
+    [
+     "student",
+     "主要是利率适中的学生贷款"
+    ],
+    [
+     "consumer",
+     "高利率的信用卡或个人贷款"
+    ],
+    [
+     "mixed",
+     "两者都有，外加车贷"
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "A",
+   "title": "全力还债",
+   "summary": "把整笔奖金和每一分闲钱都砸向债务。只留象征性的现金缓冲。",
+   "prologue": "你在家中的书桌前打开银行App。奖金到账了。你把它全部转到贷款门户，然后设置每个发薪日次日自动转账。余额快速下降。应急基金保持为零。",
+   "best": [
+    "债务利率高于6%且固定",
+    "收入稳定且医疗保险已覆盖"
+   ],
+   "costs": [
+    "没有现金缓冲应对修车或医疗账单",
+    "意外来临时被迫使用信用卡"
+   ],
+   "assumptions": [
+    "未来12个月不会出现大额支出",
+    "还债期间你的工作保持稳定"
+   ],
+   "zone": "home_desk",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "contract",
+   "start_event": "a1",
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "B",
+   "title": "安全网优先",
+   "summary": "把奖金存进高收益储蓄账户，直到攒够六个月开销，然后稳步还款。",
+   "prologue": "在咖啡桌旁，你在餐巾纸上画了一条简单规则：先存够六个月房租、伙食和交通的现金，再额外还款。你开了一个单独的储蓄账户，命名为“别动”。债务最低还款继续。缓冲在增长。",
+   "best": [
+    "收入感觉不确定或你需要养家",
+    "看得见的现金缓冲让你睡得更好"
+   ],
+   "costs": [
+    "全额余额继续产生利息",
+    "储蓄收益远低于债务利率"
+   ],
+   "assumptions": [
+    "六个月缓冲确实覆盖你的基本开销",
+    "你不会为了生活消费动用这笔钱"
+   ],
+   "zone": "cafe_table",
+   "mood": "day",
+   "actorMode": "solo",
+   "prop": "coin_stack",
+   "start_event": "b1",
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "C",
+   "title": "再融资并分散",
+   "summary": "再融资到更低利率，然后把盈余分成三份：债务本金、小额缓冲、技能或指数投资。",
+   "prologue": "在写字楼里，你把再融资报价摊在桌上。利率降了两个点。你建了一个三分法：一半还本金，四分之一进启动应急基金，四分之一报认证课程和买低成本指数基金。没有哪一项被最大化。但一切都在动。",
+   "best": [
+    "你有资格获得大幅降低的再融资利率",
+    "你有纪律维持三分法"
+   ],
+   "costs": [
+    "再融资费用和文书工作要花几周",
+    "分散精力意味着每个方向进展都更慢"
+   ],
+   "assumptions": [
+    "新利率固定足够久以收回费用",
+    "技能投资确实在两年内提高你的收入"
+   ],
+   "zone": "office_tower",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "laptop",
+   "start_event": "c1",
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "start": {}
+  }
+ ],
+ "events": {
+  "a1": {
+   "id": "a1",
+   "chapter": "第1个月",
+   "title": "第一次转账",
+   "narrative": "你点击“确认”，看着奖金消失在贷款门户中。你的支票账户余额所剩无几。室友问你还好吗，你点点头，但关掉应用时手微微颤抖。",
+   "prompt": "你如何应对全力还款的第一个月？",
+   "scene": {
+    "caption": "黎明时的家庭书桌，手机屏幕亮着，储蓄账户已归零。"
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "奖金没了，应急基金为零。现在每一美元都用于还贷。",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "设置自动定期转账并取消所有订阅。",
+     "tradeoff": "你获得了动力，但失去了小舒适和灵活性。",
+     "deltas": {
+      "cash_runway": -10,
+      "interest_drag": -12,
+      "skill_capital": -5,
+      "sleep_quality": -5,
+      "optionality": -10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "一帆风顺",
+       "text": "转账顺利完成。看到余额下降，你感到轻松。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": -10,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "意外费用",
+       "text": "银行收取透支费，你手忙脚乱地补上。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -12,
+        "interest_drag": -5,
+        "skill_capital": 0,
+        "sleep_quality": -10,
+        "optionality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "接自由职业工作来补充现金。",
+     "tradeoff": "你牺牲睡眠和空闲时间来换取额外收入。",
+     "deltas": {
+      "cash_runway": 10,
+      "interest_drag": -10,
+      "skill_capital": 10,
+      "sleep_quality": -12,
+      "optionality": 5
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "工作到手",
+       "text": "你拿下两个客户，额外现金缓解了压力。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": 0,
+        "skill_capital": 10,
+        "sleep_quality": -5,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "空窗期",
+       "text": "你的提案没有回音。沉默拉长，你开始担心。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": -5,
+        "skill_capital": 0,
+        "sleep_quality": -10,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "skill_capital": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "向老板要求加薪以增加收入。",
+     "tradeoff": "你冒着尴尬和被拒绝的风险。",
+     "deltas": {
+      "cash_runway": 0,
+      "interest_drag": -5,
+      "skill_capital": 5,
+      "sleep_quality": -5,
+      "optionality": 0
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "加薪获批",
+       "text": "老板点头，批准了5%的加薪。你松了一口气。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 10,
+        "interest_drag": -10,
+        "skill_capital": 5,
+        "sleep_quality": 0,
+        "optionality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "加薪被拒",
+       "text": "老板提到预算削减。你离开时感到沮丧。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "第4个月",
+   "title": "势头增强",
+   "narrative": "贷款余额已下降三分之一。你找到了节奏：自带午餐、不冲动购物、一份可靠付薪的副业。朋友们注意到你的自律，你感到一种安静的骄傲。",
+   "prompt": "势头在你这边，你如何继续推进？",
+   "scene": {
+    "caption": "黄昏的咖啡馆桌子，笔记本电脑打开，显示贷款余额下降。"
+   },
+   "zone": "cafe_table",
+   "action": "work_laptop",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "你持续的转账正在起作用，但你的现金缓冲仍然薄弱。",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "将每月转账增加10%。",
+     "tradeoff": "你加速还贷，但留下更少的喘息空间。",
+     "deltas": {
+      "cash_runway": -10,
+      "interest_drag": -12,
+      "skill_capital": 0,
+      "sleep_quality": -5,
+      "optionality": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "顺利加速",
+       "text": "更高的转账顺利完成。余额骤降。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": -10,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "捉襟见肘",
+       "text": "一笔意外账单迫使你暂停额外转账。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -12,
+        "interest_drag": -5,
+        "skill_capital": 0,
+        "sleep_quality": -10,
+        "optionality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "利用势头协商降低利率。",
+     "tradeoff": "你花时间等待，并冒着被拒绝的风险。",
+     "deltas": {
+      "cash_runway": 0,
+      "interest_drag": -12,
+      "skill_capital": 5,
+      "sleep_quality": -5,
+      "optionality": 0
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "利率降低",
+       "text": "贷款人同意将你的年利率降低2%。你节省了数百美元。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": -12,
+        "skill_capital": 5,
+        "sleep_quality": 0,
+        "optionality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "协商失败",
+       "text": "代表礼貌地拒绝。你挂断电话，感到沮丧。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 0,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "skill_capital": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "用一顿便宜的晚餐庆祝小胜利。",
+     "tradeoff": "你花了一点钱，但提升了士气。",
+     "deltas": {
+      "cash_runway": -5,
+      "interest_drag": 0,
+      "skill_capital": 0,
+      "sleep_quality": 10,
+      "optionality": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "士气提升",
+       "text": "晚餐让你重新充电。你带着新的专注回到工作中。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 0,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": 10,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "内疚感",
+       "text": "你过度纠结于这笔开销，失眠了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "第4个月",
+   "title": "摩擦与挫折",
+   "narrative": "你的车坏了。修理账单耗尽了你的薄弱缓冲。你把它记在信用卡上，利息拖累攀升。全力计划感觉像个陷阱。",
+   "prompt": "你如何应对这次挫折？",
+   "scene": {
+    "caption": "夜晚的公寓，账单摊在桌上，一张迫在眉睫的信用卡账单。"
+   },
+   "zone": "night_apartment",
+   "action": "read_contract",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "应急基金为零，意外开支让你倒退。",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "暂停还债，重建小额缓冲。",
+     "tradeoff": "你失去势头，但恢复稳定。",
+     "deltas": {
+      "cash_runway": 12,
+      "interest_drag": 10,
+      "skill_capital": 0,
+      "sleep_quality": 5,
+      "optionality": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "恢复稳定",
+       "text": "你一个月存了500美元，焦虑减轻。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": 5,
+        "skill_capital": 0,
+        "sleep_quality": 10,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "利息堆积",
+       "text": "暂停还款导致利息加速累积。你感到被困住。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": 12,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "向朋友借短期贷款来支付修理费。",
+     "tradeoff": "你依赖一段关系，欠下一个人情。",
+     "deltas": {
+      "cash_runway": 10,
+      "interest_drag": 0,
+      "skill_capital": 0,
+      "sleep_quality": -5,
+      "optionality": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "朋友帮忙",
+       "text": "朋友无息借给你钱。你承诺尽快偿还。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": -5,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "尴尬的紧张",
+       "text": "朋友犹豫了，你感觉到不适。帮助附带条件。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -10,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "出售闲置物品来支付修理费。",
+     "tradeoff": "你舍弃物品，但避免新债务。",
+     "deltas": {
+      "cash_runway": 10,
+      "interest_drag": 0,
+      "skill_capital": 0,
+      "sleep_quality": 0,
+      "optionality": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "快速出售",
+       "text": "你卖掉旧电子产品和家具，筹集了足够的现金。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "低价报价",
+       "text": "买家压价，你勉强覆盖一半修理费。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": 5,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "第8个月",
+   "title": "恢复与决心",
+   "narrative": "你挺过了挫折。贷款余额降低了，但你的现金缓冲仍然脆弱。你学会了预见意外，并决心强势完成。",
+   "prompt": "终点在望，你如何继续？",
+   "scene": {
+    "caption": "黎明时俯瞰地平线，城市灯光渐暗，你计划最后的冲刺。"
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "你已从挫折中恢复，但最后阶段需要谨慎平衡。",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "坚持自动转账。",
+     "tradeoff": "你保持自律，但放弃灵活性。",
+     "deltas": {
+      "cash_runway": -5,
+      "interest_drag": -10,
+      "skill_capital": 0,
+      "sleep_quality": 0,
+      "optionality": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "稳步进展",
+       "text": "转账继续顺利进行。余额稳步下降。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": -10,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o1_2",
+       "title": "小问题",
+       "text": "一笔小开支迫使你暂时调低转账金额。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -10,
+        "interest_drag": -5,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "做周末副业来加速。",
+     "tradeoff": "你牺牲休息，但增加收入。",
+     "deltas": {
+      "cash_runway": 10,
+      "interest_drag": -5,
+      "skill_capital": 5,
+      "sleep_quality": -10,
+      "optionality": 0
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "副业有回报",
+       "text": "额外收入让你能一次性大额还款。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": -10,
+        "skill_capital": 5,
+        "sleep_quality": -5,
+        "optionality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "精疲力尽",
+       "text": "额外的工作时间让你疲惫，表现下滑。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -12,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "卖掉车，使用公共交通。",
+     "tradeoff": "你释放现金，但失去便利。",
+     "deltas": {
+      "cash_runway": 12,
+      "interest_drag": -5,
+      "skill_capital": 0,
+      "sleep_quality": -5,
+      "optionality": -10
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "车已卖出",
+       "text": "你以不错的价格卖掉车，增加了还款资金。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": -10,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "通勤挣扎",
+       "text": "通勤令人疲惫，你怀念车的便利。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -12,
+        "optionality": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "a4": {
+   "id": "a4",
+   "chapter": "第12个月清算",
+   "title": "最终清算",
+   "narrative": "一年了。贷款余额大幅降低，但你的应急基金仍然薄弱。你证明了自己能承受，但代价是什么？你盯着数字，在骄傲与脆弱之间权衡。",
+   "prompt": "你如何评估这一年并规划未来？",
+   "scene": {
+    "caption": "夜晚的公寓，笔记本电脑的光显示着接近零的贷款余额和微薄的储蓄账户。"
+   },
+   "zone": "night_apartment",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "全力策略更快还清了债务，但几乎没有留下犯错空间。",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "继续推进直到债务为零。",
+     "tradeoff": "你还清了债务，但仍然脆弱。",
+     "deltas": {
+      "cash_runway": -10,
+      "interest_drag": -12,
+      "skill_capital": 0,
+      "sleep_quality": -5,
+      "optionality": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "无债一身轻",
+       "text": "你完成最后一笔付款。贷款没了，你感到一阵解脱。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": -12,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "险象环生",
+       "text": "一笔意外开支几乎让你脱轨，但你勉强挺过。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -12,
+        "interest_drag": -10,
+        "skill_capital": 0,
+        "sleep_quality": -10,
+        "optionality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "将重点转向建立应急基金。",
+     "tradeoff": "你减慢还债速度，但获得安全感。",
+     "deltas": {
+      "cash_runway": 12,
+      "interest_drag": 5,
+      "skill_capital": 0,
+      "sleep_quality": 10,
+      "optionality": 10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "缓冲建立",
+       "text": "你存下三个月开支。焦虑消退。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": 10,
+        "optionality": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "进展缓慢",
+       "text": "储蓄比预期更难。缓冲增长缓慢。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 10,
+        "interest_drag": 5,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "再融资以降低利率并延长期限。",
+     "tradeoff": "你减轻每月压力，但长期支付更多。",
+     "deltas": {
+      "cash_runway": 10,
+      "interest_drag": -10,
+      "skill_capital": 0,
+      "sleep_quality": 5,
+      "optionality": 5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "再融资获批",
+       "text": "你获得较低利率，缓解每月压力。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": -12,
+        "skill_capital": 0,
+        "sleep_quality": 5,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "再融资被拒",
+       "text": "由于信用记录薄弱，你的申请被拒绝。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 0,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "第1个月",
+   "title": "别动账户",
+   "narrative": "你开了一个高收益储蓄账户，给它起名叫“别动”。奖金到账后，你一键就把钱转了进去。室友笑了：“你存钱是为了存钱？”你把餐巾纸上的规则贴在显示器上。",
+   "prompt": "安全网优先的第一个月。你如何把这个习惯固定下来？",
+   "scene": {
+    "caption": "黎明的家庭书桌，笔记本电脑开着储蓄账户页面，显示器上贴着餐巾纸规则。"
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "你需要一个缓冲垫，才能无所畏惧地对付债务。餐巾纸上的规则就是你的锚。",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "发薪日自动转固定金额",
+     "tradeoff": "现在玩乐的钱少了，但缓冲垫不靠意志力也能增长。",
+     "deltas": {
+      "cash_runway": 8,
+      "optionality": 3,
+      "sleep_quality": 2
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "设好就忘",
+       "text": "转账在你花钱之前就完成了。缓冲垫一点点变厚，你睡得稍微安稳了些。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "sleep_quality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "一个小漏洞",
+       "text": "账单变了之后你忘了调整金额。转账失败了一次，你感到一阵刺痛。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 2,
+        "interest_drag": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "把奖金在活期账户放一个月",
+     "tradeoff": "你现在能应付紧急情况，但这笔钱太容易花掉。",
+     "deltas": {
+      "cash_runway": 4,
+      "optionality": -2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "没紧急情况，也没乱花",
+       "text": "你忍住了升级笔记本电脑的冲动。奖金原封不动，但也没赚到什么利息。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 4,
+        "interest_drag": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "诱人的促销",
+       "text": "回家探亲的机票突然打折。你动用了奖金，缓冲垫缩水了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -6,
+        "optionality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "向老板要求生活成本加薪",
+     "tradeoff": "更多收入有助于缓冲垫，但这场对话很尴尬。",
+     "deltas": {
+      "cash_runway": 5,
+      "skill_capital": 2,
+      "sleep_quality": -2
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "suitcase",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "小胜利",
+       "text": "老板点点头：“让我看看能做什么。”下个发薪日涨了3%。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 5,
+        "skill_capital": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "现在不行",
+       "text": "“我们在冻结薪资，”她说。你心里堵得慌，没拿到加薪就走了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -2,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "第4个月",
+   "title": "缓冲垫撑住了",
+   "narrative": "储蓄账户里有了三个月的生活费。你感到一种奇怪的平静。然后你的车变速箱打滑了。修车师傅报价1800美元。你能付得起，不用动债务，但这很肉疼。",
+   "prompt": "缓冲垫起作用了。你怎么处理修车的事？",
+   "scene": {
+    "caption": "黄昏的咖啡馆桌子，桌上放着维修估价单，笔记本电脑显示着储蓄余额。"
+   },
+   "zone": "cafe_table",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "应急基金就是为了这种事存在的。但花掉它感觉像失败。",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "从缓冲垫里支付",
+     "tradeoff": "缓冲垫缩水了，但你避免了新债务。",
+     "deltas": {
+      "cash_runway": -10,
+      "interest_drag": -2,
+      "sleep_quality": 2
+     },
+     "zone": "cafe_table",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "危机化解",
+       "text": "你刷卡时皱了皱眉，然后开车回家。车能跑了。缓冲垫薄了，但还在。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -10,
+        "sleep_quality": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "再找一家问问",
+       "text": "你找到一家更便宜的修车店，但耽误的一周让你通勤很煎熬。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -6,
+        "sleep_quality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "刷信用卡",
+     "tradeoff": "缓冲垫保住了，但利息开始啃噬你。",
+     "deltas": {
+      "cash_runway": 0,
+      "interest_drag": 5,
+      "sleep_quality": -2
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "塑料带来的安心",
+       "text": "你保住了缓冲垫，但每次打开应用看到新账单都让你心烦。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": 5,
+        "sleep_quality": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "0%利率优惠",
+       "text": "你把余额转到一张0%利率的卡上。利息暂停了，但时钟在滴答作响。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": 1,
+        "optionality": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "向朋友借钱",
+     "tradeoff": "没有利息，但这段关系背上了重量。",
+     "deltas": {
+      "cash_runway": -2,
+      "sleep_quality": -3,
+      "optionality": -2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "无声的帮助",
+       "text": "朋友二话不说就把钱转了过来。你既感激又觉得自己渺小。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -2,
+        "sleep_quality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "尴尬的请求",
+       "text": "他们犹豫了一下，然后答应了。那片刻的停顿在你脑海里回响了好几周。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": -3,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "第4个月",
+   "title": "缓冲垫破了",
+   "narrative": "你把奖金留在活期账户里，现在它没了：意外的税单、一次宠物看病、还有摔碎的手机屏幕。储蓄账户只剩一个月的生活费。你感到毫无遮拦。",
+   "prompt": "安全网破了个洞。你怎么修补它？",
+   "scene": {
+    "caption": "夜晚的公寓，桌上摊着账单，手机屏幕碎了。"
+   },
+   "zone": "night_apartment",
+   "action": "read_contract",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "你需要重建缓冲垫，但债务的最低还款到期了，你的工资已经捉襟见肘。",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "暂停额外的债务还款",
+     "tradeoff": "利息在增长，但你能快速重建现金。",
+     "deltas": {
+      "cash_runway": 6,
+      "interest_drag": 4,
+      "sleep_quality": -1
+     },
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "喘息的空间",
+       "text": "你跳过了额外还款，缓冲垫慢慢回升。利息在悄悄累积。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 6,
+        "interest_drag": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "更紧的预算",
+       "text": "你把伙食缩减到豆子和米饭。缓冲垫增长了，但你又饿又烦躁。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 4,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "接一份副业",
+     "tradeoff": "更多现金，但你的晚上和周末消失了。",
+     "deltas": {
+      "cash_runway": 8,
+      "skill_capital": 3,
+      "sleep_quality": -4
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "自由职业的流水",
+       "text": "一个小设计活儿赚了500美元。你重建了缓冲垫，但眼睛酸痛。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "skill_capital": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "精疲力竭",
+       "text": "你揽了太多活，结果病倒了。缓冲垫增长了，但你错过了一周的工作。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 2,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "向家人借一笔短期贷款",
+     "tradeoff": "缓冲垫反弹了，但这场对话让人难为情。",
+     "deltas": {
+      "cash_runway": 10,
+      "sleep_quality": -2,
+      "optionality": -3
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "伸出的援手",
+       "text": "父母叹了口气把钱转了过来。你感到松了口气，又有些羞愧。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 10,
+        "sleep_quality": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "一顿说教",
+       "text": "他们帮了忙，但先进行了一场关于责任的长谈。你觉得自己像个十几岁的孩子。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": -4,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "第8个月",
+   "title": "稳稳向前",
+   "narrative": "缓冲垫恢复到了四个月。你一直在还最低还款外加一点点额外还款。一位同事提到可以再融资到更低的利率。你在想是否该摇一摇这棵树。",
+   "prompt": "安全网撑住了，你要改变路线吗？",
+   "scene": {
+    "caption": "黄昏的天桥，你看着手机上的一条再融资报价。"
+   },
+   "zone": "transit_bridge",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "稳步前进的路子有效，但你好奇能否在不失去安全的情况下加速。",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "保持原计划",
+     "tradeoff": "缓慢但稳定，但你错过了省利息的机会。",
+     "deltas": {
+      "cash_runway": 4,
+      "interest_drag": -1,
+      "sleep_quality": 2
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "坚持有回报",
+       "text": "你守住了规则。缓冲垫增长，债务一点点缩小。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 4,
+        "interest_drag": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "错过的机会",
+       "text": "利率进一步下降。你感到一丝后悔，但还是坚持了计划。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "再融资到更低利率",
+     "tradeoff": "利息少了，但文书工作多，信用也会暂时受影响。",
+     "deltas": {
+      "interest_drag": -4,
+      "cash_runway": -2,
+      "sleep_quality": -1
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "更顺畅的路",
+       "text": "新贷款把你的利息减半。尽管有文书工作，你呼吸更轻松了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -5,
+        "cash_runway": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "细则里的坑",
+       "text": "新条款里有一笔你没注意到的费用。省下的钱比承诺的少。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -2,
+        "cash_runway": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "拆分盈余：一半还债，一半买指数基金",
+     "tradeoff": "你对冲了风险，但两个目标都没得到全力推进。",
+     "deltas": {
+      "cash_runway": 0,
+      "interest_drag": -1,
+      "optionality": 4,
+      "skill_capital": 2
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "均衡的盘子",
+       "text": "债务降了一点，指数基金涨了一点。你感到一种奇特的满足。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "optionality": 5,
+        "interest_drag": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "市场波动",
+       "text": "指数基金下跌了。你开始怀疑这个拆分，觉得自己有点傻。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": 1,
+        "sleep_quality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "第12个月",
+   "title": "清算时刻",
+   "narrative": "一年过去了。储蓄账户里有五个月的生活费。债务小了，但还在。你坐在机场登机口，等着登上一趟可能改变一切的面试航班。",
+   "prompt": "有了稳固的安全网，你要迈出这一步吗？",
+   "scene": {
+    "caption": "黎明的机场登机口，你提着行李箱，看着出发信息屏。"
+   },
+   "zone": "airport_gate",
+   "action": "wait_luggage",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "suitcase",
+   "why": {
+    "text": "缓冲垫给了你考虑冒险的勇气。但债务仍然拖着你。",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "接受这份工作",
+     "tradeoff": "薪水更高，但搬家成本和不确定性也来了。",
+     "deltas": {
+      "cash_runway": -5,
+      "skill_capital": 8,
+      "optionality": 5,
+      "sleep_quality": -2
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "展翅",
+       "text": "面试很顺利。你拿到了录用通知，也有了重新开始的机会。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "skill_capital": 8,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "这次不行",
+       "text": "他们选了另一个候选人。你飞回家，虽然沮丧，但还有工作。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -3,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "留在原地还债",
+     "tradeoff": "稳定，但你会想如果当初呢。",
+     "deltas": {
+      "cash_runway": 2,
+      "interest_drag": -3,
+      "optionality": -2
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "慢火熬煮",
+       "text": "你把额外的钱都投入债务。余额下降了，你感到一种安静的骄傲。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -3,
+        "cash_runway": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "不安分",
+       "text": "你还清了债务，但心里有一部分觉得被困住了。那个“如果”挥之不去。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": -4,
+        "sleep_quality": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "协商远程入职",
+     "tradeoff": "你保住了安全网，还能试试新角色。",
+     "deltas": {
+      "cash_runway": 3,
+      "skill_capital": 5,
+      "optionality": 3,
+      "sleep_quality": 1
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "一座桥",
+       "text": "他们同意三个月的远程试用。你保住了缓冲垫，还学到了新技能。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "skill_capital": 5,
+        "optionality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "坚决拒绝",
+       "text": "他们要求你到岗。你拒绝了，留在原地，心里犯嘀咕。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": -2,
+        "sleep_quality": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "第1个月",
+   "title": "三路分账",
+   "narrative": "你在咖啡馆的桌边签下再融资文件。盈余的一半用于还本金，四分之一存入起步应急基金，四分之一投入认证课程和指数基金。你的伴侣眯眼看着电子表格，问你这样是不是把希望摊得太薄了。",
+   "prompt": "你如何让这个分账方案稳住？",
+   "scene": {
+    "caption": "咖啡馆桌上放着一份合同、一台笔记本电脑和一摞硬币。"
+   },
+   "zone": "cafe_table",
+   "action": "read_contract",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "再融资降低了利率，但分账方案只有在你坚持捍卫时才能奏效。",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "摆出数字，坚持分账",
+     "tradeoff": "你花了一个晚上解释计划，但伴侣最后点了点头。",
+     "deltas": {
+      "cash_runway": 5,
+      "interest_drag": -5,
+      "sleep_quality": 3
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "共同的决心",
+       "text": "伴侣帮你把转账设成自动。这个分账现在像一条团队规则了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "interest_drag": -6,
+        "sleep_quality": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "无声的疑虑",
+       "text": "他们暂时同意了，但你发现那周他们查了两次账户。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 3,
+        "sleep_quality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "挪一部分到应急基金",
+     "tradeoff": "你加厚缓冲来缓解紧张，但本金几乎没动。",
+     "deltas": {
+      "cash_runway": 8,
+      "interest_drag": 3,
+      "sleep_quality": 2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "更软的着陆",
+       "text": "更厚的缓冲让家里气氛缓和。你睡得更好了，尽管利息还在涨。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 10,
+        "interest_drag": 4,
+        "sleep_quality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "本金停滞",
+       "text": "伴侣放松了，但债务余额几乎没变。你感到那股拖拽。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": 6,
+        "optionality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "争取更紧的分账",
+     "tradeoff": "你主张多还本金，冒着破坏刚换来的平静的风险。",
+     "deltas": {
+      "interest_drag": -8,
+      "sleep_quality": -4,
+      "optionality": 2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "艰难赢来的专注",
+       "text": "争吵把话说开了。你们都同意暂时压缩缓冲。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -10,
+        "cash_runway": -3,
+        "sleep_quality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "赤裸的一晚",
+       "text": "声音高了起来。分账保住了，但信任受了伤，你需要去修补。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -6,
+        "sleep_quality": -6,
+        "cash_runway": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "第4个月",
+   "title": "桥上的势头",
+   "narrative": "四个月过去，分账在起作用。本金降了，应急基金有了心跳，你在通勤路上完成了认证模块。伴侣问你们能不能终于松一松缰绳。",
+   "prompt": "你是保护这股势头，还是给自己一点喘息？",
+   "scene": {
+    "caption": "黎明时分的铁路桥，笔记本电脑摊在膝上。"
+   },
+   "zone": "transit_bridge",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "laptop",
+   "why": {
+    "text": "分账稳住了。小胜利在复利，但想放松的冲动也在增长。",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "原样坚持分账",
+     "tradeoff": "你保持纪律，但日常开始显得僵硬。",
+     "deltas": {
+      "interest_drag": -6,
+      "cash_runway": 4,
+      "sleep_quality": -2
+     },
+     "zone": "transit_bridge",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "稳步前进",
+       "text": "数字持续改善。你感到一个能守住的计划带来的安静满足。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -8,
+        "cash_runway": 6,
+        "optionality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 35
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "躁动的日常",
+       "text": "纪律有了回报，但你发现自己渴望一点喘息空间。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -5,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "稍微放松缓冲",
+     "tradeoff": "你们给自己一点小垫子，但本金慢了下来。",
+     "deltas": {
+      "cash_runway": 6,
+      "interest_drag": 3,
+      "sleep_quality": 2
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "一点空气",
+       "text": "小垫子缓解了压力。你们都呼吸得更轻松，继续往前走。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "sleep_quality": 4,
+        "interest_drag": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "滑坡",
+       "text": "垫子感觉不错，于是你又动用了它。本金停滞了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 2,
+        "interest_drag": 5,
+        "optionality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "加倍投入认证",
+     "tradeoff": "你在技能资本上投入更多，但债务得到的关注少了。",
+     "deltas": {
+      "skill_capital": 8,
+      "interest_drag": 4,
+      "cash_runway": -3
+     },
+     "zone": "transit_bridge",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "diploma",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "一扇新门",
+       "text": "认证让你和经理有了一次关于加薪的谈话。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "skill_capital": 10,
+        "optionality": 5,
+        "interest_drag": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "被拉得太薄",
+       "text": "额外的学习时间吃掉了睡眠。你通过了考试，但感觉疲惫不堪。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "skill_capital": 6,
+        "sleep_quality": -5,
+        "interest_drag": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "第4个月",
+   "title": "桌边的摩擦",
+   "narrative": "分账在磨损。伴侣觉得缓冲太薄，你们俩反复回到同一个争吵。再融资省了钱，但紧张正在消耗你的睡眠。总得有所让步。",
+   "prompt": "你如何应对这股反弹？",
+   "scene": {
+    "caption": "夜晚的厨房餐桌，合同被推到一边，两张紧绷的脸。"
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "分账正在造成摩擦。你要么修复它，要么面对更难的真相。",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "暂停并重新协商分账",
+     "tradeoff": "你失去一些势头，但也许能保住这段伙伴关系。",
+     "deltas": {
+      "cash_runway": 4,
+      "interest_drag": 3,
+      "sleep_quality": 4
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "新的约定",
+       "text": "你们都让了一步。分账变了，但紧张缓解了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 6,
+        "sleep_quality": 6,
+        "interest_drag": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "悬而未决",
+       "text": "你们同意各持己见。计划保住了，但沉默还在。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 2,
+        "sleep_quality": -2,
+        "interest_drag": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "坚持原来的分账",
+     "tradeoff": "你保护了计划，但反弹变硬了。",
+     "deltas": {
+      "interest_drag": -4,
+      "sleep_quality": -5,
+      "optionality": -2
+     },
+     "zone": "night_apartment",
+     "action": "read_contract",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "固执的进展",
+       "text": "数字改善了，但餐桌上好几天都很安静。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -6,
+        "sleep_quality": -4,
+        "cash_runway": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "冷战",
+       "text": "你赢了争吵。分账保住了，但伙伴关系感觉脆弱。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -3,
+        "sleep_quality": -8,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "寻求外部建议",
+     "tradeoff": "你请来咨询师，花掉金钱和自尊。",
+     "deltas": {
+      "cash_runway": -5,
+      "sleep_quality": 5,
+      "optionality": 3
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "新的视角",
+       "text": "咨询师帮你们把分账看成共同目标，而不是拔河。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -3,
+        "sleep_quality": 8,
+        "optionality": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "昂贵的弯路",
+       "text": "这次咨询耗掉了缓冲，也没完全奏效。你离开时仍不确定。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -8,
+        "sleep_quality": 2,
+        "optionality": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "第8个月",
+   "title": "地平线检查",
+   "narrative": "八个月过去，你站在办公室窗前盘点。分账熬过了艰难期。本金更低了，缓冲是真实的，认证快完成了。但你怀疑自己是不是太谨慎了。",
+   "prompt": "你是坚持原路，还是争取更多？",
+   "scene": {
+    "caption": "黄昏时分的高层办公室窗户，城市灯光开始亮起。"
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "分账守住了。现在你必须决定是保护它还是拉伸它。",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "坚持原路",
+     "tradeoff": "你保持稳定路径，但会想是否错过了上行空间。",
+     "deltas": {
+      "cash_runway": 5,
+      "interest_drag": -4,
+      "optionality": 2
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "安静的信心",
+       "text": "数字很扎实。你感到一个适合自己生活的计划带来的平静。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "interest_drag": -6,
+        "sleep_quality": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "一丝疑虑",
+       "text": "你坚持原路，但有个小声音问你是不是太保守了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 4,
+        "interest_drag": -3,
+        "optionality": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "多还本金",
+     "tradeoff": "你加速还债，但缓冲变薄。",
+     "deltas": {
+      "interest_drag": -8,
+      "cash_runway": -5,
+      "sleep_quality": -2
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "债务快速缩水",
+       "text": "本金大幅下降。即使垫子更薄，你也感觉更轻松。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -10,
+        "cash_runway": -3,
+        "optionality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "薄冰",
+       "text": "债务降了，但缓冲低得危险。一次意外就会让你暴露。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -8,
+        "cash_runway": -8,
+        "sleep_quality": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "多投指数基金",
+     "tradeoff": "你押注增长，接受债务缩减变慢。",
+     "deltas": {
+      "optionality": 6,
+      "interest_drag": 3,
+      "cash_runway": -2
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "增长的份额",
+       "text": "指数基金在增长。你感到拥有未来一小块的安静兴奋。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "optionality": 8,
+        "cash_runway": 3,
+        "interest_drag": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "市场不安",
+       "text": "基金下跌。债务多留了一阵，你开始怀疑这个选择。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": 4,
+        "interest_drag": 4,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "第12个月清算",
+   "title": "账本与生活",
+   "narrative": "一年后，你坐在厨房餐桌前，账本摊开。债务更小了，缓冲存在了，认证完成了。但这一年让你在睡眠和确定性上付出了代价。你问自己，这个分账值得吗。",
+   "prompt": "你如何向自己讲述这一年？",
+   "scene": {
+    "caption": "黎明时的厨房餐桌，账本和咖啡，一摞硬币。"
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "coin_stack",
+   "why": {
+    "text": "一年结束了。你必须权衡分账的收获与代价。",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "庆祝平衡",
+     "tradeoff": "你珍视小胜利，即使没有任何一项被最大化。",
+     "deltas": {
+      "sleep_quality": 5,
+      "optionality": 3,
+      "cash_runway": 2
+     },
+     "zone": "home_desk",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "平衡的生活",
+       "text": "你带着安静的骄傲合上账本。分账守住了，你也守住了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 8,
+        "optionality": 5,
+        "cash_runway": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "复杂的心情",
+       "text": "你看到进展，但一年的压力还在。你想念没走的那条路。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": 2,
+        "optionality": 2,
+        "interest_drag": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "再承诺一年",
+     "tradeoff": "你在分账上加倍下注，希望有更深的进展。",
+     "deltas": {
+      "interest_drag": -5,
+      "skill_capital": 4,
+      "sleep_quality": -3
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "重新聚焦",
+       "text": "你用更清晰的眼睛规划第二年。分账变成一种生活方式，而不是冲刺。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -8,
+        "skill_capital": 6,
+        "optionality": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 25
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "疲惫袭来",
+       "text": "你承诺了，但想到又一年纪律，感觉沉重。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -4,
+        "sleep_quality": -6,
+        "skill_capital": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "重新思考分账",
+     "tradeoff": "你承认计划需要改变，冒着失去已有进展的风险。",
+     "deltas": {
+      "optionality": 5,
+      "cash_runway": -3,
+      "sleep_quality": 2
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "更明智的计划",
+       "text": "你和伴侣用学到的东西重新设计分账。现在它更合适了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "optionality": 7,
+        "sleep_quality": 5,
+        "cash_runway": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "不安",
+       "text": "重新思考翻出了旧争吵。你结束这一年时，对前路仍不确定。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": 3,
+        "sleep_quality": -3,
+        "cash_runway": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  }
+ },
+ "endings": [
+  {
+   "id": "clean_break",
+   "title": "干净了断",
+   "summary": "债务消失得比预期快。你站在地平线上，没有余额，现金缓冲虽薄但真实。",
+   "if": {
+    "min": {
+     "interest_drag": 70,
+     "cash_runway": 40
+    }
+   },
+   "uncertain": [
+    "明年没有完整应急基金会不会出问题",
+    "还债的纪律能否转移到储蓄上"
+   ],
+   "conclusion": {
+    "headline": "你用舒适换速度并赢了，但安全网很薄。",
+    "fitWhen": "你的收入稳定，且债务利率高到每一块额外还款都省下利息。",
+    "watchOut": "一张未保险的医疗账单就可能迫使你回到利率更差的信用卡上。",
+    "takeaways": [
+     "债务归零的那个月，自动把旧还款额转入储蓄。",
+     "在庆祝消费之前，先把应急基金建到三个月。",
+     "把贷款结清确认书存进文件夹，供信用报告审查用。"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "cushioned_slowdown",
+   "title": "缓冲减速",
+   "summary": "你的应急基金很健康，但债务余额几乎不动。利息悄悄吃掉了差额。",
+   "if": {
+    "min": {
+     "cash_runway": 70,
+     "interest_drag": 30
+    }
+   },
+   "uncertain": [
+    "储蓄收益是否有一天能接近债务利率",
+    "你是否在用缓冲作为逃避还债的借口"
+   ],
+   "conclusion": {
+    "headline": "安全第一，但代价不小。缓冲是真的，利息也是真的。",
+    "fitWhen": "你的收入不可预测，或者你要养活依赖你的家人。",
+    "watchOut": "永久保留六个月缓冲却背着6%的债务，是慢性失血，不是策略。",
+    "takeaways": [
+     "缓冲一到六个月，就把每一块闲钱转向利率最高的债务。",
+     "把缓冲挪到高收益账户，至少让它对抗通胀。",
+     "每季度设日历提醒，重新平衡缓冲与债务。"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "split_equilibrium",
+   "title": "分散均衡",
+   "summary": "再融资成功了。债务、缓冲和技能投资同时推进。没有戏剧性，但一切都在生长。",
+   "if": {
+    "min": {
+     "optionality": 65,
+     "skill_capital": 65
+    }
+   },
+   "uncertain": [
+    "较低的再融资利率能否维持整个期限",
+    "技能投资能否在下一次利率重置前见效"
+   ],
+   "conclusion": {
+    "headline": "你拒绝只选一条路，而是建了三条。速度慢了，但选择更宽了。",
+    "fitWhen": "你有资格获得更低利率，并能坚持书面分配计划而不跑偏。",
+    "watchOut": "分散注意力可能掩盖债务增长，如果你停止追踪本金。",
+    "takeaways": [
+     "审查再融资条款，看是否有费用会抵消利率节省。",
+     "用具体的收入目标和截止日期追踪技能投资。",
+     "把分配计划写下来，每六个月重审一次。"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "storm_buffer",
+   "title": "风暴缓冲",
+   "summary": "裁员或医疗事件来袭。应急基金吸收了冲击。债务还在等，但你没有崩溃。",
+   "if": {
+    "max": {
+     "cash_runway": 35
+    }
+   },
+   "uncertain": [
+    "如果危机延长，缓冲能撑多久",
+    "债务最低还款能否无罚暂停"
+   ],
+   "conclusion": {
+    "headline": "风暴来了。你建了或没建的缓冲，决定了它打击有多重。",
+    "fitWhen": "你的收入波动大，或者家庭只有一份收入。",
+    "watchOut": "薄缓冲加高利率债务，是这个场景中最脆弱的位置。",
+    "takeaways": [
+     "在错过还款前打电话给贷款方，询问困难延期。",
+     "危机开始的那一周就砍掉所有非必要订阅。",
+     "在恢复额外还债前，先把缓冲重建到三个月。"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "quiet_compounder",
+   "title": "安静复利者",
+   "summary": "没有哪一步是戏剧性的。两年间债务下降，缓冲增长，一张新认证提高了你的收入。资产负债表悄悄愈合了。",
+   "if": {},
+   "uncertain": [
+    "如果没有认证，收入提升还会来吗",
+    "事后看，更快还债会不会更好"
+   ],
+   "conclusion": {
+    "headline": "你选择了耐心而非戏剧，数字为你复利。",
+    "fitWhen": "你有稳定收入、适度债务，以及慢而持续行动的性情。",
+    "watchOut": "如果你停止每季度审查数字，耐心可能变成漂移。",
+    "takeaways": [
+     "自动化三分法，让纪律不依赖心情。",
+     "每次收入增加就提高还债金额。",
+     "支票账户留一个月开销，其余放单独的高收益账户。"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e1",
+   "provenance": "zhihu_official_api",
+   "insight_type": "challenge",
+   "claim": "决定提前还款前，先比较你的现金收益和房贷利率。",
+   "detail": "文章认为，3.1%的房贷利率看似很低，直到你把它和存款及理财收益比较。三年期存款利率不到2%，理财产品不保本，所以闲置现金的收益很可能低于贷款成本。作者用一个百万元例子展示年度差距，并敦促读者在提前还款前算自己的账。",
+   "context": "房贷利率与存款收益对比",
+   "limitations": "假设利率稳定且无投资技能",
+   "source_title": "房贷利率都3.1%了,还有必要提前还房贷嘛?",
+   "excerpt": "是否要分开来算一算，通过计算就可以知道。 三点一的房贷利率看似不怎么高，但是你要是和手中的理财、存款比一比就会发现。目前三年期定期存款一般都在2%以下，而理财收益又没有保障。即你手上的现金，大概率赚不到房贷成本的钱，两者之间的差距每年都会亏损。 举例来说，就是某个具体的算法。贷款余额是100万元，年利率为3.1%，一年的利息大约为3万元。同样是存银行的一百万元，两年期也赚不到两万元，来来去去一年就",
+   "source_url": "https://www.zhihu.com/question/13151244182/answer/2111146037545063784",
+   "author_name": "上海融贷ALIEN",
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  {
+   "id": "e2",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "只有当你的现金能可靠跑赢贷款利率时，提前还款才明智。",
+   "detail": "文章把提前还款问题简化为一个测试：你的钱能否持续跑赢房贷利率？贷款利率在合同里固定且确定，而投资回报浮动，应按最差表现评判。如果差距只有零点几个百分点，提前还款的真实回报是安心，不是省下的利息。看整个期限的总利息。",
+   "context": "提前还款的一个测试",
+   "limitations": "忽略流动性需求和职业风险",
+   "source_title": "提前还房贷是聪明还是糊涂?",
+   "excerpt": "提前还房贷划不划算，只看一条，你手里的钱能不能稳定跑赢房贷利率。 房贷利率写在合同里，是个确定的数，不用猜。 理财收益是浮动的，得按最差的情况算，不能按去年赚得最多那一年算。 两边一比，如果差额只有零点几个点，提前还贷赚的不是利息，是安心。 算账的时候别只看月供少了多少，要看整个还款期省下来的利息总额。 举个假设的例子，一百万贷款，利率百分之三点九，还剩二十年，提前还二十万，月供不变、按等额本息粗",
+   "source_url": "https://www.zhihu.com/question/650508084/answer/2105281499125831362",
+   "author_name": "玖有所思",
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  {
+   "id": "e3",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "贷款前期利息最多，所以那时提前还款最划算。",
+   "detail": "文章把房贷分成五年段，显示利息占比从第一个五年的超过75%降到第十六年后的不到35%。在早期段提前还款能省最多利息。作者在第四和第五年提前还款，称那是甜蜜点，并提醒读者沉没利息不是现在不提前还款的理由。",
+   "context": "按贷款年份的利息占比",
+   "limitations": "特定于等额本息房贷还款计划",
+   "source_title": "为什么现在房贷利率这么低3.1%了,还有人提前还贷?",
+   "excerpt": "・前5年： 每月还款中利息占比75%以上——提前还，效果炸裂 ・第6-10年： 利息占比逐步从70%降至50%——提前还，效果优秀 ・第11-15年： 利息占比从50%降至35%——提前还，效果良好 ・第16年以后： 利息占比低于35%——提前还，效果递减 我的两笔操作分别在还贷第4年和第5年，都踩在了“极佳红利区”。 一个关键认知：沉没成本不是成本 很多人会说：“我都还了四五年利息了，现在提前还",
+   "source_url": "https://www.zhihu.com/question/12029496115/answer/2070906354311730599",
+   "author_name": "林林",
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  {
+   "id": "e4",
+   "provenance": "zhihu_official_api",
+   "insight_type": "risk",
+   "claim": "存款与贷款利差大，推动家庭去杠杆和提前还款。",
+   "detail": "文章解释，当存款收益接近2.5%、贷款利率接近5.2%时，利差超过200个基点，持有现金等于倒贴银行。由于有吸引力的投资渠道少，家庭提前还款以摆脱负利差。银行则面临选择：接受更快的提前还款和上升的违约风险，或者降低现有贷款利率以留住借款人并保护利润。",
+   "context": "利差驱动的去杠杆",
+   "limitations": "宏观视角，非个人建议",
+   "source_title": "手里有笔闲钱,选择提前还房贷还是用于投资更划算?",
+   "excerpt": "原因就在高杠杆+存款贷款利差上，存款收益2.5%，贷款利率5.2%，有闲钱且市场缺乏投资渠道的结果就是，手里的储备白白的给银行付利息，利差超过200bp，当然市场进入了一个自发去杠杆的过程。 给银行两个选择，要么高息下提前还贷，赚不到未来的利差，甚至还有违约风险提升，要么降低存量房贷利率，降低存款贷款的利差，防止提前还债，稳住预期利润，银行赚的就是吸储放贷的钱，贷款还了，新增的门槛又低，违约风险高",
+   "source_url": "https://www.zhihu.com/question/1978057953316733169/answer/1978915504270878582",
+   "author_name": "王克丹",
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  }
+ ],
+ "stress": []
+}

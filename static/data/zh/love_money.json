@@ -1,15 +1,16 @@
 {
  "id": "love_money",
  "cat": "love",
- "order": 4,
+ "order": 8,
  "category": "感情与亲密关系",
- "minutes": 5,
+ "minutes": 6,
  "version": "2.0",
  "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
  "duo": true,
- "title": "感情与消费观冲突：伴侣背负家庭负担，该继续还是止损？",
- "question": "感情与消费观冲突：伴侣背负家庭负担，该继续还是止损？",
- "blurb": "彼此感情很深，但消费观念分歧、原生家庭财务托举与付出不对等，正让共同未来越来越沉重。",
+ "title": "爱情与金钱",
+ "question": "爱情与金钱",
+ "blurb": "你深爱着对方，但他们的消费习惯与你冲突，他们不愿分担开销，家庭债务又迫在眉睫。你是要建立严格的共同预算，保持财务独立并观望，还是在承诺加深前抽身？",
  "anim": [
   "hearth",
   {
@@ -22,81 +23,79 @@
  ],
  "indicators": [
   {
-   "id": "bond",
-   "label": "情感连接",
-   "icon": "heart",
-   "hint": "情感连接",
-   "start": 50
-  },
-  {
-   "id": "trust",
-   "label": "信任与共识",
-   "icon": "users",
-   "hint": "信任与共识",
-   "start": 50
-  },
-  {
-   "id": "money",
-   "label": "财务安全感",
+   "id": "financial_trust",
    "icon": "wallet",
-   "hint": "财务安全感",
-   "start": 50
+   "start": 50,
+   "label": "财务信任",
+   "hint": "与伴侣分享财务事宜时你感到多安全。"
   },
   {
-   "id": "autonomy",
-   "label": "个人边界",
-   "icon": "door",
-   "hint": "个人边界",
-   "start": 50
+   "id": "emotional_bond",
+   "icon": "heart",
+   "start": 50,
+   "label": "情感纽带",
+   "hint": "你对伴侣感到的温暖和亲密。"
   },
   {
-   "id": "wellbeing",
-   "label": "内心平静度",
+   "id": "shared_vision",
+   "icon": "users",
+   "start": 50,
+   "label": "共同愿景",
+   "hint": "你们在未来目标和生活方式上的一致程度。"
+  },
+  {
+   "id": "debt_pressure",
+   "icon": "briefcase",
+   "start": 50,
+   "label": "债务压力",
+   "hint": "家庭债务对你关系的压力。"
+  },
+  {
+   "id": "time_pressure",
    "icon": "clock",
-   "hint": "内心平静度",
-   "start": 50
+   "start": 50,
+   "label": "时间压力",
+   "hint": "由于人生里程碑，这个决定感觉多紧迫。"
   }
  ],
  "profile": [
   {
-   "id": "cushion",
+   "id": "money_style",
+   "label": "你的金钱观是什么？",
    "type": "select",
-   "default": "med",
-   "label": "你当前的个人储蓄底气",
-   "why": "决定你在面对金钱分歧时的回旋余地。",
+   "why": "这影响你如何处理共同财务。",
    "options": [
     [
-     "low",
-     "偏紧（不足 3 个月）"
+     "saver",
+     "储蓄者：我仔细预算，避免债务。"
     ],
     [
-     "med",
-     "中等（3 到 9 个月）"
+     "spender",
+     "消费者：我享受花钱，活在当下。"
     ],
     [
-     "high",
-     "充裕（9 个月以上）"
+     "balanced",
+     "平衡者：我储蓄但也犒劳自己。"
     ]
    ]
   },
   {
-   "id": "talk_style",
+   "id": "relationship_stage",
+   "label": "你的关系有多认真？",
    "type": "select",
-   "default": "open",
-   "label": "你们平时谈论金钱与未来分歧的坦诚度？",
-   "why": "直接影响后续沟通中的推拉与反弹力度。",
+   "why": "这影响财务决定的紧迫性。",
    "options": [
     [
-     "avoid",
-     "习惯回避，直到忍不住爆发"
+     "dating",
+     "约会：我们专一但未同居。"
     ],
     [
-     "open",
-     "可以聊，但容易气氛紧张"
+     "cohabiting",
+     "同居：我们共享家和开销。"
     ],
     [
-     "calm",
-     "能冷静对齐事实与数字"
+     "engaged",
+     "订婚：我们计划一年内结婚。"
     ]
    ]
   }
@@ -104,23 +103,26 @@
  "paths": [
   {
    "id": "A",
-   "title": "坦诚摊牌，共建财务规则",
-   "summary": "明确共同账本、原生家庭支援上限与长期目标。",
-   "prologue": "明确共同账本、原生家庭支援上限与长期目标。 彼此感情很深，但消费观念分歧、原生家庭财务托举与付出不对等，正让共同未来越来越沉重。",
+   "title": "建立共同预算",
+   "summary": "你提议严格的共同预算来管理共享开销并共同解决债务。",
+   "prologue": "你和伴侣坐下来，列出所有数字：收入、支出和家庭债务。你建议一个详细的预算，要求双方都做出牺牲。",
    "best": [
-    "明确共同账本、原生家庭支援上限与长期目标。"
+    "双方承诺透明和共同目标",
+    "共同努力更快还清债务"
    ],
    "costs": [
-    "伴随真实的时间、资金或情绪代价。"
+    "因支出类别频繁争吵",
+    "失去财务独立性"
    ],
    "assumptions": [
-    "核心前提与外部约束保持在可承受范围内。"
+    "你的伴侣愿意改变消费习惯",
+    "你们能就公平的贡献比例达成一致"
    ],
-   "start_event": "a1",
-   "zone": "cafe_table",
-   "mood": "love",
+   "zone": "home_desk",
+   "mood": "day",
    "actorMode": "duo_close",
-   "prop": "heart_whole",
+   "prop": "contract",
+   "start_event": "a1",
    "anim": [
     "hearth",
     {
@@ -132,23 +134,26 @@
   },
   {
    "id": "B",
-   "title": "恋爱期严格财务独立，先观察一年",
-   "summary": "守住个人储蓄底线，同时观察对方消费习惯能否改变。",
-   "prologue": "守住个人储蓄底线，同时观察对方消费习惯能否改变。 彼此感情很深，但消费观念分歧、原生家庭财务托举与付出不对等，正让共同未来越来越沉重。",
+   "title": "保持财务独立，观望",
+   "summary": "你决定保持财务独立，观察伴侣如何处理债务和支出。",
+   "prologue": "你告诉伴侣，目前你需要保护自己的财务。你们同意平分共享开销，其余分开，同时你观察他们的财务行为。",
    "best": [
-    "守住个人储蓄底线，同时观察对方消费习惯能否改变。"
+    "保护你的财务安全",
+    "让你看到伴侣是否承担责任"
    ],
    "costs": [
-    "伴随真实的时间、资金或情绪代价。"
+    "可能造成情感距离",
+    "债务问题仍未解决"
    ],
    "assumptions": [
-    "核心前提与外部约束保持在可承受范围内。"
+    "你的伴侣最终会处理债务",
+    "你能容忍不确定性"
    ],
-   "start_event": "b1",
-   "zone": "home_desk",
-   "mood": "love",
+   "zone": "cafe_table",
+   "mood": "dusk",
    "actorMode": "duo_tension",
    "prop": "coin_stack",
+   "start_event": "b1",
    "anim": [
     "hearth",
     {
@@ -160,23 +165,26 @@
   },
   {
    "id": "C",
-   "title": "在谈婚论嫁前果断降温止损",
-   "summary": "避免带着未解的金钱怨怼步入婚姻。",
-   "prologue": "避免带着未解的金钱怨怼步入婚姻。 彼此感情很深，但消费观念分歧、原生家庭财务托举与付出不对等，正让共同未来越来越沉重。",
+   "title": "在更深承诺前抽身",
+   "summary": "你决定暂停或结束关系，以避免财务纠缠。",
+   "prologue": "经过数周担忧，你意识到财务差异太大。你告诉伴侣，在做出终身承诺前你需要抽身。",
    "best": [
-    "避免带着未解的金钱怨怼步入婚姻。"
+    "保护你免受潜在财务毁灭",
+    "给你清晰和安心"
    ],
    "costs": [
-    "伴随真实的时间、资金或情绪代价。"
+    "情感心碎和孤独",
+    "失去时间和关系投入"
    ],
    "assumptions": [
-    "核心前提与外部约束保持在可承受范围内。"
+    "债务无法管理且伴侣不会改变",
+    "你优先考虑财务稳定而非爱情"
    ],
-   "start_event": "c1",
-   "zone": "transit_bridge",
-   "mood": "love",
+   "zone": "airport_gate",
+   "mood": "night",
    "actorMode": "duo_split",
-   "prop": "heart_cracked",
+   "prop": "suitcase",
+   "start_event": "c1",
    "anim": [
     "hearth",
     {
@@ -190,181 +198,236 @@
  "events": {
   "a1": {
    "id": "a1",
-   "chapter": "第 1 个月 · 破局起步",
-   "title": "启动：坦诚摊牌，共建财务规则",
-   "narrative": "你正式踏上「坦诚摊牌，共建财务规则」这条路。头几周新鲜感很快过去，真实的资源约束与周围人的真实反应开始逐一浮现。",
-   "prompt": "这一步你优先守住什么？",
-   "zone": "cafe_table",
-   "action": "talk_table",
-   "mood": "dawn",
-   "actorMode": "duo_close",
-   "prop": "heart_whole",
-   "anim": [
-    "hearth",
-    {
-     "time": "love",
-     "obj": "dual_clock"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "heart_whole",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a2"
-      }
-     ]
-    }
-   ],
+   "chapter": "第1个月",
+   "title": "电子表格的坦白",
+   "narrative": "你在厨房餐桌上打开笔记本电脑，数字闪闪发光。你伴侣的下巴绷紧了。“你想让我把每一杯咖啡都算清楚？”他们尖锐地问。债务像第三把椅子一样坐在你们之间。",
+   "prompt": "你如何介绍共同预算？",
+   "scene": {
+    "caption": "夜晚的公寓，笔记本电脑开着，收据散落，气氛紧张。"
+   },
+   "zone": "night_apartment",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "coin_stack",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "你相信透明能治愈财务压力，即使现在会刺痛。",
     "evidence": [
      "e1"
     ]
    },
-   "tags": [
-    "love",
-    "love_money"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "一起逐行查看，不加评判。",
+     "tradeoff": "你可能显得控制欲强，但你先分享自己的开销，展现了脆弱。",
+     "deltas": {
+      "financial_trust": 8,
+      "emotional_bond": 5,
+      "shared_vision": 6,
+      "debt_pressure": -4,
+      "time_pressure": 3
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "谨慎的点头",
+       "text": "他们凑过来，指着一条线。“好吧，但为什么外出就餐这么高？”一场真正的对话开始了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 5,
+        "emotional_bond": 4,
+        "shared_vision": 5,
+        "debt_pressure": -3,
+        "time_pressure": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_bond": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "防御性的耸肩",
+       "text": "他们把椅子从桌边推开。“这感觉像审计，不是伙伴关系。”笔记本电脑屏幕感觉冰冷。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": -6,
+        "emotional_bond": -5,
+        "shared_vision": -4,
+        "debt_pressure": 2,
+        "time_pressure": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "为娱乐钱设定硬性上限并坚持。",
+     "tradeoff": "你获得了控制权，但可能扼杀自发性，他们可能会怨恨这种僵化。",
+     "deltas": {
+      "financial_trust": 6,
+      "emotional_bond": -3,
+      "shared_vision": 4,
+      "debt_pressure": -5,
+      "time_pressure": 2
+     },
+     "zone": "night_apartment",
+     "action": "read_contract",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "不情愿的同意",
+       "text": "他们叹了口气。“好吧，但如果我超支了，我不想听训。”你点点头，握手敲定。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 4,
+        "emotional_bond": 2,
+        "shared_vision": 4,
+        "debt_pressure": -4,
+        "time_pressure": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "沉默对待",
+       "text": "他们站起来离开了房间。预算摆在那里，未签署。你听到电视打开的声音。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": -5,
+        "emotional_bond": -7,
+        "shared_vision": -3,
+        "debt_pressure": 3,
+        "time_pressure": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "建议试行一个月，然后重新评估。",
+     "tradeoff": "你降低了风险，但延迟了真正的进展，并可能让他们看到逃生出口。",
+     "deltas": {
+      "financial_trust": 3,
+      "emotional_bond": 6,
+      "shared_vision": 5,
+      "debt_pressure": -2,
+      "time_pressure": 5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "如释重负的微笑",
+       "text": "“试行？那感觉不像笼子。”他们握紧你的手。你们都同意30天后重新讨论。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 3,
+        "emotional_bond": 5,
+        "shared_vision": 4,
+        "debt_pressure": -2,
+        "time_pressure": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_bond": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "怀疑的翻白眼",
+       "text": "“试行只是意味着你以后会唠叨我。”他们交叉双臂。紧张气氛没有缓解。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": -4,
+        "emotional_bond": -3,
+        "shared_vision": -2,
+        "debt_pressure": 1,
+        "time_pressure": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_trust": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "启动：坦诚摊牌，共建财务规则"
-   }
-  },
-  "a2": {
-   "id": "a2",
-   "chapter": "第 3 个月 · 首次现实摩擦",
-   "title": "现实反弹超出预期",
-   "narrative": "事情并没有按理想剧本推进。原本以为能轻松对齐的关键环节出现阻力，对方的真实底线和现实成本比想象中更硬。",
-   "prompt": "面对意外阻力，你如何回应？",
-   "zone": "transit_bridge",
-   "action": "talk_table",
-   "mood": "day",
-   "actorMode": "duo_tension",
-   "prop": "heart_whole",
    "anim": [
     "hearth",
     {
@@ -372,165 +435,243 @@
      "obj": "dual_clock"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "heart_whole",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a3"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "love",
+    "love_money"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "第4个月",
+   "title": "冰箱上的动力",
+   "narrative": "预算图表挂在冰箱上，磁铁固定着。你们都用共享应用追踪开支。但一张他们母亲的意外医疗账单来了，你建立的缓冲看起来很薄。",
+   "prompt": "你如何处理意外开支？",
+   "scene": {
+    "caption": "家庭书桌，预算图表可见，手机显示账单通知。"
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "coin_stack",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "你通过透明建立了信任，现在你必须决定是否要变通规则。",
     "evidence": [
      "e2"
     ]
    },
-   "tags": [
-    "love",
-    "love_money"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "动用你们一起建立的应急基金。",
+     "tradeoff": "你使用了安全网，但这延迟了债务偿还并考验了你们的共同纪律。",
+     "deltas": {
+      "financial_trust": 7,
+      "emotional_bond": 8,
+      "shared_vision": 6,
+      "debt_pressure": 4,
+      "time_pressure": 3
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "宽慰和感激",
+       "text": "他们拥抱你。“你考虑到了前面。那意味着一切。”账单顺利支付，没有争吵。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 6,
+        "emotional_bond": 7,
+        "shared_vision": 5,
+        "debt_pressure": 3,
+        "time_pressure": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "无声的担忧",
+       "text": "他们感谢你，但后来你发现他们盯着逐渐减少的基金。缓冲感觉更小了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": 2,
+        "emotional_bond": 3,
+        "shared_vision": 2,
+        "debt_pressure": 5,
+        "time_pressure": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "坚持预算并建议分期付款计划。",
+     "tradeoff": "你坚守底线，但当家人受伤时，他们可能认为你不灵活。",
+     "deltas": {
+      "financial_trust": 4,
+      "emotional_bond": -5,
+      "shared_vision": 3,
+      "debt_pressure": -2,
+      "time_pressure": 6
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "勉强的尊重",
+       "text": "他们慢慢点头。“你说得对，我们现在不能破例。”但他们的眼睛疲惫，空气沉重。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 3,
+        "emotional_bond": -3,
+        "shared_vision": 2,
+        "debt_pressure": -1,
+        "time_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "shared_vision": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "指责",
+       "text": "“你关心电子表格胜过关心我妈。”他们走出去，留下你面对未付的账单。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": -5,
+        "emotional_bond": -8,
+        "shared_vision": -4,
+        "debt_pressure": 3,
+        "time_pressure": 7
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "提出从你的个人储蓄中支付，无条件。",
+     "tradeoff": "你缓解了他们的压力，但你可能开了先例并助长依赖。",
+     "deltas": {
+      "financial_trust": 5,
+      "emotional_bond": 9,
+      "shared_vision": 2,
+      "debt_pressure": 6,
+      "time_pressure": 2
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "深深的感激",
+       "text": "他们泪眼汪汪。“我没想到。”你感到纽带加强，即使你自己的储蓄减少了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 4,
+        "emotional_bond": 8,
+        "shared_vision": 1,
+        "debt_pressure": 5,
+        "time_pressure": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_bond": 65
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "一丝期待",
+       "text": "他们微笑，但后来问你是否能帮忙支付另一张账单。你想知道你是否打开了一扇门。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": 2,
+        "emotional_bond": 4,
+        "shared_vision": 0,
+        "debt_pressure": 7,
+        "time_pressure": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_trust": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "现实反弹超出预期"
-   }
-  },
-  "a3": {
-   "id": "a3",
-   "chapter": "第 6 个月 · 隐性代价浮现",
-   "title": "预算与精力的双重拉扯",
-   "narrative": "进入半年节点，隐性消耗开始显现：持续的压力正在挤压你的日常余量，你必须决定是加码投入还是及时止损调整。",
-   "prompt": "隐性代价浮现后，你打算怎么调节奏？",
-   "zone": "cafe_table",
-   "action": "talk_table",
-   "mood": "dusk",
-   "actorMode": "duo_tension",
-   "prop": "heart_whole",
    "anim": [
     "hearth",
     {
@@ -538,497 +679,732 @@
      "obj": "dual_clock"
     }
    ],
+   "tags": [
+    "love",
+    "love_money"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "第4个月",
+   "title": "垃圾桶里的收据",
+   "narrative": "你发现一张他们用共同卡支付的周末度假收据，未提及。当你质问时，他们厉声说：“我需要从所有这些预算中休息一下。”你建立的信任动摇了。",
+   "prompt": "你如何回应隐藏的消费？",
+   "scene": {
+    "caption": "咖啡桌，皱巴巴的收据在咖啡杯之间，眼神回避。"
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "coin_stack",
+   "why": {
+    "text": "你必须决定是执行预算还是解决他们叛逆的情感根源。",
+    "evidence": [
+     "e3"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
+     "label": "冷静地问为什么他们觉得不能告诉你。",
+     "tradeoff": "你优先考虑理解而非规则，但预算违规没有受到惩罚。",
      "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
+      "financial_trust": 3,
+      "emotional_bond": 7,
+      "shared_vision": 4,
+      "debt_pressure": 2,
+      "time_pressure": 4
      },
-     "zone": "night_apartment",
+     "zone": "cafe_table",
      "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "a4",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_cracked",
+     "next": "a3a",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "脆弱的坦白",
+       "text": "他们承认感到窒息。“我只是想要一个没有数字的周末。”你倾听，空气稍微清新了。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
+        "financial_trust": 2,
+        "emotional_bond": 6,
+        "shared_vision": 3,
+        "debt_pressure": 1,
+        "time_pressure": 3
        },
-       "next": "a4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_bond": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
       },
       {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "防御性的沉默",
+       "text": "他们耸耸肩，看向别处。对话停滞了，你只能拿着收据。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "financial_trust": -3,
+        "emotional_bond": -2,
+        "shared_vision": -1,
+        "debt_pressure": 3,
+        "time_pressure": 5
        },
-       "next": "a4"
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
+     "label": "重申预算规则，并要求他们从娱乐钱中偿还。",
+     "tradeoff": "你维护了公平，但他们可能感到被监视并疏远。",
      "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
+      "financial_trust": 6,
+      "emotional_bond": -6,
+      "shared_vision": 3,
+      "debt_pressure": -3,
+      "time_pressure": 5
      },
-     "zone": "night_apartment",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "heart_whole",
-     "next": "a4",
+     "zone": "cafe_table",
+     "action": "read_contract",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a3a",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "叹着气服从",
+       "text": "他们同意偿还，但温暖消失了。“好吧。规则就是规则。”你想知道你赢了还是输了。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
+        "financial_trust": 4,
+        "emotional_bond": -4,
+        "shared_vision": 2,
+        "debt_pressure": -2,
+        "time_pressure": 4
        },
-       "next": "a4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
       },
       {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "爆发",
+       "text": "“你不可理喻！”他们喊道，引来注目。他们冲出去，留下你面对冷咖啡。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "financial_trust": -7,
+        "emotional_bond": -9,
+        "shared_vision": -5,
+        "debt_pressure": 4,
+        "time_pressure": 6
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 40
+          }
+         },
+         "add": 15
+        }
+       ],
        "next": "a4"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
+     "label": "提议每月“不问问题”的娱乐津贴。",
+     "tradeoff": "你给了他们喘息空间，但你放松了你争取的严格预算。",
      "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
+      "financial_trust": 4,
+      "emotional_bond": 5,
+      "shared_vision": 3,
+      "debt_pressure": 2,
+      "time_pressure": 3
      },
-     "zone": "night_apartment",
+     "zone": "cafe_table",
      "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
+     "mood": "dusk",
+     "actorMode": "duo_close",
      "prop": "heart_cracked",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "感激的妥协",
+       "text": "他们的肩膀放松了。“那实际上有帮助。”你们都调整了预算，紧张缓解了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 3,
+        "emotional_bond": 4,
+        "shared_vision": 3,
+        "debt_pressure": 1,
+        "time_pressure": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_bond": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "怀疑的接受",
+       "text": "他们点头，但你感觉他们视之为弱点。预算感觉不像团队努力了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": 1,
+        "emotional_bond": 2,
+        "shared_vision": 1,
+        "debt_pressure": 3,
+        "time_pressure": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "hearth",
+    {
+     "time": "love",
+     "obj": "dual_clock"
+    }
+   ],
+   "tags": [
+    "love",
+    "love_money"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "第8个月",
+   "title": "债务谈话",
+   "narrative": "家庭债务比预期更大。你一直在支付最低还款，但利息侵蚀了进展。你的伴侣建议向亲戚借钱，但你害怕更深的义务。",
+   "prompt": "你们如何一起应对债务？",
+   "scene": {
+    "caption": "地平线俯瞰，风吹着，手里拿着文件。"
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "coin_stack",
+   "why": {
+    "text": "你已经建立了一个框架，但真正的考验是你能否面对艰难的数字而不责备。",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "拒绝贷款并提出更严格的还款计划。",
+     "tradeoff": "你避免了家庭纠葛，但时间线延长，压力上升。",
+     "deltas": {
+      "financial_trust": 5,
+      "emotional_bond": -3,
+      "shared_vision": 6,
+      "debt_pressure": -5,
+      "time_pressure": 7
+     },
+     "zone": "horizon_overlook",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
      "next": "a4",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "统一战线",
+       "text": "他们点头。“我们可以自己做到。”你们都勒紧裤腰带，共同目标感觉坚实。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
+        "financial_trust": 4,
+        "emotional_bond": 3,
+        "shared_vision": 5,
+        "debt_pressure": -4,
+        "time_pressure": 6
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "shared_vision": 60
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       },
       {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "压力显现",
+       "text": "他们揉着太阳穴。“我不知道我能不能这样生活。”计划感觉像笼子。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "financial_trust": 2,
+        "emotional_bond": -5,
+        "shared_vision": 3,
+        "debt_pressure": -3,
+        "time_pressure": 8
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "同意家庭贷款但起草还款合同。",
+     "tradeoff": "你现在得到缓解，但家庭动态和债务压力可能复杂化。",
+     "deltas": {
+      "financial_trust": 3,
+      "emotional_bond": 4,
+      "shared_vision": 2,
+      "debt_pressure": 3,
+      "time_pressure": -3
+     },
+     "zone": "horizon_overlook",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "如释重负",
+       "text": "贷款缓解了压力，你们都跟亲戚签了合同。你感觉轻松了，但警惕。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 2,
+        "emotional_bond": 3,
+        "shared_vision": 1,
+        "debt_pressure": 2,
+        "time_pressure": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "附加条件",
+       "text": "亲戚开始评论你们的开支。贷款感觉像皮带，你的伴侣恼火了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": -2,
+        "emotional_bond": -3,
+        "shared_vision": -2,
+        "debt_pressure": 5,
+        "time_pressure": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "提出做副业并大幅削减可自由支配的开支。",
+     "tradeoff": "你展示了主动性，但牺牲可能让你们都筋疲力尽，没有留下欢乐的空间。",
+     "deltas": {
+      "financial_trust": 6,
+      "emotional_bond": -4,
+      "shared_vision": 5,
+      "debt_pressure": -6,
+      "time_pressure": 8
+     },
+     "zone": "horizon_overlook",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "勉强的团队合作",
+       "text": "他们同意尝试，但工作时间很长。你们见面少了，但债务减少了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 5,
+        "emotional_bond": -2,
+        "shared_vision": 4,
+        "debt_pressure": -5,
+        "time_pressure": 7
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "倦怠",
+       "text": "他们在12小时工作后爆发。“我再也受不了了。”预算感觉像暴君。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": -3,
+        "emotional_bond": -6,
+        "shared_vision": -2,
+        "debt_pressure": -2,
+        "time_pressure": 9
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 40
+          }
+         },
+         "add": 15
+        }
+       ],
        "next": "a4"
       }
      ]
     }
    ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e3"
-    ]
-   },
+   "anim": [
+    "hearth",
+    {
+     "time": "love",
+     "obj": "dual_clock"
+    }
+   ],
    "tags": [
     "love",
     "love_money"
-   ],
-   "scene": {
-    "caption": "预算与精力的双重拉扯"
-   }
+   ]
   },
   "a4": {
    "id": "a4",
-   "chapter": "第 9 个月 · 关键转折点",
-   "title": "关键分歧摆上桌面",
-   "narrative": "一个无法回避的转折摆在面前：继续坚持需要付出更高代价，而妥协或转向则会改变你最初的期待。",
-   "prompt": "在这个关键转折点，你的决定是？",
-   "zone": "night_apartment",
-   "action": "talk_table",
-   "mood": "storm",
-   "actorMode": "duo_close",
-   "prop": "heart_whole",
-   "anim": [
-    "hearth",
-    {
-     "time": "love",
-     "obj": "dual_clock"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "heart_whole",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a5"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e4"
-    ]
-   },
-   "tags": [
-    "love",
-    "love_money"
-   ],
+   "chapter": "第12个月清算",
+   "title": "数字中的一年",
+   "narrative": "十二个月的预算、争吵和小胜利。债务减少了，但你的精力也减少了。你的伴侣坐在你对面，电子表格开着。“那么，我们继续吗？”",
+   "prompt": "你说什么？",
    "scene": {
-    "caption": "关键分歧摆上桌面"
-   }
-  },
-  "a5": {
-   "id": "a5",
-   "chapter": "第 12 个月 · 一年节点复盘",
-   "title": "一年后的真实落点",
-   "narrative": "十二个月过去，前期的每一次权衡已经沉淀为真实结果。你准备为这一阶段的抉择做最后一次定调。",
-   "prompt": "面对最终权衡，你选择哪种收束方式？",
-   "zone": "horizon_overlook",
-   "action": "talk_table",
-   "mood": "dawn",
-   "actorMode": "duo_close",
-   "prop": "heart_whole",
-   "anim": [
-    "hearth",
-    {
-     "time": "love",
-     "obj": "dual_clock"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "heart_whole",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e1"
-    ]
+    "caption": "家庭书桌，预算周年纪念，两人看起来疲惫但仍在场。"
    },
-   "tags": [
-    "love",
-    "love_money"
-   ],
-   "scene": {
-    "caption": "一年后的真实落点"
-   }
-  },
-  "b1": {
-   "id": "b1",
-   "chapter": "第 1 个月 · 破局起步",
-   "title": "启动：恋爱期严格财务独立，先观察一年",
-   "narrative": "你正式踏上「恋爱期严格财务独立，先观察一年」这条路。头几周新鲜感很快过去，真实的资源约束与周围人的真实反应开始逐一浮现。",
-   "prompt": "这一步你优先守住什么？",
    "zone": "home_desk",
    "action": "talk_table",
    "mood": "dawn",
-   "actorMode": "duo_tension",
-   "prop": "coin_stack",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "你已经建立了财务信任，但现在你必须决定共同愿景是否值得持续的牺牲。",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "承诺再一年，每季度检查。",
+     "tradeoff": "你加倍投入计划，但如果不调整，你可能会倦怠和怨恨。",
+     "deltas": {
+      "financial_trust": 8,
+      "emotional_bond": 3,
+      "shared_vision": 9,
+      "debt_pressure": -6,
+      "time_pressure": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "renewed vow",
+       "text": "他们微笑。“一起。”你感到负担减轻，被共同目标取代。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 6,
+        "emotional_bond": 5,
+        "shared_vision": 7,
+        "debt_pressure": -5,
+        "time_pressure": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "shared_vision": 65
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "犹豫的点头",
+       "text": "他们同意，但你在他们眼中看到怀疑。预算感觉比以前更重。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": 3,
+        "emotional_bond": 1,
+        "shared_vision": 4,
+        "debt_pressure": -3,
+        "time_pressure": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "建议放松预算以保护关系。",
+     "tradeoff": "你缓解了压力，但债务偿还减慢，你可能会失去动力。",
+     "deltas": {
+      "financial_trust": -3,
+      "emotional_bond": 9,
+      "shared_vision": 4,
+      "debt_pressure": 6,
+      "time_pressure": -4
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "一口新鲜空气",
+       "text": "他们呼气。“谢谢你。”你们都同意优先考虑快乐，即使成本更高。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": -1,
+        "emotional_bond": 7,
+        "shared_vision": 3,
+        "debt_pressure": 5,
+        "time_pressure": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_bond": 65
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "滑坡",
+       "text": "他们开始更自由地消费，债务悄悄上升。你想知道你是否失去了方向。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": -5,
+        "emotional_bond": 4,
+        "shared_vision": 1,
+        "debt_pressure": 8,
+        "time_pressure": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_trust": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "承认你累了，并建议试行财务分离。",
+     "tradeoff": "你缓解了眼前压力，但你可能面临情感距离和裂痕。",
+     "deltas": {
+      "financial_trust": -6,
+      "emotional_bond": -4,
+      "shared_vision": -3,
+      "debt_pressure": 2,
+      "time_pressure": -2
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "悲伤的同意",
+       "text": "他们慢慢点头。“也许我们需要空间。”话语悬在空中，你们都看向别处。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": -4,
+        "emotional_bond": -3,
+        "shared_vision": -2,
+        "debt_pressure": 1,
+        "time_pressure": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "为我们而战",
+       "text": "“不，我不想要那样。”他们伸手握住你的手。你意识到预算不是敌人。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": -2,
+        "emotional_bond": 5,
+        "shared_vision": 2,
+        "debt_pressure": 3,
+        "time_pressure": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_bond": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
    "anim": [
     "hearth",
     {
@@ -1036,165 +1412,243 @@
      "obj": "dual_clock"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "heart_whole",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b2"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "love",
+    "love_money"
+   ]
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "第一个月",
+   "title": "分开的账本",
+   "narrative": "当你提出分开账户时，伴侣皱起了眉头。“所以我们只是有福利的室友？”他们嘟囔着，把房租支票滑过桌子。你感到实际考量的寒意落在你们之间。",
+   "prompt": "你如何处理财务分开的第一个月？",
+   "scene": {
+    "caption": "在厨房桌旁，两个支票簿摊开着，沉默中弥漫着未说出口的担忧。"
+   },
+   "zone": "home_desk",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "保持财务分开是保护自己的实际步骤，但可能会带来情感上的距离。",
     "evidence": [
      "e1"
     ]
    },
-   "tags": [
-    "love",
-    "love_money"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "坚持书面协议",
+     "tradeoff": "现在清晰，但伴侣感到不被信任。",
+     "deltas": {
+      "financial_trust": 10,
+      "emotional_bond": -10,
+      "shared_vision": -5,
+      "debt_pressure": 0,
+      "time_pressure": 0
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "签字盖章",
+       "text": "伴侣不情愿地签了字，但笔尖像楔子一样。你有了合同，但温暖已经冷却。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 10,
+        "emotional_bond": -10,
+        "shared_vision": -5,
+        "debt_pressure": 0,
+        "time_pressure": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "拒绝签字",
+       "text": "他们把纸推开，说这是一种侮辱。你意识到你们之间的鸿沟可能比你想象的更宽。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": -12,
+        "emotional_bond": -12,
+        "shared_vision": -10,
+        "debt_pressure": 5,
+        "time_pressure": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "用同理心软化方式",
+     "tradeoff": "你可能被视为过于宽容，但你保持了和谐。",
+     "deltas": {
+      "financial_trust": 5,
+      "emotional_bond": 5,
+      "shared_vision": 0,
+      "debt_pressure": 0,
+      "time_pressure": 0
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "愿意倾听",
+       "text": "他们听着，有那么一刻，你看到了一丝理解。如果你小心翼翼，也许这能行。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 5,
+        "emotional_bond": 5,
+        "shared_vision": 0,
+        "debt_pressure": 0,
+        "time_pressure": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_bond": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "耸肩与沉默",
+       "text": "他们点头但什么也没说。沉默拉长，你想知道他们是真心同意还是只想避免冲突。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": 0,
+        "emotional_bond": -5,
+        "shared_vision": -5,
+        "debt_pressure": 0,
+        "time_pressure": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "提议试行期",
+     "tradeoff": "时间换来理解，但推迟了艰难的决定。",
+     "deltas": {
+      "financial_trust": 0,
+      "emotional_bond": 0,
+      "shared_vision": 5,
+      "debt_pressure": 0,
+      "time_pressure": 10
+     },
+     "zone": "transit_bridge",
+     "action": "wait_luggage",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "suitcase",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "同意尝试",
+       "text": "他们同意三个月的试行期。这不是解决方案，但是一个开始，你们都稍微松了口气。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 0,
+        "emotional_bond": 0,
+        "shared_vision": 5,
+        "debt_pressure": 0,
+        "time_pressure": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "shared_vision": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "怀疑地接受",
+       "text": "他们翻了个白眼但同意了。你感觉他们只是在安抚你，根本问题依然存在。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": -5,
+        "emotional_bond": -5,
+        "shared_vision": 0,
+        "debt_pressure": 0,
+        "time_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "启动：恋爱期严格财务独立，先观察一年"
-   }
-  },
-  "b2": {
-   "id": "b2",
-   "chapter": "第 3 个月 · 首次现实摩擦",
-   "title": "现实反弹超出预期",
-   "narrative": "事情并没有按理想剧本推进。原本以为能轻松对齐的关键环节出现阻力，对方的真实底线和现实成本比想象中更硬。",
-   "prompt": "面对意外阻力，你如何回应？",
-   "zone": "transit_bridge",
-   "action": "talk_table",
-   "mood": "day",
-   "actorMode": "duo_tension",
-   "prop": "heart_whole",
    "anim": [
     "hearth",
     {
@@ -1202,165 +1656,243 @@
      "obj": "dual_clock"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "heart_whole",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b3"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "love",
+    "love_money"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "第四个月",
+   "title": "观察期",
+   "narrative": "四个月过去了，你注意到一些模式：伴侣按时付账单，但在小玩意上挥霍。你忍住不说，但心里的账本一直在记录。",
+   "prompt": "你如何处理你观察到的消费习惯？",
+   "scene": {
+    "caption": "在咖啡馆，你翻看手机上的银行对账单，伴侣啜着咖啡，浑然不觉。"
+   },
+   "zone": "cafe_table",
+   "action": "work_laptop",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "coin_stack",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "只观察不行动会积累怨恨，但过早对质可能适得其反。",
     "evidence": [
      "e2"
     ]
    },
-   "tags": [
-    "love",
-    "love_money"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "用证据对质",
+     "tradeoff": "诚实可能伤人，但能澄清问题。",
+     "deltas": {
+      "financial_trust": 5,
+      "emotional_bond": -10,
+      "shared_vision": 5,
+      "debt_pressure": 5,
+      "time_pressure": 0
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "承认并羞愧",
+       "text": "他们承认了挥霍，感到尴尬。你看到他们盔甲上的裂缝，以及合作的机会。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 5,
+        "emotional_bond": -10,
+        "shared_vision": 5,
+        "debt_pressure": 5,
+        "time_pressure": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "防御与疏远",
+       "text": "他们反驳，指责你监视。对话升级，你想知道是否逼得太紧。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": -10,
+        "emotional_bond": -12,
+        "shared_vision": -5,
+        "debt_pressure": 5,
+        "time_pressure": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "建议参加联合预算研讨会",
+     "tradeoff": "中立的环境可能有帮助，但这是一场赌博。",
+     "deltas": {
+      "financial_trust": 0,
+      "emotional_bond": 5,
+      "shared_vision": 10,
+      "debt_pressure": 0,
+      "time_pressure": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "愿意学习",
+       "text": "他们同意参加研讨会。你看到改变的意愿，希望闪烁。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 0,
+        "emotional_bond": 5,
+        "shared_vision": 10,
+        "debt_pressure": 0,
+        "time_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "shared_vision": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "断然拒绝",
+       "text": "他们嗤之以鼻，说这是浪费时间。你意识到他们可能永远不会像你一样看待金钱。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": -5,
+        "emotional_bond": -10,
+        "shared_vision": -5,
+        "debt_pressure": 0,
+        "time_pressure": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "保持沉默继续观察",
+     "tradeoff": "耐心可能揭示更多，但怨恨在酝酿。",
+     "deltas": {
+      "financial_trust": -5,
+      "emotional_bond": -5,
+      "shared_vision": 0,
+      "debt_pressure": 0,
+      "time_pressure": 10
+     },
+     "zone": "night_apartment",
+     "action": "look_horizon",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "模式显现",
+       "text": "你观察到更多：他们把家庭债务置于你们共同目标之上。沉默给了你清晰，但距离在扩大。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": -5,
+        "emotional_bond": -5,
+        "shared_vision": 0,
+        "debt_pressure": 0,
+        "time_pressure": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "time_pressure": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "爆发",
+       "text": "当他们进行大额购买时，你的沉默打破了。争吵爆发，你们回到原点。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": -10,
+        "emotional_bond": -12,
+        "shared_vision": -10,
+        "debt_pressure": 5,
+        "time_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "现实反弹超出预期"
-   }
-  },
-  "b3": {
-   "id": "b3",
-   "chapter": "第 6 个月 · 隐性代价浮现",
-   "title": "预算与精力的双重拉扯",
-   "narrative": "进入半年节点，隐性消耗开始显现：持续的压力正在挤压你的日常余量，你必须决定是加码投入还是及时止损调整。",
-   "prompt": "隐性代价浮现后，你打算怎么调节奏？",
-   "zone": "cafe_table",
-   "action": "talk_table",
-   "mood": "dusk",
-   "actorMode": "duo_tension",
-   "prop": "heart_whole",
    "anim": [
     "hearth",
     {
@@ -1368,393 +1900,535 @@
      "obj": "dual_clock"
     }
    ],
+   "tags": [
+    "love",
+    "love_money"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "第四个月",
+   "title": "崩溃点",
+   "narrative": "伴侣的抵抗变得更坚硬。他们指责你把他们当孩子对待，分开的账户感觉像一堵墙。你想知道你是否能弥合这个裂痕。",
+   "prompt": "你如何回应日益扩大的裂痕？",
+   "scene": {
+    "caption": "在公寓里，提高的声音在墙壁间回荡，合同被撕碎躺在地上。"
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "why": {
+    "text": "阻力可能导致清算或重建的机会，取决于你如何处理。",
+    "evidence": [
+     "e3"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
+     "label": "道歉并提议重新开始",
+     "tradeoff": "你咽下骄傲来重建信任。",
      "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
+      "financial_trust": 5,
+      "emotional_bond": 10,
+      "shared_vision": 5,
+      "debt_pressure": 0,
+      "time_pressure": 0
      },
-     "zone": "night_apartment",
+     "zone": "cafe_table",
      "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
+     "mood": "dawn",
+     "actorMode": "duo_close",
      "prop": "heart_whole",
-     "next": "b4",
+     "next": "b3a",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "新的理解",
+       "text": "他们软化，承认感觉被逼到角落。你同意再试一次，这次带着更多同理心。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
+        "financial_trust": 5,
+        "emotional_bond": 10,
+        "shared_vision": 5,
+        "debt_pressure": 0,
+        "time_pressure": 0
        },
-       "next": "b4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_bond": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
       },
       {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "太迟了",
+       "text": "他们拒绝你的道歉，说伤害已经造成。你意识到裂痕可能是永久的。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "financial_trust": -5,
+        "emotional_bond": -10,
+        "shared_vision": -5,
+        "debt_pressure": 0,
+        "time_pressure": 0
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "b4"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
+     "label": "坚守界限",
+     "tradeoff": "你保护了财务，但冒着失去关系的风险。",
      "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
+      "financial_trust": 10,
+      "emotional_bond": -12,
+      "shared_vision": -5,
+      "debt_pressure": 0,
+      "time_pressure": 5
      },
-     "zone": "night_apartment",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "heart_whole",
-     "next": "b4",
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "被尊重，不被喜欢",
+       "text": "他们退让，看到你的决心。但温暖消失了，取而代之的是冷淡的尊重。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
+        "financial_trust": 10,
+        "emotional_bond": -12,
+        "shared_vision": -5,
+        "debt_pressure": 0,
+        "time_pressure": 5
        },
-       "next": "b4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
       },
       {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "最后一根稻草",
+       "text": "他们走出去，说不能这样生活。你独自留下，坚守原则。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "financial_trust": 5,
+        "emotional_bond": -12,
+        "shared_vision": -10,
+        "debt_pressure": 0,
+        "time_pressure": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 35
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "b4"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
+     "label": "建议冷静期",
+     "tradeoff": "空间可能治愈，但也可能扩大裂痕。",
      "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
+      "financial_trust": 0,
+      "emotional_bond": -5,
+      "shared_vision": 0,
+      "debt_pressure": 0,
+      "time_pressure": 10
      },
-     "zone": "night_apartment",
-     "action": "talk_table",
-     "mood": "storm",
+     "zone": "transit_bridge",
+     "action": "wait_luggage",
+     "mood": "dusk",
      "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "b4",
+     "prop": "suitcase",
+     "next": "b3a",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "分开一段时间，思考的时间",
+       "text": "你们分开一周。距离带来清晰，你们都愿意回来谈谈。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
+        "financial_trust": 0,
+        "emotional_bond": -5,
+        "shared_vision": 0,
+        "debt_pressure": 0,
+        "time_pressure": 10
        },
-       "next": "b4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "time_pressure": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
       },
       {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "渐行渐远",
+       "text": "空间变成永久的。你意识到你一直在回避真正的问题，现在太晚了。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "financial_trust": -5,
+        "emotional_bond": -12,
+        "shared_vision": -10,
+        "debt_pressure": 0,
+        "time_pressure": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 40
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "b4"
       }
      ]
     }
    ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e3"
-    ]
-   },
+   "anim": [
+    "hearth",
+    {
+     "time": "love",
+     "obj": "dual_clock"
+    }
+   ],
    "tags": [
     "love",
     "love_money"
-   ],
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "第八个月",
+   "title": "脆弱的桥梁",
+   "narrative": "八个月过去了，你们经历了风暴但找到了节奏。伴侣开始偿还债务，你敢于希望。然而分开的账户仍然横亘在你们之间。",
+   "prompt": "看到进展后，你考虑合并财务吗？",
    "scene": {
-    "caption": "预算与精力的双重拉扯"
-   }
+    "caption": "在公园长椅上，你看着鸭子滑过池塘，对话悬在空中。"
+   },
+   "zone": "campus_quad",
+   "action": "talk_table",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "财务行为的进展可能证明合并是合理的，但仍需谨慎。",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "提议为共同开支开设联合账户",
+     "tradeoff": "迈向团结的一小步，但需要信任。",
+     "deltas": {
+      "financial_trust": 10,
+      "emotional_bond": 5,
+      "shared_vision": 10,
+      "debt_pressure": 0,
+      "time_pressure": 0
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "联合的一步",
+       "text": "他们同意，你们为房租和杂货开设了联合账户。感觉像一个小胜利。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 10,
+        "emotional_bond": 5,
+        "shared_vision": 10,
+        "debt_pressure": 0,
+        "time_pressure": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "犹豫与怀疑",
+       "text": "他们犹豫，说还没准备好。你再次感到距离，想知道你们是否会有共识。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": -5,
+        "emotional_bond": -5,
+        "shared_vision": -5,
+        "debt_pressure": 0,
+        "time_pressure": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "保持分开但庆祝进展",
+     "tradeoff": "你保持界限，但冒着错过拉近距离的机会。",
+     "deltas": {
+      "financial_trust": 5,
+      "emotional_bond": 0,
+      "shared_vision": 0,
+      "debt_pressure": 0,
+      "time_pressure": 0
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "骄傲但分离",
+       "text": "你赞扬他们的进展，他们微笑。但你们都知道分开的账户仍然是谨慎的象征。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 5,
+        "emotional_bond": 0,
+        "shared_vision": 0,
+        "debt_pressure": 0,
+        "time_pressure": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "停滞感",
+       "text": "他们点头，但你感觉到失望。没有更深的信任，进展感觉空洞。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": 0,
+        "emotional_bond": -5,
+        "shared_vision": -5,
+        "debt_pressure": 0,
+        "time_pressure": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "在合并前要求完全透明",
+     "tradeoff": "你要求开放，但可能感觉像审计。",
+     "deltas": {
+      "financial_trust": 5,
+      "emotional_bond": -5,
+      "shared_vision": 5,
+      "debt_pressure": 5,
+      "time_pressure": 0
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "完全披露",
+       "text": "他们向你展示一切：债务、支出、储蓄。很混乱，但你欣赏诚实。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 5,
+        "emotional_bond": -5,
+        "shared_vision": 5,
+        "debt_pressure": 5,
+        "time_pressure": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "怨恨的服从",
+       "text": "他们服从但怨恨这种侵入。你有了数字，但信任感觉是被迫的。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": 0,
+        "emotional_bond": -10,
+        "shared_vision": 0,
+        "debt_pressure": 5,
+        "time_pressure": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "hearth",
+    {
+     "time": "love",
+     "obj": "dual_clock"
+    }
+   ],
+   "tags": [
+    "love",
+    "love_money"
+   ]
   },
   "b4": {
    "id": "b4",
-   "chapter": "第 9 个月 · 关键转折点",
-   "title": "关键分歧摆上桌面",
-   "narrative": "一个无法回避的转折摆在面前：继续坚持需要付出更高代价，而妥协或转向则会改变你最初的期待。",
-   "prompt": "在这个关键转折点，你的决定是？",
-   "zone": "night_apartment",
-   "action": "talk_table",
-   "mood": "storm",
+   "chapter": "第十二个月清算",
+   "title": "年度回顾",
+   "narrative": "一年过去了。你保持财务分开，观察，现在你必须决定：继续这条谨慎的路，合并，还是离开。决定的重量落在你的肩上。",
+   "prompt": "关于金钱和关系，你的最终决定是什么？",
+   "scene": {
+    "caption": "黄昏时分在阳台上，城市灯光闪烁，你权衡着未来。"
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
    "actorMode": "duo_tension",
-   "prop": "heart_whole",
-   "anim": [
-    "hearth",
-    {
-     "time": "love",
-     "obj": "dual_clock"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "heart_whole",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b5"
-      }
-     ]
-    }
-   ],
+   "prop": "heart_cracked",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "经过一年的观察，你必须选择承诺、继续还是分开。",
     "evidence": [
+     "e1",
+     "e2",
+     "e3",
      "e4"
     ]
    },
-   "tags": [
-    "love",
-    "love_money"
-   ],
-   "scene": {
-    "caption": "关键分歧摆上桌面"
-   }
-  },
-  "b5": {
-   "id": "b5",
-   "chapter": "第 12 个月 · 一年节点复盘",
-   "title": "一年后的真实落点",
-   "narrative": "十二个月过去，前期的每一次权衡已经沉淀为真实结果。你准备为这一阶段的抉择做最后一次定调。",
-   "prompt": "面对最终权衡，你选择哪种收束方式？",
-   "zone": "horizon_overlook",
-   "action": "talk_table",
-   "mood": "dawn",
-   "actorMode": "duo_tension",
-   "prop": "heart_whole",
-   "anim": [
-    "hearth",
-    {
-     "time": "love",
-     "obj": "dual_clock"
-    }
-   ],
    "choices": [
     {
      "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
+     "label": "合并财务并完全承诺",
+     "tradeoff": "你为爱冒一切风险，希望这一年建立了足够的信任。",
      "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
+      "financial_trust": 12,
+      "emotional_bond": 10,
+      "shared_vision": 12,
+      "debt_pressure": 5,
+      "time_pressure": 0
      },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
+     "zone": "cafe_table",
      "action": "talk_table",
      "mood": "dawn",
      "actorMode": "duo_close",
@@ -1762,269 +2436,424 @@
      "next": "@end",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "统一的未来",
+       "text": "你合并账户，松了一口气。一年的谨慎得到了回报，你们一起面对未来。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
+        "financial_trust": 12,
+        "emotional_bond": 10,
+        "shared_vision": 12,
+        "debt_pressure": 5,
+        "time_pressure": 0
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 70
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "后悔与紧张",
+       "text": "合并感觉仓促。旧的怨恨浮现，你想知道是否犯了错误。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "financial_trust": -10,
+        "emotional_bond": -5,
+        "shared_vision": -5,
+        "debt_pressure": 10,
+        "time_pressure": 0
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "无限期保持财务分开",
+     "tradeoff": "你保持安全，但冒着永远无法实现完全亲密的风险。",
+     "deltas": {
+      "financial_trust": 5,
+      "emotional_bond": -5,
+      "shared_vision": -5,
+      "debt_pressure": 0,
+      "time_pressure": 5
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "稳定但肤浅",
+       "text": "你同意保持现状。很舒适，但你们都感觉到缺乏更深的联系。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 5,
+        "emotional_bond": -5,
+        "shared_vision": -5,
+        "debt_pressure": 0,
+        "time_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "渐行渐远",
+       "text": "分开的账户成为你们距离的象征。你们越走越远，各自保护自己。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_trust": 0,
+        "emotional_bond": -12,
+        "shared_vision": -10,
+        "debt_pressure": 0,
+        "time_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 40
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
+     "label": "结束关系",
+     "tradeoff": "你选择财务安全而非爱，接受损失。",
      "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
+      "financial_trust": 10,
+      "emotional_bond": -12,
+      "shared_vision": -12,
+      "debt_pressure": 0,
+      "time_pressure": 0
      },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
+     "zone": "airport_gate",
+     "action": "headwind",
      "mood": "storm",
      "actorMode": "duo_split",
-     "prop": "heart_cracked",
+     "prop": "suitcase",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "干净的分手",
+       "text": "你们分道扬镳，悲伤但坚决。你保护了未来，即使以爱为代价。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
+        "financial_trust": 10,
+        "emotional_bond": -12,
+        "shared_vision": -12,
+        "debt_pressure": 0,
+        "time_pressure": 0
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 65
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "挥之不去的遗憾",
+       "text": "你结束了，但怀疑萦绕。债务值得失去他们吗？这个问题困扰着你。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "financial_trust": 5,
+        "emotional_bond": -12,
+        "shared_vision": -12,
+        "debt_pressure": 0,
+        "time_pressure": 0
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       }
      ]
     }
    ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e1"
-    ]
-   },
+   "anim": [
+    "hearth",
+    {
+     "time": "love",
+     "obj": "dual_clock"
+    }
+   ],
    "tags": [
     "love",
     "love_money"
-   ],
-   "scene": {
-    "caption": "一年后的真实落点"
-   }
+   ]
   },
   "c1": {
    "id": "c1",
-   "chapter": "第 1 个月 · 破局起步",
-   "title": "启动：在谈婚论嫁前果断降温止损",
-   "narrative": "你正式踏上「在谈婚论嫁前果断降温止损」这条路。头几周新鲜感很快过去，真实的资源约束与周围人的真实反应开始逐一浮现。",
-   "prompt": "这一步你优先守住什么？",
-   "zone": "transit_bridge",
+   "chapter": "第1个月",
+   "title": "退后第一步",
+   "narrative": "你坐在床边，话堵在喉咙里，沉甸甸的。‘我需要退一步，’你说。伴侣的脸垮了下来，随即又绷紧。‘所以你要放弃我们了？’他们低声问。你们之间的沉默像一扇上了锁的门。",
+   "prompt": "你如何回应他们的痛苦？",
+   "scene": {
+    "caption": "卧室显得比以往更小，灯光下阴影聚拢。"
+   },
+   "zone": "night_apartment",
    "action": "talk_table",
-   "mood": "dawn",
-   "actorMode": "duo_split",
+   "mood": "night",
+   "actorMode": "duo_tension",
    "prop": "heart_cracked",
-   "anim": [
-    "hearth",
-    {
-     "time": "love",
-     "obj": "dual_clock"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "heart_whole",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c2"
-      }
-     ]
-    }
-   ],
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "你选择退一步，而不是合并财务，这立刻造成了情感上的距离。",
     "evidence": [
      "e1"
     ]
    },
-   "tags": [
-    "love",
-    "love_money"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "握住他们的手，解释这是出于恐惧，而非怀疑",
+     "tradeoff": "你坦露了自己的焦虑，但他们可能觉得这是借口。",
+     "deltas": {
+      "emotional_bond": 5,
+      "shared_vision": 3,
+      "financial_trust": -2
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "脆弱的理解",
+       "text": "他们回握你的手，眼里含着泪。‘我没意识到你一个人扛着这些。’你们之间的隔阂感觉小了一点。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emotional_bond": 8,
+        "shared_vision": 5,
+        "financial_trust": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_bond": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "竖起高墙",
+       "text": "他们抽回手。‘恐惧？你以为我不害怕吗？’对话陷入互相指责，最后你睡在了沙发上。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_bond": -10,
+        "shared_vision": -5,
+        "financial_trust": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "建议财务上试行分开，而不是感情上",
+     "tradeoff": "你提出了一个实际的步骤，但他们可能听成是拒绝。",
+     "deltas": {
+      "financial_trust": 5,
+      "emotional_bond": -3,
+      "shared_vision": 2
+     },
+     "zone": "night_apartment",
+     "action": "read_contract",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "谨慎的同意",
+       "text": "他们慢慢点头。‘好吧。账户分开，但我们还是试试？’你感到一丝希望，觉得这或许可行。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 10,
+        "shared_vision": 5,
+        "emotional_bond": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "指责刺痛人心",
+       "text": "‘所以你不信任我管钱？’他们厉声道。夜晚在摔门声和冰冷的沉默中结束，那沉默感觉像是永久的。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_bond": -12,
+        "financial_trust": -8,
+        "shared_vision": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "走出去清醒一下，把他们留在身后",
+     "tradeoff": "你逃离了紧张气氛，但他们可能觉得被抛弃了。",
+     "deltas": {
+      "emotional_bond": -10,
+      "time_pressure": 5,
+      "shared_vision": -3
+     },
+     "zone": "night_apartment",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "孤独的散步",
+       "text": "你在空荡的街道上徘徊，回放着争吵。当你回来时，他们已经睡了，距离感比以往更宽。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emotional_bond": -8,
+        "shared_vision": -5,
+        "time_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "意外的电话",
+       "text": "手机震动。是他们：‘回家吧。我们谈谈。’你犹豫了一下，然后转身往回走，胸中怀着一丝希望。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_bond": 5,
+        "shared_vision": 3,
+        "financial_trust": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_bond": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "启动：在谈婚论嫁前果断降温止损"
-   }
-  },
-  "c2": {
-   "id": "c2",
-   "chapter": "第 3 个月 · 首次现实摩擦",
-   "title": "现实反弹超出预期",
-   "narrative": "事情并没有按理想剧本推进。原本以为能轻松对齐的关键环节出现阻力，对方的真实底线和现实成本比想象中更硬。",
-   "prompt": "面对意外阻力，你如何回应？",
-   "zone": "transit_bridge",
-   "action": "talk_table",
-   "mood": "day",
-   "actorMode": "duo_tension",
-   "prop": "heart_whole",
    "anim": [
     "hearth",
     {
@@ -2032,165 +2861,225 @@
      "obj": "dual_clock"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "heart_whole",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c3"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "love",
+    "love_money"
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "第4个月",
+   "title": "新的节奏",
+   "narrative": "四个月了，你们一直保持财务分开。这有些尴尬，但可行。然后伴侣的车坏了，他们开口借钱。你感到旧的紧张感升起，但也看到了树立新先例的机会。",
+   "prompt": "你如何处理借钱请求？",
+   "scene": {
+    "caption": "厨房桌上堆满了账单和半杯冷掉的咖啡。"
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "你们保持了财务分开，但一次财务紧急情况考验了你设定的界限。",
     "evidence": [
      "e2"
     ]
    },
-   "tags": [
-    "love",
-    "love_money"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "借钱，但附上书面还款计划",
+     "tradeoff": "你帮了他们，但合同可能显得冷漠和不信任。",
+     "deltas": {
+      "financial_trust": 5,
+      "emotional_bond": -3,
+      "debt_pressure": 5
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "不情愿的签名",
+       "text": "他们签了字，但眼神疏远。‘真不敢相信我们需要这个，’他们嘟囔道。你怀疑自己是否做得太过分了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 8,
+        "emotional_bond": -5,
+        "shared_vision": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "激烈的争吵",
+       "text": "‘你把我当陌生人！’他们喊道，撕碎了纸。争吵升级，钱的事被抛在脑后，你们俩都心力交瘁。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_bond": -10,
+        "financial_trust": -5,
+        "shared_vision": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "拒绝，但主动提出帮他们做预算",
+     "tradeoff": "你保护了自己的界限，但他们可能感到被抛弃。",
+     "deltas": {
+      "financial_trust": 8,
+      "emotional_bond": -5,
+      "shared_vision": 3
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "艰难的一课",
+       "text": "他们受了伤，但同意尝试你的预算方法。几周后，他们开始看到价值，你感到谨慎的乐观。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 10,
+        "shared_vision": 5,
+        "emotional_bond": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "shared_vision": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "裂痕形成",
+       "text": "他们指责你控制欲强。车通过朋友的借款修好了，而你完全被蒙在鼓里。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_bond": -12,
+        "financial_trust": -8,
+        "shared_vision": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "回避请求，转移话题",
+     "tradeoff": "你躲开了冲突，但问题悬而未决。",
+     "deltas": {
+      "financial_trust": -5,
+      "emotional_bond": -3,
+      "time_pressure": 5
+     },
+     "zone": "home_desk",
+     "action": "wait_luggage",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "问题越来越大",
+       "text": "请求悬在空中，没有回应。他们退缩了，你能感觉到怨恨像管道里的压力一样积聚。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emotional_bond": -8,
+        "financial_trust": -5,
+        "shared_vision": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "深夜的坦白",
+       "text": "后来，他们承认自己害怕开口。你们聊了几个小时，这份诚实拉近了你们的距离，即使没有解决方案。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_bond": 5,
+        "shared_vision": 3,
+        "financial_trust": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_bond": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "现实反弹超出预期"
-   }
-  },
-  "c3": {
-   "id": "c3",
-   "chapter": "第 6 个月 · 隐性代价浮现",
-   "title": "预算与精力的双重拉扯",
-   "narrative": "进入半年节点，隐性消耗开始显现：持续的压力正在挤压你的日常余量，你必须决定是加码投入还是及时止损调整。",
-   "prompt": "隐性代价浮现后，你打算怎么调节奏？",
-   "zone": "cafe_table",
-   "action": "talk_table",
-   "mood": "dusk",
-   "actorMode": "duo_tension",
-   "prop": "heart_whole",
    "anim": [
     "hearth",
     {
@@ -2198,165 +3087,225 @@
      "obj": "dual_clock"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "night_apartment",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "night_apartment",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "heart_whole",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "night_apartment",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c4"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "love",
+    "love_money"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "第4个月",
+   "title": "余波",
+   "narrative": "分手后，公寓里充满了沉默。然后一封信来了：伴侣的家庭债务恶化了，他们正在寻求帮助。你感到旧爱的牵引和过去争吵的刺痛。",
+   "prompt": "你回应他们的恳求吗？",
+   "scene": {
+    "caption": "邮件散落在地板上，信在你手中颤抖。"
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "storm",
+   "actorMode": "duo_split",
+   "prop": "heart_cracked",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "分手让你变得脆弱，他们的财务危机考验了你保持分开的决心。",
     "evidence": [
      "e3"
     ]
    },
-   "tags": [
-    "love",
-    "love_money"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "提供一笔小额贷款，条款明确",
+     "tradeoff": "你帮了忙，但这可能重新揭开旧伤，模糊界限。",
+     "deltas": {
+      "financial_trust": 3,
+      "emotional_bond": 5,
+      "debt_pressure": 5
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "犹豫的感谢",
+       "text": "他们带着安静的感激接受了贷款。你感到宽慰和担忧交织，希望这不会成为常态。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_trust": 5,
+        "emotional_bond": 8,
+        "shared_vision": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "苦涩的拒绝",
+       "text": "他们指责你在施舍。‘我不需要你的怜悯，’他们厉声道，门砰地关上，留下你空落落的。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_bond": -10,
+        "financial_trust": -5,
+        "shared_vision": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "拒绝，但提供情感支持",
+     "tradeoff": "你在财务上坚持立场，但他们可能觉得这很冷漠。",
+     "deltas": {
+      "financial_trust": 5,
+      "emotional_bond": -2,
+      "shared_vision": 2
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "脆弱的连接",
+       "text": "他们失望，但欣赏你的诚实。你们聊了几个小时，一种新的友谊开始形成。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emotional_bond": 5,
+        "shared_vision": 5,
+        "financial_trust": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_bond": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "最后的切割",
+       "text": "‘你从来就没真正在乎过，’他们说，然后挂了电话。你盯着手机，怀疑自己是否永远失去了他们。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_bond": -12,
+        "shared_vision": -5,
+        "financial_trust": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "忽略信件，专注于自己",
+     "tradeoff": "你保护了自己的平静，但内疚可能挥之不去。",
+     "deltas": {
+      "emotional_bond": -5,
+      "financial_trust": 2,
+      "time_pressure": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "安静的决心",
+       "text": "你埋头工作，试图忘记。沉默成了伴侣，你开始慢慢愈合。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emotional_bond": -3,
+        "financial_trust": 3,
+        "shared_vision": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "意外的来访",
+       "text": "他们出现在你家门口，绝望无助。你无法拒之门外，对话重新揭开了一切。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_bond": 5,
+        "shared_vision": 3,
+        "financial_trust": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_bond": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "预算与精力的双重拉扯"
-   }
-  },
-  "c4": {
-   "id": "c4",
-   "chapter": "第 9 个月 · 关键转折点",
-   "title": "关键分歧摆上桌面",
-   "narrative": "一个无法回避的转折摆在面前：继续坚持需要付出更高代价，而妥协或转向则会改变你最初的期待。",
-   "prompt": "在这个关键转折点，你的决定是？",
-   "zone": "night_apartment",
-   "action": "talk_table",
-   "mood": "storm",
-   "actorMode": "duo_split",
-   "prop": "heart_cracked",
    "anim": [
     "hearth",
     {
@@ -2364,165 +3313,225 @@
      "obj": "dual_clock"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "heart_whole",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c5"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "love",
+    "love_money"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "第8个月",
+   "title": "十字路口",
+   "narrative": "八个月的小心距离。你们重建了一些信任，但未来仍不确定。然后另一个城市的工作机会来了，伴侣问你是否希望他们一起去。问题悬在空中，充满了可能性。",
+   "prompt": "你怎么说？",
+   "scene": {
+    "caption": "机场登机口在前方隐约可见，那是两种生活之间的门槛。"
+   },
+   "zone": "airport_gate",
+   "action": "wait_luggage",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "你已经到了一个必须决定是全面重新投入还是最终放手的时刻。",
     "evidence": [
      "e4"
     ]
    },
-   "tags": [
-    "love",
-    "love_money"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "邀请他们一起来，但要有明确的财务计划",
+     "tradeoff": "你承诺共同的未来，但旧的恐惧可能重现。",
+     "deltas": {
+      "emotional_bond": 8,
+      "shared_vision": 5,
+      "financial_trust": 5
+     },
+     "zone": "airport_gate",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "充满希望的同意",
+       "text": "他们笑了，眼里含着泪。‘这次我们好好来。’你感到一个重担卸下，取而代之的是谨慎的希望。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emotional_bond": 10,
+        "shared_vision": 8,
+        "financial_trust": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "shared_vision": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "犹豫的停顿",
+       "text": "他们犹豫了。‘我需要想想。’沉默拉长，你怀疑自己是否要求太多。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_bond": -5,
+        "shared_vision": -3,
+        "financial_trust": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "说你必须独自去，看看感觉如何",
+     "tradeoff": "你优先考虑自己的路，但这可能意味着失去他们。",
+     "deltas": {
+      "emotional_bond": -5,
+      "shared_vision": -3,
+      "time_pressure": 5
+     },
+     "zone": "airport_gate",
+     "action": "headwind",
+     "mood": "dawn",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "孤独的启程",
+       "text": "他们点点头，无奈接受。你独自登机，旁边的空座位不断提醒你留下了什么。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emotional_bond": -8,
+        "shared_vision": -5,
+        "financial_trust": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "最后一刻的改变",
+       "text": "在登机口，你转过身。他们还在那里，看着你。你跑回去，那一刻，你知道你不能没有他们。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_bond": 10,
+        "shared_vision": 5,
+        "financial_trust": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_bond": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "彻底结束，知道你需要一个干净的了断",
+     "tradeoff": "你选择了确定性，但悲伤可能难以承受。",
+     "deltas": {
+      "emotional_bond": -12,
+      "shared_vision": -5,
+      "financial_trust": 5
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "最后的告别",
+       "text": "你说出那些话，他们崩溃了。你走开，每一步都比上一步更沉重，但你知道一切都结束了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emotional_bond": -12,
+        "shared_vision": -8,
+        "financial_trust": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "意外的平静",
+       "text": "他们带着悲伤的微笑让你惊讶。‘我明白。’这种了结几乎显得温柔，你们带着一种奇怪的感激分开。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emotional_bond": -5,
+        "shared_vision": 3,
+        "financial_trust": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "关键分歧摆上桌面"
-   }
-  },
-  "c5": {
-   "id": "c5",
-   "chapter": "第 12 个月 · 一年节点复盘",
-   "title": "一年后的真实落点",
-   "narrative": "十二个月过去，前期的每一次权衡已经沉淀为真实结果。你准备为这一阶段的抉择做最后一次定调。",
-   "prompt": "面对最终权衡，你选择哪种收束方式？",
-   "zone": "horizon_overlook",
-   "action": "talk_table",
-   "mood": "dawn",
-   "actorMode": "duo_split",
-   "prop": "heart_cracked",
    "anim": [
     "hearth",
     {
@@ -2530,238 +3539,394 @@
      "obj": "dual_clock"
     }
    ],
+   "tags": [
+    "love",
+    "love_money"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "第12个月清算",
+   "title": "年度回顾",
+   "narrative": "自从你第一次退后，一年过去了。你独自坐在咖啡馆里，雨水在窗户上划出条纹。你成长了，但问题依然存在：你做出的决定对吗？答案并不简单。",
+   "prompt": "你如何找到解脱？",
+   "scene": {
+    "caption": "雨点敲打着咖啡馆的窗户，模糊了外面的世界。"
+   },
+   "zone": "cafe_table",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "你已经到了年底，反思不可避免。",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
+     "label": "联系他们，不是为了和好，而是为了感谢他们",
+     "tradeoff": "你打开了一扇通往过去的门，但这可能带来平静。",
      "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
+      "emotional_bond": 5,
+      "shared_vision": 3,
+      "financial_trust": 2
      },
-     "zone": "horizon_overlook",
+     "zone": "cafe_table",
      "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
+     "mood": "dusk",
+     "actorMode": "duo_close",
      "prop": "heart_whole",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "温暖的回复",
+       "text": "他们回信了，充满感激。你们分享了一些回忆，苦涩消退，取而代之的是安静的接受。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
+        "emotional_bond": 8,
+        "shared_vision": 5,
+        "financial_trust": 3
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emotional_bond": 55
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "没有回应",
+       "text": "消息未被读取。你感到一阵刺痛，但随后释然了。有些门注定要关着。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "emotional_bond": -3,
+        "shared_vision": -2,
+        "financial_trust": 2
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 45
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
+     "label": "给自己写一封信，承认自己的成长",
+     "tradeoff": "你向内聚焦，但孤独可能回响。",
      "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
+      "emotional_bond": 2,
+      "shared_vision": 2,
+      "financial_trust": 3
      },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "dusk",
      "actorMode": "duo_close",
      "prop": "heart_whole",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "自豪感",
+       "text": "你读着信，感到一阵自豪。你走了这么远，未来感觉开阔，充满可能性。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
+        "emotional_bond": 5,
+        "shared_vision": 5,
+        "financial_trust": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_trust": 55
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "一阵悲伤",
+       "text": "泪水涌出，字迹模糊。你想念他们，但你也知道自己做了必须做的事。悲伤中夹杂着决心。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "emotional_bond": -5,
+        "shared_vision": -3,
+        "financial_trust": 3
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 45
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
+     "label": "合上这一章，向前看",
+     "tradeoff": "你继续前进，但过去可能在安静的时刻萦绕。",
      "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
+      "emotional_bond": -2,
+      "shared_vision": 3,
+      "financial_trust": 5
      },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
+     "zone": "cafe_table",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "新的黎明",
+       "text": "你走进放晴的天空，感觉更轻松了。这一年教会了你需要什么，你准备好迎接接下来的一切。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
+        "emotional_bond": 3,
+        "shared_vision": 5,
+        "financial_trust": 8
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "shared_vision": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "挥之不去的怀疑",
+       "text": "你走着，但问题跟着你。你是不是放弃得太早了？不确定性是你无法摆脱的伴侣。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "emotional_bond": -5,
+        "shared_vision": -3,
+        "financial_trust": 3
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emotional_bond": 45
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       }
      ]
     }
    ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e1"
-    ]
-   },
+   "anim": [
+    "hearth",
+    {
+     "time": "love",
+     "obj": "dual_clock"
+    }
+   ],
    "tags": [
     "love",
     "love_money"
-   ],
-   "scene": {
-    "caption": "一年后的真实落点"
-   }
+   ]
   }
  },
  "endings": [
   {
-   "id": "strong",
-   "title": "稳健破局，看清真正筹码",
-   "summary": "你在高压权衡中守住了核心底线，换来更清晰的长期主动权。",
-   "uncertain": [
-    "别因阶段顺利而忽视隐性精力透支或关系里的细微失衡。"
-   ],
+   "id": "ending_joint_success",
+   "title": "财务联合，心也联合",
+   "summary": "你们的共同预算奏效了。你们一起还清债务，建立更牢固的关系。",
    "if": {
     "min": {
-     "trust": 58
+     "financial_trust": 70,
+     "shared_vision": 70
     }
+   },
+   "uncertain": [
+    "伴侣对预算的长期承诺",
+    "意外的财务紧急情况"
+   ],
+   "conclusion": {
+    "headline": "你把财务挑战变成了增进感情的体验。",
+    "fitWhen": "双方完全致力于透明和团队合作。",
+    "watchOut": "预算疲劳可能出现；庆祝小胜利。",
+    "takeaways": [
+     "每月进行预算审查以保持正轨。",
+     "为每位伴侣留出一小笔娱乐基金。",
+     "用负担得起的奖励庆祝债务里程碑。"
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "稳健破局，看清真正筹码: 你在高压权衡中守住了核心底线，换来更清晰的长期主动权。",
-    "fitWhen": "你已验证这条路径具备现实支撑，只要维持当前边界就能持续复利。",
-    "watchOut": "别因阶段顺利而忽视隐性精力透支或关系里的细微失衡。",
-    "takeaways": [
-     "用两周做一次低成本现实核验，验证最关键的一条假设。",
-     "与最直接受影响的人坦诚对齐金钱边界与时间预期。",
-     "定下明确的复盘日期，以真实反馈而非情绪决定下一步。"
-    ]
-   }
+   ]
   },
   {
-   "id": "strain",
-   "title": "目标推进，但身心已亮黄灯",
-   "summary": "你拿到了看得见的进展，但持续内耗与情感/精力赤字正在反噬生活质量。",
-   "uncertain": [
-    "最大的隐患不是能力不足，而是把短期冲刺当成长期常态。"
-   ],
+   "id": "ending_separate_drift",
+   "title": "分开账户，分开生活",
+   "summary": "保持财务独立导致情感距离增长，最终分手。",
    "if": {
     "max": {
-     "wellbeing": 44
+     "emotional_bond": 40,
+     "financial_trust": 40
     }
+   },
+   "uncertain": [
+    "你们是否本可以通过咨询和解",
+    "债务是否真的是唯一问题"
+   ],
+   "conclusion": {
+    "headline": "你保护了钱包，但失去了联系。",
+    "fitWhen": "你视财务独立高于一切。",
+    "watchOut": "分开财务可能感觉缺乏信任。",
+    "takeaways": [
+     "考虑伴侣咨询以解决金钱冲突。",
+     "定期检查财务目标。",
+     "对共享开销保持开放妥协。"
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "目标推进，但身心已亮黄灯: 你拿到了看得见的进展，但持续内耗与情感/精力赤字正在反噬生活质量。",
-    "fitWhen": "方向本身可行，但当前节奏不可持续，必须立刻重建恢复机制。",
-    "watchOut": "最大的隐患不是能力不足，而是把短期冲刺当成长期常态。",
-    "takeaways": [
-     "用两周做一次低成本现实核验，验证最关键的一条假设。",
-     "与最直接受影响的人坦诚对齐金钱边界与时间预期。",
-     "定下明确的复盘日期，以真实反馈而非情绪决定下一步。"
-    ]
-   }
+   ]
   },
   {
-   "id": "balanced",
-   "title": "清醒复盘，进退皆有余地",
-   "summary": "这一轮推演没有童话结局，但让你在真正下注前彻底看清了关键前提与底线。",
+   "id": "ending_step_back_relief",
+   "title": "痛苦但必要的暂停",
+   "summary": "抽身带来解脱，因为你避免了财务纠缠，尽管你为关系哀悼。",
+   "if": {
+    "max": {
+     "debt_pressure": 30,
+     "time_pressure": 30
+    }
+   },
    "uncertain": [
-    "最值得警惕的是模糊预期与未提前谈清的隐性成本。"
+    "你是否会找到财务价值观相似的伴侣",
+    "你的前任是否会改变"
    ],
-   "if": {},
+   "conclusion": {
+    "headline": "你选择了财务平静而非浪漫风险。",
+    "fitWhen": "债务压倒一切且伴侣不愿改变。",
+    "watchOut": "不要让对金钱问题的恐惧阻止未来的亲密。",
+    "takeaways": [
+     "花时间疗愈并反思你的财务优先事项。",
+     "寻找与你金钱价值观相同的伴侣。",
+     "在未来关系中考虑婚前协议。"
+    ]
+   },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
+   ]
+  },
+  {
+   "id": "ending_compromise_balance",
+   "title": "找到中间地带",
+   "summary": "你们妥协：宽松的预算，一些共同目标，个人消费分开账户。",
+   "if": {
+    "min": {
+     "emotional_bond": 60,
+     "shared_vision": 60
+    },
+    "max": {
+     "financial_trust": 60
+    }
+   },
+   "uncertain": [
+    "妥协在财务压力下能否维持",
+    "双方是否真正满意"
    ],
    "conclusion": {
-    "headline": "清醒复盘，进退皆有余地: 这一轮推演没有童话结局，但让你在真正下注前彻底看清了关键前提与底线。",
-    "fitWhen": "这条路适合在你核实核心资金与人际共识后再稳步加码。",
-    "watchOut": "最值得警惕的是模糊预期与未提前谈清的隐性成本。",
+    "headline": "你用灵活的方法平衡了爱情和金钱。",
+    "fitWhen": "双方愿意各让一步。",
+    "watchOut": "避免滑回旧的消费习惯。",
     "takeaways": [
-     "用两周做一次低成本现实核验，验证最关键的一条假设。",
-     "与最直接受影响的人坦诚对齐金钱边界与时间预期。",
-     "定下明确的复盘日期，以真实反馈而非情绪决定下一步。"
+     "为共享和个人消费定义清晰的类别。",
+     "每季度审查预算并根据需要调整。",
+     "对财务担忧保持开放沟通。"
     ]
-   }
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "ending_unexpected_twist",
+   "title": "意外转折",
+   "summary": "就在你决定时，一个意外事件改变了一切，迫使你适应。",
+   "if": {},
+   "uncertain": [
+    "事件的性质及其影响",
+    "你和伴侣将如何回应"
+   ],
+   "conclusion": {
+    "headline": "生活抛来曲线球，你不得不即兴应对。",
+    "fitWhen": "你灵活且能处理惊喜。",
+    "watchOut": "突然变化可能使即使牢固的关系也紧张。",
+    "takeaways": [
+     "为意外事件建立应急基金。",
+     "与伴侣讨论最坏情况。",
+     "保持适应性和开放沟通。"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
   }
  ],
  "evidence": [
@@ -2769,10 +3934,10 @@
    "id": "e1",
    "provenance": "zhihu_official_api",
    "insight_type": "experience",
-   "claim": "旅行是面照妖镜:合不合适的伴侣,走一趟路全知道",
-   "detail": "旅行是面照妖镜:合不合适的伴侣,走一趟路全知道 (面临同类现实权衡的知乎亲历者. 单个作者经历，需结合自身城市与经济条件核实。)",
-   "context": "面临同类现实权衡的知乎亲历者",
-   "limitations": "单个作者经历，需结合自身城市与经济条件核实。",
+   "claim": "旅行通过共享开销和压力揭示兼容性。",
+   "detail": "帖子认为一起旅行是生活的缩影，暴露伴侣如何处理计划、消费和意外问题。预算分歧和对压力的反应可以揭示一对情侣是否真正兼容，使旅行成为长期关系的实用测试。",
+   "context": "旅行作为兼容性测试。",
+   "limitations": "仅一次短途旅行；可能不反映日常生活。",
    "source_title": "旅行是面照妖镜:合不合适的伴侣,走一趟路全知道",
    "excerpt": "“爱情是灵魂的合奏，婚姻是生活的合舞。” 作家杨绛用这句话道破了亲密关系的本质——再炽热的爱意，终要回归柴米油盐的琐碎；再完美的灵魂契合，也需在现实磨砺中检验。 现代人总爱用“三观一致”“性格互补”等标签定义合适，却往往忽略了最朴素的真理：两个人合不合适，一起经历一场旅行便知分晓。 从规划行程的分歧到突发状况的应对，从消费观念的碰撞到疲惫时的情绪管理，旅行如同一个微型人生实验室，将伴侣间的默契度、",
    "source_url": "https://zhuanlan.zhihu.com/p/2004955500563955909",
@@ -2786,10 +3951,10 @@
    "id": "e2",
    "provenance": "zhihu_official_api",
    "insight_type": "risk",
-   "claim": "和男朋友家经济消费观相差太悬殊,两人未来前景如何?",
-   "detail": "和男朋友家经济消费观相差太悬殊,两人未来前景如何? (面临同类现实权衡的知乎亲历者. 单个作者经历，需结合自身城市与经济条件核实。)",
-   "context": "面临同类现实权衡的知乎亲历者",
-   "limitations": "单个作者经历，需结合自身城市与经济条件核实。",
+   "claim": "巨大的消费差距往往导致没有未来。",
+   "detail": "一位女性分享她的前男友曾经节俭，在她给他买礼物后开始把她当提款机。他对昂贵物品的要求和缺乏回报显示了金钱价值观的根本不匹配，最终导致关系结束。",
+   "context": "消费不匹配的个人故事。",
+   "limitations": "一个轶事；并非所有节俭伴侣都是索取者。",
    "source_title": "和男朋友家经济消费观相差太悬殊,两人未来前景如何?",
    "excerpt": "没有未来。 我的前男友跟我消费观就不太一致。 他跟我在一起之前穿100元3件的T恤。 我们在一起之后我买了两件boy的卫衣当情侣装。 然后他感激涕零的说从来没有人对他这么好。 这以后难道不是应该对我更好？ 但是人家不是，他开始把我当提款机了。 跟我要了两双鞋，一双是ugg一双是乔一北卡蓝。 要知道他之前穿的都是安踏！他最贵的一双鞋是斯凯奇。 我之所以说要，是因为他在我面前反复念叨自己冬天没鞋穿，说",
    "source_url": "https://www.zhihu.com/question/447967482/answer/1766698733",
@@ -2803,10 +3968,10 @@
    "id": "e3",
    "provenance": "zhihu_official_api",
    "insight_type": "contradiction",
-   "claim": "我想知道情侣之间正确的价值观到底是什么?具体到生活中的花销以及观念,希望以后遇到的人可以给好的体验?",
-   "detail": "我想知道情侣之间正确的价值观到底是什么?具体到生活中的花销以及观念,希望以后遇到的人可以给好的体验? (面临同类现实权衡的知乎亲历者. 单个作者经历，需结合自身城市与经济条件核实。)",
-   "context": "面临同类现实权衡的知乎亲历者",
-   "limitations": "单个作者经历，需结合自身城市与经济条件核实。",
+   "claim": "情侣需要诚实谈论消费和债务。",
+   "detail": "作者描述一位家庭背景不好的朋友，为了补偿童年匮乏而过度消费，甚至负债。她的男友来自较富裕家庭，送她昂贵物品，突显情侣需要对齐财务价值观和消费习惯。",
+   "context": "讨论消费习惯和债务。",
+   "limitations": "聚焦一个朋友；可能不普遍。",
    "source_title": "我想知道情侣之间正确的价值观到底是什么?具体到生活中的花销以及观念,希望以后遇到的人可以给好的体验?",
    "excerpt": "我有个朋友，讲真，她本人的外形条件蛮好的，但是家底很薄，可能从小没有得到比较多的关爱，长大后跟我一样，赚了钱就想满足自己，就像为了弥补小时候的自己一样。所以平时她花钱也是有点大手大脚，负债情况比我还厉害。 而在自己还负债的情况下，她交了个男朋友，男友家里条件还不错，恋爱时期比较有仪式感，会互赠礼物，情人节互送手表，女生说手机太卡了，生日就收到男生送的苹果新款（对于男生来说，这个消费很日常，但是对于",
    "source_url": "https://www.zhihu.com/question/1908444059028132493/answer/1911720640815273951",
@@ -2820,10 +3985,10 @@
    "id": "e4",
    "provenance": "zhihu_official_api",
    "insight_type": "challenge",
-   "claim": "在一起三年,因为“该不该给乞丐钱”分手了:三观不合藏在这些细节里",
-   "detail": "在一起三年,因为“该不该给乞丐钱”分手了:三观不合藏在这些细节里 (面临同类现实权衡的知乎亲历者. 单个作者经历，需结合自身城市与经济条件核实。)",
-   "context": "面临同类现实权衡的知乎亲历者",
-   "limitations": "单个作者经历，需结合自身城市与经济条件核实。",
+   "claim": "关于金钱的小分歧可能信号深层价值观冲突。",
+   "detail": "一位读者分享她和交往三年的男友分手，因为他批评她给乞丐钱，称她的善良廉价。这一事件揭示了根本价值观差异，显示小财务决定如何反映更大的不兼容。",
+   "context": "因慈善捐赠分手。",
+   "limitations": "单一事件；可能不代表整个关系。",
    "source_title": "在一起三年,因为“该不该给乞丐钱”分手了:三观不合藏在这些细节里",
    "excerpt": "一段感情的终结，往往不是因为谁犯了不可原谅的错，而是因为在某个平凡的傍晚，你同情路边的乞丐，他却指责你“钱多烧得慌”。 前几天收到读者留言： “我和男友在一起三年，感情一直很稳定。上周我们逛街遇到一个乞讨的老人，我拿出10块钱给他，男友当时没说什么。晚上回家后，他严肃地跟我说，那些乞丐很多都是骗子，我的善良太廉价。我反驳说就算十个里面有一个是真的也值了。他说我‘蠢’，我说他‘冷血’。三天后，我们分",
    "source_url": "https://zhuanlan.zhihu.com/p/2015836298791912168",

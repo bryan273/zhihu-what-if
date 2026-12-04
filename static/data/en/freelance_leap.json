@@ -1,15 +1,16 @@
 {
  "id": "freelance_leap",
  "cat": "money",
- "order": 15,
+ "order": 19,
  "category": "Money & Living",
- "minutes": 5,
+ "minutes": 6,
  "version": "2.0",
  "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
  "duo": false,
- "title": "Turn a growing side hustle into full-time solo work, or stay hybrid?",
- "question": "Turn a growing side hustle into full-time solo work, or stay hybrid?",
- "blurb": "Client work and creative income are thriving, yet going solo means zero paid leave, volatile months, and self-funded benefits.",
+ "title": "The Freelance Leap",
+ "question": "The Freelance Leap",
+ "blurb": "Your side income now matches your salary. The question is not whether you can go solo, but how and when to jump without burning the bridge you still stand on.",
  "anim": [
   "studio",
   {
@@ -22,81 +23,79 @@
  ],
  "indicators": [
   {
-   "id": "cash",
-   "label": "Cash Buffer",
+   "id": "runway_months",
    "icon": "wallet",
-   "hint": "Cash Buffer",
-   "start": 50
+   "start": 50,
+   "label": "Cash Runway",
+   "hint": "Months of expenses covered by savings and stable income."
   },
   {
-   "id": "momentum",
-   "label": "Progress",
-   "icon": "trending",
-   "hint": "Progress",
-   "start": 50
-  },
-  {
-   "id": "readiness",
-   "label": "Readiness",
-   "icon": "briefcase",
-   "hint": "Readiness",
-   "start": 50
-  },
-  {
-   "id": "network",
-   "label": "Support & Trust",
+   "id": "client_depth",
    "icon": "users",
-   "hint": "Support & Trust",
-   "start": 50
+   "start": 50,
+   "label": "Client Depth",
+   "hint": "How many reliable, repeat clients you can count on."
   },
   {
-   "id": "wellbeing",
-   "label": "Wellbeing",
+   "id": "energy_split",
+   "icon": "clock",
+   "start": 50,
+   "label": "Energy Split",
+   "hint": "How well you balance day job focus and freelance output."
+  },
+  {
+   "id": "rate_power",
+   "icon": "trending",
+   "start": 50,
+   "label": "Rate Power",
+   "hint": "Your ability to raise prices without losing demand."
+  },
+  {
+   "id": "support_net",
    "icon": "heart",
-   "hint": "Wellbeing",
-   "start": 50
+   "start": 50,
+   "label": "Support Net",
+   "hint": "Family, friends, and peers who back your decision."
   }
  ],
  "profile": [
   {
-   "id": "cushion",
+   "id": "current_buffer",
+   "label": "How many months of living costs can you cover today?",
    "type": "select",
-   "default": "med",
-   "label": "Savings cushion right now",
-   "why": "Calibrates how much risk and transition time you can carry.",
+   "why": "Runway changes how much risk each path carries.",
    "options": [
     [
-     "low",
-     "Thin (under 3 months)"
+     "under_3",
+     "Less than 3 months"
     ],
     [
-     "med",
-     "Moderate (3 to 9 months)"
+     "3_to_8",
+     "3 to 8 months"
     ],
     [
-     "high",
-     "Strong (9+ months)"
+     "over_8",
+     "More than 8 months"
     ]
    ]
   },
   {
-   "id": "support",
+   "id": "client_base",
+   "label": "What does your freelance client base look like?",
    "type": "select",
-   "default": "mixed",
-   "label": "Support from people close to you",
-   "why": "Shapes emotional backing and external pushback during tough months.",
+   "why": "Stable retainers make the leap safer than one-off gigs.",
    "options": [
     [
-     "skeptic",
-     "Skeptical or worried"
+     "one_off",
+     "Mostly one-off projects"
     ],
     [
      "mixed",
-     "Mixed, waiting for proof"
+     "A mix of repeat and new clients"
     ],
     [
-     "back",
-     "Fully supportive"
+     "retainers",
+     "Two or more steady retainers"
     ]
    ]
   }
@@ -104,23 +103,26 @@
  "paths": [
   {
    "id": "A",
-   "title": "Go full-time solo once 12-month buffer is saved",
-   "summary": "Unlock full creative focus with a real cash cushion.",
-   "prologue": "Unlock full creative focus with a real cash cushion. Client work and creative income are thriving, yet going solo means zero paid leave, volatile months, and self-funded benefits.",
+   "title": "Resign Once the Buffer Is Ready",
+   "summary": "Save a 12-month cash buffer, then hand in notice and go full-time solo.",
+   "prologue": "You set a target number on a sticky note above your desk. Every invoice brings the date closer. When the buffer hits twelve months, you walk into your manager's office with a resignation letter and a calm pulse.",
    "best": [
-    "Unlock full creative focus with a real cash cushion."
+    "A full 12-month cash buffer in a separate account",
+    "At least one recurring client who pays on time"
    ],
    "costs": [
-    "Real trade-offs in time, money, or emotions."
+    "You give up salary, benefits, and a predictable routine",
+    "You spend savings on months when work is thin"
    ],
    "assumptions": [
-    "Key people and constraints hold steady."
+    "Your freelance demand stays steady for a year",
+    "You can live on a lean budget without resentment"
    ],
-   "start_event": "a1",
    "zone": "home_desk",
-   "mood": "day",
+   "mood": "dawn",
    "actorMode": "solo",
-   "prop": "laptop",
+   "prop": "coin_stack",
+   "start_event": "a1",
    "anim": [
     "studio",
     {
@@ -132,23 +134,26 @@
   },
   {
    "id": "B",
-   "title": "Keep day job and raise freelance rates",
-   "summary": "Enjoy dual income stability while capping personal free time.",
-   "prologue": "Enjoy dual income stability while capping personal free time. Client work and creative income are thriving, yet going solo means zero paid leave, volatile months, and self-funded benefits.",
+   "title": "Keep the Job, Raise Your Rates",
+   "summary": "Stay employed and test whether clients will pay more for the same work.",
+   "prologue": "You keep the badge and the commute. Instead, you send new quotes with higher numbers and hold your breath. Some clients push back. A few say yes without blinking. The extra margin tells you what your work is really worth.",
    "best": [
-    "Enjoy dual income stability while capping personal free time."
+    "A clear rate card you can defend in conversation",
+    "A short list of clients who accept the new price"
    ],
    "costs": [
-    "Real trade-offs in time, money, or emotions."
+    "You keep splitting energy between job and clients",
+    "Some long-term clients may walk away"
    ],
    "assumptions": [
-    "Key people and constraints hold steady."
+    "Demand for your work is not purely price-driven",
+    "Your day job still leaves room for freelance hours"
    ],
-   "start_event": "b1",
    "zone": "office_tower",
    "mood": "day",
-   "actorMode": "solo",
-   "prop": "coin_stack",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "start_event": "b1",
    "anim": [
     "studio",
     {
@@ -160,23 +165,26 @@
   },
   {
    "id": "C",
-   "title": "Negotiate a 4-day workweek or retainer anchor",
-   "summary": "Smooth out solo income volatility before burning bridges.",
-   "prologue": "Smooth out solo income volatility before burning bridges. Client work and creative income are thriving, yet going solo means zero paid leave, volatile months, and self-funded benefits.",
+   "title": "Anchor Two Retainers, Then Cut Hours",
+   "summary": "Sign two monthly retainer clients before asking to reduce your day-job hours.",
+   "prologue": "You draft a simple retainer agreement and send it to two clients you trust. Both sign. With that paper in hand, you ask your manager for a four-day week. The answer is slower than you hoped, but it comes.",
    "best": [
-    "Smooth out solo income volatility before burning bridges."
+    "Two signed monthly retainers with clear scope",
+    "A manager open to reduced hours or leave"
    ],
    "costs": [
-    "Real trade-offs in time, money, or emotions."
+    "Negotiating reduced hours takes patience and paperwork",
+    "Retainers can feel like a boss you did not expect"
    ],
    "assumptions": [
-    "Key people and constraints hold steady."
+    "Two retainers cover your core monthly costs",
+    "Your employer values you enough to flex"
    ],
-   "start_event": "c1",
    "zone": "cafe_table",
-   "mood": "day",
+   "mood": "dusk",
    "actorMode": "duo_close",
-   "prop": "contract",
+   "prop": "laptop",
+   "start_event": "c1",
    "anim": [
     "studio",
     {
@@ -190,1011 +198,212 @@
  "events": {
   "a1": {
    "id": "a1",
-   "chapter": "Month 1 · Opening Move",
-   "title": "Opening: Go full-time solo once 12-month buffer is saved",
-   "narrative": "You step onto \"Go full-time solo once 12-month buffer is saved\". Initial momentum fades quickly as concrete resource limits and honest reactions from people around you surface.",
-   "prompt": "What do you protect first here?",
+   "chapter": "Month 1",
+   "title": "The Sticky Note Number",
+   "narrative": "The sticky note reads $18,000. Every invoice you send brings the resignation date closer. Your manager, Priya, notices you smiling at your laptop and asks if you're okay. You say yes, but your thumb hovers over the 'send invoice' button.",
+   "prompt": "How do you build the buffer this month?",
+   "scene": {
+    "caption": "Home desk at dawn, sticky note glowing in lamplight"
+   },
    "zone": "home_desk",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "laptop",
-   "anim": [
-    "studio",
-    {
-     "time": "day",
-     "obj": "laptop_build"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "laptop",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "money",
-    "freelance_leap"
-   ],
-   "scene": {
-    "caption": "Opening: Go full-time solo once 12-month buffer is saved"
-   }
-  },
-  "a2": {
-   "id": "a2",
-   "chapter": "Month 3 · First Real Pushback",
-   "title": "Unexpected real-world pushback",
-   "narrative": "Reality pushes back harder than planned. An assumption you counted on hits resistance, exposing sharper financial or interpersonal friction.",
-   "prompt": "How do you answer the pushback?",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "laptop",
-   "anim": [
-    "studio",
-    {
-     "time": "day",
-     "obj": "laptop_build"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "laptop",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e2"
-    ]
-   },
-   "tags": [
-    "money",
-    "freelance_leap"
-   ],
-   "scene": {
-    "caption": "Unexpected real-world pushback"
-   }
-  },
-  "a3": {
-   "id": "a3",
-   "chapter": "Month 6 · Hidden Cost Surfaces",
-   "title": "Hidden costs start compounding",
-   "narrative": "Six months in, hidden wear compounds across your energy and savings. You must decide whether to double down or recalibrate.",
-   "prompt": "How do you adjust under rising strain?",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "laptop",
-   "anim": [
-    "studio",
-    {
-     "time": "day",
-     "obj": "laptop_build"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a4",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a4"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a4"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "night_apartment",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "laptop",
-     "next": "a4",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a4"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a4"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a4",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a4"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a4"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e3"
-    ]
-   },
-   "tags": [
-    "money",
-    "freelance_leap"
-   ],
-   "scene": {
-    "caption": "Hidden costs start compounding"
-   }
-  },
-  "a4": {
-   "id": "a4",
-   "chapter": "Month 9 · Turning Point",
-   "title": "The unavoidable turning point",
-   "narrative": "A defining pivot arrives: pushing forward demands a steeper price, while pulling back reshapes what you originally hoped for.",
-   "prompt": "What is your call at this turning point?",
-   "zone": "night_apartment",
-   "action": "look_horizon",
-   "mood": "storm",
-   "actorMode": "solo",
-   "prop": "laptop",
-   "anim": [
-    "studio",
-    {
-     "time": "day",
-     "obj": "laptop_build"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "laptop",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e4"
-    ]
-   },
-   "tags": [
-    "money",
-    "freelance_leap"
-   ],
-   "scene": {
-    "caption": "The unavoidable turning point"
-   }
-  },
-  "a5": {
-   "id": "a5",
-   "chapter": "Month 12 · Year-One Reckoning",
-   "title": "Twelve-month reckoning",
-   "narrative": "A full year has passed and earlier trade-offs have hardened into real outcomes. How do you close this chapter?",
-   "prompt": "How do you close out year one?",
-   "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "laptop",
-   "anim": [
-    "studio",
-    {
-     "time": "day",
-     "obj": "laptop_build"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "laptop",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "money",
-    "freelance_leap"
-   ],
-   "scene": {
-    "caption": "Twelve-month reckoning"
-   }
-  },
-  "b1": {
-   "id": "b1",
-   "chapter": "Month 1 · Opening Move",
-   "title": "Opening: Keep day job and raise freelance rates",
-   "narrative": "You step onto \"Keep day job and raise freelance rates\". Initial momentum fades quickly as concrete resource limits and honest reactions from people around you surface.",
-   "prompt": "What do you protect first here?",
-   "zone": "office_tower",
-   "action": "look_horizon",
+   "action": "work_laptop",
    "mood": "dawn",
    "actorMode": "solo",
    "prop": "coin_stack",
-   "anim": [
-    "studio",
-    {
-     "time": "day",
-     "obj": "laptop_build"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "laptop",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    }
-   ],
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "The buffer is your runway. Every dollar saved now buys freedom later.",
     "evidence": [
      "e1"
     ]
    },
-   "tags": [
-    "money",
-    "freelance_leap"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Take every freelance gig, even low-paying ones",
+     "tradeoff": "You sacrifice sleep and weekends, but the buffer grows fast.",
+     "deltas": {
+      "runway_months": 2,
+      "energy_split": -10,
+      "client_depth": 1
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Buffer climbs",
+       "text": "You land three quick projects. The sticky note number drops by $3,000. You feel the resignation letter getting heavier in your drawer.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 3,
+        "energy_split": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 6
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Burnout flickers",
+       "text": "You miss a deadline and a client complains. The extra hours leave you drained. The buffer grows, but your energy split feels lopsided.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": 1,
+        "energy_split": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_split": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Raise your rates and pitch premium clients",
+     "tradeoff": "Fewer gigs, but each one pays more and builds your reputation.",
+     "deltas": {
+      "rate_power": 2,
+      "client_depth": 2,
+      "runway_months": 1
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Premium client says yes",
+       "text": "A design agency accepts your new rate. You feel a surge of confidence. The buffer inches up, and your rate power grows.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "rate_power": 1,
+        "runway_months": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "rate_power": 5
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Silence from prospects",
+       "text": "Two leads ghost you after hearing your rate. Doubt creeps in. You wonder if you priced yourself out, but you hold firm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "rate_power": 1,
+        "runway_months": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_months": 4
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ask your network for referrals",
+     "tradeoff": "You lean on friends and past colleagues, risking awkwardness for warm leads.",
+     "deltas": {
+      "support_net": 2,
+      "client_depth": 1,
+      "runway_months": 1
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A warm intro lands",
+       "text": "An old colleague connects you with a startup founder. The project pays well and feels like a vote of confidence.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "client_depth": 2,
+        "runway_months": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_net": 4
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Awkward ask, no reply",
+       "text": "Two friends say they'll help but never follow up. You feel a sting of rejection and question your network.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "support_net": -1,
+        "runway_months": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_net": 2
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Opening: Keep day job and raise freelance rates"
-   }
-  },
-  "b2": {
-   "id": "b2",
-   "chapter": "Month 3 · First Real Pushback",
-   "title": "Unexpected real-world pushback",
-   "narrative": "Reality pushes back harder than planned. An assumption you counted on hits resistance, exposing sharper financial or interpersonal friction.",
-   "prompt": "How do you answer the pushback?",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "laptop",
    "anim": [
     "studio",
     {
@@ -1202,165 +411,218 @@
      "obj": "laptop_build"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "laptop",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "money",
+    "freelance_leap"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "Month 4",
+   "title": "Momentum in the Buffer",
+   "narrative": "Your buffer hits eight months. Freelance income now matches your salary. Priya asks if you're considering leaving. You deflect, but your laptop screen glows with a half-written resignation letter.",
+   "prompt": "Do you push to full-time freelance now or keep stacking cash?",
+   "scene": {
+    "caption": "Office tower elevator, reflection showing your tired smile"
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "Momentum is real, but the buffer isn't fully ripe. One wrong move could spoil it.",
     "evidence": [
      "e2"
     ]
    },
-   "tags": [
-    "money",
-    "freelance_leap"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Resign now and ride the momentum",
+     "tradeoff": "You leap before the buffer is complete, betting on your own growth.",
+     "deltas": {
+      "runway_months": -2,
+      "energy_split": 5,
+      "client_depth": 1
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Momentum holds",
+       "text": "You hand in notice and immediately land a retainer. The risk feels worth it as your calendar fills.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "client_depth": 2,
+        "runway_months": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "client_depth": 4
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Panic sets in",
+       "text": "A key client delays payment. You stare at your bank balance and wonder if you jumped too soon.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -3,
+        "energy_split": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_months": 6
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Keep the day job and stack more cash",
+     "tradeoff": "You delay the dream, but the buffer grows safer.",
+     "deltas": {
+      "runway_months": 3,
+      "energy_split": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Buffer hits twelve months",
+       "text": "You cross the target number. The sticky note comes down. You feel a quiet thrill of readiness.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 2,
+        "energy_split": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 10
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Missed opportunities",
+       "text": "A dream client approaches, but you're too busy with your day job to respond quickly. They move on.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "client_depth": -1,
+        "runway_months": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "client_depth": 3
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Negotiate part-time hours at your job",
+     "tradeoff": "You trade salary for time, testing the freelance waters while keeping a safety net.",
+     "deltas": {
+      "energy_split": 10,
+      "runway_months": -1,
+      "support_net": 1
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Priya agrees",
+       "text": "Your manager approves three days a week. You feel a rush of freedom and use the extra time to pitch more clients.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "energy_split": 5,
+        "client_depth": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_net": 4
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Priya hesitates",
+       "text": "She says she'll think about it, but weeks pass. The uncertainty gnaws at you and your energy dips.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_split": -5,
+        "runway_months": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_net": 2
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Unexpected real-world pushback"
-   }
-  },
-  "b3": {
-   "id": "b3",
-   "chapter": "Month 6 · Hidden Cost Surfaces",
-   "title": "Hidden costs start compounding",
-   "narrative": "Six months in, hidden wear compounds across your energy and savings. You must decide whether to double down or recalibrate.",
-   "prompt": "How do you adjust under rising strain?",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "laptop",
    "anim": [
     "studio",
     {
@@ -1368,331 +630,1758 @@
      "obj": "laptop_build"
     }
    ],
+   "tags": [
+    "money",
+    "freelance_leap"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "Month 4",
+   "title": "Friction on the Path",
+   "narrative": "A client pays late, and your buffer stalls at six months. Priya schedules a meeting about your 'engagement.' You feel the ground shift and wonder if the leap was premature.",
+   "prompt": "How do you handle the setback?",
+   "scene": {
+    "caption": "Cafe table, cold coffee, laptop showing an overdue invoice"
+   },
+   "zone": "cafe_table",
+   "action": "read_contract",
+   "mood": "storm",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "Setbacks test your resolve. Recovery requires honesty and a pivot.",
+    "evidence": [
+     "e3"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "label": "Double down on client outreach",
+     "tradeoff": "You hustle harder, risking burnout but refusing to let the buffer stall.",
      "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
+      "client_depth": 2,
+      "energy_split": -10,
+      "runway_months": 1
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "New client signs",
+       "text": "Your persistence pays off. A new project lands and the buffer inches up. You feel a second wind.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "client_depth": 2,
+        "runway_months": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "client_depth": 5
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Exhaustion wins",
+       "text": "You miss a deadline and a client walks. The setback deepens, and you question your stamina.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "client_depth": -1,
+        "energy_split": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_split": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Pause and reassess your buffer strategy",
+     "tradeoff": "You slow down to avoid burnout, but the delay feels like failure.",
+     "deltas": {
+      "energy_split": 10,
+      "runway_months": 0
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Clarity emerges",
+       "text": "You realize you've been underpricing. You raise rates and a loyal client accepts. The buffer stabilizes.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "rate_power": 2,
+        "runway_months": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "rate_power": 4
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Doubt lingers",
+       "text": "The pause turns into procrastination. You spend days second-guessing yourself, and the buffer stays flat.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_split": -5,
+        "runway_months": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_split": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ask Priya for a leave of absence",
+     "tradeoff": "You keep your job security but delay the full leap, risking your momentum.",
+     "deltas": {
+      "runway_months": -1,
+      "support_net": 2,
+      "energy_split": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Priya grants leave",
+       "text": "She approves two months unpaid. You feel relieved but also aware that the buffer shrinks without a paycheck.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "support_net": 1,
+        "runway_months": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_net": 5
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Priya says no",
+       "text": "She refuses, citing team needs. You feel trapped and your energy dips further.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "support_net": -1,
+        "energy_split": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_net": 3
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "money",
+    "freelance_leap"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "Month 8",
+   "title": "The Buffer Holds",
+   "narrative": "Your buffer is back on track, nearly ten months. Freelance work flows steadily. But a close friend warns you're 'always working.' You feel the tug between ambition and connection.",
+   "prompt": "Do you push for the final buffer stretch or protect your relationships?",
+   "scene": {
+    "caption": "Night apartment, phone buzzing with client messages, friend's text ignored"
+   },
+   "zone": "night_apartment",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "The final stretch tests your boundaries. Balance matters as much as cash.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Grind to hit twelve months",
+     "tradeoff": "You sacrifice social time, but the buffer target is within reach.",
+     "deltas": {
+      "runway_months": 2,
+      "energy_split": -10,
+      "support_net": -1
      },
      "zone": "night_apartment",
-     "action": "look_horizon",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Target hit",
+       "text": "You cross twelve months. The relief is mixed with loneliness, but you feel ready to resign.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 1,
+        "support_net": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 10
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Burnout bites",
+       "text": "You get sick and lose a week. The buffer dips, and you realize you pushed too hard.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -1,
+        "energy_split": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_split": 15
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Set boundaries and protect your energy",
+     "tradeoff": "You risk slowing the buffer, but you preserve your well-being.",
+     "deltas": {
+      "energy_split": 10,
+      "support_net": 2,
+      "runway_months": -1
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
      "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Friendships deepen",
+       "text": "You spend a weekend offline. A friend thanks you for being present. The buffer slows, but you feel human again.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "support_net": 2,
+        "energy_split": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_net": 5
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Guilt creeps in",
+       "text": "You take time off but spend it worrying about lost income. The break doesn't feel restful.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_split": -5,
+        "runway_months": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "energy_split": 25
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Hire a virtual assistant to free up time",
+     "tradeoff": "You spend money to buy time, betting it will pay off in more client work.",
+     "deltas": {
+      "runway_months": -1,
+      "energy_split": 5,
+      "client_depth": 1
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Assistant delivers",
+       "text": "Your VA handles admin, and you land two new clients with the freed-up hours. The buffer recovers.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "client_depth": 2,
+        "runway_months": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "client_depth": 4
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Costs outweigh gains",
+       "text": "The VA makes mistakes, and you spend more time fixing them than you saved. The buffer takes a hit.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -2,
+        "energy_split": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_months": 8
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "money",
+    "freelance_leap"
+   ]
+  },
+  "a4": {
+   "id": "a4",
+   "chapter": "Month 12 Reckoning",
+   "title": "The Leap or the Ledge",
+   "narrative": "Your buffer sits at eleven months. Priya calls you in for a performance review. You have the resignation letter in your pocket. The moment feels both terrifying and inevitable.",
+   "prompt": "Do you resign now or wait for the final month?",
+   "scene": {
+    "caption": "Office tower window, city sprawling below, letter in hand"
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "The final choice defines your path. Trust your preparation or cling to safety.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Hand in the resignation letter",
+     "tradeoff": "You leap with almost twelve months, betting on yourself.",
+     "deltas": {
+      "runway_months": -1,
+      "energy_split": 10
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Freedom",
+       "text": "Priya accepts your notice. You walk out into the dusk feeling lighter than you have in years.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "energy_split": 5,
+        "client_depth": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 10
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Cold feet",
+       "text": "At the last second, you hesitate. Priya senses your doubt and asks if you're sure. You stammer.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_split": -5,
+        "runway_months": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_months": 8
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Wait one more month for the full buffer",
+     "tradeoff": "You delay the leap for safety, but risk losing momentum.",
+     "deltas": {
+      "runway_months": 1,
+      "energy_split": -5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Buffer complete",
+       "text": "You hit twelve months. The wait feels worth it. You resign with a steadier heart.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 2,
+        "energy_split": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 11
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Momentum fades",
+       "text": "A key client leaves during the extra month. The buffer shrinks, and you wonder if waiting was a mistake.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "client_depth": -1,
+        "runway_months": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "client_depth": 3
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Negotiate a part-time transition",
+     "tradeoff": "You keep a foot in the door, trading full freedom for security.",
+     "deltas": {
+      "runway_months": -1,
+      "energy_split": 5,
+      "support_net": 1
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Priya agrees to part-time",
+       "text": "You work three days a week for six months. The security feels comforting, but you wonder if you're half-leaping.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "energy_split": 5,
+        "runway_months": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_net": 4
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Priya declines",
+       "text": "She says part-time isn't possible. You feel stuck and resentful, unsure of your next move.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_split": -10,
+        "support_net": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_net": 2
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "money",
+    "freelance_leap"
+   ]
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "Month 1",
+   "title": "The First Higher Quote",
+   "narrative": "You send a quote 30% higher to a regular client. The reply takes two days. Your stomach knots. Then: 'That's steep. Can you do 15% less?' You stare at the number, fingers hovering over the keyboard.",
+   "prompt": "How do you respond?",
+   "scene": {
+    "caption": "Home desk, dawn light, laptop open with email draft."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "You need to test if higher rates hold without losing the client.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Hold firm at the higher rate",
+     "tradeoff": "Risk losing the client but establish value.",
+     "deltas": {
+      "rate_power": 8,
+      "client_depth": -5,
+      "runway_months": 2
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Client agrees",
+       "text": "They sigh but accept. You feel a rush. The new rate sticks.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "rate_power": 10,
+        "client_depth": 5,
+        "runway_months": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "rate_power": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Client walks",
+       "text": "They go silent, then cancel. You question your worth but learn a lesson.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "client_depth": -10,
+        "runway_months": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "client_depth": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Offer a 10% discount",
+     "tradeoff": "Keep the client but signal flexibility.",
+     "deltas": {
+      "rate_power": -3,
+      "client_depth": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Client accepts",
+       "text": "They agree quickly. You keep the work but wonder if you left money on the table.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "rate_power": -2,
+        "client_depth": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Client pushes for more",
+       "text": "They ask for 20% off. You feel undervalued.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "rate_power": -5,
+        "client_depth": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "rate_power": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Walk away from the client",
+     "tradeoff": "Free up time for better clients.",
+     "deltas": {
+      "client_depth": -12,
+      "runway_months": -3,
+      "energy_split": 5
+     },
+     "zone": "home_desk",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "New lead appears",
+       "text": "A referral lands in your inbox. You feel validated.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "client_depth": 5,
+        "rate_power": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_net": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Silence",
+       "text": "Weeks pass with no new work. You worry about the gap.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -5,
+        "energy_split": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "money",
+    "freelance_leap"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "Month 4",
+   "title": "Momentum Builds",
+   "narrative": "Three clients now pay your higher rate. Your side income jumps. But your day job demands more meetings, and you're sneaking freelance calls in the stairwell. Something has to give.",
+   "prompt": "How do you manage the split?",
+   "scene": {
+    "caption": "Office stairwell, phone pressed to ear, laptop bag on shoulder."
+   },
+   "zone": "office_tower",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "laptop",
+   "why": {
+    "text": "Your energy is stretched; you must choose where to focus.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ask for reduced hours at work",
+     "tradeoff": "Risk job security for more freelance time.",
+     "deltas": {
+      "energy_split": 10,
+      "runway_months": -5,
+      "client_depth": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Boss agrees to 4 days",
+       "text": "Your manager sees your value and grants flexibility. You breathe easier.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "energy_split": 8,
+        "runway_months": -3,
+        "client_depth": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_net": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Boss says no",
+       "text": "They need you full-time. You consider quitting.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_split": -5,
+        "runway_months": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Keep juggling both",
+     "tradeoff": "Maintain income but risk burnout.",
+     "deltas": {
+      "energy_split": -8,
+      "runway_months": 3,
+      "client_depth": 3
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "You manage",
+       "text": "Coffee becomes a food group, but you keep all balls in the air.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "energy_split": -5,
+        "runway_months": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Quality slips",
+       "text": "A client complains about a missed deadline. You feel the strain.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "client_depth": -8,
+        "energy_split": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Drop a freelance client",
+     "tradeoff": "Reduce stress but lose income.",
+     "deltas": {
+      "client_depth": -10,
+      "energy_split": 5,
+      "runway_months": -2
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "dusk",
      "actorMode": "solo",
      "prop": "contract",
      "next": "b4",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "Relief",
+       "text": "You feel lighter and more focused at work.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
+        "energy_split": 5,
+        "client_depth": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": 15
+        }
+       ],
        "next": "b4"
       },
       {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "Regret",
+       "text": "You miss the extra money and the creative outlet.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "runway_months": -3,
+        "energy_split": 3
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "money",
+    "freelance_leap"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "Month 4",
+   "title": "Pushback and Friction",
+   "narrative": "Two clients balk at your rates. One asks for a detailed breakdown. Another hints they might leave. Your inbox feels like a courtroom. You doubt the strategy.",
+   "prompt": "How do you handle the resistance?",
+   "scene": {
+    "caption": "Cafe table, laptop open, half-empty coffee cup, furrowed brow."
+   },
+   "zone": "cafe_table",
+   "action": "read_contract",
+   "mood": "storm",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "Client pushback tests your resolve and strategy.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Offer a smaller scope at the higher rate",
+     "tradeoff": "Preserve rate but reduce deliverable.",
+     "deltas": {
+      "rate_power": 5,
+      "client_depth": 3,
+      "energy_split": 3
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Client agrees",
+       "text": "They accept the reduced scope. You keep the rate intact.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "rate_power": 5,
+        "client_depth": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Client still unhappy",
+       "text": "They wanted more for less. The relationship sours.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "client_depth": -8,
+        "rate_power": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Hold firm and explain your value",
+     "tradeoff": "Risk losing clients but stand by your worth.",
+     "deltas": {
+      "rate_power": 8,
+      "client_depth": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Client respects it",
+       "text": "They appreciate the honesty and stay.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "rate_power": 5,
+        "client_depth": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "rate_power": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Client leaves",
+       "text": "They walk. You feel the sting but hold your ground.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "client_depth": -10,
+        "runway_months": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Revert to old rates temporarily",
+     "tradeoff": "Save relationships but lose pricing power.",
+     "deltas": {
+      "rate_power": -10,
+      "client_depth": 8
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Clients stay",
+       "text": "They relax. You keep the work but feel defeated.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "rate_power": -8,
+        "client_depth": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Clients demand more",
+       "text": "They see you as flexible and push for extras.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "rate_power": -5,
+        "energy_split": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "money",
+    "freelance_leap"
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "Month 8",
+   "title": "Recovery and Realignment",
+   "narrative": "You've weathered the pushback. Some clients left, but new ones came at your rate. Your side income stabilizes. Now you wonder: is this sustainable, or just a temporary high?",
+   "prompt": "What's your next move?",
+   "scene": {
+    "caption": "Night apartment, desk lamp on, calendar showing busy weeks."
+   },
+   "zone": "night_apartment",
+   "action": "look_horizon",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "You need to decide whether to scale up or maintain.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Push for more retainer clients",
+     "tradeoff": "Grow income but increase workload.",
+     "deltas": {
+      "client_depth": 8,
+      "runway_months": 5,
+      "energy_split": -5
+     },
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Two new retainers",
+       "text": "You sign two clients at your rate. Confidence soars.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "client_depth": 10,
+        "runway_months": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "rate_power": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "One signs, one stalls",
+       "text": "Mixed results. You're stretched thin.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "client_depth": 5,
+        "energy_split": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
        "next": "b4"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "label": "Focus on quality and referrals",
+     "tradeoff": "Slower growth but stronger relationships.",
      "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
+      "client_depth": 5,
+      "rate_power": 5,
+      "energy_split": 5
      },
      "zone": "night_apartment",
-     "action": "work_laptop",
-     "mood": "dawn",
+     "action": "talk_table",
+     "mood": "dusk",
      "actorMode": "solo",
-     "prop": "laptop",
+     "prop": "contract",
      "next": "b4",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "Referrals pour in",
+       "text": "Happy clients send others. Your rate holds.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
+        "client_depth": 8,
+        "rate_power": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "client_depth": 60
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "b4"
       },
       {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "Slow season",
+       "text": "Referrals dry up. You worry about cash flow.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "runway_months": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
        "next": "b4"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
+     "label": "Consider quitting day job now",
+     "tradeoff": "Leap early but risk runway.",
      "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
+      "runway_months": -10,
+      "energy_split": 10,
+      "client_depth": 5
      },
      "zone": "night_apartment",
      "action": "look_horizon",
-     "mood": "day",
+     "mood": "dawn",
      "actorMode": "solo",
-     "prop": "compass",
+     "prop": "suitcase",
      "next": "b4",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "You feel liberated",
+       "text": "You take the plunge. Energy surges, but so does anxiety.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
+        "energy_split": 10,
+        "runway_months": -8
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 60
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "b4"
       },
       {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "Panic sets in",
+       "text": "Without steady income, you scramble for work.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "runway_months": -12,
+        "client_depth": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
        "next": "b4"
       }
      ]
     }
    ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e3"
-    ]
-   },
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
    "tags": [
     "money",
     "freelance_leap"
-   ],
-   "scene": {
-    "caption": "Hidden costs start compounding"
-   }
+   ]
   },
   "b4": {
    "id": "b4",
-   "chapter": "Month 9 · Turning Point",
-   "title": "The unavoidable turning point",
-   "narrative": "A defining pivot arrives: pushing forward demands a steeper price, while pulling back reshapes what you originally hoped for.",
-   "prompt": "What is your call at this turning point?",
-   "zone": "night_apartment",
-   "action": "look_horizon",
-   "mood": "storm",
-   "actorMode": "solo",
-   "prop": "laptop",
-   "anim": [
-    "studio",
-    {
-     "time": "day",
-     "obj": "laptop_build"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "laptop",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e4"
-    ]
-   },
-   "tags": [
-    "money",
-    "freelance_leap"
-   ],
+   "chapter": "Month 12",
+   "title": "The Reckoning",
+   "narrative": "A year of higher rates. Your side income is now substantial. Your day job feels like a anchor. You must decide: keep the safety or cut the cord.",
+   "prompt": "What do you choose?",
    "scene": {
-    "caption": "The unavoidable turning point"
-   }
-  },
-  "b5": {
-   "id": "b5",
-   "chapter": "Month 12 · Year-One Reckoning",
-   "title": "Twelve-month reckoning",
-   "narrative": "A full year has passed and earlier trade-offs have hardened into real outcomes. How do you close this chapter?",
-   "prompt": "How do you close out year one?",
+    "caption": "Horizon overlook, dawn breaking, city skyline in distance."
+   },
    "zone": "horizon_overlook",
    "action": "look_horizon",
    "mood": "dawn",
    "actorMode": "solo",
-   "prop": "laptop",
+   "prop": "compass",
+   "why": {
+    "text": "You've proven the model; now decide if it's enough to leap.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Quit and go full-time freelance",
+     "tradeoff": "Risk stability for freedom.",
+     "deltas": {
+      "runway_months": -10,
+      "energy_split": 10,
+      "rate_power": 5
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "You soar",
+       "text": "With a solid client base and savings, you thrive.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": -5,
+        "client_depth": 10,
+        "rate_power": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 70
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "You struggle",
+       "text": "Clients dry up. You dip into savings.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -12,
+        "client_depth": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Keep job but reduce hours",
+     "tradeoff": "Balance stability and freelance growth.",
+     "deltas": {
+      "energy_split": 5,
+      "runway_months": -3,
+      "client_depth": 5
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Negotiation succeeds",
+       "text": "Your boss agrees to 3 days a week. You have the best of both.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "energy_split": 8,
+        "runway_months": -2,
+        "client_depth": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_net": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Boss refuses",
+       "text": "You stay full-time, frustrated and tired.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_split": -5,
+        "runway_months": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Stay the course, keep job and freelance",
+     "tradeoff": "Safe but potentially unfulfilling.",
+     "deltas": {
+      "runway_months": 5,
+      "energy_split": -5,
+      "client_depth": 3
+     },
+     "zone": "horizon_overlook",
+     "action": "wait_luggage",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "You find balance",
+       "text": "You manage both without burnout. Contentment sets in.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_months": 5,
+        "energy_split": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "energy_split": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Burnout looms",
+       "text": "The grind wears you down. You question everything.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_split": -10,
+        "client_depth": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
    "anim": [
     "studio",
     {
@@ -1700,663 +2389,219 @@
      "obj": "laptop_build"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "laptop",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e1"
-    ]
-   },
    "tags": [
     "money",
     "freelance_leap"
-   ],
-   "scene": {
-    "caption": "Twelve-month reckoning"
-   }
+   ]
   },
   "c1": {
    "id": "c1",
-   "chapter": "Month 1 · Opening Move",
-   "title": "Opening: Negotiate a 4-day workweek or retainer anchor",
-   "narrative": "You step onto \"Negotiate a 4-day workweek or retainer anchor\". Initial momentum fades quickly as concrete resource limits and honest reactions from people around you surface.",
-   "prompt": "What do you protect first here?",
+   "chapter": "Month 1",
+   "title": "The Retainer Gamble",
+   "narrative": "You slide two retainer contracts across the cafe table. Priya signs without blinking, but Marcus hesitates, his pen hovering. 'Six months locked in?' he asks. 'That's a big ask when I haven't seen a full quarter of your work yet.'",
+   "prompt": "How do you seal the second retainer?",
+   "scene": {
+    "caption": "Cafe table, contracts spread out, coffee cups ringed with cold espresso."
+   },
    "zone": "cafe_table",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "duo_close",
-   "prop": "contract",
-   "anim": [
-    "studio",
-    {
-     "time": "day",
-     "obj": "laptop_build"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "laptop",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "money",
-    "freelance_leap"
-   ],
-   "scene": {
-    "caption": "Opening: Negotiate a 4-day workweek or retainer anchor"
-   }
-  },
-  "c2": {
-   "id": "c2",
-   "chapter": "Month 3 · First Real Pushback",
-   "title": "Unexpected real-world pushback",
-   "narrative": "Reality pushes back harder than planned. An assumption you counted on hits resistance, exposing sharper financial or interpersonal friction.",
-   "prompt": "How do you answer the pushback?",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
+   "action": "read_contract",
    "mood": "day",
-   "actorMode": "duo_close",
-   "prop": "heart_whole",
-   "anim": [
-    "studio",
-    {
-     "time": "day",
-     "obj": "laptop_build"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "laptop",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    }
-   ],
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "Two signed retainers are your ticket to a four-day week. Without them, the ask is just a hope.",
     "evidence": [
-     "e2"
-    ]
-   },
-   "tags": [
-    "money",
-    "freelance_leap"
-   ],
-   "scene": {
-    "caption": "Unexpected real-world pushback"
-   }
-  },
-  "c3": {
-   "id": "c3",
-   "chapter": "Month 6 · Hidden Cost Surfaces",
-   "title": "Hidden costs start compounding",
-   "narrative": "Six months in, hidden wear compounds across your energy and savings. You must decide whether to double down or recalibrate.",
-   "prompt": "How do you adjust under rising strain?",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "duo_close",
-   "prop": "heart_whole",
-   "anim": [
-    "studio",
-    {
-     "time": "day",
-     "obj": "laptop_build"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "night_apartment",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "laptop",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
+     "e1",
      "e3"
     ]
    },
-   "tags": [
-    "money",
-    "freelance_leap"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Offer a three-month trial rate",
+     "tradeoff": "Lower upfront cash, but Marcus signs today.",
+     "deltas": {
+      "runway_months": -2,
+      "client_depth": 12,
+      "rate_power": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Marcus relaxes",
+       "text": "He scribbles his name. 'Three months. Then we talk real numbers.' The paper feels warm in your hand.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "client_depth": 8,
+        "rate_power": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "client_depth": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "He pushes for more",
+       "text": "Marcus wants a fourth month free. You counter, but the negotiation drags into the next week.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -1,
+        "energy_split": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_months": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Hold firm on six months",
+     "tradeoff": "Risk losing Marcus, but keep your rate intact.",
+     "deltas": {
+      "rate_power": 8,
+      "client_depth": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "He respects the boundary",
+       "text": "Marcus studies you, then nods. 'Alright. Six months. But I expect results.' His signature is sharp.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "client_depth": 10,
+        "rate_power": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "rate_power": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "He walks",
+       "text": "Marcus packs his briefcase. 'Too rigid for me.' You're left with one retainer and a hollow feeling.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "client_depth": -12,
+        "runway_months": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_net": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ask Priya to vouch for you",
+     "tradeoff": "Lean on your network, but risk awkwardness.",
+     "deltas": {
+      "support_net": 10,
+      "client_depth": 5,
+      "energy_split": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Priya speaks up",
+       "text": "She tells Marcus about the late nights she's seen you put in. He softens, signs with a sigh.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "client_depth": 8,
+        "support_net": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_net": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Marcus feels pressured",
+       "text": "He bristles at the group pitch. 'I make my own decisions.' The contract stays unsigned.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "client_depth": -5,
+        "energy_split": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Hidden costs start compounding"
-   }
-  },
-  "c4": {
-   "id": "c4",
-   "chapter": "Month 9 · Turning Point",
-   "title": "The unavoidable turning point",
-   "narrative": "A defining pivot arrives: pushing forward demands a steeper price, while pulling back reshapes what you originally hoped for.",
-   "prompt": "What is your call at this turning point?",
-   "zone": "night_apartment",
-   "action": "look_horizon",
-   "mood": "storm",
-   "actorMode": "duo_close",
-   "prop": "heart_whole",
    "anim": [
     "studio",
     {
@@ -2364,165 +2609,219 @@
      "obj": "laptop_build"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "laptop",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c5"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "money",
+    "freelance_leap"
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "Month 4",
+   "title": "The Four-Day Ask",
+   "narrative": "Your manager, Lena, listens to your proposal with a tight smile. 'A four-day week? That's a lot of trust for someone who's suddenly got side clients.' Her fingers drum the desk. 'Convince me it won't bleed into your team's work.'",
+   "prompt": "How do you make the case?",
+   "scene": {
+    "caption": "Office tower, glass walls, Lena's desk neat except for a stress ball."
+   },
+   "zone": "office_tower",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "laptop",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "Lena's approval is the gate. Without it, you stay at five days and the retainer work piles up at night.",
     "evidence": [
+     "e2",
      "e4"
     ]
    },
-   "tags": [
-    "money",
-    "freelance_leap"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Show her the retainer contracts",
+     "tradeoff": "Transparency builds trust, but exposes your outside commitments.",
+     "deltas": {
+      "client_depth": 5,
+      "energy_split": -5,
+      "rate_power": 5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Lena nods",
+       "text": "She scans the contracts. 'These are solid. Alright, four days, but I want weekly check-ins.'",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "energy_split": 10,
+        "runway_months": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "client_depth": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "She hesitates",
+       "text": "Lena frowns. 'I need to run this by HR.' The delay eats into your planning.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_months": -1,
+        "energy_split": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_net": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Propose a trial period",
+     "tradeoff": "Lower risk for her, but you lose leverage if it fails.",
+     "deltas": {
+      "energy_split": 5,
+      "rate_power": -5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "laptop",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "She agrees to two months",
+       "text": "Lena holds up two fingers. 'Two months. Then we review.' It's not perfect, but it's a start.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "energy_split": 8,
+        "runway_months": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "She sees it as a lack of commitment",
+       "text": "'If you're not all in, maybe you shouldn't be here at all.' The words sting.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_split": -10,
+        "runway_months": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "rate_power": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Offer to take a pay cut",
+     "tradeoff": "Money now for time later, but it tightens your runway.",
+     "deltas": {
+      "runway_months": -4,
+      "energy_split": 10,
+      "rate_power": -8
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Lena accepts",
+       "text": "She calculates quickly. 'That works. Four days, prorated.' You exhale, but your budget tightens.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "energy_split": 5,
+        "runway_months": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "She questions your finances",
+       "text": "'Are you struggling? Because we have resources.' Now you're explaining your side income.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_split": -5,
+        "rate_power": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "The unavoidable turning point"
-   }
-  },
-  "c5": {
-   "id": "c5",
-   "chapter": "Month 12 · Year-One Reckoning",
-   "title": "Twelve-month reckoning",
-   "narrative": "A full year has passed and earlier trade-offs have hardened into real outcomes. How do you close this chapter?",
-   "prompt": "How do you close out year one?",
-   "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "duo_close",
-   "prop": "heart_whole",
    "anim": [
     "studio",
     {
@@ -2530,249 +2829,831 @@
      "obj": "laptop_build"
     }
    ],
+   "tags": [
+    "money",
+    "freelance_leap"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "Month 4",
+   "title": "One Retainer Down",
+   "narrative": "Marcus never signed. You're left with Priya's retainer and a day job that suddenly feels heavier. Lena calls you in. 'I heard you're freelancing on the side. Is that why your last report was late?'",
+   "prompt": "How do you handle the confrontation?",
+   "scene": {
+    "caption": "Office tower, Lena's office, the door closed behind you."
+   },
+   "zone": "office_tower",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "With only one retainer, your case for fewer hours is weak. Lena's suspicion could sink everything.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "label": "Admit the freelance work",
+     "tradeoff": "Honesty might backfire, but lying feels worse.",
      "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
+      "client_depth": 5,
+      "energy_split": -5
      },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Lena appreciates the honesty",
+       "text": "She sighs. 'I wish you'd told me sooner. Let's figure out a schedule that works.'",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "energy_split": 8,
+        "support_net": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_net": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "She sees it as a conflict",
+       "text": "'I need you focused here.' She assigns you extra oversight, eating your evenings.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_split": -10,
+        "runway_months": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Blame the late report on workload",
+     "tradeoff": "Deflects now, but the lie could unravel.",
+     "deltas": {
+      "energy_split": -5,
+      "rate_power": -5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "laptop",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "She buys it for now",
+       "text": "Lena nods slowly. 'Alright. But I'm watching.' You escape, but the guilt lingers.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "energy_split": 2,
+        "support_net": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "She checks your calendar",
+       "text": "She pulls up your shared calendar, sees the blocked 'personal' hours. 'Care to explain?'",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_split": -10,
+        "runway_months": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "client_depth": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Pivot to asking for fewer hours anyway",
+     "tradeoff": "Bold move, but may seem tone-deaf.",
+     "deltas": {
+      "energy_split": 5,
+      "rate_power": -3
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
      "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "compass",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "She's surprised but intrigued",
+       "text": "'You're asking for less time after a late report?' She laughs. 'Fine, but prove it.'",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "energy_split": 10,
+        "runway_months": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "rate_power": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "She shuts it down",
+       "text": "'Not a chance. Get your work in order first.' The door feels heavier on the way out.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "energy_split": -8,
+        "runway_months": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "money",
+    "freelance_leap"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "Month 8",
+   "title": "The Four-Day Rhythm",
+   "narrative": "Three months into the four-day week, you're juggling Priya's retainer and a new prospect. Your energy is fraying. Priya emails: 'Loved the last batch, but can we talk about turnaround times?' The pressure is real.",
+   "prompt": "How do you protect your energy and your client?",
+   "scene": {
+    "caption": "Home desk, laptop open, coffee cold, Priya's email glaring."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Your four-day week only works if you keep Priya happy and your energy intact.",
+    "evidence": [
+     "e2",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Raise your rates to slow demand",
+     "tradeoff": "More money per project, but risk losing Priya.",
+     "deltas": {
+      "rate_power": 10,
+      "client_depth": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Priya accepts the new rate",
+       "text": "She replies: 'Worth it.' You breathe easier, but the bar is higher now.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "rate_power": 5,
+        "runway_months": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "rate_power": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "She pushes back",
+       "text": "'That's a big jump.' She asks for a discount, and you spend a week negotiating.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "client_depth": -8,
+        "energy_split": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Bring on a subcontractor",
+     "tradeoff": "Delegation frees time, but cuts into profit and control.",
+     "deltas": {
+      "energy_split": 10,
+      "runway_months": -2,
+      "client_depth": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "The sub delivers",
+       "text": "Your subcontractor nails the first batch. Priya doesn't notice the difference.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "energy_split": 8,
+        "client_depth": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_net": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Quality slips",
+       "text": "The sub misses a deadline. Priya's trust wavers, and you spend weekends fixing it.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "client_depth": -10,
+        "energy_split": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Set stricter boundaries with Priya",
+     "tradeoff": "Clear expectations, but she might feel deprioritized.",
+     "deltas": {
+      "energy_split": 8,
+      "client_depth": -3
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "She respects the clarity",
+       "text": "'I appreciate knowing the schedule.' Priya signs off on the new terms.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "client_depth": 5,
+        "energy_split": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "rate_power": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "She feels sidelined",
+       "text": "'I thought we were partners.' The warmth cools, and you worry about renewal.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "client_depth": -8,
+        "energy_split": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
+   "tags": [
+    "money",
+    "freelance_leap"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "Month 12 Reckoning",
+   "title": "The Year in the Balance",
+   "narrative": "One year in. Your runway is longer, but the four-day week is still a negotiation. Priya's retainer renews next month. Lena wants a decision on your schedule. You stand at the window, city lights blurring.",
+   "prompt": "What do you commit to for the year ahead?",
+   "scene": {
+    "caption": "Night apartment, city lights through the window, reflection staring back."
+   },
+   "zone": "night_apartment",
+   "action": "look_horizon",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "The retainer path bought you time, but the real choice is whether to keep the day job or leap fully.",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Renew Priya and drop to three days",
+     "tradeoff": "More freedom, but less stable income from the day job.",
+     "deltas": {
+      "runway_months": -3,
+      "energy_split": 12,
+      "client_depth": 5
+     },
+     "zone": "night_apartment",
+     "action": "read_contract",
+     "mood": "dawn",
      "actorMode": "solo",
      "prop": "contract",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "Priya renews with enthusiasm",
+       "text": "She signs a year-long deal. You cut a day and feel the weight lift.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
+        "runway_months": 5,
+        "client_depth": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "client_depth": 50
+          }
+         },
+         "add": 15
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "She hesitates",
+       "text": "Priya wants to go month-to-month. The uncertainty gnaws at your sleep.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "runway_months": -2,
+        "energy_split": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "label": "Keep the four-day week and raise rates",
+     "tradeoff": "Stability plus growth, but the juggle continues.",
      "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
+      "rate_power": 10,
+      "energy_split": -3,
+      "runway_months": 2
      },
-     "zone": "horizon_overlook",
+     "zone": "night_apartment",
      "action": "work_laptop",
-     "mood": "dawn",
+     "mood": "dusk",
      "actorMode": "solo",
-     "prop": "laptop",
+     "prop": "coin_stack",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "Clients accept the new rates",
+       "text": "Your inbox fills with signed contracts. The extra cash pads your runway.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
+        "runway_months": 6,
+        "rate_power": 8
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "rate_power": 60
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "Pushback on price",
+       "text": "Two prospects balk. You hold firm, but the pipeline thins.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "client_depth": -8,
+        "rate_power": 3
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 55
+          }
+         },
+         "add": -10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
+     "label": "Quit and go full-time freelance",
+     "tradeoff": "Total freedom, but the safety net disappears.",
      "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
+      "runway_months": -10,
+      "energy_split": 12,
+      "rate_power": -5
      },
-     "zone": "horizon_overlook",
+     "zone": "night_apartment",
      "action": "look_horizon",
-     "mood": "day",
+     "mood": "dawn",
      "actorMode": "solo",
-     "prop": "compass",
+     "prop": "suitcase",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "The leap feels right",
+       "text": "You send the resignation. The city looks different from the other side of the desk.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
+        "runway_months": 2,
+        "energy_split": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_months": 50
+          }
+         },
+         "add": 20
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "Doubt creeps in",
+       "text": "Without the day job, the silence of the apartment is loud. You wonder if you jumped too soon.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "runway_months": -5,
+        "energy_split": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_net": 40
+          }
+         },
+         "add": 15
+        }
+       ],
        "next": "@end"
       }
      ]
     }
    ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e1"
-    ]
-   },
+   "anim": [
+    "studio",
+    {
+     "time": "day",
+     "obj": "laptop_build"
+    }
+   ],
    "tags": [
     "money",
     "freelance_leap"
-   ],
-   "scene": {
-    "caption": "Twelve-month reckoning"
-   }
+   ]
   }
  },
  "endings": [
   {
-   "id": "strong",
-   "title": "Grounded momentum with clear boundaries",
-   "summary": "You navigated real pushback without losing your core floor, earning durable long-term leverage.",
-   "uncertain": [
-    "Watch out for quiet burnout or unspoken drift even when headline progress looks strong."
-   ],
+   "id": "clean_break",
+   "title": "The Clean Break",
+   "summary": "Your buffer and client base hold, and the solo leap feels less like a fall and more like a step.",
    "if": {
     "min": {
-     "momentum": 58
+     "runway_months": 70,
+     "client_depth": 65
     }
+   },
+   "uncertain": [
+    "A large client may cut budget next quarter",
+    "Health costs could rise without employer coverage"
+   ],
+   "conclusion": {
+    "headline": "You built the runway before you jumped.",
+    "fitWhen": "You have savings and repeat clients already in place.",
+    "watchOut": "Do not let one big client become more than half your income.",
+    "takeaways": [
+     "Keep the buffer untouched for at least six months",
+     "Send retainer proposals before you resign",
+     "Track income weekly, not monthly"
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "Grounded momentum with clear boundaries: You navigated real pushback without losing your core floor, earning durable long-term leverage.",
-    "fitWhen": "This path holds up when you keep financial buffers explicit and expectations transparent.",
-    "watchOut": "Watch out for quiet burnout or unspoken drift even when headline progress looks strong.",
-    "takeaways": [
-     "Spend two weeks testing your riskiest assumption against real-world evidence.",
-     "Have one candid conversation aligning money boundaries and timelines with key people involved.",
-     "Set a fixed calendar date to review concrete proof before making an irreversible move."
-    ]
-   }
+   ]
   },
   {
-   "id": "strain",
-   "title": "Visible traction, but wellbeing is flashing amber",
-   "summary": "You forced real movement, yet sustained stress and hidden costs are eroding daily peace.",
+   "id": "price_discovery",
+   "title": "Price Discovery",
+   "summary": "Higher rates reveal which clients value your work and which were only there for the discount.",
+   "if": {
+    "min": {
+     "rate_power": 65
+    }
+   },
    "uncertain": [
-    "The biggest risk exposed here is treating a high-stress sprint as a permanent lifestyle."
+    "Raising rates again may shrink your client list",
+    "Day-job fatigue could slow your output"
    ],
+   "conclusion": {
+    "headline": "You found your real price without quitting.",
+    "fitWhen": "Demand holds even after a price increase.",
+    "watchOut": "Do not confuse one good month with a trend.",
+    "takeaways": [
+     "Raise rates on new clients first",
+     "Keep a written rate card for every quote",
+     "Revisit the leap question after two quarters"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "retainer_bridge",
+   "title": "The Retainer Bridge",
+   "summary": "Two signed retainers give you a middle path: fewer office hours, more control, less risk.",
+   "if": {
+    "min": {
+     "client_depth": 60,
+     "support_net": 55
+    }
+   },
+   "uncertain": [
+    "Retainer clients may demand more than the scope allows",
+    "Your employer may reverse the reduced-hours deal"
+   ],
+   "conclusion": {
+    "headline": "You built a bridge instead of burning one.",
+    "fitWhen": "You can secure steady monthly commitments.",
+    "watchOut": "Scope creep can turn retainers into a second job.",
+    "takeaways": [
+     "Put scope and revision limits in writing",
+     "Review retainer terms every quarter",
+     "Keep the day job until two payments clear"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "thin_ice",
+   "title": "Thin Ice",
+   "summary": "The numbers look close, but the buffer is thin and one late invoice could crack the plan.",
    "if": {
     "max": {
-     "wellbeing": 44
+     "runway_months": 45
     }
+   },
+   "uncertain": [
+    "A dry month could force a rushed return to job hunting",
+    "Family patience may wear thin before savings recover"
+   ],
+   "conclusion": {
+    "headline": "Close is not the same as ready.",
+    "fitWhen": "You can cut expenses and add one retainer fast.",
+    "watchOut": "Do not resign on a single good month.",
+    "takeaways": [
+     "Push the resignation date back by three months",
+     "Add one small recurring client first",
+     "Keep a separate account for taxes"
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "Visible traction, but wellbeing is flashing amber: You forced real movement, yet sustained stress and hidden costs are eroding daily peace.",
-    "fitWhen": "The direction can work, but the pace you carried is unsustainable without an immediate reset.",
-    "watchOut": "The biggest risk exposed here is treating a high-stress sprint as a permanent lifestyle.",
-    "takeaways": [
-     "Spend two weeks testing your riskiest assumption against real-world evidence.",
-     "Have one candid conversation aligning money boundaries and timelines with key people involved.",
-     "Set a fixed calendar date to review concrete proof before making an irreversible move."
-    ]
-   }
+   ]
   },
   {
-   "id": "balanced",
-   "title": "Clear-eyed trade-offs with options still open",
-   "summary": "This run delivered no fairy tale, yet it exposed the exact constraints you need to verify before committing.",
-   "uncertain": [
-    "Watch closely for unspoken assumptions and hidden friction with people closest to you."
-   ],
+   "id": "split_life",
+   "title": "The Split Life",
+   "summary": "You keep both lanes open, and the real cost is energy, not money.",
    "if": {},
+   "uncertain": [
+    "Burnout may arrive before clarity does",
+    "Both job and clients may get your second-best effort"
+   ],
+   "conclusion": {
+    "headline": "Two lanes work until they do not.",
+    "fitWhen": "Your day job leaves real room for freelance work.",
+    "watchOut": "Splitting focus can quietly lower quality on both sides.",
+    "takeaways": [
+     "Set fixed freelance hours each week",
+     "Pick one decision date and stick to it",
+     "Drop the lowest-paying client to buy back time"
+    ]
+   },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "Clear-eyed trade-offs with options still open: This run delivered no fairy tale, yet it exposed the exact constraints you need to verify before committing.",
-    "fitWhen": "This path works best once your cash buffer and key personal alignments are confirmed in writing.",
-    "watchOut": "Watch closely for unspoken assumptions and hidden friction with people closest to you.",
-    "takeaways": [
-     "Spend two weeks testing your riskiest assumption against real-world evidence.",
-     "Have one candid conversation aligning money boundaries and timelines with key people involved.",
-     "Set a fixed calendar date to review concrete proof before making an irreversible move."
-    ]
-   }
+   ]
   }
  ],
  "evidence": [
   {
    "id": "e1",
    "provenance": "zhihu_official_api",
-   "insight_type": "experience",
-   "claim": "Zhihu account: 现在辞职 从事自媒体行业    是明智选择吗?",
-   "detail": "Zhihu account: 现在辞职 从事自媒体行业    是明智选择吗? (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
-   "context": "First-hand Zhihu account on this dilemma",
-   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "insight_type": "risk",
+   "claim": "Quitting for full-time content creation is a trap for most ordinary creators.",
+   "detail": "The post argues that viral stories of easy money mislead beginners. It cites income rankings showing a tiny top tier captures most traffic and revenue, while ordinary creators earn little. The author advises weighing real industry conditions and personal finances before resigning, rather than treating impulse as courage.",
+   "context": "Realistic look at creator income",
+   "limitations": "Focuses on content platforms, not all freelance work",
    "source_title": "现在辞职 从事自媒体行业    是明智选择吗?",
    "excerpt": "对于这个话题，我结合目前自媒体行业真实现状、普通创作者收入数据，客观分析辞职全职做自媒体的利弊，给您一些建议，您再深度考虑判断裸辞是不是适合您？您在自媒体上看到的大肆宣传“做自媒体月入过万”，鼓吹一夜成富豪。可能让您心潮澎湃，把冲动当作勇气。 我的观点是:对于极少数人有可能是风口，对于普通人，意味着就是一个大坑。从自媒体最新排名收入就说明了一切，数据不说假话:0.1%的顶层帐号占据流量和收入达90",
    "source_url": "https://www.zhihu.com/question/1993959322649133528/answer/2060092553274319349",
@@ -2785,11 +3666,11 @@
   {
    "id": "e2",
    "provenance": "zhihu_official_api",
-   "insight_type": "risk",
-   "claim": "Zhihu account: 辞职做自媒体后,你挣到钱了吗?",
-   "detail": "Zhihu account: 辞职做自媒体后,你挣到钱了吗? (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
-   "context": "First-hand Zhihu account on this dilemma",
-   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "insight_type": "experience",
+   "claim": "Four years freelancing taught that early income is unstable and side work comes first.",
+   "detail": "The writer describes two years of barely covering living costs, earning a few thousand to ten thousand yuan monthly through scattered gigs and old contacts. Only later did the work stabilize. The advice to newcomers is to build the side income first and wait until it is mature before quitting a job.",
+   "context": "Personal four-year freelance timeline",
+   "limitations": "One person's experience, not a general rule",
    "source_title": "辞职做自媒体后,你挣到钱了吗?",
    "excerpt": "来了~做自由职业4年，这个话题我可太有发言权了。 前2年的状态，就是堪堪维持温饱，一个月几千到1w不等，那个时候的收入来源，主要还是靠各种渠道去接单子，加了一堆乱七八糟的群，加上以前在职场积累的一些人脉，一边兼职一边做自媒体。 直到去年开始，才算真正摸到了一点点自媒体的门道，所以对于一些新手小白，或者头脑一热想辞职搞自媒体的人来说，我想给一个很诚恳的建议，就是建议先把它当成副业来发展，等成熟稳定以",
    "source_url": "https://www.zhihu.com/question/630922025/answer/3374795655",
@@ -2803,10 +3684,10 @@
    "id": "e3",
    "provenance": "zhihu_official_api",
    "insight_type": "contradiction",
-   "claim": "Zhihu account: 普通人一边上班一边做副业,一点也不现实!",
-   "detail": "Zhihu account: 普通人一边上班一边做副业,一点也不现实! (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
-   "context": "First-hand Zhihu account on this dilemma",
-   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "claim": "Working a job while building a side business is harder than online advice admits.",
+   "detail": "The author pushes back on the popular claim that anyone can grow a side hustle after work hours and quit once it beats the salary. In practice, a busy job leaves little time and energy. The post was written only after leaving the job, which gave the writer space to reflect on the real difficulty.",
+   "context": "Contrarian view on side hustles",
+   "limitations": "Based on one person's schedule and job",
    "source_title": "普通人一边上班一边做副业,一点也不现实!",
    "excerpt": "今天聊这个话题，也是因为今年上了几个月班后，我对这件事很有感触，想说一说，但是上班的时候，一直很忙没有时间写，直到现在不上班，才有空写，那就写写～ 这些年，关于#副业、#不上班赚钱的路子很多、#每个人都应该尝试做自媒体等话题相信大家上网都刷到不少。 于是，很多博主都说，要一边上班一边做副业，等副业赚的钱超过主业就可以辞职了自己干，过上不用看人脸色的自由的人生了。 理论上的确很有道理。也的确有一些博",
    "source_url": "https://zhuanlan.zhihu.com/p/2094613653500830562",
@@ -2820,10 +3701,10 @@
    "id": "e4",
    "provenance": "zhihu_official_api",
    "insight_type": "challenge",
-   "claim": "Zhihu account: 2025年,我靠自媒体写作养活了自己",
-   "detail": "Zhihu account: 2025年,我靠自媒体写作养活了自己 (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
-   "context": "First-hand Zhihu account on this dilemma",
-   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "claim": "Writing on self-media became a real income and a way out of a dead-end plan.",
+   "detail": "The author planned to be a kindergarten teacher but the school closed after graduation. While job hunting, she kept writing online, and the side work grew into a full income. She describes freedom from a fixed workplace as a major gain, alongside the money, and frames the shift as breaking with a traditional career path.",
+   "context": "From side writing to full income",
+   "limitations": "Success story, not a typical outcome",
    "source_title": "2025年,我靠自媒体写作养活了自己",
    "excerpt": "我也逐渐靠自媒体写作养活自己，成为了一名自由职业者，我目前的工作都是围绕写作展开的。 通过自媒体写作，我收获的不仅仅是收入，还有那份不被束缚的自由感。 01打破传统工作模式，走出自己的路 大专实习期间，原本以为我会一直当幼师，把自媒体写作当做副业做。没想到毕业后，幼儿园也倒闭了，那段时间我陷入了迷茫挣扎。 那时候，樱宁一边找工作，一边自媒体写作。但是没找到适合的，加上我副业做起来了，所以我产生的自",
    "source_url": "https://zhuanlan.zhihu.com/p/1970291793523368189",

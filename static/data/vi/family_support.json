@@ -1,15 +1,16 @@
 {
  "id": "family_support",
  "cat": "money",
- "order": 14,
+ "order": 18,
  "category": "Tài chính & Đời sống",
- "minutes": 5,
+ "minutes": 6,
  "version": "2.0",
  "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
  "duo": true,
- "title": "Gánh nặng gửi tiền hỗ trợ gia đình hàng tháng: tiếp tục hay đặt giới hạn?",
- "question": "Gánh nặng gửi tiền hỗ trợ gia đình hàng tháng: tiếp tục hay đặt giới hạn?",
- "blurb": "Bạn rất thương gia đình, nhưng việc chu cấp không giới hạn đang làm cạn quỹ dự phòng và gây căng thẳng cho tương lai riêng.",
+ "title": "Chuyển tiền hàng tháng",
+ "question": "Chuyển tiền hàng tháng",
+ "blurb": "Mỗi tháng tiền lại rời khỏi tài khoản của bạn để gửi cho bố mẹ và anh chị em. Quỹ khẩn cấp của bạn đang cạn dần. Người bạn đời đang nhìn vào. Bạn cần một quy tắc vững chắc trước khi đến kỳ chuyển tiền tiếp theo.",
  "anim": [
   "ledger",
   {
@@ -22,81 +23,79 @@
  ],
  "indicators": [
   {
-   "id": "bond",
-   "label": "Gắn kết tình cảm",
-   "icon": "heart",
-   "hint": "Gắn kết tình cảm",
-   "start": 50
-  },
-  {
-   "id": "trust",
-   "label": "Niềm tin chung",
-   "icon": "users",
-   "hint": "Niềm tin chung",
-   "start": 50
-  },
-  {
-   "id": "money",
-   "label": "An toàn tài chính",
+   "id": "emergency_buffer",
    "icon": "wallet",
-   "hint": "An toàn tài chính",
-   "start": 50
+   "start": 50,
+   "label": "Quỹ đệm khẩn cấp",
+   "hint": "Số tháng hóa đơn của riêng bạn mà tài khoản tiết kiệm vẫn có thể chi trả."
   },
   {
-   "id": "autonomy",
-   "label": "Tự do cá nhân",
-   "icon": "door",
-   "hint": "Tự do cá nhân",
-   "start": 50
+   "id": "partner_trust",
+   "icon": "heart",
+   "start": 50,
+   "label": "Niềm tin của người bạn đời",
+   "hint": "Liệu người bạn đời có tin rằng hai bạn cùng nhau quyết định chuyện tiền bạc."
   },
   {
-   "id": "wellbeing",
-   "label": "Bình an tinh thần",
-   "icon": "clock",
-   "hint": "Bình an tinh thần",
-   "start": 50
+   "id": "family_pressure",
+   "icon": "users",
+   "start": 50,
+   "label": "Áp lực gia đình",
+   "hint": "Bố mẹ và anh chị em gây áp lực mạnh đến mức nào khi việc chuyển tiền bị trễ hoặc ít hơn."
+  },
+  {
+   "id": "boundary_clarity",
+   "icon": "contract",
+   "start": 50,
+   "label": "Ranh giới rõ ràng",
+   "hint": "Mức trần, các quy tắc và ngoại lệ được ghi chép rõ ràng đến đâu."
+  },
+  {
+   "id": "guilt_load",
+   "icon": "book",
+   "start": 50,
+   "label": "Gánh nặng tội lỗi",
+   "hint": "Cảm giác nặng nề bạn mang theo khi từ chối hoặc gửi ít hơn yêu cầu."
   }
  ],
  "profile": [
   {
-   "id": "cushion",
+   "id": "transfer_pattern",
+   "label": "Hiện tại việc chuyển tiền diễn ra thế nào?",
    "type": "select",
-   "default": "med",
-   "label": "Quỹ dự phòng cá nhân hiện tại",
-   "why": "Ảnh hưởng mức độ chịu áp lực khi phát sinh bất đồng tài chính.",
+   "why": "Yêu cầu không giới hạn và số tiền cố định cần những quy tắc khác nhau.",
    "options": [
     [
-     "low",
-     "Eo hẹp (dưới 3 tháng)"
+     "open_ended",
+     "Không giới hạn: họ hỏi, tôi gửi"
     ],
     [
-     "med",
-     "Trung bình (3 đến 9 tháng)"
+     "fixed_monthly",
+     "Một số tiền cố định mỗi tháng"
     ],
     [
-     "high",
-     "Thoải mái (trên 9 tháng)"
+     "mixed",
+     "Kết hợp: số cơ bản cố định cộng thêm yêu cầu phát sinh"
     ]
    ]
   },
   {
-   "id": "talk_style",
+   "id": "partner_stance",
+   "label": "Người bạn đời của bạn đang ở đâu?",
    "type": "select",
-   "default": "open",
-   "label": "Hai người cởi mở thế nào khi nói chuyện tiền bạc và tương lai?",
-   "why": "Quyết định tốc độ bộc phát mâu thuẫn ngầm.",
+   "why": "Kế hoạch chỉ vững nếu hai bạn đồng lòng hoặc thành thật về khoảng cách.",
    "options": [
     [
-     "avoid",
-     "Thường né tránh đến khi bùng nổ"
+     "aligned",
+     "Đồng thuận với tôi về giới hạn"
     ],
     [
-     "open",
-     "Có thể nói nhưng dễ căng thẳng"
+     "worried",
+     "Lo lắng nhưng im lặng"
     ],
     [
-     "calm",
-     "Bình tĩnh cùng phân tích con số"
+     "opposed",
+     "Công khai phản đối việc chuyển tiền"
     ]
    ]
   }
@@ -104,23 +103,26 @@
  "paths": [
   {
    "id": "A",
-   "title": "Đặt hạn mức cố định hàng tháng và quy tắc khẩn cấp",
-   "summary": "Hỗ trợ gia đình bền vững mà vẫn bảo vệ được tương lai cá nhân.",
-   "prologue": "Hỗ trợ gia đình bền vững mà vẫn bảo vệ được tương lai cá nhân. Bạn rất thương gia đình, nhưng việc chu cấp không giới hạn đang làm cạn quỹ dự phòng và gây căng thẳng cho tương lai riêng.",
+   "title": "Đặt mức trần vững chắc",
+   "summary": "Viết ra một con số cố định hàng tháng và các ngoại lệ chỉ dành cho trường hợp khẩn cấp, sau đó nói với gia đình một lần, rõ ràng.",
+   "prologue": "Bạn ngồi ở bàn bếp cùng người bạn đời và một cuốn sổ. Bạn viết ra con số bạn có thể gửi mỗi tháng mà không đụng đến quỹ khẩn cấp. Rồi bạn viết những lý do duy nhất khiến nó có thể cao hơn: bệnh viện, học phí, một cuộc khủng hoảng có giấy tờ. Bạn tập nói thành tiếng trước khi gọi về nhà.",
    "best": [
-    "Hỗ trợ gia đình bền vững mà vẫn bảo vệ được tương lai cá nhân."
+    "Một mức trần bằng văn bản mà cả hai người bạn đời đều đồng ý",
+    "Một danh sách ngắn các trường hợp khẩn cấp mở khóa thêm tiền"
    ],
    "costs": [
-    "Đi kèm đánh đổi thực tế về thời gian, tài chính hoặc cảm xúc."
+    "Một cuộc điện thoại khó khăn khi ai đó cảm thấy bị cắt đứt",
+    "Nhiều tuần trả lời lạnh nhạt và liên tục thử thách giới hạn"
    ],
    "assumptions": [
-    "Các ràng buộc cốt lõi nằm trong ngưỡng chịu đựng."
+    "Thu nhập của bạn khá ổn định trong năm tới",
+    "Gia đình bạn có thể chấp nhận một số tiền nhỏ hơn nhưng đều đặn"
    ],
-   "start_event": "a1",
-   "zone": "cafe_table",
+   "zone": "home_desk",
    "mood": "dusk",
-   "actorMode": "duo_close",
-   "prop": "coin_stack",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "start_event": "a1",
    "anim": [
     "ledger",
     {
@@ -132,23 +134,26 @@
   },
   {
    "id": "B",
-   "title": "Giúp gia đình mua bảo hiểm và cơ cấu lại chi tiêu",
-   "summary": "Chặn rủi ro lớn về y tế thay vì chỉ gửi tiền mặt ngắn hạn.",
-   "prologue": "Chặn rủi ro lớn về y tế thay vì chỉ gửi tiền mặt ngắn hạn. Bạn rất thương gia đình, nhưng việc chu cấp không giới hạn đang làm cạn quỹ dự phòng và gây căng thẳng cho tương lai riêng.",
+   "title": "Tái cấu trúc hóa đơn của họ trước",
+   "summary": "Trước khi gửi tiền mặt, hãy thanh toán hoặc đàm phán lại bảo hiểm và các hóa đơn định kỳ của họ trực tiếp để đồng tiền đi xa hơn.",
+   "prologue": "Bạn hỏi xin hóa đơn thay vì nghe yêu cầu. Bạn phát hiện một hợp đồng bảo hiểm sức khỏe đã hết hạn, một gói điện thoại không ai dùng, và một khoản vay với lãi suất cắt cổ. Bạn bắt đầu thanh toán một số hóa đơn trực tiếp và hủy những gì lãng phí. Tiền mặt chuyển đi ít hơn, nhưng gia đình thực sự vận hành tốt hơn.",
    "best": [
-    "Chặn rủi ro lớn về y tế thay vì chỉ gửi tiền mặt ngắn hạn."
+    "Tổng chi ra thấp hơn cho cùng một sự hỗ trợ thực tế",
+    "Hóa đơn được thanh toán đúng hạn nên phí trễ và lỗ hổng biến mất"
    ],
    "costs": [
-    "Đi kèm đánh đổi thực tế về thời gian, tài chính hoặc cảm xúc."
+    "Hàng giờ giấy tờ và những cuộc gọi khó xử với công ty bảo hiểm",
+    "Thành viên gia đình cảm thấy bị kiểm soát thay vì được giúp"
    ],
    "assumptions": [
-    "Các ràng buộc cốt lõi nằm trong ngưỡng chịu đựng."
+    "Bạn có thể truy cập thông tin tài khoản và giấy tờ hợp đồng của họ",
+    "Họ chấp nhận được giúp bằng hiện vật, không chỉ bằng tiền mặt"
    ],
+   "zone": "office_tower",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "coin_stack",
    "start_event": "b1",
-   "zone": "night_apartment",
-   "mood": "dusk",
-   "actorMode": "duo_tension",
-   "prop": "heart_whole",
    "anim": [
     "ledger",
     {
@@ -160,23 +165,26 @@
   },
   {
    "id": "C",
-   "title": "Thẳng thắn chia sẻ khó khăn và tạm dừng chu cấp",
-   "summary": "Nhanh chóng ổn định tài chính cá nhân nhưng đối mặt cảm giác áy náy.",
-   "prologue": "Nhanh chóng ổn định tài chính cá nhân nhưng đối mặt cảm giác áy náy. Bạn rất thương gia đình, nhưng việc chu cấp không giới hạn đang làm cạn quỹ dự phòng và gây căng thẳng cho tương lai riêng.",
+   "title": "Tạm dừng cho đến khi có khả năng chi trả",
+   "summary": "Dừng chuyển tiền trong một khoảng thời gian nhất định, xây dựng lại quỹ đệm của bạn, và nói với gia đình ngày bạn sẽ xem xét lại.",
+   "prologue": "Bạn nhìn vào tài khoản tiết kiệm và tính toán thành tiếng. Nếu không có gì thay đổi, một tháng xấu sẽ nhấn chìm bạn. Bạn quyết định tạm dừng chuyển tiền trong sáu tháng, nói rõ ràng, và đặt ngày xem xét lên lịch để đó là một sự tạm dừng, không phải một lối thoát im lặng.",
    "best": [
-    "Nhanh chóng ổn định tài chính cá nhân nhưng đối mặt cảm giác áy náy."
+    "Quỹ khẩn cấp được xây dựng lại trong một khung thời gian xác định",
+    "Một ngày xem xét rõ ràng giữ cánh cửa mở"
    ],
    "costs": [
-    "Đi kèm đánh đổi thực tế về thời gian, tài chính hoặc cảm xúc."
+    "Khó khăn thực sự cho những thành viên gia đình trông cậy vào số tiền đó",
+    "Gánh nặng tội lỗi và những cuộc gọi ngày lễ căng thẳng"
    ],
    "assumptions": [
-    "Các ràng buộc cốt lõi nằm trong ngưỡng chịu đựng."
+    "Gia đình có một khoản đệm khác, dù mỏng manh",
+    "Thu nhập của bạn sẽ không giảm trong thời gian tạm dừng"
    ],
-   "start_event": "c1",
-   "zone": "transit_bridge",
-   "mood": "dusk",
+   "zone": "night_apartment",
+   "mood": "night",
    "actorMode": "duo_split",
-   "prop": "heart_cracked",
+   "prop": "suitcase",
+   "start_event": "c1",
    "anim": [
     "ledger",
     {
@@ -190,181 +198,218 @@
  "events": {
   "a1": {
    "id": "a1",
-   "chapter": "Tháng 1 · Bước khởi đầu",
-   "title": "Khởi đầu: Đặt hạn mức cố định hàng tháng và quy tắc khẩn cấp",
-   "narrative": "Bạn chính thức bước vào hướng \"Đặt hạn mức cố định hàng tháng và quy tắc khẩn cấp\". Sự hào hứng ban đầu qua nhanh khi những ràng buộc thực tế và phản ứng từ người xung quanh hiện rõ.",
-   "prompt": "Bước đầu này bạn ưu tiên giữ điều gì?",
-   "zone": "cafe_table",
+   "chapter": "Tháng 1",
+   "title": "Con số trên bàn",
+   "narrative": "Bạn viết con số vào cuốn sổ và gạch chân hai lần. Người bạn đời gật đầu nhưng không nói gì. Bạn gọi về nhà. Mẹ bạn trả lời, và trước khi bạn nói xong, bà hỏi bạn có nghĩ bà là kẻ ăn xin không.",
+   "prompt": "Bạn giữ vững lằn ranh như thế nào?",
+   "scene": {
+    "caption": "Bàn bếp, ánh bình minh, sổ mở, điện thoại để loa ngoài."
+   },
+   "zone": "home_desk",
    "action": "talk_table",
    "mood": "dawn",
-   "actorMode": "duo_close",
-   "prop": "coin_stack",
-   "anim": [
-    "ledger",
-    {
-     "time": "dusk",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a2"
-      }
-     ]
-    }
-   ],
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
+    "text": "Bạn cần một ranh giới rõ ràng trước lần chuyển tiền đầu tiên.",
     "evidence": [
      "e1"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Đọc con số và các quy tắc khẩn cấp chậm rãi, hai lần.",
+     "tradeoff": "Bạn nghe có vẻ lạnh lùng và như học thuộc, nhưng các quy tắc giờ đã được ghi nhận.",
+     "deltas": {
+      "boundary_clarity": 12,
+      "family_pressure": -5,
+      "guilt_load": 8
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Mẹ cúp máy trước",
+       "text": "Mẹ bạn nói 'được rồi' và cúp máy. Sự im lặng sau đó thật lớn, nhưng con số vẫn đứng vững.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 10,
+        "family_pressure": -8,
+        "guilt_load": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Mẹ gọi dì bạn",
+       "text": "Trong vòng một giờ, dì bạn gọi đến nói rằng bạn đang làm tan nát trái tim mẹ. Con số vẫn giữ, nhưng áp lực tăng gấp đôi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "boundary_clarity": 5,
+        "family_pressure": 12,
+        "guilt_load": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Nhẹ nhàng hơn: giải thích quỹ khẩn cấp và nỗi sợ của chính bạn.",
+     "tradeoff": "Bạn để lộ nỗi sợ và ánh mắt người bạn đời nheo lại, nhưng mẹ bạn nghe thấy bạn.",
+     "deltas": {
+      "partner_trust": -8,
+      "family_pressure": -3,
+      "guilt_load": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_cracked",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Mẹ nghe thấy nỗi sợ",
+       "text": "Mẹ bạn im lặng, rồi nói bà không biết bạn đã sợ. Con số vẫn giữ nguyên.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -10,
+        "guilt_load": -8,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Người bạn đời cảm thấy bị coi nhẹ",
+       "text": "Người bạn đời rời bàn. Lát sau: 'Anh/em đã thương lượng với chính mình, không phải với bà ấy.' Mức trần có vẻ lung lay.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -12,
+        "boundary_clarity": -8,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đưa điện thoại cho người bạn đời để họ nhắc lại con số.",
+     "tradeoff": "Bạn trốn sau lưng người bạn đời, và mẹ bạn giờ coi họ là kẻ thù.",
+     "deltas": {
+      "partner_trust": -12,
+      "family_pressure": 8,
+      "boundary_clarity": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Con số được chấp nhận, rạn nứt lớn dần",
+       "text": "Người bạn đời nói thẳng mức trần. Mẹ bạn đồng ý, rồi thì thầm với bạn: 'Vậy giờ là họ à.'",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": 10,
+        "partner_trust": -10,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Người bạn đời từ chối",
+       "text": "Người bạn đời đưa lại điện thoại. 'Không phải gia đình tôi, không phải việc của tôi.' Bạn ở một mình với con số.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -12,
+        "boundary_clarity": -10,
+        "guilt_load": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Khởi đầu: Đặt hạn mức cố định hàng tháng và quy tắc khẩn cấp"
-   }
-  },
-  "a2": {
-   "id": "a2",
-   "chapter": "Tháng 3 · Va chạm thực tế đầu tiên",
-   "title": "Phản ứng thực tế ngoài dự tính",
-   "narrative": "Mọi thứ không diễn ra suôn sẻ như kế hoạch trên giấy. Một nút thắt quan trọng bất ngờ gặp lực cản khiến bạn phải đối mặt trực diện với giới hạn thực tế.",
-   "prompt": "Trước lực cản bất ngờ, bạn phản ứng ra sao?",
-   "zone": "transit_bridge",
-   "action": "talk_table",
-   "mood": "day",
-   "actorMode": "duo_tension",
-   "prop": "coin_stack",
    "anim": [
     "ledger",
     {
@@ -372,165 +417,225 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a3"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "Tháng 4",
+   "title": "Mức trần giữ vững, im lặng lớn dần",
+   "narrative": "Bốn tháng chuyển tiền đúng mức trần. Quỹ khẩn cấp của bạn cuối cùng cũng đang lớn lên. Nhưng những cuộc gọi của mẹ bạn ngắn hơn, và anh trai bạn chỉ nhắn tin khi cần gì đó. Người bạn đời hỏi bạn có thấy nhẹ nhõm hơn không. Bạn không thấy vậy.",
+   "prompt": "Bạn làm gì với sự im lặng?",
+   "scene": {
+    "caption": "Bàn cà phê, hoàng hôn, hai tách, điện thoại úp mặt."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "coin_stack",
    "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
+    "text": "Mức trần đang hiệu quả, nhưng các mối quan hệ có vẻ mỏng manh hơn.",
     "evidence": [
      "e2"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Gọi cho mẹ chỉ để nói chuyện, không nhắc đến tiền.",
+     "tradeoff": "Bạn có nguy cơ mở lại vết thương, nhưng bạn nhớ giọng bà.",
+     "deltas": {
+      "family_pressure": -8,
+      "guilt_load": -5,
+      "partner_trust": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Mẹ nói về khu vườn",
+       "text": "Mẹ bạn kể về những quả cà chua suốt hai mươi phút. Không nhắc đến tiền. Cả hai đều thở dễ hơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -10,
+        "guilt_load": -8,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Mẹ hỏi vay tiền",
+       "text": "Mười phút sau, bà nhắc đến việc sửa mái nhà. Bạn nhắc lại các quy tắc. Bà thở dài và nói 'thôi bỏ đi'.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 8,
+        "guilt_load": 10,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Gửi một món quà nhỏ không kèm điều kiện.",
+     "tradeoff": "Một món quà có thể làm mờ ranh giới, nhưng nó nói 'con thấy mẹ'.",
+     "deltas": {
+      "family_pressure": -5,
+      "guilt_load": -3,
+      "emergency_buffer": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Mẹ gọi cảm ơn",
+       "text": "Giọng mẹ bạn ấm áp. Bà không đòi thêm. Món quà không phá vỡ mức trần.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -8,
+        "guilt_load": -5,
+        "boundary_clarity": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emergency_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Quà trở thành kỳ vọng",
+       "text": "Tuần sau bà gợi ý một món quà lớn hơn. Bạn nhận ra món quà nhỏ trông giống như một cơ hội mới.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 10,
+        "boundary_clarity": -8,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "boundary_clarity": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Nhờ người bạn đời giúp lên kế hoạch về thăm nhà.",
+     "tradeoff": "Bạn dựa vào người bạn đời, nhưng chuyến thăm có thể mở lại những tranh cãi cũ.",
+     "deltas": {
+      "partner_trust": 10,
+      "family_pressure": -3,
+      "emergency_buffer": -8
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Người bạn đời đặt vé",
+       "text": "Người bạn đời tìm được giá rẻ và nói, 'Chúng ta đối mặt với chuyện này cùng nhau.' Bạn thấy bớt cô đơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": 12,
+        "family_pressure": -5,
+        "guilt_load": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Chuyến thăm mở lại vết thương",
+       "text": "Ở nhà, anh trai bạn gọi mức trần là 'nhỏ mọn'. Người bạn đời im lặng trong xe. Chuyến đi tốn kém hơn cả tiền bạc.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "partner_trust": -8,
+        "guilt_load": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Phản ứng thực tế ngoài dự tính"
-   }
-  },
-  "a3": {
-   "id": "a3",
-   "chapter": "Tháng 6 · Cái giá ẩn lộ diện",
-   "title": "Áp lực ngầm bắt đầu lộ rõ",
-   "narrative": "Sau nửa năm, cái giá ẩn bắt đầu bào mòn sức bền và tài chính. Bạn cần quyết định nên đẩy mạnh hơn nữa hay điều chỉnh lại nhịp độ.",
-   "prompt": "Khi áp lực tăng lên, bạn điều chỉnh thế nào?",
-   "zone": "cafe_table",
-   "action": "talk_table",
-   "mood": "dusk",
-   "actorMode": "duo_tension",
-   "prop": "coin_stack",
    "anim": [
     "ledger",
     {
@@ -538,331 +643,677 @@
      "obj": "runway_ledger"
     }
    ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "Tháng 4",
+   "title": "Mức trần nứt vỡ",
+   "narrative": "Anh trai bạn gọi, giận dữ: 'Mày nghĩ mày hơn bọn tao à?' Mẹ bạn không trả lời điện thoại nữa. Người bạn đời tìm thấy cuốn sổ trong ngăn kéo và hỏi liệu bạn còn tin vào con số đó không.",
+   "prompt": "Bạn phục hồi như thế nào?",
+   "scene": {
+    "caption": "Căn hộ ban đêm, bão bên ngoài, sổ mở trên sàn."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "why": {
+    "text": "Ranh giới đang bị tấn công từ bên trong và bên ngoài.",
+    "evidence": [
+     "e3"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
+     "label": "Khẳng định lại mức trần với anh trai, bình tĩnh và một lần.",
+     "tradeoff": "Bạn có nguy cơ rạn nứt vĩnh viễn với anh trai, nhưng quy tắc phải rõ ràng.",
      "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
+      "boundary_clarity": 10,
+      "family_pressure": 5,
+      "guilt_load": 8
      },
      "zone": "night_apartment",
      "action": "talk_table",
-     "mood": "day",
+     "mood": "storm",
      "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Anh ấy lùi bước",
+       "text": "Anh trai bạn chửi thề và cúp máy. Một tuần sau, anh nhắn tin về một trận bóng. Mức trần sống sót.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 8,
+        "family_pressure": -5,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Anh ấy quay cả gia đình chống lại bạn",
+       "text": "Anh trai bạn nói với mọi người rằng bạn đã cắt đứt với họ. Điện thoại bạn đầy tin nhắn giận dữ. Mức trần giữ vững, nhưng bạn bị cô lập.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "guilt_load": 12,
+        "boundary_clarity": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 65
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Xin lỗi anh trai về cách nói, không phải điều đã nói.",
+     "tradeoff": "Bạn thể hiện sự khiêm nhường, nhưng người bạn đời coi đó là một nhượng bộ khác.",
+     "deltas": {
+      "partner_trust": -8,
+      "family_pressure": -8,
+      "boundary_clarity": -5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Anh ấy dịu lại",
+       "text": "Anh trai bạn thừa nhận anh đang giận về những chuyện khác. Mức trần vẫn giữ, nhưng giọng điệu giữa hai người nhẹ nhàng hơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -10,
+        "guilt_load": -5,
+        "partner_trust": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Người bạn đời cảm thấy bị phản bội",
+       "text": "Người bạn đời nói, 'Anh/em đã xin lỗi vì có ranh giới.' Cuốn sổ giờ như một đạo cụ.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -12,
+        "boundary_clarity": -8,
+        "guilt_load": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Gọi một cuộc họp gia đình và nhắc lại quy tắc với mọi người.",
+     "tradeoff": "Một cuộc họp có thể làm rõ không khí, hoặc biến thành một cuộc phục kích.",
+     "deltas": {
+      "boundary_clarity": 8,
+      "family_pressure": 5,
+      "emergency_buffer": -5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Họ lắng nghe",
+       "text": "Bạn trình bày mức trần và các quy tắc khẩn cấp. Chú bạn gật đầu. Mẹ bạn lau mắt nhưng đồng ý.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 12,
+        "family_pressure": -8,
+        "guilt_load": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Họ hét át bạn",
+       "text": "Anh trai bạn gọi bạn ích kỷ. Mẹ bạn rời phòng. Các quy tắc được nêu ra, nhưng không ai nghe.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "boundary_clarity": -5,
+        "guilt_load": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "dusk",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "Tháng 8",
+   "title": "Bình thường mới",
+   "narrative": "Tám tháng trôi qua. Mức trần đã thành thói quen. Quỹ khẩn cấp của bạn đã có một khoản đệm. Mẹ bạn gọi vào Chủ nhật. Người bạn đời cười nhiều hơn. Nhưng anh trai bạn vẫn chưa tha thứ, và sinh nhật bố bạn sắp đến.",
+   "prompt": "Bạn xử lý sinh nhật như thế nào?",
+   "scene": {
+    "caption": "Cầu đi bộ, ban ngày, cửa sổ tàu, điện thoại trong tay."
+   },
+   "zone": "transit_bridge",
+   "action": "look_horizon",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "Hệ thống đang hoạt động, nhưng những vết thương cũ cần được chăm sóc.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Gửi một món quà hào phóng trong mức trần và gọi cho bố.",
+     "tradeoff": "Bạn giữ đúng quy tắc, nhưng anh trai bạn có thể thấy đó là sự thiên vị.",
+     "deltas": {
+      "family_pressure": -5,
+      "guilt_load": -5,
+      "emergency_buffer": -5
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "day",
+     "actorMode": "duo_close",
      "prop": "heart_whole",
      "next": "a4",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "Bố hài lòng",
+       "text": "Bố bạn cảm ơn và nói ông tự hào. Anh trai bạn không nói gì, nhưng ngày đó trôi qua không có drama.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
+        "family_pressure": -8,
+        "guilt_load": -5,
+        "partner_trust": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       },
       {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "Anh trai phản đối",
+       "text": "Anh trai bạn nhắn: 'Vậy bố được quà còn tôi được bài giảng?' Mức trần giữ vững, nhưng rạn nứt sâu hơn.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "family_pressure": 8,
+        "guilt_load": 8,
+        "boundary_clarity": 3
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 55
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
+     "label": "Dùng quỹ khẩn cấp để bay về nhà dự sinh nhật.",
+     "tradeoff": "Bạn phá vỡ quy tắc của chính mình, nhưng sự hiện diện có thể hàn gắn hơn tiền bạc.",
      "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
+      "emergency_buffer": -12,
+      "family_pressure": -10,
+      "guilt_load": -8
      },
-     "zone": "night_apartment",
-     "action": "talk_table",
-     "mood": "dawn",
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "day",
      "actorMode": "duo_close",
-     "prop": "coin_stack",
+     "prop": "suitcase",
      "next": "a4",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "Chuyến đi xứng đáng",
+       "text": "Bố bạn ôm bạn ở cửa. Anh trai bạn bắt tay bạn. Quỹ khẩn cấp bị hao hụt, nhưng gia đình cảm thấy trọn vẹn.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
+        "family_pressure": -12,
+        "guilt_load": -10,
+        "partner_trust": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emergency_buffer": 45
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       },
       {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "Người bạn đời phẫn nộ vì ngoại lệ",
+       "text": "Người bạn đời chỉ ra rằng bạn vừa phá vỡ quy tắc bạn đã đấu tranh. Chuyến thăm căng thẳng. Khoản đệm mỏng hơn.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "partner_trust": -10,
+        "boundary_clarity": -8,
+        "guilt_load": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
+     "label": "Bỏ qua sinh nhật và gửi thiệp giải thích các quy tắc.",
+     "tradeoff": "Bạn giữ vững lằn ranh, nhưng có thể mất đi sự ấm áp của bố.",
      "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
+      "boundary_clarity": 8,
+      "family_pressure": 10,
+      "guilt_load": 12
      },
-     "zone": "night_apartment",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
      "next": "a4",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "Bố hiểu",
+       "text": "Bố bạn gọi nói ông tôn trọng kỷ luật của bạn. Anh trai bạn gọi bạn là kẻ hèn nhát. Mức trần vẫn nguyên vẹn.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
+        "boundary_clarity": 10,
+        "family_pressure": -5,
+        "guilt_load": 8
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 65
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       },
       {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "Bố bị tổn thương",
+       "text": "Giọng bố bạn phẳng lặng trên điện thoại. Ông nói ông mong bạn đến. Tấm thiệp đến muộn.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "family_pressure": 12,
+        "guilt_load": 12,
+        "boundary_clarity": 3
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     }
    ],
-   "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
-    "evidence": [
-     "e3"
-    ]
-   },
+   "anim": [
+    "ledger",
+    {
+     "time": "dusk",
+     "obj": "runway_ledger"
+    }
+   ],
    "tags": [
     "money",
     "family_support"
-   ],
-   "scene": {
-    "caption": "Áp lực ngầm bắt đầu lộ rõ"
-   }
+   ]
   },
   "a4": {
    "id": "a4",
-   "chapter": "Tháng 9 · Bước ngoặt quyết định",
-   "title": "Bước ngoặt khó tránh",
-   "narrative": "Một ngã rẽ lớn xuất hiện: đi tiếp đòi hỏi cái giá cao hơn dự kiến, còn thay đổi chiến lược sẽ làm lệch mục tiêu ban đầu.",
-   "prompt": "Ở bước ngoặt này, bạn chọn hướng nào?",
-   "zone": "night_apartment",
-   "action": "talk_table",
-   "mood": "storm",
+   "chapter": "Tháng 12: Tổng kết",
+   "title": "Một năm nhìn lại qua những con số",
+   "narrative": "Một năm. Cuốn sổ đã đầy. Quỹ khẩn cấp của bạn có một khoản đệm thực sự. Người bạn đời ngồi bên cạnh, im lặng. Điện thoại reo: mẹ bạn, anh trai bạn trên đường dây. Họ muốn biết liệu mức trần có bao giờ thay đổi không.",
+   "prompt": "Bạn nói gì?",
+   "scene": {
+    "caption": "Điểm ngắm nhìn chân trời, hoàng hôn, đèn thành phố bên dưới, điện thoại reo."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
    "actorMode": "duo_close",
-   "prop": "heart_whole",
-   "anim": [
-    "ledger",
-    {
-     "time": "dusk",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a5"
-      }
-     ]
-    }
-   ],
+   "prop": "contract",
    "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
+    "text": "Một năm của những ranh giới dồn vào cuộc gọi này.",
     "evidence": [
      "e4"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Đọc lại các quy tắc và nói mức trần vẫn giữ nguyên.",
+     "tradeoff": "Bạn kiên quyết với ranh giới, nhưng có thể mất họ mãi mãi.",
+     "deltas": {
+      "boundary_clarity": 12,
+      "family_pressure": 10,
+      "guilt_load": 10
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Họ chấp nhận, miễn cưỡng",
+       "text": "Mẹ bạn thở dài và nói bà hiểu. Anh trai bạn cúp máy. Mức trần là luật, và sự im lặng thật nặng nề.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 12,
+        "family_pressure": -5,
+        "guilt_load": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Họ cắt đứt với bạn",
+       "text": "Anh trai bạn nói, 'Đừng gọi cho chúng tôi nữa.' Mẹ bạn không nói gì. Mức trần giữ vững, nhưng đường dây im bặt.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "guilt_load": 12,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 65
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Đề nghị xem xét lại một lần nếu họ cho bạn xem ngân sách thực sự.",
+     "tradeoff": "Bạn mở một cánh cửa, nhưng nó có thể thành thói quen.",
+     "deltas": {
+      "family_pressure": -10,
+      "boundary_clarity": -5,
+      "partner_trust": -5
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Họ cho bạn xem sổ sách",
+       "text": "Anh trai bạn gửi một bảng tính. Bạn điều chỉnh mức trần tăng mười phần trăm. Cảm giác như hợp tác, không phải bố thí.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -12,
+        "boundary_clarity": 5,
+        "guilt_load": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Việc xem xét thành đòi hỏi",
+       "text": "Họ đòi thêm mỗi tháng. Bạn nhận ra cánh cửa bạn mở là một cống lũ. Người bạn đời giận dữ.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "partner_trust": -12,
+        "boundary_clarity": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "boundary_clarity": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đưa điện thoại cho người bạn đời và để họ nói.",
+     "tradeoff": "Bạn tránh đối đầu, nhưng có thể mất tiếng nói trong chính gia đình mình.",
+     "deltas": {
+      "partner_trust": -10,
+      "family_pressure": 5,
+      "boundary_clarity": -8
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Người bạn đời giữ vững lằn ranh",
+       "text": "Người bạn đời nói rõ mức trần một cách kiên quyết. Gia đình bạn lắng nghe, nhưng bạn cảm thấy như một đứa trẻ. Lằn ranh giữ vững mà không có bạn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": -5,
+        "family_pressure": -5,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Người bạn đời từ chối",
+       "text": "Người bạn đời đưa lại điện thoại. 'Gia đình anh/em, anh/em quyết định.' Bạn ở một mình với tiếng chuông, và mức trần trở nên trống rỗng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -12,
+        "boundary_clarity": -12,
+        "guilt_load": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Bước ngoặt khó tránh"
-   }
-  },
-  "a5": {
-   "id": "a5",
-   "chapter": "Tháng 12 · Tổng kết năm đầu tiên",
-   "title": "Điểm chốt sau một năm",
-   "narrative": "Mười hai tháng trôi qua, mọi đánh đổi trước đó đã tạo thành kết quả cụ thể. Bạn chọn cách khép lại chặng đường này ra sao?",
-   "prompt": "Bạn chốt lại giai đoạn này theo cách nào?",
-   "zone": "horizon_overlook",
-   "action": "talk_table",
-   "mood": "dawn",
-   "actorMode": "duo_close",
-   "prop": "heart_whole",
    "anim": [
     "ledger",
     {
@@ -870,331 +1321,225 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
-    "evidence": [
-     "e1"
-    ]
-   },
    "tags": [
     "money",
     "family_support"
-   ],
-   "scene": {
-    "caption": "Điểm chốt sau một năm"
-   }
+   ]
   },
   "b1": {
    "id": "b1",
-   "chapter": "Tháng 1 · Bước khởi đầu",
-   "title": "Khởi đầu: Giúp gia đình mua bảo hiểm và cơ cấu lại chi tiêu",
-   "narrative": "Bạn chính thức bước vào hướng \"Giúp gia đình mua bảo hiểm và cơ cấu lại chi tiêu\". Sự hào hứng ban đầu qua nhanh khi những ràng buộc thực tế và phản ứng từ người xung quanh hiện rõ.",
-   "prompt": "Bước đầu này bạn ưu tiên giữ điều gì?",
-   "zone": "night_apartment",
-   "action": "talk_table",
-   "mood": "dawn",
+   "chapter": "Tháng 1",
+   "title": "Đống hóa đơn",
+   "narrative": "Bạn ngồi ở bàn bếp với một tập hóa đơn của họ. Người bạn đời nhìn bạn gọi cho công ty bảo hiểm để khôi phục hợp đồng đã hết hạn. Phí bảo hiểm cao hơn dự kiến, và em bạn nhắn tin hỏi tại sao khoản chuyển tiền thường lệ lại trễ.",
+   "prompt": "Bạn xử lý tháng đầu tiên của việc tái cơ cấu như thế nào?",
+   "scene": {
+    "caption": "Hóa đơn trải khắp bàn, điện thoại trong tay, người bạn đời dựa vào quầy."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dusk",
    "actorMode": "duo_tension",
-   "prop": "heart_whole",
-   "anim": [
-    "ledger",
-    {
-     "time": "dusk",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b2"
-      }
-     ]
-    }
-   ],
+   "prop": "contract",
    "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
+    "text": "Bạn chọn tái cơ cấu hóa đơn của họ trước, nên bước đầu tiên là đối mặt với giấy tờ và sự phản đối từ gia đình, những người mong đợi tiền mặt.",
     "evidence": [
      "e1"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Trả trực tiếp bảo hiểm và giải thích hệ thống mới cho em bạn.",
+     "tradeoff": "Bạn trang trải phí bảo hiểm và có nguy cơ cuộc gọi căng thẳng với em bạn, nhưng bạn thiết lập rằng hóa đơn phải được ưu tiên.",
+     "deltas": {
+      "emergency_buffer": -10,
+      "partner_trust": 5,
+      "family_pressure": 10,
+      "boundary_clarity": 10,
+      "guilt_load": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Em bạn dịu lại",
+       "text": "Em bạn lắng nghe và thừa nhận hợp đồng cũ là lãng phí. Họ đồng ý chia sẻ hóa đơn hàng tháng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -10,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Em bạn buộc tội",
+       "text": "Em bạn buộc tội bạn kiểm soát họ. Cuộc gọi kết thúc trong im lặng sắc lạnh.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "guilt_load": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Nhờ người bạn đời chia sẻ chi phí bảo hiểm và thể hiện sự đoàn kết.",
+     "tradeoff": "Bạn dựa vào người bạn đời về tài chính và cảm xúc, điều này có thể làm hao mòn niềm tin nếu họ cảm thấy bị áp lực.",
+     "deltas": {
+      "emergency_buffer": 5,
+      "partner_trust": -5,
+      "family_pressure": 0,
+      "boundary_clarity": 5,
+      "guilt_load": 0
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Người bạn đời đồng ý",
+       "text": "Người bạn đời do dự nhưng đồng ý, thấy được lý lẽ. Bạn cảm thấy một sự hợp tác mong manh.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": 5,
+        "emergency_buffer": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Người bạn đời từ chối",
+       "text": "Người bạn đời từ chối, nói rằng đó không phải gia đình của họ. Căn phòng trở nên lạnh lẽo hơn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -12,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emergency_buffer": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Trì hoãn thanh toán bảo hiểm và tập trung vào việc hủy gói điện thoại lãng phí.",
+     "tradeoff": "Bạn giảm nhẹ việc tái cơ cấu bằng cách cắt giảm lãng phí rõ ràng, nhưng hợp đồng hết hạn vẫn là một rủi ro.",
+     "deltas": {
+      "emergency_buffer": -5,
+      "partner_trust": 0,
+      "family_pressure": -5,
+      "boundary_clarity": 5,
+      "guilt_load": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Thắng lợi nhỏ",
+       "text": "Hủy gói điện thoại tiết kiệm tiền và người bạn đời gật đầu tán thành.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emergency_buffer": 5,
+        "partner_trust": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Cảm giác tội lỗi len lỏi",
+       "text": "Bạn cảm thấy tội lỗi vì không giải quyết hợp đồng bảo hiểm sức khỏe, và nó gặm nhấm bạn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "guilt_load": 10,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "boundary_clarity": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Khởi đầu: Giúp gia đình mua bảo hiểm và cơ cấu lại chi tiêu"
-   }
-  },
-  "b2": {
-   "id": "b2",
-   "chapter": "Tháng 3 · Va chạm thực tế đầu tiên",
-   "title": "Phản ứng thực tế ngoài dự tính",
-   "narrative": "Mọi thứ không diễn ra suôn sẻ như kế hoạch trên giấy. Một nút thắt quan trọng bất ngờ gặp lực cản khiến bạn phải đối mặt trực diện với giới hạn thực tế.",
-   "prompt": "Trước lực cản bất ngờ, bạn phản ứng ra sao?",
-   "zone": "transit_bridge",
-   "action": "talk_table",
-   "mood": "day",
-   "actorMode": "duo_tension",
-   "prop": "coin_stack",
    "anim": [
     "ledger",
     {
@@ -1202,165 +1547,225 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b3"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "Tháng 4",
+   "title": "Đà tiến",
+   "narrative": "Ba tháng trôi qua, hệ thống mới đang hoạt động. Hóa đơn được thanh toán trực tiếp, và gia đình đã thích nghi. Người bạn đời nhận xét về quỹ khẩn cấp đang tăng lên. Nhưng em bạn ám chỉ một khoản chi phí mới, thử thách ranh giới.",
+   "prompt": "Bạn xử lý thử thách đầu tiên của hệ thống mới như thế nào?",
+   "scene": {
+    "caption": "Tại bàn cà phê, người bạn đời mỉm cười khi bạn xem hóa đơn trên máy tính xách tay."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
    "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
+    "text": "Những nỗ lực ban đầu của bạn đã được đền đáp, nhưng giờ bạn phải quyết định giữ vững lập trường hay mở rộng việc tái cơ cấu.",
     "evidence": [
      "e2"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Giữ vững: đề nghị giúp tìm lựa chọn rẻ hơn cho khoản chi phí mới.",
+     "tradeoff": "Bạn duy trì ranh giới nhưng có nguy cơ tỏ ra cứng nhắc với gia đình.",
+     "deltas": {
+      "emergency_buffer": 5,
+      "partner_trust": 5,
+      "family_pressure": 5,
+      "boundary_clarity": 10,
+      "guilt_load": 0
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Gia đình chấp nhận",
+       "text": "Em bạn đồng ý tìm lựa chọn thay thế, tôn trọng lập trường của bạn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -10,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Gia đình phản đối",
+       "text": "Em bạn buộc tội bạn keo kiệt, gây ra rạn nứt.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Thỏa hiệp: trả một nửa khoản chi phí mới từ quỹ khẩn cấp.",
+     "tradeoff": "Bạn rút vào tiền tiết kiệm để giữ hòa khí, nhưng người bạn đời có thể thấy đó là một dốc trượt.",
+     "deltas": {
+      "emergency_buffer": -10,
+      "partner_trust": -5,
+      "family_pressure": -5,
+      "boundary_clarity": -5,
+      "guilt_load": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Người bạn đời miễn cưỡng",
+       "text": "Người bạn đời cảnh báo điều này tạo tiền lệ, nhưng đồng ý lúc này.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": -5,
+        "emergency_buffer": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emergency_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Người bạn đời tức giận",
+       "text": "Người bạn đời buộc tội bạn ưu tiên gia đình hơn tương lai chung của hai người.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -12,
+        "guilt_load": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Lôi kéo người bạn đời vào quyết định, nhờ họ dẫn dắt cuộc trò chuyện với gia đình bạn.",
+     "tradeoff": "Bạn chia sẻ trách nhiệm nhưng có nguy cơ người bạn đời cảm thấy bị đè nặng.",
+     "deltas": {
+      "emergency_buffer": 0,
+      "partner_trust": 10,
+      "family_pressure": 0,
+      "boundary_clarity": 5,
+      "guilt_load": 0
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Người bạn đời đứng ra",
+       "text": "Người bạn đời trân trọng sự tin tưởng và xử lý tốt, củng cố mối quan hệ của bạn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": 10,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Người bạn đời quá tải",
+       "text": "Người bạn đời cảm thấy bị đặt vào thế khó và rút lui, để bạn tự xử lý một mình.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -10,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emergency_buffer": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Phản ứng thực tế ngoài dự tính"
-   }
-  },
-  "b3": {
-   "id": "b3",
-   "chapter": "Tháng 6 · Cái giá ẩn lộ diện",
-   "title": "Áp lực ngầm bắt đầu lộ rõ",
-   "narrative": "Sau nửa năm, cái giá ẩn bắt đầu bào mòn sức bền và tài chính. Bạn cần quyết định nên đẩy mạnh hơn nữa hay điều chỉnh lại nhịp độ.",
-   "prompt": "Khi áp lực tăng lên, bạn điều chỉnh thế nào?",
-   "zone": "cafe_table",
-   "action": "talk_table",
-   "mood": "dusk",
-   "actorMode": "duo_tension",
-   "prop": "coin_stack",
    "anim": [
     "ledger",
     {
@@ -1368,331 +1773,678 @@
      "obj": "runway_ledger"
     }
    ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "Tháng 4",
+   "title": "Ma sát",
+   "narrative": "Những tháng đầu thật khó khăn. Sự giận dữ của em bạn về việc giảm tiền mặt vẫn chưa nguôi, và người bạn đời của bạn thất vọng vì căng thẳng. Quỹ khẩn cấp thấp hơn mong đợi. Bạn tự hỏi liệu việc tái cơ cấu có đáng không.",
+   "prompt": "Bạn phản ứng thế nào trước áp lực chồng chất?",
+   "scene": {
+    "caption": "Ở nhà, không khí căng thẳng khi bạn và người bạn đời ngồi cách xa nhau."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "why": {
+    "text": "Sự phản đối từ gia đình và căng thẳng trong mối quan hệ buộc bạn phải xem xét lại cách tiếp cận của mình.",
+    "evidence": [
+     "e3"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
+     "label": "Xin lỗi người bạn đời và tái cam kết với kế hoạch với ranh giới rõ ràng hơn.",
+     "tradeoff": "Bạn thừa nhận lỗi và xin kiên nhẫn, nhưng người bạn đời có thể thấy đó là lời nói suông.",
      "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
+      "emergency_buffer": 0,
+      "partner_trust": 10,
+      "family_pressure": -5,
+      "boundary_clarity": 10,
+      "guilt_load": -5
      },
      "zone": "night_apartment",
      "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
+     "mood": "night",
+     "actorMode": "duo_close",
      "prop": "heart_whole",
-     "next": "b4",
+     "next": "b3a",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "Người bạn đời nhượng bộ",
+       "text": "Người bạn đời dịu lại, đồng ý cho thêm thời gian với quy tắc chặt chẽ hơn.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
+        "partner_trust": 5,
+        "boundary_clarity": 5
        },
-       "next": "b4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
       },
       {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "Người bạn đời hoài nghi",
+       "text": "Người bạn đời nghi ngờ bạn có thể thay đổi, và khoảng cách tăng lên.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "partner_trust": -10,
+        "guilt_load": 5
        },
-       "next": "b4"
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "boundary_clarity": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
+     "label": "Đối mặt với em bạn về thái độ của họ, chấp nhận nguy cơ bùng nổ lớn hơn.",
+     "tradeoff": "Bạn giải quyết nguyên nhân gốc rễ nhưng có thể tạm thời cắt đứt quan hệ.",
      "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
+      "emergency_buffer": 0,
+      "partner_trust": 5,
+      "family_pressure": 12,
+      "boundary_clarity": 10,
+      "guilt_load": 10
      },
      "zone": "night_apartment",
      "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
      "next": "b4",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "Em bạn lùi bước",
+       "text": "Em bạn xin lỗi, và căng thẳng dịu đi.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
+        "family_pressure": -10,
+        "boundary_clarity": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 60
+          }
+         },
+         "add": 15
+        }
+       ],
        "next": "b4"
       },
       {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "Em bạn cắt liên lạc",
+       "text": "Em bạn ngừng nói chuyện với bạn, và cảm giác tội lỗi đè nặng.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "family_pressure": 12,
+        "guilt_load": 12
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "b4"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
+     "label": "Tạm dừng tái cơ cấu và quay lại chuyển tiền mặt để giữ hòa khí.",
+     "tradeoff": "Bạn giảm áp lực trước mắt nhưng làm suy yếu mục tiêu tài chính của mình.",
      "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
+      "emergency_buffer": -12,
+      "partner_trust": -10,
+      "family_pressure": -10,
+      "boundary_clarity": -12,
+      "guilt_load": -5
      },
      "zone": "night_apartment",
      "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
      "next": "b4",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "Người bạn đời thất vọng",
+       "text": "Người bạn đời cảm thấy bị phản bội, thấy bạn bỏ cuộc.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
+        "partner_trust": -10,
+        "boundary_clarity": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "b4"
       },
       {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "Gia đình nhẹ nhõm",
+       "text": "Gia đình bạn vui mừng, nhưng bạn cảm thấy như mình đã thất bại.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "family_pressure": -5,
+        "guilt_load": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emergency_buffer": 30
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "b4"
       }
      ]
     }
    ],
-   "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
-    "evidence": [
-     "e3"
-    ]
-   },
+   "anim": [
+    "ledger",
+    {
+     "time": "dusk",
+     "obj": "runway_ledger"
+    }
+   ],
    "tags": [
     "money",
     "family_support"
-   ],
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "Tháng 8",
+   "title": "Biến cố",
+   "narrative": "Hệ thống đang trụ vững, nhưng rồi bố bạn gặp biến cố y tế. Bảo hiểm bạn đã khôi phục chi trả phần lớn, nhưng vẫn có chi phí tự túc. Người bạn đời hỏi liệu bạn có rút từ quỹ khẩn cấp không.",
+   "prompt": "Bạn xử lý khoản chi phí bất ngờ như thế nào?",
    "scene": {
-    "caption": "Áp lực ngầm bắt đầu lộ rõ"
-   }
+    "caption": "Tại bệnh viện, bạn và người bạn đời nói chuyện nhỏ nhẹ ở khu vực chờ."
+   },
+   "zone": "transit_bridge",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Biến cố thử thách sức chịu đựng của việc tái cơ cấu và mối quan hệ của bạn.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Sử dụng quỹ khẩn cấp cho các chi phí, như đã định.",
+     "tradeoff": "Bạn tuân theo quy tắc nhưng làm cạn kiệt tiết kiệm, gây lo lắng.",
+     "deltas": {
+      "emergency_buffer": -12,
+      "partner_trust": 5,
+      "family_pressure": -10,
+      "boundary_clarity": 5,
+      "guilt_load": -5
+     },
+     "zone": "transit_bridge",
+     "action": "wait_luggage",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Người bạn đời ủng hộ",
+       "text": "Người bạn đời đồng ý đó là cách sử dụng đúng đắn của quỹ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": 5,
+        "emergency_buffer": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emergency_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Người bạn đời lo lắng",
+       "text": "Người bạn đời lo về an ninh của chính bạn, nhưng không phản đối.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -5,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emergency_buffer": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Nhờ em bạn đóng góp lần này.",
+     "tradeoff": "Bạn chia sẻ gánh nặng nhưng có nguy cơ mở lại vết thương cũ.",
+     "deltas": {
+      "emergency_buffer": 5,
+      "partner_trust": 0,
+      "family_pressure": 10,
+      "boundary_clarity": 5,
+      "guilt_load": 5
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Em bạn giúp",
+       "text": "Em bạn đứng ra, làm bạn ngạc nhiên.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -10,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Em bạn từ chối",
+       "text": "Em bạn viện cớ nghèo, để bạn phải trang trải.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "guilt_load": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Thương lượng kế hoạch thanh toán với bệnh viện, giữ nguyên quỹ.",
+     "tradeoff": "Bạn bảo vệ tiết kiệm nhưng thêm căng thẳng và giấy tờ.",
+     "deltas": {
+      "emergency_buffer": 0,
+      "partner_trust": 5,
+      "family_pressure": -5,
+      "boundary_clarity": 10,
+      "guilt_load": 0
+     },
+     "zone": "transit_bridge",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Kế hoạch được chấp nhận",
+       "text": "Bệnh viện đồng ý, và bạn cảm thấy có chút kiểm soát.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 5,
+        "partner_trust": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Kế hoạch bị từ chối",
+       "text": "Bệnh viện khăng khăng thanh toán trước, buộc bạn phải xoay xở.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emergency_buffer": -10,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emergency_buffer": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "dusk",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
   },
   "b4": {
    "id": "b4",
-   "chapter": "Tháng 9 · Bước ngoặt quyết định",
-   "title": "Bước ngoặt khó tránh",
-   "narrative": "Một ngã rẽ lớn xuất hiện: đi tiếp đòi hỏi cái giá cao hơn dự kiến, còn thay đổi chiến lược sẽ làm lệch mục tiêu ban đầu.",
-   "prompt": "Ở bước ngoặt này, bạn chọn hướng nào?",
-   "zone": "night_apartment",
-   "action": "talk_table",
-   "mood": "storm",
-   "actorMode": "duo_tension",
-   "prop": "coin_stack",
-   "anim": [
-    "ledger",
-    {
-     "time": "dusk",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b5"
-      }
-     ]
-    }
-   ],
+   "chapter": "Tháng 12",
+   "title": "Tổng kết",
+   "narrative": "Một năm đã trôi qua. Bạn ngồi với người bạn đời và xem xét tài chính. Quỹ khẩn cấp ổn định, và hóa đơn của gia đình được kiểm soát. Nhưng cái giá về cảm xúc là rõ ràng: mối quan hệ căng thẳng với em bạn và sự căng thẳng còn lại với người bạn đời.",
+   "prompt": "Bạn tiến về phía trước từ đây như thế nào?",
+   "scene": {
+    "caption": "Ở nhà, bạn và người bạn đời nhìn vào bảng tính, sức nặng của năm hiện rõ."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
    "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
+    "text": "Năm tái cơ cấu mang lại ổn định tài chính nhưng phức tạp về cảm xúc. Giờ bạn phải quyết định điều gì sẽ mang theo.",
     "evidence": [
+     "e1",
      "e4"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Tiếp tục hệ thống nhưng đầu tư nhiều hơn vào các mối quan hệ.",
+     "tradeoff": "Bạn duy trì kỷ luật tài chính nhưng phải sửa chữa niềm tin.",
+     "deltas": {
+      "emergency_buffer": 5,
+      "partner_trust": 10,
+      "family_pressure": -5,
+      "boundary_clarity": 5,
+      "guilt_load": -10
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Bắt đầu hàn gắn",
+       "text": "Bạn và người bạn đời cam kết kiểm tra hàng tuần, và dần dần, niềm tin được xây dựng lại.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": 10,
+        "guilt_load": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Thói quen cố chấp",
+       "text": "Thói quen cũ khó chết, và những cuộc cãi vã lại nổi lên.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -5,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "boundary_clarity": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Nới lỏng dây cương: cho gia đình bạn tự chủ hơn và lùi lại.",
+     "tradeoff": "Bạn giảm kiểm soát nhưng có nguy cơ thói quen cũ quay lại.",
+     "deltas": {
+      "emergency_buffer": -5,
+      "partner_trust": 5,
+      "family_pressure": 5,
+      "boundary_clarity": -10,
+      "guilt_load": 5
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Gia đình vươn lên",
+       "text": "Gia đình bạn làm bạn ngạc nhiên bằng cách tự quản lý hóa đơn của họ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -10,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Thói quen cũ trở lại",
+       "text": "Gia đình bạn lại rơi vào thói quen cũ, và bạn cảm thấy buộc phải can thiệp.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 10,
+        "guilt_load": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Tìm tư vấn để giải quyết tổn thất cảm xúc và đặt ra con đường mới.",
+     "tradeoff": "Bạn đầu tư vào việc hàn gắn nhưng đối mặt với những sự thật khó chịu.",
+     "deltas": {
+      "emergency_buffer": -10,
+      "partner_trust": 12,
+      "family_pressure": 0,
+      "boundary_clarity": 10,
+      "guilt_load": -12
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Đột phá",
+       "text": "Trị liệu giúp cả hai hiểu nhu cầu của nhau.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": 10,
+        "guilt_load": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Kháng cự",
+       "text": "Người bạn đời từ chối đi, và bạn đi một mình.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -5,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Bước ngoặt khó tránh"
-   }
-  },
-  "b5": {
-   "id": "b5",
-   "chapter": "Tháng 12 · Tổng kết năm đầu tiên",
-   "title": "Điểm chốt sau một năm",
-   "narrative": "Mười hai tháng trôi qua, mọi đánh đổi trước đó đã tạo thành kết quả cụ thể. Bạn chọn cách khép lại chặng đường này ra sao?",
-   "prompt": "Bạn chốt lại giai đoạn này theo cách nào?",
-   "zone": "horizon_overlook",
-   "action": "talk_table",
-   "mood": "dawn",
-   "actorMode": "duo_tension",
-   "prop": "coin_stack",
    "anim": [
     "ledger",
     {
@@ -1700,497 +2452,225 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
-    "evidence": [
-     "e1"
-    ]
-   },
    "tags": [
     "money",
     "family_support"
-   ],
-   "scene": {
-    "caption": "Điểm chốt sau một năm"
-   }
+   ]
   },
   "c1": {
    "id": "c1",
-   "chapter": "Tháng 1 · Bước khởi đầu",
-   "title": "Khởi đầu: Thẳng thắn chia sẻ khó khăn và tạm dừng chu cấp",
-   "narrative": "Bạn chính thức bước vào hướng \"Thẳng thắn chia sẻ khó khăn và tạm dừng chu cấp\". Sự hào hứng ban đầu qua nhanh khi những ràng buộc thực tế và phản ứng từ người xung quanh hiện rõ.",
-   "prompt": "Bước đầu này bạn ưu tiên giữ điều gì?",
-   "zone": "transit_bridge",
-   "action": "talk_table",
-   "mood": "dawn",
-   "actorMode": "duo_split",
-   "prop": "heart_cracked",
-   "anim": [
-    "ledger",
-    {
-     "time": "dusk",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c2"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "money",
-    "family_support"
-   ],
+   "chapter": "Tháng 1",
+   "title": "Giao ước trên tờ lịch",
+   "narrative": "Bạn khoanh tròn ngày xem xét bằng bút đỏ và nói với người bạn đời: 'Sáu tháng, rồi chúng ta xem lại.' Họ gật đầu, nhưng những ngón tay gõ nhẹ lên bàn. Lần chuyển tiền đầu tiên bạn bỏ qua cảm giác như một sự phản bội nhỏ, và điện thoại của bạn im lặng suốt cả buổi tối.",
+   "prompt": "Bạn giữ khoảng dừng này như thế nào?",
    "scene": {
-    "caption": "Khởi đầu: Thẳng thắn chia sẻ khó khăn và tạm dừng chu cấp"
-   }
-  },
-  "c2": {
-   "id": "c2",
-   "chapter": "Tháng 3 · Va chạm thực tế đầu tiên",
-   "title": "Phản ứng thực tế ngoài dự tính",
-   "narrative": "Mọi thứ không diễn ra suôn sẻ như kế hoạch trên giấy. Một nút thắt quan trọng bất ngờ gặp lực cản khiến bạn phải đối mặt trực diện với giới hạn thực tế.",
-   "prompt": "Trước lực cản bất ngờ, bạn phản ứng ra sao?",
-   "zone": "transit_bridge",
-   "action": "talk_table",
-   "mood": "day",
+    "caption": "Bàn bếp, hai chiếc cốc, một tờ lịch với một ngày được khoanh đậm đến mức hằn giấy."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dusk",
    "actorMode": "duo_tension",
-   "prop": "coin_stack",
-   "anim": [
-    "ledger",
-    {
-     "time": "dusk",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c3"
-      }
-     ]
-    }
-   ],
+   "prop": "contract",
    "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
+    "text": "Bạn cần một quy tắc chung, không phải một lời hứa riêng, nếu không khoảng dừng sẽ bị bào mòn dưới áp lực gia đình.",
     "evidence": [
+     "e1",
      "e2"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Viết khoảng dừng vào một tờ ghi chú chung và cùng đọc to.",
+     "tradeoff": "Bạn có được sự rõ ràng nhưng người bạn đời cảm thấy bị kiểm tra, và nghi thức này làm đau lòng.",
+     "deltas": {
+      "boundary_clarity": 12,
+      "partner_trust": 5,
+      "guilt_load": 4
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Ký tên và vững vàng",
+       "text": "Họ thêm một dòng bằng chính chữ viết của mình. Khoảng dừng trở thành của chúng ta, không phải của riêng bạn, và cảm giác tội lỗi dịu đi.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 10,
+        "partner_trust": 8,
+        "guilt_load": -6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Mực và băng giá",
+       "text": "Họ ký, rồi rời khỏi phòng. Tờ giấy nằm giữa hai người như một đồng xu lạnh, và bạn tự hỏi liệu quy tắc có thể làm tổn thương.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "boundary_clarity": 8,
+        "partner_trust": -7,
+        "guilt_load": 9
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "guilt_load": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Gọi cho mẹ và tự mình giải thích về khoảng dừng sáu tháng.",
+     "tradeoff": "Bạn làm chủ thông điệp nhưng sự im lặng của bà trên đầu dây sẽ theo bạn nhiều ngày.",
+     "deltas": {
+      "family_pressure": 10,
+      "boundary_clarity": 8,
+      "guilt_load": 12
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Bà nghe thấy ngày đó",
+       "text": "Bà nhắc lại ngày xem xét cho bạn nghe. Một điều gì đó trong giọng bà lắng xuống, và bạn thở được lần đầu tiên trong cả tuần.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -8,
+        "guilt_load": -10,
+        "boundary_clarity": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 50
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Đường dây im lặng",
+       "text": "Bà nói 'Mẹ hiểu' rồi cúp máy. Người bạn đời thấy bạn nhìn chằm chằm vào tường, và khoảng dừng giống như bức tường bạn tự xây một mình.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "guilt_load": 12,
+        "partner_trust": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Chưa nói gì và để lần bỏ chuyển tiền đầu tiên tự lên tiếng.",
+     "tradeoff": "Im lặng mua được bình yên lúc này nhưng nuôi dưỡng cảm giác tội lỗi bạn mang vào mỗi cuộc gọi gia đình.",
+     "deltas": {
+      "guilt_load": 8,
+      "family_pressure": 6,
+      "boundary_clarity": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Không ai để ý",
+       "text": "Tháng trôi qua mà không có cuộc gọi nào. Bạn gần như thư giãn, cho đến khi nhận ra im lặng không giống với thấu hiểu.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "guilt_load": 5,
+        "partner_trust": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "guilt_load": 50
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Cuộc gọi muộn",
+       "text": "Anh trai bạn gọi lúc nửa đêm, giọng căng thẳng: 'Có chuyện gì xảy ra à?' Bạn lắp bắp, và khoảng dừng trở thành một lời buộc tội.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "guilt_load": 10,
+        "boundary_clarity": -6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Phản ứng thực tế ngoài dự tính"
-   }
-  },
-  "c3": {
-   "id": "c3",
-   "chapter": "Tháng 6 · Cái giá ẩn lộ diện",
-   "title": "Áp lực ngầm bắt đầu lộ rõ",
-   "narrative": "Sau nửa năm, cái giá ẩn bắt đầu bào mòn sức bền và tài chính. Bạn cần quyết định nên đẩy mạnh hơn nữa hay điều chỉnh lại nhịp độ.",
-   "prompt": "Khi áp lực tăng lên, bạn điều chỉnh thế nào?",
-   "zone": "cafe_table",
-   "action": "talk_table",
-   "mood": "dusk",
-   "actorMode": "duo_tension",
-   "prop": "coin_stack",
    "anim": [
     "ledger",
     {
@@ -2198,165 +2678,226 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "night_apartment",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "night_apartment",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "night_apartment",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c4"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "Tháng 4",
+   "title": "Vùng đệm giữ vững",
+   "narrative": "Quỹ dự phòng tăng lên từng chút, nhỏ nhưng thật. Người bạn đời mang đồ ăn về và nói: 'Anh/em không biết mình đã nín thở.' Ngày xem xét còn hai tháng nữa, và bạn bắt đầu tin rằng khoảng dừng có thể giữ được.",
+   "prompt": "Bạn dùng khoảng không gian thở này như thế nào?",
+   "scene": {
+    "caption": "Bàn cà phê, máy tính mở biểu đồ tiết kiệm, hai chiếc nĩa tranh nhau miếng bánh cuối cùng."
+   },
+   "zone": "cafe_table",
+   "action": "work_laptop",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "coin_stack",
    "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
+    "text": "Đà tiến rất mong manh. Bạn cần khóa chặt thói quen trước khi ngày xem xét đến.",
     "evidence": [
+     "e2",
      "e3"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Tự động chuyển một khoản nhỏ vào quỹ tiết kiệm riêng vào cùng một ngày mỗi tháng.",
+     "tradeoff": "Việc tự động này vô hình, nên người bạn đời có thể cảm thấy bị gạt ra ngoài vì một quyết định bạn tự làm.",
+     "deltas": {
+      "emergency_buffer": 12,
+      "partner_trust": -3,
+      "boundary_clarity": 6
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Tích lũy thầm lặng",
+       "text": "Số dư tăng lên không ồn ào. Người bạn đời nhìn thấy sao kê và mỉm cười, hơi ngạc nhiên vì bạn đã nghĩ đến điều đó.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emergency_buffer": 10,
+        "partner_trust": 5,
+        "boundary_clarity": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emergency_buffer": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Ánh mắt nghiêng",
+       "text": "Họ hỏi tại sao bạn không nhắc đến. Việc tự động vẫn chạy, nhưng sự im lặng xung quanh nó khiến bạn mất một chút tin tưởng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emergency_buffer": 8,
+        "partner_trust": -6,
+        "guilt_load": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Cùng ngồi xuống và lên kế hoạch cho ba tháng hóa đơn tới.",
+     "tradeoff": "Bạn đổi một buổi tối rảnh rỗi lấy một cuộc trò chuyện khó khăn, và những con số có thể không làm hài lòng ai.",
+     "deltas": {
+      "boundary_clarity": 10,
+      "partner_trust": 8,
+      "guilt_load": 4
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Sổ chung",
+       "text": "Bạn phát hiện hai gói đăng ký mà cả hai không dùng. Tiếng cười chung đáng giá hơn khoản tiết kiệm, và kế hoạch có vẻ vững chắc.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 8,
+        "partner_trust": 10,
+        "emergency_buffer": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 55
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Vết thương cũ, con số mới",
+       "text": "Cuộc trò chuyện trôi dạt vào một cuộc cãi vã cũ về tiền bạc. Bạn kết thúc với một kế hoạch nhưng để lại một vết xước dai dẳng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "boundary_clarity": 6,
+        "partner_trust": -5,
+        "guilt_load": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "guilt_load": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Gọi cho gia đình và đề nghị một khoản chuyển nhỏ hơn, có giới hạn, bắt đầu từ bây giờ.",
+     "tradeoff": "Bạn mở lại cánh cửa sớm, và mức giới hạn có thể giống như một trần nhà họ sẽ thử thách.",
+     "deltas": {
+      "family_pressure": 10,
+      "boundary_clarity": -4,
+      "guilt_load": -6
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Mức giới hạn giữ được",
+       "text": "Họ càu nhàu nhưng chấp nhận con số. Cảm giác tội lỗi của bạn dịu đi, và vùng đệm vẫn lớn lên, chậm nhưng đều.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -5,
+        "guilt_load": -8,
+        "emergency_buffer": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Một tấc được nhường",
+       "text": "Họ xin thêm một chút vào tháng sau. Bạn đồng ý trước khi kịp nghĩ, và khoảng dừng bắt đầu rò rỉ.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "boundary_clarity": -10,
+        "emergency_buffer": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Áp lực ngầm bắt đầu lộ rõ"
-   }
-  },
-  "c4": {
-   "id": "c4",
-   "chapter": "Tháng 9 · Bước ngoặt quyết định",
-   "title": "Bước ngoặt khó tránh",
-   "narrative": "Một ngã rẽ lớn xuất hiện: đi tiếp đòi hỏi cái giá cao hơn dự kiến, còn thay đổi chiến lược sẽ làm lệch mục tiêu ban đầu.",
-   "prompt": "Ở bước ngoặt này, bạn chọn hướng nào?",
-   "zone": "night_apartment",
-   "action": "talk_table",
-   "mood": "storm",
-   "actorMode": "duo_split",
-   "prop": "heart_cracked",
    "anim": [
     "ledger",
     {
@@ -2364,165 +2905,226 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c5"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "Tháng 4",
+   "title": "Vết nứt trong khoảng dừng",
+   "narrative": "Bố bạn để lại tin nhắn thoại: 'Tháng này nhà mình thiếu.' Người bạn đời nghe thấy và khoanh tay. Khoảng dừng bạn xây giờ thành một cái nêm giữa hai người, và cảm giác tội lỗi thật ồn ào.",
+   "prompt": "Bạn đáp lại áp lực này như thế nào?",
+   "scene": {
+    "caption": "Căn hộ ban đêm, điện thoại úp mặt trên quầy, một chiếc vali đang đóng dở ở hành lang."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "suitcase",
    "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
+    "text": "Khoảng dừng đang bị thử thách. Bạn cần quyết định nên uốn cong hay giữ vững, và ai đứng về phía bạn.",
     "evidence": [
+     "e1",
      "e4"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Giữ vững lập trường và nhắc họ về ngày xem xét.",
+     "tradeoff": "Bạn giữ được ranh giới nhưng người bạn đời nhìn bạn gánh cảm giác tội lỗi một mình.",
+     "deltas": {
+      "boundary_clarity": 10,
+      "family_pressure": 8,
+      "guilt_load": 10
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Ngày đó vẫn giữ",
+       "text": "Bạn lặp lại ngày xem xét như một câu thần chú. Họ thở dài và cúp máy. Người bạn đời siết tay bạn, và ranh giới vẫn đứng vững.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 8,
+        "partner_trust": 6,
+        "guilt_load": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 50
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Sự lạnh nhạt",
+       "text": "Người bạn đời nói: 'Anh/em quan tâm đến tờ lịch hơn cả bố mình.' Sự im lặng sau đó chính là bản án.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -12,
+        "guilt_load": 12,
+        "boundary_clarity": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Gửi một khoản chuyển một lần và nói rằng đây là lần cuối cho đến ngày xem xét.",
+     "tradeoff": "Bạn làm dịu cảm giác tội lỗi trước mắt nhưng dạy họ rằng áp lực có tác dụng.",
+     "deltas": {
+      "emergency_buffer": -10,
+      "guilt_load": -8,
+      "boundary_clarity": -6
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Một cây cầu, không phải cánh cửa",
+       "text": "Họ cảm ơn bạn. Người bạn đời im lặng nhưng không bỏ đi. Vùng đệm bị tổn thất, nhưng khoảng dừng vẫn sống sót, chỉ là bị thương.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "guilt_load": -6,
+        "partner_trust": -4,
+        "emergency_buffer": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emergency_buffer": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Tiền lệ",
+       "text": "Họ gọi lại vào tuần sau. Người bạn đời nói: 'Anh/em đã bảo rồi mà,' và khoảng dừng giống như một câu chuyện bạn tự kể cho mình.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 10,
+        "partner_trust": -8,
+        "boundary_clarity": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 55
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Nhờ người bạn đời giúp bạn soạn một tin nhắn cứng rắn cùng nhau.",
+     "tradeoff": "Bạn mời họ vào phần khó khăn, nhưng lời lẽ của họ có thể gay gắt hơn của bạn.",
+     "deltas": {
+      "partner_trust": 8,
+      "boundary_clarity": 6,
+      "guilt_load": 6
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Hai chữ ký",
+       "text": "Tin nhắn cứng rắn và công bằng. Người bạn đời thêm một dòng về tình yêu, và bạn nhận ra mình không đơn độc trong chuyện này.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": 10,
+        "boundary_clarity": 8,
+        "guilt_load": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Bản nháp gay gắt hơn",
+       "text": "Bản của họ quá sắc. Bạn làm dịu nó, và họ cảm thấy bị gạt. Tin nhắn được gửi đi, nhưng tinh thần đồng đội bị tổn thương.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "boundary_clarity": 4,
+        "partner_trust": -6,
+        "guilt_load": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Bước ngoặt khó tránh"
-   }
-  },
-  "c5": {
-   "id": "c5",
-   "chapter": "Tháng 12 · Tổng kết năm đầu tiên",
-   "title": "Điểm chốt sau một năm",
-   "narrative": "Mười hai tháng trôi qua, mọi đánh đổi trước đó đã tạo thành kết quả cụ thể. Bạn chọn cách khép lại chặng đường này ra sao?",
-   "prompt": "Bạn chốt lại giai đoạn này theo cách nào?",
-   "zone": "horizon_overlook",
-   "action": "talk_table",
-   "mood": "dawn",
-   "actorMode": "duo_split",
-   "prop": "heart_cracked",
    "anim": [
     "ledger",
     {
@@ -2530,249 +3132,630 @@
      "obj": "runway_ledger"
     }
    ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "Tháng 8",
+   "title": "Ngày xem xét đến gần",
+   "narrative": "Hai tháng trước ngày xem xét, vùng đệm của bạn khỏe hơn nhưng chưa trọn vẹn. Người bạn đời hỏi: 'Sau đó thì sao?' Bạn nhận ra khoảng dừng thật dễ so với quyết định phía trước.",
+   "prompt": "Bạn chuẩn bị cho ngày xem xét như thế nào?",
+   "scene": {
+    "caption": "Điểm ngắm hoàng hôn, đèn thành phố bắt đầu lấp lánh, một cuốn sổ chung mở trang có tiêu đề 'Sau đó'."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "Khoảng dừng phải trở thành kế hoạch. Bạn cần quyết định cuộc sống bình thường mới trông như thế nào.",
+    "evidence": [
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
+     "label": "Đề xuất một mức giới hạn hàng tháng cố định gắn với mức vùng đệm của bạn.",
+     "tradeoff": "Một quy tắc cố định có thể giống như án chung thân với gia đình bạn, và với cả người bạn đời.",
      "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
+      "boundary_clarity": 12,
+      "family_pressure": 8,
+      "partner_trust": 4
      },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
+     "zone": "office_tower",
+     "action": "read_contract",
      "mood": "day",
      "actorMode": "duo_tension",
-     "prop": "heart_whole",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Quy tắc mới",
+       "text": "Người bạn đời giúp bạn đặt con số. Nó giống một hàng rào có cổng hơn là một bức tường.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 10,
+        "partner_trust": 8,
+        "guilt_load": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Gia đình phản đối",
+       "text": "Mẹ bạn gọi đó là 'lời nhắc hàng tháng về khoảng cách của con.' Quy tắc vẫn giữ, nhưng cảm giác tội lỗi là một chiếc áo khoác nặng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "guilt_load": 10,
+        "boundary_clarity": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Đề nghị giúp tái cơ cấu hóa đơn của họ một lần, như một cây cầu đến độc lập.",
+     "tradeoff": "Bạn dành thời gian và sức lực cho tài chính của họ, và họ có thể phản đối việc bị kiểm tra.",
+     "deltas": {
+      "family_pressure": 6,
+      "guilt_load": -6,
+      "boundary_clarity": 4
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Cây cầu được xây",
+       "text": "Bạn tìm ra hai hóa đơn lãng phí và cùng hủy chúng. Họ cảm thấy được thấu hiểu, không bị mắng, và áp lực dịu đi.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -8,
+        "guilt_load": -10,
+        "boundary_clarity": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 55
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Lời khuyên không được yêu cầu",
+       "text": "Họ nghe thành 'bạn kém quản lý tiền' và đóng lòng. Cây cầu sụp trước khi bạn đóng xong tấm ván đầu tiên.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 10,
+        "guilt_load": 8,
+        "boundary_clarity": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Gia hạn khoảng dừng thêm ba tháng để hoàn thành vùng đệm.",
+     "tradeoff": "Bạn trì hoãn cuộc trò chuyện khó khăn, nhưng sự kiên nhẫn của người bạn đời mỏng dần.",
+     "deltas": {
+      "emergency_buffer": 10,
+      "partner_trust": -6,
+      "guilt_load": 8
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Thêm một chút thời gian",
+       "text": "Người bạn đời đồng ý, miễn cưỡng. Vùng đệm lớn lên, nhưng câu hỏi ngầm về việc khi nào chuyện này kết thúc cũng lớn theo.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emergency_buffer": 8,
+        "partner_trust": -4,
+        "guilt_load": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emergency_buffer": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Điểm vỡ",
+       "text": "Họ nói: 'Anh/em cứ dời cột gôn mãi.' Việc gia hạn được chấp thuận, nhưng niềm tin thì không.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -12,
+        "guilt_load": 10,
+        "boundary_clarity": -6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "dusk",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "Tháng 12: Ngày phán xét",
+   "title": "Ngày phán xét",
+   "narrative": "Ngày xem xét đã đến. Vùng đệm của bạn mạnh hơn, nhưng gia đình mong một câu trả lời. Người bạn đời ngồi bên cạnh, và bạn có thể cảm thấy sức nặng của khoảng dừng trong phòng.",
+   "prompt": "Bạn quyết định điều gì?",
+   "scene": {
+    "caption": "Bàn làm việc ở nhà lúc bình minh, hai tách cà phê, tờ lịch mở đúng ngày hôm nay, khoanh đỏ."
+   },
+   "zone": "home_desk",
+   "action": "talk_table",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "Khoảng dừng phải kết thúc bằng một quyết định rõ ràng. Bạn cần chọn đâu là bình thường mới.",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Tiếp tục chuyển tiền ở mức có giới hạn, bền vững.",
+     "tradeoff": "Bạn mở lại dòng chảy, nhưng với một giới hạn mà họ có thể vẫn cảm thấy như bị từ chối.",
+     "deltas": {
+      "boundary_clarity": 10,
+      "family_pressure": 6,
+      "guilt_load": -8
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "Một sự cân bằng mới",
+       "text": "Bạn cùng nhau đặt con số và nói với gia đình. Nó không hoàn hảo, nhưng trung thực, và vùng đệm vẫn nguyên vẹn.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
+        "boundary_clarity": 8,
+        "partner_trust": 8,
+        "guilt_load": -10
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emergency_buffer": 50
+          }
+         },
+         "add": 15
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "Cái gật đầu miễn cưỡng",
+       "text": "Họ chấp nhận mức giới hạn nhưng gọi đó là 'bố thí.' Việc chuyển tiền tiếp tục, nhưng sự ấm áp thì không.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "family_pressure": 10,
+        "guilt_load": 6,
+        "partner_trust": -4
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
+     "label": "Giữ khoảng dừng vĩnh viễn và tập trung vào khả năng tự chủ tài chính của bạn.",
+     "tradeoff": "Bạn bảo vệ tương lai của mình nhưng có thể mất đi sự gần gũi từng có.",
      "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
+      "emergency_buffer": 12,
+      "family_pressure": 12,
+      "guilt_load": 10
      },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "Ranh giới cứng rắn",
+       "text": "Bạn nói với họ khoảng dừng là vĩnh viễn. Sự im lặng kéo dài, nhưng người bạn đời đứng về phía bạn, và vùng đệm an toàn.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
+        "emergency_buffer": 10,
+        "boundary_clarity": 8,
+        "partner_trust": 6
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 55
+          }
+         },
+         "add": 12
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "Cái giá của im lặng",
+       "text": "Họ ngừng gọi. Vùng đệm lớn lên, nhưng cảm giác tội lỗi là hòn đá bạn mang một mình, và người bạn đời cũng cảm thấy khoảng cách.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "family_pressure": 12,
+        "guilt_load": 12,
+        "partner_trust": -8
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "guilt_load": 60
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
+     "label": "Giao quyết định cho người bạn đời và chấp nhận bất cứ điều gì họ chọn.",
+     "tradeoff": "Bạn tránh được sự đổ lỗi nhưng có thể oán giận kết quả, và họ có thể oán giận gánh nặng.",
      "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
+      "partner_trust": -6,
+      "boundary_clarity": -8,
+      "guilt_load": 8
      },
-     "zone": "horizon_overlook",
+     "zone": "cafe_table",
      "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
      "prop": "heart_cracked",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "Họ chọn mức giới hạn",
+       "text": "Người bạn đời đặt ra con số và truyền đạt nó. Bạn cảm thấy nhẹ nhõm, nhưng cũng như mắc nợ họ một điều gì đó không tên.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
+        "boundary_clarity": 4,
+        "partner_trust": 4,
+        "guilt_load": -4
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "Sự oán giận",
+       "text": "Họ chọn giữ khoảng dừng. Bạn gật đầu, nhưng một điều gì đó trong bạn cứng lại, và sự im lặng giữa hai người mọc răng.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "partner_trust": -10,
+        "guilt_load": 10,
+        "boundary_clarity": -6
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 45
+          }
+         },
+         "add": 12
+        }
+       ],
        "next": "@end"
       }
      ]
     }
    ],
-   "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
-    "evidence": [
-     "e1"
-    ]
-   },
+   "anim": [
+    "ledger",
+    {
+     "time": "dusk",
+     "obj": "runway_ledger"
+    }
+   ],
    "tags": [
     "money",
     "family_support"
-   ],
-   "scene": {
-    "caption": "Điểm chốt sau một năm"
-   }
+   ]
   }
  },
  "endings": [
   {
-   "id": "strong",
-   "title": "Vững vàng bứt phá với ranh giới rõ ràng",
-   "summary": "Bạn giữ được nền tảng cốt lõi qua những va chạm thực tế và giành lại quyền chủ động dài hạn.",
-   "uncertain": [
-    "Đừng chủ quan trước những vết nứt nhỏ về cảm xúc hoặc sự mệt mỏi tích tụ."
-   ],
+   "id": "the_signed_cap",
+   "title": "Mức trần đã ký",
+   "summary": "Giới hạn bằng văn bản được giữ vững. Việc chuyển tiền trở nên dự đoán được, quỹ khẩn cấp hồi phục, và người bạn đời không còn phải chuẩn bị tinh thần cho những bất ngờ.",
    "if": {
     "min": {
-     "trust": 58
+     "boundary_clarity": 70,
+     "partner_trust": 65
     }
+   },
+   "uncertain": [
+    "Liệu một cuộc khủng hoảng thực sự có thử thách điều khoản khẩn cấp không",
+    "Anh chị em phản ứng thế nào khi mức trần trở thành chuẩn mực mới"
+   ],
+   "conclusion": {
+    "headline": "Một con số ai cũng biết tốt hơn một con số ai cũng đoán.",
+    "fitWhen": "Gia đình bạn phản ứng với sự nhất quán và người bạn đời tham gia vào quyết định.",
+    "watchOut": "Đừng lặng lẽ nâng mức trần để tránh một cuộc gọi khó chịu.",
+    "takeaways": [
+     "Viết mức trần và các trường hợp khẩn cấp trên một trang mà cả hai người bạn đời giữ.",
+     "Thông báo con số một lần, rồi để sự lặp lại làm việc.",
+     "Xem xét lại mức trần mỗi sáu tháng dựa trên thu nhập thực tế của bạn."
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "Vững vàng bứt phá với ranh giới rõ ràng: Bạn giữ được nền tảng cốt lõi qua những va chạm thực tế và giành lại quyền chủ động dài hạn.",
-    "fitWhen": "Hướng đi này thực sự khả thi khi bạn duy trì kỷ luật tài chính và sự minh bạch như vừa rồi.",
-    "watchOut": "Đừng chủ quan trước những vết nứt nhỏ về cảm xúc hoặc sự mệt mỏi tích tụ.",
-    "takeaways": [
-     "Dành hai tuần kiểm chứng giả định rủi ro nhất bằng dữ liệu hoặc trải nghiệm thật.",
-     "Ngồi lại trao đổi thẳng thắn với người liên quan về giới hạn tiền bạc và thời gian.",
-     "Đặt mốc ngày cụ thể để đánh giá lại bằng chứng thực tế trước khi bước tiếp."
-    ]
-   }
+   ]
   },
   {
-   "id": "strain",
-   "title": "Có tiến triển nhưng sức bền đã báo động",
-   "summary": "Bạn đạt được kết quả trước mắt, nhưng áp lực kéo dài đang bào mòn tinh thần và sự gắn kết.",
+   "id": "bills_not_cash",
+   "title": "Hóa đơn, không phải tiền mặt",
+   "summary": "Thanh toán trực tiếp cho công ty bảo hiểm và dịch vụ tiện ích làm giảm tổng chi ra và bịt lỗ hổng, dù một số thành viên gia đình phật ý vì bị giám sát.",
+   "if": {
+    "min": {
+     "emergency_buffer": 60,
+     "boundary_clarity": 55
+    }
+   },
    "uncertain": [
-    "Rủi ro lớn nhất nằm ở việc đánh đổi sức khỏe và sự bình yên lấy tốc độ ngắn hạn."
+    "Liệu họ có duy trì hợp đồng bảo hiểm khi bạn ngừng thanh toán không",
+    "Bạn có được tiếng nói bao nhiêu trong chi tiêu hàng ngày của họ"
    ],
+   "conclusion": {
+    "headline": "Hỗ trợ bằng hiện vật vẫn là hỗ trợ, và thường vững chắc hơn.",
+    "fitWhen": "Hóa đơn của gia đình hỗn loạn và tiền mặt biến mất không dấu vết.",
+    "watchOut": "Thanh toán hóa đơn có thể trượt sang việc điều hành toàn bộ gia đình họ.",
+    "takeaways": [
+     "Liệt kê mọi hóa đơn định kỳ và hủy những cái không dùng trước.",
+     "Thanh toán trực tiếp cho công ty bảo hiểm và tiện ích, không qua trung gian.",
+     "Đặt ngày hàng năm để trao lại việc quản lý hóa đơn."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "the_six_month_gap",
+   "title": "Khoảng trống sáu tháng",
+   "summary": "Việc tạm dừng xây dựng lại quỹ đệm của bạn, nhưng sự im lặng biến thành khoảng cách và ngày xem xét đến với những giọng nói lạnh nhạt hơn.",
    "if": {
     "max": {
-     "wellbeing": 44
+     "family_pressure": 45,
+     "guilt_load": 40
     }
+   },
+   "uncertain": [
+    "Liệu mối quan hệ có hồi phục sau khi tạm dừng kết thúc không",
+    "Điều gì xảy ra nếu gia đình gặp khủng hoảng thực sự giữa lúc tạm dừng"
+   ],
+   "conclusion": {
+    "headline": "Khả năng chi trả trước, nhưng sự im lặng cũng có giá.",
+    "fitWhen": "Tài chính của bạn đang bên bờ vực và gia đình có khoản đệm khác.",
+    "watchOut": "Tạm dừng mà không có ngày xem xét giống như bỏ rơi.",
+    "takeaways": [
+     "Nêu rõ ngày chính xác việc tạm dừng kết thúc và ghi thành văn bản.",
+     "Gọi điện hàng tháng ngay cả khi không có tiền chuyển.",
+     "Giữ một đường dây khẩn cấp nhỏ cho những khủng hoảng thực sự."
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "Có tiến triển nhưng sức bền đã báo động: Bạn đạt được kết quả trước mắt, nhưng áp lực kéo dài đang bào mòn tinh thần và sự gắn kết.",
-    "fitWhen": "Mục tiêu là đúng nhưng tốc độ hiện tại khó duy trì lâu dài nếu không giảm tải.",
-    "watchOut": "Rủi ro lớn nhất nằm ở việc đánh đổi sức khỏe và sự bình yên lấy tốc độ ngắn hạn.",
-    "takeaways": [
-     "Dành hai tuần kiểm chứng giả định rủi ro nhất bằng dữ liệu hoặc trải nghiệm thật.",
-     "Ngồi lại trao đổi thẳng thắn với người liên quan về giới hạn tiền bạc và thời gian.",
-     "Đặt mốc ngày cụ thể để đánh giá lại bằng chứng thực tế trước khi bước tiếp."
-    ]
-   }
+   ]
   },
   {
-   "id": "balanced",
-   "title": "Tỉnh táo nhìn rõ đánh đổi, vẫn còn quyền chọn",
-   "summary": "Lượt mô phỏng không tô hồng kết quả, nhưng giúp bạn nhìn thấu điều kiện thật trước khi cam kết.",
+   "id": "two_households_one_wallet",
+   "title": "Hai gia đình, một ví",
+   "summary": "Mức trần tồn tại trên giấy, nhưng mỗi ngoại lệ lại mở nó ra. Người bạn đời bắt đầu theo dõi các khoản chuyển tiền và niềm tin mỏng dần.",
+   "if": {
+    "max": {
+     "partner_trust": 40,
+     "boundary_clarity": 45
+    }
+   },
    "uncertain": [
-    "Hãy đặc biệt cảnh giác với những kỳ vọng ngầm chưa từng nói thẳng với nhau."
+    "Liệu điều khoản khẩn cấp tiếp theo là thật hay chỉ là thói quen",
+    "Người bạn đời chịu đựng sự trôi dạt này bao lâu"
    ],
-   "if": {},
+   "conclusion": {
+    "headline": "Một quy tắc với ngoại lệ hàng ngày không phải là quy tắc.",
+    "fitWhen": "Áp lực gia đình cao và bạn tránh xung đột bằng cách gửi thêm.",
+    "watchOut": "Mỗi ngoại lệ im lặng dạy mọi người rằng mức trần có thể thương lượng.",
+    "takeaways": [
+     "Ghi lại mọi khoản chuyển tiền ở một nơi chung mà người bạn đời có thể thấy.",
+     "Yêu cầu biên lai hoặc giấy tờ cho bất kỳ ngoại lệ khẩn cấp nào.",
+     "Đồng ý rằng mọi thay đổi mức trần cần cả hai người bạn đời có mặt."
+    ]
+   },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
+   ]
+  },
+  {
+   "id": "the_open_ledger",
+   "title": "Sổ cái mở",
+   "summary": "Dù bạn chọn con đường nào, việc chuyển tiền giờ tuân theo một quy tắc bằng văn bản, quỹ đệm của bạn đang hồi phục, và gia đình biết họ đang ở đâu.",
+   "if": {},
+   "uncertain": [
+    "Liệu cú sốc thu nhập tiếp theo có buộc phải đàm phán lại không",
+    "Anh chị em sẽ chia sẻ gánh nặng thế nào khi bố mẹ già đi"
    ],
    "conclusion": {
-    "headline": "Tỉnh táo nhìn rõ đánh đổi, vẫn còn quyền chọn: Lượt mô phỏng không tô hồng kết quả, nhưng giúp bạn nhìn thấu điều kiện thật trước khi cam kết.",
-    "fitWhen": "Hướng đi này phù hợp nhất khi bạn kiểm chứng xong quỹ dự phòng và sự đồng thuận của người liên quan.",
-    "watchOut": "Hãy đặc biệt cảnh giác với những kỳ vọng ngầm chưa từng nói thẳng với nhau.",
+    "headline": "Ranh giới không làm tình yêu ít đi, chúng là thứ giữ cho tình yêu có thể chi trả được.",
+    "fitWhen": "Bạn có thể nói thành tiếng con số, các ngoại lệ và ngày xem xét.",
+    "watchOut": "Một quy tắc bạn không bao giờ xem lại sẽ lặng lẽ không còn phù hợp với cuộc sống của bạn.",
     "takeaways": [
-     "Dành hai tuần kiểm chứng giả định rủi ro nhất bằng dữ liệu hoặc trải nghiệm thật.",
-     "Ngồi lại trao đổi thẳng thắn với người liên quan về giới hạn tiền bạc và thời gian.",
-     "Đặt mốc ngày cụ thể để đánh giá lại bằng chứng thực tế trước khi bước tiếp."
+     "Giữ một trang liệt kê mức trần, các trường hợp khẩn cấp và ngày xem xét.",
+     "Đưa anh chị em vào cuộc trò chuyện để gánh nặng được chia sẻ.",
+     "Bảo vệ quỹ khẩn cấp của riêng bạn trước khi bất kỳ khoản chuyển tiền nào rời đi."
     ]
-   }
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
   }
  ],
  "evidence": [
   {
    "id": "e1",
    "provenance": "zhihu_official_api",
-   "insight_type": "experience",
-   "claim": "Zhihu account: 这种“捆绑式孝顺”正在兴起,儿女苦不堪言,老人却认为理所当然",
-   "detail": "Zhihu account: 这种“捆绑式孝顺”正在兴起,儿女苦不堪言,老人却认为理所当然 (Người chia sẻ trải nghiệm thực tế trên Zhihu. Trải nghiệm cá nhân trên Zhihu, cần đối chiếu với bối cảnh của bạn.)",
-   "context": "Người chia sẻ trải nghiệm thực tế trên Zhihu",
-   "limitations": "Trải nghiệm cá nhân trên Zhihu, cần đối chiếu với bối cảnh của bạn.",
+   "insight_type": "risk",
+   "claim": "Lòng hiếu thảo gói gọn khiến nhu cầu của bố mẹ lặng lẽ tiêu hao tiền bạc và bình yên của đôi vợ chồng trẻ.",
+   "detail": "Bài viết mô tả một xu hướng ngày càng tăng khi con cái trưởng thành chuyển tiền và gánh vác nghĩa vụ gia đình dưới danh nghĩa hiếu thảo, trong khi bố mẹ coi đó là lẽ tự nhiên. Tác giả lập luận rằng không có ranh giới giữa hai gia đình, oán giận tích tụ trong hôn nhân và những khoản chuyển tiền nhỏ trở thành xung đột lặp đi lặp lại làm xói mòn niềm tin và sự ổn định.",
+   "context": "Hôn nhân và áp lực tiền bạc từ gia đình nhà chồng/vợ",
+   "limitations": "Tập trung vào các cặp vợ chồng, ít nói về người độc thân.",
    "source_title": "这种“捆绑式孝顺”正在兴起,儿女苦不堪言,老人却认为理所当然",
    "excerpt": "导言 有人说，结婚从来不是两个人的事，而是两个家庭的结合。 这句话有一定道理，但很多夫妻在婚后才慢慢发现：如果两个家庭之间没有边界，再深的感情也可能被一点点消耗掉。 现实生活中，有一种现象越来越常见——明明打着“孝顺父母”“帮扶家人”的名义，却让自己的小家庭承担了本不该承担的责任。时间久了，夫妻之间的矛盾越来越多，甚至影响婚姻稳定。 这种现象，有个名字叫“捆绑式孝顺”。 01 一次转账，引发的家庭",
    "source_url": "https://zhuanlan.zhihu.com/p/2048323750224049174",
@@ -2785,11 +3768,11 @@
   {
    "id": "e2",
    "provenance": "zhihu_official_api",
-   "insight_type": "risk",
-   "claim": "Zhihu account: 《小巷人家》中同样资助弟妹,为什么林武峰得到了感恩,而庄超英得到的却是怨恨?",
-   "detail": "Zhihu account: 《小巷人家》中同样资助弟妹,为什么林武峰得到了感恩,而庄超英得到的却是怨恨? (Người chia sẻ trải nghiệm thực tế trên Zhihu. Trải nghiệm cá nhân trên Zhihu, cần đối chiếu với bối cảnh của bạn.)",
-   "context": "Người chia sẻ trải nghiệm thực tế trên Zhihu",
-   "limitations": "Trải nghiệm cá nhân trên Zhihu, cần đối chiếu với bối cảnh của bạn.",
+   "insight_type": "contradiction",
+   "claim": "Hai người con trai trưởng cho đi như nhau, nhưng chỉ một người đặt ra ranh giới và nhận được lòng biết ơn thay vì oán giận.",
+   "detail": "Bài viết so sánh hai người con trai trưởng trong một bộ phim truyền hình, cả hai đều dành hàng thập kỷ hỗ trợ bố mẹ và anh chị em. Một người được kính trọng và kết thúc với gia đình yên ấm; người kia bị đổ lỗi và xa cách. Tác giả nói sự khác biệt không phải ở nỗ lực mà ở ranh giới: giới hạn rõ ràng và cùng nhau ra quyết định biến việc cho đi thành thứ người khác trân trọng.",
+   "context": "Nghiên cứu tình huống phim truyền hình về hỗ trợ anh chị em",
+   "limitations": "Ví dụ hư cấu, không phải dữ liệu đo lường.",
    "source_title": "《小巷人家》中同样资助弟妹,为什么林武峰得到了感恩,而庄超英得到的却是怨恨?",
    "excerpt": "在《小巷人家》中，林武峰与庄超英是高度相似的人生模板：两人都是家中长子，从小背负长兄责任，成年后数十年如一日补贴原生家庭、帮扶弟弟妹妹，倾尽所有托举原生家庭的兄弟姐妹。可最终结局天差地别：林武峰被弟妹敬重、家人感念，小家和睦、晚年安稳；庄超英耗尽半生付出，换来的却是父母的苛责、弟妹的怨怼，落得里外不是人、亏欠妻儿的结局。 两份同等厚重的付出，为何结出截然不同的果实？从来不是命运不公，而是边界感的有",
    "source_url": "https://www.zhihu.com/question/4249702421/answer/2047739391079085663",
@@ -2802,11 +3785,11 @@
   {
    "id": "e3",
    "provenance": "zhihu_official_api",
-   "insight_type": "contradiction",
-   "claim": "Zhihu account: 一边想逃离,一边满是愧疚:我们该如何与原生家庭和解?",
-   "detail": "Zhihu account: 一边想逃离,一边满是愧疚:我们该如何与原生家庭和解? (Người chia sẻ trải nghiệm thực tế trên Zhihu. Trải nghiệm cá nhân trên Zhihu, cần đối chiếu với bối cảnh của bạn.)",
-   "context": "Người chia sẻ trải nghiệm thực tế trên Zhihu",
-   "limitations": "Trải nghiệm cá nhân trên Zhihu, cần đối chiếu với bối cảnh của bạn.",
+   "insight_type": "experience",
+   "claim": "Người trẻ muốn xa rời áp lực gia đình nhưng lại cảm thấy tội lỗi ngay khi bước lên chuyến tàu về nhà.",
+   "detail": "Bài viết mở đầu tại một ga tàu ngày lễ, nơi những người trẻ vừa cãi nhau với bố mẹ về công việc và hôn nhân. Bước đi mang lại cả nhẹ nhõm lẫn tội lỗi cùng lúc. Tác giả hỏi làm sao hòa giải với gia đình gốc mà không từ bỏ lựa chọn của chính mình, và gợi ý tách tình yêu khỏi sự vâng lời như bước đầu tiên.",
+   "context": "Trở về ngày lễ và xung đột gia đình",
+   "limitations": "Ghi chép cảm xúc, ít bước đi cụ thể.",
    "source_title": "一边想逃离,一边满是愧疚:我们该如何与原生家庭和解?",
    "excerpt": "春节假期结束的高铁站，很多年轻人都经历过这样的瞬间： 前一晚还在饭桌上和父母吵得面红耳赤，他们逼你辞掉大城市不稳定的工作回老家考公，催你赶紧找个人结婚别再挑拣，指责你“翅膀硬了、不听劝了”；你忍不住反驳，说他们不懂你的追求，不懂你想要的人生。 可转身进站的时候，看着站台上父母花白的头发，手里硬塞给你的、装满土特产的行李箱，想起他们一辈子省吃俭用供你读书，想起那句翻来覆去的“我们都是为了你好”，刚才",
    "source_url": "https://zhuanlan.zhihu.com/p/2023777614762968785",
@@ -2820,10 +3803,10 @@
    "id": "e4",
    "provenance": "zhihu_official_api",
    "insight_type": "challenge",
-   "claim": "Zhihu account: 婚后小家庭与原生家庭需要有一定边界感么?",
-   "detail": "Zhihu account: 婚后小家庭与原生家庭需要有一定边界感么? (Người chia sẻ trải nghiệm thực tế trên Zhihu. Trải nghiệm cá nhân trên Zhihu, cần đối chiếu với bối cảnh của bạn.)",
-   "context": "Người chia sẻ trải nghiệm thực tế trên Zhihu",
-   "limitations": "Trải nghiệm cá nhân trên Zhihu, cần đối chiếu với bối cảnh của bạn.",
+   "claim": "Ranh giới thực sự giữa các gia đình không phải tần suất liên lạc mà là ai đưa ra quyết định cuối cùng.",
+   "detail": "Bài viết lập luận rằng ranh giới với bố mẹ là về quyền quyết định, không phải khoảng cách. Một đôi vợ chồng trẻ phải là một đơn vị tự quyết định công việc của mình. Tiền là phép thử cụ thể nhất: khi bố mẹ tài trợ tiền đặt cọc mua nhà, đôi vợ chồng nên nói rõ đó là quà tặng hay khoản vay và kèm điều kiện gì, vì tiền bạc không rõ ràng biến thành quyền lực không rõ ràng.",
+   "context": "Ranh giới sau hôn nhân và quyền quyết định",
+   "limitations": "Giả định cả hai người bạn đời đàm phán bình đẳng.",
    "source_title": "婚后小家庭与原生家庭需要有一定边界感么?",
    "excerpt": "婚后和原生家庭的界限，核心不是来往多少，是谁在最后拍板。同一件事，父母觉得是关心，你们觉得是插手，争的其实是决策权。 小家庭得是一个能自己决策的单元。界限不是把父母推远，是把\"哪些事由我们两个定\"划出来。这跟孝不孝顺无关。 钱最具体，也最容易破。首付谁出、写不写名字、父母补贴要不要听意见——接受资助时就把性质说清楚，是赠与还是借款、有没有附加条件。说不清的钱，最后都会变成话语权。反过来，小家庭也别",
    "source_url": "https://www.zhihu.com/question/398165515/answer/2109017732125550138",

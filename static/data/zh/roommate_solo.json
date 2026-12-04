@@ -1,0 +1,3720 @@
+{
+ "id": "roommate_solo",
+ "cat": "money",
+ "order": 21,
+ "category": "财务与安居",
+ "minutes": 6,
+ "version": "2.0",
+ "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
+ "duo": false,
+ "title": "安静的租金",
+ "question": "安静的租金",
+ "blurb": "室友的噪音正在毁掉你的睡眠，但内心的安宁是有代价的。三条出路，每条都藏着各自的隐性成本。",
+ "anim": [
+  "apartment",
+  {
+   "time": "day",
+   "obj": "keycard_lease"
+  }
+ ],
+ "queries": [
+  "合租省钱 还是 整租独居 幸福感 真实体验"
+ ],
+ "indicators": [
+  {
+   "id": "sleep_quality",
+   "icon": "heart",
+   "start": 50,
+   "label": "睡眠质量",
+   "hint": "每天早上你感觉休息得怎么样。"
+  },
+  {
+   "id": "monthly_cash_flow",
+   "icon": "wallet",
+   "start": 50,
+   "label": "每月现金流",
+   "hint": "付完房租和账单后剩下的钱。"
+  },
+  {
+   "id": "commute_time",
+   "icon": "clock",
+   "start": 50,
+   "label": "通勤时间",
+   "hint": "每天花在路上的分钟数。"
+  },
+  {
+   "id": "social_connection",
+   "icon": "users",
+   "start": 50,
+   "label": "社交连接",
+   "hint": "归属感和日常互动。"
+  },
+  {
+   "id": "housing_stability",
+   "icon": "door",
+   "start": 50,
+   "label": "住房稳定性",
+   "hint": "你的租约有多安全和可预期。"
+  }
+ ],
+ "profile": [
+  {
+   "id": "income_share",
+   "label": "你现在每月收入的多少用于房租？",
+   "type": "select",
+   "why": "这决定了你为了安静能多承担多少。",
+   "options": [
+    [
+     "low",
+     "低于30%"
+    ],
+    [
+     "mid",
+     "30%到45%"
+    ],
+    [
+     "high",
+     "超过45%"
+    ]
+   ]
+  },
+  {
+   "id": "noise_tolerance",
+   "label": "夜间噪音实际上有多困扰你？",
+   "type": "select",
+   "why": "这决定了独居对你有多大价值。",
+   "options": [
+    [
+     "low",
+     "我大多能睡着不受影响"
+    ],
+    [
+     "mid",
+     "有点烦但我能忍"
+    ],
+    [
+     "high",
+     "我会醒来然后睡不着"
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "A",
+   "title": "同街区独居单间",
+   "summary": "花将近两倍房租，在离现住处几分钟路程的地方租一个安静的单间。",
+   "prologue": "你去看隔两条街的一间28平米单间。墙壁厚实，街道安静，房东要首月加两个月押金。你现在的房租是2800，这间是5200。你站在空房间里，只听到远处一辆公交车的声音。",
+   "best": [
+    "第一周内睡眠就改善，通勤不变",
+    "完全掌控自己的空间和作息"
+   ],
+   "costs": [
+    "房租吃掉你税后收入的约55%",
+    "押金让你的应急基金少了一半"
+   ],
+   "assumptions": [
+    "你的工作在未来12个月稳定",
+    "你每月能削减至少1500的其他开支"
+   ],
+   "zone": "night_apartment",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "contract",
+   "start_event": "a1",
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "B",
+   "title": "远一点的可负担一居室",
+   "summary": "搬远40分钟，用3400租一整套一居室，用通勤换空间和安静。",
+   "prologue": "房源显示地铁线尽头附近有一间明亮的一居室。房租3400，含水电。问题是：你的门到门通勤从25分钟变成65分钟。你想象在拥挤的列车上多待一小时，然后又想象一扇能关上的卧室门。",
+   "best": [
+    "真正属于自己的卧室门，不和室友共用墙壁",
+    "房租接近你目前的预算"
+   ],
+   "costs": [
+    "每个工作日多约80分钟通勤",
+    "和市中心朋友的自发社交时间变少"
+   ],
+   "assumptions": [
+    "你的雇主保持标准办公时间",
+    "地铁在高峰时段保持可靠"
+   ],
+   "zone": "transit_bridge",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "suitcase",
+   "start_event": "b1",
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "C",
+   "title": "一位仔细筛选的安静室友",
+   "summary": "通过面试和试住夜找到一位志同道合的室友，合租一套两居室。",
+   "prologue": "你发了一则详细的广告：晚上10点后安静，不办派对，共享清洁日程。收到十二条回复。你安排喝咖啡见面，询问工作班次和睡眠习惯，并邀请最中意的人试住一个周末。房租分摊每人1900。",
+   "best": [
+    "房租降到低于你目前的份额，还多一个客厅",
+    "合得来的室友可能成为真正的朋友"
+   ],
+   "costs": [
+    "数周的面试和背景核实",
+    "风险是安静室友搬进来后变得不一样"
+   ],
+   "assumptions": [
+    "你可以在签约前彻底筛选候选人",
+    "租约允许增加或更换租客"
+   ],
+   "zone": "cafe_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "laptop",
+   "start_event": "c1",
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "start": {}
+  }
+ ],
+ "events": {
+  "a1": {
+   "id": "a1",
+   "chapter": "第1个月",
+   "title": "签下安静的租约",
+   "narrative": "你的笔悬在租约上方。房东跺着脚。你的银行应用显示要支出5200，只剩3100应付其他所有开销。安静是真的，但账目也是真的。",
+   "prompt": "你要签下这间安静工作室的租约吗？",
+   "scene": {
+    "caption": "空荡的工作室，午后的光线，地板上放着一份合同。"
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "押金和房租会让你手头紧张，但这份安静已经在安抚你的神经。",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "签下租约",
+     "tradeoff": "为了眼前的安宁承受经济压力。",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 12,
+      "housing_stability": 12
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "安静的夜晚，紧巴的钱包",
+       "text": "你几个月来第一次睡得那么沉。这份安静是你几乎负担不起的奢侈，但你的头脑清醒多了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 12,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "房东的掌控",
+       "text": "房东以“磨损”为由要求额外押金。你付了钱，但心里积起了怨气。安静如今被经济担忧笼罩。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 1000
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "协商押金",
+     "tradeoff": "冒着失去工作室的风险，换取更宽裕的经济缓冲。",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 10,
+      "housing_stability": 10
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "房东让步",
+       "text": "他嘟囔了几句，但接受了一个月押金。你搬进去时手头稍微宽裕了些，只是墙壁现在感觉更薄了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "交易告吹",
+       "text": "他拒绝了，把房子租给了别人。你又回到吵闹的室友身边，但钱包完好无损。找房还得继续。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -10,
+        "housing_stability": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "转身离开",
+     "tradeoff": "继续寻找更好的平衡。",
+     "deltas": {
+      "monthly_cash_flow": 0,
+      "sleep_quality": -5,
+      "housing_stability": -10
+     },
+     "zone": "home_desk",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "更好的选择出现",
+       "text": "一个朋友提到稍远一点有间安静的工作室，只要4200。你去看了，心里燃起希望。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "commute_time": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "commute_time": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "室友的噪音回来了",
+       "text": "你回到原来的住处。噪音感觉比以往更响，你的睡眠也受影响。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -12,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "第4个月",
+   "title": "安静的势头",
+   "narrative": "三个月过去了，你睡得沉，头脑也清醒。但你的银行余额徘徊在零附近，一位同事邀请你去一顿昂贵的晚餐。安静起了作用，但数字没有。",
+   "prompt": "你如何应对这个社交邀请？",
+   "scene": {
+    "caption": "夜晚的工作室，笔记本电脑开着预算表格，手机嗡嗡响着一条邀请短信。"
+   },
+   "zone": "night_apartment",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "你的睡眠改善了，但现金流 dangerously 低。社交联系正在溜走。",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "拒绝并做预算",
+     "tradeoff": "省钱但冒着孤立的风险。",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "social_connection": -10
+     },
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "经济喘息空间",
+       "text": "你跳过晚餐，在家做饭。钱包感谢你，但你感到一阵孤独。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "同事注意到了",
+       "text": "同事问你是不是在躲着他们。你解释了你的预算，他们提议下次免费一起玩。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -5,
+        "monthly_cash_flow": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "去但少花钱",
+     "tradeoff": "保持联系的同时限制开销。",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "social_connection": 10
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "平衡的夜晚",
+       "text": "你只点了一杯饮料，享受了交谈。离开时你感到与人相连，又没有破费。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 12,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "同辈压力",
+       "text": "朋友们催你一起分摊开胃菜和饮料。你妥协了，花得比计划多。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "social_connection": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "提议免费聚会",
+     "tradeoff": "不花钱地建立联系。",
+     "deltas": {
+      "monthly_cash_flow": 0,
+      "social_connection": 12
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "公园散步",
+       "text": "你邀请同事去公园散步。他们同意了，你们免费玩得很开心。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 12,
+        "monthly_cash_flow": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "他们拒绝了",
+       "text": "他们似乎不太热情，最后一刻取消了。你独自度过夜晚，感到有点被拒绝。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -5,
+        "monthly_cash_flow": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "第4个月",
+   "title": "摩擦与怀疑",
+   "narrative": "工作室很安静，但你的钱包在尖叫。你开始不吃饭，躲避朋友。房东发邮件说要涨租。你怀疑这份安静是否值得这些代价。",
+   "prompt": "你如何回应涨租？",
+   "scene": {
+    "caption": "工作室的桌子上堆满账单，笔记本电脑显示着房东的邮件。"
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "storm",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "经济压力在增加，安静不再像是一场胜利。",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "据理力争",
+     "tradeoff": "冒着被驱逐的风险争取经济缓解。",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "housing_stability": -12
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "房东退让",
+       "text": "你引用租约条款，房东取消了涨租。你感到一个小小的胜利。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "报复",
+       "text": "房东变得敌对，威胁要驱逐你。压力毁了你的睡眠。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -12,
+        "housing_stability": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "付钱并削减开支",
+     "tradeoff": "接受涨租，勒紧裤腰带。",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "节俭生活",
+       "text": "你取消订阅，在家做饭。虽然艰难，但你应付得来。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 800
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "债务悄悄累积",
+       "text": "你把涨的部分刷了信用卡。余额增长，焦虑让你夜不能寐。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "寻找新住处",
+     "tradeoff": "重新开始，希望找到更好的交易。",
+     "deltas": {
+      "housing_stability": -10,
+      "monthly_cash_flow": -12
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "找到更便宜的选择",
+       "text": "你看到一则广告，更远的地方有间工作室只要4000。通勤更长，但省下的钱是真的。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "commute_time": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "commute_time": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "没有更好的",
+       "text": "每个地方要么吵要么贵。你意识到自己原本过得不错，后悔没有留下。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": -12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "第8个月",
+   "title": "寻找平衡",
+   "narrative": "你已经在工作室安顿下来，经济压力稍微缓解。你学会了做饭，找到了免费的爱好，甚至在图书馆交了个朋友。但房租依然逼近。",
+   "prompt": "一个赚外快的机会出现了：自由职业工作，会侵占你安静的夜晚。",
+   "scene": {
+    "caption": "黄昏的工作室，笔记本电脑开着自由职业合同，房间宁静但你的心不安。"
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "你的睡眠和社交生活改善了，但现金流仍然紧张。这份工作可能有帮助。",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "接下这份工作",
+     "tradeoff": "更多钱但更少睡眠和安静时间。",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "sleep_quality": -10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "额外收入",
+       "text": "工作很累，但每月额外的800给了你喘息空间。你牺牲了一些睡眠。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o1_2",
+       "title": "精疲力竭",
+       "text": "你难以跟上，睡眠骤降。额外的钱不值得这份疲惫。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "sleep_quality": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "拒绝并专注于休息",
+     "tradeoff": "保护睡眠但经济依然紧张。",
+     "deltas": {
+      "monthly_cash_flow": 0,
+      "sleep_quality": 10
+     },
+     "zone": "night_apartment",
+     "action": "look_horizon",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "宁静的夜晚",
+       "text": "你享受安静的工作室，睡得沉。预算紧张，但你感觉健康。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 12,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 65
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "钱的烦恼",
+       "text": "没有额外收入，你躺着担心账单。安静帮不上忙。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -5,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 600
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "协商兼职",
+     "tradeoff": "平衡收入和休息。",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "sleep_quality": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "灵活的安排",
+       "text": "客户同意减少工时。你赚了外快，又没有失去太多睡眠。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "客户走了",
+       "text": "他们需要全职帮助，撤回了提议。你又回到了原点。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": 0,
+        "sleep_quality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 700
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "a4": {
+   "id": "a4",
+   "chapter": "第12个月",
+   "title": "一年的清算",
+   "narrative": "在安静的工作室住了一年。你的睡眠好了，但积蓄没了。续租合同放在桌上。你必须决定：留下、重新协商，还是离开。",
+   "prompt": "租约到期时你做什么？",
+   "scene": {
+    "caption": "黎明的工作室，桌上放着续租文件，阳光照进来。"
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "安静对你的睡眠有好处，但经济代价是真实的。你需要一个可持续的计划。",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "续租",
+     "tradeoff": "继续安静但经济消耗的生活。",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 10,
+      "housing_stability": 12
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "稳定而宁静",
+       "text": "你签了续租，为了内心的平静接受经济压力。安静是你的避难所。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 10,
+        "housing_stability": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "经济压力",
+       "text": "房租吃掉了你的积蓄。你躺着担心钱，安静感觉像个陷阱。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "协商降低租金",
+     "tradeoff": "冒着失去工作室的风险争取经济缓解。",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "housing_stability": -10
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "房东同意",
+       "text": "你据理力争，房东把租金降了300。你留下了，松了一口气。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "协商失败",
+       "text": "房东拒绝了。你必须决定留下还是离开，但不确定性让你压力很大。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": 0,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "搬走",
+     "tradeoff": "为了经济缓解放弃安静。",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "sleep_quality": -12,
+      "housing_stability": -12
+     },
+     "zone": "transit_bridge",
+     "action": "wait_luggage",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "新的开始",
+       "text": "你找到了更便宜的地方，但通勤更长。噪音回来了，但你的钱包轻松了些。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "commute_time": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 1000
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "后悔",
+       "text": "新地方又吵又远。你怀念安静的工作室，意识到自己曾把它当作理所当然。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -12,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "第1个月",
+   "title": "第一个清晨5:30的闹钟",
+   "narrative": "你签下了一居室的租约。第一天早上，闹钟在5:30响起。公寓里安静得让人舒心，但通勤的压力已经逼近。你抱着保温杯，拖着身子走向车站，心里琢磨着这份安静是否值得早起。",
+   "prompt": "你如何应对新的通勤？",
+   "scene": {
+    "caption": "你站在站台上，手里握着咖啡，列车缓缓进站。"
+   },
+   "zone": "transit_bridge",
+   "action": "wait_luggage",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "suitcase",
+   "why": {
+    "text": "睡眠与空间之间的取舍，从此刻开始。",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "拥抱早起：利用乘车时间读书",
+     "tradeoff": "睡眠少了，但个人时间多了",
+     "deltas": {
+      "sleep_quality": -5,
+      "commute_time": 5,
+      "social_connection": 2
+     },
+     "zone": "transit_bridge",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "diploma",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "新的习惯",
+       "text": "你一个月读完了两本书，心里莫名有成就感，尽管晚上9点眼皮就开始打架。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": -5,
+        "social_connection": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "疲惫占了上风",
+       "text": "你打了个盹，坐过了站，迟到又烦躁。安静的公寓仿佛成了遥远的奖赏。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -10,
+        "commute_time": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "在车上补觉，把睡眠补回来",
+     "tradeoff": "效率低了，但休息多了",
+     "deltas": {
+      "sleep_quality": 5,
+      "commute_time": 0,
+      "social_connection": -2
+     },
+     "zone": "transit_bridge",
+     "action": "wait_luggage",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "精力恢复",
+       "text": "你到公司时精神多了，虽然有一次坐过站，不得不折返。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "commute_time": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "内疚感袭来",
+       "text": "你觉得自己懒散又低效，老板也注意到你坐过站后的迟到。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": 0,
+        "commute_time": 10,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "买一副降噪耳机，为通勤投资",
+     "tradeoff": "花钱换回宁静",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 2,
+      "commute_time": 0
+     },
+     "zone": "transit_bridge",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "通勤中的庇护所",
+       "text": "耳机隔绝了嘈杂，你到站时心情更平静，只是钱包轻了些。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 300
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "买后后悔",
+       "text": "耳机确实不错，但你意识到那笔钱本可以留着应急。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 200
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "第4个月",
+   "title": "安静的节奏",
+   "narrative": "四个月过去，你已经适应了。早起成了习惯，安静的公寓是个避风港。睡眠改善了，你也开始邀请朋友来家里吃饭。但通勤每天仍然吃掉两个小时。",
+   "prompt": "你如何借势继续推进？",
+   "scene": {
+    "caption": "你在明亮安静的客厅里办了一场小型晚宴。"
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "coin_stack",
+   "why": {
+    "text": "安静正在带来回报，但通勤仍是一笔税。",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "争取每周两天远程办公",
+     "tradeoff": "通勤少了，但家里干扰多了",
+     "deltas": {
+      "commute_time": -12,
+      "social_connection": -5,
+      "monthly_cash_flow": 12
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "获得灵活安排",
+       "text": "老板同意试行。你省下了交通费，还能在家吃午饭，只是有点怀念办公室的闲聊。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "commute_time": -12,
+        "social_connection": -5,
+        "monthly_cash_flow": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "请求被拒",
+       "text": "老板坚持要到岗。通勤继续，你感到泄气。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "commute_time": 0,
+        "social_connection": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "加入本地社团，认识邻居",
+     "tradeoff": "要投入时间，但社区联系更强",
+     "deltas": {
+      "social_connection": 12,
+      "commute_time": 5,
+      "sleep_quality": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "diploma",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "新朋友",
+       "text": "你加入了一个周末徒步小组，感觉更有归属感，虽然牺牲了一些睡眠。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "小圈子让人失望",
+       "text": "这个小组排外，你觉得自己格格不入。你提前离开，心想何必来这一趟。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -5,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "在家搞副业",
+     "tradeoff": "多一份收入，但自由时间少了",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "sleep_quality": -10,
+      "social_connection": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "副业有起色",
+       "text": "你的自由职业项目有了进展，带来额外收入，但熬夜挤占了睡眠。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "精疲力竭",
+       "text": "副业不了了之，你累得不行，却几乎没什么收获。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "sleep_quality": -12,
+        "social_connection": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "第4个月",
+   "title": "裂痕显现",
+   "narrative": "通勤正在消磨你。你总是疲惫，社交生活也萎缩了。一天晚上，你在电话里对朋友发了火。安静的公寓不再像避风港，更像一种孤立。",
+   "prompt": "你如何应对日益增长的压力？",
+   "scene": {
+    "caption": "你独自坐在沙发上，盯着墙壁，手里拿着电话。"
+   },
+   "zone": "night_apartment",
+   "action": "look_horizon",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "这种取舍正在损害你的身心健康。",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "和老板谈弹性工作时间",
+     "tradeoff": "可能缓解，但有冲突风险",
+     "deltas": {
+      "commute_time": -10,
+      "social_connection": 5,
+      "monthly_cash_flow": -12
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "老板通情达理",
+       "text": "老板允许你晚点上班，缓解了早高峰，虽然你被小幅降薪。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "commute_time": -10,
+        "monthly_cash_flow": -12,
+        "sleep_quality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "冷漠的回应",
+       "text": "老板驳回了你的请求，暗示你应该对这份工作心存感激。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -10,
+        "monthly_cash_flow": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "搬到离城更近的地方，哪怕房子更小",
+     "tradeoff": "通勤短了，但空间小、租金高",
+     "deltas": {
+      "commute_time": -12,
+      "monthly_cash_flow": -12,
+      "housing_stability": -10
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "更近也更开心",
+       "text": "你在公司附近找到一间单间。通勤轻松了，但租金翻倍，空间也缩水了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "commute_time": -12,
+        "monthly_cash_flow": -12,
+        "housing_stability": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "搬家压力",
+       "text": "搬家一团糟，你最后住进了一栋吵闹的楼。你后悔了这个决定。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "commute_time": -12,
+        "monthly_cash_flow": -12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "找心理医生帮助应对压力",
+     "tradeoff": "花钱，但改善心理健康",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 5,
+      "social_connection": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "diploma",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "更好的应对方式",
+       "text": "心理咨询帮你管理压力，你开始睡得更好，虽然经济上有压力。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": 5,
+        "social_connection": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 300
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "不太合适",
+       "text": "你和这位心理医生不太合拍，觉得钱和时间都白花了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 200
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "第8个月",
+   "title": "寻找平衡",
+   "narrative": "你做了调整，生活感觉更可控了。公寓仍是避风港，你也找到了应对通勤的办法。但新挑战来了：房东宣布涨租。",
+   "prompt": "你如何应对涨租？",
+   "scene": {
+    "caption": "你皱着眉读房东的来信。"
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "day",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "住房稳定受到成本上涨的威胁。",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "和房东协商",
+     "tradeoff": "可能省钱，但关系可能紧张",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "housing_stability": 10
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "协商成功",
+       "text": "房东同意少涨一些，你松了口气，虽然关系有些紧张。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "housing_stability": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "协商失败",
+       "text": "房东不肯让步，你感到无能为力。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "housing_stability": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "接受涨租，削减其他开支",
+     "tradeoff": "经济压力大，但稳定",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": -5,
+      "social_connection": -5
+     },
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "预算紧张",
+       "text": "你削减了外出就餐和娱乐。日子紧巴巴，但你保住了家。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 200
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "积蓄耗尽",
+       "text": "额外开销比你预想的更快耗尽积蓄，你开始担心未来。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 100
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "考虑再次搬家，也许去更便宜的区域",
+     "tradeoff": "可能省钱，但要折腾",
+     "deltas": {
+      "housing_stability": -12,
+      "commute_time": 10,
+      "monthly_cash_flow": 12
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "新的开始",
+       "text": "你在更远的地方找到便宜房子，省了钱，但通勤更长了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "housing_stability": -12,
+        "commute_time": 10,
+        "monthly_cash_flow": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 200
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "搬家噩梦",
+       "text": "搬家压力大，新住处还有隐藏问题。你后悔了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": -12,
+        "commute_time": 12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "第12个月",
+   "title": "一年回顾",
+   "narrative": "自从你选择那套经济实惠的一居室，一年过去了。你经历了通勤、涨租和个人的起起落落。现在，你回想这一切取舍是否值得。",
+   "prompt": "回头看，你决定怎么做？",
+   "scene": {
+    "caption": "黄昏时分，你站在阳台上，眺望城市天际线。"
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "这一年的经历塑造了你对家和幸福的看法。",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "再住一年",
+     "tradeoff": "继续熟悉的节奏",
+     "deltas": {
+      "housing_stability": 10,
+      "commute_time": 0,
+      "social_connection": 0
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "满足",
+       "text": "你意识到安静和空间值得通勤。你带着平静的心情续了租。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "housing_stability": 10,
+        "sleep_quality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "不安分",
+       "text": "你觉得自己陷入了停滞。通勤仍然困扰你，你开始想是不是该搬近一点。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": 5,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "搬回城里",
+     "tradeoff": "通勤短了，但租金高、空间小",
+     "deltas": {
+      "commute_time": -12,
+      "monthly_cash_flow": -12,
+      "housing_stability": -12
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "城市灯火",
+       "text": "你在市中心找到一间小单间。通勤很短，你享受这种活力，虽然钱包吃紧。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "commute_time": -12,
+        "monthly_cash_flow": -12,
+        "social_connection": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "后悔",
+       "text": "城市又吵又贵。你怀念安静的公寓，怀疑自己是不是做错了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "commute_time": -12,
+        "monthly_cash_flow": -12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "寻找折中方案：通勤短些但租金仍可承受的地方",
+     "tradeoff": "在空间和通勤上都要妥协",
+     "deltas": {
+      "commute_time": -12,
+      "monthly_cash_flow": -12,
+      "housing_stability": -10
+     },
+     "zone": "cafe_table",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "平衡的生活",
+       "text": "你找到一套稍近的一居室。通勤改善了，空间也还在。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "commute_time": -12,
+        "monthly_cash_flow": -12,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "妥协的烦恼",
+       "text": "新住处既不便宜也不近。你觉得自己没得到什么好处。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "commute_time": -10,
+        "monthly_cash_flow": -12,
+        "housing_stability": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 100
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "第1个月",
+   "title": "试住周末",
+   "narrative": "玛雅是一名夜班护士，她带着行李箱和一份打印好的睡眠时间表来了。她早上6点蹑手蹑脚，但她凌晨3点的淋浴把你吵醒了。喝咖啡时，她问：“水压一直那么响吗？”你们都笑了，但你的眼皮在跳。",
+   "prompt": "玛雅很安静，但她的作息和你冲突。你如何处理这次试住？",
+   "scene": {
+    "caption": "玛雅的行李箱放在门口，你的睡眠眼罩放在台面上。"
+   },
+   "zone": "home_desk",
+   "action": "talk_table",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "suitcase",
+   "why": {
+    "text": "试住周末能在签租约前暴露摩擦。",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "建议买白噪音机和遮光窗帘。",
+     "tradeoff": "现在花120美元来挽救这段合租，但她可能仍会觉得被责怪。",
+     "deltas": {
+      "sleep_quality": 5,
+      "monthly_cash_flow": -12,
+      "housing_stability": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "她接受了",
+       "text": "玛雅分担了费用，并感谢你解决问题。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 8,
+        "housing_stability": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "她有些不快",
+       "text": "玛雅觉得被管得太细，怀疑你是不是太死板。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -5,
+        "housing_stability": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "请她调整淋浴时间。",
+     "tradeoff": "保护你的睡眠，但可能显得对她的医院排班不够体谅。",
+     "deltas": {
+      "sleep_quality": 10,
+      "social_connection": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "她勉强同意",
+       "text": "玛雅把淋浴改到下班后，但紧张气氛仍在。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "她反驳",
+       "text": "玛雅说她的排班没法改，并质疑你的灵活度。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -5,
+        "social_connection": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "认定她不是合适的人。",
+     "tradeoff": "现在止损，但得重新找室友，还要独自承担一个月房租。",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "housing_stability": -10,
+      "sleep_quality": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "干脆分开",
+       "text": "你们友好地分开，你感到轻松，但也感到重新找人的压力。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 1000
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "事后犹豫",
+       "text": "玛雅离开时，你怀疑自己是不是太挑剔了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -10,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "第4个月",
+   "title": "逐渐安定",
+   "narrative": "玛雅按时交房租，厨房也保持得一尘不染。你大多数晚上都能睡整觉。但当同事邀请你参加生日聚会时，玛雅对你晚归皱起了眉。“我以为我们说好了晚上要安静，”她说。",
+   "prompt": "玛雅的安静很可靠，但她的期望正悄悄侵入你的社交生活。",
+   "scene": {
+    "caption": "冰箱上贴着玛雅的家务表，你从聚会回来还没脱外套。"
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "再合适的合租也需要社交边界。",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "重申安静时段的约定。",
+     "tradeoff": "坚持晚上10点的规定，但可能让你觉得自己在家里像个客人。",
+     "deltas": {
+      "sleep_quality": 10,
+      "social_connection": -10
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "她退让了",
+       "text": "玛雅道歉，承认自己越界了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "housing_stability": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "她坚持己见",
+       "text": "玛雅争辩说，安静的夜晚正是她选择你的原因。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -12,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "商量每月允许一个晚归夜。",
+     "tradeoff": "灵活一些可能缓解紧张，但也可能模糊安静时段的规则。",
+     "deltas": {
+      "social_connection": 10,
+      "sleep_quality": -5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "她同意",
+       "text": "玛雅说只要你提前发消息，她就能接受。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 10,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "她犹豫",
+       "text": "玛雅担心这会一步步变成吵闹。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": 5,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "下次邀请玛雅一起去。",
+     "tradeoff": "带上她来消除猜疑，但你的社交生活可能变成双人行动。",
+     "deltas": {
+      "social_connection": 12,
+      "sleep_quality": -5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "她眼睛一亮",
+       "text": "玛雅承认自己很孤单，很愿意一起去。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 12,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "她拒绝了",
+       "text": "玛雅说聚会不是她的菜，然后回了房间。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": 5,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "第4个月",
+   "title": "摩擦",
+   "narrative": "玛雅凌晨3点的淋浴成了每晚的固定节目。你醒来时昏昏沉沉，对同事发脾气。当你请她改到早上洗澡时，她叹了口气。“我是护士。我改不了班。”租约是两个人的名字。",
+   "prompt": "噪音让你越来越疲惫，但毁约要付两个月房租。",
+   "scene": {
+    "caption": "你眼下的黑眼圈，玛雅的手术服搭在椅子上。"
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "睡眠债在累积，离开的成本也在累积。",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "提议暂时分开作息一个月。",
+     "tradeoff": "请她去健身房洗澡一个月，但她可能觉得这是强人所难。",
+     "deltas": {
+      "sleep_quality": 10,
+      "social_connection": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "她同意试试",
+       "text": "玛雅嘟囔了几句，但说会去医院健身房洗一个月。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 10,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "她拒绝",
+       "text": "玛雅说这不公平，并开始看房源。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -5,
+        "housing_stability": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "买耳塞和睡眠眼罩，忍一忍。",
+     "tradeoff": "花点小钱硬扛，但怨气可能越积越深。",
+     "deltas": {
+      "sleep_quality": 5,
+      "monthly_cash_flow": -12
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "还算管用",
+       "text": "你睡得好了些，但底层的紧张仍在。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "依然疲惫",
+       "text": "耳塞不够用，你开始害怕夜晚。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -10,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "开始找新住处。",
+     "tradeoff": "毁约并支付违约金，但能找回睡眠。",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 12,
+      "housing_stability": -12
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "你找到一间单间",
+       "text": "地方小但安静，尽管花了钱，你还是感到轻松。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 12,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 1500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "没有合适的房源",
+       "text": "市场很紧，你暂时被困住了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": -10,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "第8个月",
+   "title": "新的常态",
+   "narrative": "你和玛雅已经形成了节奏：你的床头柜上放着耳塞，她的洗浴篮放在健身房。但你妹妹来访时低声说：“你看起来好紧张。”你意识到自己已经蹑手蹑脚好几个月了。",
+   "prompt": "这个安排行得通，但你对家的感觉付出了什么代价？",
+   "scene": {
+    "caption": "你妹妹的过夜包，你床头柜上的耳塞。"
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "night",
+   "actorMode": "duo_close",
+   "prop": "suitcase",
+   "why": {
+    "text": "稳定的居住状况也可能让人感到脆弱。",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "向玛雅坦白这种紧张。",
+     "tradeoff": "坦诚可能化解气氛，但也可能动摇一个可行的安排。",
+     "deltas": {
+      "social_connection": 10,
+      "housing_stability": 5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "她听了",
+       "text": "玛雅承认自己也很紧张，并建议每周沟通一次。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 10,
+        "housing_stability": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "她变得防备",
+       "text": "玛雅觉得被责怪，然后回了房间。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -10,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "决定租约到期就搬走。",
+     "tradeoff": "现在规划退路，但还要忍受六个月的安静紧张。",
+     "deltas": {
+      "housing_stability": -10,
+      "sleep_quality": 5
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "你感到轻松",
+       "text": "有了结束日期，蹑手蹑脚也变得可以忍受。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "你感到被困住",
+       "text": "六个月像永远那么长，你开始对玛雅心生怨气。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -10,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "建议和朋友换室友。",
+     "tradeoff": "通过给玛雅找新住处来解决你的问题，但她可能觉得被排挤。",
+     "deltas": {
+      "social_connection": 5,
+      "housing_stability": -12
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "她愿意考虑",
+       "text": "玛雅承认她怀念和其他护士一起住，并同意看看其他选择。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 10,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "她受伤了",
+       "text": "玛雅觉得被拒绝，说她会尽快搬走。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": -12,
+        "social_connection": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "第12个月清算",
+   "title": "续租",
+   "narrative": "续租合同放在桌上。玛雅问：“我们还要再来一年吗？”你回想这一年：安静的夜晚、凌晨3点的淋浴、蹑手蹑脚。你的睡眠好了些，但家仍然像一条共用的走廊。",
+   "prompt": "你是和玛雅再签一年，还是独自生活？",
+   "scene": {
+    "caption": "续租表格、一支笔、玛雅期待的脸。"
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "一年的安静共处也有取舍。",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "和玛雅再签一年。",
+     "tradeoff": "保住可负担的房租和安静的夜晚，但接受这些妥协。",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "sleep_quality": 5,
+      "housing_stability": 10
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "你签了",
+       "text": "玛雅笑了，你们都同意六个月后再谈边界。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "housing_stability": 10,
+        "sleep_quality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "你犹豫了",
+       "text": "你签了字，但胃里的结告诉你，你在将就。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -5,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "独自住单间。",
+     "tradeoff": "多花钱换独处，但失去经济缓冲和玛雅安静的陪伴。",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 10,
+      "social_connection": -10
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "你找到一间单间",
+       "text": "地方很小，但你一年来第一次睡得很沉。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 12,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 1500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "开销让人心疼",
+       "text": "你享受安静，但每个月看到银行余额都皱眉。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": 5,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "提议续签六个月并定新规则。",
+     "tradeoff": "争取时间做决定，但可能只是拖延不可避免的事。",
+     "deltas": {
+      "housing_stability": 5,
+      "sleep_quality": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "她同意",
+       "text": "玛雅说这是公平的妥协，并感谢你坦诚。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "housing_stability": 10,
+        "social_connection": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "她感到沮丧",
+       "text": "玛雅想要一个明确的答复，觉得自己被吊着。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": -10,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  }
+ },
+ "endings": [
+  {
+   "id": "quiet_but_broke",
+   "title": "安静的夜晚，干瘪的钱包",
+   "summary": "你在独居单间里睡得像个石头，但每个月都像走钢丝。",
+   "if": {
+    "min": {
+     "sleep_quality": 75,
+     "monthly_cash_flow": 20
+    }
+   },
+   "uncertain": [
+    "加薪或副业收入是否会在储蓄耗尽前到来",
+    "房东是否会在续约时涨租"
+   ],
+   "conclusion": {
+    "headline": "安宁是真的，账本也是真的。",
+    "fitWhen": "你把睡眠看得高于一切，并且有明确的增收计划。",
+    "watchOut": "一笔意外开支就可能把你推入债务。",
+    "takeaways": [
+     "前三个月记录每一笔开支。",
+     "在押金支付前建立3000的应急缓冲。",
+     "谈一份24个月的租约来锁定房租。"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "commute_grind",
+   "title": "漫长的回家路",
+   "summary": "你的一居室安静又实惠，但每天的通勤让你疲惫不堪。",
+   "if": {
+    "min": {
+     "commute_time": 70,
+     "housing_stability": 70
+    }
+   },
+   "uncertain": [
+    "你的工作是否会转为混合办公",
+    "地铁扩建是否会缩短你的路线"
+   ],
+   "conclusion": {
+    "headline": "空间和安静，用小时来支付。",
+    "fitWhen": "你能高效利用通勤时间，或者可以混合办公。",
+    "watchOut": "当朋友不再约你出门时，社交孤立会悄悄袭来。",
+    "takeaways": [
+     "把通勤变成阅读或听播客的时间。",
+     "每周安排一个工作日晚上的市中心社交活动。",
+     "如果疲劳累积，六个月后重新评估。"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "housemate_lottery",
+   "title": "室友的赌注",
+   "summary": "你筛选过的室友安静又友善，但你仍然要共用墙壁和做决定。",
+   "if": {
+    "min": {
+     "social_connection": 70,
+     "monthly_cash_flow": 60
+    }
+   },
+   "uncertain": [
+    "室友的习惯长期是否保持一致",
+    "工作变动是否迫使其中一人提前离开"
+   ],
+   "conclusion": {
+    "headline": "好的匹配值得筛选的功夫。",
+    "fitWhen": "你想要连接和储蓄，又不想忍受持续噪音。",
+    "watchOut": "如果你回避早期沟通，小烦恼会变大。",
+    "takeaways": [
+     "写一份关于安静时段的简单室友协议。",
+     "每月进行一次十分钟的沟通。",
+     "保留一个独居备用计划，以防租约中断。"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "sleepless_and_stuck",
+   "title": "仍然失眠",
+   "summary": "你试图解决噪音，但租约和预算把你困在原地。",
+   "if": {
+    "max": {
+     "sleep_quality": 40,
+     "housing_stability": 45
+    }
+   },
+   "uncertain": [
+    "室友在一次严肃谈话后是否会改变",
+    "突然的租金上涨是否无论如何都会迫使你搬家"
+   ],
+   "conclusion": {
+    "headline": "当什么都动不了时，小修补很重要。",
+    "fitWhen": "你暂时被困住，需要控制损害。",
+    "watchOut": "长期睡眠不足会影响健康和工作表现。",
+    "takeaways": [
+     "今天就买耳塞和白噪音机。",
+     "向室友提议一份书面的安静时段协议。",
+     "设定三个月的期限重新审视你的选择。"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "balanced_compromise",
+   "title": "可行的中间地带",
+   "summary": "没有哪个选项完美，但你找到了安静、成本和连接的可行组合。",
+   "if": {},
+   "uncertain": [
+    "一年后你的优先事项是否会改变",
+    "续约时住房市场是否会影响你的房租"
+   ],
+   "conclusion": {
+    "headline": "租房中平衡胜过完美。",
+    "fitWhen": "你能为了整体稳定容忍一些取舍。",
+    "watchOut": "自满会让小问题长成大问题。",
+    "takeaways": [
+     "每六个月审查一次你的住房预算。",
+     "与共用墙壁的人保持开放沟通。",
+     "把选项之间的差额存起来作为缓冲。"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e1",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "直接找房东的房源和本地论坛比中介费更划算。",
+   "detail": "发帖人分享了自己如何在本地城区论坛找到直接来自房东的公寓，并建议与居民、保安和清洁工交谈，了解哪些单元可租。他们还强调朝向很重要：朝西的公寓可能让你的电费翻倍，所以即使房租看起来便宜也要避开。",
+   "context": "广东租房建议",
+   "limitations": "论坛可用性因城市而异",
+   "source_title": "如果给租房新人上一堂「生活避坑课」,你会从自己的专业或经历出发讲些什么?",
+   "excerpt": "有些城市有自己的论坛，这里很容易找到房东直租的帖子，比如我以前住番禺的房子就是在番禺168论坛上找到的，现在这个论坛也不知道还在不在。 当然，如果你社牛，可以找小区住户或者保安，保洁聊天，哪个房子在出租他们都知道，聊高兴了，说不定就把房东电话直接给你了。 再说说租什么样子的房子。 租房朝向很重要，朝向错了，电费翻N倍。 这里以广东为例，毕竟我租跟住都在这里，其他省不熟。 首先去掉西晒的房子，再便宜",
+   "source_url": "https://www.zhihu.com/question/2048081805849228419/answer/2056143256879097508",
+   "author_name": "德菈",
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  {
+   "id": "e2",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "独居有吸引力，但发帖人仍选择合租以获得连接。",
+   "detail": "在家和宿舍住了多年后，发帖人渴望独居自由但害怕孤独。他们选择合租，因为有更大的公共空间、大客厅、厨房和阳台，以及日常人际接触。他们承认分摊账单和清洁的麻烦，但说社交温暖目前胜过这些。",
+   "context": "首次租房者的讨论",
+   "limitations": "假设室友合得来",
+   "source_title": "第一次租房,应该先合租过渡,还是多花点钱住单身公寓?",
+   "excerpt": "独居很好，但我选择合租 前十几年是在家里住，上大学有室友，刚毕业的我对独居有向往也有恐惧。 一个人下班回家刚进门就能脱掉衣服，瘫在客厅的地毯上。休息好再起来做饭或点外卖，养一只小猫陪着。 不用为了合租谁多用了水电，该谁打扫公共区域卫生 和合租室友是否脾气合得来而烦恼。 但我还是选择合租 我暂时还是喜欢能够和人有些连接 合租比一个人租好的方面 1，可以享受更大的空间，厅厨房阳台都可以很大很舒适 2，",
+   "source_url": "https://www.zhihu.com/question/12733180158/answer/2103428816064533907",
+   "author_name": "我很好",
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  {
+   "id": "e3",
+   "provenance": "zhihu_official_api",
+   "insight_type": "risk",
+   "claim": "四名女性住两居室，揭示了作息不匹配如何毁掉休息。",
+   "detail": "发帖人描述了一个拥挤的布置，多出的人挤进已经满员的房间，一个空间放了三张床。真正的问题不是安全或钱，而是作息：她需要九点前睡觉，而室友深夜打游戏和追剧。共用墙壁和不同节奏让休息几乎不可能。",
+   "context": "过度拥挤的合租公寓",
+   "limitations": "样本小，仅一个城市",
+   "source_title": "第一次租房,应该先合租过渡,还是多花点钱住单身公寓?",
+   "excerpt": "比如有一次，我们四个女生租了一个两室一厅，其实原来是三个女生的，我当时租期到了本来要搬走但是遇到点小问题没有马上搬，但是有一个急着过来的女生，是我同住的一个女生的朋友，然后，她就挤进来了。 没错，我们一个房间挤进了三张床，另外一个房间比较小，只有一个女生。 我想说的不是安全问题、人际关系，是相处起来的，作息问题。 我每天晚上很早就困了，不玩游戏也不追剧，9点钟左右就要睡觉了，但是，一个屋子的另外两",
+   "source_url": "https://www.zhihu.com/question/12733180158/answer/2054308127701464195",
+   "author_name": "夜空中最亮的星",
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  {
+   "id": "e4",
+   "provenance": "zhihu_official_api",
+   "insight_type": "contradiction",
+   "claim": "如果你从不做饭，合租感觉接近独居。",
+   "detail": "尝试过合租和独居后，发帖人说对不做饭的人来说差距很小。主要摩擦是早晨 rush 时的卫生间时间。除此之外每个人都退回自己房间，客厅只是走廊。分摊水电和网络使合租明显比独居便宜。",
+   "context": "合租与独居对比",
+   "limitations": "忽略了噪音和睡眠问题",
+   "source_title": "第一次租房,应该先合租过渡,还是多花点钱住单身公寓?",
+   "excerpt": "我自己两种都住过。合租过，也自己住过，但没住过那种正儿八经的“单身公寓”。我说说我自己的感受。 合租，基本就是小区里几室一厅那种。我的经验是，只要你不做饭，合租和自己住的差别其实不大。唯一的麻烦就是洗澡要错开时间，早上赶着上班，卫生间被人占了，确实有点烦。其他时候，各回各屋，互不打扰，客厅基本就是个过道。你不做饭，就不会跟室友抢厨房，矛盾也就少了大半。水电燃气平摊，网费平摊，算下来比自己住划算不少",
+   "source_url": "https://www.zhihu.com/question/12733180158/answer/2051948488947131693",
+   "author_name": "Rita",
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  }
+ ],
+ "stress": []
+}

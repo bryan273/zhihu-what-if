@@ -1,15 +1,16 @@
 {
  "id": "civil_exam",
  "cat": "study",
- "order": 9,
+ "order": 14,
  "category": "Học tập & Thi cử",
- "minutes": 5,
+ "minutes": 6,
  "version": "2.0",
  "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
  "duo": false,
- "title": "Nghỉ làm ôn thi công chức toàn thời gian, hay vừa đi làm vừa thi?",
- "question": "Nghỉ làm ôn thi công chức toàn thời gian, hay vừa đi làm vừa thi?",
- "blurb": "Sự ổn định rất hấp dẫn khi thị trường khó khăn, nhưng nghỉ một năm ôn thi tiềm ẩn rủi ro khoảng trống CV nếu không đỗ.",
+ "title": "Ngã ba thi công chức",
+ "question": "Ngã ba thi công chức",
+ "blurb": "Thị trường việc làm chao đảo khiến sự ổn định của khu vực công trông như phao cứu sinh. Bạn chỉ có một mùa thi, một điểm dừng lỗ nghiêm ngặt và ba con đường rất khác nhau phía trước. Hãy chọn cách đặt cược của bạn.",
  "anim": [
   "archive",
   {
@@ -22,81 +23,79 @@
  ],
  "indicators": [
   {
-   "id": "cash",
-   "label": "Dự phòng tài chính",
+   "id": "financial_runway",
    "icon": "wallet",
-   "hint": "Dự phòng tài chính",
-   "start": 50
+   "start": 50,
+   "label": "Quỹ thời gian tài chính",
+   "hint": "Số tháng tiết kiệm cho phép bạn học mà không hoảng loạn."
   },
   {
-   "id": "momentum",
-   "label": "Đà tiến triển",
-   "icon": "trending",
-   "hint": "Đà tiến triển",
-   "start": 50
+   "id": "study_stamina",
+   "icon": "book",
+   "start": 50,
+   "label": "Sức bền học tập",
+   "hint": "Khả năng ngồi yên, tập trung và cày qua các bài thi thử."
   },
   {
-   "id": "readiness",
-   "label": "Độ sẵn sàng",
+   "id": "market_currency",
    "icon": "briefcase",
-   "hint": "Độ sẵn sàng",
-   "start": 50
+   "start": 50,
+   "label": "Giá trị trên thị trường",
+   "hint": "Mức độ nhà tuyển dụng tư nhân coi trọng kỹ năng hiện tại của bạn."
   },
   {
-   "id": "network",
-   "label": "Mạng lưới & Tin cậy",
+   "id": "family_pressure",
    "icon": "users",
-   "hint": "Mạng lưới & Tin cậy",
-   "start": 50
+   "start": 50,
+   "label": "Áp lực gia đình",
+   "hint": "Sức nặng kỳ vọng từ cha mẹ và họ hàng."
   },
   {
-   "id": "wellbeing",
-   "label": "Sức khỏe tinh thần",
-   "icon": "heart",
-   "hint": "Sức khỏe tinh thần",
-   "start": 50
+   "id": "risk_tolerance",
+   "icon": "trending",
+   "start": 50,
+   "label": "Mức chấp nhận rủi ro",
+   "hint": "Bạn thoải mái đến đâu với một kết quả không chắc chắn."
   }
  ],
  "profile": [
   {
-   "id": "cushion",
+   "id": "savings_buffer",
+   "label": "Bạn có thể trang trải bao nhiêu tháng chi phí sinh hoạt mà không có thu nhập?",
    "type": "select",
-   "default": "med",
-   "label": "Quỹ dự phòng tài chính hiện tại",
-   "why": "Hiệu chỉnh mức rủi ro và thời gian chuyển đổi bạn có thể gánh.",
+   "why": "Điều này quyết định việc học toàn thời gian là một canh bạc có tính toán hay một đồng hồ đếm ngược.",
    "options": [
     [
-     "low",
-     "Mỏng (dưới 3 tháng)"
+     "under_3",
+     "Dưới 3 tháng"
     ],
     [
-     "med",
-     "Trung bình (3 đến 9 tháng)"
+     "3_to_6",
+     "Từ 3 đến 6 tháng"
     ],
     [
-     "high",
-     "Vững vàng (trên 9 tháng)"
+     "over_6",
+     "Hơn 6 tháng"
     ]
    ]
   },
   {
-   "id": "support",
+   "id": "exam_history",
+   "label": "Bạn đã từng dự thi công chức bao nhiêu mùa?",
    "type": "select",
-   "default": "mixed",
-   "label": "Thái độ của gia đình hoặc người thân với quyết định này",
-   "why": "Ảnh hưởng điểm tựa tinh thần và áp lực bên ngoài ở giai đoạn khó.",
+   "why": "Những lần thi trước cho thấy đây là khởi đầu mới hay một vòng lặp lặp lại.",
    "options": [
     [
-     "skeptic",
-     "Lo lắng hoặc phản đối"
+     "first_time",
+     "Đây sẽ là lần đầu tiên của tôi"
     ],
     [
-     "mixed",
-     "Nửa ủng hộ nửa chờ kết quả"
+     "one_cycle",
+     "Tôi đã thử một lần trước đây"
     ],
     [
-     "back",
-     "Ủng hộ hết mình"
+     "multiple",
+     "Tôi đã thử hai lần trở lên"
     ]
    ]
   }
@@ -104,23 +103,26 @@
  "paths": [
   {
    "id": "A",
-   "title": "Ôn thi toàn thời gian một kỳ và đặt mốc dừng rõ ràng",
-   "summary": "Tối đa hóa điểm số nhưng chấp nhận một năm không thu nhập.",
-   "prologue": "Tối đa hóa điểm số nhưng chấp nhận một năm không thu nhập. Sự ổn định rất hấp dẫn khi thị trường khó khăn, nhưng nghỉ một năm ôn thi tiềm ẩn rủi ro khoảng trống CV nếu không đỗ.",
+   "title": "Chạy nước rút toàn thời gian với điểm dừng lỗ",
+   "summary": "Từ bỏ tìm việc, chuyển về nhà hoặc đến một phòng trọ rẻ, và dành trọn một mùa thi. Nếu trượt, bạn chuyển hướng ngay lập tức.",
+   "prologue": "Bạn dọn sạch bàn làm việc, hủy các thông báo việc làm và dán một ngày duy nhất lên tường: ngày thi. Điểm dừng lỗ được viết bên dưới bằng bút đỏ.",
    "best": [
-    "Tối đa hóa điểm số nhưng chấp nhận một năm không thu nhập."
+    "Bạn có ít nhất sáu tháng tiết kiệm và một nơi yên tĩnh để học",
+    "Vị trí mục tiêu phù hợp với chuyên ngành và điểm thi thử trước đây của bạn đang gần đạt"
    ],
    "costs": [
-    "Đi kèm đánh đổi thực tế về thời gian, tài chính hoặc cảm xúc."
+    "Sơ yếu lý lịch của bạn có một khoảng trống mà sau này bạn sẽ phải giải thích",
+    "Sự cô lập hàng ngày và những câu hỏi của gia đình bào mòn tâm trạng của bạn"
    ],
    "assumptions": [
-    "Các ràng buộc cốt lõi nằm trong ngưỡng chịu đựng."
+    "Đề cương thi thưởng cho việc cày cuốc đều đặn hàng ngày",
+    "Bạn thực sự có thể dừng sau một mùa thay vì kéo dài"
    ],
-   "start_event": "a1",
    "zone": "home_desk",
-   "mood": "day",
+   "mood": "dawn",
    "actorMode": "solo",
    "prop": "diploma",
+   "start_event": "a1",
    "anim": [
     "archive",
     {
@@ -132,23 +134,26 @@
   },
   {
    "id": "B",
-   "title": "Đi làm doanh nghiệp tư nhân và ôn thi buổi tối",
-   "summary": "An toàn tài chính và CV nhưng rất mệt mỏi vào buổi tối.",
-   "prologue": "An toàn tài chính và CV nhưng rất mệt mỏi vào buổi tối. Sự ổn định rất hấp dẫn khi thị trường khó khăn, nhưng nghỉ một năm ôn thi tiềm ẩn rủi ro khoảng trống CV nếu không đỗ.",
+   "title": "Việc tư nhân ngay, ôn thi buổi tối",
+   "summary": "Nhận lời mời làm việc tốt nhất ở khu vực tư nhân mà bạn có thể có, gửi tiết kiệm lương, và học hai giờ mỗi tối với bài thi thử vào cuối tuần.",
+   "prologue": "Bạn ký thư mời nhận việc vào thứ Hai và mua một chiếc đèn bàn vào thứ Ba. Việc đi lại chiếm mất buổi sáng của bạn, nhưng buổi tối là của bạn.",
    "best": [
-    "An toàn tài chính và CV nhưng rất mệt mỏi vào buổi tối."
+    "Kỹ năng của bạn đang được săn đón và bạn có thể nhận được lời mời trong vòng một tháng",
+    "Bạn có thể bảo vệ một khung giờ học cố định ngay cả sau những ngày làm việc dài"
    ],
    "costs": [
-    "Đi kèm đánh đổi thực tế về thời gian, tài chính hoặc cảm xúc."
+    "Sự mệt mỏi khiến chất lượng học buổi tối không đồng đều",
+    "Nỗi lo bị sa thải ở khu vực tư nhân không bao giờ biến mất hoàn toàn"
    ],
    "assumptions": [
-    "Các ràng buộc cốt lõi nằm trong ngưỡng chịu đựng."
+    "Công ty của bạn tôn trọng giờ nghỉ đủ để bạn học",
+    "Hai giờ tập trung mỗi tối có thể thu hẹp khoảng cách với các ứng viên toàn thời gian"
    ],
-   "start_event": "b1",
-   "zone": "office_tower",
-   "mood": "day",
-   "actorMode": "solo",
+   "zone": "transit_bridge",
+   "mood": "night",
+   "actorMode": "duo_tension",
    "prop": "laptop",
+   "start_event": "b1",
    "anim": [
     "archive",
     {
@@ -160,23 +165,26 @@
   },
   {
    "id": "C",
-   "title": "Bỏ thi công chức, nhắm vào doanh nghiệp lớn ổn định",
-   "summary": "Tránh tỷ lệ chọi khắc nghiệt để bắt đầu sự nghiệp sớm hơn.",
-   "prologue": "Tránh tỷ lệ chọi khắc nghiệt để bắt đầu sự nghiệp sớm hơn. Sự ổn định rất hấp dẫn khi thị trường khó khăn, nhưng nghỉ một năm ôn thi tiềm ẩn rủi ro khoảng trống CV nếu không đỗ.",
+   "title": "Nhắm vào doanh nghiệp nhà nước thay thế",
+   "summary": "Bỏ qua kỳ thi công chức đông đúc và nhắm đến tuyển dụng doanh nghiệp nhà nước, nơi coi trọng chuyên ngành của bạn và mang lại sự ổn định với tỷ lệ cạnh tranh ít khắc nghiệt hơn.",
+   "prologue": "Bạn mở lịch tuyển dụng sinh viên của các doanh nghiệp nhà nước và đánh dấu năm hạn chót. Luật chơi ở đây có vẻ khác: họ muốn kinh nghiệm dự án của bạn, không chỉ điểm thi.",
    "best": [
-    "Tránh tỷ lệ chọi khắc nghiệt để bắt đầu sự nghiệp sớm hơn."
+    "Chuyên ngành của bạn phù hợp với danh sách tuyển dụng của các doanh nghiệp nhà nước về năng lượng, viễn thông hoặc hạ tầng",
+    "Bạn sẵn lòng chuyển đến một thành phố hạng hai để có một vị trí ổn định"
    ],
    "costs": [
-    "Đi kèm đánh đổi thực tế về thời gian, tài chính hoặc cảm xúc."
+    "Lương ở doanh nghiệp nhà nước khiêm tốn và thăng tiến chậm",
+    "Bộ máy quan liêu nội bộ có thể cứng nhắc như bất kỳ cơ quan chính phủ nào"
    ],
    "assumptions": [
-    "Các ràng buộc cốt lõi nằm trong ngưỡng chịu đựng."
+    "Việc tuyển dụng của doanh nghiệp nhà nước vẫn mở cho sinh viên mới tốt nghiệp trong mùa này",
+    "Sự ổn định quan trọng với bạn hơn là tăng lương nhanh"
    ],
-   "start_event": "c1",
-   "zone": "transit_bridge",
+   "zone": "office_tower",
    "mood": "day",
-   "actorMode": "solo",
-   "prop": "compass",
+   "actorMode": "duo_close",
+   "prop": "contract",
+   "start_event": "c1",
    "anim": [
     "archive",
     {
@@ -190,347 +198,213 @@
  "events": {
   "a1": {
    "id": "a1",
-   "chapter": "Tháng 1 · Bước khởi đầu",
-   "title": "Khởi đầu: Ôn thi toàn thời gian một kỳ và đặt mốc dừng rõ ràng",
-   "narrative": "Bạn chính thức bước vào hướng \"Ôn thi toàn thời gian một kỳ và đặt mốc dừng rõ ràng\". Sự hào hứng ban đầu qua nhanh khi những ràng buộc thực tế và phản ứng từ người xung quanh hiện rõ.",
-   "prompt": "Bước đầu này bạn ưu tiên giữ điều gì?",
-   "zone": "home_desk",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "diploma",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "study",
-    "civil_exam"
-   ],
+   "chapter": "Tháng 1",
+   "title": "Ngày đánh dấu đỏ",
+   "narrative": "Bạn dán ngày thi lên tường và viết mốc dừng bằng bút đỏ. Mẹ bạn đứng nhìn từ khung cửa, tay ôm xấp tờ rơi tuyển dụng bà in ở thư viện. Bà không nói gì, nhưng những ngón tay siết chặt đến trắng bệch quanh xấp giấy.",
+   "prompt": "Bạn xoay xở thế nào trong tháng đầu tiên học toàn thời gian?",
    "scene": {
-    "caption": "Khởi đầu: Ôn thi toàn thời gian một kỳ và đặt mốc dừng rõ ràng"
-   }
-  },
-  "a2": {
-   "id": "a2",
-   "chapter": "Tháng 3 · Va chạm thực tế đầu tiên",
-   "title": "Phản ứng thực tế ngoài dự tính",
-   "narrative": "Mọi thứ không diễn ra suôn sẻ như kế hoạch trên giấy. Một nút thắt quan trọng bất ngờ gặp lực cản khiến bạn phải đối mặt trực diện với giới hạn thực tế.",
-   "prompt": "Trước lực cản bất ngờ, bạn phản ứng ra sao?",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "diploma",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    }
-   ],
+    "caption": "Một chiếc bàn nhỏ cạnh cửa sổ, ngày thi dán trên tường, mốc dừng viết bút đỏ ngay bên dưới. Mẹ bạn đứng ở khung cửa, tay cầm xấp tờ rơi tuyển dụng."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
+    "text": "Bạn bỏ việc tìm việc để học toàn thời gian, đặt cược vào sự ổn định thay vì thu nhập trước mắt. Mốc dừng là tấm lưới an toàn của bạn.",
     "evidence": [
+     "e1",
      "e2"
     ]
    },
-   "tags": [
-    "study",
-    "civil_exam"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Bám sát lịch học 8 tiếng mỗi ngày, không ngoại lệ.",
+     "tradeoff": "Bạn có đà tiến nhưng tự cô lập mình khỏi gia đình và bạn bè.",
+     "deltas": {
+      "study_stamina": 10,
+      "family_pressure": 5,
+      "financial_runway": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Đà tiến được xây dựng",
+       "text": "Bạn hoàn thành tháng này sớm hơn dự định. Mẹ bạn thôi để tờ rơi tuyển dụng trên bàn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Kiệt sức len lỏi",
+       "text": "Đến tuần thứ ba, bạn nhìn chằm chằm một trang sách cả tiếng đồng hồ. Ngày đánh dấu đỏ như một lời đe dọa.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -10,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Học ở thư viện để tránh căng thẳng gia đình.",
+     "tradeoff": "Bạn có sự yên tĩnh nhưng tốn tiền đi lại và ăn uống.",
+     "deltas": {
+      "study_stamina": 5,
+      "family_pressure": -10,
+      "financial_runway": -10
+     },
+     "zone": "campus_quad",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Tập trung yên tĩnh",
+       "text": "Thư viện trở thành nơi trú ẩn của bạn. Bạn hoàn thành hai môn và thấy nhẹ nhõm hơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Cảm giác tội lỗi",
+       "text": "Mẹ bạn gọi mỗi tối, hỏi bao giờ bạn kiếm được việc làm thật sự. Sự yên tĩnh phải trả giá theo cách khác.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 10,
+        "financial_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "family_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Nhận việc bán thời gian để bớt lo chuyện tiền nong.",
+     "tradeoff": "Bạn mất giờ học nhưng có thêm dư địa thở.",
+     "deltas": {
+      "financial_runway": 12,
+      "study_stamina": -10,
+      "family_pressure": -5
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Ngân sách cân bằng",
+       "text": "Tiền thêm đủ trang trải sách vở và đi lại. Bạn học khuya nhưng ngủ ngon hơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 5,
+        "study_stamina": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Kiệt sức thắng thế",
+       "text": "Bạn ngủ gục trên cuốn sách sau ca làm muộn. Ngày đánh dấu đỏ nhòe đi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -10,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Phản ứng thực tế ngoài dự tính"
-   }
-  },
-  "a3": {
-   "id": "a3",
-   "chapter": "Tháng 6 · Cái giá ẩn lộ diện",
-   "title": "Áp lực ngầm bắt đầu lộ rõ",
-   "narrative": "Sau nửa năm, cái giá ẩn bắt đầu bào mòn sức bền và tài chính. Bạn cần quyết định nên đẩy mạnh hơn nữa hay điều chỉnh lại nhịp độ.",
-   "prompt": "Khi áp lực tăng lên, bạn điều chỉnh thế nào?",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "diploma",
    "anim": [
     "archive",
     {
@@ -538,1327 +412,883 @@
      "obj": "thesis_volume"
     }
    ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "Tháng 4",
+   "title": "Nhóm học tập",
+   "narrative": "Bạn tham gia một nhóm học tập họp ở quán cà phê chật chội. Họ chia sẻ ghi chú và đề thi thử. Khi họ hỏi về mốc dừng của bạn, bạn cười cho qua, nhưng ngày đánh dấu đỏ trên tường lóe lên trong đầu.",
+   "prompt": "Bạn xoay xở thế nào ở giữa chặng nước rút?",
+   "scene": {
+    "caption": "Một bàn cà phê đầy sách giáo khoa và bút dạ quang. Ba người bạn học cúi sát vào nhau, đố nhau từng câu. Bạn ngồi ở mép bàn, cười nửa miệng."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "laptop",
+   "why": {
+    "text": "Bạn đã có đà tiến, nhưng mốc dừng vẫn loom. Áp lực xã hội muốn tiếp tục xung đột với kế hoạch rút lui của bạn.",
+    "evidence": [
+     "e2",
+     "e3"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
+     "label": "Tăng tốc và học cùng nhóm mỗi ngày.",
+     "tradeoff": "Bạn có tình đồng đội nhưng bỏ bê điểm yếu của chính mình.",
      "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
+      "study_stamina": 10,
+      "family_pressure": -5,
+      "financial_runway": -5
      },
-     "zone": "night_apartment",
-     "action": "look_horizon",
+     "zone": "cafe_table",
+     "action": "talk_table",
      "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a4",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "next": "a3a",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "Sức đẩy tập thể",
+       "text": "Năng lượng của nhóm nâng bạn lên. Bạn làm bài kiểm tra thử xuất sắc và thấy mình không thể bị cản.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
+        "study_stamina": 5,
+        "family_pressure": -5
        },
-       "next": "a4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
       },
       {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "Bẫy tư duy nhóm",
+       "text": "Bạn theo kế hoạch học của họ và bỏ qua lỗ hổng của mình. Một bài thi thử cho thấy cái giá phải trả.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "study_stamina": -5,
+        "family_pressure": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
+     "label": "Lịch sự từ chối và giữ kế hoạch học một mình.",
+     "tradeoff": "Bạn giữ quyền kiểm soát nhưng mất mạng lưới hỗ trợ.",
      "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
+      "study_stamina": 5,
+      "family_pressure": 5,
+      "market_currency": -5
      },
-     "zone": "night_apartment",
+     "zone": "home_desk",
      "action": "work_laptop",
-     "mood": "dawn",
+     "mood": "night",
      "actorMode": "solo",
-     "prop": "diploma",
+     "prop": "laptop",
      "next": "a4",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "Thành công một mình",
+       "text": "Kế hoạch học may đo của bạn đơm hoa kết trái. Bạn thấy tự tin và tự lập.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
+        "study_stamina": 5,
+        "market_currency": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 55
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       },
       {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "Cô đơn nhói buốt",
+       "text": "Bạn bỏ lỡ những hiểu biết chia sẻ. Nỗi nghi ngờ len lỏi vào những đêm khuya.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "study_stamina": -5,
+        "family_pressure": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "risk_tolerance": 45
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
+     "label": "Dùng nhóm để kết nối tìm việc dự phòng.",
+     "tradeoff": "Bạn chia đôi sự tập trung nhưng dựng được lưới an toàn.",
      "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
+      "market_currency": 10,
+      "study_stamina": -5,
+      "family_pressure": -5
      },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
      "prop": "compass",
-     "next": "a4",
+     "next": "a3a",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "Lưới an toàn",
+       "text": "Bạn trao đổi liên lạc và nghe về một chỗ làm đang tuyển. Mốc dừng bớt đáng sợ hơn.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
+        "market_currency": 5,
+        "family_pressure": -5
        },
-       "next": "a4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_currency": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
       },
       {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "Xao nhãng",
+       "text": "Bạn dành nhiều thời gian trò chuyện hơn là học. Điểm thi thử của bạn tụt dốc.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "study_stamina": -10,
+        "market_currency": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     }
    ],
-   "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
-    "evidence": [
-     "e3"
-    ]
-   },
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
    "tags": [
     "study",
     "civil_exam"
-   ],
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "Tháng 4",
+   "title": "Đến hạn trả tiền nhà",
+   "narrative": "Tiền tiết kiệm của bạn vơi nhanh hơn dự kiến. Chủ nhà gõ cửa với giấy báo tăng tiền thuê. Bố bạn gọi, hỏi xem bạn đã tìm được việc chưa. Ngày mốc dừng đỏ trên tường như đang chế giễu bạn.",
+   "prompt": "Bạn đối mặt thế nào với áp lực tài chính và gia đình?",
    "scene": {
-    "caption": "Áp lực ngầm bắt đầu lộ rõ"
-   }
+    "caption": "Một căn phòng chật hẹp với hóa đơn rải trên bàn. Giấy báo tiền nhà mở toang. Điện thoại bạn rung lên vì cuộc gọi từ bố."
+   },
+   "zone": "night_apartment",
+   "action": "read_contract",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "coin_stack",
+   "why": {
+    "text": "Căng thẳng tài chính và sự hoài nghi của gia đình đe dọa sự tập trung của bạn. Mốc dừng không còn là chuyện trừu tượng.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Nhận việc làm ban đêm để trả tiền nhà.",
+     "tradeoff": "Bạn giữ được đèn sáng nhưng hy sinh giấc ngủ và giờ học.",
+     "deltas": {
+      "financial_runway": 12,
+      "study_stamina": -12,
+      "family_pressure": -5
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Chế độ sinh tồn",
+       "text": "Bạn xoay xở cả hai, kiệt sức nhưng vẫn nổi. Tiền nhà đã trả, nhưng nhật ký học tập của bạn chịu thiệt.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 5,
+        "study_stamina": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Sụp đổ",
+       "text": "Bạn bỏ lỡ một tuần học quan trọng và tụt lại phía sau. Ngày mốc dừng tiến gần hơn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -12,
+        "family_pressure": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Xin gia đình cho vay tiền.",
+     "tradeoff": "Bạn có dư địa thở nhưng mắc nợ ân tình và tiền bạc.",
+     "deltas": {
+      "financial_runway": 12,
+      "family_pressure": 10,
+      "risk_tolerance": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Nhẹ nhõm kèm điều kiện",
+       "text": "Bố mẹ cho bạn vay tiền nhưng nhắc lại thỏa thuận. Bạn học với sự khẩn trương mới.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 10,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Cảm giác tội lỗi",
+       "text": "Khoản vay đi kèm những lời nhắc nhở liên tục. Bạn thấy bị theo dõi và nỗi nghi ngờ len lỏi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "study_stamina": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "risk_tolerance": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Chuyển đến chỗ rẻ hơn và cắt giảm chi tiêu.",
+     "tradeoff": "Bạn giảm chi phí nhưng xáo trộn môi trường học tập.",
+     "deltas": {
+      "financial_runway": 10,
+      "study_stamina": -5,
+      "family_pressure": -5
+     },
+     "zone": "transit_bridge",
+     "action": "wait_luggage",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Khởi đầu mới",
+       "text": "Căn phòng mới nhỏ nhưng yên bình. Bạn tập trung lại và tiết kiệm tiền.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 5,
+        "study_stamina": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Xáo trộn",
+       "text": "Chuyển nhà tốn thời gian và sức lực. Bạn mất một tuần học và thấy bất an.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -10,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "Tháng 8",
+   "title": "Bức tường đề thi thử",
+   "narrative": "Bạn chạm mức chững. Điểm thi thử đứng yên ngay dưới ngưỡng đỗ. Nhóm học của bạn đã tan rã, và những cuộc gọi của mẹ bạn càng gay gắt hơn. Ngày mốc dừng đỏ còn bốn tháng nữa, nhưng cảm giác như ngày mai.",
+   "prompt": "Bạn phá vỡ mức chững thế nào?",
+   "scene": {
+    "caption": "Một chiếc bàn đầy kết quả thi thử, vòng tròn đỏ khoanh cùng một số điểm. Lịch treo tường cho thấy còn bốn tháng."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "diploma",
+   "why": {
+    "text": "Bạn đã đi được một chặng dài, nhưng chặng cuối đòi hỏi một quyết định: đẩy mạnh hơn hay bắt đầu phòng hờ.",
+    "evidence": [
+     "e2",
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Thuê gia sư cho môn yếu nhất.",
+     "tradeoff": "Bạn tiêu tiền tiết kiệm nhưng có sự giúp đỡ đúng trọng tâm.",
+     "deltas": {
+      "financial_runway": -12,
+      "study_stamina": 10,
+      "market_currency": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Đột phá",
+       "text": "Gia sư chỉ ra điểm mù của bạn. Điểm thi thử của bạn vọt lên.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 5,
+        "market_currency": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Hiệu quả giảm dần",
+       "text": "Gia sư có giúp, nhưng chi phí bào mòn ngân sách. Bạn lo về mốc dừng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_runway": -10,
+        "study_stamina": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Tách riêng và cày qua các bài thi thử.",
+     "tradeoff": "Bạn có nguy cơ kiệt sức nhưng tiết kiệm tiền.",
+     "deltas": {
+      "study_stamina": 5,
+      "family_pressure": 5,
+      "financial_runway": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Cảm giác cày cuốc",
+       "text": "Bạn vượt qua và thấy tiến bộ chậm nhưng đều. Sự tự tin quay lại.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Kiệt sức",
+       "text": "Bạn đâm vào tường. Học như lội qua bùn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -10,
+        "family_pressure": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Bắt đầu nộp đơn xin việc dự phòng trong lúc học.",
+     "tradeoff": "Bạn phòng hờ nhưng chia đôi sự tập trung.",
+     "deltas": {
+      "market_currency": 10,
+      "study_stamina": -10,
+      "risk_tolerance": 5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Lưới an toàn",
+       "text": "Bạn có một buổi phỏng vấn. Mốc dừng bớt giống một vực thẳm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 5,
+        "risk_tolerance": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_currency": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Xao nhãng",
+       "text": "Đơn xin việc ăn mất thời gian học. Điểm thi thử tụt xuống.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -10,
+        "market_currency": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
   },
   "a4": {
    "id": "a4",
-   "chapter": "Tháng 9 · Bước ngoặt quyết định",
-   "title": "Bước ngoặt khó tránh",
-   "narrative": "Một ngã rẽ lớn xuất hiện: đi tiếp đòi hỏi cái giá cao hơn dự kiến, còn thay đổi chiến lược sẽ làm lệch mục tiêu ban đầu.",
-   "prompt": "Ở bước ngoặt này, bạn chọn hướng nào?",
-   "zone": "night_apartment",
-   "action": "look_horizon",
-   "mood": "storm",
-   "actorMode": "solo",
-   "prop": "diploma",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
-    "evidence": [
-     "e4"
-    ]
-   },
-   "tags": [
-    "study",
-    "civil_exam"
-   ],
+   "chapter": "Tháng 12",
+   "title": "Ngày phán xét",
+   "narrative": "Ngày thi đến rồi đi. Kết quả được đăng trực tuyến. Bạn ngồi ở bàn, ngày mốc dừng đỏ giờ chỉ còn là một vết mờ. Mẹ bạn gọi, giọng bà căng thẳng vì hy vọng. Bạn vẫn chưa mở kết quả.",
+   "prompt": "Ngày mốc dừng đã đến. Bạn làm gì?",
    "scene": {
-    "caption": "Bước ngoặt khó tránh"
-   }
-  },
-  "a5": {
-   "id": "a5",
-   "chapter": "Tháng 12 · Tổng kết năm đầu tiên",
-   "title": "Điểm chốt sau một năm",
-   "narrative": "Mười hai tháng trôi qua, mọi đánh đổi trước đó đã tạo thành kết quả cụ thể. Bạn chọn cách khép lại chặng đường này ra sao?",
-   "prompt": "Bạn chốt lại giai đoạn này theo cách nào?",
+    "caption": "Một căn phòng mờ tối, laptop mở trang kết quả thi. Vòng tròn đỏ trên lịch treo tường đánh dấu hôm nay. Điện thoại bạn sáng lên vì cuộc gọi."
+   },
    "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "diploma",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "study",
-    "civil_exam"
-   ],
-   "scene": {
-    "caption": "Điểm chốt sau một năm"
-   }
-  },
-  "b1": {
-   "id": "b1",
-   "chapter": "Tháng 1 · Bước khởi đầu",
-   "title": "Khởi đầu: Đi làm doanh nghiệp tư nhân và ôn thi buổi tối",
-   "narrative": "Bạn chính thức bước vào hướng \"Đi làm doanh nghiệp tư nhân và ôn thi buổi tối\". Sự hào hứng ban đầu qua nhanh khi những ràng buộc thực tế và phản ứng từ người xung quanh hiện rõ.",
-   "prompt": "Bước đầu này bạn ưu tiên giữ điều gì?",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "laptop",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "study",
-    "civil_exam"
-   ],
-   "scene": {
-    "caption": "Khởi đầu: Đi làm doanh nghiệp tư nhân và ôn thi buổi tối"
-   }
-  },
-  "b2": {
-   "id": "b2",
-   "chapter": "Tháng 3 · Va chạm thực tế đầu tiên",
-   "title": "Phản ứng thực tế ngoài dự tính",
-   "narrative": "Mọi thứ không diễn ra suôn sẻ như kế hoạch trên giấy. Một nút thắt quan trọng bất ngờ gặp lực cản khiến bạn phải đối mặt trực diện với giới hạn thực tế.",
-   "prompt": "Trước lực cản bất ngờ, bạn phản ứng ra sao?",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "diploma",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
-    "evidence": [
-     "e2"
-    ]
-   },
-   "tags": [
-    "study",
-    "civil_exam"
-   ],
-   "scene": {
-    "caption": "Phản ứng thực tế ngoài dự tính"
-   }
-  },
-  "b3": {
-   "id": "b3",
-   "chapter": "Tháng 6 · Cái giá ẩn lộ diện",
-   "title": "Áp lực ngầm bắt đầu lộ rõ",
-   "narrative": "Sau nửa năm, cái giá ẩn bắt đầu bào mòn sức bền và tài chính. Bạn cần quyết định nên đẩy mạnh hơn nữa hay điều chỉnh lại nhịp độ.",
-   "prompt": "Khi áp lực tăng lên, bạn điều chỉnh thế nào?",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "diploma",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b4",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b4"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b4"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "night_apartment",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "b4",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b4"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b4"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b4",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b4"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b4"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
-    "evidence": [
-     "e3"
-    ]
-   },
-   "tags": [
-    "study",
-    "civil_exam"
-   ],
-   "scene": {
-    "caption": "Áp lực ngầm bắt đầu lộ rõ"
-   }
-  },
-  "b4": {
-   "id": "b4",
-   "chapter": "Tháng 9 · Bước ngoặt quyết định",
-   "title": "Bước ngoặt khó tránh",
-   "narrative": "Một ngã rẽ lớn xuất hiện: đi tiếp đòi hỏi cái giá cao hơn dự kiến, còn thay đổi chiến lược sẽ làm lệch mục tiêu ban đầu.",
-   "prompt": "Ở bước ngoặt này, bạn chọn hướng nào?",
-   "zone": "night_apartment",
-   "action": "look_horizon",
-   "mood": "storm",
-   "actorMode": "solo",
-   "prop": "diploma",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
-    "evidence": [
-     "e4"
-    ]
-   },
-   "tags": [
-    "study",
-    "civil_exam"
-   ],
-   "scene": {
-    "caption": "Bước ngoặt khó tránh"
-   }
-  },
-  "b5": {
-   "id": "b5",
-   "chapter": "Tháng 12 · Tổng kết năm đầu tiên",
-   "title": "Điểm chốt sau một năm",
-   "narrative": "Mười hai tháng trôi qua, mọi đánh đổi trước đó đã tạo thành kết quả cụ thể. Bạn chọn cách khép lại chặng đường này ra sao?",
-   "prompt": "Bạn chốt lại giai đoạn này theo cách nào?",
-   "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "diploma",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "study",
-    "civil_exam"
-   ],
-   "scene": {
-    "caption": "Điểm chốt sau một năm"
-   }
-  },
-  "c1": {
-   "id": "c1",
-   "chapter": "Tháng 1 · Bước khởi đầu",
-   "title": "Khởi đầu: Bỏ thi công chức, nhắm vào doanh nghiệp lớn ổn định",
-   "narrative": "Bạn chính thức bước vào hướng \"Bỏ thi công chức, nhắm vào doanh nghiệp lớn ổn định\". Sự hào hứng ban đầu qua nhanh khi những ràng buộc thực tế và phản ứng từ người xung quanh hiện rõ.",
-   "prompt": "Bước đầu này bạn ưu tiên giữ điều gì?",
-   "zone": "transit_bridge",
    "action": "look_horizon",
    "mood": "dawn",
    "actorMode": "solo",
    "prop": "compass",
+   "why": {
+    "text": "Chặng nước rút đã hết. Dù bạn đỗ hay không, mốc dừng buộc bạn phải chuyển hướng hoặc cam kết mới.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Mở kết quả và chấp nhận bất cứ điều gì đến.",
+     "tradeoff": "Bạn đối mặt thực tế nhưng có nguy cơ tan vỡ.",
+     "deltas": {
+      "risk_tolerance": 10,
+      "family_pressure": 5,
+      "study_stamina": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "diploma",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Đỗ",
+       "text": "Bạn đã đỗ. Nhẹ nhõm tràn về, nhưng mốc dừng đã dạy bạn rằng sự ổn định phải được giành lấy, không phải được ban cho.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -10,
+        "risk_tolerance": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Trượt",
+       "text": "Bạn không đạt ngưỡng. Mốc dừng kích hoạt. Đêm đó bạn cập nhật sơ yếu lý lịch.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 10,
+        "market_currency": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Trì hoãn mở kết quả và tiếp tục học cho kỳ sau.",
+     "tradeoff": "Bạn né tránh nỗi đau nhưng kéo dài sự không chắc chắn.",
+     "deltas": {
+      "study_stamina": 5,
+      "family_pressure": 10,
+      "financial_runway": -10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Phủ nhận",
+       "text": "Bạn vùi mình vào sách vở, nhưng ngày mốc dừng đã qua. Vết đỏ mờ dần.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 5,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Áp lực chồng chất",
+       "text": "Gia đình bạn đòi câu trả lời. Sự trì hoãn khiến bạn mất lòng tin.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "financial_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "family_pressure": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Chuyển ngay sang tìm việc như đã định.",
+     "tradeoff": "Bạn tôn trọng mốc dừng nhưng thương tiếc giấc mơ.",
+     "deltas": {
+      "market_currency": 10,
+      "study_stamina": -10,
+      "family_pressure": -5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Dứt khoát",
+       "text": "Bạn cập nhật sơ yếu lý lịch và có một buổi phỏng vấn. Mốc dừng đã cho bạn một con đường.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_currency": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Hối tiếc",
+       "text": "Bạn tự hỏi giá như, nhưng mốc dừng là lời hứa của bạn. Bạn bước tiếp.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": 5,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "risk_tolerance": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
    "anim": [
     "archive",
     {
@@ -1866,165 +1296,219 @@
      "obj": "thesis_volume"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "Tháng 1: Giữ thăng bằng",
+   "title": "Đèn và Laptop",
+   "narrative": "Đèn bàn của bạn tỏa sáng lúc 9 giờ tối. Màn hình laptop chia đôi: mã nguồn bên trái, PDF đề cương bên phải. Tin nhắn Slack của quản lý chen ngang khi bạn đang làm một câu hỏi luyện tập. Bạn đóng tab, nhưng thông báo vẫn còn đó.",
+   "prompt": "Bạn bảo vệ giờ học buổi tối của mình như thế nào?",
+   "scene": {
+    "caption": "Bàn làm việc tại nhà, 9 giờ tối. Ánh đèn hắt lên hai màn hình đang mở."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "laptop",
    "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
+    "text": "Tháng đầu tiên định hình nếp sống: ranh giới với công việc và sự kiên trì trong học tập.",
     "evidence": [
      "e1"
     ]
    },
-   "tags": [
-    "study",
-    "civil_exam"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Đặt giới hạn cứng lúc 8 giờ tối và bỏ qua tin nhắn ngoài giờ.",
+     "tradeoff": "Bảo vệ thời gian học nhưng có thể khiến quản lý khó chịu và bỏ lỡ việc gấp.",
+     "deltas": {
+      "study_stamina": 8,
+      "financial_runway": -3,
+      "risk_tolerance": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Ranh giới yên tĩnh",
+       "text": "Quản lý để ý nhưng không nói gì. Bạn có thêm hai giờ không bị gián đoạn. Cảm giác tội lỗi phai dần vào tuần thứ hai.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 10,
+        "financial_runway": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Leo thang",
+       "text": "Một đồng nghiệp phàn nàn rằng bạn khó liên lạc. Quản lý sắp xếp một buổi 'nói chuyện nhanh' về sự cam kết. Thời gian học thu hẹp vì bạn phải bù đắp quá mức.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -5,
+        "financial_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Trả lời tin nhắn đến 10 giờ tối, rồi học đến nửa đêm.",
+     "tradeoff": "Thể hiện sự cam kết với công việc nhưng làm giảm giấc ngủ và chất lượng học.",
+     "deltas": {
+      "study_stamina": -8,
+      "financial_runway": 5,
+      "family_pressure": -3
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Nỗ lực có kết quả",
+       "text": "Quản lý đánh giá cao sự phản hồi nhanh. Bạn mệt nhưng vẫn cố nhồi nhét được. Điểm thi thử giảm nhẹ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": -5,
+        "financial_runway": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Kiệt sức cận kề",
+       "text": "Đến tuần thứ ba, bạn ngủ gật trên các câu hỏi luyện tập. Một sai sót trong công việc khiến bạn bị cảnh cáo. Chiếc đèn trở nên nặng nề hơn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -12,
+        "financial_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": -15
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Dùng giờ nghỉ trưa để học thẻ ghi nhớ và giữ buổi tối cho việc học sâu.",
+     "tradeoff": "Tối đa hóa hiệu quả nhưng không còn dư thời gian cho nghỉ ngơi hay việc đột xuất.",
+     "deltas": {
+      "study_stamina": 5,
+      "financial_runway": 2,
+      "risk_tolerance": 3
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Nỗ lực hiệu quả",
+       "text": "Bạn ghi nhớ năm công thức mỗi buổi trưa. Buổi tối trở nên tập trung. Quản lý thấy bạn làm việc xuyên trưa và cho rằng bạn tận tụy.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 8,
+        "financial_runway": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Bẫy chồng chéo",
+       "text": "Một buổi học trưa kéo dài sang cuộc họp. Sếp đặt câu hỏi về sự tập trung của bạn. Bạn cứu vãn được buổi tối nhưng mất niềm tin.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -5,
+        "financial_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 45
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Khởi đầu: Bỏ thi công chức, nhắm vào doanh nghiệp lớn ổn định"
-   }
-  },
-  "c2": {
-   "id": "c2",
-   "chapter": "Tháng 3 · Va chạm thực tế đầu tiên",
-   "title": "Phản ứng thực tế ngoài dự tính",
-   "narrative": "Mọi thứ không diễn ra suôn sẻ như kế hoạch trên giấy. Một nút thắt quan trọng bất ngờ gặp lực cản khiến bạn phải đối mặt trực diện với giới hạn thực tế.",
-   "prompt": "Trước lực cản bất ngờ, bạn phản ứng ra sao?",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "diploma",
    "anim": [
     "archive",
     {
@@ -2032,165 +1516,222 @@
      "obj": "thesis_volume"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "Tháng 4: Tìm nhịp điệu",
+   "title": "Điểm thi thử chững lại",
+   "narrative": "Bốn tháng trôi qua, điểm thi thử của bạn chỉ nhỉnh hơn mức đậu một chút. Đồng nghiệp khen ngợi công việc của bạn, nhưng nhóm chat học tập im ắng. Bạn tự hỏi liệu buổi tối có đủ không.",
+   "prompt": "Một đồng nghiệp cấp cao đề nghị hướng dẫn bạn để thăng tiến. Bạn có nhận lời?",
+   "scene": {
+    "caption": "Bàn cà phê, sáng thứ Bảy. Các bài thi thử trải ra, điện thoại rung lên với lời mời họp."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
+    "text": "Đà từ kỷ luật ban đầu gặp một chi phí cơ hội mới: phát triển sự nghiệp so với tập trung thi.",
     "evidence": [
      "e2"
     ]
    },
-   "tags": [
-    "study",
-    "civil_exam"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Nhận lời hướng dẫn, nhưng giới hạn một giờ mỗi tuần.",
+     "tradeoff": "Có được hướng dẫn sự nghiệp nhưng hy sinh thời gian và năng lượng học tập.",
+     "deltas": {
+      "market_currency": 8,
+      "study_stamina": -5,
+      "financial_runway": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Người được hướng dẫn tập trung",
+       "text": "Người hướng dẫn chia sẻ các mẹo và ủng hộ bạn được tăng lương. Bạn mất một giờ học nhưng có thêm tự tin và ví dày hơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "financial_runway": 5,
+        "study_stamina": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Xao nhãng",
+       "text": "Các buổi hướng dẫn kéo dài đến hai giờ. Bạn bỏ qua thi thử. Điểm số giảm, và người hướng dẫn khuyên bạn nên 'tập trung vào công việc'.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -10,
+        "market_currency": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 45
+          }
+         },
+         "add": -15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Từ chối lịch sự và tập trung gấp đôi vào thi thử.",
+     "tradeoff": "Giữ được thời gian học nhưng có thể làm chậm sự nghiệp và mối quan hệ với người hướng dẫn.",
+     "deltas": {
+      "study_stamina": 10,
+      "market_currency": -5,
+      "family_pressure": 3
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Leo dốc một mình",
+       "text": "Bạn làm tốt bài thi thử tiếp theo. Người hướng dẫn có vẻ xa cách, nhưng sự tập trung của bạn sắc bén hơn. Kỳ thi cảm thấy trong tầm với.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 12,
+        "market_currency": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Cô lập",
+       "text": "Các thành viên nhóm học tập ngừng mời bạn. Bạn cảm thấy đơn độc. Điểm số cải thiện chút ít, nhưng động lực giảm sút.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": 5,
+        "market_currency": -8,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "risk_tolerance": 40
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Thương lượng tuần làm bốn ngày để học nhiều hơn.",
+     "tradeoff": "Mua thời gian học nhưng giảm thu nhập và có thể bị đánh dấu là thiếu cam kết.",
+     "deltas": {
+      "study_stamina": 12,
+      "financial_runway": -12,
+      "risk_tolerance": 10
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Lời đề nghị táo bạo",
+       "text": "Sếp đồng ý cho thử nghiệm. Bạn có trọn một ngày học. Thu nhập giảm, nhưng điểm thi thử tăng vọt.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 12,
+        "financial_runway": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Bị từ chối",
+       "text": "Sếp đặt câu hỏi về sự tận tụy của bạn. Bạn giữ được mức lương nhưng mất đà học tập và cảm thấy bị theo dõi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -5,
+        "financial_runway": 5,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Phản ứng thực tế ngoài dự tính"
-   }
-  },
-  "c3": {
-   "id": "c3",
-   "chapter": "Tháng 6 · Cái giá ẩn lộ diện",
-   "title": "Áp lực ngầm bắt đầu lộ rõ",
-   "narrative": "Sau nửa năm, cái giá ẩn bắt đầu bào mòn sức bền và tài chính. Bạn cần quyết định nên đẩy mạnh hơn nữa hay điều chỉnh lại nhịp độ.",
-   "prompt": "Khi áp lực tăng lên, bạn điều chỉnh thế nào?",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "diploma",
    "anim": [
     "archive",
     {
@@ -2198,165 +1739,221 @@
      "obj": "thesis_volume"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "night_apartment",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "Tháng 4: Vết nứt xuất hiện",
+   "title": "Dấu hiệu cảnh báo",
+   "narrative": "Quản lý gọi bạn vào: 'Sự tập trung của bạn đang giảm sút.' Bạn đã bỏ lỡ hai hạn chót. Ở nhà, ghi chú học tập của bạn phủ bụi. Kỳ thi giống như một hòn đảo xa xôi.",
+   "prompt": "Một người săn đầu người gửi email về một công việc lương cao hơn nhưng giờ làm dài hơn. Bạn làm gì?",
+   "scene": {
+    "caption": "Tòa nhà văn phòng, 6 giờ chiều. Phòng quản lý, cửa hé mở, email của người săn đầu người sáng trên điện thoại."
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
+    "text": "Xích mích trong công việc đe dọa cả thu nhập và việc học. Một lời đề nghị hấp dẫn thêm rủi ro.",
     "evidence": [
      "e3"
     ]
    },
-   "tags": [
-    "study",
-    "civil_exam"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Bỏ qua người săn đầu người và sửa chữa danh tiếng tại nơi làm việc.",
+     "tradeoff": "Ổn định công việc nhưng hy sinh thời gian học để bắt kịp công việc.",
+     "deltas": {
+      "financial_runway": 8,
+      "study_stamina": -10,
+      "risk_tolerance": -5
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Phục hồi",
+       "text": "Bạn làm thêm giờ, lấy lại niềm tin và cứu vãn công việc. Thời gian học thu hẹp, nhưng bạn đã trở lại đúng hướng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 10,
+        "study_stamina": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Dốc trượt",
+       "text": "Quản lý vẫn hoài nghi. Bạn bị đưa vào kế hoạch cải thiện hiệu suất. Việc học trở nên bất khả thi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_runway": -10,
+        "study_stamina": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 40
+          }
+         },
+         "add": -15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Nhận lời đề nghị của người săn đầu người để có thêm tiền.",
+     "tradeoff": "Thu nhập cao hơn nhưng giờ làm dài hơn, có thể giết chết lịch học của bạn.",
+     "deltas": {
+      "financial_runway": 12,
+      "study_stamina": -12,
+      "risk_tolerance": 10
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Còng vàng",
+       "text": "Công việc mới trả lương cao nhưng yêu cầu 60 giờ mỗi tuần. Bạn kiếm được nhiều hơn nhưng chỉ học vào Chủ nhật.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 12,
+        "study_stamina": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Sốc văn hóa",
+       "text": "Nhóm mới độc hại. Bạn hối hận vì đã chuyển và mất cả tiền lẫn thời gian học.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_runway": -10,
+        "study_stamina": -10,
+        "family_pressure": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "risk_tolerance": 45
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Xin giáng chức xuống một vai trò ít đòi hỏi hơn.",
+     "tradeoff": "Giảm căng thẳng và giờ làm nhưng cắt giảm lương và địa vị.",
+     "deltas": {
+      "financial_runway": -12,
+      "study_stamina": 12,
+      "market_currency": -8
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Rút lui chiến lược",
+       "text": "Sếp đồng ý. Bạn kiếm ít hơn nhưng có buổi tối. Việc học trở nên đều đặn trở lại.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 12,
+        "financial_runway": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Định kiến",
+       "text": "Đồng nghiệp coi bạn là người thiếu tham vọng. Sếp đặt câu hỏi về tương lai của bạn. Việc học cải thiện, nhưng tinh thần đi xuống.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": 10,
+        "market_currency": -12,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 45
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Áp lực ngầm bắt đầu lộ rõ"
-   }
-  },
-  "c4": {
-   "id": "c4",
-   "chapter": "Tháng 9 · Bước ngoặt quyết định",
-   "title": "Bước ngoặt khó tránh",
-   "narrative": "Một ngã rẽ lớn xuất hiện: đi tiếp đòi hỏi cái giá cao hơn dự kiến, còn thay đổi chiến lược sẽ làm lệch mục tiêu ban đầu.",
-   "prompt": "Ở bước ngoặt này, bạn chọn hướng nào?",
-   "zone": "night_apartment",
-   "action": "look_horizon",
-   "mood": "storm",
-   "actorMode": "solo",
-   "prop": "diploma",
    "anim": [
     "archive",
     {
@@ -2364,165 +1961,219 @@
      "obj": "thesis_volume"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c5"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "Tháng 8: Chặng cuối",
+   "title": "Cuộc thi thử cuối tuần",
+   "narrative": "Tám tháng trôi qua, bạn đặt phòng học cho các bài thi thử cuối tuần. Người yêu phàn nàn về những bữa tối bị bỏ lỡ. Sếp gợi ý về một sự thăng tiến. Kỳ thi còn ba tháng nữa.",
+   "prompt": "Người yêu đưa ra tối hậu thư: dành nhiều thời gian hơn cho nhau hoặc mối quan hệ sẽ tổn hại. Bạn phản hồi thế nào?",
+   "scene": {
+    "caption": "Căn hộ ban đêm, 10 giờ tối. Sách học bị gạt sang một bên, người yêu đứng ở ngưỡng cửa."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "night",
+   "actorMode": "duo_close",
+   "prop": "compass",
    "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
+    "text": "Cả mối quan hệ và sự nghiệp đều đòi hỏi sự chú ý khi kỳ thi đến gần.",
     "evidence": [
      "e4"
     ]
    },
-   "tags": [
-    "study",
-    "civil_exam"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Lên lịch một buổi hẹn mỗi tuần, không ngoại lệ.",
+     "tradeoff": "Giữ gìn mối quan hệ nhưng tốn thời gian và sự tập trung cho việc học.",
+     "deltas": {
+      "family_pressure": -10,
+      "study_stamina": -5,
+      "risk_tolerance": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Thỏa thuận cân bằng",
+       "text": "Người yêu bạn thư giãn hơn. Bạn mất một buổi tối nhưng có được sự bình yên. Hiệu quả học tập cải thiện.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -12,
+        "study_stamina": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Oán giận",
+       "text": "Buổi hẹn cảm thấy gượng ép. Người yêu nhận ra sự xao nhãng của bạn. Căng thẳng vẫn còn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": -5,
+        "study_stamina": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Giải thích tầm quan trọng của kỳ thi và xin kiên nhẫn cho đến khi kết thúc.",
+     "tradeoff": "Mua thời gian học nhưng gây căng thẳng cho mối quan hệ và có thể gây tổn hại lâu dài.",
+     "deltas": {
+      "study_stamina": 10,
+      "family_pressure": 8,
+      "financial_runway": 2
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Sự thấu hiểu",
+       "text": "Người yêu đồng ý cho bạn không gian. Bạn học chăm chỉ hơn, nhưng cảm giác tội lỗi vẫn còn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 12,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Điểm vỡ",
+       "text": "Người yêu cảm thấy bị bỏ rơi và rời đi. Việc học trở nên trống rỗng. Điểm số giảm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -10,
+        "family_pressure": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "family_pressure": 60
+          }
+         },
+         "add": -15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đề nghị một chuyến đi cuối tuần để gắn kết, hy sinh các bài thi thử.",
+     "tradeoff": "Củng cố mối quan hệ nhưng mất thời gian học quan trọng trước kỳ thi.",
+     "deltas": {
+      "family_pressure": -12,
+      "study_stamina": -10,
+      "financial_runway": -5
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "suitcase",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Gắn kết lại",
+       "text": "Chuyến đi khơi lại sự ấm áp. Bạn trở về với tinh thần sảng khoái, nhưng bị chậm tiến độ học. Bạn phải nhồi nhét nhiều hơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -12,
+        "study_stamina": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Cảm giác tội lỗi",
+       "text": "Bạn dành cả cuối tuần lo lắng về thời gian học bị mất. Người yêu nhận ra. Chuyến đi phản tác dụng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": -5,
+        "study_stamina": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 40
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Bước ngoặt khó tránh"
-   }
-  },
-  "c5": {
-   "id": "c5",
-   "chapter": "Tháng 12 · Tổng kết năm đầu tiên",
-   "title": "Điểm chốt sau một năm",
-   "narrative": "Mười hai tháng trôi qua, mọi đánh đổi trước đó đã tạo thành kết quả cụ thể. Bạn chọn cách khép lại chặng đường này ra sao?",
-   "prompt": "Bạn chốt lại giai đoạn này theo cách nào?",
-   "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "diploma",
    "anim": [
     "archive",
     {
@@ -2530,238 +2181,1547 @@
      "obj": "thesis_volume"
     }
    ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "Tháng 12: Sự đối mặt",
+   "title": "Kỳ thi và lời đề nghị",
+   "narrative": "Tuần thi đến. Sếp gọi bạn vào với lời đề nghị thăng chức, có hiệu lực ngay lập tức. Kỳ thi còn ba ngày. Ghi chú học tập của bạn đã sờn mép. Bạn phải chọn.",
+   "prompt": "Bạn chấp nhận thăng chức và bỏ qua kỳ thi, hay đánh cược tất cả vào bài kiểm tra?",
+   "scene": {
+    "caption": "Tòa nhà văn phòng, 9 giờ sáng. Sếp đẩy một bản hợp đồng qua bàn. Thẻ dự thi của bạn thò ra từ ví."
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Lựa chọn cuối cùng: theo đuổi con đường khu vực tư nhân hay đánh cược vào kỳ thi.",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "Nói thẳng giới hạn và thương lượng rõ",
-     "tradeoff": "Giữ được sự minh bạch lâu dài nhưng dễ căng thẳng trước mắt",
+     "label": "Chấp nhận thăng chức và từ bỏ kỳ thi.",
+     "tradeoff": "Đảm bảo lợi ích tài chính và sự nghiệp ngay lập tức nhưng từ bỏ giấc mơ khu vực công.",
      "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
+      "financial_runway": 12,
+      "market_currency": 12,
+      "study_stamina": -10
      },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
+     "zone": "office_tower",
+     "action": "read_contract",
      "mood": "day",
-     "actorMode": "solo",
+     "actorMode": "duo_tension",
      "prop": "contract",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "Nấc thang doanh nghiệp",
+       "text": "Bạn ký hợp đồng. Mức lương tăng vọt cảm thấy tốt. Kỳ thi trở thành 'có lẽ năm sau'.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
+        "financial_runway": 12,
+        "market_currency": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 70
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o1b",
-       "title": "Đối thoại thẳng thắn tạo ranh giới mới",
-       "text": "Phản ứng ban đầu khá gay gắt, nhưng sau khi bình tĩnh lại mọi thứ trở nên rõ ràng và thực tế hơn.",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "Lồng son",
+       "text": "Việc thăng chức đòi hỏi 70 giờ mỗi tuần. Bạn kiếm nhiều hơn nhưng không có thời gian học. Giấc mơ phai nhạt.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "financial_runway": 12,
+        "study_stamina": -12,
+        "family_pressure": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 45
+          }
+         },
+         "add": -10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "Dồn thêm nguồn lực để bứt phá ngay",
-     "tradeoff": "Tạo đà tiến nhanh nhưng bào mòn tài chính và sức khỏe",
+     "label": "Từ chối thăng chức và tham gia kỳ thi.",
+     "tradeoff": "Mạo hiểm công việc và thu nhập để có cơ hội ổn định, không có gì đảm bảo sẽ đậu.",
      "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
+      "study_stamina": 12,
+      "financial_runway": -10,
+      "risk_tolerance": 12
      },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
+     "zone": "campus_quad",
+     "action": "look_horizon",
      "mood": "dawn",
      "actorMode": "solo",
      "prop": "diploma",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "Đánh cược thành công",
+       "text": "Bạn đậu kỳ thi. Sếp sốc nhưng kính trọng. Bạn có một lựa chọn phải đưa ra.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
+        "study_stamina": 12,
+        "risk_tolerance": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 60
+          }
+         },
+         "add": 15
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o2b",
-       "title": "Nỗ lực cao tạo bước tiến rõ rệt",
-       "text": "Bạn tạo được kết quả cụ thể sớm hơn dự kiến, đổi lại sự mệt mỏi và áp lực chi phí tăng vọt.",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "Trượt mục tiêu",
+       "text": "Bạn trượt hai điểm. Sếp nghe tin và đặt câu hỏi về sự cam kết của bạn. Bạn trở lại vạch xuất phát.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "study_stamina": -10,
+        "financial_runway": -12,
+        "family_pressure": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 45
+          }
+         },
+         "add": -10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "Giảm tốc độ và giữ phương án dự phòng",
-     "tradeoff": "Bảo vệ mức an toàn nhưng chấp nhận tiến chậm hơn",
+     "label": "Thương lượng nghỉ học và tham gia kỳ thi.",
+     "tradeoff": "Giữ công việc nhưng trì hoãn thăng chức và có thể gây oán giận từ sếp.",
      "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
+      "study_stamina": 10,
+      "financial_runway": -5,
+      "risk_tolerance": 5
      },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "Được nghỉ phép",
+       "text": "Sếp miễn cưỡng đồng ý. Bạn học toàn thời gian trong ba ngày. Kỳ thi diễn ra tốt đẹp.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
+        "study_stamina": 12,
+        "financial_runway": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o3b",
-       "title": "Nhịp đi chắc chắn tránh được cú sốc lớn",
-       "text": "Bạn không mạo hiểm tất tay nên giữ được thế chủ động, dù cơ hội bứt phá đến chậm hơn.",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "Có điều kiện",
+       "text": "Sếp đồng ý nhưng mong bạn vẫn sẵn sàng. Việc học bị gián đoạn. Bạn làm ổn, nhưng không xuất sắc.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "study_stamina": 5,
+        "financial_runway": -10
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": -10
+        }
+       ],
        "next": "@end"
       }
      ]
     }
    ],
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "Tháng 1",
+   "title": "Lịch tuyển dụng doanh nghiệp nhà nước",
+   "narrative": "Bạn in lịch tuyển dụng của các doanh nghiệp nhà nước và dán lên trên bàn học. Năm hạn chót nộp đơn nhấp nháy màu đỏ. Bạn cùng phòng liếc qua và lẩm bẩm: 'Mấy chỗ đó toàn là quan hệ thôi, biết chưa.' Bạn phớt lờ cậu ta và bắt đầu điền vào mẫu đơn đầu tiên.",
+   "prompt": "Bạn tiếp cận đợt ứng tuyển đầu tiên vào các doanh nghiệp nhà nước như thế nào?",
+   "scene": {
+    "caption": "Bạn ngồi ở bàn, tờ lịch in sẵn trải ra trước mặt, laptop mở trang nộp đơn."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "laptop",
    "why": {
-    "text": "Phần lớn người đi hướng này thường đánh giá thấp ma sát cảm xúc và chi phí ẩn từ tháng thứ ba đến tháng thứ sáu.",
+    "text": "Tuyển dụng doanh nghiệp nhà nước coi trọng kinh nghiệm dự án hơn điểm thi, nên bạn cần điều chỉnh từng đơn ứng tuyển một cách cẩn thận.",
     "evidence": [
      "e1"
     ]
    },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Điều chỉnh từng đơn ứng tuyển theo dự án cụ thể của doanh nghiệp",
+     "tradeoff": "Bạn dành hàng giờ để tùy chỉnh sơ yếu lý lịch và thư xin việc, đánh đổi giấc ngủ và thời gian học cho những cơ hội khác.",
+     "deltas": {
+      "financial_runway": -5,
+      "study_stamina": -10,
+      "market_currency": 12,
+      "family_pressure": 0,
+      "risk_tolerance": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Cuộc gọi phỏng vấn đầu tiên",
+       "text": "Một nhà tuyển dụng của doanh nghiệp nhà nước gửi email: họ ấn tượng với phần mô tả dự án bạn đã điều chỉnh và muốn sắp xếp một buổi phỏng vấn vòng đầu.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "study_stamina": -5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_currency": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Hộp thư im lặng",
+       "text": "Nhiều tuần trôi qua không có hồi âm. Những nỗ lực điều chỉnh của bạn dường như vô ích, và sự nghi ngờ len lỏi về con đường này.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -5,
+        "study_stamina": -5,
+        "risk_tolerance": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Nộp rộng rãi vào nhiều doanh nghiệp nhà nước với sơ yếu lý lịch chung",
+     "tradeoff": "Bạn thả lưới rộng nhưng có nguy cơ tỏ ra thiếu tập trung, và việc thiếu tùy chỉnh có thể làm giảm cơ hội của bạn.",
+     "deltas": {
+      "financial_runway": -2,
+      "study_stamina": -5,
+      "market_currency": 5,
+      "family_pressure": 5,
+      "risk_tolerance": 10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Nhiều phản hồi",
+       "text": "Một số doanh nghiệp nhà nước mời bạn làm bài kiểm tra trực tuyến. Số lượng nhiều khiến bạn yên tâm, dù bạn không chắc nên ưu tiên cái nào.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 5,
+        "risk_tolerance": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Từ chối chung chung",
+       "text": "Hầu hết đơn ứng tuyển bị trả lại với thư từ chối mẫu. Bạn tự hỏi liệu cách tiếp cận rộng rãi của mình có phải là dấu hiệu của sự tuyệt vọng không.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -5,
+        "risk_tolerance": -5,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "market_currency": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Nhờ một người quen của gia đình có mối quan hệ giới thiệu",
+     "tradeoff": "Bạn dựa vào một mối quan hệ cá nhân, điều này có thể tăng cơ hội nhưng có thể giống như thừa nhận bạn không thể tự làm được.",
+     "deltas": {
+      "financial_runway": -2,
+      "study_stamina": -5,
+      "market_currency": 10,
+      "family_pressure": 10,
+      "risk_tolerance": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Được giới thiệu chấp nhận",
+       "text": "Người quen của gia đình đồng ý chuyển sơ yếu lý lịch của bạn đến phòng nhân sự. Bạn cảm thấy vừa nhẹ nhõm vừa không thoải mái vì phải dựa vào quan hệ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "family_pressure": -10,
+        "risk_tolerance": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Từ chối ngượng ngùng",
+       "text": "Người bạn đó lịch sự từ chối, viện lý do thay đổi chính sách. Lời từ chối đau hơn vì nó mang tính cá nhân.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -10,
+        "family_pressure": 10,
+        "risk_tolerance": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
    "tags": [
     "study",
     "civil_exam"
-   ],
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "Tháng 4",
+   "title": "Đà tiến tại hội chợ việc làm doanh nghiệp nhà nước",
+   "narrative": "Bạn tham dự hội chợ việc làm của các doanh nghiệp nhà nước tại trường. Các nhà tuyển dụng gật đầu với bộ hồ sơ dự án của bạn. Một người đưa bạn danh thiếp và nói: 'Chúng tôi cần những người như bạn.' Lần đầu tiên, con đường vào doanh nghiệp nhà nước trở nên thật sự.",
+   "prompt": "Bạn tận dụng đà tiến này như thế nào?",
    "scene": {
-    "caption": "Điểm chốt sau một năm"
-   }
+    "caption": "Bạn đứng trong hội trường đông đúc, ôm một xấp sơ yếu lý lịch và vài tấm danh thiếp."
+   },
+   "zone": "campus_quad",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "solo",
+   "prop": "diploma",
+   "why": {
+    "text": "Doanh nghiệp nhà nước coi trọng kinh nghiệm dự án, và hồ sơ của bạn đang thu hút sự chú ý. Giờ bạn phải quyết định nơi nào để dồn sức.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Theo đuổi ngay nhà tuyển dụng quan tâm",
+     "tradeoff": "Bạn gác lại các đơn ứng tuyển khác để theo đuổi mối này, có nguy cơ bỏ lỡ cơ hội nếu nó không thành.",
+     "deltas": {
+      "financial_runway": -5,
+      "study_stamina": -10,
+      "market_currency": 12,
+      "family_pressure": -5,
+      "risk_tolerance": 10
+     },
+     "zone": "campus_quad",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "diploma",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Lên lịch phỏng vấn vòng hai",
+       "text": "Nhà tuyển dụng phản hồi trong vài giờ, ấn tượng với sự chủ động của bạn. Bạn sắp xếp một buổi phỏng vấn vòng hai vào tuần sau.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "risk_tolerance": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_currency": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Phản hồi chậm trễ",
+       "text": "Nhà tuyển dụng mất vài ngày mới trả lời, và dấu vết có vẻ nguội lạnh. Bạn lo rằng mình đã đầu tư quá nhiều vào một mối.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -5,
+        "risk_tolerance": -5,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Tham dự thêm nhiều hội chợ và thu thập liên hệ",
+     "tradeoff": "Bạn dàn trải mỏng, nhưng xây dựng được mạng lưới lớn hơn có thể có lợi sau này.",
+     "deltas": {
+      "financial_runway": -10,
+      "study_stamina": -5,
+      "market_currency": 10,
+      "family_pressure": 5,
+      "risk_tolerance": 5
+     },
+     "zone": "campus_quad",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "diploma",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Mở rộng mạng lưới",
+       "text": "Bạn thu thập được cả tá danh thiếp. Một số nhà tuyển dụng nhớ đến sự nhiệt tình của bạn, và bạn cảm thấy tự tin hơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "risk_tolerance": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Quá tải và phân tán",
+       "text": "Bạn mất dấu nhà tuyển dụng nào là ai. Dòng thông tin ồ ạt khiến bạn lo lắng hơn trước.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -5,
+        "study_stamina": -5,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Tập trung vào việc chuẩn bị phỏng vấn cho mối bạn đang có",
+     "tradeoff": "Bạn đầu tư thời gian vào việc chuẩn bị, nhưng bỏ bê các đơn ứng tuyển khác và có nguy cơ mất đà.",
+     "deltas": {
+      "financial_runway": -5,
+      "study_stamina": -10,
+      "market_currency": 10,
+      "family_pressure": 0,
+      "risk_tolerance": 0
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Phong thái tự tin",
+       "text": "Sự chuẩn bị kỹ lưỡng của bạn được đền đáp. Người phỏng vấn gật đầu tán thưởng và nói bạn sẽ sớm nhận được phản hồi.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "study_stamina": -5,
+        "risk_tolerance": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Vấp ngã trong phỏng vấn",
+       "text": "Bạn bí một câu hỏi quan trọng và ra về với cảm giác chán nản. Sự chuẩn bị chưa đủ.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -10,
+        "study_stamina": -5,
+        "risk_tolerance": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "Tháng 4",
+   "title": "Thư từ chối",
+   "narrative": "Một phong bì mỏng đến từ doanh nghiệp nhà nước mà bạn mơ ước nhất. Lá thư từ chối lịch sự nhưng dứt khoát. Mẹ bạn gọi điện tối hôm đó, hỏi thăm tiến độ. Bạn nhìn chằm chằm vào lá thư, tự hỏi liệu con đường vào doanh nghiệp nhà nước có khắc nghiệt như kỳ thi công chức không.",
+   "prompt": "Bạn phản ứng thế nào trước thất bại này?",
+   "scene": {
+    "caption": "Bạn ngồi trên giường, lá thư từ chối bị vò nát trong tay, điện thoại rung lên vì cuộc gọi của mẹ."
+   },
+   "zone": "night_apartment",
+   "action": "read_contract",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "Bị từ chối thì đau, nhưng tuyển dụng doanh nghiệp nhà nước thường có nhiều vòng và nhiều vị trí. Cách bạn xoay chuyển lúc này rất quan trọng.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Nộp lại vào các doanh nghiệp nhà nước khác với sự tập trung mới",
+     "tradeoff": "Bạn dồn sức vào các đơn ứng tuyển doanh nghiệp nhà nước, bỏ qua phương án dự phòng khu vực tư nhân, có thể khiến bạn trắng tay.",
+     "deltas": {
+      "financial_runway": -10,
+      "study_stamina": -10,
+      "market_currency": 10,
+      "family_pressure": 5,
+      "risk_tolerance": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Cơ hội mới",
+       "text": "Một doanh nghiệp nhà nước nhỏ hơn phản hồi tích cực với đơn ứng tuyển đã sửa đổi của bạn. Bạn cảm thấy một tia hy vọng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "risk_tolerance": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_currency": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Lại bị từ chối",
+       "text": "Lần từ chối thứ hai đau hơn. Bạn bắt đầu đặt câu hỏi liệu ngành học của mình có được coi trọng không.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -5,
+        "study_stamina": -5,
+        "risk_tolerance": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Chuyển sang nộp đơn vào khu vực tư nhân làm dự phòng",
+     "tradeoff": "Bạn mở rộng tìm kiếm, nhưng chia đôi sức lực và có nguy cơ mất tập trung vào mục tiêu doanh nghiệp nhà nước.",
+     "deltas": {
+      "financial_runway": -5,
+      "study_stamina": -5,
+      "market_currency": 5,
+      "family_pressure": -5,
+      "risk_tolerance": 10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Khu vực tư nhân quan tâm",
+       "text": "Một công ty cỡ trung mời bạn phỏng vấn. Mức lương thấp hơn, nhưng đó là một tấm lưới an toàn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 10,
+        "market_currency": 5,
+        "risk_tolerance": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Không có hồi âm",
+       "text": "Đơn ứng tuyển vào khu vực tư nhân của bạn biến mất trong im lặng. Phương án dự phòng cũng chông chênh không kém.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_runway": -5,
+        "market_currency": -5,
+        "risk_tolerance": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "market_currency": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Nhờ giáo sư của bạn giới thiệu mối quan hệ trong doanh nghiệp nhà nước",
+     "tradeoff": "Bạn tận dụng mối quan hệ học thuật, có thể giống như van xin, nhưng có thể mở ra cánh cửa.",
+     "deltas": {
+      "financial_runway": 0,
+      "study_stamina": -5,
+      "market_currency": 10,
+      "family_pressure": 10,
+      "risk_tolerance": -5
+     },
+     "zone": "campus_quad",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "diploma",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Giáo sư giúp đỡ",
+       "text": "Giáo sư của bạn gọi điện và sắp xếp cho bạn một buổi trò chuyện không chính thức với một quản lý doanh nghiệp nhà nước. Bạn cảm thấy vừa biết ơn vừa xấu hổ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "family_pressure": -10,
+        "risk_tolerance": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Giáo sư từ chối",
+       "text": "Giáo sư của bạn nói không thể giúp. Lời từ chối khiến bạn cảm thấy nhỏ bé và đơn độc trong cuộc chiến này.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -5,
+        "family_pressure": 5,
+        "risk_tolerance": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "Tháng 8",
+   "title": "Buổi phỏng vấn cuối cùng",
+   "narrative": "Bạn ngồi trong một phòng họp vô trùng, ba người phỏng vấn ngồi đối diện. Họ hỏi về kinh nghiệm dự án và lý do bạn chọn doanh nghiệp nhà nước. Giọng bạn run rẩy, rồi vững lại. Đây là khoảnh khắc bạn đã nỗ lực vì nó.",
+   "prompt": "Bạn xử lý buổi phỏng vấn cuối cùng như thế nào?",
+   "scene": {
+    "caption": "Bạn ngồi trong phòng họp sáng sủa, đối diện với hội đồng ba người phỏng vấn."
+   },
+   "zone": "office_tower",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Các buổi phỏng vấn cuối của doanh nghiệp nhà nước thường kiểm tra cả kiến thức chuyên môn và sự phù hợp văn hóa. Sự chuẩn bị và tính chân thật của bạn rất quan trọng.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Nhấn mạnh cam kết lâu dài của bạn với doanh nghiệp",
+     "tradeoff": "Bạn nghiêng về sự ổn định, nhưng có thể tỏ ra cứng nhắc hoặc quá thận trọng.",
+     "deltas": {
+      "financial_runway": 0,
+      "study_stamina": -5,
+      "market_currency": 10,
+      "family_pressure": -5,
+      "risk_tolerance": -5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Hội đồng ấn tượng",
+       "text": "Những người phỏng vấn gật đầu, ghi nhận sự tận tụy của bạn. Một người nói: 'Ở đây chúng tôi coi trọng lòng trung thành.' Bạn ra về với cảm giác hy vọng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "family_pressure": -5,
+        "risk_tolerance": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Bị coi là cứng nhắc",
+       "text": "Hội đồng thăm dò khả năng thích ứng của bạn. Bạn vấp, và căn phòng trở nên lạnh lẽo hơn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -10,
+        "risk_tolerance": -5,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Làm nổi bật kinh nghiệm dự án với kết quả cụ thể",
+     "tradeoff": "Bạn tập trung vào năng lực kỹ thuật, nhưng có thể bỏ qua sự phù hợp văn hóa mà họ tìm kiếm.",
+     "deltas": {
+      "financial_runway": 0,
+      "study_stamina": -10,
+      "market_currency": 12,
+      "family_pressure": 0,
+      "risk_tolerance": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Được khen về kỹ thuật",
+       "text": "Phần trình bày chi tiết về dự án của bạn gây ấn tượng với hội đồng. Họ đặt câu hỏi tiếp theo với sự quan tâm thực sự.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 12,
+        "risk_tolerance": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_currency": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Quá kỹ thuật",
+       "text": "Mắt hội đồng trở nên mờ đục khi bạn đi sâu vào thuật ngữ. Họ muốn tư duy tổng thể hơn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -5,
+        "study_stamina": -5,
+        "risk_tolerance": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đặt những câu hỏi sâu sắc về tương lai của doanh nghiệp",
+     "tradeoff": "Bạn thể hiện sự quan tâm, nhưng có thể bị coi là thách thức hoặc quá tò mò.",
+     "deltas": {
+      "financial_runway": 0,
+      "study_stamina": -5,
+      "market_currency": 10,
+      "family_pressure": -5,
+      "risk_tolerance": 10
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Đối thoại cởi mở",
+       "text": "Hội đồng đánh giá cao sự tò mò của bạn và dành thêm thời gian thảo luận về kế hoạch chiến lược của họ. Bạn cảm thấy một sự kết nối.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "risk_tolerance": 10,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Phản ứng phòng thủ",
+       "text": "Một người phỏng vấn cau mày trước câu hỏi của bạn, và bầu không khí trở nên căng thẳng. Bạn hối hận vì đã đẩy xa.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -5,
+        "risk_tolerance": -5,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "risk_tolerance": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "Tháng 12",
+   "title": "Quyết định nhận việc",
+   "narrative": "Một email đến: bạn được nhận vào làm tại một doanh nghiệp nhà nước. Mức lương khiêm tốn nhưng ổn định, phúc lợi tốt. Mẹ bạn vui mừng. Người bạn làm trong ngành công nghệ chế giễu. Bạn nhìn chằm chằm vào hợp đồng, bút cầm tay.",
+   "prompt": "Bạn có ký hợp đồng với doanh nghiệp nhà nước không?",
+   "scene": {
+    "caption": "Bạn ngồi ở bàn ăn, hợp đồng trải ra trước mặt, bút đặt trên dòng chữ ký."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "Đây là đỉnh cao của con đường vào doanh nghiệp nhà nước. Quyết định phụ thuộc vào ưu tiên của bạn: sự ổn định, sự chấp thuận của gia đình, hay những giấc mơ khác.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ký hợp đồng và đón nhận sự ổn định",
+     "tradeoff": "Bạn chấp nhận một tương lai có thể đoán trước, có thể đánh đổi thu nhập cao hơn hoặc sự phiêu lưu.",
+     "deltas": {
+      "financial_runway": 12,
+      "study_stamina": 0,
+      "market_currency": 10,
+      "family_pressure": -12,
+      "risk_tolerance": -10
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "An tâm",
+       "text": "Bạn ký, và một gánh nặng được trút bỏ. Mẹ bạn khóc vì vui. Sự ổn định giống như một tấm chăn ấm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 10,
+        "family_pressure": -10,
+        "risk_tolerance": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Nghi ngờ dai dẳng",
+       "text": "Bạn ký, nhưng một giọng nói thì thầm rằng bạn đã an phận. Sự ổn định giống như một cái lồng hơn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_runway": 5,
+        "family_pressure": -5,
+        "risk_tolerance": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "risk_tolerance": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Thương lượng để có mức lương cao hơn hoặc vị trí tốt hơn",
+     "tradeoff": "Bạn mạo hiểm với lời đề nghị bằng cách đòi hỏi thêm, nhưng có thể giành được vị trí tốt hơn.",
+     "deltas": {
+      "financial_runway": 10,
+      "study_stamina": -5,
+      "market_currency": 12,
+      "family_pressure": -5,
+      "risk_tolerance": 10
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Thương lượng thành công",
+       "text": "Doanh nghiệp nhà nước đồng ý với mức lương cao hơn một chút và một vị trí phù hợp hơn với kỹ năng của bạn. Bạn cảm thấy được coi trọng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 12,
+        "market_currency": 10,
+        "risk_tolerance": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_currency": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Lời đề nghị bị rút lại",
+       "text": "Doanh nghiệp nhà nước rút lại lời đề nghị, viện lý do hạn chế ngân sách. Bạn chẳng còn gì.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_runway": -12,
+        "market_currency": -10,
+        "risk_tolerance": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Từ chối và theo đuổi một lời đề nghị mạo hiểm hơn ở khu vực tư nhân",
+     "tradeoff": "Bạn rời bỏ sự ổn định để đổi lấy phần thưởng cao hơn tiềm năng, nhưng có nguy cơ bất ổn.",
+     "deltas": {
+      "financial_runway": -10,
+      "study_stamina": 0,
+      "market_currency": 5,
+      "family_pressure": 12,
+      "risk_tolerance": 12
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Con đường mới thú vị",
+       "text": "Bạn từ chối lời đề nghị của doanh nghiệp nhà nước và nhận một công việc ở khu vực tư nhân với mức lương cao hơn và tiềm năng phát triển. Rủi ro thật phấn khích.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 12,
+        "market_currency": 10,
+        "risk_tolerance": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Hối tiếc và bất định",
+       "text": "Lời đề nghị từ khu vực tư nhân không thành, và bạn rơi vào cảnh thất nghiệp cùng gia đình thất vọng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_runway": -12,
+        "family_pressure": 12,
+        "risk_tolerance": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
   }
  },
  "endings": [
   {
-   "id": "strong",
-   "title": "Vững vàng bứt phá với ranh giới rõ ràng",
-   "summary": "Bạn giữ được nền tảng cốt lõi qua những va chạm thực tế và giành lại quyền chủ động dài hạn.",
-   "uncertain": [
-    "Đừng chủ quan trước những vết nứt nhỏ về cảm xúc hoặc sự mệt mỏi tích tụ."
-   ],
+   "id": "ending_steady_landing",
+   "title": "Hạ cánh ổn định",
+   "summary": "Cuộc chạy nước rút kỷ luật của bạn đã được đền đáp. Bạn vượt qua bài thi viết và phỏng vấn, và ngày dừng lỗ không bao giờ đến.",
    "if": {
     "min": {
-     "momentum": 58
+     "study_stamina": 70,
+     "financial_runway": 60
     }
+   },
+   "uncertain": [
+    "Liệu văn hóa của phòng ban cụ thể có phù hợp với tính cách của bạn không",
+    "Bạn thích nghi nhanh đến đâu với mức lương cố định sau nhiều năm bất định"
+   ],
+   "conclusion": {
+    "headline": "Kỷ luật đã biến một canh bạc thành một kế hoạch.",
+    "fitWhen": "Bạn có tiết kiệm, một căn phòng yên tĩnh và một vai trò mục tiêu phù hợp với chuyên ngành.",
+    "watchOut": "Đừng để sự an toàn của vị trí biến thành sự tự mãn về phát triển.",
+    "takeaways": [
+     "Viết ngày dừng lỗ trước khi bạn bắt đầu, không phải sau khi bạn thất bại",
+     "Theo dõi điểm thi thử hàng tuần để biết bạn có đúng tiến độ không",
+     "Giữ một kỹ năng có giá trị trên thị trường luôn ấm trong trường hợp kế hoạch bị trượt"
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "Vững vàng bứt phá với ranh giới rõ ràng: Bạn giữ được nền tảng cốt lõi qua những va chạm thực tế và giành lại quyền chủ động dài hạn.",
-    "fitWhen": "Hướng đi này thực sự khả thi khi bạn duy trì kỷ luật tài chính và sự minh bạch như vừa rồi.",
-    "watchOut": "Đừng chủ quan trước những vết nứt nhỏ về cảm xúc hoặc sự mệt mỏi tích tụ.",
-    "takeaways": [
-     "Dành hai tuần kiểm chứng giả định rủi ro nhất bằng dữ liệu hoặc trải nghiệm thật.",
-     "Ngồi lại trao đổi thẳng thắn với người liên quan về giới hạn tiền bạc và thời gian.",
-     "Đặt mốc ngày cụ thể để đánh giá lại bằng chứng thực tế trước khi bước tiếp."
-    ]
-   }
+   ]
   },
   {
-   "id": "strain",
-   "title": "Có tiến triển nhưng sức bền đã báo động",
-   "summary": "Bạn đạt được kết quả trước mắt, nhưng áp lực kéo dài đang bào mòn tinh thần và sự gắn kết.",
+   "id": "ending_double_track",
+   "title": "Đường đôi",
+   "summary": "Bạn giữ được việc tư nhân và vẫn đạt điểm chuẩn kỳ thi. Lương cho bạn đòn bẩy, và lời mời cho bạn một lựa chọn thực sự.",
+   "if": {
+    "min": {
+     "market_currency": 65,
+     "risk_tolerance": 55
+    }
+   },
    "uncertain": [
-    "Rủi ro lớn nhất nằm ở việc đánh đổi sức khỏe và sự bình yên lấy tốc độ ngắn hạn."
+    "Liệu bạn có thể duy trì việc học buổi tối cho mùa thứ hai nếu cần không",
+    "Phản ứng của công ty nếu họ biết bạn đang phỏng vấn ở nơi khác"
    ],
+   "conclusion": {
+    "headline": "Hai cánh cửa mở tốt hơn một cánh cửa bị ép.",
+    "fitWhen": "Kỹ năng của bạn đang được săn đón và bạn có thể bảo vệ một khung giờ học hàng đêm.",
+    "watchOut": "Sự kiệt sức len lỏi một cách âm thầm khi công việc và học tập chia sẻ cùng giờ.",
+    "takeaways": [
+     "Thương lượng một giờ kết thúc cố định tại nơi làm việc trước khi bạn cam kết ôn thi buổi tối",
+     "Dùng bài thi thử cuối tuần để mô phỏng áp lực thi thật",
+     "Tiết kiệm một phần lương mỗi tháng làm quỹ cho mùa thi thứ hai"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "ending_soe_side_door",
+   "title": "Cửa hông",
+   "summary": "Bạn bỏ qua sự chen chúc của kỳ thi công chức và có được một vị trí ở doanh nghiệp nhà nước. Lương khiêm tốn, nhưng hợp đồng đã ký và nỗi lo tan biến.",
+   "if": {
+    "min": {
+     "family_pressure": 60,
+     "financial_runway": 45
+    }
+   },
+   "uncertain": [
+    "Liệu việc thăng tiến chậm có làm bạn thất vọng trong năm năm tới không",
+    "Việc chuyển chỗ thay đổi cuộc sống hàng ngày và các mối quan hệ của bạn đến mức nào"
+   ],
+   "conclusion": {
+    "headline": "Sự ổn định đến qua một cánh cửa bạn không ngờ tới.",
+    "fitWhen": "Chuyên ngành của bạn phù hợp với danh sách tuyển dụng của doanh nghiệp nhà nước và việc chuyển chỗ là chấp nhận được.",
+    "watchOut": "Các quy định nội bộ cứng nhắc có thể chặt chẽ như bất kỳ cơ quan chính phủ nào.",
+    "takeaways": [
+     "Đọc lịch tuyển dụng của doanh nghiệp nhà nước sớm và nộp vào năm vị trí",
+     "Làm nổi bật kinh nghiệm dự án, không chỉ điểm thi, trong buổi phỏng vấn",
+     "Hỏi nhân viên hiện tại về tốc độ thăng tiến trước khi ký hợp đồng"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "ending_stop_loss_pivot",
+   "title": "Chuyển hướng theo điểm dừng lỗ",
+   "summary": "Mùa thi kết thúc mà không đỗ. Bạn tôn trọng điểm dừng lỗ, gấp sổ lại và chuyển sang thị trường tư nhân với một câu chuyện rõ ràng.",
    "if": {
     "max": {
-     "wellbeing": 44
+     "study_stamina": 45
     }
+   },
+   "uncertain": [
+    "Liệu nhà tuyển dụng có chấp nhận lời giải thích về khoảng trống của bạn không",
+    "Bạn có cảm thấy hối tiếc khi mùa thi tiếp theo mở ra không"
+   ],
+   "conclusion": {
+    "headline": "Điểm dừng lỗ đã hoạt động đúng như thiết kế.",
+    "fitWhen": "Điểm thi thử của bạn chững lại và tiền tiết kiệm cạn dần.",
+    "watchOut": "Đừng trôi vào mùa thứ hai mà không có kế hoạch mới và tiền mới.",
+    "takeaways": [
+     "Trình bày khoảng trống như một dự án tập trung với nỗ lực đo lường được",
+     "Nộp vào các vai trò coi trọng kỷ luật thi cử và thói quen phân tích",
+     "Đặt ra quy tắc ngay bây giờ: không thử lần hai nếu không có việc làm hoặc tiết kiệm mới"
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "Có tiến triển nhưng sức bền đã báo động: Bạn đạt được kết quả trước mắt, nhưng áp lực kéo dài đang bào mòn tinh thần và sự gắn kết.",
-    "fitWhen": "Mục tiêu là đúng nhưng tốc độ hiện tại khó duy trì lâu dài nếu không giảm tải.",
-    "watchOut": "Rủi ro lớn nhất nằm ở việc đánh đổi sức khỏe và sự bình yên lấy tốc độ ngắn hạn.",
-    "takeaways": [
-     "Dành hai tuần kiểm chứng giả định rủi ro nhất bằng dữ liệu hoặc trải nghiệm thật.",
-     "Ngồi lại trao đổi thẳng thắn với người liên quan về giới hạn tiền bạc và thời gian.",
-     "Đặt mốc ngày cụ thể để đánh giá lại bằng chứng thực tế trước khi bước tiếp."
-    ]
-   }
+   ]
   },
   {
-   "id": "balanced",
-   "title": "Tỉnh táo nhìn rõ đánh đổi, vẫn còn quyền chọn",
-   "summary": "Lượt mô phỏng không tô hồng kết quả, nhưng giúp bạn nhìn thấu điều kiện thật trước khi cam kết.",
-   "uncertain": [
-    "Hãy đặc biệt cảnh giác với những kỳ vọng ngầm chưa từng nói thẳng với nhau."
-   ],
+   "id": "ending_open_road",
+   "title": "Con đường mở",
+   "summary": "Không có con đường nào chiếm ưu thế. Bạn kết hợp học buổi tối, nộp đơn vào doanh nghiệp nhà nước và phỏng vấn tư nhân, và để thị trường quyết định.",
    "if": {},
+   "uncertain": [
+    "Cơ hội nào sẽ thực sự đến trước",
+    "Liệu việc dàn trải nỗ lực có làm yếu đi từng con đường không"
+   ],
+   "conclusion": {
+    "headline": "Khi bản đồ không rõ ràng, hãy tiếp tục di chuyển trên nhiều con đường.",
+    "fitWhen": "Tiền tiết kiệm của bạn mỏng và không có con đường nào có lợi thế rõ ràng.",
+    "watchOut": "Dàn trải trên ba con đường có thể có nghĩa là mất đà trên tất cả.",
+    "takeaways": [
+     "Xếp hạng ba con đường theo hạn chót và cho mỗi con đường một khung giờ cố định hàng tuần",
+     "Bỏ con đường yếu nhất sau một tháng dữ liệu thực tế",
+     "Giữ một cuốn nhật ký nộp đơn bằng văn bản để không bỏ sót điều gì"
+    ]
+   },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "Tỉnh táo nhìn rõ đánh đổi, vẫn còn quyền chọn: Lượt mô phỏng không tô hồng kết quả, nhưng giúp bạn nhìn thấu điều kiện thật trước khi cam kết.",
-    "fitWhen": "Hướng đi này phù hợp nhất khi bạn kiểm chứng xong quỹ dự phòng và sự đồng thuận của người liên quan.",
-    "watchOut": "Hãy đặc biệt cảnh giác với những kỳ vọng ngầm chưa từng nói thẳng với nhau.",
-    "takeaways": [
-     "Dành hai tuần kiểm chứng giả định rủi ro nhất bằng dữ liệu hoặc trải nghiệm thật.",
-     "Ngồi lại trao đổi thẳng thắn với người liên quan về giới hạn tiền bạc và thời gian.",
-     "Đặt mốc ngày cụ thể để đánh giá lại bằng chứng thực tế trước khi bước tiếp."
-    ]
-   }
+   ]
   }
  ],
  "evidence": [
@@ -2769,10 +3729,10 @@
    "id": "e1",
    "provenance": "zhihu_official_api",
    "insight_type": "experience",
-   "claim": "Zhihu account: 考公真的是普通家庭孩子的最优选择吗?放弃高薪私企工作去考公值不值?",
-   "detail": "Zhihu account: 考公真的是普通家庭孩子的最优选择吗?放弃高薪私企工作去考公值不值? (Người chia sẻ trải nghiệm thực tế trên Zhihu. Trải nghiệm cá nhân trên Zhihu, cần đối chiếu với bối cảnh của bạn.)",
-   "context": "Người chia sẻ trải nghiệm thực tế trên Zhihu",
-   "limitations": "Trải nghiệm cá nhân trên Zhihu, cần đối chiếu với bối cảnh của bạn.",
+   "claim": "Hãy nhận lương cao trước, rồi ôn thi công chức trong khi đi làm trước tuổi ba mươi.",
+   "detail": "Bài viết lập luận rằng sinh viên mới tốt nghiệp mong muốn lương cao sớm nhất, vì vậy nắm lấy một lời mời làm việc ở khu vực tư nhân và ôn thi công chức trong lúc đi làm là sự kết hợp tốt nhất. Bài viết ghi nhận số lượng đăng ký thi kỷ lục và bạn bè từ bỏ công việc internet ba trăm ngàn tệ để ôn thi toàn thời gian, sau đó cân nhắc liệu đó là một con đường ổn định hay một lối thoát khỏi cạnh tranh.",
+   "context": "Số người dự thi kỷ lục, lương cao so với ổn định",
+   "limitations": "Giả định lương vẫn cao và sức lực vẫn duy trì",
    "source_title": "考公真的是普通家庭孩子的最优选择吗?放弃高薪私企工作去考公值不值?",
    "excerpt": "阶段性需求不同，刚毕业有高薪机会就先抓住，挣几年高薪，然后在职考公，争取在30岁之前上岸，这是最优组合。 在毕业后，从学生转向职场的初期阶段，毫无疑问是最渴望高薪的，尤其是一路苦过来的孩子们。 2026年国考报名人数突破370万，报录比高达98:1，创历史新高。身边越来越多的朋友放弃互联网大厂年薪30万+的工作，选择全职备考公务员。有人说考公是普通家庭孩子最稳妥的出路，也有人说这是浪费青春、逃避现",
    "source_url": "https://www.zhihu.com/question/2040818552760964809/answer/2042160256684446457",
@@ -2785,11 +3745,11 @@
   {
    "id": "e2",
    "provenance": "zhihu_official_api",
-   "insight_type": "risk",
-   "claim": "Zhihu account: 考公、考编和企业秋招同时准备,怎样判断自己更适合哪条路?",
-   "detail": "Zhihu account: 考公、考编和企业秋招同时准备,怎样判断自己更适合哪条路? (Người chia sẻ trải nghiệm thực tế trên Zhihu. Trải nghiệm cá nhân trên Zhihu, cần đối chiếu với bối cảnh của bạn.)",
-   "context": "Người chia sẻ trải nghiệm thực tế trên Zhihu",
-   "limitations": "Trải nghiệm cá nhân trên Zhihu, cần đối chiếu với bối cảnh của bạn.",
+   "insight_type": "challenge",
+   "claim": "Thi công chức và tuyển dụng doanh nghiệp đo lường những thứ khác nhau, vì vậy đừng dùng một thước đo.",
+   "detail": "Tác giả nói rằng việc chuẩn bị cho kỳ thi công chức, thi đơn vị sự nghiệp công lập và tuyển dụng doanh nghiệp mùa thu cùng một lúc không sai tự nó. Sai lầm là đánh giá cả ba bằng cùng một tiêu chuẩn. Thi công chức kiểm tra việc vào hệ thống ổn định thông qua điểm viết, sự phù hợp chuyên ngành, phỏng vấn và xét duyệt chính trị, trong khi tuyển dụng doanh nghiệp kiểm tra giá trị bạn có thể tạo ra, vì vậy hai bên đòi hỏi sự chuẩn bị khác nhau và tự đánh giá khác nhau.",
+   "context": "Ba con đường cùng lúc, hai thước đo khác nhau",
+   "limitations": "Không nói cách phân chia thời gian hạn chế",
    "source_title": "考公、考编和企业秋招同时准备,怎样判断自己更适合哪条路?",
    "excerpt": "先说一个基本判断：三条路同时准备，本身不算错，错的是很多人拿同一把尺子去量它们，越量越乱。考公考编和企业秋招，评的是两种完全不同的东西，你得先承认这一点。 一、它们到底在评什么 考公考编评的是稳定进入一个体系的能力：笔试分数、专业匹配、面试表现、政审条件。这套东西确定性很强，规则写在明面上，努力和结果是线性关系，代价是赛道拥挤、周期长、可选择的空间小。 企业秋招评的是你这个人能创造多少价值：项目经",
    "source_url": "https://www.zhihu.com/question/2096642243906094159/answer/2107945297787868635",
@@ -2803,10 +3763,10 @@
    "id": "e3",
    "provenance": "zhihu_official_api",
    "insight_type": "contradiction",
-   "claim": "Zhihu account: 如何看待马督工「宁可什么不干,锻炼身体,也不要去考公」的观点?",
-   "detail": "Zhihu account: 如何看待马督工「宁可什么不干,锻炼身体,也不要去考公」的观点? (Người chia sẻ trải nghiệm thực tế trên Zhihu. Trải nghiệm cá nhân trên Zhihu, cần đối chiếu với bối cảnh của bạn.)",
-   "context": "Người chia sẻ trải nghiệm thực tế trên Zhihu",
-   "limitations": "Trải nghiệm cá nhân trên Zhihu, cần đối chiếu với bối cảnh của bạn.",
+   "claim": "Nếu bạn có thể ngồi yên và học, ôn thi toàn thời gian có thể là một cuộc sống tốt.",
+   "detail": "Đáp lại quan điểm rằng nên tập thể dục thay vì thi công chức, tác giả chỉ ra một người đàn ông đã ôn thi đến cuối tuổi ba mươi mà vẫn trông trẻ. Bài viết lập luận rằng việc chế giễu những người như vậy là sai lầm, vì hầu hết người lao động kiếm được ít sau khi nỗ lực kiệt sức, và rằng một tính cách điềm tĩnh, phù hợp với việc học khiến thời gian ôn thi thực sự có giá trị thay vì lãng phí.",
+   "context": "Ôn thi dài hạn, chế giễu so với tôn trọng",
+   "limitations": "Một giai thoại, bỏ qua chi phí cơ hội",
    "source_title": "如何看待马督工「宁可什么不干,锻炼身体,也不要去考公」的观点?",
    "excerpt": "最典型的例子是脱产备考（虽然此处备的是高考）到接近四十岁的唐尚珺，看起来还是二十多岁的小伙子，同龄人大都是中年油腻大肚腩秃发男了，比唐多挣的那么点钱（甚至我估计许多人的收入不如唐），要么套在房子里要么砸给老婆孩子 之前网络上很多人嘲讽唐尚珺读书读傻了，我觉得挺可笑的，你累死累活赚的那点钱，付出代价做牛做马也就勉强养家糊口罢了，好意思嘲笑别人吗？ 如果性格适合读书备考，能静得下心来，备考生活绝对是对",
    "source_url": "https://www.zhihu.com/question/2008540584479044378/answer/2061092765816053817",
@@ -2819,11 +3779,11 @@
   {
    "id": "e4",
    "provenance": "zhihu_official_api",
-   "insight_type": "challenge",
-   "claim": "Zhihu account: 目前形势,进体制是不是最优解?",
-   "detail": "Zhihu account: 目前形势,进体制是不是最优解? (Người chia sẻ trải nghiệm thực tế trên Zhihu. Trải nghiệm cá nhân trên Zhihu, cần đối chiếu với bối cảnh của bạn.)",
-   "context": "Người chia sẻ trải nghiệm thực tế trên Zhihu",
-   "limitations": "Trải nghiệm cá nhân trên Zhihu, cần đối chiếu với bối cảnh của bạn.",
+   "insight_type": "risk",
+   "claim": "Trong và ngoài hệ thống, khoảng cách về phần thưởng có thể là hai mươi trên một.",
+   "detail": "Khi làm nhân viên dịch vụ khách hàng ngân hàng được phái cử, tác giả thấy một nhân viên chính thức trẻ đến với tin đồn thưởng cuối năm sáu trăm ngàn, so với ba mươi ngàn của tác giả. Bài viết tính rằng hai mươi năm tiết kiệm sẽ khó bằng một năm của cô ấy, và lập luận rằng bên ngoài hệ thống, ngay cả khi cày cuốc tuyệt vọng, bạn vẫn sợ bị sa thải trong khi trần của bạn có thể là sàn của cô ấy.",
+   "context": "Nhân viên phái cử so với nhân viên chính thức",
+   "limitations": "Tiền thưởng dựa trên tin đồn, một nơi làm việc duy nhất",
    "source_title": "目前形势,进体制是不是最优解?",
    "excerpt": "我一篇在银行做劳务派遣客服的时候，有一天卡中心空降了一个94年的领导。她是正儿八经的银行正编，传闻年终奖60万。 而我呢，年终奖3万，我当时在工位上算了一笔账：我不吃不喝干20年，才勉强抵得上人家干一年。 那是我第一次直观地感受到，在体制外，人和人的阶层差距可以大到这种地步。 在私企、在劳务派遣公司，即便拼了命地卷，也会天天提心吊胆怕被裁员，可你拼死拼活爬到的天花板，可能只是人家体制内轻轻松松的起",
    "source_url": "https://www.zhihu.com/question/649308365/answer/2102840663695946966",

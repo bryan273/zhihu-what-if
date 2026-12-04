@@ -1,0 +1,3878 @@
+{
+ "id": "debt_payoff",
+ "cat": "money",
+ "order": 20,
+ "category": "Tài chính & Đời sống",
+ "minutes": 6,
+ "version": "2.0",
+ "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
+ "duo": false,
+ "title": "Bài Toán Nợ Nần",
+ "question": "Bài Toán Nợ Nần",
+ "blurb": "Một khoản thưởng nhỏ vào tài khoản. Nợ sinh viên và nợ tiêu dùng của bạn đang ở mức 6,8% trong khi tiền tiết kiệm chỉ sinh lời 1,2%. Ba con đường mở ra: trả nợ dứt điểm, ưu tiên quỹ khẩn cấp, hoặc tái cấp vốn và chia nhỏ. Mỗi lựa chọn đòi hỏi một kiểu can đảm khác nhau.",
+ "anim": [
+  "ledger",
+  {
+   "time": "day",
+   "obj": "runway_ledger"
+  }
+ ],
+ "queries": [
+  "提前还贷 还是 留现金理财 真实选择"
+ ],
+ "indicators": [
+  {
+   "id": "cash_runway",
+   "icon": "wallet",
+   "start": 50,
+   "label": "Thời Gian Sống Sót",
+   "hint": "Số tháng bạn có thể trang trải các chi phí thiết yếu nếu thu nhập ngừng ngay ngày mai."
+  },
+  {
+   "id": "interest_drag",
+   "icon": "trending",
+   "start": 50,
+   "label": "Lực Cản Lãi Suất",
+   "hint": "Sức nặng của lãi kép đang chống lại bạn mỗi tháng."
+  },
+  {
+   "id": "skill_capital",
+   "icon": "book",
+   "start": 50,
+   "label": "Vốn Kỹ Năng",
+   "hint": "Tiền và thời gian đầu tư vào các kỹ năng giúp tăng khả năng kiếm tiền trong tương lai."
+  },
+  {
+   "id": "sleep_quality",
+   "icon": "heart",
+   "start": 50,
+   "label": "Chất Lượng Giấc Ngủ",
+   "hint": "Bạn nghỉ ngơi tốt đến đâu khi biết nợ và mạng lưới an toàn đang cân bằng."
+  },
+  {
+   "id": "optionality",
+   "icon": "door",
+   "start": 50,
+   "label": "Khả Năng Lựa Chọn",
+   "hint": "Tự do nói không với công việc tồi, chuyển thành phố, hoặc chấp nhận rủi ro nghề nghiệp."
+  }
+ ],
+ "profile": [
+  {
+   "id": "income_stability",
+   "label": "Thu nhập của bạn hiện tại ổn định đến mức nào?",
+   "type": "select",
+   "why": "Thu nhập ổn định giúp việc trả nợ dứt điểm an toàn hơn. Thu nhập bấp bênh khiến khoản đệm tiền mặt trở thành bắt buộc.",
+   "options": [
+    [
+     "steady",
+     "Lương ổn định, ít nguy cơ sa thải"
+    ],
+    [
+     "variable",
+     "Làm tự do hoặc hưởng hoa hồng"
+    ],
+    [
+     "uncertain",
+     "Hợp đồng sắp hết hạn hoặc đang tìm việc"
+    ]
+   ]
+  },
+  {
+   "id": "debt_type",
+   "label": "Loại nợ nào đang đè nặng bạn nhất?",
+   "type": "select",
+   "why": "Nợ sinh viên có thể có các gói trả theo thu nhập. Thẻ tín dụng trừng phạt sự chậm trễ một cách tàn nhẫn. Sự kết hợp thay đổi bài toán.",
+   "options": [
+    [
+     "student",
+     "Chủ yếu là nợ sinh viên với lãi suất vừa phải"
+    ],
+    [
+     "consumer",
+     "Thẻ tín dụng hoặc vay cá nhân với lãi suất cao"
+    ],
+    [
+     "mixed",
+     "Kết hợp cả hai, cộng thêm khoản vay mua xe"
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "A",
+   "title": "Trả Nợ Toàn Lực",
+   "summary": "Dồn toàn bộ tiền thưởng và từng đồng dư ra để trả nợ. Chỉ giữ lại một khoản tiền mặt nhỏ tượng trưng.",
+   "prologue": "Bạn mở ứng dụng ngân hàng tại bàn làm việc ở nhà. Tiền thưởng về tài khoản. Bạn chuyển tất cả sang cổng vay, rồi đặt lệnh chuyển khoản tự động vào ngày sau mỗi kỳ lương. Số dư nợ giảm nhanh. Quỹ khẩn cấp vẫn bằng không.",
+   "best": [
+    "Lãi suất nợ trên 6% và cố định",
+    "Thu nhập ổn định và đã có bảo hiểm y tế"
+   ],
+   "costs": [
+    "Không có khoản đệm tiền mặt cho sửa xe hoặc hóa đơn y tế",
+    "Buộc phải dùng thẻ tín dụng nếu có bất ngờ"
+   ],
+   "assumptions": [
+    "Không có chi phí lớn nào phát sinh trong 12 tháng tới",
+    "Công việc của bạn vẫn an toàn trong suốt thời gian trả nợ"
+   ],
+   "zone": "home_desk",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "contract",
+   "start_event": "a1",
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "B",
+   "title": "Mạng Lưới An Toàn Trước Tiên",
+   "summary": "Gửi tiền thưởng vào tài khoản tiết kiệm lãi suất cao cho đến khi có sáu tháng chi phí, sau đó trả nợ đều đặn.",
+   "prologue": "Tại bàn cà phê, bạn phác họa một quy tắc đơn giản lên tờ giấy ăn: sáu tháng tiền nhà, ăn uống và đi lại bằng tiền mặt trước khi trả thêm bất kỳ khoản nào. Bạn mở một tài khoản tiết kiệm riêng và dán nhãn Không Được Đụng Vào. Các khoản trả nợ tối thiểu vẫn tiếp tục. Khoản đệm lớn dần.",
+   "best": [
+    "Thu nhập có vẻ bấp bênh hoặc bạn phải nuôi người khác",
+    "Bạn ngủ ngon hơn khi thấy rõ khoản đệm tiền mặt"
+   ],
+   "costs": [
+    "Lãi suất vẫn tiếp tục tích lũy trên toàn bộ số dư nợ",
+    "Lãi suất tiết kiệm thấp hơn nhiều so với lãi suất nợ"
+   ],
+   "assumptions": [
+    "Khoản đệm sáu tháng thực sự trang trải được chi phí thiết yếu của bạn",
+    "Bạn sẽ không rút quỹ để mua sắm theo sở thích"
+   ],
+   "zone": "cafe_table",
+   "mood": "day",
+   "actorMode": "solo",
+   "prop": "coin_stack",
+   "start_event": "b1",
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "C",
+   "title": "Tái Cấp Vốn và Chia Nhỏ",
+   "summary": "Tái cấp vốn với lãi suất thấp hơn, sau đó chia khoản dư cho gốc nợ, một khoản đệm nhỏ, và đầu tư kỹ năng hoặc quỹ chỉ số.",
+   "prologue": "Tại tòa nhà văn phòng, bạn trải đề nghị tái cấp vốn ra bàn. Lãi suất giảm hai điểm. Bạn xây dựng cách chia ba hướng: một nửa cho gốc, một phần tư cho quỹ khẩn cấp khởi đầu, một phần tư cho khóa chứng chỉ và một quỹ chỉ số chi phí thấp. Không có gì được tối đa hóa. Mọi thứ đều chuyển động.",
+   "best": [
+    "Bạn đủ điều kiện được hưởng lãi suất tái cấp vốn thấp hơn đáng kể",
+    "Bạn có kỷ luật để duy trì cách chia ba hướng"
+   ],
+   "costs": [
+    "Phí tái cấp vốn và giấy tờ mất vài tuần",
+    "Chia nhỏ sự tập trung nghĩa là tiến độ chậm hơn trên mọi mặt"
+   ],
+   "assumptions": [
+    "Lãi suất mới được cố định đủ lâu để bù đắp phí",
+    "Đầu tư kỹ năng thực sự giúp tăng thu nhập trong vòng hai năm"
+   ],
+   "zone": "office_tower",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "laptop",
+   "start_event": "c1",
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "start": {}
+  }
+ ],
+ "events": {
+  "a1": {
+   "id": "a1",
+   "chapter": "Tháng 1",
+   "title": "Lần chuyển khoản đầu tiên",
+   "narrative": "Bạn nhấn 'xác nhận' và nhìn số tiền thưởng biến mất vào cổng vay. Tài khoản thanh toán của bạn chỉ còn một khoản nhỏ. Bạn cùng phòng hỏi bạn có ổn không, bạn gật đầu, nhưng tay bạn hơi run khi đóng ứng dụng.",
+   "prompt": "Bạn xử lý tháng đầu tiên của việc trả nợ toàn lực như thế nào?",
+   "scene": {
+    "caption": "Bàn làm việc ở nhà lúc bình minh, điện thoại sáng với tài khoản tiết kiệm về không."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Tiền thưởng đã hết, và quỹ khẩn cấp bằng không. Mỗi đô la giờ đều dồn vào khoản vay.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Tự động hóa chuyển khoản định kỳ và cắt mọi đăng ký.",
+     "tradeoff": "Bạn có động lực nhưng mất đi những tiện nghi nhỏ và sự linh hoạt.",
+     "deltas": {
+      "cash_runway": -10,
+      "interest_drag": -12,
+      "skill_capital": -5,
+      "sleep_quality": -5,
+      "optionality": -10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Thuận buồm xuôi gió",
+       "text": "Các khoản chuyển khoản diễn ra suôn sẻ. Bạn cảm thấy nhẹ nhõm khi thấy số dư giảm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": -10,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Phí bất ngờ",
+       "text": "Ngân hàng tính phí thấu chi, và bạn phải xoay xở để trả.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -12,
+        "interest_drag": -5,
+        "skill_capital": 0,
+        "sleep_quality": -10,
+        "optionality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Nhận thêm việc tự do để bổ sung tiền mặt.",
+     "tradeoff": "Bạn hy sinh giấc ngủ và thời gian rảnh để có thêm thu nhập.",
+     "deltas": {
+      "cash_runway": 10,
+      "interest_drag": -10,
+      "skill_capital": 10,
+      "sleep_quality": -12,
+      "optionality": 5
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Có việc làm",
+       "text": "Bạn có được hai khách hàng và số tiền thêm giúp giảm bớt áp lực.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": 0,
+        "skill_capital": 10,
+        "sleep_quality": -5,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Ế ẩm",
+       "text": "Không có phản hồi cho lời chào hàng của bạn. Sự im lặng kéo dài, và bạn lo lắng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": -5,
+        "skill_capital": 0,
+        "sleep_quality": -10,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "skill_capital": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Xin sếp tăng lương để tăng thu nhập.",
+     "tradeoff": "Bạn đối mặt với sự ngượng ngùng và có thể bị từ chối.",
+     "deltas": {
+      "cash_runway": 0,
+      "interest_drag": -5,
+      "skill_capital": 5,
+      "sleep_quality": -5,
+      "optionality": 0
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Được tăng lương",
+       "text": "Sếp gật đầu và chấp thuận tăng lương 5%. Bạn thở phào.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 10,
+        "interest_drag": -10,
+        "skill_capital": 5,
+        "sleep_quality": 0,
+        "optionality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Bị từ chối tăng lương",
+       "text": "Sếp viện lý do cắt giảm ngân sách. Bạn rời đi với cảm giác chán nản.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "Tháng 4",
+   "title": "Đà tiến triển",
+   "narrative": "Số dư khoản vay đã giảm một phần ba. Bạn đã tìm được nhịp điệu: mang cơm trưa, không mua bốc đồng, và một công việc phụ trả tiền đều đặn. Bạn bè nhận thấy sự kỷ luật của bạn, và bạn cảm thấy một niềm tự hào thầm kín.",
+   "prompt": "Với đà tiến triển, bạn thúc đẩy bản thân tiến về phía trước như thế nào?",
+   "scene": {
+    "caption": "Bàn cà phê lúc hoàng hôn, máy tính mở với số dư khoản vay đang giảm."
+   },
+   "zone": "cafe_table",
+   "action": "work_laptop",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Các khoản chuyển khoản đều đặn của bạn đang có hiệu quả, nhưng khoản đệm tiền mặt vẫn còn mỏng.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Tăng khoản chuyển khoản hàng tháng thêm 10%.",
+     "tradeoff": "Bạn tăng tốc trả nợ nhưng để lại ít dư địa hơn.",
+     "deltas": {
+      "cash_runway": -10,
+      "interest_drag": -12,
+      "skill_capital": 0,
+      "sleep_quality": -5,
+      "optionality": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Tăng tốc suôn sẻ",
+       "text": "Các khoản chuyển khoản cao hơn diễn ra không vấn đề. Số dư giảm mạnh.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": -10,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Thắt chặt",
+       "text": "Một hóa đơn bất ngờ buộc bạn phải tạm dừng khoản chuyển khoản thêm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -12,
+        "interest_drag": -5,
+        "skill_capital": 0,
+        "sleep_quality": -10,
+        "optionality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Dùng đà tiến triển để thương lượng giảm lãi suất.",
+     "tradeoff": "Bạn mất thời gian chờ đợi và có thể bị từ chối.",
+     "deltas": {
+      "cash_runway": 0,
+      "interest_drag": -12,
+      "skill_capital": 5,
+      "sleep_quality": -5,
+      "optionality": 0
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Lãi suất được giảm",
+       "text": "Người cho vay đồng ý giảm APR của bạn 2%. Bạn tiết kiệm hàng trăm đô la.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": -12,
+        "skill_capital": 5,
+        "sleep_quality": 0,
+        "optionality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Thương lượng thất bại",
+       "text": "Nhân viên lịch sự từ chối. Bạn gác máy trong thất vọng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 0,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "skill_capital": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ăn mừng những thắng lợi nhỏ bằng một bữa tối rẻ tiền.",
+     "tradeoff": "Bạn tiêu một chút tiền nhưng nâng cao tinh thần.",
+     "deltas": {
+      "cash_runway": -5,
+      "interest_drag": 0,
+      "skill_capital": 0,
+      "sleep_quality": 10,
+      "optionality": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Tinh thần phấn chấn",
+       "text": "Bữa tối tiếp thêm năng lượng cho bạn. Bạn trở lại công việc với sự tập trung mới.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 0,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": 10,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Cảm giác tội lỗi",
+       "text": "Bạn ám ảnh về khoản chi và mất ngủ.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "Tháng 4",
+   "title": "Khó khăn và thất bại",
+   "narrative": "Xe của bạn bị hỏng. Hóa đơn sửa chữa xóa sạch khoản đệm mỏng manh của bạn. Bạn đặt nó vào thẻ tín dụng, và khoản lãi tăng dần. Kế hoạch toàn lực giống như một cái bẫy.",
+   "prompt": "Bạn phản ứng thế nào với thất bại này?",
+   "scene": {
+    "caption": "Căn hộ ban đêm, hóa đơn trải trên bàn, sao kê thẻ tín dụng đang đến gần."
+   },
+   "zone": "night_apartment",
+   "action": "read_contract",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "Quỹ khẩn cấp bằng không, và khoản chi bất ngờ đã khiến bạn chậm lại.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Tạm dừng thanh toán nợ và xây dựng lại một khoản đệm nhỏ.",
+     "tradeoff": "Bạn mất đà nhưng lấy lại sự ổn định.",
+     "deltas": {
+      "cash_runway": 12,
+      "interest_drag": 10,
+      "skill_capital": 0,
+      "sleep_quality": 5,
+      "optionality": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Lấy lại ổn định",
+       "text": "Bạn tiết kiệm được 500 đô la trong một tháng, và nỗi lo lắng giảm bớt.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": 5,
+        "skill_capital": 0,
+        "sleep_quality": 10,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Lãi chồng chất",
+       "text": "Việc tạm dừng thanh toán khiến lãi tích lũy nhanh hơn. Bạn cảm thấy bế tắc.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": 12,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Vay ngắn hạn từ một người bạn để trang trải việc sửa chữa.",
+     "tradeoff": "Bạn dựa vào một mối quan hệ và mắc nợ ân tình.",
+     "deltas": {
+      "cash_runway": 10,
+      "interest_drag": 0,
+      "skill_capital": 0,
+      "sleep_quality": -5,
+      "optionality": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Bạn giúp đỡ",
+       "text": "Bạn của bạn cho bạn vay tiền không lãi. Bạn hứa sẽ trả sớm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": -5,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Căng thẳng ngượng ngùng",
+       "text": "Bạn của bạn do dự, và bạn cảm thấy không thoải mái. Sự giúp đỡ đi kèm điều kiện.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -10,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Bán những món đồ không dùng để trang trải việc sửa chữa.",
+     "tradeoff": "Bạn phải rời xa tài sản nhưng tránh được nợ mới.",
+     "deltas": {
+      "cash_runway": 10,
+      "interest_drag": 0,
+      "skill_capital": 0,
+      "sleep_quality": 0,
+      "optionality": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Bán nhanh",
+       "text": "Bạn bán đồ điện tử và đồ nội thất cũ, thu đủ tiền mặt.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Giá thấp",
+       "text": "Người mua trả giá thấp, và bạn chỉ đủ trang trải một nửa chi phí sửa chữa.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": 5,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "Tháng 8",
+   "title": "Phục hồi và quyết tâm",
+   "narrative": "Bạn đã vượt qua thất bại. Số dư khoản vay thấp hơn, nhưng khoản đệm tiền mặt vẫn mong manh. Bạn đã học cách lường trước những bất ngờ, và bạn quyết tâm hoàn thành mạnh mẽ.",
+   "prompt": "Với đích đến trong tầm mắt, bạn tiếp tục như thế nào?",
+   "scene": {
+    "caption": "Ngắm đường chân trời lúc bình minh, đèn thành phố mờ dần khi bạn lên kế hoạch cho chặng cuối."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "Bạn đã phục hồi sau thất bại, nhưng chặng cuối đòi hỏi sự cân bằng cẩn thận.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Giữ vững lộ trình với chuyển khoản tự động.",
+     "tradeoff": "Bạn duy trì kỷ luật nhưng từ bỏ sự linh hoạt.",
+     "deltas": {
+      "cash_runway": -5,
+      "interest_drag": -10,
+      "skill_capital": 0,
+      "sleep_quality": 0,
+      "optionality": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Tiến bộ đều đặn",
+       "text": "Các khoản chuyển khoản tiếp tục không vấn đề. Số dư giảm đều.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": -10,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Trục trặc nhỏ",
+       "text": "Một khoản chi nhỏ buộc bạn tạm thời điều chỉnh giảm khoản chuyển khoản.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -10,
+        "interest_drag": -5,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Nhận việc làm thêm cuối tuần để tăng tốc.",
+     "tradeoff": "Bạn hy sinh nghỉ ngơi nhưng tăng thu nhập.",
+     "deltas": {
+      "cash_runway": 10,
+      "interest_drag": -5,
+      "skill_capital": 5,
+      "sleep_quality": -10,
+      "optionality": 0
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Công việc sinh lời",
+       "text": "Thu nhập thêm cho phép bạn thanh toán một lần lớn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": -10,
+        "skill_capital": 5,
+        "sleep_quality": -5,
+        "optionality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Kiệt sức",
+       "text": "Giờ làm thêm khiến bạn mệt mỏi, và hiệu suất của bạn giảm sút.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -12,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Bán xe và sử dụng giao thông công cộng.",
+     "tradeoff": "Bạn giải phóng tiền mặt nhưng mất sự tiện lợi.",
+     "deltas": {
+      "cash_runway": 12,
+      "interest_drag": -5,
+      "skill_capital": 0,
+      "sleep_quality": -5,
+      "optionality": -10
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Bán xe",
+       "text": "Bạn bán xe với giá khá, tăng quỹ trả nợ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": -10,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Khó khăn với giao thông",
+       "text": "Việc đi lại mệt mỏi, và bạn nhớ sự tiện lợi của xe.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -12,
+        "optionality": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "a4": {
+   "id": "a4",
+   "chapter": "Tháng 12: Tổng kết",
+   "title": "Tổng kết cuối cùng",
+   "narrative": "Một năm trôi qua. Số dư khoản vay giảm đáng kể, nhưng quỹ khẩn cấp của bạn vẫn mỏng. Bạn đã chứng minh mình có thể chịu đựng, nhưng cái giá là gì? Bạn nhìn chằm chằm vào những con số, cân nhắc giữa niềm tự hào và sự mong manh.",
+   "prompt": "Bạn đánh giá năm qua và lên kế hoạch tương lai như thế nào?",
+   "scene": {
+    "caption": "Căn hộ ban đêm, ánh sáng máy tính tiết lộ số dư khoản vay gần bằng không và tài khoản tiết kiệm mỏng."
+   },
+   "zone": "night_apartment",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Chiến lược toàn lực đã trả nợ nhanh hơn, nhưng để lại ít dư địa cho sai sót.",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Tiếp tục thúc đẩy cho đến khi nợ bằng không.",
+     "tradeoff": "Bạn hoàn thành nợ nhưng vẫn dễ bị tổn thương.",
+     "deltas": {
+      "cash_runway": -10,
+      "interest_drag": -12,
+      "skill_capital": 0,
+      "sleep_quality": -5,
+      "optionality": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Hết nợ",
+       "text": "Bạn thực hiện thanh toán cuối cùng. Khoản vay đã hết, và bạn cảm thấy nhẹ nhõm trào dâng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -5,
+        "interest_drag": -12,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Suýt soát",
+       "text": "Một khoản chi bất ngờ gần như làm bạn chệch hướng, nhưng bạn xoay xở được.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -12,
+        "interest_drag": -10,
+        "skill_capital": 0,
+        "sleep_quality": -10,
+        "optionality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Chuyển trọng tâm sang xây dựng quỹ khẩn cấp.",
+     "tradeoff": "Bạn làm chậm việc trả nợ nhưng có được sự an toàn.",
+     "deltas": {
+      "cash_runway": 12,
+      "interest_drag": 5,
+      "skill_capital": 0,
+      "sleep_quality": 10,
+      "optionality": 10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Xây dựng khoản đệm",
+       "text": "Bạn tiết kiệm được ba tháng chi phí. Nỗi lo lắng tan biến.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": 10,
+        "optionality": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Tiến bộ chậm",
+       "text": "Tiết kiệm khó hơn mong đợi. Khoản đệm tăng chậm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 10,
+        "interest_drag": 5,
+        "skill_capital": 0,
+        "sleep_quality": 0,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Tái cấp vốn để giảm lãi suất và kéo dài thời hạn.",
+     "tradeoff": "Bạn giảm áp lực hàng tháng nhưng trả nhiều hơn theo thời gian.",
+     "deltas": {
+      "cash_runway": 10,
+      "interest_drag": -10,
+      "skill_capital": 0,
+      "sleep_quality": 5,
+      "optionality": 5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Tái cấp vốn được chấp thuận",
+       "text": "Bạn có được lãi suất thấp hơn, giảm áp lực hàng tháng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 12,
+        "interest_drag": -12,
+        "skill_capital": 0,
+        "sleep_quality": 5,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Tái cấp vốn bị từ chối",
+       "text": "Đơn của bạn bị từ chối do lịch sử tín dụng mỏng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 0,
+        "interest_drag": 0,
+        "skill_capital": 0,
+        "sleep_quality": -5,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "Tháng 1",
+   "title": "Tài khoản không chạm",
+   "narrative": "Bạn mở tài khoản tiết kiệm lãi suất cao và đặt biệt danh là Không Chạm. Tiền thưởng về và bạn chuyển ngay vào đó bằng một cú nhấp. Bạn cùng phòng cười: 'Bạn tiết kiệm để tiết kiệm à?' Bạn dán quy tắc trên khăn giấy lên màn hình.",
+   "prompt": "Tháng đầu tiên của quy tắc an toàn trước. Bạn neo giữ thói quen này như thế nào?",
+   "scene": {
+    "caption": "Bàn làm việc ở nhà lúc bình minh, laptop mở tài khoản tiết kiệm, quy tắc trên khăn giấy dán lên màn hình."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Bạn cần một khoản đệm trước khi có thể tấn công nợ mà không sợ hãi. Quy tắc trên khăn giấy là điểm tựa của bạn.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Tự động chuyển một khoản cố định vào ngày lương",
+     "tradeoff": "Ít tiền mặt để vui chơi hơn, nhưng khoản đệm tăng lên mà không cần ý chí.",
+     "deltas": {
+      "cash_runway": 8,
+      "optionality": 3,
+      "sleep_quality": 2
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Đặt và quên",
+       "text": "Khoản chuyển được thực hiện trước khi bạn kịp tiêu. Khoản đệm tăng dần và bạn ngủ ngon hơn một chút.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "sleep_quality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Một lỗ nhỏ",
+       "text": "Bạn quên điều chỉnh số tiền sau khi hóa đơn thay đổi. Khoản chuyển bị trả lại một lần và bạn cảm thấy đau.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 2,
+        "interest_drag": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Giữ tiền thưởng trong tài khoản thanh toán một tháng",
+     "tradeoff": "Bạn có thể trang trải trường hợp khẩn cấp ngay bây giờ, nhưng tiền quá dễ tiêu.",
+     "deltas": {
+      "cash_runway": 4,
+      "optionality": -2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Không khẩn cấp, không tiêu",
+       "text": "Bạn cưỡng lại ý muốn nâng cấp laptop. Tiền thưởng vẫn nằm đó, nhưng không sinh lời nhiều.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 4,
+        "interest_drag": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Một đợt giảm giá hấp dẫn",
+       "text": "Một đợt giảm giá chớp nhoáng cho vé máy bay về thăm gia đình. Bạn rút vào tiền thưởng và khoản đệm co lại.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -6,
+        "optionality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Xin sếp tăng lương theo chi phí sinh hoạt",
+     "tradeoff": "Thu nhập cao hơn giúp khoản đệm, nhưng cuộc trò chuyện thật khó xử.",
+     "deltas": {
+      "cash_runway": 5,
+      "skill_capital": 2,
+      "sleep_quality": -2
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "suitcase",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Một thắng lợi nhỏ",
+       "text": "Sếp gật đầu: 'Để tôi xem có thể làm gì.' Mức tăng 3% sẽ có trong kỳ lương tới.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 5,
+        "skill_capital": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Không phải lúc này",
+       "text": "'Chúng ta đang đóng băng tuyển dụng,' cô ấy nói. Bạn rời đi với cảm giác nặng nề và không được tăng lương.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -2,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "Tháng 4",
+   "title": "Khoản đệm trụ vững",
+   "narrative": "Tài khoản tiết kiệm có ba tháng chi phí. Bạn cảm thấy bình yên lạ thường. Rồi hộp số xe bạn bị trượt. Thợ báo giá 1.800 đô. Bạn có thể trang trải mà không đụng đến nợ, nhưng nó vẫn đau.",
+   "prompt": "Khoản đệm đang phát huy tác dụng. Bạn xử lý việc sửa xe thế nào?",
+   "scene": {
+    "caption": "Bàn cà phê lúc hoàng hôn, bảng báo giá sửa chữa trên bàn, laptop hiển thị số dư tiết kiệm."
+   },
+   "zone": "cafe_table",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "Quỹ khẩn cấp tồn tại chính vì việc này. Nhưng tiêu vào nó có cảm giác như thất bại.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Thanh toán từ khoản đệm",
+     "tradeoff": "Khoản đệm co lại, nhưng bạn tránh được nợ mới.",
+     "deltas": {
+      "cash_runway": -10,
+      "interest_drag": -2,
+      "sleep_quality": 2
+     },
+     "zone": "cafe_table",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Ngăn chặn khủng hoảng",
+       "text": "Bạn quẹt thẻ, nhăn mặt, và lái xe về nhà. Xe chạy. Khoản đệm mỏng hơn nhưng vẫn còn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -10,
+        "sleep_quality": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Ý kiến thứ hai",
+       "text": "Bạn tìm được thợ rẻ hơn, nhưng sự chậm trễ khiến bạn căng thẳng cả tuần đi lại.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -6,
+        "sleep_quality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Đưa vào thẻ tín dụng",
+     "tradeoff": "Khoản đệm vẫn còn, nhưng lãi suất bắt đầu gặm nhấm bạn.",
+     "deltas": {
+      "cash_runway": 0,
+      "interest_drag": 5,
+      "sleep_quality": -2
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "An tâm nhựa",
+       "text": "Bạn giữ khoản đệm, nhưng số dư mới cứ day dứt mỗi khi mở ứng dụng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": 5,
+        "sleep_quality": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Ưu đãi 0%",
+       "text": "Bạn chuyển số dư sang thẻ 0%. Lãi tạm dừng, nhưng đồng hồ vẫn tích tắc.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": 1,
+        "optionality": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Vay bạn bè",
+     "tradeoff": "Không lãi, nhưng mối quan hệ phải gánh nặng.",
+     "deltas": {
+      "cash_runway": -2,
+      "sleep_quality": -3,
+      "optionality": -2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Một ân huệ thầm lặng",
+       "text": "Bạn của bạn chuyển tiền không một lời. Bạn thấy biết ơn và nhỏ bé.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -2,
+        "sleep_quality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Một lời hỏi khó xử",
+       "text": "Họ ngập ngừng, rồi đồng ý. Sự ngập ngừng đó vang vọng trong đầu bạn hàng tuần.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": -3,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "Tháng 4",
+   "title": "Khoản đệm vỡ",
+   "narrative": "Bạn giữ tiền thưởng trong tài khoản thanh toán và giờ nó biến mất: một hóa đơn thuế bất ngờ, một lần đi thú y, và một chiếc điện thoại nứt màn hình. Tài khoản tiết kiệm chỉ còn một tháng chi phí. Bạn cảm thấy bị phơi bày.",
+   "prompt": "Tấm lưới an toàn có lỗ hổng. Bạn sửa nó thế nào?",
+   "scene": {
+    "caption": "Căn hộ ban đêm, hóa đơn trải trên bàn, điện thoại nứt màn hình."
+   },
+   "zone": "night_apartment",
+   "action": "read_contract",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "Bạn cần xây lại khoản đệm, nhưng các khoản trả nợ tối thiểu đã đến hạn và lương của bạn đã căng ra.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Tạm dừng trả thêm nợ",
+     "tradeoff": "Lãi tăng, nhưng bạn có thể xây lại tiền mặt nhanh.",
+     "deltas": {
+      "cash_runway": 6,
+      "interest_drag": 4,
+      "sleep_quality": -1
+     },
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Không gian thở",
+       "text": "Bạn bỏ qua khoản trả thêm và khoản đệm từ từ tăng lại. Lãi tích lũy âm thầm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 6,
+        "interest_drag": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Ngân sách chặt hơn",
+       "text": "Bạn cắt giảm thực phẩm xuống đậu và cơm. Khoản đệm tăng, nhưng bạn đói và cáu kỉnh.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 4,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Nhận việc làm thêm",
+     "tradeoff": "Thêm tiền mặt, nhưng buổi tối và cuối tuần của bạn biến mất.",
+     "deltas": {
+      "cash_runway": 8,
+      "skill_capital": 3,
+      "sleep_quality": -4
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Dòng chảy tự do",
+       "text": "Một hợp đồng thiết kế nhỏ trả 500 đô. Bạn xây lại khoản đệm, nhưng mắt bạn mỏi nhừ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "skill_capital": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Kiệt sức",
+       "text": "Bạn nhận quá nhiều việc và bị ốm. Khoản đệm tăng, nhưng bạn nghỉ làm một tuần.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 2,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Vay gia đình một khoản ngắn hạn",
+     "tradeoff": "Khoản đệm phục hồi, nhưng cuộc trò chuyện thật khiêm nhường.",
+     "deltas": {
+      "cash_runway": 10,
+      "sleep_quality": -2,
+      "optionality": -3
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Một bàn tay giúp đỡ",
+       "text": "Bố mẹ chuyển tiền với một tiếng thở dài. Bạn thấy nhẹ nhõm và xấu hổ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 10,
+        "sleep_quality": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Một bài giảng",
+       "text": "Họ giúp, nhưng không phải trước một cuộc nói chuyện dài về trách nhiệm. Bạn cảm thấy như một đứa trẻ.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": -4,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "Tháng 8",
+   "title": "Vững như bàn thạch",
+   "narrative": "Khoản đệm đã trở lại bốn tháng. Bạn đã trả mức tối thiểu cộng thêm một chút. Một đồng nghiệp nhắc đến việc tái cấp vốn với lãi suất thấp hơn. Bạn tự hỏi liệu có nên thay đổi không.",
+   "prompt": "Khi lưới an toàn vững vàng, bạn có thay đổi hướng đi?",
+   "scene": {
+    "caption": "Cầu đi bộ lúc hoàng hôn, bạn nhìn điện thoại với lời đề nghị tái cấp vốn."
+   },
+   "zone": "transit_bridge",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "Con đường ổn định đang hiệu quả, nhưng bạn tò mò liệu có thể tăng tốc mà không mất an toàn.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Giữ nguyên hướng đi",
+     "tradeoff": "Chậm mà chắc, nhưng bạn bỏ lỡ cơ hội tiết kiệm lãi.",
+     "deltas": {
+      "cash_runway": 4,
+      "interest_drag": -1,
+      "sleep_quality": 2
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Kiên định có quả ngọt",
+       "text": "Bạn giữ quy tắc. Khoản đệm tăng và nợ giảm, từng chút một.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 4,
+        "interest_drag": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Một cơ hội bỏ lỡ",
+       "text": "Lãi suất giảm thêm. Bạn thấy hối tiếc nhưng vẫn kiên trì với kế hoạch.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Tái cấp vốn với lãi suất thấp hơn",
+     "tradeoff": "Ít lãi hơn, nhưng giấy tờ và ảnh hưởng tạm thời đến tín dụng.",
+     "deltas": {
+      "interest_drag": -4,
+      "cash_runway": -2,
+      "sleep_quality": -1
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Con đường êm hơn",
+       "text": "Khoản vay mới giảm một nửa lãi. Bạn thở dễ hơn, dù giấy tờ phiền phức.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -5,
+        "cash_runway": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Điều khoản nhỏ",
+       "text": "Điều khoản mới có một khoản phí bạn bỏ sót. Tiết kiệm ít hơn cam kết.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -2,
+        "cash_runway": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Chia đôi số dư: nửa trả nợ, nửa quỹ chỉ số",
+     "tradeoff": "Bạn phân tán rủi ro, nhưng không mục tiêu nào được toàn lực.",
+     "deltas": {
+      "cash_runway": 0,
+      "interest_drag": -1,
+      "optionality": 4,
+      "skill_capital": 2
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Một đĩa cân bằng",
+       "text": "Nợ giảm một chút, quỹ chỉ số tăng một chút. Bạn thấy hài lòng lạ kỳ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "optionality": 5,
+        "interest_drag": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Thị trường rung lắc",
+       "text": "Quỹ chỉ số giảm. Bạn nghi ngờ quyết định chia đôi và thấy mình ngốc nghếch.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": 1,
+        "sleep_quality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "Tháng 12",
+   "title": "Tính toán",
+   "narrative": "Một năm trôi qua. Tài khoản tiết kiệm có năm tháng chi phí. Nợ nhỏ hơn nhưng vẫn còn. Bạn ngồi ở cổng sân bay, chờ lên chuyến bay cho một buổi phỏng vấn xin việc có thể thay đổi mọi thứ.",
+   "prompt": "Với lưới an toàn vững chắc, bạn có chớp lấy cơ hội?",
+   "scene": {
+    "caption": "Cổng sân bay lúc bình minh, bạn với vali, nhìn bảng khởi hành."
+   },
+   "zone": "airport_gate",
+   "action": "wait_luggage",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "suitcase",
+   "why": {
+    "text": "Khoản đệm cho bạn can đảm để xem xét rủi ro. Nhưng nợ vẫn neo bạn lại.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Nhận công việc",
+     "tradeoff": "Lương cao hơn, nhưng chi phí chuyển chỗ và sự không chắc chắn.",
+     "deltas": {
+      "cash_runway": -5,
+      "skill_capital": 8,
+      "optionality": 5,
+      "sleep_quality": -2
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Đôi cánh",
+       "text": "Buổi phỏng vấn diễn ra tốt đẹp. Bạn nhận được lời đề nghị và cơ hội bắt đầu lại.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "skill_capital": 8,
+        "optionality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Không phải lần này",
+       "text": "Họ chọn ứng viên khác. Bạn bay về nhà, chán nản nhưng vẫn có việc làm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -3,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Ở lại và trả nợ",
+     "tradeoff": "Ổn định, nhưng bạn tự hỏi điều gì sẽ xảy ra.",
+     "deltas": {
+      "cash_runway": 2,
+      "interest_drag": -3,
+      "optionality": -2
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Ngọn lửa chậm",
+       "text": "Bạn dồn tiền thêm vào trả nợ. Số dư giảm và bạn thấy tự hào thầm lặng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -3,
+        "cash_runway": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Bồn chồn",
+       "text": "Bạn trả nợ, nhưng một phần trong bạn thấy bị mắc kẹt. Câu hỏi 'nếu như' vẫn còn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": -4,
+        "sleep_quality": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Thương lượng khởi đầu từ xa",
+     "tradeoff": "Bạn giữ lưới an toàn và thử vai trò mới.",
+     "deltas": {
+      "cash_runway": 3,
+      "skill_capital": 5,
+      "optionality": 3,
+      "sleep_quality": 1
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Một cây cầu",
+       "text": "Họ đồng ý thử việc từ xa ba tháng. Bạn giữ khoản đệm và có thêm kỹ năng mới.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "skill_capital": 5,
+        "optionality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Một lời từ chối dứt khoát",
+       "text": "Họ muốn bạn làm việc tại văn phòng. Bạn từ chối và ở lại, tự hỏi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": -2,
+        "sleep_quality": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "optionality": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "Tháng 1",
+   "title": "Chia ba hướng",
+   "narrative": "Bạn ký giấy tái cấp vốn tại bàn cà phê. Một nửa số tiền dư thừa dành cho khoản gốc, một phần tư cho quỹ khẩn cấp ban đầu, một phần tư cho khóa học chứng chỉ và quỹ chỉ số. Người bạn đời của bạn nheo mắt nhìn bảng tính và hỏi liệu bạn có đang chỉ chia hy vọng mỏng manh.",
+   "prompt": "Bạn giữ sự chia ba này vững vàng như thế nào?",
+   "scene": {
+    "caption": "Một bàn cà phê với hợp đồng, máy tính xách tay và một chồng tiền xu."
+   },
+   "zone": "cafe_table",
+   "action": "read_contract",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Việc tái cấp vốn giúp giảm lãi suất, nhưng sự chia ba chỉ hiệu quả nếu bạn bảo vệ nó.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Trình bày phép tính và giữ nguyên cách chia",
+     "tradeoff": "Bạn mất một buổi tối để giải thích kế hoạch, nhưng cuối cùng người bạn đời gật đầu.",
+     "deltas": {
+      "cash_runway": 5,
+      "interest_drag": -5,
+      "sleep_quality": 3
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Quyết tâm chung",
+       "text": "Người bạn đời giúp bạn tự động hóa các khoản chuyển tiền. Cách chia giờ đây giống như một quy tắc của cả đội.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "interest_drag": -6,
+        "sleep_quality": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Nghi ngờ thầm kín",
+       "text": "Họ đồng ý bây giờ, nhưng bạn bắt gặp họ kiểm tra tài khoản hai lần trong tuần đó.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 3,
+        "sleep_quality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Chuyển một phần sang quỹ khẩn cấp",
+     "tradeoff": "Bạn xoa dịu căng thẳng bằng cách tăng đệm, nhưng khoản gốc hầu như không giảm.",
+     "deltas": {
+      "cash_runway": 8,
+      "interest_drag": 3,
+      "sleep_quality": 2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Hạ cánh mềm mại hơn",
+       "text": "Bộ đệm lớn hơn làm dịu không khí. Bạn ngủ ngon hơn, dù lãi suất vẫn tăng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 10,
+        "interest_drag": 4,
+        "sleep_quality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Khoản gốc trì trệ",
+       "text": "Người bạn đời thư giãn hơn, nhưng số dư nợ hầu như không nhúc nhích. Bạn cảm thấy sự ì ạch.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 5,
+        "interest_drag": 6,
+        "optionality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Thúc đẩy chia chặt hơn",
+     "tradeoff": "Bạn tranh luận để dành nhiều hơn cho khoản gốc, đánh đổi sự bình yên vừa có được.",
+     "deltas": {
+      "interest_drag": -8,
+      "sleep_quality": -4,
+      "optionality": 2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Tập trung khó giành được",
+       "text": "Cuộc tranh luận làm sáng tỏ mọi chuyện. Cả hai đồng ý tạm thời thắt chặt đệm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -10,
+        "cash_runway": -3,
+        "sleep_quality": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Một buổi tối căng thẳng",
+       "text": "Giọng nói cao lên. Cách chia vẫn giữ, nhưng niềm tin bị sứt mẻ mà bạn sẽ cần hàn gắn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -6,
+        "sleep_quality": -6,
+        "cash_runway": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "Tháng 4",
+   "title": "Đà trên cầu",
+   "narrative": "Bốn tháng trôi qua, cách chia đang hiệu quả. Khoản gốc giảm, quỹ khẩn cấp có nhịp đập, và bạn hoàn thành mô-đun chứng chỉ trên đường đi làm. Người bạn đời hỏi liệu cuối cùng bạn có thể nới lỏng dây cương một chút.",
+   "prompt": "Bạn bảo vệ đà tiến hay cho mình chút không khí?",
+   "scene": {
+    "caption": "Một cây cầu tàu lúc bình minh, máy tính mở trên đầu gối."
+   },
+   "zone": "transit_bridge",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "laptop",
+   "why": {
+    "text": "Cách chia đang giữ vững. Những thắng lợi nhỏ đang tích lũy, nhưng mong muốn thư giãn cũng vậy.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Giữ nguyên cách chia",
+     "tradeoff": "Bạn duy trì kỷ luật, nhưng thói quen bắt đầu cảm thấy cứng nhắc.",
+     "deltas": {
+      "interest_drag": -6,
+      "cash_runway": 4,
+      "sleep_quality": -2
+     },
+     "zone": "transit_bridge",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Tiến bộ đều đặn",
+       "text": "Các con số tiếp tục cải thiện. Bạn cảm thấy sự hài lòng thầm lặng của một kế hoạch vững chắc.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -8,
+        "cash_runway": 6,
+        "optionality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 35
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Thói quen bồn chồn",
+       "text": "Kỷ luật mang lại kết quả, nhưng bạn thấy mình khao khát một chút không gian thở.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -5,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Nới lỏng đệm một chút",
+     "tradeoff": "Bạn cho mình một đệm nhỏ, nhưng khoản gốc chậm lại.",
+     "deltas": {
+      "cash_runway": 6,
+      "interest_drag": 3,
+      "sleep_quality": 2
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Một chút không khí",
+       "text": "Đệm nhỏ làm giảm áp lực. Cả hai thở dễ hơn và tiếp tục.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "sleep_quality": 4,
+        "interest_drag": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Dốc trượt",
+       "text": "Đệm cảm thấy tốt, nên bạn lại rút vào. Khoản gốc trì trệ.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 2,
+        "interest_drag": 5,
+        "optionality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Tăng cường cho chứng chỉ",
+     "tradeoff": "Bạn đầu tư nhiều hơn vào vốn kỹ năng, nhưng nợ ít được chú ý hơn.",
+     "deltas": {
+      "skill_capital": 8,
+      "interest_drag": 4,
+      "cash_runway": -3
+     },
+     "zone": "transit_bridge",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "diploma",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Một cánh cửa mới",
+       "text": "Chứng chỉ mở ra cuộc trò chuyện với quản lý về việc tăng lương.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "skill_capital": 10,
+        "optionality": 5,
+        "interest_drag": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "skill_capital": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Căng thẳng quá mức",
+       "text": "Giờ học thêm ăn vào giấc ngủ. Bạn qua kỳ thi nhưng cảm thấy kiệt sức.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "skill_capital": 6,
+        "sleep_quality": -5,
+        "interest_drag": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "Tháng 4",
+   "title": "Ma sát tại bàn",
+   "narrative": "Cách chia đang rạn nứt. Người bạn đời cảm thấy đệm quá mỏng, và cả hai cứ quay lại cùng một cuộc tranh luận. Tái cấp vốn tiết kiệm tiền, nhưng căng thẳng đang lấy đi giấc ngủ của bạn. Phải có điều gì đó nhượng bộ.",
+   "prompt": "Bạn xử lý sự phản đối như thế nào?",
+   "scene": {
+    "caption": "Một bàn bếp ban đêm, hợp đồng bị gạt sang một bên, khuôn mặt căng thẳng."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Cách chia đang gây ma sát. Bạn cần sửa chữa nó hoặc đối mặt với sự thật khó khăn hơn.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Tạm dừng và đàm phán lại cách chia",
+     "tradeoff": "Bạn mất một chút đà, nhưng có thể cứu được mối quan hệ.",
+     "deltas": {
+      "cash_runway": 4,
+      "interest_drag": 3,
+      "sleep_quality": 4
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Thỏa thuận mới",
+       "text": "Cả hai nhượng bộ một chút. Cách chia thay đổi, nhưng căng thẳng giảm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 6,
+        "sleep_quality": 6,
+        "interest_drag": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Chưa giải quyết",
+       "text": "Bạn đồng ý bất đồng. Kế hoạch vẫn giữ, nhưng sự im lặng còn đó.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 2,
+        "sleep_quality": -2,
+        "interest_drag": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Giữ vững cách chia ban đầu",
+     "tradeoff": "Bạn bảo vệ kế hoạch, nhưng sự phản đối càng cứng rắn.",
+     "deltas": {
+      "interest_drag": -4,
+      "sleep_quality": -5,
+      "optionality": -2
+     },
+     "zone": "night_apartment",
+     "action": "read_contract",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Tiến bộ ngoan cố",
+       "text": "Các con số cải thiện, nhưng bàn ăn tối im lặng nhiều ngày.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -6,
+        "sleep_quality": -4,
+        "cash_runway": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Chiến tranh lạnh",
+       "text": "Bạn thắng cuộc tranh luận. Cách chia giữ vững, nhưng mối quan hệ mong manh.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -3,
+        "sleep_quality": -8,
+        "optionality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Tìm lời khuyên bên ngoài",
+     "tradeoff": "Bạn mời chuyên gia tư vấn, tốn tiền và lòng tự trọng.",
+     "deltas": {
+      "cash_runway": -5,
+      "sleep_quality": 5,
+      "optionality": 3
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Góc nhìn mới",
+       "text": "Chuyên gia giúp bạn nhìn cách chia như mục tiêu chung, không phải kéo co.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": -3,
+        "sleep_quality": 8,
+        "optionality": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Đường vòng tốn kém",
+       "text": "Buổi tư vấn rút cạn đệm và không hoàn toàn hiệu quả. Bạn rời đi với sự không chắc chắn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": -8,
+        "sleep_quality": 2,
+        "optionality": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "Tháng 8",
+   "title": "Kiểm tra chân trời",
+   "narrative": "Tám tháng trôi qua, bạn đứng bên cửa sổ văn phòng và nhìn lại. Cách chia đã vượt qua giai đoạn khó khăn. Khoản gốc thấp hơn, đệm là thật, và chứng chỉ gần xong. Nhưng bạn tự hỏi liệu mình có quá thận trọng không.",
+   "prompt": "Bạn giữ nguyên hướng đi hay thúc đẩy nhiều hơn?",
+   "scene": {
+    "caption": "Cửa sổ văn phòng cao lúc hoàng hôn, đèn thành phố bắt đầu lên."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "Cách chia đã giữ vững. Giờ bạn phải quyết định bảo vệ nó hay mở rộng nó.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Giữ nguyên hướng đi",
+     "tradeoff": "Bạn giữ con đường ổn định, nhưng tự hỏi về những cơ hội bị bỏ lỡ.",
+     "deltas": {
+      "cash_runway": 5,
+      "interest_drag": -4,
+      "optionality": 2
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Tự tin thầm lặng",
+       "text": "Các con số vững chắc. Bạn cảm thấy bình yên của một kế hoạch phù hợp với cuộc sống.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "interest_drag": -6,
+        "sleep_quality": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Một thoáng nghi ngờ",
+       "text": "Bạn giữ nguyên hướng đi, nhưng một giọng nói nhỏ hỏi liệu bạn có quá an toàn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 4,
+        "interest_drag": -3,
+        "optionality": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Thúc đẩy nhiều hơn cho khoản gốc",
+     "tradeoff": "Bạn tăng tốc trả nợ, làm mỏng đệm.",
+     "deltas": {
+      "interest_drag": -8,
+      "cash_runway": -5,
+      "sleep_quality": -2
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Nợ giảm nhanh",
+       "text": "Khoản gốc giảm mạnh. Bạn cảm thấy nhẹ nhõm hơn, dù đệm mỏng hơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -10,
+        "cash_runway": -3,
+        "optionality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Băng mỏng",
+       "text": "Nợ giảm, nhưng đệm thấp nguy hiểm. Một bất ngờ và bạn bị phơi bày.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -8,
+        "cash_runway": -8,
+        "sleep_quality": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đầu tư nhiều hơn vào quỹ chỉ số",
+     "tradeoff": "Bạn đặt cược vào tăng trưởng, chấp nhận giảm nợ chậm hơn.",
+     "deltas": {
+      "optionality": 6,
+      "interest_drag": 3,
+      "cash_runway": -2
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Cổ phần đang lớn",
+       "text": "Quỹ chỉ số tăng trưởng. Bạn cảm thấy niềm vui thầm lặng khi sở hữu một phần tương lai.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "optionality": 8,
+        "cash_runway": 3,
+        "interest_drag": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Thị trường rung lắc",
+       "text": "Quỹ giảm. Bạn tự vấn về lựa chọn khi nợ vẫn còn lâu hơn một chút.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": 4,
+        "interest_drag": 4,
+        "sleep_quality": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "Tổng kết tháng 12",
+   "title": "Sổ cái và cuộc sống",
+   "narrative": "Một năm sau, bạn ngồi ở bàn bếp với sổ cái mở. Nợ ít hơn, đệm tồn tại, và chứng chỉ đã xong. Nhưng năm qua đã lấy đi của bạn thứ gì đó về giấc ngủ và sự chắc chắn. Bạn tự hỏi liệu cách chia có đáng giá.",
+   "prompt": "Bạn tự nói gì với mình về năm qua?",
+   "scene": {
+    "caption": "Bàn bếp lúc bình minh, sổ cái và cà phê, một chồng tiền xu."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "coin_stack",
+   "why": {
+    "text": "Năm đã hết. Bạn phải cân nhắc lợi ích của cách chia so với chi phí.",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ăn mừng sự cân bằng",
+     "tradeoff": "Bạn tôn vinh những thắng lợi nhỏ, dù không có gì được tối đa hóa.",
+     "deltas": {
+      "sleep_quality": 5,
+      "optionality": 3,
+      "cash_runway": 2
+     },
+     "zone": "home_desk",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Cuộc sống cân bằng",
+       "text": "Bạn gấp sổ cái với cảm giác tự hào thầm lặng. Cách chia giữ vững, và bạn cũng vậy.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 8,
+        "optionality": 5,
+        "cash_runway": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Cảm xúc lẫn lộn",
+       "text": "Bạn thấy tiến bộ, nhưng căng thẳng của năm vẫn còn. Bạn tự hỏi về con đường không chọn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": 2,
+        "optionality": 2,
+        "interest_drag": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Cam kết thêm một năm",
+     "tradeoff": "Bạn tăng cường cách chia, hy vọng tiến bộ sâu hơn.",
+     "deltas": {
+      "interest_drag": -5,
+      "skill_capital": 4,
+      "sleep_quality": -3
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Tập trung mới",
+       "text": "Bạn vạch ra năm thứ hai với đôi mắt rõ ràng hơn. Cách chia trở thành lối sống, không phải cuộc đua nước rút.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "interest_drag": -8,
+        "skill_capital": 6,
+        "optionality": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "interest_drag": 25
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Mệt mỏi ập đến",
+       "text": "Bạn cam kết, nhưng ý nghĩ về một năm kỷ luật nữa thật nặng nề.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "interest_drag": -4,
+        "sleep_quality": -6,
+        "skill_capital": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Xem lại cách chia",
+     "tradeoff": "Bạn thừa nhận kế hoạch cần thay đổi, đánh đổi tiến bộ đã đạt được.",
+     "deltas": {
+      "optionality": 5,
+      "cash_runway": -3,
+      "sleep_quality": 2
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Kế hoạch khôn ngoan hơn",
+       "text": "Bạn và người bạn đời thiết kế lại cách chia với những gì đã học. Nó phù hợp hơn bây giờ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "optionality": 7,
+        "sleep_quality": 5,
+        "cash_runway": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "optionality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Chưa ổn định",
+       "text": "Việc xem lại mở ra những tranh luận cũ. Bạn kết thúc năm với sự không chắc chắn về con đường phía trước.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "optionality": 3,
+        "sleep_quality": -3,
+        "cash_runway": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "cash_runway": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "day",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  }
+ },
+ "endings": [
+  {
+   "id": "clean_break",
+   "title": "Dứt Điểm Sạch Sẽ",
+   "summary": "Nợ biến mất nhanh hơn dự kiến. Bạn đứng trước chân trời với số dư bằng không và một khoản đệm tiền mặt mỏng nhưng thật.",
+   "if": {
+    "min": {
+     "interest_drag": 70,
+     "cash_runway": 40
+    }
+   },
+   "uncertain": [
+    "Liệu việc thiếu quỹ khẩn cấp đầy đủ có thành vấn đề vào năm sau không",
+    "Liệu kỷ luật đã giúp trả hết nợ có chuyển sang việc tiết kiệm không"
+   ],
+   "conclusion": {
+    "headline": "Bạn đánh đổi sự thoải mái để lấy tốc độ và đã thắng, nhưng mạng lưới an toàn thì mỏng.",
+    "fitWhen": "Thu nhập của bạn ổn định và lãi suất nợ đủ cao để mỗi đồng tiết kiệm thêm đều giảm được lãi.",
+    "watchOut": "Một hóa đơn y tế không có bảo hiểm có thể buộc bạn quay lại thẻ tín dụng với lãi suất tệ hơn.",
+    "takeaways": [
+     "Tự động chuyển số tiền trả nợ cũ vào tiết kiệm ngay tháng nợ về không.",
+     "Xây quỹ khẩn cấp lên ba tháng trước khi ăn mừng bằng bất kỳ chi tiêu nào.",
+     "Giữ giấy xác nhận trả hết nợ trong một thư mục để kiểm tra báo cáo tín dụng."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "cushioned_slowdown",
+   "title": "Chậm Lại Có Đệm",
+   "summary": "Quỹ khẩn cấp của bạn khỏe mạnh, nhưng số dư nợ hầu như không giảm. Lãi suất âm thầm ăn phần chênh lệch.",
+   "if": {
+    "min": {
+     "cash_runway": 70,
+     "interest_drag": 30
+    }
+   },
+   "uncertain": [
+    "Liệu lãi suất tiết kiệm có bao giờ tiến gần lãi suất nợ không",
+    "Liệu bạn có đang dùng khoản đệm làm cái cớ để tránh trả nợ không"
+   ],
+   "conclusion": {
+    "headline": "An toàn đến trước, và nó khiến bạn phải trả giá. Khoản đệm là thật, lãi suất cũng là thật.",
+    "fitWhen": "Thu nhập của bạn không thể đoán trước hoặc bạn phải nuôi người thân phụ thuộc vào bạn.",
+    "watchOut": "Giữ khoản đệm sáu tháng vĩnh viễn với khoản nợ 6% là một lỗ rò rỉ chậm, không phải chiến lược.",
+    "takeaways": [
+     "Khi khoản đệm đạt sáu tháng, chuyển mọi đồng dư sang khoản nợ lãi suất cao nhất.",
+     "Chuyển khoản đệm sang tài khoản lãi suất cao để ít nhất nó chống lại lạm phát.",
+     "Đặt nhắc nhở trên lịch mỗi quý để cân bằng lại khoản đệm so với nợ."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "split_equilibrium",
+   "title": "Cân Bằng Chia Nhỏ",
+   "summary": "Tái cấp vốn thành công. Nợ, khoản đệm và đầu tư kỹ năng đều tiến lên cùng lúc. Không có gì kịch tính, mọi thứ đều sống động.",
+   "if": {
+    "min": {
+     "optionality": 65,
+     "skill_capital": 65
+    }
+   },
+   "uncertain": [
+    "Liệu lãi suất tái cấp vốn thấp hơn có kéo dài suốt kỳ hạn không",
+    "Liệu đầu tư kỹ năng có sinh lời trước lần điều chỉnh lãi suất tiếp theo không"
+   ],
+   "conclusion": {
+    "headline": "Bạn từ chối chọn một làn đường và xây ba làn. Tốc độ chậm hơn nhưng lựa chọn rộng hơn.",
+    "fitWhen": "Bạn đủ điều kiện được hưởng lãi suất thấp hơn và có thể bám theo cách chia đã viết ra mà không lệch hướng.",
+    "watchOut": "Chia nhỏ sự chú ý có thể che giấu khoản nợ đang tăng nếu bạn ngừng theo dõi gốc.",
+    "takeaways": [
+     "Xem lại điều khoản tái cấp vốn để tìm các khoản phí có thể xóa sạch phần tiết kiệm từ lãi suất.",
+     "Theo dõi đầu tư kỹ năng bằng một mục tiêu thu nhập cụ thể và thời hạn.",
+     "Giữ cách chia bằng văn bản và xem lại mỗi sáu tháng."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "storm_buffer",
+   "title": "Đệm Chống Bão",
+   "summary": "Một đợt sa thải hoặc biến cố y tế ập đến. Quỹ khẩn cấp hấp thụ cú đánh. Nợ vẫn chờ, nhưng bạn không rơi vào vòng xoáy.",
+   "if": {
+    "max": {
+     "cash_runway": 35
+    }
+   },
+   "uncertain": [
+    "Khoản đệm sẽ kéo dài bao lâu nếu khủng hoảng kéo dài",
+    "Liệu các khoản trả nợ tối thiểu có thể tạm dừng mà không bị phạt không"
+   ],
+   "conclusion": {
+    "headline": "Cơn bão đã đến. Khoản đệm bạn xây, hoặc không xây, quyết định nó đánh mạnh đến đâu.",
+    "fitWhen": "Thu nhập của bạn bấp bênh hoặc hộ gia đình chỉ có một người kiếm tiền.",
+    "watchOut": "Khoản đệm mỏng cộng với nợ lãi suất cao là vị thế mong manh nhất trong tình huống này.",
+    "takeaways": [
+     "Gọi cho bên cho vay trước khi bỏ lỡ một kỳ thanh toán và hỏi về gia hạn khó khăn.",
+     "Cắt mọi đăng ký không thiết yếu ngay tuần khủng hoảng bắt đầu.",
+     "Xây lại khoản đệm lên ba tháng trước khi tiếp tục trả thêm nợ."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "quiet_compounder",
+   "title": "Tích Lũy Âm Thầm",
+   "summary": "Không có bước đi nào kịch tính. Qua hai năm, nợ giảm, khoản đệm tăng, và một chứng chỉ mới nâng thu nhập của bạn. Bảng cân đối âm thầm lành lại.",
+   "if": {},
+   "uncertain": [
+    "Liệu mức tăng thu nhập có đến mà không cần chứng chỉ không",
+    "Liệu trả nợ nhanh hơn có tốt hơn khi nhìn lại không"
+   ],
+   "conclusion": {
+    "headline": "Bạn chọn kiên nhẫn thay vì kịch tính, và những con số đã tích lũy theo hướng có lợi cho bạn.",
+    "fitWhen": "Bạn có thu nhập ổn định, nợ vừa phải, và tính cách phù hợp với hành động chậm mà đều.",
+    "watchOut": "Kiên nhẫn có thể thành trôi dạt nếu bạn ngừng xem lại các con số mỗi quý.",
+    "takeaways": [
+     "Tự động hóa cách chia ba hướng để kỷ luật không phụ thuộc vào tâm trạng.",
+     "Tăng khoản trả nợ mỗi khi thu nhập của bạn tăng.",
+     "Giữ một tháng chi phí trong tài khoản thanh toán và phần còn lại trong tài khoản lãi suất cao riêng."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e1",
+   "provenance": "zhihu_official_api",
+   "insight_type": "challenge",
+   "claim": "So sánh lãi suất tiền gửi với lãi suất thế chấp trước khi quyết định trả trước.",
+   "detail": "Bài viết lập luận rằng lãi suất thế chấp 3,1% trông có vẻ thấp cho đến khi bạn so sánh với lãi suất tiền gửi và quản lý tài sản. Tiền gửi ba năm trả dưới 2% và sản phẩm quản lý tài sản không có bảo đảm, nên tiền mặt nhàn rỗi có khả năng sinh lời ít hơn chi phí khoản vay. Tác giả đi qua một ví dụ một triệu nhân dân tệ để chỉ ra khoảng cách hàng năm và kêu gọi độc giả tự tính toán trước khi trả trước.",
+   "context": "Lãi suất thế chấp so với lãi suất tiền gửi",
+   "limitations": "Giả định lãi suất ổn định và không có kỹ năng đầu tư",
+   "source_title": "房贷利率都3.1%了,还有必要提前还房贷嘛?",
+   "excerpt": "是否要分开来算一算，通过计算就可以知道。 三点一的房贷利率看似不怎么高，但是你要是和手中的理财、存款比一比就会发现。目前三年期定期存款一般都在2%以下，而理财收益又没有保障。即你手上的现金，大概率赚不到房贷成本的钱，两者之间的差距每年都会亏损。 举例来说，就是某个具体的算法。贷款余额是100万元，年利率为3.1%，一年的利息大约为3万元。同样是存银行的一百万元，两年期也赚不到两万元，来来去去一年就",
+   "source_url": "https://www.zhihu.com/question/13151244182/answer/2111146037545063784",
+   "author_name": "上海融贷ALIEN",
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  {
+   "id": "e2",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "Trả trước chỉ thông minh nếu tiền của bạn chắc chắn vượt lãi suất khoản vay.",
+   "detail": "Bài viết rút gọn câu hỏi trả trước thành một phép thử: tiền của bạn có thể liên tục kiếm nhiều hơn lãi suất thế chấp không? Lãi suất khoản vay được cố định trong hợp đồng và chắc chắn, trong khi lợi nhuận đầu tư thả nổi và nên được đánh giá dựa trên hiệu suất xấu nhất. Nếu khoảng cách chỉ vài phần mười điểm, lợi nhuận thực từ việc trả trước là sự an tâm, không phải tiền lãi tiết kiệm. Hãy nhìn tổng lãi suất trong toàn bộ kỳ hạn.",
+   "context": "Một phép thử cho việc trả trước",
+   "limitations": "Bỏ qua nhu cầu thanh khoản và rủi ro công việc",
+   "source_title": "提前还房贷是聪明还是糊涂?",
+   "excerpt": "提前还房贷划不划算，只看一条，你手里的钱能不能稳定跑赢房贷利率。 房贷利率写在合同里，是个确定的数，不用猜。 理财收益是浮动的，得按最差的情况算，不能按去年赚得最多那一年算。 两边一比，如果差额只有零点几个点，提前还贷赚的不是利息，是安心。 算账的时候别只看月供少了多少，要看整个还款期省下来的利息总额。 举个假设的例子，一百万贷款，利率百分之三点九，还剩二十年，提前还二十万，月供不变、按等额本息粗",
+   "source_url": "https://www.zhihu.com/question/650508084/answer/2105281499125831362",
+   "author_name": "玖有所思",
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  {
+   "id": "e3",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "Những năm đầu của khoản vay chịu lãi nhiều nhất, nên trả trước khi đó có lợi nhất.",
+   "detail": "Bài viết chia khoản thế chấp thành các dải năm năm và cho thấy tỷ lệ lãi giảm từ hơn 75% trong năm năm đầu xuống dưới 35% sau năm thứ mười sáu. Trả trước trong các dải đầu mang lại khoản tiết kiệm lãi lớn nhất. Tác giả đã trả trước trong năm thứ tư và thứ năm, gọi đó là điểm ngọt, và nhắc độc giả rằng lãi đã trả không phải lý do để tránh trả trước ngay bây giờ.",
+   "context": "Tỷ lệ lãi theo năm của khoản vay",
+   "limitations": "Đặc thù cho lịch trả góp thế chấp",
+   "source_title": "为什么现在房贷利率这么低3.1%了,还有人提前还贷?",
+   "excerpt": "・前5年： 每月还款中利息占比75%以上——提前还，效果炸裂 ・第6-10年： 利息占比逐步从70%降至50%——提前还，效果优秀 ・第11-15年： 利息占比从50%降至35%——提前还，效果良好 ・第16年以后： 利息占比低于35%——提前还，效果递减 我的两笔操作分别在还贷第4年和第5年，都踩在了“极佳红利区”。 一个关键认知：沉没成本不是成本 很多人会说：“我都还了四五年利息了，现在提前还",
+   "source_url": "https://www.zhihu.com/question/12029496115/answer/2070906354311730599",
+   "author_name": "林林",
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  },
+  {
+   "id": "e4",
+   "provenance": "zhihu_official_api",
+   "insight_type": "risk",
+   "claim": "Chênh lệch lớn giữa tiền gửi và khoản vay đẩy các hộ gia đình giảm đòn bẩy và trả trước.",
+   "detail": "Bài viết giải thích rằng khi lãi suất tiền gửi ở mức gần 2,5% và lãi suất khoản vay gần 5,2%, chênh lệch vượt quá 200 điểm cơ bản, nên giữ tiền mặt nghĩa là trả tiền cho ngân hàng. Với ít kênh đầu tư hấp dẫn, các hộ gia đình trả trước để thoát khỏi chi phí nắm giữ âm. Các ngân hàng sau đó đối mặt với lựa chọn: chấp nhận trả trước nhanh hơn và rủi ro vỡ nợ tăng, hoặc giảm lãi suất khoản vay hiện có để giữ người vay và bảo vệ biên lợi nhuận.",
+   "context": "Giảm đòn bẩy do chênh lệch lãi suất",
+   "limitations": "Góc nhìn vĩ mô, không phải lời khuyên cá nhân",
+   "source_title": "手里有笔闲钱,选择提前还房贷还是用于投资更划算?",
+   "excerpt": "原因就在高杠杆+存款贷款利差上，存款收益2.5%，贷款利率5.2%，有闲钱且市场缺乏投资渠道的结果就是，手里的储备白白的给银行付利息，利差超过200bp，当然市场进入了一个自发去杠杆的过程。 给银行两个选择，要么高息下提前还贷，赚不到未来的利差，甚至还有违约风险提升，要么降低存量房贷利率，降低存款贷款的利差，防止提前还债，稳住预期利润，银行赚的就是吸储放贷的钱，贷款还了，新增的门槛又低，违约风险高",
+   "source_url": "https://www.zhihu.com/question/1978057953316733169/answer/1978915504270878582",
+   "author_name": "王克丹",
+   "tags": [
+    "money",
+    "debt_payoff"
+   ]
+  }
+ ],
+ "stress": []
+}

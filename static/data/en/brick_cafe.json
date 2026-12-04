@@ -1,15 +1,16 @@
 {
  "id": "brick_cafe",
  "cat": "startup",
- "order": 17,
+ "order": 23,
  "category": "Venture",
- "minutes": 5,
+ "minutes": 6,
  "version": "2.0",
  "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
  "duo": false,
- "title": "Open my dream independent cafe/studio, or test pop-ups first?",
- "question": "Open my dream independent cafe/studio, or test pop-ups first?",
- "blurb": "Running your own physical space sounds liberating, yet rent, renovation sunk costs, and daily foot-traffic math are unforgiving.",
+ "title": "Brick & Cafe: The Lease Decision",
+ "question": "Brick & Cafe: The Lease Decision",
+ "blurb": "You have life savings and a cafe dream. Three doors: sign the lease now, test the market with pop-ups, or work inside a profitable cafe first. Each path spends your money, time, and heart differently.",
  "anim": [
   "studio",
   {
@@ -22,81 +23,79 @@
  ],
  "indicators": [
   {
-   "id": "cash",
-   "label": "Cash Buffer",
+   "id": "runway_cash",
    "icon": "wallet",
-   "hint": "Cash Buffer",
-   "start": 50
+   "start": 50,
+   "label": "Runway Cash",
+   "hint": "Months of personal survival money left if the cafe earns nothing."
   },
   {
-   "id": "momentum",
-   "label": "Progress",
-   "icon": "trending",
-   "hint": "Progress",
-   "start": 50
-  },
-  {
-   "id": "readiness",
-   "label": "Readiness",
-   "icon": "briefcase",
-   "hint": "Readiness",
-   "start": 50
-  },
-  {
-   "id": "network",
-   "label": "Support & Trust",
+   "id": "repeat_buyers",
    "icon": "users",
-   "hint": "Support & Trust",
-   "start": 50
+   "start": 50,
+   "label": "Repeat Buyers",
+   "hint": "Customers who return weekly and bring friends without a discount."
   },
   {
-   "id": "wellbeing",
-   "label": "Wellbeing",
+   "id": "ops_skill",
+   "icon": "briefcase",
+   "start": 50,
+   "label": "Ops Skill",
+   "hint": "Your ability to run shifts, control waste, and fix a broken grinder at 8am."
+  },
+  {
+   "id": "lease_risk",
+   "icon": "door",
+   "start": 50,
+   "label": "Lease Risk",
+   "hint": "How exposed you are to rent, deposit, and fit-out costs before revenue stabilizes."
+  },
+  {
+   "id": "heart_burn",
    "icon": "heart",
-   "hint": "Wellbeing",
-   "start": 50
+   "start": 50,
+   "label": "Heart Burn",
+   "hint": "Emotional strain from uncertainty, debt, and public failure."
   }
  ],
  "profile": [
   {
-   "id": "cushion",
+   "id": "savings_band",
+   "label": "How much of your life savings are you willing to put at risk?",
    "type": "select",
-   "default": "med",
-   "label": "Savings cushion right now",
-   "why": "Calibrates how much risk and transition time you can carry.",
+   "why": "This sets the floor for rent deposits and personal runway.",
    "options": [
     [
-     "low",
-     "Thin (under 3 months)"
+     "small",
+     "Under 100k, every dollar matters"
     ],
     [
-     "med",
-     "Moderate (3 to 9 months)"
+     "mid",
+     "100k to 300k, room to learn"
     ],
     [
-     "high",
-     "Strong (9+ months)"
+     "large",
+     "Over 300k, I can absorb a miss"
     ]
    ]
   },
   {
-   "id": "support",
+   "id": "time_pressure",
+   "label": "How soon do you need this cafe to pay you a salary?",
    "type": "select",
-   "default": "mixed",
-   "label": "Support from people close to you",
-   "why": "Shapes emotional backing and external pushback during tough months.",
+   "why": "Short timelines push toward proven formats over experiments.",
    "options": [
     [
-     "skeptic",
-     "Skeptical or worried"
+     "now",
+     "Within 3 months"
     ],
     [
-     "mixed",
-     "Mixed, waiting for proof"
+     "soon",
+     "Within 6 to 12 months"
     ],
     [
-     "back",
-     "Fully supportive"
+     "later",
+     "I have other income for a year or more"
     ]
    ]
   }
@@ -104,23 +103,26 @@
  "paths": [
   {
    "id": "A",
-   "title": "Sign a lease and launch the full shop",
-   "summary": "Full brand experience immediately with heavy upfront sunk cost.",
-   "prologue": "Full brand experience immediately with heavy upfront sunk cost. Running your own physical space sounds liberating, yet rent, renovation sunk costs, and daily foot-traffic math are unforgiving.",
+   "title": "Sign the Lease, Build the Full Shop",
+   "summary": "Commit savings to a real storefront, fit it out, and open with your name on the door.",
+   "prologue": "The agent slides the contract across the cafe table. The corner unit has good light and a landlord who wants a five-year commitment. You picture your logo above the window and sign before the espresso cools.",
    "best": [
-    "Full brand experience immediately with heavy upfront sunk cost."
+    "Full control of design, menu, and brand from day one",
+    "A real address builds trust with suppliers and regulars faster than a pop-up"
    ],
    "costs": [
-    "Real trade-offs in time, money, or emotions."
+    "Deposit plus fit-out can eat 60 to 80 percent of savings before opening",
+    "Rent is due whether or not the first month brings customers"
    ],
    "assumptions": [
-    "Key people and constraints hold steady."
+    "You already know your neighborhood wants your concept",
+    "You can cover personal bills for at least six months without cafe income"
    ],
-   "start_event": "a1",
-   "zone": "cafe_table",
-   "mood": "dawn",
+   "zone": "office_tower",
+   "mood": "day",
    "actorMode": "solo",
-   "prop": "coin_stack",
+   "prop": "contract",
+   "start_event": "a1",
    "anim": [
     "studio",
     {
@@ -132,23 +134,26 @@
   },
   {
    "id": "B",
-   "title": "Run weekend pop-ups & shared-space tests first",
-   "summary": "Validate real repeat buyers at 10% of the capital risk.",
-   "prologue": "Validate real repeat buyers at 10% of the capital risk. Running your own physical space sounds liberating, yet rent, renovation sunk costs, and daily foot-traffic math are unforgiving.",
+   "title": "Weekend Pop-Ups and Shared Counters",
+   "summary": "Test your menu at markets, borrow other shops' slow hours, and earn repeat buyers before signing anything.",
+   "prologue": "Saturday morning at a shared counter inside a bakery. You bring a folding cart, a hand grinder, and fifty cups. By noon the line is three deep, and the bakery owner asks if you want every weekend.",
    "best": [
-    "Validate real repeat buyers at 10% of the capital risk."
+    "Low fixed cost lets you learn which drinks people reorder",
+    "Borrowed foot traffic reveals demand without a five-year lease"
    ],
    "costs": [
-    "Real trade-offs in time, money, or emotions."
+    "Weekend-only sales cap your income and slow your learning curve",
+    "Shared spaces can cancel on you with little notice"
    ],
    "assumptions": [
-    "Key people and constraints hold steady."
+    "You can handle setup and teardown alone or with one friend",
+    "Local markets or shops will host you for a small fee or revenue split"
    ],
-   "start_event": "b1",
-   "zone": "transit_bridge",
+   "zone": "cafe_table",
    "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "compass",
+   "actorMode": "duo_close",
+   "prop": "coin_stack",
+   "start_event": "b1",
    "anim": [
     "studio",
     {
@@ -160,23 +165,26 @@
   },
   {
    "id": "C",
-   "title": "Work 3 months inside a busy cafe first",
-   "summary": "Learn real waste, staffing, and margin math on someone else's dime.",
-   "prologue": "Learn real waste, staffing, and margin math on someone else's dime. Running your own physical space sounds liberating, yet rent, renovation sunk costs, and daily foot-traffic math are unforgiving.",
+   "title": "Work Three Months Inside a Profitable Cafe",
+   "summary": "Take a paid barista or shift role at a busy shop, learn the numbers, then decide whether to build your own.",
+   "prologue": "You put on an apron at a cafe that has survived ten years on the same corner. The owner shows you the waste log, the staff schedule, and the real cost of a latte. You take notes on a napkin.",
    "best": [
-    "Learn real waste, staffing, and margin math on someone else's dime."
+    "You see real rent, labor, and waste numbers before risking your own",
+    "You build a network of suppliers and staff who may join you later"
    ],
    "costs": [
-    "Real trade-offs in time, money, or emotions."
+    "Three months of lower pay and delayed launch",
+    "You may learn that the business is harder than the dream"
    ],
    "assumptions": [
-    "Key people and constraints hold steady."
+    "A profitable local cafe will hire you with your current skills",
+    "You can keep your savings untouched while earning a wage"
    ],
-   "start_event": "c1",
-   "zone": "home_desk",
-   "mood": "dawn",
-   "actorMode": "solo",
+   "zone": "night_apartment",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
    "prop": "laptop",
+   "start_event": "c1",
    "anim": [
     "studio",
     {
@@ -190,181 +198,212 @@
  "events": {
   "a1": {
    "id": "a1",
-   "chapter": "Month 1 · Opening Move",
-   "title": "Opening: Sign a lease and launch the full shop",
-   "narrative": "You step onto \"Sign a lease and launch the full shop\". Initial momentum fades quickly as concrete resource limits and honest reactions from people around you surface.",
-   "prompt": "What do you protect first here?",
-   "zone": "cafe_table",
-   "action": "look_horizon",
+   "chapter": "Month 1",
+   "title": "The Keys and the Echo",
+   "narrative": "You turn the key in the lock for the first time. The empty shop smells of sawdust and old coffee. Your savings sit in a single account, and the lease is a heavy paper weight on the counter. The silence asks: what now?",
+   "prompt": "The space is yours, but so is the risk. How do you start?",
+   "scene": {
+    "caption": "Dust motes float in the afternoon light of an empty storefront, a single key in the lock."
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
    "mood": "dawn",
    "actorMode": "solo",
-   "prop": "coin_stack",
-   "anim": [
-    "studio",
-    {
-     "time": "dawn",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    }
-   ],
+   "prop": "contract",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "Signing the lease turned a dream into a monthly bill. Every decision now must feed the shop or drain the account.",
     "evidence": [
      "e1"
     ]
    },
-   "tags": [
-    "startup",
-    "brick_cafe"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Hire a contractor and build the full vision now.",
+     "tradeoff": "Spend big to open fast, but risk running out of cash before the first sale.",
+     "deltas": {
+      "runway_cash": -12,
+      "ops_skill": 10,
+      "lease_risk": -5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Walls Rise on Schedule",
+       "text": "The contractor keeps to the timeline. You watch the counter go in and feel a surge of momentum.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 5,
+        "runway_cash": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Permit Snag",
+       "text": "A missing permit stalls work for weeks. The contractor shrugs, and your cash burns while nothing moves.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -10,
+        "lease_risk": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_cash": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Do the build yourself, nights and weekends.",
+     "tradeoff": "Save cash but burn heart and time, delaying opening.",
+     "deltas": {
+      "runway_cash": 5,
+      "heart_burn": 12,
+      "ops_skill": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Sweat Equity Pays",
+       "text": "You learn every inch of the shop. Friends pitch in, and the build becomes a community story.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 5,
+        "repeat_buyers": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Exhaustion Sets In",
+       "text": "You miss a step in the plumbing and have to redo it. The fatigue makes every mistake feel personal.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 10,
+        "runway_cash": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "heart_burn": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Open with minimal fixtures and a soft launch.",
+     "tradeoff": "Get customers in early but present an unfinished space.",
+     "deltas": {
+      "runway_cash": -5,
+      "repeat_buyers": 10,
+      "lease_risk": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Soft Launch Buzz",
+       "text": "Neighbors wander in, curious. They forgive the bare walls and praise the coffee. A few promise to return.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 5,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "First Impressions Fade",
+       "text": "Some customers see the mess and don't come back. You overhear someone say it feels unfinished.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "repeat_buyers": -5,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "repeat_buyers": 10
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Opening: Sign a lease and launch the full shop"
-   }
-  },
-  "a2": {
-   "id": "a2",
-   "chapter": "Month 3 · First Real Pushback",
-   "title": "Unexpected real-world pushback",
-   "narrative": "Reality pushes back harder than planned. An assumption you counted on hits resistance, exposing sharper financial or interpersonal friction.",
-   "prompt": "How do you answer the pushback?",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "coin_stack",
    "anim": [
     "studio",
     {
@@ -372,165 +411,219 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "Month 4",
+   "title": "The First Regulars",
+   "narrative": "A handful of faces now appear every morning. They know your name, and one leaves a sketch of the shop on a napkin. The espresso machine hums, but the bank balance still whispers doubts.",
+   "prompt": "Momentum is building, but you're not safe yet. Where do you push?",
+   "scene": {
+    "caption": "Morning light hits the counter as a regular customer smiles and slides a napkin drawing across."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "solo",
+   "prop": "coin_stack",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "Repeat customers are the first proof the shop can survive. Nurturing them now builds a buffer against slow months.",
     "evidence": [
      "e2"
     ]
    },
-   "tags": [
-    "startup",
-    "brick_cafe"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Launch a loyalty program and host a community night.",
+     "tradeoff": "Spend time and a little cash to deepen relationships, hoping they translate to steady sales.",
+     "deltas": {
+      "repeat_buyers": 12,
+      "runway_cash": -5,
+      "heart_burn": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "The Room Fills",
+       "text": "Locals pack the place for trivia night. They buy extra drinks and sign up for the loyalty cards.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 10,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "A Quiet Turnout",
+       "text": "Only a few show up. You spent on supplies and feel the sting of a half-empty room.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -10,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "repeat_buyers": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Invest in better equipment to speed service.",
+     "tradeoff": "Upgrade the espresso machine and grinder to handle rushes, but tie up cash.",
+     "deltas": {
+      "runway_cash": -12,
+      "ops_skill": 10,
+      "repeat_buyers": 5
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Faster, Smoother Mornings",
+       "text": "The new machine cuts wait times. Customers notice and tip better. You feel a weight lift.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 5,
+        "repeat_buyers": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Buyer's Remorse",
+       "text": "The machine is finicky and needs repairs. You wonder if the upgrade was worth the cash.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -5,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_cash": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Keep lean and save cash for a rainy day.",
+     "tradeoff": "Avoid new spending to protect your runway, but risk stagnation.",
+     "deltas": {
+      "runway_cash": 10,
+      "repeat_buyers": -5,
+      "heart_burn": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A Cushion Grows",
+       "text": "You sleep better with more cash in the bank. Regulars stay loyal even without extras.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 5,
+        "heart_burn": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Regulars Drift",
+       "text": "A few loyal customers mention the lack of new offerings and start visiting the new place down the street.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "repeat_buyers": -10,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "repeat_buyers": 25
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Unexpected real-world pushback"
-   }
-  },
-  "a3": {
-   "id": "a3",
-   "chapter": "Month 6 · Hidden Cost Surfaces",
-   "title": "Hidden costs start compounding",
-   "narrative": "Six months in, hidden wear compounds across your energy and savings. You must decide whether to double down or recalibrate.",
-   "prompt": "How do you adjust under rising strain?",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "coin_stack",
    "anim": [
     "studio",
     {
@@ -538,331 +631,662 @@
      "obj": "runway_ledger"
     }
    ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "Month 4",
+   "title": "The First Crack",
+   "narrative": "A pipe bursts behind the counter, and the repair bill eats a chunk of your savings. The contractor blames old plumbing. You mop up water and wonder if the shop is cursed.",
+   "prompt": "The setback is real. How do you respond?",
+   "scene": {
+    "caption": "Water pools on the floor as you hold a mop, the contractor shaking his head."
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
+   "mood": "storm",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "The burst pipe drained cash and morale. A quick, honest response can rebuild trust; denial will sink you.",
+    "evidence": [
+     "e3"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "label": "Call a favor from a plumber friend and fix it cheap.",
+     "tradeoff": "Lean on your network to save money, but owe a favor and risk a rushed job.",
      "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
+      "runway_cash": -5,
+      "ops_skill": 5,
+      "heart_burn": -5
      },
-     "zone": "night_apartment",
-     "action": "look_horizon",
+     "zone": "cafe_table",
+     "action": "talk_table",
      "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a4",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "a3a",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "Fixed and Grateful",
+       "text": "Your friend does a solid job. You feel supported and learn a bit about plumbing.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
+        "ops_skill": 5,
+        "heart_burn": -5
        },
-       "next": "a4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
       },
       {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "A Temporary Patch",
+       "text": "The fix holds for now, but you worry it might fail again. The favor hangs over you.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "lease_risk": 5,
+        "heart_burn": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_cash": 30
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "label": "Use savings to hire a professional and do it right.",
+     "tradeoff": "Spend more cash to ensure quality, but deplete your buffer.",
      "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
+      "runway_cash": -12,
+      "ops_skill": 10,
+      "lease_risk": -5
      },
-     "zone": "night_apartment",
+     "zone": "office_tower",
      "action": "work_laptop",
-     "mood": "dawn",
+     "mood": "day",
      "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "a4",
+     "prop": "contract",
+     "next": "a3a",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "Solid Repair",
+       "text": "The pro fixes it quickly and gives you tips to prevent future issues. You feel more secure.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
+        "ops_skill": 5,
+        "lease_risk": -5
        },
-       "next": "a4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
       },
       {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "Cash Crunch",
+       "text": "The bill is higher than quoted. You pay it but now the runway looks thin.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "runway_cash": -10,
+        "heart_burn": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_cash": 25
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
+     "label": "Delay the repair and keep serving with a bucket.",
+     "tradeoff": "Save cash now but risk health code violations and customer trust.",
      "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
+      "runway_cash": 0,
+      "lease_risk": 10,
+      "repeat_buyers": -10
      },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "storm",
      "actorMode": "solo",
-     "prop": "compass",
-     "next": "a4",
+     "prop": "coin_stack",
+     "next": "a3a",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "Holding On",
+       "text": "Customers are understanding at first, but you can see doubt in their eyes.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
+        "lease_risk": 5,
+        "repeat_buyers": -5
        },
-       "next": "a4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
       },
       {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "Inspection Trouble",
+       "text": "A surprise inspection catches the leak. You face a fine and a mandatory fix.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "runway_cash": -10,
+        "lease_risk": 12
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "lease_risk": 30
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     }
    ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e3"
-    ]
-   },
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
    "tags": [
     "startup",
     "brick_cafe"
-   ],
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "Month 8",
+   "title": "The Rhythm of the Room",
+   "narrative": "The shop has found its rhythm. You know most customers by name, and the morning rush feels like a dance. But the lease renewal looms, and the landlord wants to talk numbers.",
+   "prompt": "You've built something real. Now the landlord wants a conversation about the future.",
    "scene": {
-    "caption": "Hidden costs start compounding"
-   }
+    "caption": "A busy counter, steam rising, as you glance at a letter from the landlord."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "The shop is stable, but the lease renewal is a chance to secure better terms or a risk of rent hike.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Negotiate a longer lease with a rent cap.",
+     "tradeoff": "Commit to five more years for stability, but lock in terms that might not fit if you want to expand.",
+     "deltas": {
+      "lease_risk": -10,
+      "runway_cash": -5,
+      "ops_skill": 5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Handshake Deal",
+       "text": "The landlord agrees to a cap in exchange for your commitment. You feel a mix of relief and weight.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "lease_risk": -5,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Terms Too Tight",
+       "text": "The landlord insists on a higher rent. You sign, but worry about the squeeze.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "lease_risk": 10,
+        "runway_cash": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_cash": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Push for a rent reduction based on your community value.",
+     "tradeoff": "Appeal to the landlord's better nature, but risk souring the relationship.",
+     "deltas": {
+      "runway_cash": 10,
+      "lease_risk": 5,
+      "heart_burn": -5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "A Compassionate Landlord",
+       "text": "He agrees to a small reduction, citing your role in the neighborhood. You feel seen.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 5,
+        "lease_risk": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "A Cold Shoulder",
+       "text": "The landlord dismisses your plea. You leave the meeting feeling small and worried.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "lease_risk": 10,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_cash": 25
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Start looking for a smaller, cheaper space.",
+     "tradeoff": "Consider downsizing to cut costs, but risk losing your regulars and the vibe you built.",
+     "deltas": {
+      "runway_cash": 5,
+      "repeat_buyers": -10,
+      "lease_risk": 5
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A New Opportunity",
+       "text": "You find a smaller spot with lower rent. It feels like a fresh start, but you'll miss this place.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 10,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Nothing Compares",
+       "text": "Every alternative feels wrong. You realize how much this corner means to you and your customers.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 10,
+        "repeat_buyers": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "repeat_buyers": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
   },
   "a4": {
    "id": "a4",
-   "chapter": "Month 9 · Turning Point",
-   "title": "The unavoidable turning point",
-   "narrative": "A defining pivot arrives: pushing forward demands a steeper price, while pulling back reshapes what you originally hoped for.",
-   "prompt": "What is your call at this turning point?",
-   "zone": "night_apartment",
+   "chapter": "Month 12 Reckoning",
+   "title": "The Year in the Balance",
+   "narrative": "One year in, the shop is either a thriving hub or a cautionary tale. The lease renewal is signed or pending, and your savings tell a story. You stand at the counter, reflecting on the journey.",
+   "prompt": "The year has passed. What matters most now?",
+   "scene": {
+    "caption": "You stand behind the counter, looking at the room that holds a year of memories."
+   },
+   "zone": "horizon_overlook",
    "action": "look_horizon",
-   "mood": "storm",
+   "mood": "dusk",
    "actorMode": "solo",
-   "prop": "coin_stack",
-   "anim": [
-    "studio",
-    {
-     "time": "dawn",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    }
-   ],
+   "prop": "compass",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "The first year is a crucible. The choices you made shaped not just the shop, but who you are as an owner.",
     "evidence": [
+     "e1",
+     "e2",
+     "e3",
      "e4"
     ]
    },
-   "tags": [
-    "startup",
-    "brick_cafe"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Double down and invest in growth.",
+     "tradeoff": "Use remaining cash to expand marketing or menu, betting on a bigger future.",
+     "deltas": {
+      "runway_cash": -10,
+      "repeat_buyers": 10,
+      "ops_skill": 5
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "A Bet That Pays",
+       "text": "New customers pour in, and your regulars bring friends. The shop feels alive with possibility.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 10,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Stretched Too Thin",
+       "text": "The investment doesn't pay off quickly. You feel the strain on your cash and your energy.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -10,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_cash": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Hold steady and protect what you've built.",
+     "tradeoff": "Avoid major changes to preserve stability, but risk stagnation.",
+     "deltas": {
+      "runway_cash": 5,
+      "repeat_buyers": 0,
+      "heart_burn": -10
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "A Solid Foundation",
+       "text": "You end the year with savings intact and a loyal base. The shop feels like a home.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 5,
+        "heart_burn": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Restless Regulars",
+       "text": "Some customers crave novelty and start to drift. You wonder if you played it too safe.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "repeat_buyers": -10,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "repeat_buyers": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Sell the shop and walk away with lessons learned.",
+     "tradeoff": "Cash out and move on, but leave behind the community you built.",
+     "deltas": {
+      "runway_cash": 12,
+      "heart_burn": 12,
+      "repeat_buyers": -12
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A Clean Break",
+       "text": "You find a buyer who loves the shop. The sale gives you a financial cushion and peace of mind.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 10,
+        "heart_burn": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Regret Sets In",
+       "text": "After the sale, you miss the morning rush and the regulars. The money doesn't fill the void.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 12,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "heart_burn": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "The unavoidable turning point"
-   }
-  },
-  "a5": {
-   "id": "a5",
-   "chapter": "Month 12 · Year-One Reckoning",
-   "title": "Twelve-month reckoning",
-   "narrative": "A full year has passed and earlier trade-offs have hardened into real outcomes. How do you close this chapter?",
-   "prompt": "How do you close out year one?",
-   "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "coin_stack",
    "anim": [
     "studio",
     {
@@ -870,331 +1294,219 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e1"
-    ]
-   },
    "tags": [
     "startup",
     "brick_cafe"
-   ],
-   "scene": {
-    "caption": "Twelve-month reckoning"
-   }
+   ]
   },
   "b1": {
    "id": "b1",
-   "chapter": "Month 1 · Opening Move",
-   "title": "Opening: Run weekend pop-ups & shared-space tests first",
-   "narrative": "You step onto \"Run weekend pop-ups & shared-space tests first\". Initial momentum fades quickly as concrete resource limits and honest reactions from people around you surface.",
-   "prompt": "What do you protect first here?",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "compass",
-   "anim": [
-    "studio",
-    {
-     "time": "dawn",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    }
-   ],
+   "chapter": "Month 1",
+   "title": "The Bakery Owner's Offer",
+   "narrative": "The bakery owner, Lena, wipes flour on her apron and says, \"Every weekend. Same terms. But I need an answer by Friday.\" Your folding cart still smells of fresh espresso. Fifty cups sold out by noon. The line stretched past the sourdough display.",
+   "prompt": "Lena's offer is on the table. Do you commit to every weekend, negotiate a trial, or walk away to test other venues?",
+   "scene": {
+    "caption": "Saturday noon at the shared counter, crumbs and coins scattered, Lena waiting."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "coin_stack",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "Your first pop-up proved demand, but committing every weekend risks burnout before you have systems.",
     "evidence": [
      "e1"
     ]
    },
-   "tags": [
-    "startup",
-    "brick_cafe"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Shake on every weekend",
+     "tradeoff": "Guaranteed spot builds regulars fast, but you lose flexibility and sleep.",
+     "deltas": {
+      "repeat_buyers": 8,
+      "runway_cash": -5,
+      "heart_burn": 10
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Regulars in the making",
+       "text": "By the third weekend, two customers bring their own cups and ask for 'the usual.' Lena saves you the corner spot.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 6,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "The Sunday slump",
+       "text": "You wake up with a fever on a Sunday. Lena texts: 'No show? The corner is yours, but I need reliability.' You drag yourself in, but the damage is done.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 12,
+        "repeat_buyers": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Propose a four-week trial",
+     "tradeoff": "Lena agrees but watches closely; you keep weekends open for other markets.",
+     "deltas": {
+      "repeat_buyers": 4,
+      "runway_cash": -2,
+      "heart_burn": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Trial by espresso",
+       "text": "Lena nods: 'Four weeks. Impress me.' You sell out each Saturday, and she starts introducing you to her regulars as 'our coffee person.'",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 5,
+        "ops_skill": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 15
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Lena's hesitation",
+       "text": "She frowns: 'Trial feels like you're not serious.' She gives you the weekends but keeps the prime spot for her own pastries. You feel the chill.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "repeat_buyers": -2,
+        "heart_burn": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Politely decline and scout other venues",
+     "tradeoff": "You keep freedom but lose a prime weekend spot and Lena's goodwill.",
+     "deltas": {
+      "runway_cash": -8,
+      "heart_burn": 5,
+      "repeat_buyers": -2
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A better counter",
+       "text": "You find a bookstore with slow Sunday afternoons. The owner offers a trial. Fewer people, but they linger and buy beans.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 3,
+        "ops_skill": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "The cold shoulder",
+       "text": "Lena shrugs: 'Suit yourself.' The bookstore owner wants a deposit you can't afford. You spend the weekend handing out samples on a windy corner.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -5,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Opening: Run weekend pop-ups & shared-space tests first"
-   }
-  },
-  "b2": {
-   "id": "b2",
-   "chapter": "Month 3 · First Real Pushback",
-   "title": "Unexpected real-world pushback",
-   "narrative": "Reality pushes back harder than planned. An assumption you counted on hits resistance, exposing sharper financial or interpersonal friction.",
-   "prompt": "How do you answer the pushback?",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "coin_stack",
    "anim": [
     "studio",
     {
@@ -1202,165 +1514,219 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "Month 4",
+   "title": "The Shared Counter Collective",
+   "narrative": "Three other small food makers want to split a stall in the Saturday market. They offer you a quarter of the rent and a shared espresso machine. But you'd have to coordinate schedules and share tips.",
+   "prompt": "Join the collective, go solo at the market, or stick with the bakery?",
+   "scene": {
+    "caption": "A cramped market office with a whiteboard of schedules and a broken espresso machine."
+   },
+   "zone": "office_tower",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "laptop",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "Sharing costs lowers risk but demands coordination; your ops_skill will be tested.",
     "evidence": [
      "e2"
     ]
    },
-   "tags": [
-    "startup",
-    "brick_cafe"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Join the collective",
+     "tradeoff": "Lower rent, but you must juggle personalities and shared equipment.",
+     "deltas": {
+      "runway_cash": 10,
+      "ops_skill": 5,
+      "heart_burn": 8
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "A well-oiled machine",
+       "text": "You create a shared Google Calendar and a tip jar rule. The others appreciate your organization. Sales climb steadily.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 8,
+        "repeat_buyers": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Espresso machine meltdown",
+       "text": "The machine breaks on your shift. The others blame you. You spend the day apologizing and losing sales.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -5,
+        "heart_burn": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Go solo at the market",
+     "tradeoff": "Full control but higher rent and all the work.",
+     "deltas": {
+      "runway_cash": -12,
+      "ops_skill": 8,
+      "heart_burn": 10
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Your own stall",
+       "text": "You haul your cart at 5 a.m. and set up alone. By noon, a line forms. You're exhausted but proud.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 8,
+        "runway_cash": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Rain and regret",
+       "text": "A downpour keeps customers away. You pack up early, soaked and out the stall fee.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -8,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Stick with the bakery",
+     "tradeoff": "Safe and familiar, but limited growth.",
+     "deltas": {
+      "repeat_buyers": 3,
+      "runway_cash": 2,
+      "heart_burn": -2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Steady Saturdays",
+       "text": "Lena gives you a permanent corner. Regulars know your name. It's comfortable, but you wonder about more.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 4,
+        "runway_cash": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 25
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Lena's new hire",
+       "text": "Lena hires a full-time barista who takes over the espresso machine. Your pop-up gets pushed to a back table.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "repeat_buyers": -3,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Unexpected real-world pushback"
-   }
-  },
-  "b3": {
-   "id": "b3",
-   "chapter": "Month 6 · Hidden Cost Surfaces",
-   "title": "Hidden costs start compounding",
-   "narrative": "Six months in, hidden wear compounds across your energy and savings. You must decide whether to double down or recalibrate.",
-   "prompt": "How do you adjust under rising strain?",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "coin_stack",
    "anim": [
     "studio",
     {
@@ -1368,995 +1734,219 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b4",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b4"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b4"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "night_apartment",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "b4",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b4"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b4"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b4",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b4"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b4"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e3"
-    ]
-   },
    "tags": [
     "startup",
     "brick_cafe"
-   ],
-   "scene": {
-    "caption": "Hidden costs start compounding"
-   }
+   ]
   },
-  "b4": {
-   "id": "b4",
-   "chapter": "Month 9 · Turning Point",
-   "title": "The unavoidable turning point",
-   "narrative": "A defining pivot arrives: pushing forward demands a steeper price, while pulling back reshapes what you originally hoped for.",
-   "prompt": "What is your call at this turning point?",
-   "zone": "night_apartment",
-   "action": "look_horizon",
-   "mood": "storm",
-   "actorMode": "solo",
-   "prop": "coin_stack",
-   "anim": [
-    "studio",
-    {
-     "time": "dawn",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e4"
-    ]
+  "b2b": {
+   "id": "b2b",
+   "chapter": "Month 4",
+   "title": "The Empty Weekend",
+   "narrative": "Your usual spot falls through. You scramble to find another venue, but nothing feels right. Your cart sits in the hallway, and your savings dip. A regular texts: 'Where are you?'",
+   "prompt": "Do you take a risk on a new location, go back to Lena with your tail between your legs, or double down on catering?",
+   "scene": {
+    "caption": "A quiet Saturday morning, your cart idle, a text from a regular blinking on your phone."
    },
-   "tags": [
-    "startup",
-    "brick_cafe"
-   ],
-   "scene": {
-    "caption": "The unavoidable turning point"
-   }
-  },
-  "b5": {
-   "id": "b5",
-   "chapter": "Month 12 · Year-One Reckoning",
-   "title": "Twelve-month reckoning",
-   "narrative": "A full year has passed and earlier trade-offs have hardened into real outcomes. How do you close this chapter?",
-   "prompt": "How do you close out year one?",
-   "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "coin_stack",
-   "anim": [
-    "studio",
-    {
-     "time": "dawn",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "startup",
-    "brick_cafe"
-   ],
-   "scene": {
-    "caption": "Twelve-month reckoning"
-   }
-  },
-  "c1": {
-   "id": "c1",
-   "chapter": "Month 1 · Opening Move",
-   "title": "Opening: Work 3 months inside a busy cafe first",
-   "narrative": "You step onto \"Work 3 months inside a busy cafe first\". Initial momentum fades quickly as concrete resource limits and honest reactions from people around you surface.",
-   "prompt": "What do you protect first here?",
    "zone": "home_desk",
-   "action": "look_horizon",
+   "action": "work_laptop",
    "mood": "dawn",
    "actorMode": "solo",
    "prop": "laptop",
-   "anim": [
-    "studio",
-    {
-     "time": "dawn",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    }
-   ],
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "startup",
-    "brick_cafe"
-   ],
-   "scene": {
-    "caption": "Opening: Work 3 months inside a busy cafe first"
-   }
-  },
-  "c2": {
-   "id": "c2",
-   "chapter": "Month 3 · First Real Pushback",
-   "title": "Unexpected real-world pushback",
-   "narrative": "Reality pushes back harder than planned. An assumption you counted on hits resistance, exposing sharper financial or interpersonal friction.",
-   "prompt": "How do you answer the pushback?",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "coin_stack",
-   "anim": [
-    "studio",
-    {
-     "time": "dawn",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e2"
-    ]
-   },
-   "tags": [
-    "startup",
-    "brick_cafe"
-   ],
-   "scene": {
-    "caption": "Unexpected real-world pushback"
-   }
-  },
-  "c3": {
-   "id": "c3",
-   "chapter": "Month 6 · Hidden Cost Surfaces",
-   "title": "Hidden costs start compounding",
-   "narrative": "Six months in, hidden wear compounds across your energy and savings. You must decide whether to double down or recalibrate.",
-   "prompt": "How do you adjust under rising strain?",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "coin_stack",
-   "anim": [
-    "studio",
-    {
-     "time": "dawn",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "night_apartment",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "You lost momentum and need to recover before repeat buyers drift away.",
     "evidence": [
      "e3"
     ]
    },
-   "tags": [
-    "startup",
-    "brick_cafe"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Take a risk on a new location",
+     "tradeoff": "High rent, high reward; if it fails, you burn cash.",
+     "deltas": {
+      "runway_cash": -12,
+      "repeat_buyers": 5,
+      "heart_burn": 10
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "A lucky find",
+       "text": "A new co-working space wants a coffee vendor. You negotiate a trial and find a crowd of young professionals.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 6,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "A costly mistake",
+       "text": "The location is a ghost town. You pay for a month you can't afford and sell only ten cups.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -12,
+        "heart_burn": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Apologize to Lena",
+     "tradeoff": "You swallow your pride but regain a steady spot.",
+     "deltas": {
+      "repeat_buyers": 3,
+      "runway_cash": -2,
+      "heart_burn": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Lena's grace",
+       "text": "She sighs but gives you a second chance. 'Don't make me regret this.' You promise to be reliable.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 4,
+        "heart_burn": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Lena's cold shoulder",
+       "text": "She shakes her head. 'I can't rely on you.' You leave with nothing but a lesson.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "repeat_buyers": -5,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Double down on catering",
+     "tradeoff": "Steady but less visible; you lose retail presence.",
+     "deltas": {
+      "runway_cash": 8,
+      "repeat_buyers": -2,
+      "ops_skill": 5
+     },
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A corporate gig",
+       "text": "A nearby office hires you for weekly meetings. The pay is steady, but you miss the Saturday crowd.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 10,
+        "repeat_buyers": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "A flaky client",
+       "text": "The office cancels last minute. You're left with a vat of cold brew and no buyers.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -5,
+        "heart_burn": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Hidden costs start compounding"
-   }
-  },
-  "c4": {
-   "id": "c4",
-   "chapter": "Month 9 · Turning Point",
-   "title": "The unavoidable turning point",
-   "narrative": "A defining pivot arrives: pushing forward demands a steeper price, while pulling back reshapes what you originally hoped for.",
-   "prompt": "What is your call at this turning point?",
-   "zone": "night_apartment",
-   "action": "look_horizon",
-   "mood": "storm",
-   "actorMode": "solo",
-   "prop": "coin_stack",
    "anim": [
     "studio",
     {
@@ -2364,165 +1954,220 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c5"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "Month 8",
+   "title": "The Pop-Up That Could",
+   "narrative": "You've strung together a few regular weekends and a catering gig. A local food critic tweets about your cardamom bun. Your phone blows up. But you're running on fumes and your cart is held together with tape.",
+   "prompt": "Do you invest in better equipment, hire a part-time helper, or keep limping along?",
+   "scene": {
+    "caption": "Your kitchen at midnight, flour everywhere, a tweet notification glowing."
+   },
+   "zone": "night_apartment",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "laptop",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "Demand spiked, but your capacity and heart_burn are at the limit.",
     "evidence": [
      "e4"
     ]
    },
-   "tags": [
-    "startup",
-    "brick_cafe"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Invest in better equipment",
+     "tradeoff": "Spend cash now to save time and quality later.",
+     "deltas": {
+      "runway_cash": -12,
+      "ops_skill": 10,
+      "heart_burn": -5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "A shiny new grinder",
+       "text": "The new grinder cuts prep time in half. You sleep an extra hour and your buns come out perfect.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 8,
+        "heart_burn": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Buyer's remorse",
+       "text": "The equipment is faulty and the return window closed. You're out cash and still using the old grinder.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -10,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Hire a part-time helper",
+     "tradeoff": "Less cash, more time, but training takes effort.",
+     "deltas": {
+      "runway_cash": -10,
+      "ops_skill": 5,
+      "heart_burn": -10,
+      "repeat_buyers": 3
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "A reliable barista",
+       "text": "Maya learns fast and charms customers. You take a day off for the first time in months.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "heart_burn": -10,
+        "repeat_buyers": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "A no-show",
+       "text": "Maya texts 'sorry' an hour before the market. You're alone again, and now you're out a day's pay.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 12,
+        "runway_cash": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Keep limping along",
+     "tradeoff": "Save cash but risk burnout and quality drops.",
+     "deltas": {
+      "runway_cash": 5,
+      "heart_burn": 12,
+      "repeat_buyers": -3
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A fragile rhythm",
+       "text": "You manage to keep going, but the tape on your cart peels more each week.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "heart_burn": 5,
+        "runway_cash": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "heart_burn": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "The crash",
+       "text": "You collapse from exhaustion and miss a weekend. Customers assume you've closed.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 12,
+        "repeat_buyers": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "The unavoidable turning point"
-   }
-  },
-  "c5": {
-   "id": "c5",
-   "chapter": "Month 12 · Year-One Reckoning",
-   "title": "Twelve-month reckoning",
-   "narrative": "A full year has passed and earlier trade-offs have hardened into real outcomes. How do you close this chapter?",
-   "prompt": "How do you close out year one?",
-   "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "coin_stack",
    "anim": [
     "studio",
     {
@@ -2530,249 +2175,1504 @@
      "obj": "runway_ledger"
     }
    ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "Month 12 Reckoning",
+   "title": "The Lease or the Cart",
+   "narrative": "A year of pop-ups has taught you plenty. You have a small loyal following and a worn-out cart. The bakery owner is retiring and offers you her lease. Signing means a real cafe, but the deposit would drain most of your savings.",
+   "prompt": "Do you sign the lease, keep popping up, or walk away?",
+   "scene": {
+    "caption": "The bakery, empty after hours, Lena's keys on the counter, a lease agreement beside them."
+   },
+   "zone": "cafe_table",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "The lease is a big risk, but your repeat_buyers and ops_skill show you're ready.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "label": "Sign the lease",
+     "tradeoff": "All-in on a dream, but lease_risk and heart_burn soar.",
      "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
+      "runway_cash": -12,
+      "lease_risk": 12,
+      "heart_burn": 12,
+      "repeat_buyers": 10
      },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
+     "zone": "cafe_table",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
      "prop": "contract",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "A cafe of your own",
+       "text": "You sign with trembling hands. The first morning, a line stretches down the block. You've never been so scared or so happy.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
+        "repeat_buyers": 12,
+        "heart_burn": -10
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 30
+          }
+         },
+         "add": 15
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "The weight of keys",
+       "text": "The first month, a pipe bursts and a health inspection looms. You lie awake doing math. The lease is yours, but so is the stress.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "runway_cash": -12,
+        "heart_burn": 12
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 70
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "label": "Keep popping up",
+     "tradeoff": "Stay flexible but miss the chance for a permanent home.",
      "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
+      "runway_cash": 5,
+      "lease_risk": -10,
+      "heart_burn": 5,
+      "repeat_buyers": 3
      },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
+     "zone": "transit_bridge",
+     "action": "headwind",
      "mood": "dawn",
      "actorMode": "solo",
-     "prop": "coin_stack",
+     "prop": "compass",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "The wandering barista",
+       "text": "You continue your pop-up tour, becoming a beloved fixture at markets. It's not a cafe, but it's yours.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
+        "repeat_buyers": 8,
+        "heart_burn": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 25
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "The missed chance",
+       "text": "Lena's bakery becomes a trendy wine bar. You wonder what could have been as you pack your cart each weekend.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "heart_burn": 10,
+        "repeat_buyers": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 60
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
+     "label": "Walk away",
+     "tradeoff": "Preserve savings but give up on the cafe dream.",
      "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
+      "runway_cash": 10,
+      "lease_risk": -12,
+      "heart_burn": 10,
+      "repeat_buyers": -10
      },
      "zone": "horizon_overlook",
      "action": "look_horizon",
-     "mood": "day",
+     "mood": "dusk",
      "actorMode": "solo",
      "prop": "compass",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "A new path",
+       "text": "You take a job at a roastery and learn the supply side. The dream shifts but doesn't die.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
+        "ops_skill": 8,
+        "heart_burn": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 60
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "The ghost of espresso",
+       "text": "You watch from afar as someone else opens a cafe in Lena's spot. Your cart gathers dust in the garage.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "heart_burn": 12,
+        "repeat_buyers": -10
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       }
      ]
     }
    ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "Month 1",
+   "title": "The Apron and the Napkin",
+   "narrative": "The owner hands you a damp rag and a waste log. Your first shift is a blur of steam and spilled milk. On your break, you scribble margins on a napkin and wonder if this is research or just a job.",
+   "prompt": "How do you spend your first month inside the cafe?",
+   "scene": {
+    "caption": "You stand behind the counter, apron tied, watching the morning rush."
+   },
+   "zone": "cafe_table",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "laptop",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "Learning the real numbers from the inside beats guessing from the outside.",
     "evidence": [
      "e1"
     ]
    },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Shadow the owner and decode the P&L",
+     "tradeoff": "You lose hours on the floor but gain a mental model of every cost.",
+     "deltas": {
+      "ops_skill": 12,
+      "runway_cash": -5,
+      "heart_burn": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "The Napkin Map",
+       "text": "The owner walks you through rent, labor, and waste. Your napkin becomes a map of where money leaks.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 10,
+        "runway_cash": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Numbers in the Steam",
+       "text": "You ask questions between orders. The owner answers in fragments, and you piece together a shaky picture.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "ops_skill": 6,
+        "heart_burn": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Focus on the floor and win regulars",
+     "tradeoff": "You build rapport but stay blind to the back-office math.",
+     "deltas": {
+      "repeat_buyers": 10,
+      "ops_skill": 5,
+      "heart_burn": 8
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "The Usual Suspects",
+       "text": "Three regulars start asking for you by name. The owner notices and gives you a small raise.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 8,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 15
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "A Customer Complaint",
+       "text": "A regular snaps at you over a lukewarm latte. You realize charm alone won't save a shop.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "repeat_buyers": -5,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Push for more shifts and save every tip",
+     "tradeoff": "Your runway grows but your body screams and you barely learn the business.",
+     "deltas": {
+      "runway_cash": 12,
+      "heart_burn": 12,
+      "ops_skill": 3
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Tip Jar Overflow",
+       "text": "You work doubles and stash tips. Your savings inch up, but you fall asleep standing.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 12,
+        "heart_burn": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "The Exhaustion Wall",
+       "text": "You miss a shift from burnout. The owner warns you, and your cash cushion takes a hit.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -5,
+        "heart_burn": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
    "tags": [
     "startup",
     "brick_cafe"
-   ],
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "Month 4",
+   "title": "The Owner's Offer",
+   "narrative": "The owner pulls you aside. She's been watching you study the numbers. She offers a small partnership stake if you stay and help open a second location. Your notebook is full of ideas.",
+   "prompt": "Do you take the partnership or keep your own dream alive?",
    "scene": {
-    "caption": "Twelve-month reckoning"
-   }
+    "caption": "The owner slides a contract across the worn counter."
+   },
+   "zone": "cafe_table",
+   "action": "read_contract",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "A partnership could fast-track your learning, but it might tie you to someone else's vision.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Accept the partnership stake",
+     "tradeoff": "You gain security and mentorship but give up full independence.",
+     "deltas": {
+      "runway_cash": 12,
+      "ops_skill": 12,
+      "lease_risk": 10
+     },
+     "zone": "cafe_table",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Signed and Sealed",
+       "text": "You sign. The owner smiles and hands you the keys to the second location's build-out.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 12,
+        "ops_skill": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "The Fine Print",
+       "text": "You spot a clause that gives the owner final say on all decisions. You hesitate but sign anyway.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": 10,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Politely decline and keep your own plan",
+     "tradeoff": "You keep your dream pure but lose the owner's backing.",
+     "deltas": {
+      "runway_cash": -5,
+      "heart_burn": 5,
+      "ops_skill": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "compass",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "A Clean Break",
+       "text": "The owner respects your decision. You leave with a clear head and a thicker notebook.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 8,
+        "heart_burn": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "heart_burn": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Awkward Air",
+       "text": "The owner nods but the warmth fades. You finish your shift in silence.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 10,
+        "repeat_buyers": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Negotiate a trial period with an exit clause",
+     "tradeoff": "You buy time to test the partnership but risk seeming indecisive.",
+     "deltas": {
+      "runway_cash": 5,
+      "ops_skill": 8,
+      "lease_risk": 5
+     },
+     "zone": "cafe_table",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "The Trial Run",
+       "text": "The owner agrees to a three-month trial. You feel a weight lift and dive into the numbers.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 10,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 25
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "The Strained Handshake",
+       "text": "The owner hesitates, then agrees. You sense trust eroding.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 8,
+        "ops_skill": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "Month 4",
+   "title": "The Rude Awakening",
+   "narrative": "A regular complains about slow service. The owner calls you into the back office and points at the waste log. Your notes are incomplete, and you realize you've been coasting on charm, not skill.",
+   "prompt": "How do you respond to the setback?",
+   "scene": {
+    "caption": "The owner taps the waste log with a pen, eyes stern."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Setbacks reveal what you truly need to learn before going solo.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Apologize and ask for more training",
+     "tradeoff": "You swallow pride and admit gaps, but gain a mentor.",
+     "deltas": {
+      "ops_skill": 10,
+      "heart_burn": -5,
+      "runway_cash": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "diploma",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "The Mentor's Patience",
+       "text": "The owner softens and walks you through the waste log line by line. You finally see the leaks.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 12,
+        "heart_burn": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 15
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "A Reluctant Teacher",
+       "text": "She sighs and gives you a manual. You learn, but the warmth is gone.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "ops_skill": 8,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Defend yourself and blame the rush",
+     "tradeoff": "You protect your ego but damage the relationship.",
+     "deltas": {
+      "heart_burn": 10,
+      "repeat_buyers": -10,
+      "ops_skill": 0
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "The Cold Shoulder",
+       "text": "The owner walks away. You finish your shift in silence, learning nothing.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "heart_burn": 12,
+        "repeat_buyers": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "A Second Chance",
+       "text": "She gives you one more week to shape up. You feel the clock ticking.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 10,
+        "ops_skill": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "heart_burn": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Quietly start looking for another cafe",
+     "tradeoff": "You hedge your bets but risk burning bridges.",
+     "deltas": {
+      "runway_cash": -5,
+      "heart_burn": 5,
+      "ops_skill": 5
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A Lead Elsewhere",
+       "text": "A friend mentions a cafe hiring. You feel a spark of hope.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 5,
+        "heart_burn": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "The Guilt Trip",
+       "text": "The owner catches you on your phone and snaps. You feel like a traitor.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 10,
+        "repeat_buyers": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "Month 8",
+   "title": "The Second Location",
+   "narrative": "The owner sends you to scout a second location across town. You stand in an empty storefront, measuring the window for a bench. The lease is cheap, but the foot traffic is untested.",
+   "prompt": "Do you recommend this location to the owner?",
+   "scene": {
+    "caption": "You stand in a dusty storefront, tape measure in hand."
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
+   "mood": "day",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "Scouting a second location tests your judgment and your nerve.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Recommend it with a bold plan",
+     "tradeoff": "You stake your reputation on a risky spot.",
+     "deltas": {
+      "lease_risk": 12,
+      "ops_skill": 10,
+      "runway_cash": -5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "The Owner's Trust",
+       "text": "She nods slowly and says, 'Let's do it.' You feel a rush of pride and fear.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 10,
+        "runway_cash": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "The Doubt",
+       "text": "She hesitates, citing the untested foot traffic. You second-guess yourself.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 10,
+        "lease_risk": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Recommend against it and suggest waiting",
+     "tradeoff": "You play it safe but might miss a window.",
+     "deltas": {
+      "lease_risk": -10,
+      "ops_skill": 5,
+      "heart_burn": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "The Cautious Nod",
+       "text": "The owner agrees to wait. You feel relief but also a pang of missed opportunity.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "lease_risk": -10,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "lease_risk": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "The Owner's Frustration",
+       "text": "She wanted growth. Your caution reads as fear.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 10,
+        "ops_skill": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Propose a pop-up test before signing",
+     "tradeoff": "You buy data but spend time and energy.",
+     "deltas": {
+      "runway_cash": -10,
+      "repeat_buyers": 10,
+      "ops_skill": 8
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "The Pop-Up Success",
+       "text": "You run a weekend pop-up. Lines form. The owner is impressed.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 12,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 25
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "The Flop",
+       "text": "Rain keeps everyone away. You lose money and morale.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -12,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "Month 12 Reckoning",
+   "title": "The Lease Decision",
+   "narrative": "A year has passed. Your notebook is full, your hands are calloused, and the owner asks if you're ready to sign your own lease. You stand at the window, watching the morning rush, and weigh everything you've learned.",
+   "prompt": "Do you sign your own lease now?",
+   "scene": {
+    "caption": "You hold a blank lease in one hand, a pen in the other."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "The decision hinges on whether you've gained enough skill and cushion to survive alone.",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Sign the lease and open your own cafe",
+     "tradeoff": "You bet your savings on yourself.",
+     "deltas": {
+      "lease_risk": 12,
+      "runway_cash": -12,
+      "heart_burn": 10
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "The Keys",
+       "text": "You sign. The owner shakes your hand. You unlock the door to your own place.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": -12,
+        "lease_risk": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "The Sleepless Night",
+       "text": "You sign but lie awake, calculating burn rate. Doubt creeps in.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 12,
+        "runway_cash": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Stay on as a partner and delay your own shop",
+     "tradeoff": "You keep stability but postpone the dream.",
+     "deltas": {
+      "runway_cash": 10,
+      "heart_burn": 5,
+      "ops_skill": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "The Steady Hand",
+       "text": "You stay. The owner gives you more responsibility and a raise. You feel secure but restless.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 12,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "The Itch",
+       "text": "You stay but can't shake the feeling you're building someone else's dream.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 10,
+        "ops_skill": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Walk away and rethink the dream",
+     "tradeoff": "You preserve capital but lose momentum.",
+     "deltas": {
+      "runway_cash": 5,
+      "heart_burn": -10,
+      "ops_skill": 0
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "The Open Road",
+       "text": "You leave the cafe with a clear head and a lighter heart. Maybe another path awaits.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "heart_burn": -12,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "heart_burn": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "The Regret",
+       "text": "You walk away but wonder if you gave up too soon.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 5,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
   }
  },
  "endings": [
   {
-   "id": "strong",
-   "title": "Grounded momentum with clear boundaries",
-   "summary": "You navigated real pushback without losing your core floor, earning durable long-term leverage.",
-   "uncertain": [
-    "Watch out for quiet burnout or unspoken drift even when headline progress looks strong."
-   ],
+   "id": "E1",
+   "title": "The Lease That Breathes",
+   "summary": "Your full shop opens and repeat buyers arrive within weeks. Cash flow covers rent and one salary.",
    "if": {
     "min": {
-     "momentum": 58
+     "runway_cash": 65,
+     "repeat_buyers": 65,
+     "ops_skill": 60
     }
+   },
+   "uncertain": [
+    "A new competitor may open across the street",
+    "Your best barista could leave for a chain"
+   ],
+   "conclusion": {
+    "headline": "You signed at the right time, with enough cushion to survive a slow month.",
+    "fitWhen": "You have proven demand and at least six months of personal runway.",
+    "watchOut": "Do not expand or add a second location until repeat buyers hold for two quarters.",
+    "takeaways": [
+     "Keep three months of rent in a separate account",
+     "Track weekly repeat buyers, not just daily sales",
+     "Hire your first shift lead before you burn out"
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "Grounded momentum with clear boundaries: You navigated real pushback without losing your core floor, earning durable long-term leverage.",
-    "fitWhen": "This path holds up when you keep financial buffers explicit and expectations transparent.",
-    "watchOut": "Watch out for quiet burnout or unspoken drift even when headline progress looks strong.",
-    "takeaways": [
-     "Spend two weeks testing your riskiest assumption against real-world evidence.",
-     "Have one candid conversation aligning money boundaries and timelines with key people involved.",
-     "Set a fixed calendar date to review concrete proof before making an irreversible move."
-    ]
-   }
+   ]
   },
   {
-   "id": "strain",
-   "title": "Visible traction, but wellbeing is flashing amber",
-   "summary": "You forced real movement, yet sustained stress and hidden costs are eroding daily peace.",
+   "id": "E2",
+   "title": "Pop-Up Proof",
+   "summary": "Weekend pop-ups reveal a loyal following. You keep the low-cost model or graduate to a small kiosk with real data.",
+   "if": {
+    "min": {
+     "repeat_buyers": 60,
+     "heart_burn": 40
+    },
+    "max": {
+     "lease_risk": 55
+    }
+   },
    "uncertain": [
-    "The biggest risk exposed here is treating a high-stress sprint as a permanent lifestyle."
+    "A landlord may raise the shared-counter fee",
+    "Winter weather can cut outdoor market traffic"
    ],
+   "conclusion": {
+    "headline": "You earned proof before signing a lease, and that proof is worth more than a logo.",
+    "fitWhen": "You can test in public for months without fixed rent.",
+    "watchOut": "Do not mistake weekend crowds for weekday demand.",
+    "takeaways": [
+     "Count how many customers return within 14 days",
+     "Save 20 percent of pop-up profit for a future deposit",
+     "Ask your host shop for a written schedule"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "title": "The Apprentice's Ledger",
+   "summary": "Three months inside a busy cafe teaches you the real numbers. You launch later, smaller, and with fewer mistakes.",
+   "if": {
+    "min": {
+     "ops_skill": 65,
+     "runway_cash": 50
+    }
+   },
+   "uncertain": [
+    "Your old boss may see you as a future rival",
+    "Delayed launch means rent prices may rise"
+   ],
+   "conclusion": {
+    "headline": "You traded speed for knowledge, and the knowledge saved you from a costly fit-out.",
+    "fitWhen": "You have never run a food or drink business before.",
+    "watchOut": "Do not stay in the apprentice role past the learning phase.",
+    "takeaways": [
+     "Copy the waste log and staff schedule format",
+     "Ask to see one month of real profit and loss",
+     "Set a firm date to leave and start your own"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "title": "The Contract That Ate the Savings",
+   "summary": "The lease is signed, but fit-out costs run over and repeat buyers stay low. You face a hard choice: cut costs or close.",
    "if": {
     "max": {
-     "wellbeing": 44
+     "runway_cash": 35,
+     "repeat_buyers": 40
     }
+   },
+   "uncertain": [
+    "The landlord may negotiate a shorter term",
+    "A cheaper menu could bring back price-sensitive locals"
+   ],
+   "conclusion": {
+    "headline": "The dream met the ledger, and the ledger is asking for honesty.",
+    "fitWhen": "You signed before proving demand and without a cash cushion.",
+    "watchOut": "Do not borrow from family to cover a model that has not found repeat buyers.",
+    "takeaways": [
+     "Cut the menu to the five best-selling drinks",
+     "Renegotiate rent or sublet unused space",
+     "Set a 60-day decision date with clear numbers"
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "Visible traction, but wellbeing is flashing amber: You forced real movement, yet sustained stress and hidden costs are eroding daily peace.",
-    "fitWhen": "The direction can work, but the pace you carried is unsustainable without an immediate reset.",
-    "watchOut": "The biggest risk exposed here is treating a high-stress sprint as a permanent lifestyle.",
-    "takeaways": [
-     "Spend two weeks testing your riskiest assumption against real-world evidence.",
-     "Have one candid conversation aligning money boundaries and timelines with key people involved.",
-     "Set a fixed calendar date to review concrete proof before making an irreversible move."
-    ]
-   }
+   ]
   },
   {
-   "id": "balanced",
-   "title": "Clear-eyed trade-offs with options still open",
-   "summary": "This run delivered no fairy tale, yet it exposed the exact constraints you need to verify before committing.",
-   "uncertain": [
-    "Watch closely for unspoken assumptions and hidden friction with people closest to you."
-   ],
+   "id": "E5",
+   "title": "The Compass Turns",
+   "summary": "You choose a path, learn something unexpected, and keep the option to pivot without losing your savings.",
    "if": {},
+   "uncertain": [
+    "The market may shift before your next move",
+    "Your own motivation may fade after a slow season"
+   ],
+   "conclusion": {
+    "headline": "No single door is final. The skill is knowing when to stay, when to shrink, and when to walk.",
+    "fitWhen": "You value optionality over a fast launch.",
+    "watchOut": "Endless testing can become an excuse to never open.",
+    "takeaways": [
+     "Write down what would make you quit before you start",
+     "Keep at least three months of personal bills untouched",
+     "Review your numbers every 30 days with a friend"
+    ]
+   },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "Clear-eyed trade-offs with options still open: This run delivered no fairy tale, yet it exposed the exact constraints you need to verify before committing.",
-    "fitWhen": "This path works best once your cash buffer and key personal alignments are confirmed in writing.",
-    "watchOut": "Watch closely for unspoken assumptions and hidden friction with people closest to you.",
-    "takeaways": [
-     "Spend two weeks testing your riskiest assumption against real-world evidence.",
-     "Have one candid conversation aligning money boundaries and timelines with key people involved.",
-     "Set a fixed calendar date to review concrete proof before making an irreversible move."
-    ]
-   }
+   ]
   }
  ],
  "evidence": [
   {
    "id": "e1",
    "provenance": "zhihu_official_api",
-   "insight_type": "experience",
-   "claim": "Zhihu account: 170期:一个咖啡馆加盟商的账本:100万开店,倒亏200万",
-   "detail": "Zhihu account: 170期:一个咖啡馆加盟商的账本:100万开店,倒亏200万 (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
-   "context": "First-hand Zhihu account on this dilemma",
-   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "insight_type": "risk",
+   "claim": "A franchisee lost over 2 million after spending 1 million to open four coffee shops.",
+   "detail": "The post describes a friend who used 1 million in savings to join a well-known coffee chain with four stores. Within six months the losses exceeded 2 million, meaning the owner not only lost the original capital but also went into debt. The author calls it a systemic collapse rather than a simple investment failure, pointing to rent, fit-out, and brand fees as hidden drains.",
+   "context": "Franchise coffee case study",
+   "limitations": "One case, not a full market sample",
    "source_title": "170期:一个咖啡馆加盟商的账本:100万开店,倒亏200万",
    "excerpt": "100万开店，半年亏200万：一个咖啡加盟商的真实账本 很多人觉得开咖啡店是“稳赚不赔”的生意——租金贵点、装修好点、请个靠谱店长，再挂上知名连锁品牌，坐等客流上门就行。但现实往往比想象残酷得多。 最近，我接触到一位真实案例：一位朋友拿着100万积蓄，一口气加盟了4家库迪咖啡，半年后账面亏损超过200万。注意，不是“亏了100多万本金”，而是倒贴进去200多万——这已经不是投资失败，而是系统性崩盘",
    "source_url": "https://zhuanlan.zhihu.com/p/2067324871282111762",
@@ -2785,11 +3685,11 @@
   {
    "id": "e2",
    "provenance": "zhihu_official_api",
-   "insight_type": "risk",
-   "claim": "Zhihu account: 选对赛道和产品,做小生意赚钱真的很简单的",
-   "detail": "Zhihu account: 选对赛道和产品,做小生意赚钱真的很简单的 (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
-   "context": "First-hand Zhihu account on this dilemma",
-   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "insight_type": "experience",
+   "claim": "A small residential coffee shop with a 100k budget can work if the product and location fit.",
+   "detail": "The writer left a non-revenue role and wanted to start a small food business. With no prior experience, they planned a residential-building coffee shop on a 100k budget and two hires. The post argues that choosing the right niche and product matters more than size, and that small businesses can be profitable when costs stay low and the owner stays hands-on.",
+   "context": "First-time small business plan",
+   "limitations": "Planning stage, no actual profit data",
    "source_title": "选对赛道和产品,做小生意赚钱真的很简单的",
    "excerpt": "我最早有做生意的想法，大概是在22年底，那时候身边已经有同事辞职或者副业做餐饮创业。 我们作为职能岗的人都很明白，职能岗位是不直接创造价值，在公司内部很难积累属于自己的资源，离开公司体系，我们的职业技能是很难变现的，假如还年轻，可以多探索出路的。 对于毫无小生意经验的我，卖什么，去哪里卖，怎么卖并不清晰，看见同事做餐饮，我也萌生了开咖啡店的想法。当时做的财务预算是10万开一家居民楼咖啡店，请2个人",
    "source_url": "https://zhuanlan.zhihu.com/p/2031858847225230904",
@@ -2803,10 +3703,10 @@
    "id": "e3",
    "provenance": "zhihu_official_api",
    "insight_type": "contradiction",
-   "claim": "Zhihu account: 七仙女咖啡店破产、“两江总督”亏空房产丨勇哥:穷人的钱,好骗不好赚",
-   "detail": "Zhihu account: 七仙女咖啡店破产、“两江总督”亏空房产丨勇哥:穷人的钱,好骗不好赚 (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
-   "context": "First-hand Zhihu account on this dilemma",
-   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "claim": "Viral failure stories show that poor locations and rushed franchise deals destroy savings.",
+   "detail": "The post collects cases from a livestream about failed coffee and tea shops, including a mother of five who mortgaged her home and two friends who lost 800k. The author argues that ordinary people's money is easy to attract but hard to earn back, and that surviving a cycle often means holding cash and not expanding at the wrong moment.",
+   "context": "Failure case compilation",
+   "limitations": "Anecdotes selected for drama, not averages",
    "source_title": "七仙女咖啡店破产、“两江总督”亏空房产丨勇哥:穷人的钱,好骗不好赚",
    "excerpt": "毕竟，真正能穿越周期的，往往是能在周期高点激流勇退，在周期低点留着现金苟住的人。不折腾，才是大智慧。 文 / 托马斯宏观 最近，勇哥火了。 在勇哥的直播间里，没有逆袭的屌丝，只有翻车的案例：有个五孩宝妈去抵押唯一的住房去加盟奶茶，还有一对闺蜜砸了80万开咖啡店血本无归，不仅钱没赚到，友谊的小船说翻就翻。 除此之外，还有惠州七仙女70万开咖啡店，最终人走茶凉。 今天，我们来扒一扒这些反面教材。用这些",
    "source_url": "https://zhuanlan.zhihu.com/p/2070789922575980068",
@@ -2820,10 +3720,10 @@
    "id": "e4",
    "provenance": "zhihu_official_api",
    "insight_type": "challenge",
-   "claim": "Zhihu account: 开咖啡店亏了20万才懂的道理:能给你赚钱的,才叫资产",
-   "detail": "Zhihu account: 开咖啡店亏了20万才懂的道理:能给你赚钱的,才叫资产 (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
-   "context": "First-hand Zhihu account on this dilemma",
-   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "claim": "A 200k coffee shop lost money while a 15-square-meter kiosk with secondhand machines profited.",
+   "detail": "The author compares two neighbors: one spent 200k on a Nordic-style shop with imported machines and leather seats, losing 5k in three months. The other bought used equipment for a small stall, saved 180k, and placed self-service coffee machines in office buildings. The lesson is that assets generate cash while decoration only consumes it, and that cash-flow thinking beats aesthetic spending.",
+   "context": "Neighbor comparison story",
+   "limitations": "One pair of examples, local market only",
    "source_title": "开咖啡店亏了20万才懂的道理:能给你赚钱的,才叫资产",
    "excerpt": "（真实案例拆解：为什么同样的生意，有人亏到怀疑人生，有人躺着收钱？） 去年冬天，我在小区门口目睹了一场教科书级的\"资产认知战\"。隔壁单元的王阿姨，退休后把毕生积蓄砸进了咖啡店创业——斥资20万装修北欧风店面，进口咖啡机配意大利真皮座椅，结果开业三个月净亏五千，如今每天对着空荡荡的店铺抹眼泪。 而斜对门的李叔，同期用二手设备盘下15平档口，省下的18万买了3台自助咖啡机铺进写字楼。现在每天早高峰，我",
    "source_url": "https://zhuanlan.zhihu.com/p/1891305798681994503",

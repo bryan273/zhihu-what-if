@@ -1,15 +1,16 @@
 {
  "id": "gap_reset",
  "cat": "life",
- "order": 18,
+ "order": 26,
  "category": "人生与家庭",
- "minutes": 5,
+ "minutes": 6,
  "version": "2.0",
  "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
  "duo": false,
- "title": "工作倦怠期：休半年间隔期重启状态，还是咬牙冲完这次晋升？",
- "question": "工作倦怠期：休半年间隔期重启状态，还是咬牙冲完这次晋升？",
- "blurb": "距离晋升只差最后一个周期，但连年高压已经让你的专注力与生活热情降到谷底。",
+ "title": "空窗期重置",
+ "question": "空窗期重置",
+ "blurb": "你距离追逐了三年的晋升只差一个绩效周期。但你的身心都在发出明确信号：你已精疲力竭。你是现在休六个月的长假，还是撑过晋升后再离开，或者协商一个月的无薪喘息而不辞职？每条路都有真实的代价和真实的回报。选择权在你手中。",
  "anim": [
   "horizon",
   {
@@ -22,81 +23,79 @@
  ],
  "indicators": [
   {
-   "id": "cash",
-   "label": "资金缓冲",
+   "id": "financial_runway",
    "icon": "wallet",
-   "hint": "资金缓冲",
-   "start": 50
+   "start": 50,
+   "label": "财务缓冲期",
+   "hint": "没有收入的情况下，你的积蓄能覆盖多少个月的开支。缓冲期越长，你喘息的空间越大。"
   },
   {
-   "id": "momentum",
-   "label": "核心进展",
+   "id": "career_momentum",
    "icon": "trending",
-   "hint": "核心进展",
-   "start": 50
+   "start": 50,
+   "label": "职业势头",
+   "hint": "你当前职业轨迹的强度。势头高意味着机会源源不断；势头低意味着你可能难以重返职场。"
   },
   {
-   "id": "readiness",
-   "label": "能力筹码",
-   "icon": "briefcase",
-   "hint": "能力筹码",
-   "start": 50
-  },
-  {
-   "id": "network",
-   "label": "人脉与支持",
-   "icon": "users",
-   "hint": "人脉与支持",
-   "start": 50
-  },
-  {
-   "id": "wellbeing",
-   "label": "身心余量",
+   "id": "burnout_level",
    "icon": "heart",
-   "hint": "身心余量",
-   "start": 50
+   "start": 50,
+   "label": "倦怠程度",
+   "hint": "你感到多么疲惫。数值越高意味着越 exhaustion，越需要休息。"
+  },
+  {
+   "id": "support_network",
+   "icon": "users",
+   "start": 50,
+   "label": "支持网络",
+   "hint": "能提供建议、推荐或安全网的人。强大的网络让冒险不那么孤单。"
+  },
+  {
+   "id": "time_pressure",
+   "icon": "clock",
+   "start": 50,
+   "label": "时间压力",
+   "hint": "你感到必须做出决定的紧迫程度。高压可能促使你仓促选择。"
   }
  ],
  "profile": [
   {
-   "id": "cushion",
+   "id": "financial_buffer",
+   "label": "你存了多少个月的生活费？",
    "type": "select",
-   "default": "med",
-   "label": "当前的个人资金缓冲",
-   "why": "影响你能承受的过渡周期与试错成本。",
+   "why": "你的财务缓冲决定了你在休息期间能承受多少风险。",
    "options": [
     [
-     "low",
-     "偏薄（不足 3 个月）"
+     "less_than_3",
+     "少于3个月"
     ],
     [
-     "med",
-     "中等（3 到 9 个月）"
+     "3_to_6",
+     "3到6个月"
     ],
     [
-     "high",
-     "充裕（9 个月以上）"
+     "more_than_6",
+     "超过6个月"
     ]
    ]
   },
   {
-   "id": "support",
+   "id": "career_priority",
+   "label": "现在对你来说最重要的是什么？",
    "type": "select",
-   "default": "mixed",
-   "label": "身边亲友或伴侣对这件事的态度",
-   "why": "影响低谷期的情绪支持与外界阻力。",
+   "why": "你的优先事项决定了哪条路最符合你的价值观。",
    "options": [
     [
-     "skeptic",
-     "偏担忧或反对"
+     "stability",
+     "稳定与安全"
     ],
     [
-     "mixed",
-     "观望，等你拿出结果"
+     "growth",
+     "职业成长与晋升"
     ],
     [
-     "back",
-     "全力支持"
+     "wellbeing",
+     "健康与个人福祉"
     ]
    ]
   }
@@ -104,23 +103,26 @@
  "paths": [
   {
    "id": "A",
-   "title": "立刻启动有预算规划的半年间隔期",
-   "summary": "彻底修复精力与方向感，但需面对重返求职时的盘问。",
-   "prologue": "彻底修复精力与方向感，但需面对重返求职时的盘问。 距离晋升只差最后一个周期，但连年高压已经让你的专注力与生活热情降到谷底。",
+   "title": "现在就休六个月长假",
+   "summary": "你决定完全离开六个月，用积蓄支付开支。你把休息和恢复置于晋升之上。",
+   "prologue": "长假第一个周一你醒来。闹钟关着。手机静悄悄。多年来第一次，一天在你面前展开，没有会议、没有截止日期、没有绩效评估。你感到解脱与焦虑交织。晋升会落到别人头上，但你的身体终于有机会愈合。",
    "best": [
-    "彻底修复精力与方向感，但需面对重返求职时的盘问。"
+    "你彻底充电，带着焕新的能量和清晰头脑回归。",
+    "你获得视角，看清自己真正想从职业中得到什么。"
    ],
    "costs": [
-    "伴随真实的时间、资金或情绪代价。"
+    "你失去晋升和随之而来的加薪。",
+    "重返就业市场时，你可能会面临关于空窗期的质疑。"
    ],
    "assumptions": [
-    "核心前提与外部约束保持在可承受范围内。"
+    "你的积蓄能覆盖至少六个月的开支。",
+    "你对下一份工作的不确定性感到自在。"
    ],
-   "start_event": "a1",
-   "zone": "horizon_overlook",
+   "zone": "home_desk",
    "mood": "dawn",
    "actorMode": "solo",
-   "prop": "compass",
+   "prop": "suitcase",
+   "start_event": "a1",
    "anim": [
     "horizon",
     {
@@ -132,23 +134,26 @@
   },
   {
    "id": "B",
-   "title": "冲完晋升拿到新头衔，再申请长假或换岗",
-   "summary": "带着更高职级离开更从容，但透支风险极高。",
-   "prologue": "带着更高职级离开更从容，但透支风险极高。 距离晋升只差最后一个周期，但连年高压已经让你的专注力与生活热情降到谷底。",
+   "title": "撑过晋升，然后休假",
+   "summary": "你咬牙熬过最后一个周期，拿下晋升，然后立即申请长假。你用短期疲惫换取更高的头衔和更好的薪酬。",
+   "prologue": "你咬紧牙关，冲进最后阶段。截止日期残酷无情，但你不断告诉自己只剩几个月了。你想象晋升信在手中，加薪，认可。然后你就休息。但倦怠是真实的，每一天都像一场战斗。",
    "best": [
-    "带着更高职级离开更从容，但透支风险极高。"
+    "你获得更高的头衔和薪水，这能提升你的长期收入。",
+    "你向自己和他人证明，你能在压力下坚持并交付成果。"
    ],
    "costs": [
-    "伴随真实的时间、资金或情绪代价。"
+    "在最后冲刺期间，你的健康可能进一步受损。",
+    "晋升后立即休假，你可能冒险烧毁关系桥梁。"
    ],
    "assumptions": [
-    "核心前提与外部约束保持在可承受范围内。"
+    "如果你保持当前表现，晋升很可能实现。",
+    "你的公司允许晋升后休长假。"
    ],
-   "start_event": "b1",
    "zone": "office_tower",
-   "mood": "dawn",
-   "actorMode": "solo",
+   "mood": "storm",
+   "actorMode": "duo_tension",
    "prop": "contract",
+   "start_event": "b1",
    "anim": [
     "horizon",
     {
@@ -160,23 +165,26 @@
   },
   {
    "id": "C",
-   "title": "不辞职，向公司申请一个月无薪休整",
-   "summary": "保住岗位与连续性，但可能无法彻底解决根源问题。",
-   "prologue": "保住岗位与连续性，但可能无法彻底解决根源问题。 距离晋升只差最后一个周期，但连年高压已经让你的专注力与生活热情降到谷底。",
+   "title": "协商一个月的无薪喘息",
+   "summary": "你向经理提出一个月的无薪休假，将其框定为充电后更高产回归的方式。你保住工作和晋升轨道。",
+   "prologue": "你坐在经理对面，心跳加速，陈述你的理由。你解释需要短暂休息才能更强回归。经理听着，点头，说会考虑。等待令人煎熬，但你感到一丝希望。也许你能同时拥有休息和安全感。",
    "best": [
-    "保住岗位与连续性，但可能无法彻底解决根源问题。"
+    "你得到休息，同时不失去工作或晋升前景。",
+    "你展示了经理看重的自我觉察和沟通技巧。"
    ],
    "costs": [
-    "伴随真实的时间、资金或情绪代价。"
+    "一个月可能不足以从深度倦怠中完全恢复。",
+    "你可能被视为不够投入，影响未来机会。"
    ],
    "assumptions": [
-    "核心前提与外部约束保持在可承受范围内。"
+    "你的经理支持并愿意接受灵活安排。",
+    "你能承受一个月无薪。"
    ],
+   "zone": "cafe_table",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "compass",
    "start_event": "c1",
-   "zone": "home_desk",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "laptop",
    "anim": [
     "horizon",
     {
@@ -190,1841 +198,209 @@
  "events": {
   "a1": {
    "id": "a1",
-   "chapter": "第 1 个月 · 破局起步",
-   "title": "启动：立刻启动有预算规划的半年间隔期",
-   "narrative": "你正式踏上「立刻启动有预算规划的半年间隔期」这条路。头几周新鲜感很快过去，真实的资源约束与周围人的真实反应开始逐一浮现。",
-   "prompt": "这一步你优先守住什么？",
-   "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "compass",
-   "anim": [
-    "horizon",
-    {
-     "time": "dawn",
-     "obj": "compass_node"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "life",
-    "gap_reset"
-   ],
+   "chapter": "第一个月",
+   "title": "空白的日历",
+   "narrative": "你习惯性地早上7点醒来，但无处可去。寂静震耳欲聋。你查看银行余额，然后查看旧工作聊天记录，然后又查看银行余额。这一天属于你，这让你感到恐惧。",
+   "prompt": "你如何度过第一个自由的星期一？",
    "scene": {
-    "caption": "启动：立刻启动有预算规划的半年间隔期"
-   }
-  },
-  "a2": {
-   "id": "a2",
-   "chapter": "第 3 个月 · 首次现实摩擦",
-   "title": "现实反弹超出预期",
-   "narrative": "事情并没有按理想剧本推进。原本以为能轻松对齐的关键环节出现阻力，对方的真实底线和现实成本比想象中更硬。",
-   "prompt": "面对意外阻力，你如何回应？",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "compass",
-   "anim": [
-    "horizon",
-    {
-     "time": "dawn",
-     "obj": "compass_node"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e2"
-    ]
+    "caption": "晨光洒在堆满未拆邮件和半空咖啡杯的桌子上。"
    },
-   "tags": [
-    "life",
-    "gap_reset"
-   ],
-   "scene": {
-    "caption": "现实反弹超出预期"
-   }
-  },
-  "a3": {
-   "id": "a3",
-   "chapter": "第 6 个月 · 隐性代价浮现",
-   "title": "预算与精力的双重拉扯",
-   "narrative": "进入半年节点，隐性消耗开始显现：持续的压力正在挤压你的日常余量，你必须决定是加码投入还是及时止损调整。",
-   "prompt": "隐性代价浮现后，你打算怎么调节奏？",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "compass",
-   "anim": [
-    "horizon",
-    {
-     "time": "dawn",
-     "obj": "compass_node"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a4",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a4"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a4"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "night_apartment",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a4",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a4"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a4"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a4",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a4"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a4"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e3"
-    ]
-   },
-   "tags": [
-    "life",
-    "gap_reset"
-   ],
-   "scene": {
-    "caption": "预算与精力的双重拉扯"
-   }
-  },
-  "a4": {
-   "id": "a4",
-   "chapter": "第 9 个月 · 关键转折点",
-   "title": "关键分歧摆上桌面",
-   "narrative": "一个无法回避的转折摆在面前：继续坚持需要付出更高代价，而妥协或转向则会改变你最初的期待。",
-   "prompt": "在这个关键转折点，你的决定是？",
-   "zone": "night_apartment",
-   "action": "look_horizon",
-   "mood": "storm",
-   "actorMode": "solo",
-   "prop": "compass",
-   "anim": [
-    "horizon",
-    {
-     "time": "dawn",
-     "obj": "compass_node"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e4"
-    ]
-   },
-   "tags": [
-    "life",
-    "gap_reset"
-   ],
-   "scene": {
-    "caption": "关键分歧摆上桌面"
-   }
-  },
-  "a5": {
-   "id": "a5",
-   "chapter": "第 12 个月 · 一年节点复盘",
-   "title": "一年后的真实落点",
-   "narrative": "十二个月过去，前期的每一次权衡已经沉淀为真实结果。你准备为这一阶段的抉择做最后一次定调。",
-   "prompt": "面对最终权衡，你选择哪种收束方式？",
-   "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "compass",
-   "anim": [
-    "horizon",
-    {
-     "time": "dawn",
-     "obj": "compass_node"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "life",
-    "gap_reset"
-   ],
-   "scene": {
-    "caption": "一年后的真实落点"
-   }
-  },
-  "b1": {
-   "id": "b1",
-   "chapter": "第 1 个月 · 破局起步",
-   "title": "启动：冲完晋升拿到新头衔，再申请长假或换岗",
-   "narrative": "你正式踏上「冲完晋升拿到新头衔，再申请长假或换岗」这条路。头几周新鲜感很快过去，真实的资源约束与周围人的真实反应开始逐一浮现。",
-   "prompt": "这一步你优先守住什么？",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "contract",
-   "anim": [
-    "horizon",
-    {
-     "time": "dawn",
-     "obj": "compass_node"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "life",
-    "gap_reset"
-   ],
-   "scene": {
-    "caption": "启动：冲完晋升拿到新头衔，再申请长假或换岗"
-   }
-  },
-  "b2": {
-   "id": "b2",
-   "chapter": "第 3 个月 · 首次现实摩擦",
-   "title": "现实反弹超出预期",
-   "narrative": "事情并没有按理想剧本推进。原本以为能轻松对齐的关键环节出现阻力，对方的真实底线和现实成本比想象中更硬。",
-   "prompt": "面对意外阻力，你如何回应？",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "compass",
-   "anim": [
-    "horizon",
-    {
-     "time": "dawn",
-     "obj": "compass_node"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e2"
-    ]
-   },
-   "tags": [
-    "life",
-    "gap_reset"
-   ],
-   "scene": {
-    "caption": "现实反弹超出预期"
-   }
-  },
-  "b3": {
-   "id": "b3",
-   "chapter": "第 6 个月 · 隐性代价浮现",
-   "title": "预算与精力的双重拉扯",
-   "narrative": "进入半年节点，隐性消耗开始显现：持续的压力正在挤压你的日常余量，你必须决定是加码投入还是及时止损调整。",
-   "prompt": "隐性代价浮现后，你打算怎么调节奏？",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "compass",
-   "anim": [
-    "horizon",
-    {
-     "time": "dawn",
-     "obj": "compass_node"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b4",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b4"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b4"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "night_apartment",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b4",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b4"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b4"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b4",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b4"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b4"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e3"
-    ]
-   },
-   "tags": [
-    "life",
-    "gap_reset"
-   ],
-   "scene": {
-    "caption": "预算与精力的双重拉扯"
-   }
-  },
-  "b4": {
-   "id": "b4",
-   "chapter": "第 9 个月 · 关键转折点",
-   "title": "关键分歧摆上桌面",
-   "narrative": "一个无法回避的转折摆在面前：继续坚持需要付出更高代价，而妥协或转向则会改变你最初的期待。",
-   "prompt": "在这个关键转折点，你的决定是？",
-   "zone": "night_apartment",
-   "action": "look_horizon",
-   "mood": "storm",
-   "actorMode": "solo",
-   "prop": "compass",
-   "anim": [
-    "horizon",
-    {
-     "time": "dawn",
-     "obj": "compass_node"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e4"
-    ]
-   },
-   "tags": [
-    "life",
-    "gap_reset"
-   ],
-   "scene": {
-    "caption": "关键分歧摆上桌面"
-   }
-  },
-  "b5": {
-   "id": "b5",
-   "chapter": "第 12 个月 · 一年节点复盘",
-   "title": "一年后的真实落点",
-   "narrative": "十二个月过去，前期的每一次权衡已经沉淀为真实结果。你准备为这一阶段的抉择做最后一次定调。",
-   "prompt": "面对最终权衡，你选择哪种收束方式？",
-   "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "compass",
-   "anim": [
-    "horizon",
-    {
-     "time": "dawn",
-     "obj": "compass_node"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "life",
-    "gap_reset"
-   ],
-   "scene": {
-    "caption": "一年后的真实落点"
-   }
-  },
-  "c1": {
-   "id": "c1",
-   "chapter": "第 1 个月 · 破局起步",
-   "title": "启动：不辞职，向公司申请一个月无薪休整",
-   "narrative": "你正式踏上「不辞职，向公司申请一个月无薪休整」这条路。头几周新鲜感很快过去，真实的资源约束与周围人的真实反应开始逐一浮现。",
-   "prompt": "这一步你优先守住什么？",
    "zone": "home_desk",
-   "action": "look_horizon",
+   "action": "work_laptop",
    "mood": "dawn",
    "actorMode": "solo",
    "prop": "laptop",
-   "anim": [
-    "horizon",
-    {
-     "time": "dawn",
-     "obj": "compass_node"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    }
-   ],
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "你需要在休息变成沉思之前建立节奏。",
     "evidence": [
      "e1"
     ]
    },
-   "tags": [
-    "life",
-    "gap_reset"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "制定一个宽松的每日计划",
+     "tradeoff": "结构有帮助，但过多计划可能感觉像工作。",
+     "deltas": {
+      "burnout_level": -5,
+      "time_pressure": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "温和的框架",
+       "text": "你勾勒一个简单的计划：早晨散步，下午阅读，晚上给朋友打电话。这种结构让你飞速运转的头脑平静下来。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "burnout_level": -5,
+        "support_network": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "计划变成牢笼",
+       "text": "到中午，你已经落后于自己的日程。你觉得自己在休息方面失败了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "burnout_level": 5,
+        "time_pressure": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "burnout_level": 70
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "什么都不做",
+     "tradeoff": "休息是目标，但内疚可能悄悄袭来。",
+     "deltas": {
+      "burnout_level": -10,
+      "career_momentum": -5
+     },
+     "zone": "home_desk",
+     "action": "look_horizon",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "深度休息",
+       "text": "你花一天时间小睡和凝视窗外。到了晚上，肩膀上的结松开了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "burnout_level": -10,
+        "financial_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "内疚悄然滋生",
+       "text": "到下午3点，你在刷领英，感觉自己像个懒虫。休息感觉不踏实。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "burnout_level": 5,
+        "career_momentum": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "给朋友打电话",
+     "tradeoff": "联系有帮助，但你可能过于依赖他人。",
+     "deltas": {
+      "support_network": 10,
+      "burnout_level": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "倾听的耳朵",
+       "text": "你的朋友提醒你休息是富有成效的。你挂断电话时感觉更轻松，不那么孤独了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "support_network": 10,
+        "burnout_level": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "尴尬的对话",
+       "text": "你的朋友是好意，但不断询问你的‘下一步’。你挂断电话时感觉被评判了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "support_network": -5,
+        "burnout_level": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_network": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "启动：不辞职，向公司申请一个月无薪休整"
-   }
-  },
-  "c2": {
-   "id": "c2",
-   "chapter": "第 3 个月 · 首次现实摩擦",
-   "title": "现实反弹超出预期",
-   "narrative": "事情并没有按理想剧本推进。原本以为能轻松对齐的关键环节出现阻力，对方的真实底线和现实成本比想象中更硬。",
-   "prompt": "面对意外阻力，你如何回应？",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "compass",
    "anim": [
     "horizon",
     {
@@ -2032,165 +408,216 @@
      "obj": "compass_node"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "life",
+    "gap_reset"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "第四个月",
+   "title": "休息的节奏",
+   "narrative": "四个月过去了，你找到了节奏。早晨散步，下午做你真正喜欢的项目。但旧老板的一条信息萦绕不去：‘我们想念你。确定不早点回来吗？’",
+   "prompt": "你如何回应旧生活的拉力？",
+   "scene": {
+    "caption": "你坐在咖啡桌旁，笔记本电脑打开着个人项目，手机嗡嗡作响，显示着工作信息。"
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "laptop",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "你已经建立了势头，但外界仍在拉扯。",
     "evidence": [
      "e2"
     ]
    },
-   "tags": [
-    "life",
-    "gap_reset"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "礼貌地拒绝并坚持到底",
+     "tradeoff": "保护你的休息，但可能关上一扇门。",
+     "deltas": {
+      "burnout_level": -5,
+      "career_momentum": -10
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "边界守住了",
+       "text": "你温暖地回复拒绝。解脱感立刻袭来，你带着新的专注回到项目中。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "burnout_level": -5,
+        "support_network": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "怀疑悄然滋生",
+       "text": "你拒绝了，但后来怀疑自己是否犯了错误。项目失去了光彩。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -12,
+        "burnout_level": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "career_momentum": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "要求一个自由职业项目",
+     "tradeoff": "保持一只脚在门内，但有倦怠风险。",
+     "deltas": {
+      "career_momentum": 10,
+      "burnout_level": 10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "小小的胜利",
+       "text": "你接手一个小项目，两天内完成。信心的提升值得额外的时间。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 10,
+        "burnout_level": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "滑坡",
+       "text": "一个项目变成三个。你又回到了深夜和跳过的餐食。休息消失了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "burnout_level": 12,
+        "financial_runway": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "burnout_level": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "忽略信息",
+     "tradeoff": "避免问题，但以后可能造成尴尬。",
+     "deltas": {
+      "time_pressure": -5,
+      "support_network": -5
+     },
+     "zone": "cafe_table",
+     "action": "look_horizon",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "暂时的平静",
+       "text": "你收起手机，享受剩下的咖啡。信息可以等。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "time_pressure": -5,
+        "burnout_level": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "沉默刺痛",
+       "text": "几天过去，沉默变得尴尬。你担心自己烧毁了一座桥。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "support_network": -10,
+        "career_momentum": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_network": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "现实反弹超出预期"
-   }
-  },
-  "c3": {
-   "id": "c3",
-   "chapter": "第 6 个月 · 隐性代价浮现",
-   "title": "预算与精力的双重拉扯",
-   "narrative": "进入半年节点，隐性消耗开始显现：持续的压力正在挤压你的日常余量，你必须决定是加码投入还是及时止损调整。",
-   "prompt": "隐性代价浮现后，你打算怎么调节奏？",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "compass",
    "anim": [
     "horizon",
     {
@@ -2198,165 +625,216 @@
      "obj": "compass_node"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "night_apartment",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "life",
+    "gap_reset"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "第四个月",
+   "title": "瓦解",
+   "narrative": "第四个月像浪潮一样袭来。你的储蓄消耗得比计划快。朋友随口的一句评论（‘有时间休息真好’）刺痛了你。你凌晨3点醒着，怀疑自己是否犯了一个巨大的错误。",
+   "prompt": "你如何应对怀疑和财务压力？",
+   "scene": {
+    "caption": "你坐在黑暗的桌子前，笔记本电脑亮着费用电子表格，手机显示低银行余额。"
+   },
+   "zone": "night_apartment",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "coin_stack",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "休假比预期更难，你需要一个计划。",
     "evidence": [
      "e3"
     ]
    },
-   "tags": [
-    "life",
-    "gap_reset"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "联系导师",
+     "tradeoff": "现在脆弱，但指导可能有帮助。",
+     "deltas": {
+      "support_network": 10,
+      "time_pressure": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "明智的忠告",
+       "text": "你的导师分享了自己的休假故事。你意识到自己并不孤单，而且你有选择。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "support_network": 10,
+        "burnout_level": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "无用的建议",
+       "text": "你的导师建议你‘坚持下去’。你挂断电话时感觉比之前更孤立。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "support_network": -5,
+        "burnout_level": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_network": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "大幅削减开支",
+     "tradeoff": "延长跑道，但增加压力。",
+     "deltas": {
+      "financial_runway": 12,
+      "burnout_level": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "节俭的解脱",
+       "text": "你取消订阅，在家做饭。数字看起来更好，你感觉更可控。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 12,
+        "burnout_level": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "剥夺感袭来",
+       "text": "你跳过社交活动，吃米饭和豆子。孤立让你感觉更糟。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "support_network": -10,
+        "burnout_level": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_network": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "接一个副业",
+     "tradeoff": "带来现金，但侵蚀休息。",
+     "deltas": {
+      "financial_runway": 10,
+      "burnout_level": 10
+     },
+     "zone": "transit_bridge",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "必要的提升",
+       "text": "你找到一个小自由职业工作，支付一些账单。这不理想，但缓解了压力。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 10,
+        "burnout_level": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "陷阱",
+       "text": "这个工作要求的時間比承诺的多。你比之前工作更多，休息成了遥远的记忆。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "burnout_level": 12,
+        "career_momentum": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "burnout_level": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "预算与精力的双重拉扯"
-   }
-  },
-  "c4": {
-   "id": "c4",
-   "chapter": "第 9 个月 · 关键转折点",
-   "title": "关键分歧摆上桌面",
-   "narrative": "一个无法回避的转折摆在面前：继续坚持需要付出更高代价，而妥协或转向则会改变你最初的期待。",
-   "prompt": "在这个关键转折点，你的决定是？",
-   "zone": "night_apartment",
-   "action": "look_horizon",
-   "mood": "storm",
-   "actorMode": "solo",
-   "prop": "compass",
    "anim": [
     "horizon",
     {
@@ -2364,165 +842,1317 @@
      "obj": "compass_node"
     }
    ],
+   "tags": [
+    "life",
+    "gap_reset"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "第八个月",
+   "title": "地平线",
+   "narrative": "第八个月。你度过了风暴，找到了新的平衡。休假的结束在望。你感觉比多年来更像自己。但问题逼近：接下来怎么办？",
+   "prompt": "你如何为回归做准备？",
+   "scene": {
+    "caption": "你站在黄昏的山丘上俯瞰城市，天空是橙色和紫色的混合。"
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "你需要决定如何在不失去进展的情况下重新进入。",
+    "evidence": [
+     "e4"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
+     "label": "开始建立人脉",
+     "tradeoff": "重建势头，但可能引发焦虑。",
      "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
+      "career_momentum": 10,
+      "burnout_level": 5
      },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
+     "zone": "cafe_table",
+     "action": "talk_table",
      "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c5",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "next": "a4",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "热烈的欢迎",
+       "text": "老同事很高兴听到你的消息。一个人提供了一个自由职业项目，可能发展成更多。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
+        "career_momentum": 10,
+        "support_network": 5
        },
-       "next": "c5"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
       },
       {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "冷遇",
+       "text": "一些联系人似乎疏远。你感觉在自己领域里像个局外人。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "career_momentum": -5,
+        "burnout_level": 10
        },
-       "next": "c5"
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_network": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
+     "label": "反思和写日记",
+     "tradeoff": "清晰，但没有具体线索。",
      "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
+      "burnout_level": -5,
+      "time_pressure": -5
      },
-     "zone": "horizon_overlook",
+     "zone": "home_desk",
      "action": "work_laptop",
-     "mood": "dawn",
+     "mood": "night",
      "actorMode": "solo",
-     "prop": "compass",
-     "next": "c5",
+     "prop": "diploma",
+     "next": "a4",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "洞察",
+       "text": "你意识到你想转向不同的角色。这种清晰既令人兴奋又可怕。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
+        "burnout_level": -5,
+        "career_momentum": 5
        },
-       "next": "c5"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "burnout_level": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
       },
       {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "瘫痪",
+       "text": "你在页面上写满怀疑。缺乏计划让你对未来感到焦虑。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "time_pressure": 10,
+        "burnout_level": 5
        },
-       "next": "c5"
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_pressure": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
+     "label": "参加短期课程",
+     "tradeoff": "建立技能，但花费金钱和时间。",
      "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
+      "career_momentum": 10,
+      "financial_runway": -10
      },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
+     "zone": "campus_quad",
+     "action": "work_laptop",
      "mood": "day",
      "actorMode": "solo",
-     "prop": "compass",
-     "next": "c5",
+     "prop": "diploma",
+     "next": "a4",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "新技能",
+       "text": "你完成一个短期课程，感觉更有市场。投资感觉值得。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
+        "career_momentum": 10,
+        "burnout_level": -5
        },
-       "next": "c5"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
       },
       {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "不堪重负",
+       "text": "课程要求比预期更高。你感到压力大且落后。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "burnout_level": 10,
+        "time_pressure": 10
        },
-       "next": "c5"
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "burnout_level": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
       }
      ]
     }
    ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e4"
-    ]
-   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn",
+     "obj": "compass_node"
+    }
+   ],
    "tags": [
     "life",
     "gap_reset"
-   ],
-   "scene": {
-    "caption": "关键分歧摆上桌面"
-   }
+   ]
   },
-  "c5": {
-   "id": "c5",
-   "chapter": "第 12 个月 · 一年节点复盘",
-   "title": "一年后的真实落点",
-   "narrative": "十二个月过去，前期的每一次权衡已经沉淀为真实结果。你准备为这一阶段的抉择做最后一次定调。",
-   "prompt": "面对最终权衡，你选择哪种收束方式？",
+  "a4": {
+   "id": "a4",
+   "chapter": "第十二个月清算",
+   "title": "回归",
+   "narrative": "你的休假结束了。你站在旧生活的门槛上，但你已经不是同一个人。问题是：你如何在不失去已获得的基础上重新进入？",
+   "prompt": "你的下一步是什么？",
+   "scene": {
+    "caption": "你站在机场登机口，手提行李箱，看着出发板。"
+   },
+   "zone": "airport_gate",
+   "action": "wait_luggage",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "suitcase",
+   "why": {
+    "text": "你已经改变了，现在你必须决定如何前进。",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "回到旧工作",
+     "tradeoff": "熟悉，但旧模式风险。",
+     "deltas": {
+      "financial_runway": 12,
+      "burnout_level": 10
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "软着陆",
+       "text": "你的旧团队张开双臂欢迎你回来。熟悉的节奏令人安慰，这次你设定了边界。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 12,
+        "burnout_level": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "同样的苦差事",
+       "text": "一周内，你又回到了深夜和跳过的午餐。你获得的休息正在溜走。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "burnout_level": 12,
+        "career_momentum": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "burnout_level": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "追求新道路",
+     "tradeoff": "兴奋，但不确定。",
+     "deltas": {
+      "career_momentum": 10,
+      "financial_runway": -10
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "新篇章",
+       "text": "你在一家 smaller 公司找到一份工作，工作与生活平衡更好。感觉像一个新的开始。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 12,
+        "burnout_level": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "搜索拖延",
+       "text": "几个月过去，没有offer。你的储蓄减少，怀疑再次袭来。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_runway": -12,
+        "burnout_level": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "从事兼职工作",
+     "tradeoff": "平衡，但收入和地位较低。",
+     "deltas": {
+      "burnout_level": -5,
+      "financial_runway": 5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "平衡的生活",
+       "text": "你协商每周三天工作。工资较低，但你有时间给自己。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "burnout_level": -10,
+        "financial_runway": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "卡在中间",
+       "text": "兼职角色仍然要求全职时间。你工资过低，工作过度。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "burnout_level": 10,
+        "financial_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_pressure": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn",
+     "obj": "compass_node"
+    }
+   ],
+   "tags": [
+    "life",
+    "gap_reset"
+   ]
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "第1个月",
+   "title": "最后冲刺",
+   "narrative": "你把晋升标准钉在墙上，开始每天工作十二小时。伴侣把晚餐留在台面上，一口没动。有些夜晚你盯着天花板，心跳加速，想着自己还能不能再撑一个周期。",
+   "prompt": "你如何熬过最后冲刺？",
+   "scene": {
+    "caption": "家里的书桌堆满了报告，咖啡渍标记着日子。"
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "晋升近在眼前，但代价越来越大。",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "设定严格界限并分派任务",
+     "tradeoff": "你可能显得不够投入，但你保护了自己的健康。",
+     "deltas": {
+      "burnout_level": -10,
+      "career_momentum": -5,
+      "support_network": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "界限受到尊重",
+       "text": "经理不情愿地点了点头。团队做了调整。你七点离开，和伴侣一起吃晚餐，一觉睡到天亮。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "burnout_level": -5,
+        "support_network": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "走廊里的闲言碎语",
+       "text": "一位同事嘟囔着你的‘态度’。经理安排了一次谈话。你花在捍卫界限上的精力比省下来的还多。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "burnout_level": 5,
+        "career_momentum": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_network": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "更拼命，无视警告信号",
+     "tradeoff": "你把身心推到极限，希望会有回报。",
+     "deltas": {
+      "burnout_level": 12,
+      "career_momentum": 10,
+      "financial_runway": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "肾上腺素驱动着你",
+       "text": "你赶上了每一个截止日期。经理注意到了。但你的手在发抖，还对打电话来关心的朋友发了火。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 5,
+        "burnout_level": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "burnout_level": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "崩溃",
+       "text": "你偏头痛发作，倒在办公桌前。强制休息一天让你进度落后。工作堆积如山，内疚感压得你喘不过气。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "burnout_level": 12,
+        "career_momentum": -10,
+        "financial_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "burnout_level": 80
+          }
+         },
+         "add": 20
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "请伴侣多承担一些",
+     "tradeoff": "你依靠支持网络，但这让关系紧张。",
+     "deltas": {
+      "support_network": 10,
+      "burnout_level": -5,
+      "financial_runway": -5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "团队合作",
+       "text": "伴侣接手了做饭和跑腿。你感到一阵感激和宽慰。负担减轻了，你能够专注。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "burnout_level": -10,
+        "support_network": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "怨恨滋生",
+       "text": "他们同意了，但沉默说明了一切。一件小事引发了争吵。你怀疑这次晋升是否值得。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "support_network": -10,
+        "burnout_level": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_network": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn",
+     "obj": "compass_node"
+    }
+   ],
+   "tags": [
+    "life",
+    "gap_reset"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "第4个月",
+   "title": "势头与协调",
+   "narrative": "你的界限守住了，工作也很扎实。经理把你拉到一边：晋升基本确认了。但人力资源提醒你，晋升后立即休假是不被赞成的。你感到宽慰与义务之间的拉扯。",
+   "prompt": "你如何处理晋升和休假的谈判？",
+   "scene": {
+    "caption": "你坐在玻璃会议室里，城市在下方铺展开来。"
+   },
+   "zone": "office_tower",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "晋升触手可及，但休假政策模糊不清。",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "协商推迟休假开始日期",
+     "tradeoff": "你得到了头衔和休息，但把休息推迟了几周。",
+     "deltas": {
+      "career_momentum": 5,
+      "burnout_level": 5,
+      "time_pressure": 10
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "达成协议",
+       "text": "人力资源批准了三周后开始。你有时间收尾。团队似乎很支持。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 5,
+        "burnout_level": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "内疚之旅",
+       "text": "经理叹了口气，‘我本以为你会更投入。’推迟感觉像是对你的一个污点。你还没开始休假就已经精疲力尽。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "burnout_level": 10,
+        "career_momentum": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_network": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "接受晋升并要求立即休假",
+     "tradeoff": "你主张需要休息，但可能烧毁桥梁。",
+     "deltas": {
+      "burnout_level": -10,
+      "career_momentum": -10,
+      "financial_runway": 5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "有条件批准",
+       "text": "人力资源批准了休假，但要求你回来时签署两年的承诺。你签了，松了一口气，但有点被困住的感觉。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 10,
+        "career_momentum": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "被拒绝",
+       "text": "他们以‘业务需要’为由拒绝。你考虑当场辞职，但晋升是目标。你感到被困住了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "burnout_level": 12,
+        "career_momentum": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 50
+          }
+         },
+         "add": 20
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "先请一个月无薪喘息假",
+     "tradeoff": "你推迟晋升和休假，希望短暂的休息能让你重新振作。",
+     "deltas": {
+      "burnout_level": -5,
+      "career_momentum": -5,
+      "time_pressure": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "compass",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "必要的暂停",
+       "text": "经理同意你休息一个月。你回来时精神焕发，晋升也重回正轨。休息是值得的。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "burnout_level": -12,
+        "career_momentum": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "失去势头",
+       "text": "在你休假的一个月里，一位同事接替了你的角色。当你回来时，晋升被搁置了。你感到被忽视。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -12,
+        "burnout_level": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "career_momentum": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn",
+     "obj": "compass_node"
+    }
+   ],
+   "tags": [
+    "life",
+    "gap_reset"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "第4个月",
+   "title": "阻力与摩擦",
+   "narrative": "你逼得太紧，有些东西裂开了。也许你错过了一个关键截止日期，或者一位同事抱怨了你的脾气。经理把你叫进去，很担心。晋升现在不确定了，而你已经在耗尽精力。",
+   "prompt": "你如何恢复？",
+   "scene": {
+    "caption": "你坐在狭小的办公室里，经理的表情难以捉摸。"
+   },
+   "zone": "office_tower",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "晋升面临风险，你的健康也在受损。",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "承认错误并寻求支持",
+     "tradeoff": "你展现了脆弱，这可能被视为软弱。",
+     "deltas": {
+      "support_network": 10,
+      "burnout_level": -10,
+      "career_momentum": -5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "经理的宽容",
+       "text": "经理欣赏你的诚实，并提出重新分配一些工作。你感到一丝希望。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "support_network": 10,
+        "burnout_level": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "疑虑悄然滋生",
+       "text": "他们点了点头，但你看到了犹豫。晋升被推到下一个周期。你怀疑自己是不是搞砸了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -10,
+        "burnout_level": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "career_momentum": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "加倍努力，证明他们错了",
+     "tradeoff": "你冒着彻底倦怠的风险，但可能挽救晋升。",
+     "deltas": {
+      "burnout_level": 12,
+      "career_momentum": 10,
+      "time_pressure": 10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "令人印象深刻的逆转",
+       "text": "你交付了一个出色的项目，赢回了信任。晋升重新回到桌面上，但你几乎没怎么睡。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 10,
+        "burnout_level": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "倦怠获胜",
+       "text": "你病了，错过了一周。晋升溜走了。你意识到你不能靠拼命来摆脱困境。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "burnout_level": 12,
+        "career_momentum": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "burnout_level": 70
+          }
+         },
+         "add": 20
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "突然请病假",
+     "tradeoff": "你优先考虑健康，但职业打击是立即的。",
+     "deltas": {
+      "burnout_level": -12,
+      "career_momentum": -12,
+      "financial_runway": -5
+     },
+     "zone": "night_apartment",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "疗愈时间",
+       "text": "你休息并恢复。当你回来时，你更敏锐了，但晋升没了。你开始重新思考你的优先事项。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "burnout_level": -10,
+        "career_momentum": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "评判",
+       "text": "同事们私下议论你‘ convenient’的时机。经理似乎很疏远。你感到孤立和内疚。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "support_network": -10,
+        "burnout_level": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_network": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn",
+     "obj": "compass_node"
+    }
+   ],
+   "tags": [
+    "life",
+    "gap_reset"
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "第8个月",
+   "title": "恢复与转向",
+   "narrative": "你终于休假了。第一周很奇怪，你的身体还在因压力而嗡嗡作响。你睡了很多，然后开始呼吸。但问题挥之不去：回去后会发生什么？或者你会回去吗？",
+   "prompt": "你如何利用这次休假？",
+   "scene": {
+    "caption": "你坐在安静的海滩上，海浪声取代了办公室的嗡嗡声。"
+   },
    "zone": "horizon_overlook",
    "action": "look_horizon",
    "mood": "dawn",
    "actorMode": "solo",
    "prop": "compass",
+   "why": {
+    "text": "休假是重新评估的机会，但未来不确定。",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "专注于休息和恢复",
+     "tradeoff": "你充电了，但避免规划未来。",
+     "deltas": {
+      "burnout_level": -12,
+      "career_momentum": -5,
+      "time_pressure": -10
+     },
+     "zone": "night_apartment",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "深度休息",
+       "text": "你终于感觉像自己了。想到要回到旧日的苦差事，你充满了恐惧，但你更强大了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "burnout_level": -12,
+        "financial_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "焦虑悄然蔓延",
+       "text": "没有结构，你开始担心钱和相关性。休息没有你希望的那么安宁。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "burnout_level": 5,
+        "financial_runway": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "探索新方向",
+     "tradeoff": "你冒着稳定职业道路的风险，但可能找到更有意义的东西。",
+     "deltas": {
+      "career_momentum": 10,
+      "burnout_level": -10,
+      "financial_runway": -10
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "火花点燃",
+       "text": "你参加课程，建立人脉，再次感到活力。一条新路似乎可能，尽管不确定。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 10,
+        "burnout_level": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "错误的开始",
+       "text": "新方向失败了。你意识到你怀念旧工作的稳定和清晰。怀疑开始出现。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -10,
+        "burnout_level": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "career_momentum": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "战略性地规划回归",
+     "tradeoff": "你专注于旧路，但可能错过重新思考的机会。",
+     "deltas": {
+      "career_momentum": 5,
+      "burnout_level": -5,
+      "time_pressure": 10
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "顺利回归",
+       "text": "你规划了回归的第一个月，设定了界限，感到准备就绪。焦虑减轻了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 5,
+        "burnout_level": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "过度规划",
+       "text": "你花了太多时间规划，以至于忘了休息。休假结束了，你仍然疲惫。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "burnout_level": 10,
+        "time_pressure": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "burnout_level": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
    "anim": [
     "horizon",
     {
@@ -2530,238 +2160,1522 @@
      "obj": "compass_node"
     }
    ],
+   "tags": [
+    "life",
+    "gap_reset"
+   ]
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "第12个月",
+   "title": "清算",
+   "narrative": "你的休假结束了。晋升要么在等着你，要么已经没了。你已经休息了，或者可能还不够。现在你必须决定：回到同样的角色，要求不同的东西，还是彻底离开。选择权在你，感觉比以往任何时候都沉重。",
+   "prompt": "你现在做什么？",
+   "scene": {
+    "caption": "你站在机场登机口，手里拿着机票，目的地未知。"
+   },
+   "zone": "airport_gate",
+   "action": "wait_luggage",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "suitcase",
+   "why": {
+    "text": "休假改变了你。旧路可能不再适合。",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
+     "label": "回归并拥抱新头衔",
+     "tradeoff": "你踏回已知，但怀疑倦怠是否会回来。",
      "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
+      "career_momentum": 10,
+      "financial_runway": 10,
+      "burnout_level": 5
      },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
+     "zone": "office_tower",
+     "action": "work_laptop",
      "mood": "day",
      "actorMode": "solo",
-     "prop": "contract",
+     "prop": "laptop",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "新的开始",
+       "text": "你带着界限和新视角回归。头衔感觉是挣来的，你更好地管理压力。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
+        "career_momentum": 5,
+        "burnout_level": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "老样子",
+       "text": "一个月内，旧模式回来了。你怀疑休假是否只是权宜之计。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "burnout_level": 12,
+        "career_momentum": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "burnout_level": 60
+          }
+         },
+         "add": 15
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
+     "label": "协商不同的角色或灵活安排",
+     "tradeoff": "你冒着失去晋升的风险，但可能找到更合适的。",
      "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
+      "career_momentum": -5,
+      "burnout_level": -10,
+      "financial_runway": -5
      },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "compass",
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "量身定制",
+       "text": "经理同意每周四天工作。你感到被重视和充满活力，尽管薪水略低。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
+        "burnout_level": -10,
+        "financial_runway": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "没得商量",
+       "text": "他们拒绝让步。你要么接受旧角色，要么离开。选择很严峻。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "burnout_level": 10,
+        "career_momentum": -10
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": 15
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
+     "label": "离开并开始新事物",
+     "tradeoff": "你抛弃了安全感，但获得了自由和重建的机会。",
      "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
+      "career_momentum": 5,
+      "financial_runway": -12,
+      "burnout_level": -12
      },
      "zone": "horizon_overlook",
      "action": "look_horizon",
-     "mood": "day",
+     "mood": "dusk",
      "actorMode": "solo",
      "prop": "compass",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "信仰之跃",
+       "text": "你感到恐惧又充满活力。前方的路不清晰，但多年来第一次，你感到兴奋。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
+        "burnout_level": -10,
+        "career_momentum": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 60
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "后悔袭来",
+       "text": "没有计划，钱越来越少。你怀念稳定，怀疑自己是否犯了错误。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "financial_runway": -12,
+        "burnout_level": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 30
+          }
+         },
+         "add": 20
+        }
+       ],
        "next": "@end"
       }
      ]
     }
    ],
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn",
+     "obj": "compass_node"
+    }
+   ],
+   "tags": [
+    "life",
+    "gap_reset"
+   ]
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "第一个月",
+   "title": "请求",
+   "narrative": "你在会议间隙拦住了你的经理普里娅。当你提出无薪休假一个月的请求时，你的声音在颤抖。她敲着笔，沉默不语，然后说：‘我需要考虑一下人员安排。’停顿拉长了。你离开她的办公室时没有得到答复，只有荧光灯的嗡嗡声。",
+   "prompt": "你如何应对等待？",
+   "scene": {
+    "caption": "普里娅的办公室，傍晚时分。她听着，表情难以捉摸。"
+   },
+   "zone": "office_tower",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "你把休假说成是充电，但普里娅的沉默表明她正在权衡团队影响和你的可靠性。",
     "evidence": [
      "e1"
     ]
    },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "发一封后续邮件，附上详细的人员安排计划。",
+     "tradeoff": "显示出主动性，但可能显得咄咄逼人。",
+     "deltas": {
+      "career_momentum": 5,
+      "support_network": 3,
+      "burnout_level": -2
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "普里娅欣赏你的远见",
+       "text": "她在一小时内回复：‘这正是我需要的。就这么办。’你松了一口气，如释重负。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 8,
+        "support_network": 5,
+        "burnout_level": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "普里娅觉得被微观管理",
+       "text": "她把你叫来：‘我说过我会考虑的。这感觉像是在施压。’你连忙后退，但伤害已经造成。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -10,
+        "support_network": -5,
+        "burnout_level": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_network": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "安静等待，专注于工作。",
+     "tradeoff": "避免惹麻烦，但让你焦虑不安。",
+     "deltas": {
+      "burnout_level": 5,
+      "career_momentum": 2,
+      "support_network": -2
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "普里娅按自己的方式批准了",
+       "text": "三天后，她来到你的办公桌前：‘好吧，一个月。但我需要你把所有事情都记录下来。’你感激地点点头。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 5,
+        "burnout_level": -3,
+        "support_network": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "沉默持续下去",
+       "text": "一周过去了。你无意中听到普里娅把你的项目分配给了别人。当你问起时，她叹了口气：‘我不确定这可行。’",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -8,
+        "burnout_level": 8,
+        "support_network": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "请一位信任的同事为你说话。",
+     "tradeoff": "借助支持，但可能引发流言蜚语。",
+     "deltas": {
+      "support_network": 8,
+      "career_momentum": -3,
+      "burnout_level": -2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "你的同事为你发声",
+       "text": "在团队会议上，他们提到你一直承担着额外的工作量。普里娅点点头，后来告诉你她会批准休假。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "support_network": 10,
+        "career_momentum": 3,
+        "burnout_level": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "适得其反",
+       "text": "普里娅听说了这次谈话，称之为‘办公室政治’。她以‘团队和谐’为由拒绝了休假。你感到被背叛的刺痛。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "support_network": -8,
+        "career_momentum": -10,
+        "burnout_level": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "career_momentum": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn",
+     "obj": "compass_node"
+    }
+   ],
    "tags": [
     "life",
     "gap_reset"
-   ],
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "第四个月",
+   "title": "喘息",
+   "narrative": "你无薪休假已经三周了。早晨变得缓慢，咖啡味道更好。但普里娅的一条Slack消息弹了出来：‘关于第三季度路线图的一个小问题。’你感受到工作的拉扯，无法联系的愧疚，以及被遗忘的恐惧。",
+   "prompt": "你如何度过剩下的一周？",
    "scene": {
-    "caption": "一年后的真实落点"
-   }
+    "caption": "你的厨房餐桌，阳光洒进来。笔记本电脑打开着但未触碰。"
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "休假被批准了，但真正保持断开比你想象的要难。",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "忽略消息，专注于休息。",
+     "tradeoff": "保护你的休息，但可能显得不够投入。",
+     "deltas": {
+      "burnout_level": -10,
+      "career_momentum": -5,
+      "support_network": -3
+     },
+     "zone": "night_apartment",
+     "action": "look_horizon",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "你真正充电了",
+       "text": "你花了一周时间徒步和睡觉。到周五，你感觉又像自己了。普里娅的消息可以等。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "burnout_level": -12,
+        "career_momentum": -3,
+        "support_network": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "内疚吞噬着你",
+       "text": "你无法停止想工作。休息感觉被浪费了，你回来时比之前更焦虑。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "burnout_level": 5,
+        "career_momentum": -5,
+        "support_network": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_network": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "简短回复，但设定界限。",
+     "tradeoff": "表明你在意，但模糊了界限。",
+     "deltas": {
+      "burnout_level": -5,
+      "career_momentum": 3,
+      "support_network": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "laptop",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "普里娅尊重你的界限",
+       "text": "她回复：‘明白了，享受你的休息时间。’你感到一阵轻松，剩下的一周很平静。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "burnout_level": -8,
+        "career_momentum": 5,
+        "support_network": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "界限失守",
+       "text": "一次回复变成了一连串对话。很快你就在通话中，你的休息消失了。你感到被骗了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "burnout_level": 8,
+        "career_momentum": 2,
+        "support_network": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "缩短休息，提前返回。",
+     "tradeoff": "显示出奉献精神，但牺牲了休息。",
+     "deltas": {
+      "burnout_level": 5,
+      "career_momentum": 8,
+      "support_network": 2
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "你的承诺受到赞扬",
+       "text": "普里娅热情地欢迎你回来，你投入到工作中。但你感觉到倦怠潜伏着，未得到解决。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 10,
+        "burnout_level": 5,
+        "support_network": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "你对牺牲感到怨恨",
+       "text": "你疲惫地回来，工作受到影响。普里娅注意到了，并质疑你是否准备好晋升。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -5,
+        "burnout_level": 10,
+        "support_network": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn",
+     "obj": "compass_node"
+    }
+   ],
+   "tags": [
+    "life",
+    "gap_reset"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "第四个月",
+   "title": "阻力",
+   "narrative": "普里娅把你叫来。‘我不能批准这个，’她说，把一份项目时间表滑过桌子。‘我们现在需要你。’你的心沉了下去。晋升触手可及，但倦怠感压得你喘不过气。你必须决定：抗争、屈服，还是另寻他路。",
+   "prompt": "你的下一步是什么？",
+   "scene": {
+    "caption": "普里娅的办公室，荧光灯嗡嗡作响。一份合同放在你们之间。"
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "休假被拒绝了，现在你必须在不动摇立足点的情况下应对后果。",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "用修订后的计划反驳。",
+     "tradeoff": "显示出决心，但可能疏远普里娅。",
+     "deltas": {
+      "career_momentum": -5,
+      "support_network": -3,
+      "burnout_level": 3
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "普里娅软化了",
+       "text": "她叹了口气：‘好吧，两周。但就这样了。’这不是你要求的，但总比没有好。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 5,
+        "support_network": 2,
+        "burnout_level": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "普里娅坚持立场",
+       "text": "她摇摇头：‘不行。我们需要你全力以赴。’你离开时感到挫败和被困。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -10,
+        "burnout_level": 10,
+        "support_network": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "接受决定，坚持下去。",
+     "tradeoff": "保持和平，但忽略了自己的需求。",
+     "deltas": {
+      "burnout_level": 12,
+      "career_momentum": 5,
+      "support_network": 2
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "你咬牙挺过去",
+       "text": "你埋头工作，赶上了每一个截止日期。晋升是你的了，但你是在耗尽精力的情况下运转。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 10,
+        "burnout_level": 12,
+        "support_network": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "你崩溃了",
+       "text": "倦怠感袭来。你错过了一个关键截止日期，普里娅质疑你的可靠性。晋升溜走了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -12,
+        "burnout_level": 12,
+        "support_network": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "burnout_level": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "在内部寻找另一个职位。",
+     "tradeoff": "新的开始，但可能失去晋升轨道。",
+     "deltas": {
+      "career_momentum": -8,
+      "support_network": 5,
+      "burnout_level": -5
+     },
+     "zone": "campus_quad",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "diploma",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "一个新团队欢迎你",
+       "text": "你找到了一个工作时间更好的职位。这是横向移动，但解脱感立竿见影。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": -5,
+        "support_network": 8,
+        "burnout_level": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "没有空缺",
+       "text": "你打听了一下，但没有合适的。你被困在同一个职位上，现在还有了想离开的名声。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -12,
+        "support_network": -5,
+        "burnout_level": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn",
+     "obj": "compass_node"
+    }
+   ],
+   "tags": [
+    "life",
+    "gap_reset"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "第八个月",
+   "title": "清算",
+   "narrative": "休假风波已经过去六个月了。你回到了办公桌前，但感觉有些不同。晋升仍在考虑中，但你内心的火焰已经暗淡。你怀疑自己是否做出了正确的决定，或者你只是在敷衍了事。",
+   "prompt": "你如何向前迈进？",
+   "scene": {
+    "caption": "你的办公桌，深夜。办公室空无一人。你盯着晋升标准。"
+   },
+   "zone": "night_apartment",
+   "action": "look_horizon",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "休假给了你空间，但根本问题仍未解决。",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "重新投入晋升轨道。",
+     "tradeoff": "为了雄心而将倦怠搁置一旁。",
+     "deltas": {
+      "career_momentum": 10,
+      "burnout_level": 8,
+      "support_network": 2
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "你获得了晋升",
+       "text": "你的努力得到了回报。头衔带来了加薪，但工作时间比以往更长。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 12,
+        "burnout_level": 10,
+        "support_network": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "career_momentum": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "你再次倦怠",
+       "text": "额外的压力压垮了你。你请了病假，晋升被无限期推迟。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -12,
+        "burnout_level": 12,
+        "support_network": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "burnout_level": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "协商一个缩减的职位。",
+     "tradeoff": "优先考虑健康而非晋升。",
+     "deltas": {
+      "career_momentum": -8,
+      "burnout_level": -10,
+      "support_network": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "普里娅同意兼职安排",
+       "text": "你把工作时间减少到每周30小时。薪水少了，但你睡得更好。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": -5,
+        "burnout_level": -12,
+        "support_network": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "普里娅拒绝了",
+       "text": "她说这个职位需要全职投入。你被困在疲惫和雄心之间。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -10,
+        "burnout_level": 5,
+        "support_network": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "support_network": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "开始在外部找工作。",
+     "tradeoff": "寻求新的开始，但冒稳定性的风险。",
+     "deltas": {
+      "career_momentum": -5,
+      "support_network": -2,
+      "burnout_level": -5
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "你找到了更合适的",
+       "text": "一家竞争对手给你提供了一个更平衡的职位。你接受了，感到既恐惧又解脱。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 0,
+        "burnout_level": -10,
+        "support_network": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "搜索停滞",
+       "text": "几个月过去了，没有收到任何offer。你留在原地，越来越沮丧。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -10,
+        "burnout_level": 8,
+        "support_network": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn",
+     "obj": "compass_node"
+    }
+   ],
+   "tags": [
+    "life",
+    "gap_reset"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "第十二个月",
+   "title": "清算",
+   "narrative": "自从你第一次请求那个无薪休假的一个月，已经过去一年了。你站在十字路口：晋升触手可及，但你的精神已经磨损。你回顾了导致这里的选择，想知道你得到的是否比失去的多。",
+   "prompt": "你选择什么？",
+   "scene": {
+    "caption": "黄昏的屋顶。城市灯光闪烁。你拿着一封辞职信，未签名。"
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "这一年迫使你面对你真正珍视的东西：安全、健康，还是雄心。",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "接受晋升并留下。",
+     "tradeoff": "拥抱雄心，但冒长期倦怠的风险。",
+     "deltas": {
+      "career_momentum": 12,
+      "burnout_level": 10,
+      "support_network": 5,
+      "financial_runway": 10
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "你在新角色中茁壮成长",
+       "text": "晋升让你充满活力。你找到了委派和保护时间的方法，倦怠感消失了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 12,
+        "burnout_level": -5,
+        "support_network": 8,
+        "financial_runway": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "压力增加",
+       "text": "这个职位要求超出你所能。你开始害怕星期一，你的健康受到影响。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 10,
+        "burnout_level": 12,
+        "support_network": -5,
+        "financial_runway": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "burnout_level": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "离开，休一个更长的假。",
+     "tradeoff": "优先考虑健康，但牺牲安全。",
+     "deltas": {
+      "career_momentum": -12,
+      "burnout_level": -12,
+      "support_network": -5,
+      "financial_runway": -12
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "你找到了平静",
+       "text": "你旅行了三个月，重新发现自己。当你回来时，你准备好迎接新的篇章。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": -10,
+        "burnout_level": -12,
+        "support_network": 5,
+        "financial_runway": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "经济压力袭来",
+       "text": "休假耗尽了你的积蓄。你缩短了假期，匆忙找工作，感到比之前更焦虑。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -12,
+        "burnout_level": -5,
+        "support_network": -10,
+        "financial_runway": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "协商灵活的安排。",
+     "tradeoff": "平衡工作和休息，但需要妥协。",
+     "deltas": {
+      "career_momentum": 5,
+      "burnout_level": -10,
+      "support_network": 8,
+      "financial_runway": 0
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "你打造了一个可持续的角色",
+       "text": "你提出每周四天工作制，界限清晰。普里娅同意了，你终于感到掌控之中。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 8,
+        "burnout_level": -12,
+        "support_network": 10,
+        "financial_runway": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "support_network": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "妥协破裂",
+       "text": "灵活安排被批准了，但随后被忽视。你又回到了长时间工作，感到被背叛。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": -5,
+        "burnout_level": 5,
+        "support_network": -8,
+        "financial_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "time_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn",
+     "obj": "compass_node"
+    }
+   ],
+   "tags": [
+    "life",
+    "gap_reset"
+   ]
   }
  },
  "endings": [
   {
-   "id": "strong",
-   "title": "稳健破局，看清真正筹码",
-   "summary": "你在高压权衡中守住了核心底线，换来更清晰的长期主动权。",
-   "uncertain": [
-    "别因阶段顺利而忽视隐性精力透支或关系里的细微失衡。"
-   ],
+   "id": "rested_and_renewed",
+   "title": "休息与焕新",
+   "summary": "你休了长假，利用这段时间完全恢复。你带着清晰和能量重返就业市场，找到符合你新优先事项的角色。",
    "if": {
     "min": {
-     "momentum": 58
+     "financial_runway": 70,
+     "burnout_level": 60
     }
+   },
+   "uncertain": [
+    "你回归时就业市场可能比预期更艰难。",
+    "你可能会怀念工作的结构和社会接触。"
+   ],
+   "conclusion": {
+    "headline": "一次值得的休息",
+    "fitWhen": "你有强劲的积蓄且倦怠严重。",
+    "watchOut": "不要让休息无限期延长而没有计划。",
+    "takeaways": [
+     "利用时间重新连接你忽视的爱好和人。",
+     "设定明确的求职开始日期并坚持。",
+     "反思倦怠的成因以及如何在下一份角色中避免。"
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "稳健破局，看清真正筹码: 你在高压权衡中守住了核心底线，换来更清晰的长期主动权。",
-    "fitWhen": "你已验证这条路径具备现实支撑，只要维持当前边界就能持续复利。",
-    "watchOut": "别因阶段顺利而忽视隐性精力透支或关系里的细微失衡。",
-    "takeaways": [
-     "用两周做一次低成本现实核验，验证最关键的一条假设。",
-     "与最直接受影响的人坦诚对齐金钱边界与时间预期。",
-     "定下明确的复盘日期，以真实反馈而非情绪决定下一步。"
-    ]
-   }
+   ]
   },
   {
-   "id": "strain",
-   "title": "目标推进，但身心已亮黄灯",
-   "summary": "你拿到了看得见的进展，但持续内耗与情感/精力赤字正在反噬生活质量。",
-   "uncertain": [
-    "最大的隐患不是能力不足，而是把短期冲刺当成长期常态。"
-   ],
+   "id": "promotion_then_crash",
+   "title": "晋升后崩溃",
+   "summary": "你撑过去并获得了晋升，但健康恶化了。你休了假，但大部分时间都在从疲惫中恢复，而非享受。",
    "if": {
     "max": {
-     "wellbeing": 44
+     "burnout_level": 40
     }
+   },
+   "uncertain": [
+    "你的恢复时间可能超过假期允许。",
+    "晋升可能伴随回归后难以满足的期望。"
+   ],
+   "conclusion": {
+    "headline": "过度逼迫的代价",
+    "fitWhen": "你高度重视晋升且对压力有高容忍度。",
+    "watchOut": "不要忽视身体的警告信号。",
+    "takeaways": [
+     "协商新角色的较晚开始日期以允许恢复。",
+     "在过渡期间寻求治疗师或教练的支持。",
+     "考虑晋升是否值得个人代价。"
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "目标推进，但身心已亮黄灯: 你拿到了看得见的进展，但持续内耗与情感/精力赤字正在反噬生活质量。",
-    "fitWhen": "方向本身可行，但当前节奏不可持续，必须立刻重建恢复机制。",
-    "watchOut": "最大的隐患不是能力不足，而是把短期冲刺当成长期常态。",
-    "takeaways": [
-     "用两周做一次低成本现实核验，验证最关键的一条假设。",
-     "与最直接受影响的人坦诚对齐金钱边界与时间预期。",
-     "定下明确的复盘日期，以真实反馈而非情绪决定下一步。"
-    ]
-   }
+   ]
   },
   {
-   "id": "balanced",
-   "title": "清醒复盘，进退皆有余地",
-   "summary": "这一轮推演没有童话结局，但让你在真正下注前彻底看清了关键前提与底线。",
+   "id": "short_break_limited_relief",
+   "title": "短暂休息，有限缓解",
+   "summary": "你休了一个月无薪假，但不足以解决深度倦怠。你回归工作时仍然疲惫，尽管保住了工作和晋升轨道。",
+   "if": {
+    "max": {
+     "financial_runway": 30
+    }
+   },
    "uncertain": [
-    "最值得警惕的是模糊预期与未提前谈清的隐性成本。"
+    "你的经理可能期望你休息后完全充电。",
+    "倦怠的根本原因仍未解决。"
    ],
-   "if": {},
+   "conclusion": {
+    "headline": "暂停，而非治愈",
+    "fitWhen": "你无法承担更长休息并想保住工作。",
+    "watchOut": "一个月可能不够；计划持续的自我照顾。",
+    "takeaways": [
+     "利用这个月建立保护能量的习惯。",
+     "回归时与经理讨论工作量调整。",
+     "如果倦怠持续，考虑未来更长休息。"
+    ]
+   },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
+   ]
+  },
+  {
+   "id": "negotiation_success",
+   "title": "协商成功",
+   "summary": "你成功协商了一个月喘息并明智利用。你带着更好的界限和更清晰的需求回归工作，以保持健康。",
+   "if": {
+    "min": {
+     "support_network": 60
+    }
+   },
+   "uncertain": [
+    "你的同事可能不得不替你分担，导致怨恨。",
+    "晋升可能仍被延迟或给了别人。"
    ],
    "conclusion": {
-    "headline": "清醒复盘，进退皆有余地: 这一轮推演没有童话结局，但让你在真正下注前彻底看清了关键前提与底线。",
-    "fitWhen": "这条路适合在你核实核心资金与人际共识后再稳步加码。",
-    "watchOut": "最值得警惕的是模糊预期与未提前谈清的隐性成本。",
+    "headline": "平衡之举",
+    "fitWhen": "你有支持你的经理和强大的工作网络。",
+    "watchOut": "确保休息真正宁静，而不仅仅是任务变更。",
     "takeaways": [
-     "用两周做一次低成本现实核验，验证最关键的一条假设。",
-     "与最直接受影响的人坦诚对齐金钱边界与时间预期。",
-     "定下明确的复盘日期，以真实反馈而非情绪决定下一步。"
+     "清晰沟通你的需求和界限。",
+     "利用时间重新连接工作之外重要的事。",
+     "带着防止倦怠复发的计划回归。"
     ]
-   }
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "unexpected_turn",
+   "title": "意外转折",
+   "summary": "你的情况没有遵循任何预期路径。也许你在休息期间发现了新机会，或者公司提供了不同安排。你适应并找到了未曾考虑的前进方式。",
+   "if": {},
+   "uncertain": [
+    "结果取决于你无法控制的因素。",
+    "随着情况变化，你可能需要进一步调整。"
+   ],
+   "conclusion": {
+    "headline": "灵活者胜",
+    "fitWhen": "你对可能性持开放态度并愿意适应。",
+    "watchOut": "不要没有计划地漂流；不断与自己核对。",
+    "takeaways": [
+     "对意外机会保持开放。",
+     "定期重新评估优先事项并调整路径。",
+     "依靠支持网络获取建议和视角。"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
   }
  ],
  "evidence": [
@@ -2769,10 +3683,10 @@
    "id": "e1",
    "provenance": "zhihu_official_api",
    "insight_type": "experience",
-   "claim": "两年的空窗期,找工作怎么跟HR解释?",
-   "detail": "两年的空窗期,找工作怎么跟HR解释? (面临同类现实权衡的知乎亲历者. 单个作者经历，需结合自身城市与经济条件核实。)",
-   "context": "面临同类现实权衡的知乎亲历者",
-   "limitations": "单个作者经历，需结合自身城市与经济条件核实。",
+   "claim": "多次Gap后仍能找到更高薪工作，关键在面试时如何解释空窗期。",
+   "detail": "作者分享了自己三次Gap的经历，每次休息近半年，但重新找工作时薪资反而更高。他提到面试时会被问及空窗期原因，尤其是在传统公司，HR的询问可能让人不舒服。他建议诚实但策略性地回答，强调休息是为了更好地出发，并突出自己的能力和匹配度。",
+   "context": "多次Gap后求职经验",
+   "limitations": "仅个人经验，不具普适性",
    "source_title": "两年的空窗期,找工作怎么跟HR解释?",
    "excerpt": "2025年的9月份辞去了上份工作之后，这已经是我第三次gap了，前两次gap每次休息都接近半年，每次重新找工作也会被问到为什么有这么长的空窗期，而且我找的工作还一个比一个高薪了，分享下我的面试经验 第一次gap接近半年的时间，这半年，说实话，那半年我大部分时间就是在家休息的，可以总结为啥都没干，单纯休息。我后来面试的那家公司，又是比较传统的公司，从HR的询问的语气来说，其实我是有点不舒服的，她当时",
    "source_url": "https://www.zhihu.com/question/1901031913558368729/answer/1972343403711792183",
@@ -2785,11 +3699,11 @@
   {
    "id": "e2",
    "provenance": "zhihu_official_api",
-   "insight_type": "risk",
-   "claim": "为什么我们的gap year代价这么大?",
-   "detail": "为什么我们的gap year代价这么大? (面临同类现实权衡的知乎亲历者. 单个作者经历，需结合自身城市与经济条件核实。)",
-   "context": "面临同类现实权衡的知乎亲历者",
-   "limitations": "单个作者经历，需结合自身城市与经济条件核实。",
+   "insight_type": "contradiction",
+   "claim": "Gap year的代价被网络极端案例夸大，实际很多人Gap后仍能找到工作。",
+   "detail": "文章指出，网上关于Gap year代价大的信息多是极端案例，不具有普适性。作者认识的人中，很多人Gap半年到三年后依然找到了工作。工作做不长久的人也能找到不要求稳定性的岗位。文章还提到，年轻时多赚钱可以降低老年被粗暴对待的概率，而结婚并不能解决孤独问题。",
+   "context": "反驳Gap year代价大的普遍观点",
+   "limitations": "基于个人观察，缺乏系统数据",
    "source_title": "为什么我们的gap year代价这么大?",
    "excerpt": "然而，这些让人害怕的信息，很多时候只是我们从网上刷视频、看文章了解到的极端案例而已，不具有普适性。我认识的人里面，好多人gap了半年到三年的都有，一样找到了工作。工作做不长久的人，自然可以找到那种不要求稳定性，只要求熟练和手脚快的岗位。养老院护工打人的概率是很小的，年轻时多赚点钱，去那种好口碑的养老院，被粗暴对待的概率就会更加低。有些人结了婚也一样会感到孤独，结婚不会解决孤独的问题，更重要的是修炼",
    "source_url": "https://www.zhihu.com/question/1959749307793146554/answer/2098368667754968421",
@@ -2802,11 +3716,11 @@
   {
    "id": "e3",
    "provenance": "zhihu_official_api",
-   "insight_type": "contradiction",
-   "claim": "Gap太久后,普通人如何重新回到职场正轨?",
-   "detail": "Gap太久后,普通人如何重新回到职场正轨? (面临同类现实权衡的知乎亲历者. 单个作者经历，需结合自身城市与经济条件核实。)",
-   "context": "面临同类现实权衡的知乎亲历者",
-   "limitations": "单个作者经历，需结合自身城市与经济条件核实。",
+   "insight_type": "challenge",
+   "claim": "长期Gap后重返职场困难，需先调整心态和预期，而非急于投简历。",
+   "detail": "作者接触过许多长期Gap的人，发现他们找工作时简历回复率低，面试机会少，且常被追问空窗期原因。很多人卡住不是因为能力变差，而是心态和预期没调整好。Gap后想重回正轨，第一步是接受自己在招聘市场上的起点已经改变，然后有针对性地准备。",
+   "context": "长期Gap后重返职场的挑战",
+   "limitations": "基于作者接触的案例，非全面调查",
    "source_title": "Gap太久后,普通人如何重新回到职场正轨?",
    "excerpt": "这几年，我接触过不少有过长期Gap经历的人，有的是创业失败后回归职场，有的是因为家庭原因离开岗位，也有人是长期迷茫，没有及时回到正轨。等真正开始找工作时，才发现现实远比想象残酷：简历回复率极低，面试机会很少，即使有面试，也会被反复追问空窗期的原因。 很多人卡住，并不是能力突然变差，而是没有调整好心态和预期。Gap之后想重新开始，第一步不是急着投简历，而是先接受一个事实：你在招聘市场上的起点，已经和",
    "source_url": "https://zhuanlan.zhihu.com/p/2009574986512369305",
@@ -2819,11 +3733,11 @@
   {
    "id": "e4",
    "provenance": "zhihu_official_api",
-   "insight_type": "challenge",
-   "claim": "gap6个月,我是如何重新找到工作的?",
-   "detail": "gap6个月,我是如何重新找到工作的? (面临同类现实权衡的知乎亲历者. 单个作者经历，需结合自身城市与经济条件核实。)",
-   "context": "面临同类现实权衡的知乎亲历者",
-   "limitations": "单个作者经历，需结合自身城市与经济条件核实。",
+   "insight_type": "experience",
+   "claim": "Gap半年后成功重新入职，分享求职经验供参考。",
+   "detail": "作者是一名96年未婚未育的女性，在某车企做B端数字化产品经理，2025年11月从大厂裸辞，Gap半年后于2026年6月中旬重新入职一家光伏公司。她总结了自己的求职经验，包括如何准备面试、解释空窗期、调整心态等，希望能为正在找工作的人提供参考。",
+   "context": "Gap半年后求职成功经验",
+   "limitations": "个人经历，行业和岗位特定",
    "source_title": "gap6个月,我是如何重新找到工作的?",
    "excerpt": "不知不觉，距离gap半年后重新入职已经一个月时间了，一直想着总结一下gap半年之后的求职经验，但由于本人实在是懒，一直没有动手。 最近终于下定决心，好好的总结一下自己gap半年后的找工作经验，以备后面的不时之需，顺便也为此时此刻正在找工作的人提供一点参考。 先介绍下自己的基本情况：女，96年未婚未育，某车企B端数字化产品经理岗，25年11月从某大厂裸辞，gap半年后，26年6月中旬重新入职一家光伏",
    "source_url": "https://zhuanlan.zhihu.com/p/2048059356692865756",

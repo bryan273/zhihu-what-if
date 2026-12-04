@@ -1,15 +1,16 @@
 {
  "id": "brick_cafe",
  "cat": "startup",
- "order": 17,
+ "order": 23,
  "category": "创业",
- "minutes": 5,
+ "minutes": 6,
  "version": "2.0",
  "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
  "duo": false,
- "title": "用积蓄开一家理想中的独立咖啡馆或工作室，还是先做快闪试水？",
- "question": "用积蓄开一家理想中的独立咖啡馆或工作室，还是先做快闪试水？",
- "blurb": "拥有一家属于自己的实体小店很迷人，但房租押金、装修沉没成本与日均客流账本极其残酷。",
+ "title": "砖与咖啡馆：租约抉择",
+ "question": "砖与咖啡馆：租约抉择",
+ "blurb": "你有积蓄和开咖啡馆的梦想。三条路：立刻签租约、用快闪店试水市场，或先在盈利的咖啡馆里打工。每条路消耗你的金钱、时间和心血的方式都不同。",
  "anim": [
   "studio",
   {
@@ -22,81 +23,79 @@
  ],
  "indicators": [
   {
-   "id": "cash",
-   "label": "资金缓冲",
+   "id": "runway_cash",
    "icon": "wallet",
-   "hint": "资金缓冲",
-   "start": 50
+   "start": 50,
+   "label": "周转现金",
+   "hint": "如果咖啡馆毫无收入，你个人还能撑几个月。"
   },
   {
-   "id": "momentum",
-   "label": "核心进展",
-   "icon": "trending",
-   "hint": "核心进展",
-   "start": 50
-  },
-  {
-   "id": "readiness",
-   "label": "能力筹码",
-   "icon": "briefcase",
-   "hint": "能力筹码",
-   "start": 50
-  },
-  {
-   "id": "network",
-   "label": "人脉与支持",
+   "id": "repeat_buyers",
    "icon": "users",
-   "hint": "人脉与支持",
-   "start": 50
+   "start": 50,
+   "label": "回头客",
+   "hint": "每周都来、还会带朋友来且不需要折扣的顾客。"
   },
   {
-   "id": "wellbeing",
-   "label": "身心余量",
+   "id": "ops_skill",
+   "icon": "briefcase",
+   "start": 50,
+   "label": "运营技能",
+   "hint": "你排班、控制损耗、早上八点修好磨豆机的能力。"
+  },
+  {
+   "id": "lease_risk",
+   "icon": "door",
+   "start": 50,
+   "label": "租约风险",
+   "hint": "在收入稳定前，你暴露在租金、押金和装修成本下的程度。"
+  },
+  {
+   "id": "heart_burn",
    "icon": "heart",
-   "hint": "身心余量",
-   "start": 50
+   "start": 50,
+   "label": "心力消耗",
+   "hint": "不确定性、债务和公开失败带来的情绪压力。"
   }
  ],
  "profile": [
   {
-   "id": "cushion",
+   "id": "savings_band",
+   "label": "你愿意拿多少积蓄去冒险？",
    "type": "select",
-   "default": "med",
-   "label": "当前的个人资金缓冲",
-   "why": "影响你能承受的过渡周期与试错成本。",
+   "why": "这决定了租金押金和个人周转资金的下限。",
    "options": [
     [
-     "low",
-     "偏薄（不足 3 个月）"
+     "small",
+     "10万以下，每一块钱都重要"
     ],
     [
-     "med",
-     "中等（3 到 9 个月）"
+     "mid",
+     "10万到30万，有学习空间"
     ],
     [
-     "high",
-     "充裕（9 个月以上）"
+     "large",
+     "30万以上，我能承受一次失手"
     ]
    ]
   },
   {
-   "id": "support",
+   "id": "time_pressure",
+   "label": "你多快需要这家咖啡馆给你发工资？",
    "type": "select",
-   "default": "mixed",
-   "label": "身边亲友或伴侣对这件事的态度",
-   "why": "影响低谷期的情绪支持与外界阻力。",
+   "why": "时间短会推着你选择成熟模式而非试验。",
    "options": [
     [
-     "skeptic",
-     "偏担忧或反对"
+     "now",
+     "3个月内"
     ],
     [
-     "mixed",
-     "观望，等你拿出结果"
+     "soon",
+     "6到12个月内"
     ],
     [
-     "back",
-     "全力支持"
+     "later",
+     "我还有其他收入，能撑一年以上"
     ]
    ]
   }
@@ -104,23 +103,26 @@
  "paths": [
   {
    "id": "A",
-   "title": "租下理想铺面，直接打造完整实体店",
-   "summary": "一步到位呈现审美，但装修与租金立刻锁定资金。",
-   "prologue": "一步到位呈现审美，但装修与租金立刻锁定资金。 拥有一家属于自己的实体小店很迷人，但房租押金、装修沉没成本与日均客流账本极其残酷。",
+   "title": "签下租约，开完整门店",
+   "summary": "把积蓄投入真实店面，装修，然后让你的名字挂在门上开业。",
+   "prologue": "中介把合同从咖啡桌上推过来。转角铺面采光好，房东想要五年租约。你想象着logo挂在窗户上方，在浓缩咖啡变凉前就签了字。",
    "best": [
-    "一步到位呈现审美，但装修与租金立刻锁定资金。"
+    "从第一天起完全掌控设计、菜单和品牌",
+    "真实地址比快闪店更快建立供应商和常客的信任"
    ],
    "costs": [
-    "伴随真实的时间、资金或情绪代价。"
+    "押金加装修可能在开业前吃掉60%到80%的积蓄",
+    "不管第一个月有没有客人，租金都得付"
    ],
    "assumptions": [
-    "核心前提与外部约束保持在可承受范围内。"
+    "你已经知道你的社区想要你的概念",
+    "没有咖啡馆收入，你至少能付六个月的个人账单"
    ],
-   "start_event": "a1",
-   "zone": "cafe_table",
-   "mood": "dawn",
+   "zone": "office_tower",
+   "mood": "day",
    "actorMode": "solo",
-   "prop": "coin_stack",
+   "prop": "contract",
+   "start_event": "a1",
    "anim": [
     "studio",
     {
@@ -132,23 +134,26 @@
   },
   {
    "id": "B",
-   "title": "先做周末市集与共享空间快闪，验证复购",
-   "summary": "用极低成本验证真实客群，但初期规模受限。",
-   "prologue": "用极低成本验证真实客群，但初期规模受限。 拥有一家属于自己的实体小店很迷人，但房租押金、装修沉没成本与日均客流账本极其残酷。",
+   "title": "周末快闪和共享柜台",
+   "summary": "在集市上测试菜单，借用其他店的空闲时段，在签约前赢得回头客。",
+   "prologue": "周六早上，一家面包店里的共享柜台。你带来折叠推车、手摇磨豆机和五十个杯子。到中午队伍排了三层，面包店老板问你要不要每个周末都来。",
    "best": [
-    "用极低成本验证真实客群，但初期规模受限。"
+    "低固定成本让你了解哪些饮品会被反复点",
+    "借用客流揭示需求，无需五年租约"
    ],
    "costs": [
-    "伴随真实的时间、资金或情绪代价。"
+    "只做周末销售限制了收入，也拖慢学习曲线",
+    "共享空间可能随时取消，通知很短"
    ],
    "assumptions": [
-    "核心前提与外部约束保持在可承受范围内。"
+    "你能独自或和一个朋友完成布置和收摊",
+    "本地集市或店铺愿意收小额费用或分成来接待你"
    ],
-   "start_event": "b1",
-   "zone": "transit_bridge",
+   "zone": "cafe_table",
    "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "compass",
+   "actorMode": "duo_close",
+   "prop": "coin_stack",
+   "start_event": "b1",
    "anim": [
     "studio",
     {
@@ -160,23 +165,26 @@
   },
   {
    "id": "C",
-   "title": "先去成熟盈利小店打工三个月摸清供应链",
-   "summary": "零成本摸透损耗与排班，避免新手交巨额学费。",
-   "prologue": "零成本摸透损耗与排班，避免新手交巨额学费。 拥有一家属于自己的实体小店很迷人，但房租押金、装修沉没成本与日均客流账本极其残酷。",
+   "title": "在盈利咖啡馆里工作三个月",
+   "summary": "在繁忙的店里做带薪咖啡师或轮班，学习数字，再决定是否自己开店。",
+   "prologue": "你在同一角落存活了十年的咖啡馆系上围裙。老板给你看损耗记录、员工排班和一杯拿铁的真实成本。你在餐巾纸上记笔记。",
    "best": [
-    "零成本摸透损耗与排班，避免新手交巨额学费。"
+    "在冒险之前看到真实的租金、人工和损耗数字",
+    "建立供应商和人脉网络，他们以后可能加入你"
    ],
    "costs": [
-    "伴随真实的时间、资金或情绪代价。"
+    "三个月较低工资和推迟开业",
+    "你可能会发现这行比梦想中更难"
    ],
    "assumptions": [
-    "核心前提与外部约束保持在可承受范围内。"
+    "一家盈利的本地咖啡馆会凭你现有技能雇用你",
+    "你能在挣工资的同时不动用积蓄"
    ],
-   "start_event": "c1",
-   "zone": "home_desk",
-   "mood": "dawn",
-   "actorMode": "solo",
+   "zone": "night_apartment",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
    "prop": "laptop",
+   "start_event": "c1",
    "anim": [
     "studio",
     {
@@ -190,181 +198,212 @@
  "events": {
   "a1": {
    "id": "a1",
-   "chapter": "第 1 个月 · 破局起步",
-   "title": "启动：租下理想铺面，直接打造完整实体店",
-   "narrative": "你正式踏上「租下理想铺面，直接打造完整实体店」这条路。头几周新鲜感很快过去，真实的资源约束与周围人的真实反应开始逐一浮现。",
-   "prompt": "这一步你优先守住什么？",
-   "zone": "cafe_table",
-   "action": "look_horizon",
+   "chapter": "第1个月",
+   "title": "钥匙与回声",
+   "narrative": "你第一次把钥匙插进锁里转动。空荡荡的店铺弥漫着锯末和陈咖啡的气味。你的积蓄躺在一个账户里，租约像一块沉重的镇纸压在柜台上。寂静在问：现在怎么办？",
+   "prompt": "空间是你的了，风险也是。你如何开始？",
+   "scene": {
+    "caption": "午后的光线里尘埃飘浮，空荡的店面，锁孔里插着一把钥匙。"
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
    "mood": "dawn",
    "actorMode": "solo",
-   "prop": "coin_stack",
-   "anim": [
-    "studio",
-    {
-     "time": "dawn",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    }
-   ],
+   "prop": "contract",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "签下租约，梦想就变成了一张每月账单。现在每个决定要么滋养店铺，要么掏空账户。",
     "evidence": [
      "e1"
     ]
    },
-   "tags": [
-    "startup",
-    "brick_cafe"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "雇个承包商，现在就按完整愿景来建。",
+     "tradeoff": "花大钱快速开业，但可能在第一笔销售前就耗尽现金。",
+     "deltas": {
+      "runway_cash": -12,
+      "ops_skill": 10,
+      "lease_risk": -5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "墙壁如期立起",
+       "text": "承包商按时间表推进。你看着柜台装好，感到一股冲劲。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 5,
+        "runway_cash": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "许可证卡壳",
+       "text": "缺一张许可证，工程停了好几周。承包商耸耸肩，钱在烧，什么都没动。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -10,
+        "lease_risk": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_cash": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "自己动手，晚上和周末干。",
+     "tradeoff": "省下现金，但耗尽心血和时间，推迟开业。",
+     "deltas": {
+      "runway_cash": 5,
+      "heart_burn": 12,
+      "ops_skill": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "汗水换来的本钱",
+       "text": "你摸清了店铺的每一寸。朋友们来帮忙，装修成了一段社区故事。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 5,
+        "repeat_buyers": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "疲惫袭来",
+       "text": "水管那步你漏了，只好返工。疲劳让每个错误都像在针对你。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 10,
+        "runway_cash": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "heart_burn": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "用最少的设备先开业，做一场软启动。",
+     "tradeoff": "让顾客早点进来，但呈现的是一个没完工的空间。",
+     "deltas": {
+      "runway_cash": -5,
+      "repeat_buyers": 10,
+      "lease_risk": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "软启动的热度",
+       "text": "邻居们好奇地走进来。他们不介意光秃秃的墙，还夸咖啡好。有几个人说会再来。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 5,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "第一印象消退",
+       "text": "有些顾客看到乱糟糟的样子就没再回来。你无意中听到有人说这里感觉没弄完。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "repeat_buyers": -5,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "repeat_buyers": 10
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "启动：租下理想铺面，直接打造完整实体店"
-   }
-  },
-  "a2": {
-   "id": "a2",
-   "chapter": "第 3 个月 · 首次现实摩擦",
-   "title": "现实反弹超出预期",
-   "narrative": "事情并没有按理想剧本推进。原本以为能轻松对齐的关键环节出现阻力，对方的真实底线和现实成本比想象中更硬。",
-   "prompt": "面对意外阻力，你如何回应？",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "coin_stack",
    "anim": [
     "studio",
     {
@@ -372,165 +411,219 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "第4个月",
+   "title": "第一批常客",
+   "narrative": "现在每天早上都有几张熟面孔出现。他们知道你的名字，有个人还在餐巾纸上画了张店铺的速写。浓缩咖啡机嗡嗡作响，但银行余额仍在低声质疑。",
+   "prompt": "势头在积累，但你还没安全。你往哪里使劲？",
+   "scene": {
+    "caption": "晨光照在柜台上，一位常客微笑着把一张餐巾纸画推过来。"
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "solo",
+   "prop": "coin_stack",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "回头客是店铺能活下去的第一份证明。现在好好经营他们，能为淡季攒下缓冲。",
     "evidence": [
      "e2"
     ]
    },
-   "tags": [
-    "startup",
-    "brick_cafe"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "推出会员计划，办一场社区之夜。",
+     "tradeoff": "花时间和一点钱加深关系，指望它们变成稳定的销售。",
+     "deltas": {
+      "repeat_buyers": 12,
+      "runway_cash": -5,
+      "heart_burn": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "满座",
+       "text": "本地人把店挤满来参加问答之夜。他们多买了饮料，还办了会员卡。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 10,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "冷清的到场",
+       "text": "只来了几个人。你花了物料钱，半空的房间让你心里发疼。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -10,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "repeat_buyers": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "投资更好的设备，加快出餐速度。",
+     "tradeoff": "升级浓缩咖啡机和磨豆机来应付高峰，但会压住现金。",
+     "deltas": {
+      "runway_cash": -12,
+      "ops_skill": 10,
+      "repeat_buyers": 5
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "早晨更快更顺",
+       "text": "新机器缩短了等待时间。顾客注意到了，小费也给得更多。你觉得肩上一轻。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 5,
+        "repeat_buyers": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "买后后悔",
+       "text": "机器很挑剔，还得修。你怀疑这次升级值不值这笔钱。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -5,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_cash": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "保持精简，存钱以备不时之需。",
+     "tradeoff": "避免新支出以保护你的资金跑道，但可能停滞不前。",
+     "deltas": {
+      "runway_cash": 10,
+      "repeat_buyers": -5,
+      "heart_burn": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "缓冲在增长",
+       "text": "银行里钱多了，你睡得更好。常客即使没有额外花样也依然忠诚。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 5,
+        "heart_burn": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "常客流失",
+       "text": "几个忠实顾客提到没有新东西，开始光顾街那头新开的店。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "repeat_buyers": -10,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "repeat_buyers": 25
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "现实反弹超出预期"
-   }
-  },
-  "a3": {
-   "id": "a3",
-   "chapter": "第 6 个月 · 隐性代价浮现",
-   "title": "预算与精力的双重拉扯",
-   "narrative": "进入半年节点，隐性消耗开始显现：持续的压力正在挤压你的日常余量，你必须决定是加码投入还是及时止损调整。",
-   "prompt": "隐性代价浮现后，你打算怎么调节奏？",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "coin_stack",
    "anim": [
     "studio",
     {
@@ -538,331 +631,662 @@
      "obj": "runway_ledger"
     }
    ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "第4个月",
+   "title": "第一道裂缝",
+   "narrative": "柜台后面的水管爆了，维修账单吃掉了一大块积蓄。承包商怪管道太旧。你一边拖水一边想，这店是不是中了邪。",
+   "prompt": "挫折是真的。你怎么应对？",
+   "scene": {
+    "caption": "水在地板上积成一片，你握着拖把，承包商摇着头。"
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
+   "mood": "storm",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "爆管耗掉了现金和士气。快速诚实的应对能重建信任；逃避会让你沉下去。",
+    "evidence": [
+     "e3"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
+     "label": "找水管工朋友帮忙，便宜修好。",
+     "tradeoff": "靠人脉省钱，但欠个人情，还可能碰上赶工的活儿。",
      "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
+      "runway_cash": -5,
+      "ops_skill": 5,
+      "heart_burn": -5
      },
-     "zone": "night_apartment",
-     "action": "look_horizon",
+     "zone": "cafe_table",
+     "action": "talk_table",
      "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a4",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "a3a",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "修好了，心怀感激",
+       "text": "朋友干得很扎实。你感到被支持，还学了点水管知识。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
+        "ops_skill": 5,
+        "heart_burn": -5
        },
-       "next": "a4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 30
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
       },
       {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "临时补丁",
+       "text": "修补暂时撑住了，但你担心它再出问题。这份人情压在你心上。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "lease_risk": 5,
+        "heart_burn": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_cash": 30
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
+     "label": "用积蓄请专业人士，一次做对。",
+     "tradeoff": "多花钱确保质量，但会掏空缓冲。",
      "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
+      "runway_cash": -12,
+      "ops_skill": 10,
+      "lease_risk": -5
      },
-     "zone": "night_apartment",
+     "zone": "office_tower",
      "action": "work_laptop",
-     "mood": "dawn",
+     "mood": "day",
      "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "a4",
+     "prop": "contract",
+     "next": "a3a",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "扎实的维修",
+       "text": "师傅很快修好，还给了你预防未来问题的建议。你觉得更安心了。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
+        "ops_skill": 5,
+        "lease_risk": -5
        },
-       "next": "a4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
       },
       {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "现金吃紧",
+       "text": "账单比报价高。你付了钱，但资金跑道看起来变薄了。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "runway_cash": -10,
+        "heart_burn": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_cash": 25
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
+     "label": "推迟维修，拿个桶接着继续营业。",
+     "tradeoff": "现在省钱，但可能违反卫生规定，失去顾客信任。",
      "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
+      "runway_cash": 0,
+      "lease_risk": 10,
+      "repeat_buyers": -10
      },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "storm",
      "actorMode": "solo",
-     "prop": "compass",
-     "next": "a4",
+     "prop": "coin_stack",
+     "next": "a3a",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "勉强撑着",
+       "text": "顾客起初很理解，但你能看到他们眼里的疑虑。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
+        "lease_risk": 5,
+        "repeat_buyers": -5
        },
-       "next": "a4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 20
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a3a"
       },
       {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "检查出麻烦",
+       "text": "突击检查发现了漏水。你面临罚款和强制维修。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "runway_cash": -10,
+        "lease_risk": 12
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "lease_risk": 30
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     }
    ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e3"
-    ]
-   },
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
    "tags": [
     "startup",
     "brick_cafe"
-   ],
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "第8个月",
+   "title": "店里的节奏",
+   "narrative": "店铺找到了自己的节奏。你叫得出大多数顾客的名字，早高峰像一支舞。但租约续签逼近，房东想谈谈数字。",
+   "prompt": "你建起了真实的东西。现在房东想谈谈未来。",
    "scene": {
-    "caption": "预算与精力的双重拉扯"
-   }
+    "caption": "忙碌的柜台，热气升腾，你瞥了一眼房东的来信。"
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "店铺稳定了，但续租是争取更好条件的机会，也可能是涨租的风险。",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "谈一份更长的租约，设租金上限。",
+     "tradeoff": "为稳定再签五年，但锁定的条款可能不适合你日后扩张。",
+     "deltas": {
+      "lease_risk": -10,
+      "runway_cash": -5,
+      "ops_skill": 5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "握手成交",
+       "text": "房东同意设上限，换取你的承诺。你既松了口气，又感到分量。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "lease_risk": -5,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o1_2",
+       "title": "条款太紧",
+       "text": "房东坚持涨租。你签了字，但担心被挤压。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "lease_risk": 10,
+        "runway_cash": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_cash": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "以你的社区价值为由争取降租。",
+     "tradeoff": "诉诸房东的善意，但可能弄僵关系。",
+     "deltas": {
+      "runway_cash": 10,
+      "lease_risk": 5,
+      "heart_burn": -5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "通情达理的房东",
+       "text": "他同意小幅降租，提到你在社区里的作用。你感到被看见。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 5,
+        "lease_risk": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "冷脸相待",
+       "text": "房东对你的请求不予理会。你离开会议时觉得自己渺小又担忧。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "lease_risk": 10,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_cash": 25
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "开始找更小、更便宜的店面。",
+     "tradeoff": "考虑缩小规模来削减成本，但可能失去常客和你营造的氛围。",
+     "deltas": {
+      "runway_cash": 5,
+      "repeat_buyers": -10,
+      "lease_risk": 5
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "新机会",
+       "text": "你找到一个租金更低的小店面。感觉像重新开始，但你会想念这里。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 10,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "无可替代",
+       "text": "每个备选都不对劲。你意识到这个角落对你和顾客有多重要。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 10,
+        "repeat_buyers": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "repeat_buyers": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
   },
   "a4": {
    "id": "a4",
-   "chapter": "第 9 个月 · 关键转折点",
-   "title": "关键分歧摆上桌面",
-   "narrative": "一个无法回避的转折摆在面前：继续坚持需要付出更高代价，而妥协或转向则会改变你最初的期待。",
-   "prompt": "在这个关键转折点，你的决定是？",
-   "zone": "night_apartment",
+   "chapter": "第12个月清算",
+   "title": "一年的天平",
+   "narrative": "一年过去了，这家店要么是兴旺的中心，要么是前车之鉴。续租合同已签或待定，你的积蓄讲述着一个故事。你站在柜台前，回望这段路。",
+   "prompt": "一年过去了。现在最重要的是什么？",
+   "scene": {
+    "caption": "你站在柜台后面，看着这个装满一年回忆的房间。"
+   },
+   "zone": "horizon_overlook",
    "action": "look_horizon",
-   "mood": "storm",
+   "mood": "dusk",
    "actorMode": "solo",
-   "prop": "coin_stack",
-   "anim": [
-    "studio",
-    {
-     "time": "dawn",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    }
-   ],
+   "prop": "compass",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "第一年是熔炉。你做的选择不只塑造了店铺，也塑造了作为店主的你。",
     "evidence": [
+     "e1",
+     "e2",
+     "e3",
      "e4"
     ]
    },
-   "tags": [
-    "startup",
-    "brick_cafe"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "加倍投入，投资增长。",
+     "tradeoff": "用剩余现金扩大营销或菜单，赌一个更大的未来。",
+     "deltas": {
+      "runway_cash": -10,
+      "repeat_buyers": 10,
+      "ops_skill": 5
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "赌对了",
+       "text": "新顾客涌进来，常客带来朋友。店里充满可能性。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 10,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "摊子铺得太大",
+       "text": "投资没有很快见效。你感到现金和精力都被拉扯。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -10,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "runway_cash": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "稳住，保护你建起的一切。",
+     "tradeoff": "避免大变动以保持稳定，但可能停滞。",
+     "deltas": {
+      "runway_cash": 5,
+      "repeat_buyers": 0,
+      "heart_burn": -10
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "扎实的根基",
+       "text": "你带着完好的积蓄和忠诚的顾客群结束这一年。店铺像个家。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 5,
+        "heart_burn": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "不安分的常客",
+       "text": "有些顾客渴望新鲜感，开始流失。你怀疑自己是不是太保守了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "repeat_buyers": -10,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "repeat_buyers": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "卖掉店铺，带着经验离开。",
+     "tradeoff": "变现走人，但留下你建起的社区。",
+     "deltas": {
+      "runway_cash": 12,
+      "heart_burn": 12,
+      "repeat_buyers": -12
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "干净的了断",
+       "text": "你找到一个喜欢这家店的买家。这笔交易给了你经济缓冲和心安。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 10,
+        "heart_burn": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "后悔涌上心头",
+       "text": "卖掉之后，你怀念早高峰和常客。钱填不满那份空虚。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 12,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "heart_burn": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "关键分歧摆上桌面"
-   }
-  },
-  "a5": {
-   "id": "a5",
-   "chapter": "第 12 个月 · 一年节点复盘",
-   "title": "一年后的真实落点",
-   "narrative": "十二个月过去，前期的每一次权衡已经沉淀为真实结果。你准备为这一阶段的抉择做最后一次定调。",
-   "prompt": "面对最终权衡，你选择哪种收束方式？",
-   "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "coin_stack",
    "anim": [
     "studio",
     {
@@ -870,331 +1294,219 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e1"
-    ]
-   },
    "tags": [
     "startup",
     "brick_cafe"
-   ],
-   "scene": {
-    "caption": "一年后的真实落点"
-   }
+   ]
   },
   "b1": {
    "id": "b1",
-   "chapter": "第 1 个月 · 破局起步",
-   "title": "启动：先做周末市集与共享空间快闪，验证复购",
-   "narrative": "你正式踏上「先做周末市集与共享空间快闪，验证复购」这条路。头几周新鲜感很快过去，真实的资源约束与周围人的真实反应开始逐一浮现。",
-   "prompt": "这一步你优先守住什么？",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "compass",
-   "anim": [
-    "studio",
-    {
-     "time": "dawn",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    }
-   ],
+   "chapter": "第1个月",
+   "title": "面包店老板的提议",
+   "narrative": "面包店老板莉娜在围裙上擦了擦面粉，说：“每个周末，条件不变。但周五前我需要答复。”你的折叠推车还散发着新鲜浓缩咖啡的香气。五十杯到中午就卖光了。队伍排到了酸面包展示柜后面。",
+   "prompt": "莉娜的提议摆在桌上。你是承诺每个周末都来，协商一个试用期，还是离开去试试其他场地？",
+   "scene": {
+    "caption": "周六中午在共享柜台，面包屑和硬币散落，莉娜在等待。"
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "coin_stack",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "你的第一次快闪证明了需求，但在建立系统之前承诺每个周末都有倦怠风险。",
     "evidence": [
      "e1"
     ]
    },
-   "tags": [
-    "startup",
-    "brick_cafe"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "握手承诺每个周末",
+     "tradeoff": "保证的位置能快速建立常客，但你失去灵活性和睡眠。",
+     "deltas": {
+      "repeat_buyers": 8,
+      "runway_cash": -5,
+      "heart_burn": 10
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "常客正在形成",
+       "text": "到第三个周末，两位顾客自带杯子，要“老样子”。莉娜为你保留角落的位置。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 6,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "周日的低谷",
+       "text": "周日你醒来发烧。莉娜发短信：“不来？角落是你的，但我需要可靠。”你硬撑着去了，但伤害已经造成。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 12,
+        "repeat_buyers": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "提议四周试用期",
+     "tradeoff": "莉娜同意但密切关注；你保留周末开放给其他市场。",
+     "deltas": {
+      "repeat_buyers": 4,
+      "runway_cash": -2,
+      "heart_burn": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "浓缩咖啡的考验",
+       "text": "莉娜点头：“四周。让我印象深刻。”每个周六你都卖光，她开始向常客介绍你是“我们的咖啡师”。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 5,
+        "ops_skill": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 15
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "莉娜的犹豫",
+       "text": "她皱眉：“试用期感觉你不认真。”她给了你周末，但把黄金位置留给了自己的糕点。你感到冷淡。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "repeat_buyers": -2,
+        "heart_burn": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "礼貌拒绝并寻找其他场地",
+     "tradeoff": "你保持自由，但失去了黄金周末位置和莉娜的好感。",
+     "deltas": {
+      "runway_cash": -8,
+      "heart_burn": 5,
+      "repeat_buyers": -2
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "更好的柜台",
+       "text": "你找到一家周日下午很慢的书店。老板提供试用期。人少，但他们逗留并买咖啡豆。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 3,
+        "ops_skill": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "冷遇",
+       "text": "莉娜耸肩：“随你。”书店老板要你付不起的押金。你周末在风大的角落发样品。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -5,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "启动：先做周末市集与共享空间快闪，验证复购"
-   }
-  },
-  "b2": {
-   "id": "b2",
-   "chapter": "第 3 个月 · 首次现实摩擦",
-   "title": "现实反弹超出预期",
-   "narrative": "事情并没有按理想剧本推进。原本以为能轻松对齐的关键环节出现阻力，对方的真实底线和现实成本比想象中更硬。",
-   "prompt": "面对意外阻力，你如何回应？",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "coin_stack",
    "anim": [
     "studio",
     {
@@ -1202,165 +1514,219 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "第4个月",
+   "title": "共享柜台集体",
+   "narrative": "另外三个小食品制造商想分摊周六市场的一个摊位。他们提供四分之一的租金和共享浓缩咖啡机。但你得协调时间表并分享小费。",
+   "prompt": "加入集体，独自在市场摆摊，还是继续和面包店合作？",
+   "scene": {
+    "caption": "一个拥挤的市场办公室，白板上写着时间表，浓缩咖啡机坏了。"
+   },
+   "zone": "office_tower",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "laptop",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "分摊成本降低风险但需要协调；你的运营技能将受到考验。",
     "evidence": [
      "e2"
     ]
    },
-   "tags": [
-    "startup",
-    "brick_cafe"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "加入集体",
+     "tradeoff": "租金更低，但你必须应付不同性格和共享设备。",
+     "deltas": {
+      "runway_cash": 10,
+      "ops_skill": 5,
+      "heart_burn": 8
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "运转良好的机器",
+       "text": "你创建了共享谷歌日历和小费罐规则。其他人欣赏你的组织能力。销售稳步上升。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 8,
+        "repeat_buyers": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "浓缩咖啡机崩溃",
+       "text": "机器在你当班时坏了。其他人责怪你。你花了一天道歉并损失销售。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -5,
+        "heart_burn": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "独自在市场摆摊",
+     "tradeoff": "完全控制但租金更高，所有工作自己做。",
+     "deltas": {
+      "runway_cash": -12,
+      "ops_skill": 8,
+      "heart_burn": 10
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "你自己的摊位",
+       "text": "你凌晨5点拉推车，独自布置。到中午，队伍排起来了。你筋疲力尽但自豪。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 8,
+        "runway_cash": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "下雨和后悔",
+       "text": "倾盆大雨让顾客不来。你提前收拾，浑身湿透，还赔了摊位费。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -8,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "继续和面包店合作",
+     "tradeoff": "安全熟悉，但增长有限。",
+     "deltas": {
+      "repeat_buyers": 3,
+      "runway_cash": 2,
+      "heart_burn": -2
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "稳定的周六",
+       "text": "莉娜给你一个永久角落。常客知道你的名字。很舒服，但你想要更多。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 4,
+        "runway_cash": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 25
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "莉娜的新员工",
+       "text": "莉娜雇了一个全职咖啡师接管浓缩咖啡机。你的快闪被推到后面的桌子。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "repeat_buyers": -3,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "现实反弹超出预期"
-   }
-  },
-  "b3": {
-   "id": "b3",
-   "chapter": "第 6 个月 · 隐性代价浮现",
-   "title": "预算与精力的双重拉扯",
-   "narrative": "进入半年节点，隐性消耗开始显现：持续的压力正在挤压你的日常余量，你必须决定是加码投入还是及时止损调整。",
-   "prompt": "隐性代价浮现后，你打算怎么调节奏？",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "coin_stack",
    "anim": [
     "studio",
     {
@@ -1368,995 +1734,219 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b4",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b4"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b4"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "night_apartment",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "b4",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b4"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b4"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b4",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b4"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b4"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e3"
-    ]
-   },
    "tags": [
     "startup",
     "brick_cafe"
-   ],
-   "scene": {
-    "caption": "预算与精力的双重拉扯"
-   }
+   ]
   },
-  "b4": {
-   "id": "b4",
-   "chapter": "第 9 个月 · 关键转折点",
-   "title": "关键分歧摆上桌面",
-   "narrative": "一个无法回避的转折摆在面前：继续坚持需要付出更高代价，而妥协或转向则会改变你最初的期待。",
-   "prompt": "在这个关键转折点，你的决定是？",
-   "zone": "night_apartment",
-   "action": "look_horizon",
-   "mood": "storm",
-   "actorMode": "solo",
-   "prop": "coin_stack",
-   "anim": [
-    "studio",
-    {
-     "time": "dawn",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e4"
-    ]
+  "b2b": {
+   "id": "b2b",
+   "chapter": "第4个月",
+   "title": "空荡的周末",
+   "narrative": "你通常的位置没了。你匆忙找另一个场地，但什么都不对。你的推车停在走廊里，储蓄减少。一个常客发短信：“你在哪？”",
+   "prompt": "你是在新地点冒险，还是灰溜溜地回去找莉娜，或者加倍投入餐饮承办？",
+   "scene": {
+    "caption": "安静的周六早晨，你的推车闲置，手机上常客的短信闪烁。"
    },
-   "tags": [
-    "startup",
-    "brick_cafe"
-   ],
-   "scene": {
-    "caption": "关键分歧摆上桌面"
-   }
-  },
-  "b5": {
-   "id": "b5",
-   "chapter": "第 12 个月 · 一年节点复盘",
-   "title": "一年后的真实落点",
-   "narrative": "十二个月过去，前期的每一次权衡已经沉淀为真实结果。你准备为这一阶段的抉择做最后一次定调。",
-   "prompt": "面对最终权衡，你选择哪种收束方式？",
-   "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "coin_stack",
-   "anim": [
-    "studio",
-    {
-     "time": "dawn",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "startup",
-    "brick_cafe"
-   ],
-   "scene": {
-    "caption": "一年后的真实落点"
-   }
-  },
-  "c1": {
-   "id": "c1",
-   "chapter": "第 1 个月 · 破局起步",
-   "title": "启动：先去成熟盈利小店打工三个月摸清供应链",
-   "narrative": "你正式踏上「先去成熟盈利小店打工三个月摸清供应链」这条路。头几周新鲜感很快过去，真实的资源约束与周围人的真实反应开始逐一浮现。",
-   "prompt": "这一步你优先守住什么？",
    "zone": "home_desk",
-   "action": "look_horizon",
+   "action": "work_laptop",
    "mood": "dawn",
    "actorMode": "solo",
    "prop": "laptop",
-   "anim": [
-    "studio",
-    {
-     "time": "dawn",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    }
-   ],
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "startup",
-    "brick_cafe"
-   ],
-   "scene": {
-    "caption": "启动：先去成熟盈利小店打工三个月摸清供应链"
-   }
-  },
-  "c2": {
-   "id": "c2",
-   "chapter": "第 3 个月 · 首次现实摩擦",
-   "title": "现实反弹超出预期",
-   "narrative": "事情并没有按理想剧本推进。原本以为能轻松对齐的关键环节出现阻力，对方的真实底线和现实成本比想象中更硬。",
-   "prompt": "面对意外阻力，你如何回应？",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "coin_stack",
-   "anim": [
-    "studio",
-    {
-     "time": "dawn",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
-    "evidence": [
-     "e2"
-    ]
-   },
-   "tags": [
-    "startup",
-    "brick_cafe"
-   ],
-   "scene": {
-    "caption": "现实反弹超出预期"
-   }
-  },
-  "c3": {
-   "id": "c3",
-   "chapter": "第 6 个月 · 隐性代价浮现",
-   "title": "预算与精力的双重拉扯",
-   "narrative": "进入半年节点，隐性消耗开始显现：持续的压力正在挤压你的日常余量，你必须决定是加码投入还是及时止损调整。",
-   "prompt": "隐性代价浮现后，你打算怎么调节奏？",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "coin_stack",
-   "anim": [
-    "studio",
-    {
-     "time": "dawn",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "night_apartment",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "你失去了势头，需要在回头客流失之前恢复。",
     "evidence": [
      "e3"
     ]
    },
-   "tags": [
-    "startup",
-    "brick_cafe"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "在新地点冒险",
+     "tradeoff": "高租金，高回报；如果失败，你会烧钱。",
+     "deltas": {
+      "runway_cash": -12,
+      "repeat_buyers": 5,
+      "heart_burn": 10
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "幸运的发现",
+       "text": "一个新的共享办公空间想要咖啡供应商。你协商试用期，发现一群年轻专业人士。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 6,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "昂贵的错误",
+       "text": "地点是个鬼城。你付了一个月付不起的租金，只卖了十杯。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -12,
+        "heart_burn": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "向莉娜道歉",
+     "tradeoff": "你咽下骄傲，但重新获得稳定位置。",
+     "deltas": {
+      "repeat_buyers": 3,
+      "runway_cash": -2,
+      "heart_burn": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "莉娜的宽容",
+       "text": "她叹气但给了你第二次机会。“别让我后悔。”你承诺可靠。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 4,
+        "heart_burn": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "莉娜的冷遇",
+       "text": "她摇头。“我不能依赖你。”你离开时只得到一个教训。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "repeat_buyers": -5,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "加倍投入餐饮承办",
+     "tradeoff": "稳定但曝光少；你失去零售存在。",
+     "deltas": {
+      "runway_cash": 8,
+      "repeat_buyers": -2,
+      "ops_skill": 5
+     },
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "企业订单",
+       "text": "附近一家办公室雇你每周会议。报酬稳定，但你怀念周六的人群。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 10,
+        "repeat_buyers": -1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "不靠谱的客户",
+       "text": "办公室最后一刻取消。你剩下一桶冷萃咖啡和没有买家。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -5,
+        "heart_burn": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "预算与精力的双重拉扯"
-   }
-  },
-  "c4": {
-   "id": "c4",
-   "chapter": "第 9 个月 · 关键转折点",
-   "title": "关键分歧摆上桌面",
-   "narrative": "一个无法回避的转折摆在面前：继续坚持需要付出更高代价，而妥协或转向则会改变你最初的期待。",
-   "prompt": "在这个关键转折点，你的决定是？",
-   "zone": "night_apartment",
-   "action": "look_horizon",
-   "mood": "storm",
-   "actorMode": "solo",
-   "prop": "coin_stack",
    "anim": [
     "studio",
     {
@@ -2364,165 +1954,220 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "coin_stack",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c5"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "第8个月",
+   "title": "有潜力的快闪",
+   "narrative": "你拼凑了几个常规周末和一个餐饮承办。一位当地美食评论家在推特上提到你的小豆蔻面包。你的手机爆了。但你靠 fumes 运转，推车用胶带粘着。",
+   "prompt": "你是投资更好的设备，雇一个兼职帮手，还是继续勉强维持？",
+   "scene": {
+    "caption": "午夜你的厨房，面粉到处都是，推特通知发光。"
+   },
+   "zone": "night_apartment",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "laptop",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "需求激增，但你的产能和心力已到极限。",
     "evidence": [
      "e4"
     ]
    },
-   "tags": [
-    "startup",
-    "brick_cafe"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "投资更好的设备",
+     "tradeoff": "现在花钱，以后节省时间和质量。",
+     "deltas": {
+      "runway_cash": -12,
+      "ops_skill": 10,
+      "heart_burn": -5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "闪亮的新磨豆机",
+       "text": "新磨豆机将准备时间减半。你多睡一小时，面包完美出炉。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 8,
+        "heart_burn": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "买家的悔恨",
+       "text": "设备有故障，退货窗口已关。你损失现金，还在用旧磨豆机。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -10,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "雇一个兼职帮手",
+     "tradeoff": "现金更少，时间更多，但培训需要精力。",
+     "deltas": {
+      "runway_cash": -10,
+      "ops_skill": 5,
+      "heart_burn": -10,
+      "repeat_buyers": 3
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "可靠的咖啡师",
+       "text": "玛雅学得快，迷住顾客。几个月来你第一次休息一天。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "heart_burn": -10,
+        "repeat_buyers": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "没出现",
+       "text": "玛雅在市场前一小时发短信“抱歉”。你又独自一人，还损失一天工资。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 12,
+        "runway_cash": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "继续勉强维持",
+     "tradeoff": "节省现金但冒倦怠和质量下降的风险。",
+     "deltas": {
+      "runway_cash": 5,
+      "heart_burn": 12,
+      "repeat_buyers": -3
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "脆弱的节奏",
+       "text": "你设法继续，但推车上的胶带每周剥落更多。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "heart_burn": 5,
+        "runway_cash": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "heart_burn": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "崩溃",
+       "text": "你因疲惫倒下，错过一个周末。顾客以为你关门了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 12,
+        "repeat_buyers": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "关键分歧摆上桌面"
-   }
-  },
-  "c5": {
-   "id": "c5",
-   "chapter": "第 12 个月 · 一年节点复盘",
-   "title": "一年后的真实落点",
-   "narrative": "十二个月过去，前期的每一次权衡已经沉淀为真实结果。你准备为这一阶段的抉择做最后一次定调。",
-   "prompt": "面对最终权衡，你选择哪种收束方式？",
-   "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "coin_stack",
    "anim": [
     "studio",
     {
@@ -2530,249 +2175,1504 @@
      "obj": "runway_ledger"
     }
    ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "第12个月清算",
+   "title": "租约还是推车",
+   "narrative": "一年的快闪教会你很多。你有一小群忠实追随者和一辆破旧的推车。面包店老板要退休了，把租约提供给你。签约意味着真正的咖啡馆，但押金会耗尽你大部分储蓄。",
+   "prompt": "你是签租约，继续快闪，还是离开？",
+   "scene": {
+    "caption": "面包店打烊后空无一人，莉娜的钥匙在柜台上，旁边是租约协议。"
+   },
+   "zone": "cafe_table",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "租约是巨大风险，但你的回头客和运营技能表明你准备好了。",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "正面沟通并明确底线",
-     "tradeoff": "稳住长期共识，但短期气氛明显紧张",
+     "label": "签租约",
+     "tradeoff": "全力追梦，但租约风险和心力飙升。",
      "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
+      "runway_cash": -12,
+      "lease_risk": 12,
+      "heart_burn": 12,
+      "repeat_buyers": 10
      },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
+     "zone": "cafe_table",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
      "prop": "contract",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "你自己的咖啡馆",
+       "text": "你颤抖着签了字。第一天早上，队伍排了一个街区。你从未如此害怕或如此快乐。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
+        "repeat_buyers": 12,
+        "heart_burn": -10
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 30
+          }
+         },
+         "add": 15
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o1b",
-       "title": "坦诚谈判换来清晰边界",
-       "text": "对方起初感到错愕，但在冷静后承认了你的底线，双方重新校准了现实预期。",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "钥匙的重量",
+       "text": "第一个月，管道爆裂，卫生检查迫在眉睫。你熬夜算账。租约是你的，压力也是。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "runway_cash": -12,
+        "heart_burn": 12
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 70
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "先加码投入冲出结果",
-     "tradeoff": "短期进展最快，但资金或身心明显透支",
+     "label": "继续快闪",
+     "tradeoff": "保持灵活但错过永久之家的机会。",
      "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
+      "runway_cash": 5,
+      "lease_risk": -10,
+      "heart_burn": 5,
+      "repeat_buyers": 3
      },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
+     "zone": "transit_bridge",
+     "action": "headwind",
      "mood": "dawn",
      "actorMode": "solo",
-     "prop": "coin_stack",
+     "prop": "compass",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "流浪咖啡师",
+       "text": "你继续快闪之旅，成为市场上备受喜爱的固定存在。不是咖啡馆，但是你的。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
+        "repeat_buyers": 8,
+        "heart_burn": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 25
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o2b",
-       "title": "高强度推进撕开突破口",
-       "text": "你靠额外投入拿到了可见进展，但连续紧绷让精力与情绪缓冲明显下滑。",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "错过的机会",
+       "text": "莉娜的面包店变成时尚葡萄酒吧。每个周末打包推车时，你想知道本可以怎样。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "heart_burn": 10,
+        "repeat_buyers": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 60
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "暂缓节奏保留备选方案",
-     "tradeoff": "守住安全下限，但错失部分窗口期",
+     "label": "离开",
+     "tradeoff": "保住储蓄但放弃咖啡馆梦想。",
      "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
+      "runway_cash": 10,
+      "lease_risk": -12,
+      "heart_burn": 10,
+      "repeat_buyers": -10
      },
      "zone": "horizon_overlook",
      "action": "look_horizon",
-     "mood": "day",
+     "mood": "dusk",
      "actorMode": "solo",
      "prop": "compass",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "新道路",
+       "text": "你在烘焙厂工作，学习供应端。梦想改变但没死。",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
+        "ops_skill": 8,
+        "heart_burn": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 60
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o3b",
-       "title": "稳健对冲化解突发冲击",
-       "text": "你没有盲目硬顶，靠预留方案稳住了局面，只是推进速度比原计划慢了一拍。",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "浓缩咖啡的幽灵",
+       "text": "你远远看着别人在莉娜的位置开咖啡馆。你的推车在车库里积灰。",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "heart_burn": 12,
+        "repeat_buyers": -10
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       }
      ]
     }
    ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "第1个月",
+   "title": "围裙与餐巾纸",
+   "narrative": "老板递给你一块湿抹布和一本损耗记录。你的第一个班在蒸汽和洒出的牛奶中模糊度过。休息时，你在餐巾纸上涂写利润空间，心想这到底是调研还是只是打工。",
+   "prompt": "你在咖啡馆的第一个月怎么过？",
+   "scene": {
+    "caption": "你系着围裙站在柜台后，看着早晨的客流。"
+   },
+   "zone": "cafe_table",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "laptop",
    "why": {
-    "text": "多数人在这条路径上低估了第三到第六个月的隐性摩擦与人际反弹。",
+    "text": "从内部了解真实数字，胜过从外面猜测。",
     "evidence": [
      "e1"
     ]
    },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "跟着老板，弄懂损益表",
+     "tradeoff": "你在前场少干了几小时，但脑子里有了每一项成本的样子。",
+     "deltas": {
+      "ops_skill": 12,
+      "runway_cash": -5,
+      "heart_burn": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "餐巾纸上的地图",
+       "text": "老板带你过了一遍房租、人工和损耗。你的餐巾纸变成了一张标出钱从哪里漏走的地图。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 10,
+        "runway_cash": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "蒸汽里的数字",
+       "text": "你在点单间隙提问。老板零零碎碎地回答，你拼出一幅摇摇晃晃的图景。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "ops_skill": 6,
+        "heart_burn": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "专注前场，赢得常客",
+     "tradeoff": "你和客人熟络起来，却对后厨的账目一无所知。",
+     "deltas": {
+      "repeat_buyers": 10,
+      "ops_skill": 5,
+      "heart_burn": 8
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "那几个熟面孔",
+       "text": "三位常客开始点名找你。老板注意到了，给你小幅涨了工资。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 8,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 15
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "一位顾客的投诉",
+       "text": "一位常客因为拿铁不够热冲你发火。你意识到光靠讨喜救不了一家店。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "repeat_buyers": -5,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "多排班，把每笔小费都存起来",
+     "tradeoff": "你的储备金在涨，但身体在抗议，对生意本身几乎没学到什么。",
+     "deltas": {
+      "runway_cash": 12,
+      "heart_burn": 12,
+      "ops_skill": 3
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "小费罐满了",
+       "text": "你连上双班，把小费都攒起来。存款一点点增加，你却站着都能睡着。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 12,
+        "heart_burn": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "疲惫的墙",
+       "text": "你因为过度劳累漏了一个班。老板警告了你，你的现金缓冲也受了影响。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -5,
+        "heart_burn": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
    "tags": [
     "startup",
     "brick_cafe"
-   ],
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "第4个月",
+   "title": "老板的提议",
+   "narrative": "老板把你拉到一边。她一直在看你研究数字。她提出给你一小份合伙股份，条件是你留下来帮她开第二家店。你的笔记本写满了想法。",
+   "prompt": "你接受合伙，还是继续守着自己的梦想？",
    "scene": {
-    "caption": "一年后的真实落点"
-   }
+    "caption": "老板把一份合同推过磨损的柜台。"
+   },
+   "zone": "cafe_table",
+   "action": "read_contract",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "合伙也许能让你更快学到东西，但也可能把你绑在别人的愿景上。",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "接受合伙股份",
+     "tradeoff": "你得到保障和指导，但放弃完全的独立。",
+     "deltas": {
+      "runway_cash": 12,
+      "ops_skill": 12,
+      "lease_risk": 10
+     },
+     "zone": "cafe_table",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "签字盖章",
+       "text": "你签了字。老板笑了，把第二家店装修的钥匙交到你手里。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 12,
+        "ops_skill": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "细则里的陷阱",
+       "text": "你发现一条条款，规定所有决定由老板最终拍板。你犹豫了一下，还是签了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": 10,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "婉言拒绝，坚持自己的计划",
+     "tradeoff": "你的梦想保持纯粹，但失去老板的支持。",
+     "deltas": {
+      "runway_cash": -5,
+      "heart_burn": 5,
+      "ops_skill": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "compass",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "干净的分手",
+       "text": "老板尊重你的决定。你头脑清楚地离开，笔记本也更厚了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 8,
+        "heart_burn": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "heart_burn": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "尴尬的空气",
+       "text": "老板点了点头，但热络淡了下去。你在沉默中上完了班。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 10,
+        "repeat_buyers": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "谈一个带退出条款的试用期",
+     "tradeoff": "你争取到时间检验合伙关系，但可能显得优柔寡断。",
+     "deltas": {
+      "runway_cash": 5,
+      "ops_skill": 8,
+      "lease_risk": 5
+     },
+     "zone": "cafe_table",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "试运行",
+       "text": "老板同意三个月试用期。你觉得肩上一轻，一头扎进数字里。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 10,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 25
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "勉强的握手",
+       "text": "老板迟疑了一下，然后同意了。你感到信任在流失。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 8,
+        "ops_skill": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "第4个月",
+   "title": "难堪的醒悟",
+   "narrative": "一位常客抱怨服务太慢。老板把你叫进后办公室，指着损耗记录。你的笔记不完整，你意识到自己一直靠讨喜混日子，而不是靠本事。",
+   "prompt": "你如何应对这次挫折？",
+   "scene": {
+    "caption": "老板用笔敲着损耗记录，眼神严厉。"
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "挫折会揭示你在独自开店前真正需要学什么。",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "道歉，并请求更多培训",
+     "tradeoff": "你咽下自尊，承认不足，但得到一位导师。",
+     "deltas": {
+      "ops_skill": 10,
+      "heart_burn": -5,
+      "runway_cash": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "diploma",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "导师的耐心",
+       "text": "老板语气软下来，带你一行一行看损耗记录。你终于看清了漏洞。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 12,
+        "heart_burn": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 15
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "不情愿的老师",
+       "text": "她叹了口气，丢给你一本手册。你学到了东西，但那份热络没了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "ops_skill": 8,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "为自己辩解，怪客流太忙",
+     "tradeoff": "你护住了自尊，却损害了关系。",
+     "deltas": {
+      "heart_burn": 10,
+      "repeat_buyers": -10,
+      "ops_skill": 0
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "冷淡的对待",
+       "text": "老板转身走开。你在沉默中上完班，什么也没学到。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "heart_burn": 12,
+        "repeat_buyers": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "第二次机会",
+       "text": "她再给你一周时间改进。你感到时钟在滴答作响。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 10,
+        "ops_skill": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "heart_burn": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "悄悄开始找别的咖啡馆",
+     "tradeoff": "你给自己留后路，但可能烧掉桥梁。",
+     "deltas": {
+      "runway_cash": -5,
+      "heart_burn": 5,
+      "ops_skill": 5
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "别处的线索",
+       "text": "一个朋友提到有家咖啡馆在招人。你感到一丝希望的火花。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 5,
+        "heart_burn": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "愧疚的滋味",
+       "text": "老板撞见你在看手机，发了火。你觉得自己像个叛徒。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 10,
+        "repeat_buyers": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "第8个月",
+   "title": "第二家店",
+   "narrative": "老板派你去城里另一头考察第二家店的位置。你站在空荡荡的店面里，量着窗户尺寸想放一条长凳。租金便宜，但客流还没验证过。",
+   "prompt": "你向老板推荐这个位置吗？",
+   "scene": {
+    "caption": "你站在满是灰尘的店面里，手里拿着卷尺。"
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
+   "mood": "day",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "考察第二家店考验你的判断力和胆量。",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "推荐，并附上一个大胆的计划",
+     "tradeoff": "你拿自己的声誉赌一个风险位置。",
+     "deltas": {
+      "lease_risk": 12,
+      "ops_skill": 10,
+      "runway_cash": -5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "老板的信任",
+       "text": "她慢慢点头，说：'那就干吧。'你感到一阵骄傲，也一阵害怕。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "ops_skill": 10,
+        "runway_cash": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "ops_skill": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "疑虑",
+       "text": "她犹豫了，提到客流还没验证。你开始怀疑自己。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 10,
+        "lease_risk": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "不推荐，建议再等等",
+     "tradeoff": "你求稳，但可能错过一个窗口。",
+     "deltas": {
+      "lease_risk": -10,
+      "ops_skill": 5,
+      "heart_burn": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "谨慎的点头",
+       "text": "老板同意再等等。你松了口气，也有一丝错过机会的刺痛。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "lease_risk": -10,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "lease_risk": 20
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "老板的失望",
+       "text": "她想要增长。你的谨慎被读成了胆怯。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 10,
+        "ops_skill": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "签约前先做一次快闪测试",
+     "tradeoff": "你换来数据，但花掉时间和精力。",
+     "deltas": {
+      "runway_cash": -10,
+      "repeat_buyers": 10,
+      "ops_skill": 8
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "快闪成功",
+       "text": "你办了一个周末快闪。队伍排了起来。老板很满意。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "repeat_buyers": 12,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "repeat_buyers": 25
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "惨淡收场",
+       "text": "下雨把人都挡在了外面。你赔了钱，也泄了气。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "runway_cash": -12,
+        "heart_burn": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "第12个月的清算",
+   "title": "租约的决定",
+   "narrative": "一年过去了。你的笔记本写满了，双手磨出了茧，老板问你准备好签自己的租约了吗。你站在窗前，看着早晨的客流，掂量着学到的一切。",
+   "prompt": "你现在签自己的租约吗？",
+   "scene": {
+    "caption": "你一手拿着空白租约，一手拿着笔。"
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "这个决定取决于你是否攒够了本事和缓冲，能独自撑下去。",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "签下租约，开自己的咖啡馆",
+     "tradeoff": "你把自己的存款押在自己身上。",
+     "deltas": {
+      "lease_risk": 12,
+      "runway_cash": -12,
+      "heart_burn": 10
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "钥匙",
+       "text": "你签了字。老板和你握手。你打开了自己店面的门。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": -12,
+        "lease_risk": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "无眠之夜",
+       "text": "你签了字，却躺在床上算烧钱速度。疑虑悄悄爬上来。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 12,
+        "runway_cash": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "继续做合伙人，推迟自己的店",
+     "tradeoff": "你保持稳定，但把梦想往后推。",
+     "deltas": {
+      "runway_cash": 10,
+      "heart_burn": 5,
+      "ops_skill": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "稳当的手",
+       "text": "你留了下来。老板给你更多责任和加薪。你觉得安稳，却也不安分。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "runway_cash": 12,
+        "heart_burn": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "心痒",
+       "text": "你留了下来，却甩不掉那种在替别人筑梦的感觉。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 10,
+        "ops_skill": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "离开，重新思考这个梦想",
+     "tradeoff": "你保住了本钱，却失去了势头。",
+     "deltas": {
+      "runway_cash": 5,
+      "heart_burn": -10,
+      "ops_skill": 0
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "开阔的路",
+       "text": "你离开咖啡馆，头脑清楚，心里轻松。也许另一条路在等着。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "heart_burn": -12,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "heart_burn": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "后悔",
+       "text": "你走了，却忍不住想自己是不是放弃得太早。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "heart_burn": 5,
+        "runway_cash": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "runway_cash": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "studio",
+    {
+     "time": "dawn",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "startup",
+    "brick_cafe"
+   ]
   }
  },
  "endings": [
   {
-   "id": "strong",
-   "title": "稳健破局，看清真正筹码",
-   "summary": "你在高压权衡中守住了核心底线，换来更清晰的长期主动权。",
-   "uncertain": [
-    "别因阶段顺利而忽视隐性精力透支或关系里的细微失衡。"
-   ],
+   "id": "E1",
+   "title": "会呼吸的租约",
+   "summary": "你的完整门店开业，几周内回头客到来。现金流覆盖租金和一份工资。",
    "if": {
     "min": {
-     "momentum": 58
+     "runway_cash": 65,
+     "repeat_buyers": 65,
+     "ops_skill": 60
     }
+   },
+   "uncertain": [
+    "街对面可能开新竞争对手",
+    "你最好的咖啡师可能跳槽去连锁店"
+   ],
+   "conclusion": {
+    "headline": "你在正确的时间签约，并有足够缓冲撑过淡月。",
+    "fitWhen": "你已经证明需求，并有至少六个月的个人周转资金。",
+    "watchOut": "在回头客稳定两个季度之前，不要扩张或开第二家店。",
+    "takeaways": [
+     "在独立账户里存三个月租金",
+     "追踪每周回头客，而不只是每日销售额",
+     "在累垮之前雇第一个轮班主管"
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "稳健破局，看清真正筹码: 你在高压权衡中守住了核心底线，换来更清晰的长期主动权。",
-    "fitWhen": "你已验证这条路径具备现实支撑，只要维持当前边界就能持续复利。",
-    "watchOut": "别因阶段顺利而忽视隐性精力透支或关系里的细微失衡。",
-    "takeaways": [
-     "用两周做一次低成本现实核验，验证最关键的一条假设。",
-     "与最直接受影响的人坦诚对齐金钱边界与时间预期。",
-     "定下明确的复盘日期，以真实反馈而非情绪决定下一步。"
-    ]
-   }
+   ]
   },
   {
-   "id": "strain",
-   "title": "目标推进，但身心已亮黄灯",
-   "summary": "你拿到了看得见的进展，但持续内耗与情感/精力赤字正在反噬生活质量。",
+   "id": "E2",
+   "title": "快闪验证",
+   "summary": "周末快闪揭示了忠实追随者。你保留低成本模式，或带着真实数据升级到小亭子。",
+   "if": {
+    "min": {
+     "repeat_buyers": 60,
+     "heart_burn": 40
+    },
+    "max": {
+     "lease_risk": 55
+    }
+   },
    "uncertain": [
-    "最大的隐患不是能力不足，而是把短期冲刺当成长期常态。"
+    "房东可能提高共享柜台费用",
+    "冬季天气可能减少户外集市客流"
    ],
+   "conclusion": {
+    "headline": "你在签租约前赢得了证据，这证据比logo更值钱。",
+    "fitWhen": "你能在没有固定租金的情况下公开测试数月。",
+    "watchOut": "不要把周末人群误认为工作日需求。",
+    "takeaways": [
+     "统计有多少顾客在14天内再次光顾",
+     "把快闪利润的20%存作未来押金",
+     "向接待你的店铺要一份书面时间表"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "title": "学徒的账本",
+   "summary": "在繁忙咖啡馆的三个月教会你真实数字。你更晚、更小、更少犯错地开业。",
+   "if": {
+    "min": {
+     "ops_skill": 65,
+     "runway_cash": 50
+    }
+   },
+   "uncertain": [
+    "你以前的老板可能视你为未来对手",
+    "推迟开业意味着租金可能上涨"
+   ],
+   "conclusion": {
+    "headline": "你用速度换了知识，而知识让你避免了一次昂贵的装修。",
+    "fitWhen": "你从未经营过餐饮生意。",
+    "watchOut": "不要在学习阶段结束后还留在学徒角色。",
+    "takeaways": [
+     "复制损耗记录和员工排班的格式",
+     "要求看一个月的真实损益表",
+     "设定一个明确的离开日期，开始自己的事业"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "title": "吃掉积蓄的合同",
+   "summary": "租约签了，但装修超支，回头客低迷。你面临艰难选择：削减成本还是关门。",
    "if": {
     "max": {
-     "wellbeing": 44
+     "runway_cash": 35,
+     "repeat_buyers": 40
     }
+   },
+   "uncertain": [
+    "房东可能协商缩短租期",
+    "更便宜的菜单可能带回对价格敏感的本地人"
+   ],
+   "conclusion": {
+    "headline": "梦想遇上了账本，账本要求你诚实面对。",
+    "fitWhen": "你在证明需求之前、没有现金缓冲的情况下签约。",
+    "watchOut": "不要向家人借钱来支撑一个还没找到回头客的模式。",
+    "takeaways": [
+     "把菜单砍到最畅销的五款饮品",
+     "重新谈租金或转租未使用的空间",
+     "设定60天决策日期，用清晰数字做决定"
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "目标推进，但身心已亮黄灯: 你拿到了看得见的进展，但持续内耗与情感/精力赤字正在反噬生活质量。",
-    "fitWhen": "方向本身可行，但当前节奏不可持续，必须立刻重建恢复机制。",
-    "watchOut": "最大的隐患不是能力不足，而是把短期冲刺当成长期常态。",
-    "takeaways": [
-     "用两周做一次低成本现实核验，验证最关键的一条假设。",
-     "与最直接受影响的人坦诚对齐金钱边界与时间预期。",
-     "定下明确的复盘日期，以真实反馈而非情绪决定下一步。"
-    ]
-   }
+   ]
   },
   {
-   "id": "balanced",
-   "title": "清醒复盘，进退皆有余地",
-   "summary": "这一轮推演没有童话结局，但让你在真正下注前彻底看清了关键前提与底线。",
-   "uncertain": [
-    "最值得警惕的是模糊预期与未提前谈清的隐性成本。"
-   ],
+   "id": "E5",
+   "title": "指南针转动",
+   "summary": "你选择一条路，学到意想不到的东西，并保留不损失积蓄就能转向的选项。",
    "if": {},
+   "uncertain": [
+    "市场可能在你下一步行动前变化",
+    "你自己的动力可能在淡季后消退"
+   ],
+   "conclusion": {
+    "headline": "没有哪扇门是终点。真正的技能是知道何时坚持、何时缩小、何时离开。",
+    "fitWhen": "你看重选择权胜过快速开业。",
+    "watchOut": "无休止的测试可能变成永远不开业的借口。",
+    "takeaways": [
+     "在开始前写下什么会让你放弃",
+     "至少保留三个月个人账单的钱不动",
+     "每30天和朋友一起回顾你的数字"
+    ]
+   },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "清醒复盘，进退皆有余地: 这一轮推演没有童话结局，但让你在真正下注前彻底看清了关键前提与底线。",
-    "fitWhen": "这条路适合在你核实核心资金与人际共识后再稳步加码。",
-    "watchOut": "最值得警惕的是模糊预期与未提前谈清的隐性成本。",
-    "takeaways": [
-     "用两周做一次低成本现实核验，验证最关键的一条假设。",
-     "与最直接受影响的人坦诚对齐金钱边界与时间预期。",
-     "定下明确的复盘日期，以真实反馈而非情绪决定下一步。"
-    ]
-   }
+   ]
   }
  ],
  "evidence": [
   {
    "id": "e1",
    "provenance": "zhihu_official_api",
-   "insight_type": "experience",
-   "claim": "170期:一个咖啡馆加盟商的账本:100万开店,倒亏200万",
-   "detail": "170期:一个咖啡馆加盟商的账本:100万开店,倒亏200万 (面临同类现实权衡的知乎亲历者. 单个作者经历，需结合自身城市与经济条件核实。)",
-   "context": "面临同类现实权衡的知乎亲历者",
-   "limitations": "单个作者经历，需结合自身城市与经济条件核实。",
+   "insight_type": "risk",
+   "claim": "一位加盟商花100万开了四家咖啡店，损失超过200万。",
+   "detail": "帖子描述一位朋友用100万积蓄加盟知名咖啡连锁，开了四家店。六个月内亏损超过200万，意味着店主不仅损失了原始资本，还背上了债务。作者称这是系统性崩溃而非简单的投资失败，指出租金、装修和品牌费是隐藏的消耗。",
+   "context": "加盟咖啡案例研究",
+   "limitations": "单一案例，非完整市场样本",
    "source_title": "170期:一个咖啡馆加盟商的账本:100万开店,倒亏200万",
    "excerpt": "100万开店，半年亏200万：一个咖啡加盟商的真实账本 很多人觉得开咖啡店是“稳赚不赔”的生意——租金贵点、装修好点、请个靠谱店长，再挂上知名连锁品牌，坐等客流上门就行。但现实往往比想象残酷得多。 最近，我接触到一位真实案例：一位朋友拿着100万积蓄，一口气加盟了4家库迪咖啡，半年后账面亏损超过200万。注意，不是“亏了100多万本金”，而是倒贴进去200多万——这已经不是投资失败，而是系统性崩盘",
    "source_url": "https://zhuanlan.zhihu.com/p/2067324871282111762",
@@ -2785,11 +3685,11 @@
   {
    "id": "e2",
    "provenance": "zhihu_official_api",
-   "insight_type": "risk",
-   "claim": "选对赛道和产品,做小生意赚钱真的很简单的",
-   "detail": "选对赛道和产品,做小生意赚钱真的很简单的 (面临同类现实权衡的知乎亲历者. 单个作者经历，需结合自身城市与经济条件核实。)",
-   "context": "面临同类现实权衡的知乎亲历者",
-   "limitations": "单个作者经历，需结合自身城市与经济条件核实。",
+   "insight_type": "experience",
+   "claim": "预算10万的小型社区咖啡店，如果产品和位置合适，可以成功。",
+   "detail": "作者离开非营收岗位，想开小型餐饮生意。没有经验，他们计划用10万预算和两名员工开一家住宅楼咖啡店。帖子认为选对细分市场和产品比规模更重要，小生意在成本低且店主亲力亲为时能盈利。",
+   "context": "首次小生意计划",
+   "limitations": "计划阶段，无实际利润数据",
    "source_title": "选对赛道和产品,做小生意赚钱真的很简单的",
    "excerpt": "我最早有做生意的想法，大概是在22年底，那时候身边已经有同事辞职或者副业做餐饮创业。 我们作为职能岗的人都很明白，职能岗位是不直接创造价值，在公司内部很难积累属于自己的资源，离开公司体系，我们的职业技能是很难变现的，假如还年轻，可以多探索出路的。 对于毫无小生意经验的我，卖什么，去哪里卖，怎么卖并不清晰，看见同事做餐饮，我也萌生了开咖啡店的想法。当时做的财务预算是10万开一家居民楼咖啡店，请2个人",
    "source_url": "https://zhuanlan.zhihu.com/p/2031858847225230904",
@@ -2803,10 +3703,10 @@
    "id": "e3",
    "provenance": "zhihu_official_api",
    "insight_type": "contradiction",
-   "claim": "七仙女咖啡店破产、“两江总督”亏空房产丨勇哥:穷人的钱,好骗不好赚",
-   "detail": "七仙女咖啡店破产、“两江总督”亏空房产丨勇哥:穷人的钱,好骗不好赚 (面临同类现实权衡的知乎亲历者. 单个作者经历，需结合自身城市与经济条件核实。)",
-   "context": "面临同类现实权衡的知乎亲历者",
-   "limitations": "单个作者经历，需结合自身城市与经济条件核实。",
+   "claim": "病毒式失败故事显示，糟糕的位置和仓促的加盟交易会摧毁积蓄。",
+   "detail": "帖子收集了关于失败咖啡和奶茶店的直播案例，包括一位五个孩子的母亲抵押房子和两个朋友损失80万。作者认为普通人的钱容易吸引但难赚回，熬过周期往往意味着持有现金、不在错误时机扩张。",
+   "context": "失败案例汇编",
+   "limitations": "为戏剧性挑选的轶事，非平均值",
    "source_title": "七仙女咖啡店破产、“两江总督”亏空房产丨勇哥:穷人的钱,好骗不好赚",
    "excerpt": "毕竟，真正能穿越周期的，往往是能在周期高点激流勇退，在周期低点留着现金苟住的人。不折腾，才是大智慧。 文 / 托马斯宏观 最近，勇哥火了。 在勇哥的直播间里，没有逆袭的屌丝，只有翻车的案例：有个五孩宝妈去抵押唯一的住房去加盟奶茶，还有一对闺蜜砸了80万开咖啡店血本无归，不仅钱没赚到，友谊的小船说翻就翻。 除此之外，还有惠州七仙女70万开咖啡店，最终人走茶凉。 今天，我们来扒一扒这些反面教材。用这些",
    "source_url": "https://zhuanlan.zhihu.com/p/2070789922575980068",
@@ -2820,10 +3720,10 @@
    "id": "e4",
    "provenance": "zhihu_official_api",
    "insight_type": "challenge",
-   "claim": "开咖啡店亏了20万才懂的道理:能给你赚钱的,才叫资产",
-   "detail": "开咖啡店亏了20万才懂的道理:能给你赚钱的,才叫资产 (面临同类现实权衡的知乎亲历者. 单个作者经历，需结合自身城市与经济条件核实。)",
-   "context": "面临同类现实权衡的知乎亲历者",
-   "limitations": "单个作者经历，需结合自身城市与经济条件核实。",
+   "claim": "一家20万的咖啡店亏钱，而一个15平米用二手设备的亭子盈利。",
+   "detail": "作者比较两个邻居：一个花20万开北欧风格店，进口机器和皮座椅，三个月亏了5千。另一个买二手设备开小摊，省下18万，并在写字楼放置自助咖啡机。教训是资产产生现金，而装修只消耗现金，现金流思维胜过审美支出。",
+   "context": "邻居对比故事",
+   "limitations": "一对例子，仅限本地市场",
    "source_title": "开咖啡店亏了20万才懂的道理:能给你赚钱的,才叫资产",
    "excerpt": "（真实案例拆解：为什么同样的生意，有人亏到怀疑人生，有人躺着收钱？） 去年冬天，我在小区门口目睹了一场教科书级的\"资产认知战\"。隔壁单元的王阿姨，退休后把毕生积蓄砸进了咖啡店创业——斥资20万装修北欧风店面，进口咖啡机配意大利真皮座椅，结果开业三个月净亏五千，如今每天对着空荡荡的店铺抹眼泪。 而斜对门的李叔，同期用二手设备盘下15平档口，省下的18万买了3台自助咖啡机铺进写字楼。现在每天早高峰，我",
    "source_url": "https://zhuanlan.zhihu.com/p/1891305798681994503",

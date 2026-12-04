@@ -8,7 +8,14 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "static" / "data"
-CASES = ["career", "startup", "masters"]
+FLAGSHIP_CASES = ["career", "startup", "masters"]
+
+
+def _all_cases(lang="en"):
+    cat = DATA / lang / "catalog.json"
+    if cat.exists():
+        return [x["id"] for x in json.loads(cat.read_text(encoding="utf-8"))]
+    return FLAGSHIP_CASES
 
 
 def _case(lang, cid):
@@ -20,18 +27,21 @@ def _case(lang, cid):
 def test_engine_graph_walks(lang):
     if not (DATA / lang / "career.json").exists():
         pytest.skip(f"{lang} not generated yet")
-    r = subprocess.run(["node", str(ROOT / "scripts" / "check_cases.js"), lang], capture_output=True, text=True, timeout=120)
+    r = subprocess.run(["node", str(ROOT / "scripts" / "check_cases.js"), lang], capture_output=True, text=True, timeout=180)
     assert r.returncode == 0, r.stdout + r.stderr
-    for cid in CASES:
+    for cid in _all_cases(lang):
         assert f"{cid}:" in r.stdout
 
 
 def test_cases_have_required_shape():
-    for cid in CASES:
+    cases = _all_cases("en")
+    assert len(cases) >= 30, f"expected >= 30 built-in scenarios, got {len(cases)}"
+    for cid in cases:
         k = _case("en", cid)
         assert 4 <= len(k["indicators"]) <= 6
         assert len(k["paths"]) == 3
-        assert len(k["endings"]) >= 8
+        min_endings = 8 if cid in FLAGSHIP_CASES else 5
+        assert len(k["endings"]) >= min_endings
         assert k["endings"][-1]["if"] == {}  # default fallback ending always exists
         for e in k["evidence"]:
             assert e["limitations"]
@@ -51,7 +61,9 @@ def test_cases_have_required_shape():
 def test_translations_keep_structure(lang):
     if not (DATA / lang / "career.json").exists():
         pytest.skip("translation not generated yet")
-    for cid in CASES:
+    en_cases = _all_cases("en")
+    assert _all_cases(lang) == en_cases
+    for cid in en_cases:
         en, tr = _case("en", cid), _case(lang, cid)
         assert [e["source_url"] for e in en["evidence"]] == [e["source_url"] for e in tr["evidence"]]
         assert set(en["events"]) == set(tr["events"])

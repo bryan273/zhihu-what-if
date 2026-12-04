@@ -1,0 +1,3720 @@
+{
+ "id": "roommate_solo",
+ "cat": "money",
+ "order": 21,
+ "category": "Money & Living",
+ "minutes": 6,
+ "version": "2.0",
+ "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
+ "duo": false,
+ "title": "The Quiet Rent",
+ "question": "The Quiet Rent",
+ "blurb": "Your roommates' noise is wrecking your sleep, but peace of mind comes with a price tag. Three ways out, each with its own hidden costs.",
+ "anim": [
+  "apartment",
+  {
+   "time": "day",
+   "obj": "keycard_lease"
+  }
+ ],
+ "queries": [
+  "合租省钱 还是 整租独居 幸福感 真实体验"
+ ],
+ "indicators": [
+  {
+   "id": "sleep_quality",
+   "icon": "heart",
+   "start": 50,
+   "label": "Sleep Quality",
+   "hint": "How rested you feel each morning."
+  },
+  {
+   "id": "monthly_cash_flow",
+   "icon": "wallet",
+   "start": 50,
+   "label": "Monthly Cash Flow",
+   "hint": "Money left after rent and bills."
+  },
+  {
+   "id": "commute_time",
+   "icon": "clock",
+   "start": 50,
+   "label": "Commute Time",
+   "hint": "Minutes lost to travel each day."
+  },
+  {
+   "id": "social_connection",
+   "icon": "users",
+   "start": 50,
+   "label": "Social Connection",
+   "hint": "Sense of belonging and daily interaction."
+  },
+  {
+   "id": "housing_stability",
+   "icon": "door",
+   "start": 50,
+   "label": "Housing Stability",
+   "hint": "How secure and predictable your lease is."
+  }
+ ],
+ "profile": [
+  {
+   "id": "income_share",
+   "label": "What share of your monthly income goes to rent now?",
+   "type": "select",
+   "why": "This sets how much extra you can absorb for quiet.",
+   "options": [
+    [
+     "low",
+     "Under 30%"
+    ],
+    [
+     "mid",
+     "30% to 45%"
+    ],
+    [
+     "high",
+     "Over 45%"
+    ]
+   ]
+  },
+  {
+   "id": "noise_tolerance",
+   "label": "How much does nighttime noise actually bother you?",
+   "type": "select",
+   "why": "This shapes how much a solo place is worth to you.",
+   "options": [
+    [
+     "low",
+     "I can sleep through most things"
+    ],
+    [
+     "mid",
+     "It bugs me but I cope"
+    ],
+    [
+     "high",
+     "I wake up and can't fall back asleep"
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "A",
+   "title": "Solo Studio, Same Block",
+   "summary": "Pay nearly double rent for a quiet studio a few minutes from your current place.",
+   "prologue": "You tour a 28 sqm studio two streets over. The walls are solid, the street is quiet, and the landlord wants first month plus two months deposit. Your current rent is 2,800; this one is 5,200. You stand in the empty room and hear nothing but a distant bus.",
+   "best": [
+    "Sleep improves within the first week, with no commute change",
+    "Full control over your space and schedule"
+   ],
+   "costs": [
+    "Rent eats roughly 55% of your take-home pay",
+    "Deposit drains your emergency fund by half"
+   ],
+   "assumptions": [
+    "Your job is stable for the next 12 months",
+    "You can trim other spending by at least 1,500 a month"
+   ],
+   "zone": "night_apartment",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "contract",
+   "start_event": "a1",
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "B",
+   "title": "Affordable 1-Bedroom, Farther Out",
+   "summary": "Move 40 minutes out for a full one-bedroom at 3,400, trading commute for space and quiet.",
+   "prologue": "The listing shows a bright one-bedroom near the end of the metro line. Rent is 3,400, utilities included. The catch: your door-to-door commute grows from 25 to 65 minutes. You picture the extra hour on a packed train, then picture a bedroom door that closes.",
+   "best": [
+    "A real bedroom door and no shared walls with roommates",
+    "Rent stays close to your current budget"
+   ],
+   "costs": [
+    "About 80 extra minutes of commuting each workday",
+    "Less spontaneous social time with friends in the city center"
+   ],
+   "assumptions": [
+    "Your employer keeps standard office hours",
+    "The metro line stays reliable during rush hour"
+   ],
+   "zone": "transit_bridge",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "suitcase",
+   "start_event": "b1",
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "C",
+   "title": "One Carefully Vetted Quiet Housemate",
+   "summary": "Find a single like-minded housemate through interviews and trial nights, splitting a two-bedroom.",
+   "prologue": "You post a detailed ad: quiet hours after 10pm, no parties, shared cleaning schedule. Twelve replies come in. You schedule coffee meetings, ask about work shifts and sleep habits, and invite your top pick for a trial weekend. The rent split would be 1,900 each.",
+   "best": [
+    "Rent drops below your current share while gaining a living room",
+    "A compatible housemate can become a genuine friend"
+   ],
+   "costs": [
+    "Weeks of interviewing and reference checks",
+    "Risk that the quiet housemate turns out different after moving in"
+   ],
+   "assumptions": [
+    "You can screen candidates thoroughly before signing",
+    "The lease allows adding or replacing a tenant"
+   ],
+   "zone": "cafe_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "laptop",
+   "start_event": "c1",
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "start": {}
+  }
+ ],
+ "events": {
+  "a1": {
+   "id": "a1",
+   "chapter": "Month 1",
+   "title": "Signing the Quiet Lease",
+   "narrative": "Your pen hovers over the lease. The landlord taps his foot. Your bank app shows 5,200 leaving and only 3,100 left for everything else. The quiet is real, but so is the math.",
+   "prompt": "Do you sign the lease for the quiet studio?",
+   "scene": {
+    "caption": "Empty studio, late afternoon light, a single contract on the floor."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "The deposit and rent will stretch you thin, but the silence is already calming your nerves.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Sign the lease",
+     "tradeoff": "Financial strain for immediate peace.",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 12,
+      "housing_stability": 12
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Quiet Nights, Tight Wallet",
+       "text": "You sleep deeply for the first time in months. The silence is a luxury you can barely afford, but your mind feels clearer.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 12,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Landlord's Grip",
+       "text": "The landlord demands an extra deposit for 'wear and tear.' You pay, but resentment builds. The quiet is now shadowed by financial worry.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 1000
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Negotiate the deposit",
+     "tradeoff": "Risk losing the studio for a better financial cushion.",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 10,
+      "housing_stability": 10
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Landlord Relents",
+       "text": "He grumbles but accepts one month deposit. You move in with a little breathing room, though the walls feel thinner now.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Deal Falls Through",
+       "text": "He refuses and rents to someone else. You're back to noisy roommates, but your wallet is intact. The search continues.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -10,
+        "housing_stability": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Walk away",
+     "tradeoff": "Keep searching for a better balance.",
+     "deltas": {
+      "monthly_cash_flow": 0,
+      "sleep_quality": -5,
+      "housing_stability": -10
+     },
+     "zone": "home_desk",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A Better Option Appears",
+       "text": "A friend mentions a quiet studio a bit farther out for 4,200. You visit and feel hopeful.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "commute_time": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "commute_time": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Roommate Noise Returns",
+       "text": "You go back to your old place. The noise feels louder than ever, and your sleep suffers.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -12,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "Month 4",
+   "title": "Quiet Momentum",
+   "narrative": "Three months in, your sleep is deep and your mind clear. But your bank balance hovers near zero, and a coworker invites you to a costly dinner. The quiet is working, but the numbers are not.",
+   "prompt": "How do you handle the social invitation?",
+   "scene": {
+    "caption": "Studio at night, laptop open to a budgeting spreadsheet, phone buzzing with a text invite."
+   },
+   "zone": "night_apartment",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Your sleep improved, but your cash flow is dangerously low. Social connection is slipping.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Decline and budget",
+     "tradeoff": "Save money but risk isolation.",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "social_connection": -10
+     },
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Financial Breathing Room",
+       "text": "You skip the dinner and cook at home. Your wallet thanks you, but you feel a pang of loneliness.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Coworker Notices",
+       "text": "Your coworker asks if you're avoiding them. You explain your budget, and they offer to hang out for free next time.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -5,
+        "monthly_cash_flow": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Go but spend little",
+     "tradeoff": "Maintain connection while limiting spending.",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "social_connection": 10
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Balanced Evening",
+       "text": "You order just a drink and enjoy the conversation. You leave feeling connected without breaking the bank.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 12,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Peer Pressure",
+       "text": "Friends push you to split appetizers and drinks. You cave and spend more than planned.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "social_connection": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Suggest a free hangout",
+     "tradeoff": "Build connection without spending.",
+     "deltas": {
+      "monthly_cash_flow": 0,
+      "social_connection": 12
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Park Walk",
+       "text": "You invite your coworker for a walk in the park. They agree, and you have a great time for free.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 12,
+        "monthly_cash_flow": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "They Decline",
+       "text": "They seem lukewarm and cancel last minute. You spend the evening alone, feeling slightly rejected.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -5,
+        "monthly_cash_flow": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "Month 4",
+   "title": "Friction and Doubt",
+   "narrative": "The studio is quiet, but your wallet screams. You've started skipping meals and dodging friends. The landlord emails about a rent increase. You wonder if the quiet is worth the cost.",
+   "prompt": "How do you respond to the rent increase?",
+   "scene": {
+    "caption": "Studio desk cluttered with bills, laptop showing an email from the landlord."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "storm",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "The financial pressure is mounting, and the quiet no longer feels like a victory.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Push back",
+     "tradeoff": "Risk eviction for financial relief.",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "housing_stability": -12
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Landlord Backs Down",
+       "text": "You cite the lease terms, and the landlord cancels the increase. You feel a small victory.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Retaliation",
+       "text": "The landlord becomes hostile and threatens eviction. The stress ruins your sleep.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -12,
+        "housing_stability": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Pay and cut costs",
+     "tradeoff": "Accept the increase and tighten your belt.",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Frugal Living",
+       "text": "You cancel subscriptions and cook at home. It's tough, but you manage.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 800
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Debt Creep",
+       "text": "You put the increase on a credit card. The balance grows, and anxiety keeps you up.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Look for a new place",
+     "tradeoff": "Start over in hopes of a better deal.",
+     "deltas": {
+      "housing_stability": -10,
+      "monthly_cash_flow": -12
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Find a Cheaper Option",
+       "text": "You spot an ad for a studio farther out at 4,000. It's a longer commute, but the savings are real.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "commute_time": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "commute_time": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Nothing Better",
+       "text": "Every place is either noisy or expensive. You realize you had it good and regret not staying.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": -12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "Month 8",
+   "title": "Finding Balance",
+   "narrative": "You've settled into the studio, but the financial strain has eased slightly. You've learned to cook, found free hobbies, and even made a friend at the library. Still, the rent looms.",
+   "prompt": "A chance to earn extra cash appears: freelance work that eats into your quiet evenings.",
+   "scene": {
+    "caption": "Studio at dusk, laptop open to a freelance contract, the room peaceful but your mind restless."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "Your sleep and social life have improved, but cash flow remains tight. This gig could help.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Take the gig",
+     "tradeoff": "More money but less sleep and quiet time.",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "sleep_quality": -10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Extra Cash",
+       "text": "The work is demanding, but the extra 800 a month gives you breathing room. You sacrifice some sleep.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Burnout",
+       "text": "You struggle to keep up, and your sleep plummets. The extra money isn't worth the exhaustion.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "sleep_quality": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Decline and focus on rest",
+     "tradeoff": "Protect your sleep but stay financially tight.",
+     "deltas": {
+      "monthly_cash_flow": 0,
+      "sleep_quality": 10
+     },
+     "zone": "night_apartment",
+     "action": "look_horizon",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Peaceful Evenings",
+       "text": "You enjoy your quiet studio and sleep deeply. The budget is tight, but you feel healthy.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 12,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 65
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Money Worries",
+       "text": "Without extra income, you lie awake worrying about bills. The quiet doesn't help.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -5,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 600
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Negotiate part-time",
+     "tradeoff": "Balance income and rest.",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "sleep_quality": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Flexible Arrangement",
+       "text": "The client agrees to fewer hours. You earn extra cash without losing too much sleep.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Client Walks",
+       "text": "They need full-time help and rescind the offer. You're back to square one.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": 0,
+        "sleep_quality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 700
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "a4": {
+   "id": "a4",
+   "chapter": "Month 12",
+   "title": "The Year's Reckoning",
+   "narrative": "One year in the quiet studio. Your sleep is better, but your savings are gone. The lease renewal sits on the table. You must decide: stay, renegotiate, or leave.",
+   "prompt": "What do you do at the end of the lease?",
+   "scene": {
+    "caption": "Studio at dawn, lease renewal papers on the table, sunlight streaming in."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "The quiet has been good for your sleep, but the financial cost is real. You need a sustainable plan.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Renew the lease",
+     "tradeoff": "Continue the quiet but financially draining life.",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 10,
+      "housing_stability": 12
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Stable and Serene",
+       "text": "You sign the renewal, accepting the financial strain for the sake of your sanity. The quiet is your sanctuary.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 10,
+        "housing_stability": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Financial Stress",
+       "text": "The rent eats your savings. You lie awake worrying about money, and the quiet feels like a trap.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Negotiate a lower rent",
+     "tradeoff": "Risk losing the studio for financial relief.",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "housing_stability": -10
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Landlord Agrees",
+       "text": "You argue your case and the landlord lowers the rent by 300. You stay, relieved.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Negotiation Fails",
+       "text": "The landlord refuses. You must decide whether to stay or go, but the uncertainty stresses you.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": 0,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Move out",
+     "tradeoff": "Give up the quiet for financial relief.",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "sleep_quality": -12,
+      "housing_stability": -12
+     },
+     "zone": "transit_bridge",
+     "action": "wait_luggage",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "New Beginning",
+       "text": "You find a cheaper place with a longer commute. The noise returns, but your wallet breathes easier.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "commute_time": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 1000
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Regret",
+       "text": "The new place is noisy and far. You miss the quiet studio and realize you took it for granted.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -12,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "Month 1",
+   "title": "The First 5:30 AM Alarm",
+   "narrative": "You sign the lease on the one-bedroom. The first morning, your alarm blares at 5:30. The apartment is blissfully silent, but the commute looms. You drag yourself to the station, clutching a thermos, wondering if the quiet is worth the early rise.",
+   "prompt": "How do you handle the new commute?",
+   "scene": {
+    "caption": "You stand on the platform, coffee in hand, as the train approaches."
+   },
+   "zone": "transit_bridge",
+   "action": "wait_luggage",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "suitcase",
+   "why": {
+    "text": "The trade-off between sleep and space starts now.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Embrace the early rise: use train time to read",
+     "tradeoff": "Less sleep, but more personal time",
+     "deltas": {
+      "sleep_quality": -5,
+      "commute_time": 5,
+      "social_connection": 2
+     },
+     "zone": "transit_bridge",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "diploma",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "A New Ritual",
+       "text": "You finish two books in a month and feel oddly accomplished, though your eyelids droop by 9 PM.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": -5,
+        "social_connection": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Exhaustion Wins",
+       "text": "You doze off and miss your stop, arriving late and grumpy. The quiet apartment feels like a distant reward.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -10,
+        "commute_time": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Nap on the train to catch up on sleep",
+     "tradeoff": "Less productive time, but more rest",
+     "deltas": {
+      "sleep_quality": 5,
+      "commute_time": 0,
+      "social_connection": -2
+     },
+     "zone": "transit_bridge",
+     "action": "wait_luggage",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Recharged",
+       "text": "You arrive at work feeling more alert, though you missed your stop once and had to backtrack.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "commute_time": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Guilt Trip",
+       "text": "You feel lazy and unproductive, and your boss notices your late arrival after a missed stop.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": 0,
+        "commute_time": 10,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Invest in noise-cancelling headphones for the ride",
+     "tradeoff": "Spend money to reclaim peace",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 2,
+      "commute_time": 0
+     },
+     "zone": "transit_bridge",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Sanctuary in Transit",
+       "text": "The headphones block out the chatter, and you arrive calmer, though your wallet is lighter.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 300
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Buyer's Remorse",
+       "text": "The headphones are great, but you realize you could have saved that money for a rainy day.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 200
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "Month 4",
+   "title": "A Quiet Rhythm",
+   "narrative": "Four months in, you've adapted. The early mornings are routine, and the peaceful apartment is a haven. Your sleep has improved, and you've started inviting friends over for dinner. But the commute still eats two hours daily.",
+   "prompt": "How do you build on this momentum?",
+   "scene": {
+    "caption": "You host a small dinner party in your bright, quiet living room."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "coin_stack",
+   "why": {
+    "text": "The quiet is paying off, but the commute remains a tax.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Negotiate remote work two days a week",
+     "tradeoff": "Less commute, but more home distractions",
+     "deltas": {
+      "commute_time": -12,
+      "social_connection": -5,
+      "monthly_cash_flow": 12
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Flexibility Granted",
+       "text": "Your boss agrees to a trial. You save on transit and enjoy lunch at home, though you miss office banter.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "commute_time": -12,
+        "social_connection": -5,
+        "monthly_cash_flow": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Request Denied",
+       "text": "Your boss insists on in-person presence. The commute continues, and you feel deflated.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "commute_time": 0,
+        "social_connection": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Join a local club to meet neighbors",
+     "tradeoff": "Time commitment, but stronger community",
+     "deltas": {
+      "social_connection": 12,
+      "commute_time": 5,
+      "sleep_quality": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "diploma",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "New Friends",
+       "text": "You join a weekend hiking group and feel more connected, though you sacrifice some sleep.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Clique Disappointment",
+       "text": "The group is cliquey and you feel out of place. You leave early, wondering why you bothered.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -5,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Start a side hustle from home",
+     "tradeoff": "Extra income, but less free time",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "sleep_quality": -10,
+      "social_connection": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Profitable Hustle",
+       "text": "Your freelance gig takes off, bringing in extra cash, but late nights cut into sleep.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Burnout",
+       "text": "The side hustle fizzles, and you're exhausted with little to show for it.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "sleep_quality": -12,
+        "social_connection": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "Month 4",
+   "title": "The Cracks Show",
+   "narrative": "The commute is grinding you down. You're constantly tired, and your social life has dwindled. One evening, you snap at a friend over the phone. The quiet apartment feels more like isolation than sanctuary.",
+   "prompt": "How do you address the growing strain?",
+   "scene": {
+    "caption": "You sit alone on your couch, staring at the wall, phone in hand."
+   },
+   "zone": "night_apartment",
+   "action": "look_horizon",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "The trade-off is taking a toll on your well-being.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Talk to your boss about flexible hours",
+     "tradeoff": "Potential relief, but risk of conflict",
+     "deltas": {
+      "commute_time": -10,
+      "social_connection": 5,
+      "monthly_cash_flow": -12
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Understanding Boss",
+       "text": "Your boss allows you to start later, easing the morning rush, though you take a small pay cut.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "commute_time": -10,
+        "monthly_cash_flow": -12,
+        "sleep_quality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Unsympathetic Response",
+       "text": "Your boss dismisses your request, implying you should be grateful for the job.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -10,
+        "monthly_cash_flow": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Move closer to the city, even if it means a smaller place",
+     "tradeoff": "Shorter commute, but less space and higher rent",
+     "deltas": {
+      "commute_time": -12,
+      "monthly_cash_flow": -12,
+      "housing_stability": -10
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Closer and Happier",
+       "text": "You find a studio closer to work. The commute is a breeze, but your rent doubles and space shrinks.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "commute_time": -12,
+        "monthly_cash_flow": -12,
+        "housing_stability": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Moving Stress",
+       "text": "The move is chaotic, and you end up in a noisy building. You regret the decision.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "commute_time": -12,
+        "monthly_cash_flow": -12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Seek a therapist to cope with stress",
+     "tradeoff": "Costs money, but improves mental health",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 5,
+      "social_connection": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "diploma",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Better Coping",
+       "text": "Therapy helps you manage stress, and you start sleeping better, though it's a financial strain.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": 5,
+        "social_connection": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 300
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Not a Fit",
+       "text": "You don't click with the therapist and feel you wasted money and time.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 200
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "Month 8",
+   "title": "Finding Balance",
+   "narrative": "You've made adjustments and life feels more manageable. The apartment is still a refuge, and you've found ways to cope with the commute. But a new challenge arises: your landlord announces a rent increase.",
+   "prompt": "How do you respond to the rent hike?",
+   "scene": {
+    "caption": "You read a letter from your landlord, brow furrowed."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "day",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "Housing stability is threatened by rising costs.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Negotiate with the landlord",
+     "tradeoff": "Potential savings, but risk of tension",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "housing_stability": 10
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Successful Negotiation",
+       "text": "The landlord agrees to a smaller increase, and you feel relieved, though the relationship is strained.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "housing_stability": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Negotiation Fails",
+       "text": "The landlord refuses to budge, and you feel powerless.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "housing_stability": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Absorb the increase and cut other expenses",
+     "tradeoff": "Financial strain, but stability",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": -5,
+      "social_connection": -5
+     },
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Tight Budget",
+       "text": "You cut dining out and entertainment. It's tough, but you keep your home.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 200
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Depletion",
+       "text": "The extra cost drains your savings faster than expected, and you worry about the future.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 100
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Consider moving again, maybe to a cheaper area",
+     "tradeoff": "Potential savings, but upheaval",
+     "deltas": {
+      "housing_stability": -12,
+      "commute_time": 10,
+      "monthly_cash_flow": 12
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Fresh Start",
+       "text": "You find a cheaper place farther out, saving money but adding to your commute.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "housing_stability": -12,
+        "commute_time": 10,
+        "monthly_cash_flow": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 200
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Moving Nightmare",
+       "text": "The move is stressful, and the new place has hidden issues. You regret it.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": -12,
+        "commute_time": 12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "Month 12",
+   "title": "The Year in Review",
+   "narrative": "A year has passed since you chose the affordable one-bedroom. You've weathered commutes, rent hikes, and personal ups and downs. Now, you reflect on whether the trade-off was worth it.",
+   "prompt": "Looking back, what do you decide?",
+   "scene": {
+    "caption": "You stand on your balcony, looking out at the city skyline at dusk."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "The year's experiences shape your perspective on home and happiness.",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Stay another year",
+     "tradeoff": "Continue the known routine",
+     "deltas": {
+      "housing_stability": 10,
+      "commute_time": 0,
+      "social_connection": 0
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Contentment",
+       "text": "You realize the quiet and space are worth the commute. You renew your lease with a sense of peace.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "housing_stability": 10,
+        "sleep_quality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Restlessness",
+       "text": "You feel stuck in a rut. The commute still bothers you, and you wonder if you should have moved closer.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": 5,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Move back to the city",
+     "tradeoff": "Shorter commute, but higher rent and less space",
+     "deltas": {
+      "commute_time": -12,
+      "monthly_cash_flow": -12,
+      "housing_stability": -12
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "City Lights",
+       "text": "You find a small studio downtown. The commute is short, and you enjoy the energy, though your wallet aches.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "commute_time": -12,
+        "monthly_cash_flow": -12,
+        "social_connection": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Regret",
+       "text": "The city is noisy and expensive. You miss your quiet apartment and wonder if you made a mistake.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "commute_time": -12,
+        "monthly_cash_flow": -12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Find a middle ground: a place with a shorter commute but still affordable",
+     "tradeoff": "Compromise on both space and commute",
+     "deltas": {
+      "commute_time": -12,
+      "monthly_cash_flow": -12,
+      "housing_stability": -10
+     },
+     "zone": "cafe_table",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Balanced Life",
+       "text": "You find a one-bedroom a bit closer. The commute is better, and you still have space.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "commute_time": -12,
+        "monthly_cash_flow": -12,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Compromise Blues",
+       "text": "The new place is neither cheap nor close. You feel you've gained little.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "commute_time": -10,
+        "monthly_cash_flow": -12,
+        "housing_stability": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 100
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "Month 1",
+   "title": "The Trial Weekend",
+   "narrative": "Maya, a night-shift nurse, arrives with a suitcase and a printed sleep schedule. She tiptoes at 6am, but her 3am shower wakes you. At coffee, she asks, 'Is the water pressure always that loud?' You both laugh, but your eye twitches.",
+   "prompt": "Maya is quiet but her schedule clashes. How do you handle the trial?",
+   "scene": {
+    "caption": "Maya's suitcase by the door, your sleep mask on the counter."
+   },
+   "zone": "home_desk",
+   "action": "talk_table",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "suitcase",
+   "why": {
+    "text": "A trial weekend reveals friction before a lease is signed.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Suggest a white-noise machine and blackout curtains.",
+     "tradeoff": "Spend $120 now to save the match, but she might still feel blamed.",
+     "deltas": {
+      "sleep_quality": 5,
+      "monthly_cash_flow": -12,
+      "housing_stability": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "She buys in",
+       "text": "Maya splits the cost and thanks you for problem-solving.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 8,
+        "housing_stability": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "She bristles",
+       "text": "Maya feels micromanaged and wonders if you are too rigid.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -5,
+        "housing_stability": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Ask her to adjust shower times.",
+     "tradeoff": "Protect your sleep, but risk seeming inflexible about her hospital shifts.",
+     "deltas": {
+      "sleep_quality": 10,
+      "social_connection": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "She agrees reluctantly",
+       "text": "Maya shifts her showers to after work, but the tension lingers.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "She pushes back",
+       "text": "Maya says her shifts are non-negotiable and questions your flexibility.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -5,
+        "social_connection": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Decide she's not the one.",
+     "tradeoff": "Cut losses now, but restart the search and face another month of solo rent.",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "housing_stability": -10,
+      "sleep_quality": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Clean break",
+       "text": "You part amicably, and you feel relief but also the weight of another search.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 1000
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Second thoughts",
+       "text": "You wonder if you were too picky as Maya leaves.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -10,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "Month 4",
+   "title": "Settling In",
+   "narrative": "Maya pays rent on time and keeps the kitchen spotless. You sleep through most nights. But when a coworker invites you to a birthday party, Maya frowns at your late return. 'I thought we agreed on quiet evenings,' she says.",
+   "prompt": "Maya's quietness is reliable, but her expectations are creeping into your social life.",
+   "scene": {
+    "caption": "Maya's chore chart on the fridge, your coat still on from the party."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "A good match still needs boundaries around socializing.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Reiterate the quiet hours agreement.",
+     "tradeoff": "Hold the line on 10pm, but risk feeling like a guest in your own home.",
+     "deltas": {
+      "sleep_quality": 10,
+      "social_connection": -10
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "She backs off",
+       "text": "Maya apologizes and admits she overstepped.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "housing_stability": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "She digs in",
+       "text": "Maya argues that quiet evenings are why she chose you.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -12,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Negotiate one late night per month.",
+     "tradeoff": "Flexibility might ease tension, but could blur the quiet-hours rule.",
+     "deltas": {
+      "social_connection": 10,
+      "sleep_quality": -5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "She agrees",
+       "text": "Maya says as long as you text ahead, she can handle it.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 10,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "She hesitates",
+       "text": "Maya worries it's a slippery slope to noise.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": 5,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Invite Maya to join you next time.",
+     "tradeoff": "Include her to ease suspicion, but risk your social life becoming a duo act.",
+     "deltas": {
+      "social_connection": 12,
+      "sleep_quality": -5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "She lights up",
+       "text": "Maya admits she's lonely and would love to come.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 12,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "She declines",
+       "text": "Maya says parties aren't her thing and retreats to her room.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": 5,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "Month 4",
+   "title": "The Friction",
+   "narrative": "Maya's 3am showers become a nightly ritual. You're waking up groggy, snapping at coworkers. When you ask her to switch to mornings, she sighs. 'I'm a nurse. I can't change my shifts.' The lease is in both names.",
+   "prompt": "The noise is wearing you down, but breaking the lease costs two months' rent.",
+   "scene": {
+    "caption": "Dark circles under your eyes, Maya's scrubs draped over a chair."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Sleep debt builds, but so does the cost of leaving.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Propose a trial separation of schedules.",
+     "tradeoff": "Ask her to shower at the gym for a month, but she might see it as an imposition.",
+     "deltas": {
+      "sleep_quality": 10,
+      "social_connection": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "She agrees to try",
+       "text": "Maya grumbles but says she'll use the hospital gym for a month.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 10,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "She refuses",
+       "text": "Maya says it's unfair and starts looking at listings.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -5,
+        "housing_stability": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Buy earplugs and a sleep mask, and cope.",
+     "tradeoff": "Spend a little to tough it out, but resentment may fester.",
+     "deltas": {
+      "sleep_quality": 5,
+      "monthly_cash_flow": -12
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "It helps enough",
+       "text": "You sleep better, though the underlying tension remains.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Still exhausted",
+       "text": "The earplugs aren't enough, and you start dreading nights.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -10,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Start looking for a new place.",
+     "tradeoff": "Break the lease and pay the penalty, but regain your sleep.",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 12,
+      "housing_stability": -12
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "You find a studio",
+       "text": "It's small but quiet, and you feel relief despite the cost.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 12,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 1500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Nothing available",
+       "text": "The market is tight, and you're stuck for now.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": -10,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "Month 8",
+   "title": "The New Normal",
+   "narrative": "You and Maya have settled into a rhythm: earplugs on your nightstand, her shower caddy at the gym. But when your sister visits, she whispers, 'You seem tense.' You realize you've been tiptoeing for months.",
+   "prompt": "The arrangement works, but at what cost to your sense of home?",
+   "scene": {
+    "caption": "Your sister's overnight bag, your earplugs on the nightstand."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "night",
+   "actorMode": "duo_close",
+   "prop": "suitcase",
+   "why": {
+    "text": "A stable living situation can still feel fragile.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Open up to Maya about the tension.",
+     "tradeoff": "Honesty might clear the air, but could also destabilize a working arrangement.",
+     "deltas": {
+      "social_connection": 10,
+      "housing_stability": 5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "She listens",
+       "text": "Maya admits she's been stressed too and suggests a weekly check-in.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 10,
+        "housing_stability": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "She gets defensive",
+       "text": "Maya feels blamed and retreats to her room.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -10,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Decide to move out at lease end.",
+     "tradeoff": "Plan your exit now, but endure six more months of quiet tension.",
+     "deltas": {
+      "housing_stability": -10,
+      "sleep_quality": 5
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "You feel relief",
+       "text": "Having an end date makes the tiptoeing bearable.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "You feel trapped",
+       "text": "Six months feels like forever, and you start resenting Maya.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -10,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Suggest a roommate swap with a friend.",
+     "tradeoff": "Solve your problem by finding Maya a new place, but risk her feeling pushed out.",
+     "deltas": {
+      "social_connection": 5,
+      "housing_stability": -12
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "She's open",
+       "text": "Maya admits she misses living with other nurses and agrees to explore options.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 10,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "She's hurt",
+       "text": "Maya feels rejected and says she'll move out as soon as she can.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": -12,
+        "social_connection": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "Month 12 Reckoning",
+   "title": "The Lease Renewal",
+   "narrative": "The lease renewal sits on the table. Maya asks, 'Are we doing this again?' You think about the year: the quiet nights, the 3am showers, the tiptoeing. Your sleep is better, but your home still feels like a shared hallway.",
+   "prompt": "Do you sign another year with Maya, or go it alone?",
+   "scene": {
+    "caption": "The lease renewal form, a pen, Maya's expectant face."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "A year of quiet coexistence has trade-offs.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Sign another year with Maya.",
+     "tradeoff": "Keep the affordable rent and quiet nights, but accept the compromises.",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "sleep_quality": 5,
+      "housing_stability": 10
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "You sign",
+       "text": "Maya smiles, and you both agree to revisit boundaries in six months.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "housing_stability": 10,
+        "sleep_quality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "You hesitate",
+       "text": "You sign, but a knot in your stomach says you're settling.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -5,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Go solo in a studio.",
+     "tradeoff": "Pay more for solitude, but lose the financial cushion and Maya's quiet company.",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 10,
+      "social_connection": -10
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "You find a studio",
+       "text": "It's small, but you sleep deeply for the first time in a year.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 12,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 1500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "The cost stings",
+       "text": "You relish the quiet but wince at your bank balance each month.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": 5,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Propose a six-month extension with new rules.",
+     "tradeoff": "Buy time to decide, but risk delaying the inevitable.",
+     "deltas": {
+      "housing_stability": 5,
+      "sleep_quality": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "She agrees",
+       "text": "Maya says it's a fair compromise and thanks you for being honest.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "housing_stability": 10,
+        "social_connection": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "She's frustrated",
+       "text": "Maya wanted a clear answer and feels strung along.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": -10,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  }
+ },
+ "endings": [
+  {
+   "id": "quiet_but_broke",
+   "title": "Quiet Nights, Thin Wallet",
+   "summary": "You sleep like a stone in your solo studio, but every month is a tightrope walk.",
+   "if": {
+    "min": {
+     "sleep_quality": 75,
+     "monthly_cash_flow": 20
+    }
+   },
+   "uncertain": [
+    "Whether a raise or side income arrives before savings run dry",
+    "If the landlord raises rent at renewal"
+   ],
+   "conclusion": {
+    "headline": "Peace is real, but so is the math.",
+    "fitWhen": "You value sleep above all and have a clear plan to grow income.",
+    "watchOut": "One unexpected expense can push you into debt.",
+    "takeaways": [
+     "Track every expense for the first three months.",
+     "Build a 3,000 emergency buffer before the deposit clears.",
+     "Negotiate a 24-month lease to lock the rent."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "commute_grind",
+   "title": "The Long Ride Home",
+   "summary": "Your one-bedroom is calm and affordable, but the daily commute wears you down.",
+   "if": {
+    "min": {
+     "commute_time": 70,
+     "housing_stability": 70
+    }
+   },
+   "uncertain": [
+    "Whether your job will shift to hybrid schedules",
+    "If the metro expansion shortens your route"
+   ],
+   "conclusion": {
+    "headline": "Space and quiet, paid in hours.",
+    "fitWhen": "You can use commute time productively or work hybrid.",
+    "watchOut": "Social isolation creeps in when friends stop inviting you out.",
+    "takeaways": [
+     "Turn the commute into reading or podcast time.",
+     "Schedule one weeknight social plan in the city each week.",
+     "Reassess after six months if fatigue builds."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "housemate_lottery",
+   "title": "The Housemate Gamble",
+   "summary": "Your vetted housemate is quiet and kind, but you are still sharing walls and decisions.",
+   "if": {
+    "min": {
+     "social_connection": 70,
+     "monthly_cash_flow": 60
+    }
+   },
+   "uncertain": [
+    "Whether the housemate's habits stay consistent long term",
+    "If a job change forces one of you to leave early"
+   ],
+   "conclusion": {
+    "headline": "A good match is worth the screening effort.",
+    "fitWhen": "You want connection and savings without constant noise.",
+    "watchOut": "Small annoyances can grow if you avoid early conversations.",
+    "takeaways": [
+     "Write a simple roommate agreement on quiet hours.",
+     "Hold a monthly ten-minute check-in.",
+     "Keep a solo backup plan in case the lease breaks."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "sleepless_and_stuck",
+   "title": "Still Sleepless",
+   "summary": "You tried to fix the noise but the lease and budget keep you where you are.",
+   "if": {
+    "max": {
+     "sleep_quality": 40,
+     "housing_stability": 45
+    }
+   },
+   "uncertain": [
+    "Whether your roommates will change after a serious talk",
+    "If a sudden rent hike forces a move anyway"
+   ],
+   "conclusion": {
+    "headline": "When nothing moves, small fixes matter.",
+    "fitWhen": "You are temporarily stuck and need damage control.",
+    "watchOut": "Chronic sleep loss affects health and work performance.",
+    "takeaways": [
+     "Buy earplugs and a white noise machine today.",
+     "Propose a written quiet-hours agreement to roommates.",
+     "Set a three-month deadline to revisit your options."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "balanced_compromise",
+   "title": "The Workable Middle",
+   "summary": "No option is perfect, but you found a mix of quiet, cost, and connection that holds.",
+   "if": {},
+   "uncertain": [
+    "Whether your priorities shift after a year",
+    "If the housing market shifts your rent at renewal"
+   ],
+   "conclusion": {
+    "headline": "Balance beats perfection in renting.",
+    "fitWhen": "You can tolerate some trade-offs for overall stability.",
+    "watchOut": "Complacency can let small issues grow into big ones.",
+    "takeaways": [
+     "Review your housing budget every six months.",
+     "Keep communication open with whoever shares your walls.",
+     "Save the difference between options as a buffer."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e1",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "Direct landlord listings and local forums beat agency fees for renters.",
+   "detail": "The poster shares how they found a direct-from-landlord flat on a local district forum, and suggests talking to residents, security guards, and cleaners to learn which units are available. They also stress that orientation matters: west-facing flats can multiply your electricity bill, so avoid them even when the rent looks cheap.",
+   "context": "Guangdong rental tips",
+   "limitations": "Forum availability varies by city",
+   "source_title": "如果给租房新人上一堂「生活避坑课」,你会从自己的专业或经历出发讲些什么?",
+   "excerpt": "有些城市有自己的论坛，这里很容易找到房东直租的帖子，比如我以前住番禺的房子就是在番禺168论坛上找到的，现在这个论坛也不知道还在不在。 当然，如果你社牛，可以找小区住户或者保安，保洁聊天，哪个房子在出租他们都知道，聊高兴了，说不定就把房东电话直接给你了。 再说说租什么样子的房子。 租房朝向很重要，朝向错了，电费翻N倍。 这里以广东为例，毕竟我租跟住都在这里，其他省不熟。 首先去掉西晒的房子，再便宜",
+   "source_url": "https://www.zhihu.com/question/2048081805849228419/answer/2056143256879097508",
+   "author_name": "德菈",
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  {
+   "id": "e2",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "Solo living appeals, but the poster still picks shared housing for connection.",
+   "detail": "After years at home and in dorms, the poster craved solo freedom but feared loneliness. They chose shared housing because it offers larger common spaces, a big living room, kitchen, and balcony, and daily human contact. They acknowledge the hassles of splitting bills and cleaning, but say the social warmth outweighs them for now.",
+   "context": "First-time renter debate",
+   "limitations": "Assumes compatible roommates",
+   "source_title": "第一次租房,应该先合租过渡,还是多花点钱住单身公寓?",
+   "excerpt": "独居很好，但我选择合租 前十几年是在家里住，上大学有室友，刚毕业的我对独居有向往也有恐惧。 一个人下班回家刚进门就能脱掉衣服，瘫在客厅的地毯上。休息好再起来做饭或点外卖，养一只小猫陪着。 不用为了合租谁多用了水电，该谁打扫公共区域卫生 和合租室友是否脾气合得来而烦恼。 但我还是选择合租 我暂时还是喜欢能够和人有些连接 合租比一个人租好的方面 1，可以享受更大的空间，厅厨房阳台都可以很大很舒适 2，",
+   "source_url": "https://www.zhihu.com/question/12733180158/answer/2103428816064533907",
+   "author_name": "我很好",
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  {
+   "id": "e3",
+   "provenance": "zhihu_official_api",
+   "insight_type": "risk",
+   "claim": "Four women in a two-bedroom flat reveal how mismatched sleep schedules wreck rest.",
+   "detail": "The poster describes a cramped setup where an extra person squeezed into an already full room, making three beds in one space. The real problem was not safety or money but schedules: she needed sleep by nine, while roommates gamed and watched dramas late. Shared walls and different rhythms made rest nearly impossible.",
+   "context": "Overcrowded shared flat",
+   "limitations": "Small sample, one city",
+   "source_title": "第一次租房,应该先合租过渡,还是多花点钱住单身公寓?",
+   "excerpt": "比如有一次，我们四个女生租了一个两室一厅，其实原来是三个女生的，我当时租期到了本来要搬走但是遇到点小问题没有马上搬，但是有一个急着过来的女生，是我同住的一个女生的朋友，然后，她就挤进来了。 没错，我们一个房间挤进了三张床，另外一个房间比较小，只有一个女生。 我想说的不是安全问题、人际关系，是相处起来的，作息问题。 我每天晚上很早就困了，不玩游戏也不追剧，9点钟左右就要睡觉了，但是，一个屋子的另外两",
+   "source_url": "https://www.zhihu.com/question/12733180158/answer/2054308127701464195",
+   "author_name": "夜空中最亮的星",
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  {
+   "id": "e4",
+   "provenance": "zhihu_official_api",
+   "insight_type": "contradiction",
+   "claim": "If you never cook, sharing a flat feels close to living alone.",
+   "detail": "Having tried both shared and solo living, the poster says the gap is small for non-cooks. The main friction is bathroom timing in the morning rush. Otherwise everyone retreats to their own room and the living room is just a corridor. Splitting utilities and internet makes shared housing noticeably cheaper than going solo.",
+   "context": "Shared vs solo comparison",
+   "limitations": "Ignores noise and sleep issues",
+   "source_title": "第一次租房,应该先合租过渡,还是多花点钱住单身公寓?",
+   "excerpt": "我自己两种都住过。合租过，也自己住过，但没住过那种正儿八经的“单身公寓”。我说说我自己的感受。 合租，基本就是小区里几室一厅那种。我的经验是，只要你不做饭，合租和自己住的差别其实不大。唯一的麻烦就是洗澡要错开时间，早上赶着上班，卫生间被人占了，确实有点烦。其他时候，各回各屋，互不打扰，客厅基本就是个过道。你不做饭，就不会跟室友抢厨房，矛盾也就少了大半。水电燃气平摊，网费平摊，算下来比自己住划算不少",
+   "source_url": "https://www.zhihu.com/question/12733180158/answer/2051948488947131693",
+   "author_name": "Rita",
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  }
+ ],
+ "stress": []
+}

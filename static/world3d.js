@@ -17,15 +17,17 @@
     storm: { top: 0x334155, mid: 0x64748B, bot: 0xCBD5E1, fog: 0x94A3B8, hemiSky: 0xE2E8F0, hemiGnd: 0x334155, sun: 0xCBD5E1, sunInt: 0.95, amb: 0.62, sunPos: [10, 20, -16] },
   };
 
+  // Wide unobstructed scenic arc (Z strictly in [-1.4, +0.8], spaced 18 units along X)
+  // Guarantees NO foreground island, umbrella, dome, or tower can ever occlude the camera sightline!
   const ZONE_POS = {
-    home_desk:        [0, 0, 0],
-    transit_bridge:   [11, 0.5, -5],
-    office_tower:     [21, 1.0, -1],
-    cafe_table:       [12, 0.3, 8],
-    campus_quad:      [22, 1.1, 10],
-    airport_gate:     [32, 1.4, 3],
-    night_apartment:  [2, 0.7, 12],
-    horizon_overlook: [35, 2.5, -7],
+    night_apartment:  [-54, 0.4,  0.5],
+    home_desk:        [-36, 0.0, -0.5],
+    cafe_table:       [-18, 0.3,  0.7],
+    transit_bridge:   [  0, 0.6, -1.1],
+    office_tower:     [ 18, 0.9,  0.4],
+    campus_quad:      [ 36, 1.1, -0.8],
+    airport_gate:     [ 54, 1.4,  0.6],
+    horizon_overlook: [ 72, 2.1, -1.3],
   };
 
   function available() {
@@ -133,8 +135,11 @@
     const mArmR = new THREE.Mesh(armGeo, coatMat); mArmR.position.y = -0.34; mArmR.castShadow = true; armR.add(mArmR);
     body.add(armL, armR);
 
-    const ring = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.50, 28), new THREE.MeshBasicMaterial({ color: isCompanion ? 0xF43F5E : 0x2563EB, transparent: true, opacity: 0.35, side: THREE.DoubleSide }));
-    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.02;
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(0.36, 0.50, 28),
+      new THREE.MeshBasicMaterial({ color: isCompanion ? 0xF43F5E : 0x2563EB, transparent: true, opacity: 0.35, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1 })
+    );
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.04;
     root.add(ring, body);
 
     root.userData = { legL, legR, armL, armR, body, head, tail, ring };
@@ -362,20 +367,22 @@
     const va = new THREE.Vector3(a[0], a[1], a[2]);
     const vb = new THREE.Vector3(b[0], b[1], b[2]);
     const dist = va.distanceTo(vb);
+    const len = Math.max(0.8, dist - 8.3);
     const grp = new THREE.Group();
     const deck = new THREE.Mesh(
-      new THREE.BoxGeometry(1.1, 0.16, Math.max(0.5, dist - 6.0)),
-      makeMat(0xF8FAFC, { roughness: 0.4, emissive: 0x2563EB, emissiveIntensity: 0.12 })
+      new THREE.BoxGeometry(1.15, 0.16, len),
+      makeMat(0xF8FAFC, { roughness: 0.42, emissive: 0x2563EB, emissiveIntensity: 0.10 })
     );
     deck.receiveShadow = true;
     const stripe = new THREE.Mesh(
-      new THREE.BoxGeometry(0.18, 0.18, Math.max(0.5, dist - 6.2)),
+      new THREE.BoxGeometry(0.18, 0.04, Math.max(0.4, len - 0.3)),
       makeMat(0x3B82F6, { emissive: 0x3B82F6, emissiveIntensity: 0.35 })
     );
+    stripe.position.y = 0.09;
     grp.add(deck, stripe);
     grp.position.copy(va).add(vb).multiplyScalar(0.5);
-    grp.position.y -= 0.06;
-    grp.lookAt(vb);
+    grp.position.y -= 0.18;
+    grp.lookAt(vb.x, grp.position.y, vb.z);
     return grp;
   }
 
@@ -505,10 +512,13 @@
       scene.add(zoneObjs[zName]);
     }
     const links = [
-      ["home_desk", "transit_bridge"], ["home_desk", "night_apartment"], ["home_desk", "cafe_table"],
-      ["transit_bridge", "office_tower"], ["transit_bridge", "cafe_table"],
-      ["cafe_table", "campus_quad"], ["office_tower", "airport_gate"],
-      ["campus_quad", "airport_gate"], ["airport_gate", "horizon_overlook"], ["office_tower", "horizon_overlook"],
+      ["night_apartment", "home_desk"],
+      ["home_desk", "cafe_table"],
+      ["cafe_table", "transit_bridge"],
+      ["transit_bridge", "office_tower"],
+      ["office_tower", "campus_quad"],
+      ["campus_quad", "airport_gate"],
+      ["airport_gate", "horizon_overlook"],
     ];
     for (const [a, b] of links) scene.add(buildBridge(ZONE_POS[a], ZONE_POS[b]));
 

@@ -1,0 +1,3720 @@
+{
+ "id": "roommate_solo",
+ "cat": "money",
+ "order": 21,
+ "category": "Tài chính & Đời sống",
+ "minutes": 6,
+ "version": "2.0",
+ "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
+ "duo": false,
+ "title": "Tiếng ồn và cái giá của sự yên tĩnh",
+ "question": "Tiếng ồn và cái giá của sự yên tĩnh",
+ "blurb": "Tiếng ồn từ bạn cùng phòng đang phá hỏng giấc ngủ của bạn, nhưng sự yên tĩnh lại đi kèm với một cái giá. Ba lối thoát, mỗi lối đều có những chi phí ẩn riêng.",
+ "anim": [
+  "apartment",
+  {
+   "time": "day",
+   "obj": "keycard_lease"
+  }
+ ],
+ "queries": [
+  "合租省钱 还是 整租独居 幸福感 真实体验"
+ ],
+ "indicators": [
+  {
+   "id": "sleep_quality",
+   "icon": "heart",
+   "start": 50,
+   "label": "Chất lượng giấc ngủ",
+   "hint": "Cảm giác được nghỉ ngơi mỗi sáng."
+  },
+  {
+   "id": "monthly_cash_flow",
+   "icon": "wallet",
+   "start": 50,
+   "label": "Dòng tiền hàng tháng",
+   "hint": "Số tiền còn lại sau khi trả tiền nhà và hóa đơn."
+  },
+  {
+   "id": "commute_time",
+   "icon": "clock",
+   "start": 50,
+   "label": "Thời gian đi lại",
+   "hint": "Số phút mất đi mỗi ngày vì di chuyển."
+  },
+  {
+   "id": "social_connection",
+   "icon": "users",
+   "start": 50,
+   "label": "Kết nối xã hội",
+   "hint": "Cảm giác thuộc về và tương tác hàng ngày."
+  },
+  {
+   "id": "housing_stability",
+   "icon": "door",
+   "start": 50,
+   "label": "Sự ổn định chỗ ở",
+   "hint": "Mức độ an toàn và dễ đoán của hợp đồng thuê."
+  }
+ ],
+ "profile": [
+  {
+   "id": "income_share",
+   "label": "Hiện tại bạn dành bao nhiêu phần trăm thu nhập hàng tháng cho tiền nhà?",
+   "type": "select",
+   "why": "Điều này quyết định bạn có thể bỏ thêm bao nhiêu cho sự yên tĩnh.",
+   "options": [
+    [
+     "low",
+     "Dưới 30%"
+    ],
+    [
+     "mid",
+     "30% đến 45%"
+    ],
+    [
+     "high",
+     "Trên 45%"
+    ]
+   ]
+  },
+  {
+   "id": "noise_tolerance",
+   "label": "Tiếng ồn ban đêm thực sự làm phiền bạn đến mức nào?",
+   "type": "select",
+   "why": "Điều này định hình giá trị của một nơi ở riêng đối với bạn.",
+   "options": [
+    [
+     "low",
+     "Tôi có thể ngủ qua hầu hết mọi thứ"
+    ],
+    [
+     "mid",
+     "Nó làm tôi khó chịu nhưng tôi vẫn chịu được"
+    ],
+    [
+     "high",
+     "Tôi thức giấc và không thể ngủ lại"
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "A",
+   "title": "Căn hộ studio riêng, cùng khu phố",
+   "summary": "Trả gần gấp đôi tiền thuê cho một studio yên tĩnh cách chỗ ở hiện tại vài phút.",
+   "prologue": "Bạn xem một căn studio 28 mét vuông cách đó hai con phố. Tường dày, phố yên tĩnh, và chủ nhà muốn tiền tháng đầu cộng hai tháng tiền cọc. Tiền thuê hiện tại của bạn là 2.800; căn này là 5.200. Bạn đứng trong căn phòng trống và chỉ nghe thấy tiếng xe buýt xa xa.",
+   "best": [
+    "Giấc ngủ được cải thiện trong tuần đầu tiên, không thay đổi thời gian đi lại",
+    "Toàn quyền kiểm soát không gian và lịch trình của bạn"
+   ],
+   "costs": [
+    "Tiền nhà chiếm khoảng 55% thu nhập ròng của bạn",
+    "Tiền cọc rút cạn một nửa quỹ khẩn cấp của bạn"
+   ],
+   "assumptions": [
+    "Công việc của bạn ổn định trong 12 tháng tới",
+    "Bạn có thể cắt giảm các chi tiêu khác ít nhất 1.500 mỗi tháng"
+   ],
+   "zone": "night_apartment",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "contract",
+   "start_event": "a1",
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "B",
+   "title": "Căn hộ một phòng ngủ giá phải chăng, xa hơn",
+   "summary": "Chuyển ra xa 40 phút để có một căn hộ một phòng ngủ với giá 3.400, đổi thời gian đi lại lấy không gian và sự yên tĩnh.",
+   "prologue": "Tin đăng cho thấy một căn hộ một phòng ngủ sáng sủa gần cuối tuyến metro. Tiền thuê là 3.400, đã bao gồm tiện ích. Vấn đề là: thời gian đi lại từ cửa đến cửa của bạn tăng từ 25 lên 65 phút. Bạn hình dung thêm một giờ trên chuyến tàu đông đúc, rồi lại hình dung một cánh cửa phòng ngủ đóng lại.",
+   "best": [
+    "Có cửa phòng ngủ thật sự và không chung tường với bạn cùng phòng",
+    "Tiền thuê vẫn gần với ngân sách hiện tại của bạn"
+   ],
+   "costs": [
+    "Thêm khoảng 80 phút đi lại mỗi ngày làm việc",
+    "Ít thời gian gặp gỡ bạn bè ở trung tâm thành phố hơn"
+   ],
+   "assumptions": [
+    "Công ty của bạn giữ giờ làm việc hành chính tiêu chuẩn",
+    "Tuyến metro vẫn đáng tin cậy trong giờ cao điểm"
+   ],
+   "zone": "transit_bridge",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "suitcase",
+   "start_event": "b1",
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "C",
+   "title": "Một người bạn cùng nhà yên tĩnh được kiểm tra kỹ lưỡng",
+   "summary": "Tìm một người bạn cùng nhà có cùng lối sống qua phỏng vấn và thử nghiệm qua đêm, chia sẻ căn hộ hai phòng ngủ.",
+   "prologue": "Bạn đăng một tin chi tiết: giờ yên tĩnh sau 10 giờ tối, không tiệc tùng, lịch dọn dẹp chung. Mười hai người trả lời. Bạn sắp xếp các buổi cà phê, hỏi về ca làm việc và thói quen ngủ, và mời người bạn thấy phù hợp nhất đến thử một cuối tuần. Tiền thuê chia đôi sẽ là 1.900 mỗi người.",
+   "best": [
+    "Tiền thuê giảm xuống dưới phần hiện tại của bạn trong khi có thêm phòng khách",
+    "Một người bạn cùng nhà hợp tính có thể trở thành bạn thật sự"
+   ],
+   "costs": [
+    "Mất vài tuần phỏng vấn và kiểm tra thông tin",
+    "Rủi ro là người bạn cùng nhà yên tĩnh đó lại khác sau khi chuyển vào"
+   ],
+   "assumptions": [
+    "Bạn có thể sàng lọc ứng viên kỹ lưỡng trước khi ký hợp đồng",
+    "Hợp đồng thuê cho phép thêm hoặc thay người thuê"
+   ],
+   "zone": "cafe_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "laptop",
+   "start_event": "c1",
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "start": {}
+  }
+ ],
+ "events": {
+  "a1": {
+   "id": "a1",
+   "chapter": "Tháng 1",
+   "title": "Ký hợp đồng thuê yên tĩnh",
+   "narrative": "Bút của bạn lơ lửng trên bản hợp đồng thuê nhà. Chủ nhà gõ chân sốt ruột. Ứng dụng ngân hàng hiện 5.200 đang rời đi và chỉ còn 3.100 cho mọi thứ khác. Sự yên tĩnh là thật, nhưng phép tính cũng vậy.",
+   "prompt": "Bạn có ký hợp đồng thuê studio yên tĩnh không?",
+   "scene": {
+    "caption": "Studio trống, ánh sáng chiều muộn, một bản hợp đồng trên sàn."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "Tiền đặt cọc và tiền thuê sẽ khiến bạn chật vật, nhưng sự im lặng đã làm dịu thần kinh bạn.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ký hợp đồng",
+     "tradeoff": "Căng thẳng tài chính để có bình yên ngay lập tức.",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 12,
+      "housing_stability": 12
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Đêm yên tĩnh, ví rỗng",
+       "text": "Bạn ngủ sâu lần đầu tiên sau nhiều tháng. Sự im lặng là một thứ xa xỉ mà bạn hầu như không đủ khả năng, nhưng tâm trí bạn thấy rõ ràng hơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 12,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Sự kìm kẹp của chủ nhà",
+       "text": "Chủ nhà đòi thêm tiền đặt cọc vì 'hao mòn'. Bạn trả, nhưng lòng oán giận tăng lên. Sự yên tĩnh giờ bị che khuất bởi lo lắng tài chính.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 1000
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Thương lượng tiền đặt cọc",
+     "tradeoff": "Mạo hiểm mất studio để có đệm tài chính tốt hơn.",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 10,
+      "housing_stability": 10
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Chủ nhà nhượng bộ",
+       "text": "Ông ta càu nhàu nhưng chấp nhận đặt cọc một tháng. Bạn dọn vào với chút dư dả, dù tường giờ có vẻ mỏng hơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Thỏa thuận đổ vỡ",
+       "text": "Ông ta từ chối và cho người khác thuê. Bạn quay lại với bạn cùng phòng ồn ào, nhưng ví tiền còn nguyên. Cuộc tìm kiếm tiếp tục.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -10,
+        "housing_stability": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Bỏ đi",
+     "tradeoff": "Tiếp tục tìm kiếm sự cân bằng tốt hơn.",
+     "deltas": {
+      "monthly_cash_flow": 0,
+      "sleep_quality": -5,
+      "housing_stability": -10
+     },
+     "zone": "home_desk",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Một lựa chọn tốt hơn xuất hiện",
+       "text": "Một người bạn nhắc đến studio yên tĩnh xa hơn một chút với giá 4.200. Bạn đến thăm và cảm thấy hy vọng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "commute_time": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "commute_time": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Tiếng ồn bạn cùng phòng trở lại",
+       "text": "Bạn quay về chỗ cũ. Tiếng ồn có vẻ to hơn bao giờ hết, và giấc ngủ của bạn bị ảnh hưởng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -12,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "Tháng 4",
+   "title": "Đà yên tĩnh",
+   "narrative": "Ba tháng trôi qua, giấc ngủ của bạn sâu và tâm trí minh mẫn. Nhưng số dư ngân hàng gần như bằng không, và một đồng nghiệp mời bạn đi ăn tối đắt tiền. Sự yên tĩnh đang hiệu quả, nhưng các con số thì không.",
+   "prompt": "Bạn xử lý lời mời xã hội như thế nào?",
+   "scene": {
+    "caption": "Studio về đêm, laptop mở bảng tính ngân sách, điện thoại rung với tin nhắn mời."
+   },
+   "zone": "night_apartment",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Giấc ngủ của bạn được cải thiện, nhưng dòng tiền đang nguy hiểm. Kết nối xã hội đang tuột dốc.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Từ chối và lập ngân sách",
+     "tradeoff": "Tiết kiệm tiền nhưng có nguy cơ bị cô lập.",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "social_connection": -10
+     },
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Dư dả tài chính",
+       "text": "Bạn bỏ qua bữa tối và nấu ăn ở nhà. Ví tiền cảm ơn bạn, nhưng bạn thấy một nỗi cô đơn nhói lên.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Đồng nghiệp để ý",
+       "text": "Đồng nghiệp hỏi bạn có đang tránh họ không. Bạn giải thích ngân sách của mình, và họ đề nghị đi chơi miễn phí lần sau.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -5,
+        "monthly_cash_flow": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Đi nhưng chi ít",
+     "tradeoff": "Duy trì kết nối trong khi hạn chế chi tiêu.",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "social_connection": 10
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Buổi tối cân bằng",
+       "text": "Bạn chỉ gọi một ly và tận hưởng cuộc trò chuyện. Bạn ra về cảm thấy kết nối mà không phá vỡ ngân sách.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 12,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Áp lực bạn bè",
+       "text": "Bạn bè thúc ép bạn chia sẻ món khai vị và đồ uống. Bạn nhượng bộ và chi nhiều hơn dự định.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "social_connection": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đề nghị đi chơi miễn phí",
+     "tradeoff": "Xây dựng kết nối mà không tốn tiền.",
+     "deltas": {
+      "monthly_cash_flow": 0,
+      "social_connection": 12
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Đi dạo công viên",
+       "text": "Bạn mời đồng nghiệp đi dạo trong công viên. Họ đồng ý, và bạn có một khoảng thời gian tuyệt vời miễn phí.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 12,
+        "monthly_cash_flow": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Họ từ chối",
+       "text": "Họ có vẻ hờ hững và hủy vào phút chót. Bạn dành buổi tối một mình, cảm thấy hơi bị từ chối.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -5,
+        "monthly_cash_flow": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "Tháng 4",
+   "title": "Ma sát và nghi ngờ",
+   "narrative": "Studio yên tĩnh, nhưng ví tiền bạn gào thét. Bạn bắt đầu bỏ bữa và né tránh bạn bè. Chủ nhà gửi email về việc tăng tiền thuê. Bạn tự hỏi liệu sự yên tĩnh có đáng giá.",
+   "prompt": "Bạn phản ứng thế nào với việc tăng tiền thuê?",
+   "scene": {
+    "caption": "Bàn làm việc trong studio đầy hóa đơn, laptop hiện email từ chủ nhà."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "storm",
+   "actorMode": "solo",
+   "prop": "laptop",
+   "why": {
+    "text": "Áp lực tài chính đang tăng, và sự yên tĩnh không còn là chiến thắng nữa.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Phản đối",
+     "tradeoff": "Mạo hiểm bị đuổi nhà để giảm bớt gánh nặng tài chính.",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "housing_stability": -12
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Chủ nhà nhượng bộ",
+       "text": "Bạn viện dẫn điều khoản hợp đồng, và chủ nhà hủy việc tăng giá. Bạn thấy một chiến thắng nhỏ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Trả đũa",
+       "text": "Chủ nhà trở nên thù địch và đe dọa đuổi nhà. Căng thẳng phá hỏng giấc ngủ của bạn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -12,
+        "housing_stability": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Trả tiền và cắt giảm chi phí",
+     "tradeoff": "Chấp nhận tăng giá và thắt lưng buộc bụng.",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Sống tiết kiệm",
+       "text": "Bạn hủy đăng ký và nấu ăn ở nhà. Khó khăn, nhưng bạn xoay xở được.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 800
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Nợ nần chồng chất",
+       "text": "Bạn đưa khoản tăng vào thẻ tín dụng. Số dư tăng lên, và lo lắng khiến bạn thức trắng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Tìm chỗ mới",
+     "tradeoff": "Bắt đầu lại với hy vọng có thỏa thuận tốt hơn.",
+     "deltas": {
+      "housing_stability": -10,
+      "monthly_cash_flow": -12
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Tìm được lựa chọn rẻ hơn",
+       "text": "Bạn thấy quảng cáo studio xa hơn với giá 4.000. Đi lại lâu hơn, nhưng tiết kiệm là thật.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "commute_time": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "commute_time": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Không có gì tốt hơn",
+       "text": "Mọi nơi đều ồn ào hoặc đắt đỏ. Bạn nhận ra mình đã có điều tốt và hối tiếc vì không ở lại.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": -12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "Tháng 8",
+   "title": "Tìm lại cân bằng",
+   "narrative": "Bạn đã ổn định trong studio, nhưng căng thẳng tài chính đã dịu bớt. Bạn học nấu ăn, tìm sở thích miễn phí, và thậm chí kết bạn ở thư viện. Tuy nhiên, tiền thuê vẫn loom.",
+   "prompt": "Một cơ hội kiếm thêm tiền xuất hiện: công việc tự do ăn vào những buổi tối yên tĩnh của bạn.",
+   "scene": {
+    "caption": "Studio lúc hoàng hôn, laptop mở hợp đồng tự do, căn phòng yên bình nhưng tâm trí bạn bồn chồn."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "Giấc ngủ và đời sống xã hội của bạn đã cải thiện, nhưng dòng tiền vẫn eo hẹp. Công việc này có thể giúp.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Nhận việc",
+     "tradeoff": "Nhiều tiền hơn nhưng ít ngủ và ít thời gian yên tĩnh.",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "sleep_quality": -10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Thêm tiền",
+       "text": "Công việc đòi hỏi cao, nhưng 800 thêm mỗi tháng cho bạn dư dả. Bạn hy sinh một chút giấc ngủ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Kiệt sức",
+       "text": "Bạn vật lộn để theo kịp, và giấc ngủ giảm mạnh. Số tiền thêm không đáng với sự kiệt quệ.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "sleep_quality": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Từ chối và tập trung nghỉ ngơi",
+     "tradeoff": "Bảo vệ giấc ngủ nhưng vẫn chật vật tài chính.",
+     "deltas": {
+      "monthly_cash_flow": 0,
+      "sleep_quality": 10
+     },
+     "zone": "night_apartment",
+     "action": "look_horizon",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Buổi tối yên bình",
+       "text": "Bạn tận hưởng studio yên tĩnh và ngủ sâu. Ngân sách eo hẹp, nhưng bạn thấy khỏe mạnh.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 12,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 65
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Lo lắng về tiền",
+       "text": "Không có thu nhập thêm, bạn nằm thức lo về hóa đơn. Sự yên tĩnh không giúp được gì.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -5,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 600
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Thương lượng bán thời gian",
+     "tradeoff": "Cân bằng thu nhập và nghỉ ngơi.",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "sleep_quality": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Thỏa thuận linh hoạt",
+       "text": "Khách hàng đồng ý giảm giờ. Bạn kiếm thêm tiền mà không mất quá nhiều giấc ngủ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Khách hàng bỏ đi",
+       "text": "Họ cần người toàn thời gian và rút lại lời đề nghị. Bạn quay về vạch xuất phát.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": 0,
+        "sleep_quality": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 700
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "a4": {
+   "id": "a4",
+   "chapter": "Tháng 12",
+   "title": "Tổng kết năm",
+   "narrative": "Một năm trong studio yên tĩnh. Giấc ngủ của bạn tốt hơn, nhưng tiết kiệm đã hết. Hợp đồng gia hạn nằm trên bàn. Bạn phải quyết định: ở lại, thương lượng lại, hay rời đi.",
+   "prompt": "Bạn làm gì khi hết hạn hợp đồng?",
+   "scene": {
+    "caption": "Studio lúc bình minh, giấy gia hạn hợp đồng trên bàn, ánh nắng tràn vào."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "Sự yên tĩnh tốt cho giấc ngủ của bạn, nhưng chi phí tài chính là thật. Bạn cần một kế hoạch bền vững.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Gia hạn hợp đồng",
+     "tradeoff": "Tiếp tục cuộc sống yên tĩnh nhưng hao tài.",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 10,
+      "housing_stability": 12
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Ổn định và thanh thản",
+       "text": "Bạn ký gia hạn, chấp nhận căng thẳng tài chính vì sự tỉnh táo. Sự yên tĩnh là nơi trú ẩn của bạn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 10,
+        "housing_stability": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Căng thẳng tài chính",
+       "text": "Tiền thuê ăn vào tiết kiệm. Bạn nằm thức lo về tiền, và sự yên tĩnh giống như một cái bẫy.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Thương lượng giảm giá thuê",
+     "tradeoff": "Mạo hiểm mất studio để giảm bớt gánh nặng tài chính.",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "housing_stability": -10
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Chủ nhà đồng ý",
+       "text": "Bạn lập luận và chủ nhà giảm giá thuê 300. Bạn ở lại, nhẹ nhõm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Thương lượng thất bại",
+       "text": "Chủ nhà từ chối. Bạn phải quyết định ở hay đi, nhưng sự không chắc chắn khiến bạn căng thẳng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": 0,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Dọn đi",
+     "tradeoff": "Từ bỏ sự yên tĩnh để giảm bớt gánh nặng tài chính.",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "sleep_quality": -12,
+      "housing_stability": -12
+     },
+     "zone": "transit_bridge",
+     "action": "wait_luggage",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Khởi đầu mới",
+       "text": "Bạn tìm được chỗ rẻ hơn với đi lại xa hơn. Tiếng ồn trở lại, nhưng ví tiền bạn dễ thở hơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "commute_time": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 1000
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Hối tiếc",
+       "text": "Chỗ mới ồn ào và xa. Bạn nhớ studio yên tĩnh và nhận ra mình đã coi thường nó.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -12,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "Tháng 1",
+   "title": "Tiếng chuông báo thức 5:30 sáng đầu tiên",
+   "narrative": "Bạn ký hợp đồng thuê căn hộ một phòng ngủ. Sáng đầu tiên, chuông báo thức vang lên lúc 5:30. Căn hộ im lặng đến dễ chịu, nhưng chặng đường đi làm đang chờ đợi. Bạn lê mình đến ga, ôm chặt bình giữ nhiệt, tự hỏi liệu sự yên tĩnh có đáng để dậy sớm không.",
+   "prompt": "Bạn xử lý chặng đường đi làm mới như thế nào?",
+   "scene": {
+    "caption": "Bạn đứng trên sân ga, tay cầm ly cà phê, khi đoàn tàu đến gần."
+   },
+   "zone": "transit_bridge",
+   "action": "wait_luggage",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "suitcase",
+   "why": {
+    "text": "Sự đánh đổi giữa giấc ngủ và không gian bắt đầu từ bây giờ.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Đón nhận việc dậy sớm: tận dụng thời gian trên tàu để đọc sách",
+     "tradeoff": "Ít ngủ hơn, nhưng có thêm thời gian riêng",
+     "deltas": {
+      "sleep_quality": -5,
+      "commute_time": 5,
+      "social_connection": 2
+     },
+     "zone": "transit_bridge",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "diploma",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Một thói quen mới",
+       "text": "Bạn đọc xong hai cuốn sách trong một tháng và cảm thấy có thành tựu một cách kỳ lạ, dù mắt bạn sụp xuống lúc 9 giờ tối.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": -5,
+        "social_connection": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Kiệt sức chiến thắng",
+       "text": "Bạn ngủ gật và bỏ lỡ trạm dừng, đến muộn và cáu kỉnh. Căn hộ yên tĩnh giờ như một phần thưởng xa vời.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -10,
+        "commute_time": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Ngủ trưa trên tàu để bù giấc",
+     "tradeoff": "Ít thời gian làm việc hơn, nhưng được nghỉ ngơi nhiều hơn",
+     "deltas": {
+      "sleep_quality": 5,
+      "commute_time": 0,
+      "social_connection": -2
+     },
+     "zone": "transit_bridge",
+     "action": "wait_luggage",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Nạp lại năng lượng",
+       "text": "Bạn đến chỗ làm tỉnh táo hơn, dù có lần bỏ lỡ trạm và phải quay lại.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "commute_time": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Cảm giác tội lỗi",
+       "text": "Bạn cảm thấy lười biếng và không hiệu quả, và sếp để ý việc bạn đến muộn sau khi bỏ lỡ trạm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": 0,
+        "commute_time": 10,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đầu tư tai nghe chống ồn cho chuyến đi",
+     "tradeoff": "Tiêu tiền để đổi lấy sự yên bình",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 2,
+      "commute_time": 0
+     },
+     "zone": "transit_bridge",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Nơi trú ẩn trên đường",
+       "text": "Tai nghe chặn tiếng ồn ào, và bạn đến nơi bình tĩnh hơn, dù ví tiền nhẹ đi.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 300
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Hối hận vì mua",
+       "text": "Tai nghe rất tuyệt, nhưng bạn nhận ra mình có thể tiết kiệm số tiền đó cho ngày mưa.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": 1
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 200
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "Tháng 4",
+   "title": "Nhịp điệu yên tĩnh",
+   "narrative": "Bốn tháng trôi qua, bạn đã thích nghi. Những buổi sáng sớm đã thành thói quen, và căn hộ yên bình là một nơi trú ẩn. Giấc ngủ của bạn đã cải thiện, và bạn bắt đầu mời bạn bè đến ăn tối. Nhưng chặng đường đi làm vẫn ngốn hai giờ mỗi ngày.",
+   "prompt": "Bạn xây dựng trên đà này như thế nào?",
+   "scene": {
+    "caption": "Bạn tổ chức một bữa tối nhỏ trong phòng khách sáng sủa, yên tĩnh."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "coin_stack",
+   "why": {
+    "text": "Sự yên tĩnh đang mang lại kết quả, nhưng chặng đường đi làm vẫn là một khoản thuế.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Thương lượng làm việc từ xa hai ngày một tuần",
+     "tradeoff": "Ít đi lại hơn, nhưng nhiều phiền nhiễu ở nhà hơn",
+     "deltas": {
+      "commute_time": -12,
+      "social_connection": -5,
+      "monthly_cash_flow": 12
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Được chấp thuận linh hoạt",
+       "text": "Sếp đồng ý cho thử nghiệm. Bạn tiết kiệm chi phí đi lại và thích ăn trưa ở nhà, dù nhớ những câu chuyện phiếm ở văn phòng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "commute_time": -12,
+        "social_connection": -5,
+        "monthly_cash_flow": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Yêu cầu bị từ chối",
+       "text": "Sếp khăng khăng yêu cầu có mặt trực tiếp. Chặng đường đi làm tiếp tục, và bạn cảm thấy chán nản.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "commute_time": 0,
+        "social_connection": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Tham gia câu lạc bộ địa phương để gặp gỡ hàng xóm",
+     "tradeoff": "Cam kết thời gian, nhưng cộng đồng mạnh hơn",
+     "deltas": {
+      "social_connection": 12,
+      "commute_time": 5,
+      "sleep_quality": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "diploma",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Bạn mới",
+       "text": "Bạn tham gia nhóm đi bộ đường dài cuối tuần và cảm thấy kết nối hơn, dù hy sinh một chút giấc ngủ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Thất vọng vì nhóm kết bè phái",
+       "text": "Nhóm có tính bè phái và bạn cảm thấy lạc lõng. Bạn rời đi sớm, tự hỏi tại sao mình lại bận tâm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -5,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Bắt đầu công việc phụ tại nhà",
+     "tradeoff": "Thêm thu nhập, nhưng ít thời gian rảnh hơn",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "sleep_quality": -10,
+      "social_connection": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Công việc phụ sinh lời",
+       "text": "Công việc tự do của bạn khởi sắc, mang lại thêm tiền, nhưng những đêm muộn cắt vào giấc ngủ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Kiệt sức",
+       "text": "Công việc phụ dần tàn lụi, và bạn kiệt sức mà chẳng được gì.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": 12,
+        "sleep_quality": -12,
+        "social_connection": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "Tháng 4",
+   "title": "Những vết nứt xuất hiện",
+   "narrative": "Chặng đường đi làm đang bào mòn bạn. Bạn liên tục mệt mỏi, và đời sống xã hội của bạn đã thu hẹp. Một buổi tối, bạn gắt gỏng với một người bạn qua điện thoại. Căn hộ yên tĩnh giờ giống như sự cô lập hơn là nơi trú ẩn.",
+   "prompt": "Bạn giải quyết căng thẳng ngày càng tăng như thế nào?",
+   "scene": {
+    "caption": "Bạn ngồi một mình trên ghế sofa, nhìn chằm chằm vào tường, điện thoại trong tay."
+   },
+   "zone": "night_apartment",
+   "action": "look_horizon",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "Sự đánh đổi đang ảnh hưởng đến sức khỏe tinh thần của bạn.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Nói chuyện với sếp về giờ làm linh hoạt",
+     "tradeoff": "Có thể giảm bớt, nhưng nguy cơ xung đột",
+     "deltas": {
+      "commute_time": -10,
+      "social_connection": 5,
+      "monthly_cash_flow": -12
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Sếp thấu hiểu",
+       "text": "Sếp cho phép bạn bắt đầu muộn hơn, giảm bớt căng thẳng buổi sáng, dù bạn bị giảm lương một chút.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "commute_time": -10,
+        "monthly_cash_flow": -12,
+        "sleep_quality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Phản hồi thiếu thông cảm",
+       "text": "Sếp gạt bỏ yêu cầu của bạn, ngụ ý rằng bạn nên biết ơn vì có việc làm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -10,
+        "monthly_cash_flow": 0
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Chuyển đến gần thành phố hơn, dù phải ở nơi nhỏ hơn",
+     "tradeoff": "Đi làm ngắn hơn, nhưng ít không gian hơn và giá thuê cao hơn",
+     "deltas": {
+      "commute_time": -12,
+      "monthly_cash_flow": -12,
+      "housing_stability": -10
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Gần hơn và hạnh phúc hơn",
+       "text": "Bạn tìm được một căn hộ studio gần chỗ làm. Chặng đường đi làm thật dễ dàng, nhưng tiền thuê tăng gấp đôi và không gian thu hẹp.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "commute_time": -12,
+        "monthly_cash_flow": -12,
+        "housing_stability": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Căng thẳng khi chuyển nhà",
+       "text": "Việc chuyển nhà hỗn loạn, và bạn kết thúc ở một tòa nhà ồn ào. Bạn hối hận về quyết định này.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "commute_time": -12,
+        "monthly_cash_flow": -12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Tìm chuyên gia trị liệu để đối phó với căng thẳng",
+     "tradeoff": "Tốn tiền, nhưng cải thiện sức khỏe tinh thần",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 5,
+      "social_connection": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "diploma",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Đối phó tốt hơn",
+       "text": "Trị liệu giúp bạn quản lý căng thẳng, và bạn bắt đầu ngủ ngon hơn, dù đó là một gánh nặng tài chính.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": 5,
+        "social_connection": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 300
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Không phù hợp",
+       "text": "Bạn không hợp với chuyên gia trị liệu và cảm thấy mình đã lãng phí tiền bạc và thời gian.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 200
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "Tháng 8",
+   "title": "Tìm kiếm sự cân bằng",
+   "narrative": "Bạn đã thực hiện những điều chỉnh và cuộc sống có vẻ dễ quản lý hơn. Căn hộ vẫn là nơi trú ẩn, và bạn đã tìm ra cách đối phó với chặng đường đi làm. Nhưng một thách thức mới xuất hiện: chủ nhà thông báo tăng tiền thuê.",
+   "prompt": "Bạn phản ứng thế nào với việc tăng tiền thuê?",
+   "scene": {
+    "caption": "Bạn đọc lá thư từ chủ nhà, lông mày nhíu lại."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "day",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "Sự ổn định nhà ở bị đe dọa bởi chi phí tăng cao.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Thương lượng với chủ nhà",
+     "tradeoff": "Có thể tiết kiệm, nhưng nguy cơ căng thẳng",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "housing_stability": 10
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Thương lượng thành công",
+       "text": "Chủ nhà đồng ý mức tăng nhỏ hơn, và bạn cảm thấy nhẹ nhõm, dù mối quan hệ có chút căng thẳng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "housing_stability": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Thương lượng thất bại",
+       "text": "Chủ nhà từ chối nhượng bộ, và bạn cảm thấy bất lực.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "housing_stability": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Chấp nhận mức tăng và cắt giảm các chi phí khác",
+     "tradeoff": "Căng thẳng tài chính, nhưng ổn định",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": -5,
+      "social_connection": -5
+     },
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Ngân sách eo hẹp",
+       "text": "Bạn cắt giảm ăn ngoài và giải trí. Thật khó khăn, nhưng bạn giữ được nhà.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 200
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Cạn kiệt",
+       "text": "Chi phí tăng thêm rút cạn tiết kiệm của bạn nhanh hơn dự kiến, và bạn lo lắng về tương lai.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "monthly_cash_flow": -12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 100
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Cân nhắc chuyển nhà lần nữa, có thể đến khu vực rẻ hơn",
+     "tradeoff": "Có thể tiết kiệm, nhưng xáo trộn",
+     "deltas": {
+      "housing_stability": -12,
+      "commute_time": 10,
+      "monthly_cash_flow": 12
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Khởi đầu mới",
+       "text": "Bạn tìm được một nơi rẻ hơn ở xa hơn, tiết kiệm tiền nhưng tăng thêm chặng đường đi làm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "housing_stability": -12,
+        "commute_time": 10,
+        "monthly_cash_flow": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 200
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Ác mộng chuyển nhà",
+       "text": "Việc chuyển nhà căng thẳng, và nơi mới có những vấn đề ẩn. Bạn hối hận.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": -12,
+        "commute_time": 12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "Tháng 12",
+   "title": "Nhìn lại một năm",
+   "narrative": "Một năm đã trôi qua kể từ khi bạn chọn căn hộ một phòng ngủ giá phải chăng. Bạn đã trải qua những chặng đường đi làm, tăng tiền thuê, và những thăng trầm cá nhân. Giờ đây, bạn suy ngẫm xem sự đánh đổi có đáng không.",
+   "prompt": "Nhìn lại, bạn quyết định điều gì?",
+   "scene": {
+    "caption": "Bạn đứng trên ban công, nhìn ra đường chân trời thành phố lúc hoàng hôn."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "compass",
+   "why": {
+    "text": "Những trải nghiệm trong năm định hình quan điểm của bạn về nhà và hạnh phúc.",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ở lại thêm một năm",
+     "tradeoff": "Tiếp tục thói quen đã biết",
+     "deltas": {
+      "housing_stability": 10,
+      "commute_time": 0,
+      "social_connection": 0
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Mãn nguyện",
+       "text": "Bạn nhận ra sự yên tĩnh và không gian xứng đáng với chặng đường đi làm. Bạn gia hạn hợp đồng thuê với cảm giác bình yên.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "housing_stability": 10,
+        "sleep_quality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Bồn chồn",
+       "text": "Bạn cảm thấy bị mắc kẹt trong lối mòn. Chặng đường đi làm vẫn làm bạn khó chịu, và bạn tự hỏi liệu mình có nên chuyển đến gần hơn không.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": 5,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Chuyển về thành phố",
+     "tradeoff": "Đi làm ngắn hơn, nhưng giá thuê cao hơn và ít không gian hơn",
+     "deltas": {
+      "commute_time": -12,
+      "monthly_cash_flow": -12,
+      "housing_stability": -12
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Ánh đèn thành phố",
+       "text": "Bạn tìm được một studio nhỏ ở trung tâm. Chặng đường đi làm ngắn, và bạn thích năng lượng nơi đây, dù ví tiền đau đớn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "commute_time": -12,
+        "monthly_cash_flow": -12,
+        "social_connection": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Hối hận",
+       "text": "Thành phố ồn ào và đắt đỏ. Bạn nhớ căn hộ yên tĩnh của mình và tự hỏi liệu mình có sai lầm không.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "commute_time": -12,
+        "monthly_cash_flow": -12,
+        "sleep_quality": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Tìm giải pháp trung dung: một nơi có chặng đi làm ngắn hơn nhưng vẫn phải chăng",
+     "tradeoff": "Thỏa hiệp cả về không gian và chặng đi làm",
+     "deltas": {
+      "commute_time": -12,
+      "monthly_cash_flow": -12,
+      "housing_stability": -10
+     },
+     "zone": "cafe_table",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Cuộc sống cân bằng",
+       "text": "Bạn tìm được một căn hộ một phòng ngủ gần hơn một chút. Chặng đi làm tốt hơn, và bạn vẫn có không gian.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "commute_time": -12,
+        "monthly_cash_flow": -12,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Nỗi buồn thỏa hiệp",
+       "text": "Nơi mới không rẻ cũng không gần. Bạn cảm thấy mình chẳng được gì.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "commute_time": -10,
+        "monthly_cash_flow": -12,
+        "housing_stability": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 100
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "Tháng 1",
+   "title": "Cuối tuần thử thách",
+   "narrative": "Maya, một y tá trực đêm, đến với một chiếc vali và một lịch ngủ in sẵn. Cô ấy rón rén lúc 6 giờ sáng, nhưng cái tắm lúc 3 giờ sáng của cô ấy đánh thức bạn. Lúc uống cà phê, cô ấy hỏi: 'Áp lực nước lúc nào cũng ồn thế à?' Cả hai cùng cười, nhưng mắt bạn giật giật.",
+   "prompt": "Maya trầm tính nhưng lịch sinh hoạt của cô ấy xung đột với bạn. Bạn xử lý cuối tuần thử thách này thế nào?",
+   "scene": {
+    "caption": "Vali của Maya bên cửa, mặt nạ ngủ của bạn trên quầy."
+   },
+   "zone": "home_desk",
+   "action": "talk_table",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "suitcase",
+   "why": {
+    "text": "Một cuối tuần thử thách bộc lộ những va chạm trước khi ký hợp đồng thuê nhà.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Đề xuất máy tạo tiếng ồn trắng và rèm cản sáng.",
+     "tradeoff": "Bỏ ra 120 đô ngay để cứu mối quan hệ ở ghép, nhưng cô ấy có thể vẫn thấy bị trách móc.",
+     "deltas": {
+      "sleep_quality": 5,
+      "monthly_cash_flow": -12,
+      "housing_stability": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Cô ấy đồng ý",
+       "text": "Maya chia đôi chi phí và cảm ơn bạn vì đã giải quyết vấn đề.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 8,
+        "housing_stability": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Cô ấy phật ý",
+       "text": "Maya thấy bị quản lý quá mức và tự hỏi liệu bạn có quá cứng nhắc không.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -5,
+        "housing_stability": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Đề nghị cô ấy điều chỉnh giờ tắm.",
+     "tradeoff": "Bảo vệ giấc ngủ của bạn, nhưng có nguy cơ tỏ ra cứng nhắc về ca trực bệnh viện của cô ấy.",
+     "deltas": {
+      "sleep_quality": 10,
+      "social_connection": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Cô ấy miễn cưỡng đồng ý",
+       "text": "Maya dời giờ tắm sang sau khi tan ca, nhưng sự căng thẳng vẫn còn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Cô ấy phản đối",
+       "text": "Maya nói ca trực của cô ấy không thể thay đổi và đặt câu hỏi về sự linh hoạt của bạn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -5,
+        "social_connection": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Quyết định cô ấy không phải người phù hợp.",
+     "tradeoff": "Cắt lỗ ngay, nhưng phải bắt đầu lại việc tìm người ở ghép và đối mặt thêm một tháng tự trả tiền thuê.",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "housing_stability": -10,
+      "sleep_quality": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Chia tay dứt khoát",
+       "text": "Hai người chia tay trong hòa bình, bạn thấy nhẹ nhõm nhưng cũng nặng nề vì phải tìm người mới.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 1000
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Lưỡng lự",
+       "text": "Bạn tự hỏi liệu mình có quá kén chọn khi Maya rời đi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -10,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "Tháng 4",
+   "title": "Ổn định chỗ ở",
+   "narrative": "Maya trả tiền thuê đúng hạn và giữ bếp sạch bóng. Bạn ngủ được gần như cả đêm. Nhưng khi một đồng nghiệp mời bạn đến tiệc sinh nhật, Maya cau mày khi bạn về muộn. 'Tôi tưởng chúng ta đã thống nhất là buổi tối yên tĩnh,' cô ấy nói.",
+   "prompt": "Sự trầm tính của Maya rất đáng tin, nhưng kỳ vọng của cô ấy đang lấn dần vào đời sống xã hội của bạn.",
+   "scene": {
+    "caption": "Bảng phân công việc nhà của Maya trên tủ lạnh, áo khoác của bạn vẫn còn trên người sau bữa tiệc."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Một mối quan hệ ở ghép tốt vẫn cần ranh giới trong việc giao lưu.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Nhắc lại thỏa thuận về giờ yên tĩnh.",
+     "tradeoff": "Giữ vững mốc 10 giờ tối, nhưng có nguy cơ thấy mình như khách trong chính nhà mình.",
+     "deltas": {
+      "sleep_quality": 10,
+      "social_connection": -10
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Cô ấy lùi bước",
+       "text": "Maya xin lỗi và thừa nhận cô ấy đã vượt quá giới hạn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "housing_stability": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Cô ấy cố chấp",
+       "text": "Maya cho rằng những buổi tối yên tĩnh chính là lý do cô ấy chọn bạn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -12,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Thương lượng một đêm về muộn mỗi tháng.",
+     "tradeoff": "Sự linh hoạt có thể làm dịu căng thẳng, nhưng có thể làm mờ quy tắc giờ yên tĩnh.",
+     "deltas": {
+      "social_connection": 10,
+      "sleep_quality": -5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Cô ấy đồng ý",
+       "text": "Maya nói miễn là bạn nhắn tin trước, cô ấy có thể chấp nhận.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 10,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Cô ấy do dự",
+       "text": "Maya lo rằng đây sẽ là bước đầu dẫn đến ồn ào.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": 5,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Mời Maya cùng đi lần sau.",
+     "tradeoff": "Cho cô ấy tham gia để xoa dịu nghi ngờ, nhưng có nguy cơ đời sống xã hội của bạn thành một màn song ca.",
+     "deltas": {
+      "social_connection": 12,
+      "sleep_quality": -5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Cô ấy sáng mắt lên",
+       "text": "Maya thừa nhận cô ấy cô đơn và rất muốn đi cùng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 12,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Cô ấy từ chối",
+       "text": "Maya nói tiệc tùng không phải sở thích của cô ấy và rút về phòng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": 5,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "Tháng 4",
+   "title": "Va chạm",
+   "narrative": "Những cái tắm lúc 3 giờ sáng của Maya thành nghi thức hằng đêm. Bạn tỉnh dậy uể oải, gắt gỏng với đồng nghiệp. Khi bạn đề nghị cô ấy chuyển sang buổi sáng, cô ấy thở dài. 'Tôi là y tá. Tôi không thể đổi ca trực.' Hợp đồng thuê nhà đứng tên cả hai người.",
+   "prompt": "Tiếng ồn đang bào mòn bạn, nhưng phá hợp đồng thuê tốn hai tháng tiền nhà.",
+   "scene": {
+    "caption": "Quầng thâm dưới mắt bạn, bộ đồ phẫu thuật của Maya vắt trên ghế."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Nợ giấc ngủ tích tụ, nhưng cái giá của việc rời đi cũng vậy.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Đề xuất tách lịch sinh hoạt trong thời gian thử.",
+     "tradeoff": "Đề nghị cô ấy tắm ở phòng gym một tháng, nhưng cô ấy có thể thấy đó là sự áp đặt.",
+     "deltas": {
+      "sleep_quality": 10,
+      "social_connection": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Cô ấy đồng ý thử",
+       "text": "Maya càu nhàu nhưng nói sẽ dùng phòng gym bệnh viện trong một tháng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 10,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "sleep_quality": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Cô ấy từ chối",
+       "text": "Maya nói như vậy không công bằng và bắt đầu tìm chỗ ở mới.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -5,
+        "housing_stability": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Mua nút tai và mặt nạ ngủ, rồi chịu đựng.",
+     "tradeoff": "Bỏ ra chút tiền để cố chịu đựng, nhưng sự bực bội có thể âm ỉ.",
+     "deltas": {
+      "sleep_quality": 5,
+      "monthly_cash_flow": -12
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Cũng đỡ phần nào",
+       "text": "Bạn ngủ ngon hơn, dù căng thẳng ngầm vẫn còn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "housing_stability": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Vẫn kiệt sức",
+       "text": "Nút tai không đủ, và bạn bắt đầu sợ màn đêm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -10,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Bắt đầu tìm chỗ ở mới.",
+     "tradeoff": "Phá hợp đồng và trả tiền phạt, nhưng lấy lại giấc ngủ.",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 12,
+      "housing_stability": -12
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Bạn tìm được căn hộ nhỏ",
+       "text": "Nó nhỏ nhưng yên tĩnh, và bạn thấy nhẹ nhõm dù tốn kém.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 12,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 1500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Không có chỗ nào trống",
+       "text": "Thị trường khan hiếm, và bạn mắc kẹt lúc này.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": -10,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "Tháng 8",
+   "title": "Bình thường mới",
+   "narrative": "Bạn và Maya đã vào guồng: nút tai trên tủ đầu giường, giỏ đồ tắm của cô ấy ở phòng gym. Nhưng khi chị gái bạn đến chơi, chị ấy thì thầm: 'Em có vẻ căng thẳng.' Bạn nhận ra mình đã rón rén suốt nhiều tháng.",
+   "prompt": "Sắp xếp này có hiệu quả, nhưng cái giá cho cảm giác về nhà của bạn là gì?",
+   "scene": {
+    "caption": "Túi qua đêm của chị bạn, nút tai của bạn trên tủ đầu giường."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "night",
+   "actorMode": "duo_close",
+   "prop": "suitcase",
+   "why": {
+    "text": "Một chỗ ở ổn định vẫn có thể mong manh.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Mở lòng với Maya về sự căng thẳng.",
+     "tradeoff": "Thành thật có thể làm không khí nhẹ nhõm, nhưng cũng có thể làm lung lay một sắp xếp đang vận hành.",
+     "deltas": {
+      "social_connection": 10,
+      "housing_stability": 5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Cô ấy lắng nghe",
+       "text": "Maya thừa nhận cô ấy cũng căng thẳng và đề nghị trò chuyện kiểm tra hằng tuần.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 10,
+        "housing_stability": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Cô ấy phòng thủ",
+       "text": "Maya thấy bị trách móc và rút về phòng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -10,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Quyết định chuyển đi khi hết hợp đồng.",
+     "tradeoff": "Lên kế hoạch rời đi ngay, nhưng chịu đựng thêm sáu tháng căng thẳng âm thầm.",
+     "deltas": {
+      "housing_stability": -10,
+      "sleep_quality": 5
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Bạn thấy nhẹ nhõm",
+       "text": "Có ngày kết thúc khiến việc rón rén trở nên dễ chịu hơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 5,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Bạn thấy bị mắc kẹt",
+       "text": "Sáu tháng dài như vô tận, và bạn bắt đầu bực bội với Maya.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "social_connection": -10,
+        "sleep_quality": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "social_connection": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đề xuất đổi người ở ghép với một người bạn.",
+     "tradeoff": "Giải quyết vấn đề của bạn bằng cách tìm chỗ mới cho Maya, nhưng có nguy cơ cô ấy thấy bị đẩy ra ngoài.",
+     "deltas": {
+      "social_connection": 5,
+      "housing_stability": -12
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Cô ấy cởi mở",
+       "text": "Maya thừa nhận cô ấy nhớ sống cùng các y tá khác và đồng ý tìm hiểu các lựa chọn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "social_connection": 10,
+        "housing_stability": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Cô ấy bị tổn thương",
+       "text": "Maya thấy bị từ chối và nói sẽ chuyển đi ngay khi có thể.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": -12,
+        "social_connection": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "Tháng 12: Điểm quyết định",
+   "title": "Gia hạn hợp đồng thuê",
+   "narrative": "Tờ gia hạn hợp đồng thuê nằm trên bàn. Maya hỏi: 'Mình lại tiếp tục chứ?' Bạn nghĩ về một năm qua: những đêm yên tĩnh, những cái tắm lúc 3 giờ sáng, những lần rón rén. Giấc ngủ của bạn tốt hơn, nhưng nhà vẫn giống một hành lang chung.",
+   "prompt": "Bạn ký thêm một năm với Maya, hay tự mình thuê nhà?",
+   "scene": {
+    "caption": "Tờ gia hạn hợp đồng thuê, một cây bút, gương mặt chờ đợi của Maya."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Một năm sống chung yên ắng vẫn có những đánh đổi.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ký thêm một năm với Maya.",
+     "tradeoff": "Giữ tiền thuê phải chăng và những đêm yên tĩnh, nhưng chấp nhận các thỏa hiệp.",
+     "deltas": {
+      "monthly_cash_flow": 12,
+      "sleep_quality": 5,
+      "housing_stability": 10
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Bạn ký",
+       "text": "Maya mỉm cười, và cả hai đồng ý xem lại ranh giới sau sáu tháng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "housing_stability": 10,
+        "sleep_quality": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Bạn do dự",
+       "text": "Bạn ký, nhưng một nút thắt trong bụng nói rằng bạn đang bằng lòng với hiện tại.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": -5,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "sleep_quality": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Ở một mình trong căn hộ nhỏ.",
+     "tradeoff": "Trả nhiều hơn để có sự riêng tư, nhưng mất khoản đệm tài chính và sự đồng hành yên ắng của Maya.",
+     "deltas": {
+      "monthly_cash_flow": -12,
+      "sleep_quality": 10,
+      "social_connection": -10
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "compass",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Bạn tìm được căn hộ nhỏ",
+       "text": "Nó nhỏ, nhưng lần đầu tiên trong một năm bạn ngủ sâu.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "sleep_quality": 12,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "monthly_cash_flow": 1500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Chi phí đau ví",
+       "text": "Bạn thích sự yên tĩnh nhưng mỗi tháng lại nhăn mặt nhìn số dư ngân hàng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "sleep_quality": 5,
+        "monthly_cash_flow": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "monthly_cash_flow": 500
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Đề xuất gia hạn sáu tháng với quy tắc mới.",
+     "tradeoff": "Mua thời gian để quyết định, nhưng có nguy cơ trì hoãn điều không thể tránh.",
+     "deltas": {
+      "housing_stability": 5,
+      "sleep_quality": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Cô ấy đồng ý",
+       "text": "Maya nói đây là thỏa hiệp công bằng và cảm ơn bạn vì đã thành thật.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "housing_stability": 10,
+        "social_connection": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "social_connection": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Cô ấy bực bội",
+       "text": "Maya muốn một câu trả lời rõ ràng và thấy bị dắt mũi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "housing_stability": -10,
+        "social_connection": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "housing_stability": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "apartment",
+    {
+     "time": "day",
+     "obj": "keycard_lease"
+    }
+   ],
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  }
+ },
+ "endings": [
+  {
+   "id": "quiet_but_broke",
+   "title": "Đêm yên tĩnh, ví rỗng",
+   "summary": "Bạn ngủ ngon lành trong studio riêng, nhưng mỗi tháng là một lần đi trên dây.",
+   "if": {
+    "min": {
+     "sleep_quality": 75,
+     "monthly_cash_flow": 20
+    }
+   },
+   "uncertain": [
+    "Liệu có tăng lương hoặc thu nhập thêm trước khi tiền tiết kiệm cạn",
+    "Nếu chủ nhà tăng tiền thuê khi gia hạn hợp đồng"
+   ],
+   "conclusion": {
+    "headline": "Sự yên tĩnh là thật, nhưng bài toán tiền bạc cũng thật.",
+    "fitWhen": "Bạn coi trọng giấc ngủ trên hết và có kế hoạch rõ ràng để tăng thu nhập.",
+    "watchOut": "Một chi phí bất ngờ có thể đẩy bạn vào nợ nần.",
+    "takeaways": [
+     "Theo dõi mọi chi tiêu trong ba tháng đầu.",
+     "Xây dựng khoản dự phòng 3.000 trước khi tiền cọc được thanh toán.",
+     "Thương lượng hợp đồng thuê 24 tháng để khóa tiền thuê."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "commute_grind",
+   "title": "Chuyến về nhà dài đằng đẵng",
+   "summary": "Căn hộ một phòng ngủ của bạn yên tĩnh và giá phải chăng, nhưng việc đi lại hàng ngày làm bạn kiệt sức.",
+   "if": {
+    "min": {
+     "commute_time": 70,
+     "housing_stability": 70
+    }
+   },
+   "uncertain": [
+    "Liệu công việc của bạn có chuyển sang hình thức kết hợp",
+    "Nếu việc mở rộng metro rút ngắn lộ trình của bạn"
+   ],
+   "conclusion": {
+    "headline": "Không gian và yên tĩnh, trả bằng thời gian.",
+    "fitWhen": "Bạn có thể tận dụng thời gian đi lại một cách hiệu quả hoặc làm việc kết hợp.",
+    "watchOut": "Sự cô lập xã hội len lỏi khi bạn bè ngừng rủ bạn đi chơi.",
+    "takeaways": [
+     "Biến việc đi lại thành thời gian đọc sách hoặc nghe podcast.",
+     "Lên lịch một buổi tối gặp gỡ xã hội trong thành phố mỗi tuần.",
+     "Đánh giá lại sau sáu tháng nếu sự mệt mỏi tăng lên."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "housemate_lottery",
+   "title": "Canh bạc bạn cùng nhà",
+   "summary": "Người bạn cùng nhà đã được kiểm tra của bạn yên tĩnh và tử tế, nhưng bạn vẫn phải chia sẻ tường và quyết định.",
+   "if": {
+    "min": {
+     "social_connection": 70,
+     "monthly_cash_flow": 60
+    }
+   },
+   "uncertain": [
+    "Liệu thói quen của người bạn cùng nhà có giữ nguyên lâu dài",
+    "Nếu thay đổi công việc buộc một trong hai phải rời đi sớm"
+   ],
+   "conclusion": {
+    "headline": "Một sự kết hợp tốt đáng để bỏ công sàng lọc.",
+    "fitWhen": "Bạn muốn kết nối và tiết kiệm mà không có tiếng ồn liên tục.",
+    "watchOut": "Những khó chịu nhỏ có thể lớn dần nếu bạn tránh các cuộc trò chuyện sớm.",
+    "takeaways": [
+     "Viết một thỏa thuận đơn giản về giờ yên tĩnh với bạn cùng phòng.",
+     "Tổ chức một buổi kiểm tra mười phút mỗi tháng.",
+     "Giữ một kế hoạch dự phòng riêng trong trường hợp hợp đồng thuê bị phá vỡ."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "sleepless_and_stuck",
+   "title": "Vẫn mất ngủ",
+   "summary": "Bạn đã cố gắng khắc phục tiếng ồn nhưng hợp đồng thuê và ngân sách giữ bạn ở nguyên chỗ cũ.",
+   "if": {
+    "max": {
+     "sleep_quality": 40,
+     "housing_stability": 45
+    }
+   },
+   "uncertain": [
+    "Liệu bạn cùng phòng của bạn có thay đổi sau một cuộc nói chuyện nghiêm túc",
+    "Nếu một đợt tăng tiền thuê đột ngột buộc bạn phải chuyển đi"
+   ],
+   "conclusion": {
+    "headline": "Khi mọi thứ không nhúc nhích, những sửa đổi nhỏ lại quan trọng.",
+    "fitWhen": "Bạn tạm thời bị kẹt và cần kiểm soát thiệt hại.",
+    "watchOut": "Thiếu ngủ kinh niên ảnh hưởng đến sức khỏe và hiệu suất công việc.",
+    "takeaways": [
+     "Mua nút tai và máy tạo tiếng ồn trắng ngay hôm nay.",
+     "Đề xuất một thỏa thuận bằng văn bản về giờ yên tĩnh với bạn cùng phòng.",
+     "Đặt thời hạn ba tháng để xem xét lại các lựa chọn của bạn."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "balanced_compromise",
+   "title": "Điểm trung dung khả thi",
+   "summary": "Không có lựa chọn nào hoàn hảo, nhưng bạn đã tìm thấy sự kết hợp giữa yên tĩnh, chi phí và kết nối mà vẫn ổn.",
+   "if": {},
+   "uncertain": [
+    "Liệu ưu tiên của bạn có thay đổi sau một năm",
+    "Nếu thị trường nhà ở thay đổi tiền thuê của bạn khi gia hạn"
+   ],
+   "conclusion": {
+    "headline": "Cân bằng tốt hơn hoàn hảo khi thuê nhà.",
+    "fitWhen": "Bạn có thể chấp nhận một số đánh đổi để có sự ổn định tổng thể.",
+    "watchOut": "Sự tự mãn có thể khiến những vấn đề nhỏ lớn dần thành lớn.",
+    "takeaways": [
+     "Xem lại ngân sách nhà ở của bạn mỗi sáu tháng.",
+     "Giữ liên lạc cởi mở với bất kỳ ai chia sẻ tường nhà với bạn.",
+     "Tiết kiệm khoản chênh lệch giữa các lựa chọn làm quỹ dự phòng."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e1",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "Tin đăng trực tiếp từ chủ nhà và diễn đàn địa phương tốt hơn phí môi giới cho người thuê.",
+   "detail": "Người đăng chia sẻ cách họ tìm được một căn hộ trực tiếp từ chủ nhà trên diễn đàn quận địa phương, và gợi ý nói chuyện với cư dân, bảo vệ và nhân viên vệ sinh để biết căn nào còn trống. Họ cũng nhấn mạnh tầm quan trọng của hướng nhà: căn hộ hướng tây có thể làm tăng hóa đơn điện gấp nhiều lần, nên tránh dù tiền thuê có vẻ rẻ.",
+   "context": "Mẹo thuê nhà ở Quảng Đông",
+   "limitations": "Tính sẵn có của diễn đàn thay đổi theo thành phố",
+   "source_title": "如果给租房新人上一堂「生活避坑课」,你会从自己的专业或经历出发讲些什么?",
+   "excerpt": "有些城市有自己的论坛，这里很容易找到房东直租的帖子，比如我以前住番禺的房子就是在番禺168论坛上找到的，现在这个论坛也不知道还在不在。 当然，如果你社牛，可以找小区住户或者保安，保洁聊天，哪个房子在出租他们都知道，聊高兴了，说不定就把房东电话直接给你了。 再说说租什么样子的房子。 租房朝向很重要，朝向错了，电费翻N倍。 这里以广东为例，毕竟我租跟住都在这里，其他省不熟。 首先去掉西晒的房子，再便宜",
+   "source_url": "https://www.zhihu.com/question/2048081805849228419/answer/2056143256879097508",
+   "author_name": "德菈",
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  {
+   "id": "e2",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "Sống một mình hấp dẫn, nhưng người đăng vẫn chọn ở chung để có kết nối.",
+   "detail": "Sau nhiều năm ở nhà và ký túc xá, người đăng khao khát tự do một mình nhưng sợ cô đơn. Họ chọn ở chung vì có không gian chung rộng hơn, phòng khách lớn, bếp và ban công, và tiếp xúc hàng ngày với con người. Họ thừa nhận những phiền toái khi chia hóa đơn và dọn dẹp, nhưng nói rằng sự ấm áp xã hội lớn hơn những điều đó.",
+   "context": "Tranh luận của người thuê nhà lần đầu",
+   "limitations": "Giả định bạn cùng phòng hợp tính",
+   "source_title": "第一次租房,应该先合租过渡,还是多花点钱住单身公寓?",
+   "excerpt": "独居很好，但我选择合租 前十几年是在家里住，上大学有室友，刚毕业的我对独居有向往也有恐惧。 一个人下班回家刚进门就能脱掉衣服，瘫在客厅的地毯上。休息好再起来做饭或点外卖，养一只小猫陪着。 不用为了合租谁多用了水电，该谁打扫公共区域卫生 和合租室友是否脾气合得来而烦恼。 但我还是选择合租 我暂时还是喜欢能够和人有些连接 合租比一个人租好的方面 1，可以享受更大的空间，厅厨房阳台都可以很大很舒适 2，",
+   "source_url": "https://www.zhihu.com/question/12733180158/answer/2103428816064533907",
+   "author_name": "我很好",
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  {
+   "id": "e3",
+   "provenance": "zhihu_official_api",
+   "insight_type": "risk",
+   "claim": "Bốn phụ nữ trong căn hộ hai phòng ngủ cho thấy lịch ngủ không khớp phá hỏng giấc ngủ.",
+   "detail": "Người đăng mô tả một không gian chật chội nơi một người thêm chen vào phòng vốn đã đầy, khiến ba giường trong một không gian. Vấn đề thực sự không phải an toàn hay tiền bạc mà là lịch trình: cô cần ngủ trước chín giờ, trong khi bạn cùng phòng chơi game và xem phim muộn. Tường chung và nhịp sống khác nhau khiến việc nghỉ ngơi gần như không thể.",
+   "context": "Căn hộ ở chung quá đông",
+   "limitations": "Mẫu nhỏ, một thành phố",
+   "source_title": "第一次租房,应该先合租过渡,还是多花点钱住单身公寓?",
+   "excerpt": "比如有一次，我们四个女生租了一个两室一厅，其实原来是三个女生的，我当时租期到了本来要搬走但是遇到点小问题没有马上搬，但是有一个急着过来的女生，是我同住的一个女生的朋友，然后，她就挤进来了。 没错，我们一个房间挤进了三张床，另外一个房间比较小，只有一个女生。 我想说的不是安全问题、人际关系，是相处起来的，作息问题。 我每天晚上很早就困了，不玩游戏也不追剧，9点钟左右就要睡觉了，但是，一个屋子的另外两",
+   "source_url": "https://www.zhihu.com/question/12733180158/answer/2054308127701464195",
+   "author_name": "夜空中最亮的星",
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  },
+  {
+   "id": "e4",
+   "provenance": "zhihu_official_api",
+   "insight_type": "contradiction",
+   "claim": "Nếu bạn không bao giờ nấu ăn, ở chung gần giống như sống một mình.",
+   "detail": "Đã thử cả ở chung và ở một mình, người đăng nói khoảng cách là nhỏ đối với người không nấu ăn. Xung đột chính là thời gian dùng phòng tắm vào buổi sáng cao điểm. Ngoài ra mọi người rút về phòng riêng và phòng khách chỉ là lối đi. Chia tiện ích và internet khiến ở chung rẻ hơn đáng kể so với ở một mình.",
+   "context": "So sánh ở chung và ở một mình",
+   "limitations": "Bỏ qua vấn đề tiếng ồn và giấc ngủ",
+   "source_title": "第一次租房,应该先合租过渡,还是多花点钱住单身公寓?",
+   "excerpt": "我自己两种都住过。合租过，也自己住过，但没住过那种正儿八经的“单身公寓”。我说说我自己的感受。 合租，基本就是小区里几室一厅那种。我的经验是，只要你不做饭，合租和自己住的差别其实不大。唯一的麻烦就是洗澡要错开时间，早上赶着上班，卫生间被人占了，确实有点烦。其他时候，各回各屋，互不打扰，客厅基本就是个过道。你不做饭，就不会跟室友抢厨房，矛盾也就少了大半。水电燃气平摊，网费平摊，算下来比自己住划算不少",
+   "source_url": "https://www.zhihu.com/question/12733180158/answer/2051948488947131693",
+   "author_name": "Rita",
+   "tags": [
+    "money",
+    "roommate_solo"
+   ]
+  }
+ ],
+ "stress": []
+}

@@ -1,15 +1,16 @@
 {
  "id": "family_support",
  "cat": "money",
- "order": 14,
+ "order": 18,
  "category": "Money & Living",
- "minutes": 5,
+ "minutes": 6,
  "version": "2.0",
  "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
  "duo": true,
- "title": "Carry heavy monthly support for family, or set firm money boundaries?",
- "question": "Carry heavy monthly support for family, or set firm money boundaries?",
- "blurb": "You love your family deeply, yet open-ended monthly transfers are emptying your emergency fund and straining your partner.",
+ "title": "The Monthly Transfer",
+ "question": "The Monthly Transfer",
+ "blurb": "Every month money leaves your account for your parents and siblings. Your emergency fund is shrinking. Your partner is watching. You need a rule that holds before the next transfer is due.",
  "anim": [
   "ledger",
   {
@@ -22,81 +23,79 @@
  ],
  "indicators": [
   {
-   "id": "bond",
-   "label": "Emotional Bond",
-   "icon": "heart",
-   "hint": "Emotional Bond",
-   "start": 50
-  },
-  {
-   "id": "trust",
-   "label": "Mutual Trust",
-   "icon": "users",
-   "hint": "Mutual Trust",
-   "start": 50
-  },
-  {
-   "id": "money",
-   "label": "Financial Safety",
+   "id": "emergency_buffer",
    "icon": "wallet",
-   "hint": "Financial Safety",
-   "start": 50
+   "start": 50,
+   "label": "Emergency Buffer",
+   "hint": "How many months of your own bills the savings account can still cover."
   },
   {
-   "id": "autonomy",
-   "label": "Personal Space",
-   "icon": "door",
-   "hint": "Personal Space",
-   "start": 50
+   "id": "partner_trust",
+   "icon": "heart",
+   "start": 50,
+   "label": "Partner Trust",
+   "hint": "Whether your partner believes the two of you decide money together."
   },
   {
-   "id": "wellbeing",
-   "label": "Peace of Mind",
-   "icon": "clock",
-   "hint": "Peace of Mind",
-   "start": 50
+   "id": "family_pressure",
+   "icon": "users",
+   "start": 50,
+   "label": "Family Pressure",
+   "hint": "How hard parents and siblings push when the transfer is late or smaller."
+  },
+  {
+   "id": "boundary_clarity",
+   "icon": "contract",
+   "start": 50,
+   "label": "Boundary Clarity",
+   "hint": "How clearly the cap, the rules, and the exceptions are written down."
+  },
+  {
+   "id": "guilt_load",
+   "icon": "book",
+   "start": 50,
+   "label": "Guilt Load",
+   "hint": "The weight you carry when you say no or send less than asked."
   }
  ],
  "profile": [
   {
-   "id": "cushion",
+   "id": "transfer_pattern",
+   "label": "How do the transfers currently work?",
    "type": "select",
-   "default": "med",
-   "label": "Your personal financial cushion",
-   "why": "Shapes how much financial friction you can absorb calmly.",
+   "why": "Open-ended requests and fixed amounts need different rules.",
    "options": [
     [
-     "low",
-     "Tight (under 3 months)"
+     "open_ended",
+     "Open-ended: they ask, I send"
     ],
     [
-     "med",
-     "Moderate (3 to 9 months)"
+     "fixed_monthly",
+     "A fixed amount every month"
     ],
     [
-     "high",
-     "Comfortable (9+ months)"
+     "mixed",
+     "Mixed: fixed base plus extra requests"
     ]
    ]
   },
   {
-   "id": "talk_style",
+   "id": "partner_stance",
+   "label": "Where does your partner stand?",
    "type": "select",
-   "default": "open",
-   "label": "How openly do you two discuss hard money or future topics?",
-   "why": "Shifts how quickly hidden resentment surfaces.",
+   "why": "The plan only holds if the two of you are aligned or honest about the gap.",
    "options": [
     [
-     "avoid",
-     "Usually avoid until it boils over"
+     "aligned",
+     "Aligned with me on limits"
     ],
     [
-     "open",
-     "Can talk, though it gets tense"
+     "worried",
+     "Worried but quiet about it"
     ],
     [
-     "calm",
-     "Calm and structured together"
+     "opposed",
+     "Openly opposed to the transfers"
     ]
    ]
   }
@@ -104,23 +103,26 @@
  "paths": [
   {
    "id": "A",
-   "title": "Set a fixed monthly cap plus emergency rule",
-   "summary": "Support parents sustainably without draining your own future.",
-   "prologue": "Support parents sustainably without draining your own future. You love your family deeply, yet open-ended monthly transfers are emptying your emergency fund and straining your partner.",
+   "title": "Set a Firm Cap",
+   "summary": "Write a fixed monthly number and emergency-only exceptions, then tell the family once, clearly.",
+   "prologue": "You sit at the kitchen table with your partner and a notebook. You write the number you can send every month without touching the emergency fund. Then you write the only reasons it can ever go higher: hospital, school fees, a documented crisis. You practice saying it out loud before you call home.",
    "best": [
-    "Support parents sustainably without draining your own future."
+    "A written cap both partners sign off on",
+    "A short list of emergency triggers that unlock extra money"
    ],
    "costs": [
-    "Real trade-offs in time, money, or emotions."
+    "A difficult phone call where someone feels cut off",
+    "Weeks of cold replies and repeated testing of the limit"
    ],
    "assumptions": [
-    "Key people and constraints hold steady."
+    "Your income stays roughly stable for the next year",
+    "Your family can absorb a smaller but predictable amount"
    ],
-   "start_event": "a1",
-   "zone": "cafe_table",
+   "zone": "home_desk",
    "mood": "dusk",
-   "actorMode": "duo_close",
-   "prop": "coin_stack",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "start_event": "a1",
    "anim": [
     "ledger",
     {
@@ -132,23 +134,26 @@
   },
   {
    "id": "B",
-   "title": "Help them restructure expenses & insurance first",
-   "summary": "Prevent catastrophic bills while easing recurring cash drain.",
-   "prologue": "Prevent catastrophic bills while easing recurring cash drain. You love your family deeply, yet open-ended monthly transfers are emptying your emergency fund and straining your partner.",
+   "title": "Restructure Their Bills First",
+   "summary": "Before sending cash, pay or renegotiate their insurance and recurring bills directly so the money goes further.",
+   "prologue": "You ask for their bills instead of their requests. You find an expired health policy, a phone plan nobody uses, and a loan with a punishing rate. You start paying some bills directly and cancel what is wasted. The cash transfer shrinks, but the household actually runs better.",
    "best": [
-    "Prevent catastrophic bills while easing recurring cash drain."
+    "Lower total outflow for the same real support",
+    "Bills paid on time so late fees and gaps disappear"
    ],
    "costs": [
-    "Real trade-offs in time, money, or emotions."
+    "Hours of paperwork and awkward calls with insurers",
+    "Family members who feel controlled rather than helped"
    ],
    "assumptions": [
-    "Key people and constraints hold steady."
+    "You can access their account details and policy documents",
+    "They accept help in kind, not only in cash"
    ],
+   "zone": "office_tower",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "coin_stack",
    "start_event": "b1",
-   "zone": "night_apartment",
-   "mood": "dusk",
-   "actorMode": "duo_tension",
-   "prop": "heart_whole",
    "anim": [
     "ledger",
     {
@@ -160,23 +165,26 @@
   },
   {
    "id": "C",
-   "title": "Pause transfers until my own safety net is built",
-   "summary": "Rebuild personal solvency at the cost of intense family guilt.",
-   "prologue": "Rebuild personal solvency at the cost of intense family guilt. You love your family deeply, yet open-ended monthly transfers are emptying your emergency fund and straining your partner.",
+   "title": "Pause Until Solvent",
+   "summary": "Stop transfers for a set period, rebuild your own buffer, and tell the family the date you will review.",
+   "prologue": "You look at the savings account and do the math out loud. If nothing changes, one bad month sinks you. You decide to pause the transfers for six months, say so plainly, and put the review date on the calendar so it is a pause, not a silent exit.",
    "best": [
-    "Rebuild personal solvency at the cost of intense family guilt."
+    "A rebuilt emergency fund within a defined window",
+    "A clear review date that keeps the door open"
    ],
    "costs": [
-    "Real trade-offs in time, money, or emotions."
+    "Real hardship for family members who counted on the money",
+    "A heavy guilt load and tense holiday calls"
    ],
    "assumptions": [
-    "Key people and constraints hold steady."
+    "The family has some other cushion, however thin",
+    "Your own income will not drop during the pause"
    ],
-   "start_event": "c1",
-   "zone": "transit_bridge",
-   "mood": "dusk",
+   "zone": "night_apartment",
+   "mood": "night",
    "actorMode": "duo_split",
-   "prop": "heart_cracked",
+   "prop": "suitcase",
+   "start_event": "c1",
    "anim": [
     "ledger",
     {
@@ -190,181 +198,218 @@
  "events": {
   "a1": {
    "id": "a1",
-   "chapter": "Month 1 · Opening Move",
-   "title": "Opening: Set a fixed monthly cap plus emergency rule",
-   "narrative": "You step onto \"Set a fixed monthly cap plus emergency rule\". Initial momentum fades quickly as concrete resource limits and honest reactions from people around you surface.",
-   "prompt": "What do you protect first here?",
-   "zone": "cafe_table",
+   "chapter": "Month 1",
+   "title": "The Number on the Table",
+   "narrative": "You write the number in the notebook and underline it twice. Your partner nods but says nothing. You dial home. Your mother answers, and before you finish, she asks if you think she is a beggar.",
+   "prompt": "How do you hold the line?",
+   "scene": {
+    "caption": "Kitchen table, dawn light, notebook open, phone on speaker."
+   },
+   "zone": "home_desk",
    "action": "talk_table",
    "mood": "dawn",
-   "actorMode": "duo_close",
-   "prop": "coin_stack",
-   "anim": [
-    "ledger",
-    {
-     "time": "dusk",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a2"
-      }
-     ]
-    }
-   ],
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "You need a clear boundary before the first transfer.",
     "evidence": [
      "e1"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Read the number and the emergency rules slowly, twice.",
+     "tradeoff": "You sound cold and rehearsed, but the rules are now on record.",
+     "deltas": {
+      "boundary_clarity": 12,
+      "family_pressure": -5,
+      "guilt_load": 8
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "She Hangs Up First",
+       "text": "Your mother says 'fine' and hangs up. The silence after is loud, but the number holds.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 10,
+        "family_pressure": -8,
+        "guilt_load": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "She Calls Your Aunt",
+       "text": "Within an hour, your aunt calls to say you are breaking your mother's heart. The number holds, but the pressure doubles.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "boundary_clarity": 5,
+        "family_pressure": 12,
+        "guilt_load": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Soften it: explain the emergency fund and your own fear.",
+     "tradeoff": "You show your fear and your partner's eyes narrow, but your mother hears you.",
+     "deltas": {
+      "partner_trust": -8,
+      "family_pressure": -3,
+      "guilt_load": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_cracked",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "She Hears the Fear",
+       "text": "Your mother goes quiet, then says she did not know you were scared. The number still stands.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -10,
+        "guilt_load": -8,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Partner Feels Undermined",
+       "text": "Your partner leaves the table. Later: 'You negotiated with yourself, not with her.' The cap feels shaky.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -12,
+        "boundary_clarity": -8,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Put your partner on the phone to repeat the number.",
+     "tradeoff": "You hide behind your partner, and your mother now sees them as the enemy.",
+     "deltas": {
+      "partner_trust": -12,
+      "family_pressure": 8,
+      "boundary_clarity": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "The Number Lands, the Rift Grows",
+       "text": "Your partner states the cap flatly. Your mother agrees, then whispers to you: 'So it's them now.'",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": 10,
+        "partner_trust": -10,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Partner Refuses",
+       "text": "Your partner hands the phone back. 'Not my family, not my call.' You are alone with the number.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -12,
+        "boundary_clarity": -10,
+        "guilt_load": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Opening: Set a fixed monthly cap plus emergency rule"
-   }
-  },
-  "a2": {
-   "id": "a2",
-   "chapter": "Month 3 · First Real Pushback",
-   "title": "Unexpected real-world pushback",
-   "narrative": "Reality pushes back harder than planned. An assumption you counted on hits resistance, exposing sharper financial or interpersonal friction.",
-   "prompt": "How do you answer the pushback?",
-   "zone": "transit_bridge",
-   "action": "talk_table",
-   "mood": "day",
-   "actorMode": "duo_tension",
-   "prop": "coin_stack",
    "anim": [
     "ledger",
     {
@@ -372,165 +417,225 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a3"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "Month 4",
+   "title": "The Cap Holds, the Silence Grows",
+   "narrative": "Four months of transfers at the cap. Your emergency fund is finally growing. But your mother's calls are shorter, and your brother texts only when he needs something. Your partner asks if you feel lighter. You do not.",
+   "prompt": "What do you do with the quiet?",
+   "scene": {
+    "caption": "Cafe table, dusk, two cups, phone face down."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "coin_stack",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "The cap is working, but the relationships feel thinner.",
     "evidence": [
      "e2"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Call your mother just to talk, no money mentioned.",
+     "tradeoff": "You risk reopening the wound, but you miss her voice.",
+     "deltas": {
+      "family_pressure": -8,
+      "guilt_load": -5,
+      "partner_trust": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "She Talks About the Garden",
+       "text": "Your mother describes her tomatoes for twenty minutes. No mention of money. You both breathe easier.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -10,
+        "guilt_load": -8,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "She Asks for a Loan",
+       "text": "Ten minutes in, she mentions a roof repair. You remind her of the rules. She sighs and says 'never mind.'",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 8,
+        "guilt_load": 10,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Send a small gift with no strings attached.",
+     "tradeoff": "A gift might confuse the boundary, but it says 'I see you'.",
+     "deltas": {
+      "family_pressure": -5,
+      "guilt_load": -3,
+      "emergency_buffer": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "She Calls to Say Thank You",
+       "text": "Your mother's voice is warm. She does not ask for more. The gift did not break the cap.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -8,
+        "guilt_load": -5,
+        "boundary_clarity": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emergency_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Gift Becomes Expectation",
+       "text": "Next week she hints at a bigger gift. You realize the small gift looked like a new opening.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 10,
+        "boundary_clarity": -8,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "boundary_clarity": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ask your partner to help plan a visit home.",
+     "tradeoff": "You lean on your partner, but a visit might reopen old arguments.",
+     "deltas": {
+      "partner_trust": 10,
+      "family_pressure": -3,
+      "emergency_buffer": -8
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Partner Books the Tickets",
+       "text": "Your partner finds a cheap fare and says, 'We face this together.' You feel less alone.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": 12,
+        "family_pressure": -5,
+        "guilt_load": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Visit Reopens the Wound",
+       "text": "At home, your brother calls the cap 'petty.' Your partner stays quiet in the car. The trip cost more than money.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "partner_trust": -8,
+        "guilt_load": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Unexpected real-world pushback"
-   }
-  },
-  "a3": {
-   "id": "a3",
-   "chapter": "Month 6 · Hidden Cost Surfaces",
-   "title": "Hidden costs start compounding",
-   "narrative": "Six months in, hidden wear compounds across your energy and savings. You must decide whether to double down or recalibrate.",
-   "prompt": "How do you adjust under rising strain?",
-   "zone": "cafe_table",
-   "action": "talk_table",
-   "mood": "dusk",
-   "actorMode": "duo_tension",
-   "prop": "coin_stack",
    "anim": [
     "ledger",
     {
@@ -538,331 +643,677 @@
      "obj": "runway_ledger"
     }
    ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "Month 4",
+   "title": "The Cap Cracks",
+   "narrative": "Your brother calls, furious: 'You think you're better than us?' Your mother stops answering. Your partner finds the notebook in a drawer and asks if you even believe in the number anymore.",
+   "prompt": "How do you recover?",
+   "scene": {
+    "caption": "Night apartment, storm outside, notebook open on the floor."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "why": {
+    "text": "The boundary is under attack from inside and outside.",
+    "evidence": [
+     "e3"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "label": "Reaffirm the cap to your brother, calmly and once.",
+     "tradeoff": "You risk a permanent rift with your brother, but the rule must be clear.",
      "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
+      "boundary_clarity": 10,
+      "family_pressure": 5,
+      "guilt_load": 8
      },
      "zone": "night_apartment",
      "action": "talk_table",
-     "mood": "day",
+     "mood": "storm",
      "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "He Backs Down",
+       "text": "Your brother swears and hangs up. A week later, he texts about a football match. The cap survived.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 8,
+        "family_pressure": -5,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "He Turns the Family Against You",
+       "text": "Your brother tells everyone you've cut them off. Your phone fills with angry messages. The cap holds, but you are isolated.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "guilt_load": 12,
+        "boundary_clarity": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 65
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Apologize to your brother for how it was said, not what was said.",
+     "tradeoff": "You show humility, but your partner sees it as another concession.",
+     "deltas": {
+      "partner_trust": -8,
+      "family_pressure": -8,
+      "boundary_clarity": -5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "He Softens",
+       "text": "Your brother admits he was angry about other things. The cap stays, but the tone between you is gentler.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -10,
+        "guilt_load": -5,
+        "partner_trust": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Partner Feels Betrayed",
+       "text": "Your partner says, 'You apologized for having a boundary.' The notebook feels like a prop now.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -12,
+        "boundary_clarity": -8,
+        "guilt_load": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Call a family meeting and restate the rules to everyone.",
+     "tradeoff": "A meeting could clear the air, or turn into an ambush.",
+     "deltas": {
+      "boundary_clarity": 8,
+      "family_pressure": 5,
+      "emergency_buffer": -5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "They Listen",
+       "text": "You lay out the cap and the emergency rules. Your uncle nods. Your mother wipes her eyes but agrees.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 12,
+        "family_pressure": -8,
+        "guilt_load": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "They Shout You Down",
+       "text": "Your brother calls you selfish. Your mother leaves the room. The rules are stated, but no one heard them.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "boundary_clarity": -5,
+        "guilt_load": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "dusk",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "Month 8",
+   "title": "The New Normal",
+   "narrative": "Eight months in. The cap is routine. Your emergency fund has a cushion. Your mother calls on Sundays. Your partner smiles more. But your brother still hasn't forgiven you, and your father's birthday is coming.",
+   "prompt": "How do you handle the birthday?",
+   "scene": {
+    "caption": "Transit bridge, day, train window, phone in hand."
+   },
+   "zone": "transit_bridge",
+   "action": "look_horizon",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "The system works, but old wounds need tending.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Send a generous gift within the cap and call your father.",
+     "tradeoff": "You stay within the rules, but your brother may see it as favoritism.",
+     "deltas": {
+      "family_pressure": -5,
+      "guilt_load": -5,
+      "emergency_buffer": -5
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "day",
+     "actorMode": "duo_close",
      "prop": "heart_whole",
      "next": "a4",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "Father Is Pleased",
+       "text": "Your father thanks you and says he's proud. Your brother says nothing, but the day passes without drama.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
+        "family_pressure": -8,
+        "guilt_load": -5,
+        "partner_trust": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       },
       {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "Brother Protests",
+       "text": "Your brother texts: 'So he gets a gift and I get a lecture?' The cap holds, but the rift deepens.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "family_pressure": 8,
+        "guilt_load": 8,
+        "boundary_clarity": 3
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 55
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "label": "Use the emergency fund to fly home for the birthday.",
+     "tradeoff": "You break your own rule, but presence might heal more than money.",
      "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
+      "emergency_buffer": -12,
+      "family_pressure": -10,
+      "guilt_load": -8
      },
-     "zone": "night_apartment",
-     "action": "talk_table",
-     "mood": "dawn",
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "day",
      "actorMode": "duo_close",
-     "prop": "coin_stack",
+     "prop": "suitcase",
      "next": "a4",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "The Trip Is Worth It",
+       "text": "Your father hugs you at the door. Your brother shakes your hand. The emergency fund took a hit, but the family feels whole.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
+        "family_pressure": -12,
+        "guilt_load": -10,
+        "partner_trust": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emergency_buffer": 45
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       },
       {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "Partner Resents the Exception",
+       "text": "Your partner points out you just broke the rule you fought for. The visit is tense. The cushion is thinner.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "partner_trust": -10,
+        "boundary_clarity": -8,
+        "guilt_load": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
+     "label": "Skip the birthday and send a card explaining the rules.",
+     "tradeoff": "You hold the line, but you might lose your father's warmth.",
      "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
+      "boundary_clarity": 8,
+      "family_pressure": 10,
+      "guilt_load": 12
      },
-     "zone": "night_apartment",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
      "next": "a4",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "Father Understands",
+       "text": "Your father calls to say he respects your discipline. Your brother calls you a coward. The cap is intact.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
+        "boundary_clarity": 10,
+        "family_pressure": -5,
+        "guilt_load": 8
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 65
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       },
       {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "Father Is Hurt",
+       "text": "Your father's voice is flat on the phone. He says he expected you to come. The card arrives late.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "family_pressure": 12,
+        "guilt_load": 12,
+        "boundary_clarity": 3
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     }
    ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e3"
-    ]
-   },
+   "anim": [
+    "ledger",
+    {
+     "time": "dusk",
+     "obj": "runway_ledger"
+    }
+   ],
    "tags": [
     "money",
     "family_support"
-   ],
-   "scene": {
-    "caption": "Hidden costs start compounding"
-   }
+   ]
   },
   "a4": {
    "id": "a4",
-   "chapter": "Month 9 · Turning Point",
-   "title": "The unavoidable turning point",
-   "narrative": "A defining pivot arrives: pushing forward demands a steeper price, while pulling back reshapes what you originally hoped for.",
-   "prompt": "What is your call at this turning point?",
-   "zone": "night_apartment",
-   "action": "talk_table",
-   "mood": "storm",
+   "chapter": "Month 12 Reckoning",
+   "title": "The Year in Numbers",
+   "narrative": "One year. The notebook is full. Your emergency fund has a real cushion. Your partner sits beside you, quiet. The phone rings: your mother, your brother on the line. They want to know if the cap will ever change.",
+   "prompt": "What do you say?",
+   "scene": {
+    "caption": "Horizon overlook, dusk, city lights below, phone ringing."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
    "actorMode": "duo_close",
-   "prop": "heart_whole",
-   "anim": [
-    "ledger",
-    {
-     "time": "dusk",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "a5"
-      }
-     ]
-    }
-   ],
+   "prop": "contract",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "A year of boundaries comes down to this call.",
     "evidence": [
      "e4"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Read the rules again and say the cap stays.",
+     "tradeoff": "You double down on the boundary, but you might lose them for good.",
+     "deltas": {
+      "boundary_clarity": 12,
+      "family_pressure": 10,
+      "guilt_load": 10
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "They Accept, Grudgingly",
+       "text": "Your mother sighs and says she understands. Your brother hangs up. The cap is law, and the silence is heavy.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 12,
+        "family_pressure": -5,
+        "guilt_load": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "They Cut You Off",
+       "text": "Your brother says, 'Don't call us again.' Your mother says nothing. The cap holds, but the line goes dead.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "guilt_load": 12,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 65
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Offer a one-time review if they show you a real budget.",
+     "tradeoff": "You open a door, but it might become a habit.",
+     "deltas": {
+      "family_pressure": -10,
+      "boundary_clarity": -5,
+      "partner_trust": -5
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "They Show You the Books",
+       "text": "Your brother sends a spreadsheet. You adjust the cap by ten percent. It feels like a partnership, not a handout.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -12,
+        "boundary_clarity": 5,
+        "guilt_load": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "The Review Becomes a Demand",
+       "text": "They ask for more every month. You realize the door you opened is a floodgate. Your partner is furious.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "partner_trust": -12,
+        "boundary_clarity": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "boundary_clarity": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Hand the phone to your partner and let them speak.",
+     "tradeoff": "You avoid the confrontation, but you might lose your voice in your own family.",
+     "deltas": {
+      "partner_trust": -10,
+      "family_pressure": 5,
+      "boundary_clarity": -8
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "duo_split",
+     "prop": "heart_cracked",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Partner Holds the Line",
+       "text": "Your partner states the cap firmly. Your family listens, but you feel like a child. The line holds without you.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": -5,
+        "family_pressure": -5,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Partner Refuses",
+       "text": "Your partner hands the phone back. 'Your family, your call.' You are alone with the ringing, and the cap feels hollow.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -12,
+        "boundary_clarity": -12,
+        "guilt_load": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "The unavoidable turning point"
-   }
-  },
-  "a5": {
-   "id": "a5",
-   "chapter": "Month 12 · Year-One Reckoning",
-   "title": "Twelve-month reckoning",
-   "narrative": "A full year has passed and earlier trade-offs have hardened into real outcomes. How do you close this chapter?",
-   "prompt": "How do you close out year one?",
-   "zone": "horizon_overlook",
-   "action": "talk_table",
-   "mood": "dawn",
-   "actorMode": "duo_close",
-   "prop": "heart_whole",
    "anim": [
     "ledger",
     {
@@ -870,331 +1321,225 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e1"
-    ]
-   },
    "tags": [
     "money",
     "family_support"
-   ],
-   "scene": {
-    "caption": "Twelve-month reckoning"
-   }
+   ]
   },
   "b1": {
    "id": "b1",
-   "chapter": "Month 1 · Opening Move",
-   "title": "Opening: Help them restructure expenses & insurance first",
-   "narrative": "You step onto \"Help them restructure expenses & insurance first\". Initial momentum fades quickly as concrete resource limits and honest reactions from people around you surface.",
-   "prompt": "What do you protect first here?",
-   "zone": "night_apartment",
-   "action": "talk_table",
-   "mood": "dawn",
+   "chapter": "Month 1",
+   "title": "The Bill Pile",
+   "narrative": "You sit at the kitchen table with a folder of their bills. Your partner watches as you call the insurance company to reinstate the expired policy. The premium is higher than expected, and your sibling texts asking why the usual transfer is late.",
+   "prompt": "How do you handle the first month of restructuring?",
+   "scene": {
+    "caption": "Bills spread across the table, phone in hand, partner leaning against the counter."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dusk",
    "actorMode": "duo_tension",
-   "prop": "heart_whole",
-   "anim": [
-    "ledger",
-    {
-     "time": "dusk",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b2"
-      }
-     ]
-    }
-   ],
+   "prop": "contract",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "You chose to restructure their bills first, so the first step is confronting the paperwork and the pushback from family who expected cash.",
     "evidence": [
      "e1"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Pay the insurance directly and explain the new system to your sibling.",
+     "tradeoff": "You cover the premium and risk a heated call with your sibling, but you establish that bills come first.",
+     "deltas": {
+      "emergency_buffer": -10,
+      "partner_trust": 5,
+      "family_pressure": 10,
+      "boundary_clarity": 10,
+      "guilt_load": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Sibling Softens",
+       "text": "Your sibling listens and admits the old policy was a waste. They agree to share bills monthly.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -10,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Sibling Accuses",
+       "text": "Your sibling accuses you of controlling them. The call ends with a sharp silence.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "guilt_load": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Ask your partner to split the insurance cost and present a united front.",
+     "tradeoff": "You lean on your partner financially and emotionally, which could strain trust if they feel pressured.",
+     "deltas": {
+      "emergency_buffer": 5,
+      "partner_trust": -5,
+      "family_pressure": 0,
+      "boundary_clarity": 5,
+      "guilt_load": 0
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Partner Agrees",
+       "text": "Your partner hesitates but agrees, seeing the logic. You feel a fragile teamwork.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": 5,
+        "emergency_buffer": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Partner Refuses",
+       "text": "Your partner refuses, saying it is not their family. The room feels colder.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -12,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emergency_buffer": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Delay the insurance payment and focus on canceling the wasted phone plan.",
+     "tradeoff": "You ease into restructuring by cutting obvious waste, but the expired policy remains a risk.",
+     "deltas": {
+      "emergency_buffer": -5,
+      "partner_trust": 0,
+      "family_pressure": -5,
+      "boundary_clarity": 5,
+      "guilt_load": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Small Win",
+       "text": "Canceling the phone plan saves money and your partner nods approvingly.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emergency_buffer": 5,
+        "partner_trust": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Guilt Creeps",
+       "text": "You feel guilty for not addressing the health policy, and it gnaws at you.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "guilt_load": 10,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "boundary_clarity": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Opening: Help them restructure expenses & insurance first"
-   }
-  },
-  "b2": {
-   "id": "b2",
-   "chapter": "Month 3 · First Real Pushback",
-   "title": "Unexpected real-world pushback",
-   "narrative": "Reality pushes back harder than planned. An assumption you counted on hits resistance, exposing sharper financial or interpersonal friction.",
-   "prompt": "How do you answer the pushback?",
-   "zone": "transit_bridge",
-   "action": "talk_table",
-   "mood": "day",
-   "actorMode": "duo_tension",
-   "prop": "coin_stack",
    "anim": [
     "ledger",
     {
@@ -1202,165 +1547,225 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b3"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "Month 4",
+   "title": "Momentum",
+   "narrative": "Three months in, the new system is working. Bills are paid directly, and the family has adjusted. Your partner comments on the growing emergency fund. But your sibling hints at a new expense, testing the boundary.",
+   "prompt": "How do you handle the first test of the new system?",
+   "scene": {
+    "caption": "At a cafe table, your partner smiles as you review bills on a laptop."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "Your early efforts paid off, but now you must decide whether to hold the line or expand the restructuring.",
     "evidence": [
      "e2"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Hold firm: offer to help find a cheaper option for the new expense.",
+     "tradeoff": "You maintain boundaries but risk seeming inflexible to your family.",
+     "deltas": {
+      "emergency_buffer": 5,
+      "partner_trust": 5,
+      "family_pressure": 5,
+      "boundary_clarity": 10,
+      "guilt_load": 0
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Family Accepts",
+       "text": "Your sibling agrees to look for alternatives, respecting your stance.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -10,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Family Pushes Back",
+       "text": "Your sibling accuses you of being stingy, causing a rift.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Compromise: pay half of the new expense from the emergency fund.",
+     "tradeoff": "You dip into savings to keep peace, but your partner may see it as a slippery slope.",
+     "deltas": {
+      "emergency_buffer": -10,
+      "partner_trust": -5,
+      "family_pressure": -5,
+      "boundary_clarity": -5,
+      "guilt_load": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Partner Reluctant",
+       "text": "Your partner warns this sets a precedent, but agrees for now.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": -5,
+        "emergency_buffer": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emergency_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Partner Angry",
+       "text": "Your partner accuses you of prioritizing your family over your future together.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -12,
+        "guilt_load": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Involve your partner in the decision, asking them to lead the conversation with your family.",
+     "tradeoff": "You share responsibility but risk your partner feeling burdened.",
+     "deltas": {
+      "emergency_buffer": 0,
+      "partner_trust": 10,
+      "family_pressure": 0,
+      "boundary_clarity": 5,
+      "guilt_load": 0
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Partner Steps Up",
+       "text": "Your partner appreciates the trust and handles it well, strengthening your bond.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": 10,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Partner Overwhelmed",
+       "text": "Your partner feels put on the spot and withdraws, leaving you to handle it alone.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -10,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emergency_buffer": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Unexpected real-world pushback"
-   }
-  },
-  "b3": {
-   "id": "b3",
-   "chapter": "Month 6 · Hidden Cost Surfaces",
-   "title": "Hidden costs start compounding",
-   "narrative": "Six months in, hidden wear compounds across your energy and savings. You must decide whether to double down or recalibrate.",
-   "prompt": "How do you adjust under rising strain?",
-   "zone": "cafe_table",
-   "action": "talk_table",
-   "mood": "dusk",
-   "actorMode": "duo_tension",
-   "prop": "coin_stack",
    "anim": [
     "ledger",
     {
@@ -1368,331 +1773,678 @@
      "obj": "runway_ledger"
     }
    ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "Month 4",
+   "title": "Friction",
+   "narrative": "The first months were rocky. Your sibling's anger over the reduced cash hasn't faded, and your partner is frustrated by the tension. The emergency fund is lower than hoped. You wonder if restructuring was worth it.",
+   "prompt": "How do you respond to the mounting pressure?",
+   "scene": {
+    "caption": "At home, tension fills the air as you and your partner sit apart."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "why": {
+    "text": "Pushback from family and strain on your relationship force you to reconsider your approach.",
+    "evidence": [
+     "e3"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "label": "Apologize to your partner and recommit to the plan with clearer boundaries.",
+     "tradeoff": "You admit fault and ask for patience, but your partner may see it as empty words.",
      "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
+      "emergency_buffer": 0,
+      "partner_trust": 10,
+      "family_pressure": -5,
+      "boundary_clarity": 10,
+      "guilt_load": -5
      },
      "zone": "night_apartment",
      "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
+     "mood": "night",
+     "actorMode": "duo_close",
      "prop": "heart_whole",
-     "next": "b4",
+     "next": "b3a",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "Partner Relents",
+       "text": "Your partner softens, agreeing to give it more time with firmer rules.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
+        "partner_trust": 5,
+        "boundary_clarity": 5
        },
-       "next": "b4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
       },
       {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "Partner Skeptical",
+       "text": "Your partner doubts you can change, and the distance grows.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "partner_trust": -10,
+        "guilt_load": 5
        },
-       "next": "b4"
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "boundary_clarity": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "label": "Confront your sibling about their attitude, risking a bigger blowup.",
+     "tradeoff": "You address the root cause but may sever ties temporarily.",
      "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
+      "emergency_buffer": 0,
+      "partner_trust": 5,
+      "family_pressure": 12,
+      "boundary_clarity": 10,
+      "guilt_load": 10
      },
      "zone": "night_apartment",
      "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
      "next": "b4",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "Sibling Backs Down",
+       "text": "Your sibling apologizes, and the tension eases.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
+        "family_pressure": -10,
+        "boundary_clarity": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 60
+          }
+         },
+         "add": 15
+        }
+       ],
        "next": "b4"
       },
       {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "Sibling Cuts Contact",
+       "text": "Your sibling stops speaking to you, and guilt weighs heavy.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "family_pressure": 12,
+        "guilt_load": 12
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "b4"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
+     "label": "Pause the restructuring and revert to cash transfers to keep the peace.",
+     "tradeoff": "You relieve immediate pressure but undermine your financial goals.",
      "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
+      "emergency_buffer": -12,
+      "partner_trust": -10,
+      "family_pressure": -10,
+      "boundary_clarity": -12,
+      "guilt_load": -5
      },
      "zone": "night_apartment",
      "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
      "next": "b4",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "Partner Disappointed",
+       "text": "Your partner feels betrayed, seeing you give up.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
+        "partner_trust": -10,
+        "boundary_clarity": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "b4"
       },
       {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "Family Relieved",
+       "text": "Your family is happy, but you feel like you failed.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "family_pressure": -5,
+        "guilt_load": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emergency_buffer": 30
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "b4"
       }
      ]
     }
    ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e3"
-    ]
-   },
+   "anim": [
+    "ledger",
+    {
+     "time": "dusk",
+     "obj": "runway_ledger"
+    }
+   ],
    "tags": [
     "money",
     "family_support"
-   ],
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "Month 8",
+   "title": "The Emergency",
+   "narrative": "The system is holding, but then your father has a medical emergency. The insurance you reinstated covers most of it, but there are out-of-pocket costs. Your partner asks if you will dip into the emergency fund.",
+   "prompt": "How do you handle the unexpected expense?",
    "scene": {
-    "caption": "Hidden costs start compounding"
-   }
+    "caption": "At the hospital, you and your partner speak quietly in the waiting area."
+   },
+   "zone": "transit_bridge",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "The emergency tests the resilience of your restructuring and your relationship.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Use the emergency fund for the costs, as planned.",
+     "tradeoff": "You follow the rules but deplete savings, causing anxiety.",
+     "deltas": {
+      "emergency_buffer": -12,
+      "partner_trust": 5,
+      "family_pressure": -10,
+      "boundary_clarity": 5,
+      "guilt_load": -5
+     },
+     "zone": "transit_bridge",
+     "action": "wait_luggage",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Partner Supports",
+       "text": "Your partner agrees it's the right use of the fund.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": 5,
+        "emergency_buffer": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emergency_buffer": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Partner Worried",
+       "text": "Your partner worries about your own security, but doesn't object.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -5,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emergency_buffer": 30
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Ask your sibling to contribute this time.",
+     "tradeoff": "You share the burden but risk reopening old wounds.",
+     "deltas": {
+      "emergency_buffer": 5,
+      "partner_trust": 0,
+      "family_pressure": 10,
+      "boundary_clarity": 5,
+      "guilt_load": 5
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Sibling Helps",
+       "text": "Your sibling steps up, surprising you.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -10,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Sibling Refuses",
+       "text": "Your sibling claims poverty, leaving you to cover it.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "guilt_load": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Negotiate a payment plan with the hospital, keeping the fund intact.",
+     "tradeoff": "You protect savings but add stress and paperwork.",
+     "deltas": {
+      "emergency_buffer": 0,
+      "partner_trust": 5,
+      "family_pressure": -5,
+      "boundary_clarity": 10,
+      "guilt_load": 0
+     },
+     "zone": "transit_bridge",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Plan Accepted",
+       "text": "The hospital agrees, and you feel a sense of control.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 5,
+        "partner_trust": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Plan Rejected",
+       "text": "The hospital insists on upfront payment, forcing your hand.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emergency_buffer": -10,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "emergency_buffer": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "dusk",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
   },
   "b4": {
    "id": "b4",
-   "chapter": "Month 9 · Turning Point",
-   "title": "The unavoidable turning point",
-   "narrative": "A defining pivot arrives: pushing forward demands a steeper price, while pulling back reshapes what you originally hoped for.",
-   "prompt": "What is your call at this turning point?",
-   "zone": "night_apartment",
-   "action": "talk_table",
-   "mood": "storm",
-   "actorMode": "duo_tension",
-   "prop": "coin_stack",
-   "anim": [
-    "ledger",
-    {
-     "time": "dusk",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "b5"
-      }
-     ]
-    }
-   ],
+   "chapter": "Month 12",
+   "title": "The Reckoning",
+   "narrative": "A year has passed. You sit with your partner and review the finances. The emergency fund is stable, and the family's bills are under control. But the emotional cost is clear: strained ties with your sibling and lingering tension with your partner.",
+   "prompt": "How do you move forward from here?",
+   "scene": {
+    "caption": "At home, you and your partner look at a spreadsheet, the weight of the year visible."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "The year of restructuring brought financial stability but emotional complexity. Now you must decide what to carry forward.",
     "evidence": [
+     "e1",
      "e4"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Continue the system but invest more in relationships.",
+     "tradeoff": "You maintain financial discipline but must repair trust.",
+     "deltas": {
+      "emergency_buffer": 5,
+      "partner_trust": 10,
+      "family_pressure": -5,
+      "boundary_clarity": 5,
+      "guilt_load": -10
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Healing Begins",
+       "text": "You and your partner commit to weekly check-ins, and slowly, trust rebuilds.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": 10,
+        "guilt_load": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Stubborn Patterns",
+       "text": "Old habits die hard, and arguments resurface.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -5,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "boundary_clarity": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Loosen the reins: give your family more autonomy and step back.",
+     "tradeoff": "You reduce control but risk old patterns returning.",
+     "deltas": {
+      "emergency_buffer": -5,
+      "partner_trust": 5,
+      "family_pressure": 5,
+      "boundary_clarity": -10,
+      "guilt_load": 5
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Family Rises",
+       "text": "Your family surprises you by managing their own bills.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -10,
+        "boundary_clarity": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Old Habits Return",
+       "text": "Your family slips back into old habits, and you feel compelled to intervene.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 10,
+        "guilt_load": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Seek counseling to address the emotional toll and set a new path.",
+     "tradeoff": "You invest in healing but face uncomfortable truths.",
+     "deltas": {
+      "emergency_buffer": -10,
+      "partner_trust": 12,
+      "family_pressure": 0,
+      "boundary_clarity": 10,
+      "guilt_load": -12
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Breakthrough",
+       "text": "Therapy helps you both understand each other's needs.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": 10,
+        "guilt_load": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Resistance",
+       "text": "Your partner refuses to go, and you attend alone.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -5,
+        "guilt_load": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "The unavoidable turning point"
-   }
-  },
-  "b5": {
-   "id": "b5",
-   "chapter": "Month 12 · Year-One Reckoning",
-   "title": "Twelve-month reckoning",
-   "narrative": "A full year has passed and earlier trade-offs have hardened into real outcomes. How do you close this chapter?",
-   "prompt": "How do you close out year one?",
-   "zone": "horizon_overlook",
-   "action": "talk_table",
-   "mood": "dawn",
-   "actorMode": "duo_tension",
-   "prop": "coin_stack",
    "anim": [
     "ledger",
     {
@@ -1700,497 +2452,225 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e1"
-    ]
-   },
    "tags": [
     "money",
     "family_support"
-   ],
-   "scene": {
-    "caption": "Twelve-month reckoning"
-   }
+   ]
   },
   "c1": {
    "id": "c1",
-   "chapter": "Month 1 · Opening Move",
-   "title": "Opening: Pause transfers until my own safety net is built",
-   "narrative": "You step onto \"Pause transfers until my own safety net is built\". Initial momentum fades quickly as concrete resource limits and honest reactions from people around you surface.",
-   "prompt": "What do you protect first here?",
-   "zone": "transit_bridge",
-   "action": "talk_table",
-   "mood": "dawn",
-   "actorMode": "duo_split",
-   "prop": "heart_cracked",
-   "anim": [
-    "ledger",
-    {
-     "time": "dusk",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "transit_bridge",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c2"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "money",
-    "family_support"
-   ],
+   "chapter": "Month 1",
+   "title": "The Calendar Pact",
+   "narrative": "You circle the review date in red and tell your partner, 'Six months, then we look again.' They nod, but their fingers drum the table. The first transfer you skip feels like a small betrayal, and your phone stays quiet all evening.",
+   "prompt": "How do you hold the pause in place?",
    "scene": {
-    "caption": "Opening: Pause transfers until my own safety net is built"
-   }
-  },
-  "c2": {
-   "id": "c2",
-   "chapter": "Month 3 · First Real Pushback",
-   "title": "Unexpected real-world pushback",
-   "narrative": "Reality pushes back harder than planned. An assumption you counted on hits resistance, exposing sharper financial or interpersonal friction.",
-   "prompt": "How do you answer the pushback?",
-   "zone": "transit_bridge",
-   "action": "talk_table",
-   "mood": "day",
+    "caption": "Kitchen table, two mugs, a calendar with one date circled hard enough to dent the paper."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dusk",
    "actorMode": "duo_tension",
-   "prop": "coin_stack",
-   "anim": [
-    "ledger",
-    {
-     "time": "dusk",
-     "obj": "runway_ledger"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "cafe_table",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c3"
-      }
-     ]
-    }
-   ],
+   "prop": "contract",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "You need a shared rule, not a private promise, or the pause will erode under family pressure.",
     "evidence": [
+     "e1",
      "e2"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Write the pause into a shared note and read it aloud together.",
+     "tradeoff": "You gain clarity but your partner feels audited, and the ritual stings.",
+     "deltas": {
+      "boundary_clarity": 12,
+      "partner_trust": 5,
+      "guilt_load": 4
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Signed and Steady",
+       "text": "They add one line in their own handwriting. The pause becomes ours, not yours, and the guilt loosens its grip.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 10,
+        "partner_trust": 8,
+        "guilt_load": -6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Ink and Ice",
+       "text": "They sign, then leave the room. The note sits between you like a cold coin, and you wonder if rules can bruise.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "boundary_clarity": 8,
+        "partner_trust": -7,
+        "guilt_load": 9
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "guilt_load": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Call your mother and explain the six-month pause yourself.",
+     "tradeoff": "You own the message but her silence on the line will follow you for days.",
+     "deltas": {
+      "family_pressure": 10,
+      "boundary_clarity": 8,
+      "guilt_load": 12
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "She Hears the Date",
+       "text": "She repeats the review date back to you. Something in her voice settles, and you breathe for the first time all week.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -8,
+        "guilt_load": -10,
+        "boundary_clarity": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 50
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "The Quiet Line",
+       "text": "She says 'I see' and hangs up. Your partner finds you staring at the wall, and the pause feels like a wall you built alone.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "guilt_load": 12,
+        "partner_trust": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Say nothing yet and let the first skipped transfer speak for itself.",
+     "tradeoff": "Silence buys peace now but feeds the guilt you carry into every family call.",
+     "deltas": {
+      "guilt_load": 8,
+      "family_pressure": 6,
+      "boundary_clarity": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "No One Notices",
+       "text": "The month slides by without a call. You almost relax, until you realize silence is not the same as understanding.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "guilt_load": 5,
+        "partner_trust": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "guilt_load": 50
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "The Late Call",
+       "text": "Your brother calls at midnight, voice tight: 'Did something happen?' You stammer, and the pause becomes an accusation.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "guilt_load": 10,
+        "boundary_clarity": -6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Unexpected real-world pushback"
-   }
-  },
-  "c3": {
-   "id": "c3",
-   "chapter": "Month 6 · Hidden Cost Surfaces",
-   "title": "Hidden costs start compounding",
-   "narrative": "Six months in, hidden wear compounds across your energy and savings. You must decide whether to double down or recalibrate.",
-   "prompt": "How do you adjust under rising strain?",
-   "zone": "cafe_table",
-   "action": "talk_table",
-   "mood": "dusk",
-   "actorMode": "duo_tension",
-   "prop": "coin_stack",
    "anim": [
     "ledger",
     {
@@ -2198,165 +2678,226 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "night_apartment",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "night_apartment",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "night_apartment",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c4"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "Month 4",
+   "title": "The Buffer Holds",
+   "narrative": "The emergency fund ticks upward, small but real. Your partner brings home takeout and says, 'I didn't know I was holding my breath.' The review date is two months out, and you start to believe the pause can hold.",
+   "prompt": "How do you spend the breathing room?",
+   "scene": {
+    "caption": "Cafe table, laptop open to a savings graph, two forks fighting over the last slice of cake."
+   },
+   "zone": "cafe_table",
+   "action": "work_laptop",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "coin_stack",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "Momentum is fragile. You need to lock in the habit before the review date arrives.",
     "evidence": [
+     "e2",
      "e3"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Automate a small transfer to your own savings on the same day each month.",
+     "tradeoff": "The automation is invisible, so your partner may feel sidelined by a decision made alone.",
+     "deltas": {
+      "emergency_buffer": 12,
+      "partner_trust": -3,
+      "boundary_clarity": 6
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Quiet Compounding",
+       "text": "The balance grows without drama. Your partner notices the statement and smiles, a little surprised you thought of it.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emergency_buffer": 10,
+        "partner_trust": 5,
+        "boundary_clarity": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emergency_buffer": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "The Sideways Glance",
+       "text": "They ask why you didn't mention it. The automation works, but the silence around it costs you a little trust.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "emergency_buffer": 8,
+        "partner_trust": -6,
+        "guilt_load": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Sit down together and map the next three months of bills.",
+     "tradeoff": "You trade a free evening for a hard conversation, and the numbers may not flatter either of you.",
+     "deltas": {
+      "boundary_clarity": 10,
+      "partner_trust": 8,
+      "guilt_load": 4
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "The Shared Ledger",
+       "text": "You find two subscriptions neither of you uses. The laugh you share is worth more than the savings, and the plan feels solid.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 8,
+        "partner_trust": 10,
+        "emergency_buffer": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 55
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Old Wounds, New Numbers",
+       "text": "The conversation drifts into an old argument about money. You end with a plan but a raw edge that lingers.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "boundary_clarity": 6,
+        "partner_trust": -5,
+        "guilt_load": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "guilt_load": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Call your family and offer a smaller, capped transfer starting now.",
+     "tradeoff": "You reopen the door early, and the cap may feel like a ceiling they will test.",
+     "deltas": {
+      "family_pressure": 10,
+      "boundary_clarity": -4,
+      "guilt_load": -6
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "The Cap Holds",
+       "text": "They grumble but accept the number. Your guilt eases, and the buffer keeps growing, slower but steady.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -5,
+        "guilt_load": -8,
+        "emergency_buffer": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "The Inch Given",
+       "text": "They ask for a little more next month. You say yes before you think, and the pause springs a leak.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "boundary_clarity": -10,
+        "emergency_buffer": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Hidden costs start compounding"
-   }
-  },
-  "c4": {
-   "id": "c4",
-   "chapter": "Month 9 · Turning Point",
-   "title": "The unavoidable turning point",
-   "narrative": "A defining pivot arrives: pushing forward demands a steeper price, while pulling back reshapes what you originally hoped for.",
-   "prompt": "What is your call at this turning point?",
-   "zone": "night_apartment",
-   "action": "talk_table",
-   "mood": "storm",
-   "actorMode": "duo_split",
-   "prop": "heart_cracked",
    "anim": [
     "ledger",
     {
@@ -2364,165 +2905,226 @@
      "obj": "runway_ledger"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "day",
-     "actorMode": "duo_tension",
-     "prop": "heart_whole",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
-     "prop": "heart_cracked",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
-       },
-       "next": "c5"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "Month 4",
+   "title": "The Crack in the Pause",
+   "narrative": "Your father leaves a voicemail: 'We're short this month.' Your partner hears it and folds their arms. The pause you built is now a wedge between the two of you, and the guilt is loud.",
+   "prompt": "How do you answer the pressure?",
+   "scene": {
+    "caption": "Night apartment, phone face-up on the counter, a half-packed suitcase in the hallway."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "suitcase",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "The pause is being tested. You need to decide whether to bend or hold, and who stands with you.",
     "evidence": [
+     "e1",
      "e4"
     ]
    },
-   "tags": [
-    "money",
-    "family_support"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Hold the line and remind them of the review date.",
+     "tradeoff": "You keep the boundary but your partner watches you absorb the guilt alone.",
+     "deltas": {
+      "boundary_clarity": 10,
+      "family_pressure": 8,
+      "guilt_load": 10
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "The Date Holds",
+       "text": "You repeat the review date like a mantra. They sigh and hang up. Your partner squeezes your hand, and the line holds.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 8,
+        "partner_trust": 6,
+        "guilt_load": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 50
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "The Cold Shoulder",
+       "text": "Your partner says, 'You care more about the calendar than your father.' The silence that follows is its own verdict.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -12,
+        "guilt_load": 12,
+        "boundary_clarity": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Send a one-time partial transfer and tell them it is the last until the review.",
+     "tradeoff": "You ease the immediate guilt but teach them that pressure works.",
+     "deltas": {
+      "emergency_buffer": -10,
+      "guilt_load": -8,
+      "boundary_clarity": -6
+     },
+     "zone": "transit_bridge",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "coin_stack",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "A Bridge, Not a Door",
+       "text": "They thank you. Your partner is quiet but not gone. The buffer takes a hit, but the pause survives, bruised.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "guilt_load": -6,
+        "partner_trust": -4,
+        "emergency_buffer": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emergency_buffer": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "The Precedent",
+       "text": "They call again next week. Your partner says, 'I told you so,' and the pause feels like a story you tell yourself.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 10,
+        "partner_trust": -8,
+        "boundary_clarity": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 55
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ask your partner to help you draft a firm message together.",
+     "tradeoff": "You invite them into the hard part, but their words may be harsher than yours.",
+     "deltas": {
+      "partner_trust": 8,
+      "boundary_clarity": 6,
+      "guilt_load": 6
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Two Signatures",
+       "text": "The message is firm and fair. Your partner adds a line about love, and you realize you are not alone in this.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_trust": 10,
+        "boundary_clarity": 8,
+        "guilt_load": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "The Harsher Draft",
+       "text": "Their version is too sharp. You soften it, and they feel overruled. The message sends, but the teamwork stings.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "boundary_clarity": 4,
+        "partner_trust": -6,
+        "guilt_load": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "The unavoidable turning point"
-   }
-  },
-  "c5": {
-   "id": "c5",
-   "chapter": "Month 12 · Year-One Reckoning",
-   "title": "Twelve-month reckoning",
-   "narrative": "A full year has passed and earlier trade-offs have hardened into real outcomes. How do you close this chapter?",
-   "prompt": "How do you close out year one?",
-   "zone": "horizon_overlook",
-   "action": "talk_table",
-   "mood": "dawn",
-   "actorMode": "duo_split",
-   "prop": "heart_cracked",
    "anim": [
     "ledger",
     {
@@ -2530,249 +3132,630 @@
      "obj": "runway_ledger"
     }
    ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "Month 8",
+   "title": "The Review Date Approaches",
+   "narrative": "Two months before the review, your buffer is healthier but not whole. Your partner asks, 'What happens after?' You realize the pause was easy compared to the decision ahead.",
+   "prompt": "How do you prepare for the review?",
+   "scene": {
+    "caption": "Horizon overlook at dusk, city lights starting to blink on, a shared notebook open to a page titled 'After'."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "The pause must become a plan. You need to decide what the new normal looks like.",
+    "evidence": [
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "label": "Propose a permanent monthly cap tied to your buffer level.",
+     "tradeoff": "A permanent rule may feel like a life sentence to your family, and to your partner.",
      "deltas": {
-      "trust": 7,
-      "money": 4,
-      "wellbeing": -4
+      "boundary_clarity": 12,
+      "family_pressure": 8,
+      "partner_trust": 4
      },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
+     "zone": "office_tower",
+     "action": "read_contract",
      "mood": "day",
      "actorMode": "duo_tension",
-     "prop": "heart_whole",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "The New Rule",
+       "text": "Your partner helps you set the number. It feels less like a wall and more like a fence with a gate.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "boundary_clarity": 10,
+        "partner_trust": 8,
+        "guilt_load": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "boundary_clarity": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "The Family Pushback",
+       "text": "Your mother calls it a 'monthly reminder of your distance.' The rule holds, but the guilt is a heavy coat.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "guilt_load": 10,
+        "boundary_clarity": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Offer to help restructure their bills once, as a bridge to independence.",
+     "tradeoff": "You spend time and energy on their finances, and they may resist the audit.",
+     "deltas": {
+      "family_pressure": 6,
+      "guilt_load": -6,
+      "boundary_clarity": 4
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "The Bridge Built",
+       "text": "You find two wasteful bills and cancel them together. They feel seen, not scolded, and the pressure eases.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -8,
+        "guilt_load": -10,
+        "boundary_clarity": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 55
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "The Unsolicited Advice",
+       "text": "They hear 'you're bad with money' and shut down. The bridge collapses before you finish the first plank.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 10,
+        "guilt_load": 8,
+        "boundary_clarity": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Extend the pause by three months to finish the buffer.",
+     "tradeoff": "You delay the hard conversation, but your partner's patience wears thinner.",
+     "deltas": {
+      "emergency_buffer": 10,
+      "partner_trust": -6,
+      "guilt_load": 8
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A Little More Time",
+       "text": "Your partner agrees, reluctantly. The buffer grows, but so does the unspoken question of when this ends.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "emergency_buffer": 8,
+        "partner_trust": -4,
+        "guilt_load": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emergency_buffer": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "The Breaking Point",
+       "text": "They say, 'You keep moving the goalposts.' The extension is granted, but the trust is not.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_trust": -12,
+        "guilt_load": 10,
+        "boundary_clarity": -6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 40
+          }
+         },
+         "add": 12
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "ledger",
+    {
+     "time": "dusk",
+     "obj": "runway_ledger"
+    }
+   ],
+   "tags": [
+    "money",
+    "family_support"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "Month 12 Reckoning",
+   "title": "The Reckoning",
+   "narrative": "The review date arrives. Your buffer is stronger, but the family expects an answer. Your partner sits beside you, and you can feel the weight of the pause in the room.",
+   "prompt": "What do you decide?",
+   "scene": {
+    "caption": "Home desk at dawn, two cups of coffee, the calendar open to today's date, circled in red."
+   },
+   "zone": "home_desk",
+   "action": "talk_table",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "The pause must end in a clear decision. You need to choose what the new normal is.",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Resume transfers at a capped, sustainable level.",
+     "tradeoff": "You reopen the flow, but with a limit that may still feel like rejection to them.",
+     "deltas": {
+      "boundary_clarity": 10,
+      "family_pressure": 6,
+      "guilt_load": -8
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "A New Balance",
+       "text": "You set the number together and tell the family. It is not perfect, but it is honest, and the buffer stays intact.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 7,
-        "money": 4,
-        "wellbeing": -4
+        "boundary_clarity": 8,
+        "partner_trust": 8,
+        "guilt_load": -10
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "emergency_buffer": 50
+          }
+         },
+         "add": 15
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "The Grudging Yes",
+       "text": "They accept the cap but call it 'charity.' The transfers resume, but the warmth does not.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "family_pressure": 10,
+        "guilt_load": 6,
+        "partner_trust": -4
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "label": "Keep the pause permanent and focus on your own solvency.",
+     "tradeoff": "You protect your future but may lose the closeness you once had.",
      "deltas": {
-      "trust": 9,
-      "bond": -7,
-      "wellbeing": -6
+      "emergency_buffer": 12,
+      "family_pressure": 12,
+      "guilt_load": 10
      },
-     "zone": "horizon_overlook",
-     "action": "talk_table",
-     "mood": "dawn",
-     "actorMode": "duo_close",
-     "prop": "coin_stack",
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "The Hard Line",
+       "text": "You tell them the pause is permanent. The silence is long, but your partner stands with you, and the buffer is safe.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "trust": 9,
-        "bond": -7,
-        "wellbeing": -6
+        "emergency_buffer": 10,
+        "boundary_clarity": 8,
+        "partner_trust": 6
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 55
+          }
+         },
+         "add": 12
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "The Cost of Silence",
+       "text": "They stop calling. Your buffer grows, but the guilt is a stone you carry alone, and your partner feels the distance too.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "family_pressure": 12,
+        "guilt_load": 12,
+        "partner_trust": -8
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "guilt_load": 60
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
+     "label": "Hand the decision to your partner and accept whatever they choose.",
+     "tradeoff": "You avoid the blame but may resent the outcome, and they may resent the burden.",
      "deltas": {
-      "bond": 6,
-      "wellbeing": 5,
-      "trust": -4
+      "partner_trust": -6,
+      "boundary_clarity": -8,
+      "guilt_load": 8
      },
-     "zone": "horizon_overlook",
+     "zone": "cafe_table",
      "action": "talk_table",
-     "mood": "storm",
-     "actorMode": "duo_split",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
      "prop": "heart_cracked",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "They Choose the Cap",
+       "text": "Your partner sets a number and delivers it. You feel lighter, but also like you owe them something you cannot name.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "bond": 6,
-        "wellbeing": 5,
-        "trust": -4
+        "boundary_clarity": 4,
+        "partner_trust": 4,
+        "guilt_load": -4
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "partner_trust": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "The Resentment",
+       "text": "They choose to keep the pause. You nod, but something in you hardens, and the silence between you grows teeth.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "bond": -4,
-        "wellbeing": -3,
-        "money": 5
+        "partner_trust": -10,
+        "guilt_load": 10,
+        "boundary_clarity": -6
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "partner_trust": 45
+          }
+         },
+         "add": 12
+        }
+       ],
        "next": "@end"
       }
      ]
     }
    ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e1"
-    ]
-   },
+   "anim": [
+    "ledger",
+    {
+     "time": "dusk",
+     "obj": "runway_ledger"
+    }
+   ],
    "tags": [
     "money",
     "family_support"
-   ],
-   "scene": {
-    "caption": "Twelve-month reckoning"
-   }
+   ]
   }
  },
  "endings": [
   {
-   "id": "strong",
-   "title": "Grounded momentum with clear boundaries",
-   "summary": "You navigated real pushback without losing your core floor, earning durable long-term leverage.",
-   "uncertain": [
-    "Watch out for quiet burnout or unspoken drift even when headline progress looks strong."
-   ],
+   "id": "the_signed_cap",
+   "title": "The Signed Cap",
+   "summary": "The written limit holds. Transfers are predictable, the emergency fund recovers, and your partner stops bracing for surprises.",
    "if": {
     "min": {
-     "trust": 58
+     "boundary_clarity": 70,
+     "partner_trust": 65
     }
+   },
+   "uncertain": [
+    "Whether a genuine crisis will test the emergency clause",
+    "How siblings react once the cap becomes the new normal"
+   ],
+   "conclusion": {
+    "headline": "A number everyone knows beats a number everyone guesses.",
+    "fitWhen": "Your family responds to consistency and your partner is inside the decision.",
+    "watchOut": "Do not quietly raise the cap to avoid one uncomfortable call.",
+    "takeaways": [
+     "Write the cap and the emergency triggers on one page both partners keep.",
+     "Announce the number once, then let repetition do the work.",
+     "Review the cap every six months against your real income."
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "Grounded momentum with clear boundaries: You navigated real pushback without losing your core floor, earning durable long-term leverage.",
-    "fitWhen": "This path holds up when you keep financial buffers explicit and expectations transparent.",
-    "watchOut": "Watch out for quiet burnout or unspoken drift even when headline progress looks strong.",
-    "takeaways": [
-     "Spend two weeks testing your riskiest assumption against real-world evidence.",
-     "Have one candid conversation aligning money boundaries and timelines with key people involved.",
-     "Set a fixed calendar date to review concrete proof before making an irreversible move."
-    ]
-   }
+   ]
   },
   {
-   "id": "strain",
-   "title": "Visible traction, but wellbeing is flashing amber",
-   "summary": "You forced real movement, yet sustained stress and hidden costs are eroding daily peace.",
+   "id": "bills_not_cash",
+   "title": "Bills, Not Cash",
+   "summary": "Paying insurers and utilities directly lowers the total outflow and closes gaps, though some family members resent the oversight.",
+   "if": {
+    "min": {
+     "emergency_buffer": 60,
+     "boundary_clarity": 55
+    }
+   },
    "uncertain": [
-    "The biggest risk exposed here is treating a high-stress sprint as a permanent lifestyle."
+    "Whether they will keep the policies active once you stop paying",
+    "How much say you gain over their daily spending"
    ],
+   "conclusion": {
+    "headline": "Support in kind is still support, and often it is sturdier.",
+    "fitWhen": "The family's bills are chaotic and cash disappears without a trace.",
+    "watchOut": "Paying bills can slide into running their whole household.",
+    "takeaways": [
+     "List every recurring bill and cancel the unused ones first.",
+     "Pay insurers and utilities directly, never through a middleman.",
+     "Set a yearly date to hand the bill management back."
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "the_six_month_gap",
+   "title": "The Six Month Gap",
+   "summary": "The pause rebuilds your buffer, but the silence hardens into distance and the review date arrives with colder voices.",
    "if": {
     "max": {
-     "wellbeing": 44
+     "family_pressure": 45,
+     "guilt_load": 40
     }
+   },
+   "uncertain": [
+    "Whether the relationship recovers after the pause ends",
+    "What happens if the family faces a real emergency mid-pause"
+   ],
+   "conclusion": {
+    "headline": "Solvency first, but silence has a price too.",
+    "fitWhen": "Your own finances are on the edge and the family has another cushion.",
+    "watchOut": "A pause without a review date reads as abandonment.",
+    "takeaways": [
+     "Name the exact date the pause ends and put it in writing.",
+     "Call monthly even when no money moves.",
+     "Keep a small emergency line open for genuine crises."
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "Visible traction, but wellbeing is flashing amber: You forced real movement, yet sustained stress and hidden costs are eroding daily peace.",
-    "fitWhen": "The direction can work, but the pace you carried is unsustainable without an immediate reset.",
-    "watchOut": "The biggest risk exposed here is treating a high-stress sprint as a permanent lifestyle.",
-    "takeaways": [
-     "Spend two weeks testing your riskiest assumption against real-world evidence.",
-     "Have one candid conversation aligning money boundaries and timelines with key people involved.",
-     "Set a fixed calendar date to review concrete proof before making an irreversible move."
-    ]
-   }
+   ]
   },
   {
-   "id": "balanced",
-   "title": "Clear-eyed trade-offs with options still open",
-   "summary": "This run delivered no fairy tale, yet it exposed the exact constraints you need to verify before committing.",
+   "id": "two_households_one_wallet",
+   "title": "Two Households, One Wallet",
+   "summary": "The cap exists on paper, but every exception reopens it. Your partner starts tracking transfers and the trust thins.",
+   "if": {
+    "max": {
+     "partner_trust": 40,
+     "boundary_clarity": 45
+    }
+   },
    "uncertain": [
-    "Watch closely for unspoken assumptions and hidden friction with people closest to you."
+    "Whether the next emergency clause is real or a habit",
+    "How long your partner tolerates the drift"
    ],
-   "if": {},
+   "conclusion": {
+    "headline": "A rule with daily exceptions is not a rule.",
+    "fitWhen": "Family pressure is high and you avoid conflict by sending more.",
+    "watchOut": "Each quiet exception teaches everyone the cap is negotiable.",
+    "takeaways": [
+     "Log every transfer in one shared place your partner can see.",
+     "Require a receipt or document for any emergency exception.",
+     "Agree that any change to the cap needs both partners present."
+    ]
+   },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
+   ]
+  },
+  {
+   "id": "the_open_ledger",
+   "title": "The Open Ledger",
+   "summary": "Whatever path you took, the transfers now follow a written rule, your buffer is rebuilding, and the family knows where they stand.",
+   "if": {},
+   "uncertain": [
+    "Whether the next income shock forces a new negotiation",
+    "How siblings will share the load as parents age"
    ],
    "conclusion": {
-    "headline": "Clear-eyed trade-offs with options still open: This run delivered no fairy tale, yet it exposed the exact constraints you need to verify before committing.",
-    "fitWhen": "This path works best once your cash buffer and key personal alignments are confirmed in writing.",
-    "watchOut": "Watch closely for unspoken assumptions and hidden friction with people closest to you.",
+    "headline": "Boundaries are not less love, they are what keeps love affordable.",
+    "fitWhen": "You can name the number, the exceptions, and the review date out loud.",
+    "watchOut": "A rule you never revisit will quietly stop fitting your life.",
     "takeaways": [
-     "Spend two weeks testing your riskiest assumption against real-world evidence.",
-     "Have one candid conversation aligning money boundaries and timelines with key people involved.",
-     "Set a fixed calendar date to review concrete proof before making an irreversible move."
+     "Keep one page listing the cap, the emergency triggers, and the review date.",
+     "Bring siblings into the conversation so the load is shared.",
+     "Protect your own emergency fund before any transfer leaves."
     ]
-   }
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
   }
  ],
  "evidence": [
   {
    "id": "e1",
    "provenance": "zhihu_official_api",
-   "insight_type": "experience",
-   "claim": "Zhihu account: 这种“捆绑式孝顺”正在兴起,儿女苦不堪言,老人却认为理所当然",
-   "detail": "Zhihu account: 这种“捆绑式孝顺”正在兴起,儿女苦不堪言,老人却认为理所当然 (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
-   "context": "First-hand Zhihu account on this dilemma",
-   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "insight_type": "risk",
+   "claim": "Bundled filial piety lets parents' needs quietly consume the young couple's money and peace.",
+   "detail": "The post describes a growing pattern where adult children transfer money and take on family obligations under the name of filial piety, while parents treat it as natural. The author argues that without boundaries between the two families, resentment builds inside the marriage and small transfers become repeated conflicts that erode trust and stability.",
+   "context": "Marriage and in-law money pressure",
+   "limitations": "Focuses on couples, less on single adults.",
    "source_title": "这种“捆绑式孝顺”正在兴起,儿女苦不堪言,老人却认为理所当然",
    "excerpt": "导言 有人说，结婚从来不是两个人的事，而是两个家庭的结合。 这句话有一定道理，但很多夫妻在婚后才慢慢发现：如果两个家庭之间没有边界，再深的感情也可能被一点点消耗掉。 现实生活中，有一种现象越来越常见——明明打着“孝顺父母”“帮扶家人”的名义，却让自己的小家庭承担了本不该承担的责任。时间久了，夫妻之间的矛盾越来越多，甚至影响婚姻稳定。 这种现象，有个名字叫“捆绑式孝顺”。 01 一次转账，引发的家庭",
    "source_url": "https://zhuanlan.zhihu.com/p/2048323750224049174",
@@ -2785,11 +3768,11 @@
   {
    "id": "e2",
    "provenance": "zhihu_official_api",
-   "insight_type": "risk",
-   "claim": "Zhihu account: 《小巷人家》中同样资助弟妹,为什么林武峰得到了感恩,而庄超英得到的却是怨恨?",
-   "detail": "Zhihu account: 《小巷人家》中同样资助弟妹,为什么林武峰得到了感恩,而庄超英得到的却是怨恨? (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
-   "context": "First-hand Zhihu account on this dilemma",
-   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "insight_type": "contradiction",
+   "claim": "Two eldest sons gave alike, but only one set boundaries and earned gratitude instead of resentment.",
+   "detail": "The post compares two eldest sons in a TV drama who both spent decades supporting parents and siblings. One was respected and ended with a peaceful family; the other was blamed and estranged. The author says the difference was not effort but boundaries: clear limits and shared decision-making turned giving into something others valued.",
+   "context": "Drama case study on sibling support",
+   "limitations": "Fictional example, not measured data.",
    "source_title": "《小巷人家》中同样资助弟妹,为什么林武峰得到了感恩,而庄超英得到的却是怨恨?",
    "excerpt": "在《小巷人家》中，林武峰与庄超英是高度相似的人生模板：两人都是家中长子，从小背负长兄责任，成年后数十年如一日补贴原生家庭、帮扶弟弟妹妹，倾尽所有托举原生家庭的兄弟姐妹。可最终结局天差地别：林武峰被弟妹敬重、家人感念，小家和睦、晚年安稳；庄超英耗尽半生付出，换来的却是父母的苛责、弟妹的怨怼，落得里外不是人、亏欠妻儿的结局。 两份同等厚重的付出，为何结出截然不同的果实？从来不是命运不公，而是边界感的有",
    "source_url": "https://www.zhihu.com/question/4249702421/answer/2047739391079085663",
@@ -2802,11 +3785,11 @@
   {
    "id": "e3",
    "provenance": "zhihu_official_api",
-   "insight_type": "contradiction",
-   "claim": "Zhihu account: 一边想逃离,一边满是愧疚:我们该如何与原生家庭和解?",
-   "detail": "Zhihu account: 一边想逃离,一边满是愧疚:我们该如何与原生家庭和解? (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
-   "context": "First-hand Zhihu account on this dilemma",
-   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "insight_type": "experience",
+   "claim": "Young adults want distance from family pressure yet feel guilt the moment they board the train home.",
+   "detail": "The post opens at a holiday train station where young people have just argued with parents about jobs and marriage. Walking away brings relief and guilt at once. The author asks how to reconcile with the family of origin without surrendering your own choices, and suggests separating love from obedience as a first step.",
+   "context": "Holiday return and family conflict",
+   "limitations": "Emotional account, light on concrete steps.",
    "source_title": "一边想逃离,一边满是愧疚:我们该如何与原生家庭和解?",
    "excerpt": "春节假期结束的高铁站，很多年轻人都经历过这样的瞬间： 前一晚还在饭桌上和父母吵得面红耳赤，他们逼你辞掉大城市不稳定的工作回老家考公，催你赶紧找个人结婚别再挑拣，指责你“翅膀硬了、不听劝了”；你忍不住反驳，说他们不懂你的追求，不懂你想要的人生。 可转身进站的时候，看着站台上父母花白的头发，手里硬塞给你的、装满土特产的行李箱，想起他们一辈子省吃俭用供你读书，想起那句翻来覆去的“我们都是为了你好”，刚才",
    "source_url": "https://zhuanlan.zhihu.com/p/2023777614762968785",
@@ -2820,10 +3803,10 @@
    "id": "e4",
    "provenance": "zhihu_official_api",
    "insight_type": "challenge",
-   "claim": "Zhihu account: 婚后小家庭与原生家庭需要有一定边界感么?",
-   "detail": "Zhihu account: 婚后小家庭与原生家庭需要有一定边界感么? (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
-   "context": "First-hand Zhihu account on this dilemma",
-   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "claim": "The real boundary between households is not contact frequency but who makes the final decision.",
+   "detail": "The post argues that boundaries with parents are about decision rights, not distance. A young couple must be a unit that decides its own affairs. Money is the most concrete test: when parents fund a down payment, the couple should state whether it is a gift or a loan and what strings attach, because unclear money turns into unclear authority.",
+   "context": "Post-marriage boundary and decision rights",
+   "limitations": "Assumes both partners negotiate as equals.",
    "source_title": "婚后小家庭与原生家庭需要有一定边界感么?",
    "excerpt": "婚后和原生家庭的界限，核心不是来往多少，是谁在最后拍板。同一件事，父母觉得是关心，你们觉得是插手，争的其实是决策权。 小家庭得是一个能自己决策的单元。界限不是把父母推远，是把\"哪些事由我们两个定\"划出来。这跟孝不孝顺无关。 钱最具体，也最容易破。首付谁出、写不写名字、父母补贴要不要听意见——接受资助时就把性质说清楚，是赠与还是借款、有没有附加条件。说不清的钱，最后都会变成话语权。反过来，小家庭也别",
    "source_url": "https://www.zhihu.com/question/398165515/answer/2109017732125550138",

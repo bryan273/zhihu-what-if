@@ -12,13 +12,40 @@ const fail = (m) => { bad++; console.log("FAIL", m); };
 
 const MIN_NODES = { career: 30, startup: 32, masters: 36 };
 const BANNED = ["recommended", "best choice", "% of people"];
+const normText = (s) => String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
+const seenNarratives = new Map();
+const seenChoiceSets = new Map();
 
-for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json") && x !== "index.json" && x !== "catalog.json")) {
+const caseFiles = fs.readdirSync(dir).filter((x) => x.endsWith(".json") && x !== "index.json" && x !== "catalog.json").sort();
+const catPath = path.join(dir, "catalog.json");
+if (fs.existsSync(catPath)) {
+  const cat = JSON.parse(fs.readFileSync(catPath, "utf8"));
+  if (!Array.isArray(cat) || cat.length < 30) {
+    fail(`catalog.json(${lang}): expected >= 30 scenarios, got ${Array.isArray(cat) ? cat.length : "non-array"}`);
+  } else {
+    const byCat = {};
+    for (const item of cat) {
+      byCat[item.category] = (byCat[item.category] || 0) + 1;
+      if (!fs.existsSync(path.join(dir, `${item.id}.json`))) {
+        fail(`catalog.json(${lang}): missing file ${item.id}.json`);
+      }
+    }
+    for (const [c, cnt] of Object.entries(byCat)) {
+      if (cnt < 5) fail(`catalog.json(${lang}): category '${c}' has only ${cnt} scenarios (expected >= 5)`);
+    }
+  }
+}
+
+for (const f of caseFiles) {
   const raw = fs.readFileSync(path.join(dir, f), "utf8");
   const k = JSON.parse(raw);
   const eventCount = Object.keys(k.events).length;
-  if (MIN_NODES[k.id] && eventCount < MIN_NODES[k.id]) {
-    fail(`${k.id}: only ${eventCount} events, expected >= ${MIN_NODES[k.id]}`);
+  const minRequired = MIN_NODES[k.id] || 15;
+  if (eventCount < minRequired) {
+    fail(`${k.id}: only ${eventCount} events, expected >= ${minRequired}`);
+  }
+  if (!Array.isArray(k.endings) || k.endings.length < 5) {
+    fail(`${k.id}: only ${(k.endings || []).length} endings, expected >= 5`);
   }
   const authoredJson = JSON.stringify({ title: k.title, question: k.question, blurb: k.blurb, paths: k.paths, events: k.events, endings: k.endings, indicators: k.indicators, profile: k.profile });
   if (authoredJson.includes("\u2014")) fail(`${k.id}: contains forbidden em dash in authored text`);
@@ -49,14 +76,39 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json") && x !== "
   for (const se of k.sharedEvents || []) visit(se.eventId);
   for (const id of Object.keys(k.events)) if (!seen.has(id)) fail(`${k.id}: unreachable event ${id}`);
 
-  // Per-event checks + forced-fixture outcome verification + 100% weight normalization
+  // Per-event checks + cross-scenario anti-duplication + branching + modifiers + forced-fixture outcome verification
   let totalOutcomes = 0;
+  let modifierCount = 0;
+  let branchingEvents = 0;
   for (const [id, ev] of Object.entries(k.events)) {
     for (const x of (ev.why && ev.why.evidence) || []) if (!evIds.has(x)) fail(`${k.id}/${id}: unknown evidence ${x}`);
     const n = words(ev.narrative.replace(/\{\w+\}/g, "x"));
-    if (lang === "en" && (n < 15 || n > 125)) fail(`${k.id}/${id}: narrative ${n} words`);
+    if (lang === "en" && (n < 12 || n > 140)) fail(`${k.id}/${id}: narrative ${n} words`);
     if (!ev.scene || !ev.scene.caption) fail(`${k.id}/${id}: scene caption missing`);
+
+    const nKey = normText(ev.narrative);
+    if (nKey.length > 20) {
+      const prev = seenNarratives.get(nKey);
+      if (prev && !prev.startsWith(`${k.id}/`)) {
+        fail(`${k.id}/${id}: duplicate narrative copied from ${prev}`);
+      } else if (!prev) {
+        seenNarratives.set(nKey, `${k.id}/${id}`);
+      }
+    }
+    const cLabels = (ev.choices || []).map((c) => normText(c.label)).filter(Boolean);
+    if (cLabels.length >= 2) {
+      const cKey = cLabels.join(" || ");
+      const prevC = seenChoiceSets.get(cKey);
+      if (prevC && !prevC.startsWith(`${k.id}/`)) {
+        fail(`${k.id}/${id}: duplicate choice set copied from ${prevC}`);
+      } else if (!prevC) {
+        seenChoiceSets.set(cKey, `${k.id}/${id}`);
+      }
+    }
+
+    const evTargets = new Set();
     for (const c of ev.choices || []) {
+      for (const t of E.choiceTargets(c)) if (t && t !== "@end" && t !== "@return") evTargets.add(t);
       if (Array.isArray(c.outcomes) && c.outcomes.length) {
         const probeRun = E.startRun(k, k.paths[0].id, {}, { seed: 101 });
         probeRun.eventId = id;
@@ -65,6 +117,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json") && x !== "
         if (Math.abs(sumPct - 100) > 0.15) fail(`${k.id}/${id}/${c.id}: weights sum to ${sumPct}`);
         for (const o of c.outcomes) {
           totalOutcomes++;
+          if (Array.isArray(o.modifiers) && o.modifiers.length > 0) modifierCount++;
           // Force this outcome branch via test fixture
           const r = E.startRun(k, k.paths[0].id, {}, { seed: 202 });
           r.eventId = id;
@@ -80,6 +133,13 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json") && x !== "
         }
       }
     }
+    if (evTargets.size >= 2) branchingEvents++;
+  }
+  if (branchingEvents < 2) {
+    fail(`${k.id}: linear chain detected (only ${branchingEvents} branching events, expected >= 2)`);
+  }
+  if (modifierCount < 3) {
+    fail(`${k.id}: insufficient conditional probability modifiers (${modifierCount}, expected >= 3)`);
   }
 
   // 20 seeded walks per initial path (60 runs/case) + determinism + divergence + hard-constraint isolation

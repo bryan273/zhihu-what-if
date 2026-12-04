@@ -1,15 +1,16 @@
 {
  "id": "civil_exam",
  "cat": "study",
- "order": 9,
+ "order": 14,
  "category": "Study & Exams",
- "minutes": 5,
+ "minutes": 6,
  "version": "2.0",
  "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
  "duo": false,
- "title": "Study full-time for civil/public exams, or take a private job?",
- "question": "Study full-time for civil/public exams, or take a private job?",
- "blurb": "Job stability is tempting in a tight market, yet a full year off work risks a resume gap if the exam odds miss.",
+ "title": "The Civil Exam Crossroads",
+ "question": "The Civil Exam Crossroads",
+ "blurb": "A shaky job market makes public-sector stability look like a lifeline. You have one exam cycle, a strict stop-loss, and three very different roads ahead. Choose how you place your bet.",
  "anim": [
   "archive",
   {
@@ -22,81 +23,79 @@
  ],
  "indicators": [
   {
-   "id": "cash",
-   "label": "Cash Buffer",
+   "id": "financial_runway",
    "icon": "wallet",
-   "hint": "Cash Buffer",
-   "start": 50
+   "start": 50,
+   "label": "Financial Runway",
+   "hint": "Months of savings that let you study without panic."
   },
   {
-   "id": "momentum",
-   "label": "Progress",
-   "icon": "trending",
-   "hint": "Progress",
-   "start": 50
+   "id": "study_stamina",
+   "icon": "book",
+   "start": 50,
+   "label": "Study Stamina",
+   "hint": "Your ability to sit, focus, and grind through mock tests."
   },
   {
-   "id": "readiness",
-   "label": "Readiness",
+   "id": "market_currency",
    "icon": "briefcase",
-   "hint": "Readiness",
-   "start": 50
+   "start": 50,
+   "label": "Market Currency",
+   "hint": "How much private employers value your current skills."
   },
   {
-   "id": "network",
-   "label": "Support & Trust",
+   "id": "family_pressure",
    "icon": "users",
-   "hint": "Support & Trust",
-   "start": 50
+   "start": 50,
+   "label": "Family Pressure",
+   "hint": "The weight of expectations from parents and relatives."
   },
   {
-   "id": "wellbeing",
-   "label": "Wellbeing",
-   "icon": "heart",
-   "hint": "Wellbeing",
-   "start": 50
+   "id": "risk_tolerance",
+   "icon": "trending",
+   "start": 50,
+   "label": "Risk Tolerance",
+   "hint": "How comfortable you are with an uncertain outcome."
   }
  ],
  "profile": [
   {
-   "id": "cushion",
+   "id": "savings_buffer",
+   "label": "How many months of living expenses can you cover without income?",
    "type": "select",
-   "default": "med",
-   "label": "Savings cushion right now",
-   "why": "Calibrates how much risk and transition time you can carry.",
+   "why": "This decides whether full-time study is a calculated bet or a countdown clock.",
    "options": [
     [
-     "low",
-     "Thin (under 3 months)"
+     "under_3",
+     "Less than 3 months"
     ],
     [
-     "med",
-     "Moderate (3 to 9 months)"
+     "3_to_6",
+     "3 to 6 months"
     ],
     [
-     "high",
-     "Strong (9+ months)"
+     "over_6",
+     "More than 6 months"
     ]
    ]
   },
   {
-   "id": "support",
+   "id": "exam_history",
+   "label": "How many civil exam cycles have you already attempted?",
    "type": "select",
-   "default": "mixed",
-   "label": "Support from people close to you",
-   "why": "Shapes emotional backing and external pushback during tough months.",
+   "why": "Past attempts reveal whether this is a fresh start or a repeating loop.",
    "options": [
     [
-     "skeptic",
-     "Skeptical or worried"
+     "first_time",
+     "This would be my first attempt"
     ],
     [
-     "mixed",
-     "Mixed, waiting for proof"
+     "one_cycle",
+     "I have tried once before"
     ],
     [
-     "back",
-     "Fully supportive"
+     "multiple",
+     "I have tried two or more times"
     ]
    ]
   }
@@ -104,23 +103,26 @@
  "paths": [
   {
    "id": "A",
-   "title": "Go all-in full-time for one exam cycle",
-   "summary": "Maximize exam score focus while absorbing 1 year of zero income.",
-   "prologue": "Maximize exam score focus while absorbing 1 year of zero income. Job stability is tempting in a tight market, yet a full year off work risks a resume gap if the exam odds miss.",
+   "title": "Full-Time Exam Sprint with a Stop-Loss",
+   "summary": "Quit job hunting, move back home or to a cheap room, and give the exam one full cycle. If you miss the cutoff, you pivot immediately.",
+   "prologue": "You clear your desk, cancel the job alerts, and tape a single date to the wall: the exam day. The stop-loss is written underneath in red marker.",
    "best": [
-    "Maximize exam score focus while absorbing 1 year of zero income."
+    "You have at least six months of savings and a quiet place to study",
+    "Your target position matches your major and past test scores are close"
    ],
    "costs": [
-    "Real trade-offs in time, money, or emotions."
+    "Your resume gains a gap that you will have to explain later",
+    "Daily isolation and family questions wear down your mood"
    ],
    "assumptions": [
-    "Key people and constraints hold steady."
+    "The exam syllabus rewards steady daily grinding",
+    "You can truly stop after one cycle instead of extending it"
    ],
-   "start_event": "a1",
    "zone": "home_desk",
-   "mood": "day",
+   "mood": "dawn",
    "actorMode": "solo",
    "prop": "diploma",
+   "start_event": "a1",
    "anim": [
     "archive",
     {
@@ -132,23 +134,26 @@
   },
   {
    "id": "B",
-   "title": "Take a private job and study evenings",
-   "summary": "Protect income and resume continuity at the cost of heavy fatigue.",
-   "prologue": "Protect income and resume continuity at the cost of heavy fatigue. Job stability is tempting in a tight market, yet a full year off work risks a resume gap if the exam odds miss.",
+   "title": "Private Job Now, Evening Exam Prep",
+   "summary": "Take the best private-sector offer you can get, bank the salary, and study two hours every night with weekend mock tests.",
+   "prologue": "You sign the offer letter on a Monday and buy a desk lamp on Tuesday. The commute eats your mornings, but the evenings are yours.",
    "best": [
-    "Protect income and resume continuity at the cost of heavy fatigue."
+    "Your skills are in demand and you can land an offer within a month",
+    "You can protect a fixed study block even after long workdays"
    ],
    "costs": [
-    "Real trade-offs in time, money, or emotions."
+    "Fatigue makes evening study quality uneven",
+    "Layoff anxiety in the private sector never fully disappears"
    ],
    "assumptions": [
-    "Key people and constraints hold steady."
+    "Your employer respects off-hours enough for you to study",
+    "Two focused hours a night can close the gap with full-time candidates"
    ],
-   "start_event": "b1",
-   "zone": "office_tower",
-   "mood": "day",
-   "actorMode": "solo",
+   "zone": "transit_bridge",
+   "mood": "night",
+   "actorMode": "duo_tension",
    "prop": "laptop",
+   "start_event": "b1",
    "anim": [
     "archive",
     {
@@ -160,23 +165,26 @@
   },
   {
    "id": "C",
-   "title": "Target state-backed enterprises & private roles",
-   "summary": "Skip extreme exam competition while still seeking solid stability.",
-   "prologue": "Skip extreme exam competition while still seeking solid stability. Job stability is tempting in a tight market, yet a full year off work risks a resume gap if the exam odds miss.",
+   "title": "Target State-Owned Enterprises Instead",
+   "summary": "Skip the crowded civil exam and aim for SOE recruitment, which values your major and offers stability with less brutal competition ratios.",
+   "prologue": "You pull up the SOE campus recruitment calendar and highlight five deadlines. The rules feel different here: they want your project experience, not just your test score.",
    "best": [
-    "Skip extreme exam competition while still seeking solid stability."
+    "Your major fits energy, telecom, or infrastructure SOE hiring lists",
+    "You are willing to relocate to a second-tier city for a stable post"
    ],
    "costs": [
-    "Real trade-offs in time, money, or emotions."
+    "SOE pay is modest and promotion is slow",
+    "Internal bureaucracy can feel as rigid as any government office"
    ],
    "assumptions": [
-    "Key people and constraints hold steady."
+    "SOE hiring stays open to fresh graduates this cycle",
+    "Stability matters more to you than rapid salary growth"
    ],
-   "start_event": "c1",
-   "zone": "transit_bridge",
+   "zone": "office_tower",
    "mood": "day",
-   "actorMode": "solo",
-   "prop": "compass",
+   "actorMode": "duo_close",
+   "prop": "contract",
+   "start_event": "c1",
    "anim": [
     "archive",
     {
@@ -190,347 +198,213 @@
  "events": {
   "a1": {
    "id": "a1",
-   "chapter": "Month 1 · Opening Move",
-   "title": "Opening: Go all-in full-time for one exam cycle",
-   "narrative": "You step onto \"Go all-in full-time for one exam cycle\". Initial momentum fades quickly as concrete resource limits and honest reactions from people around you surface.",
-   "prompt": "What do you protect first here?",
-   "zone": "home_desk",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "diploma",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a2"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a2"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "study",
-    "civil_exam"
-   ],
+   "chapter": "Month 1",
+   "title": "The Red Marker Date",
+   "narrative": "You tape the exam date to the wall and write the stop-loss in red marker. Your mother watches from the doorway, holding a stack of job printouts she printed at the library. She says nothing, but her knuckles are white around the paper.",
+   "prompt": "How do you handle the first month of full-time study?",
    "scene": {
-    "caption": "Opening: Go all-in full-time for one exam cycle"
-   }
-  },
-  "a2": {
-   "id": "a2",
-   "chapter": "Month 3 · First Real Pushback",
-   "title": "Unexpected real-world pushback",
-   "narrative": "Reality pushes back harder than planned. An assumption you counted on hits resistance, exposing sharper financial or interpersonal friction.",
-   "prompt": "How do you answer the pushback?",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "diploma",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a3"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a3"
-      }
-     ]
-    }
-   ],
+    "caption": "A small desk by a window, exam date taped to the wall, red marker stop-loss underneath. Your mother stands in the doorway, job printouts in hand."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "You quit job hunting to study full-time, betting on stability over immediate income. The stop-loss is your safety net.",
     "evidence": [
+     "e1",
      "e2"
     ]
    },
-   "tags": [
-    "study",
-    "civil_exam"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Stick to a strict 8-hour study schedule, no exceptions.",
+     "tradeoff": "You gain momentum but isolate yourself from family and friends.",
+     "deltas": {
+      "study_stamina": 10,
+      "family_pressure": 5,
+      "financial_runway": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Momentum Builds",
+       "text": "You finish the month ahead of schedule. Your mother stops leaving job printouts on the table.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Burnout Creeps In",
+       "text": "By week three, you stare at the same page for an hour. The red marker date feels like a threat.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -10,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Study at the library to escape family tension.",
+     "tradeoff": "You get quiet but spend money on transport and meals.",
+     "deltas": {
+      "study_stamina": 5,
+      "family_pressure": -10,
+      "financial_runway": -10
+     },
+     "zone": "campus_quad",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Quiet Focus",
+       "text": "The library becomes your sanctuary. You finish two subjects and feel lighter.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Guilt Trips",
+       "text": "Your mother calls each evening, asking when you'll get a real job. The quiet is costly in other ways.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 10,
+        "financial_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "family_pressure": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Take a part-time gig to ease money worries.",
+     "tradeoff": "You lose study hours but gain breathing room.",
+     "deltas": {
+      "financial_runway": 12,
+      "study_stamina": -10,
+      "family_pressure": -5
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Balanced Budget",
+       "text": "The extra cash covers your books and transport. You study late but sleep better.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 5,
+        "study_stamina": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "Exhaustion Wins",
+       "text": "You fall asleep over a textbook after a late shift. The red date blurs.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -10,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Unexpected real-world pushback"
-   }
-  },
-  "a3": {
-   "id": "a3",
-   "chapter": "Month 6 · Hidden Cost Surfaces",
-   "title": "Hidden costs start compounding",
-   "narrative": "Six months in, hidden wear compounds across your energy and savings. You must decide whether to double down or recalibrate.",
-   "prompt": "How do you adjust under rising strain?",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "diploma",
    "anim": [
     "archive",
     {
@@ -538,1327 +412,883 @@
      "obj": "thesis_volume"
     }
    ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "Month 4",
+   "title": "The Study Group",
+   "narrative": "You join a study group that meets in a cramped cafe. They share notes and mock exams. When they ask about your stop-loss, you laugh it off, but the red date on your wall flashes in your mind.",
+   "prompt": "How do you handle the mid-point of your sprint?",
+   "scene": {
+    "caption": "A cafe table covered in textbooks and highlighters. Three study partners lean in, quizzing each other. You sit at the edge, half-smiling."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "laptop",
+   "why": {
+    "text": "You've built momentum, but the stop-loss looms. Social pressure to keep going clashes with your exit plan.",
+    "evidence": [
+     "e2",
+     "e3"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "label": "Double down and study with the group daily.",
+     "tradeoff": "You gain camaraderie but neglect your own weak spots.",
      "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
+      "study_stamina": 10,
+      "family_pressure": -5,
+      "financial_runway": -5
      },
-     "zone": "night_apartment",
-     "action": "look_horizon",
+     "zone": "cafe_table",
+     "action": "talk_table",
      "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a4",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "next": "a3a",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "Collective Push",
+       "text": "The group's energy lifts you. You ace a practice test and feel unstoppable.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
+        "study_stamina": 5,
+        "family_pressure": -5
        },
-       "next": "a4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
       },
       {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "Groupthink Trap",
+       "text": "You follow their study plan and ignore your own gaps. A mock exam reveals the cost.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "study_stamina": -5,
+        "family_pressure": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "label": "Politely decline and stick to your solo plan.",
+     "tradeoff": "You keep control but lose a support network.",
      "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
+      "study_stamina": 5,
+      "family_pressure": 5,
+      "market_currency": -5
      },
-     "zone": "night_apartment",
+     "zone": "home_desk",
      "action": "work_laptop",
-     "mood": "dawn",
+     "mood": "night",
      "actorMode": "solo",
-     "prop": "diploma",
+     "prop": "laptop",
      "next": "a4",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "Lone Wolf Success",
+       "text": "Your tailored study plan pays off. You feel confident and self-reliant.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
+        "study_stamina": 5,
+        "market_currency": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 55
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       },
       {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "Isolation Stings",
+       "text": "You miss the shared insights. Doubt creeps in during late nights.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "study_stamina": -5,
+        "family_pressure": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "risk_tolerance": 45
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
+     "label": "Use the group to network for backup jobs.",
+     "tradeoff": "You split focus but build a safety net.",
      "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
+      "market_currency": 10,
+      "study_stamina": -5,
+      "family_pressure": -5
      },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
      "prop": "compass",
-     "next": "a4",
+     "next": "a3a",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "Safety Net",
+       "text": "You exchange contacts and hear about a job opening. The stop-loss feels less scary.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
+        "market_currency": 5,
+        "family_pressure": -5
        },
-       "next": "a4"
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_currency": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
       },
       {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "Distracted",
+       "text": "You spend more time chatting than studying. Your mock scores slip.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "study_stamina": -10,
+        "market_currency": 5
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "a4"
       }
      ]
     }
    ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e3"
-    ]
-   },
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
    "tags": [
     "study",
     "civil_exam"
-   ],
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "Month 4",
+   "title": "The Rent Due",
+   "narrative": "Your savings dip faster than expected. The landlord knocks with a rent increase notice. Your father calls, asking if you've found a job yet. The red stop-loss date on the wall seems to mock you.",
+   "prompt": "How do you respond to the financial and family pressure?",
    "scene": {
-    "caption": "Hidden costs start compounding"
-   }
+    "caption": "A cramped room with bills spread on the desk. A rent notice lies open. Your phone buzzes with a call from your father."
+   },
+   "zone": "night_apartment",
+   "action": "read_contract",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "coin_stack",
+   "why": {
+    "text": "Financial strain and family doubt threaten your focus. The stop-loss is no longer abstract.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Take a night job to cover rent.",
+     "tradeoff": "You keep the lights on but sacrifice sleep and study hours.",
+     "deltas": {
+      "financial_runway": 12,
+      "study_stamina": -12,
+      "family_pressure": -5
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Survival Mode",
+       "text": "You juggle both, exhausted but afloat. The rent is paid, but your study log suffers.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 5,
+        "study_stamina": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Collapse",
+       "text": "You miss a crucial study week and fall behind. The stop-loss date inches closer.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -12,
+        "family_pressure": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Ask family for a loan.",
+     "tradeoff": "You get breathing room but owe a debt of gratitude and money.",
+     "deltas": {
+      "financial_runway": 12,
+      "family_pressure": 10,
+      "risk_tolerance": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Relief with Strings",
+       "text": "Your parents lend you the money but remind you of the deal. You study with renewed urgency.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 10,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Guilt Trip",
+       "text": "The loan comes with constant reminders. You feel watched and doubt creeps in.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "study_stamina": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "risk_tolerance": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Move to a cheaper place and cut expenses.",
+     "tradeoff": "You reduce costs but disrupt your study environment.",
+     "deltas": {
+      "financial_runway": 10,
+      "study_stamina": -5,
+      "family_pressure": -5
+     },
+     "zone": "transit_bridge",
+     "action": "wait_luggage",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Fresh Start",
+       "text": "The new room is small but peaceful. You refocus and save money.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 5,
+        "study_stamina": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Disruption",
+       "text": "Moving costs time and energy. You lose a week of study and feel unsettled.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -10,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "Month 8",
+   "title": "The Mock Exam Wall",
+   "narrative": "You hit a plateau. Mock exam scores stall just below the cutoff. Your study group has splintered, and your mother's calls grow more pointed. The red stop-loss date is four months away, but it feels like tomorrow.",
+   "prompt": "How do you break through the plateau?",
+   "scene": {
+    "caption": "A desk covered in mock exam results, red marks circling the same score. The wall calendar shows four months left."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "diploma",
+   "why": {
+    "text": "You've come far, but the final stretch demands a decision: push harder or start hedging.",
+    "evidence": [
+     "e2",
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Hire a tutor for your weakest subject.",
+     "tradeoff": "You spend savings but gain targeted help.",
+     "deltas": {
+      "financial_runway": -12,
+      "study_stamina": 10,
+      "market_currency": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Breakthrough",
+       "text": "The tutor pinpoints your blind spots. Your mock scores jump.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 5,
+        "market_currency": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Diminishing Returns",
+       "text": "The tutor helps, but the cost strains your budget. You worry about the stop-loss.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_runway": -10,
+        "study_stamina": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Isolate and grind through practice tests.",
+     "tradeoff": "You risk burnout but save money.",
+     "deltas": {
+      "study_stamina": 5,
+      "family_pressure": 5,
+      "financial_runway": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Grinder's High",
+       "text": "You push through and see slow but steady gains. Confidence returns.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Burnout",
+       "text": "You hit a wall. Studying feels like wading through mud.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -10,
+        "family_pressure": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Start applying to backup jobs while studying.",
+     "tradeoff": "You hedge but split your focus.",
+     "deltas": {
+      "market_currency": 10,
+      "study_stamina": -10,
+      "risk_tolerance": 5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Safety Net",
+       "text": "You land an interview. The stop-loss feels less like a cliff.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 5,
+        "risk_tolerance": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_currency": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Distracted",
+       "text": "Job applications eat your study time. Mock scores dip.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -10,
+        "market_currency": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
   },
   "a4": {
    "id": "a4",
-   "chapter": "Month 9 · Turning Point",
-   "title": "The unavoidable turning point",
-   "narrative": "A defining pivot arrives: pushing forward demands a steeper price, while pulling back reshapes what you originally hoped for.",
-   "prompt": "What is your call at this turning point?",
-   "zone": "night_apartment",
-   "action": "look_horizon",
-   "mood": "storm",
-   "actorMode": "solo",
-   "prop": "diploma",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "a5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "a5"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "a5"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e4"
-    ]
-   },
-   "tags": [
-    "study",
-    "civil_exam"
-   ],
+   "chapter": "Month 12",
+   "title": "The Reckoning",
+   "narrative": "Exam day comes and goes. The results are posted online. You sit at your desk, the red stop-loss date now just a faded mark. Your mother calls, her voice tight with hope. You haven't opened the results yet.",
+   "prompt": "The stop-loss date has arrived. What do you do?",
    "scene": {
-    "caption": "The unavoidable turning point"
-   }
-  },
-  "a5": {
-   "id": "a5",
-   "chapter": "Month 12 · Year-One Reckoning",
-   "title": "Twelve-month reckoning",
-   "narrative": "A full year has passed and earlier trade-offs have hardened into real outcomes. How do you close this chapter?",
-   "prompt": "How do you close out year one?",
+    "caption": "A dim room, laptop open to the exam results page. A red circle on the wall calendar marks today. Your phone lights up with a call."
+   },
    "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "diploma",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "study",
-    "civil_exam"
-   ],
-   "scene": {
-    "caption": "Twelve-month reckoning"
-   }
-  },
-  "b1": {
-   "id": "b1",
-   "chapter": "Month 1 · Opening Move",
-   "title": "Opening: Take a private job and study evenings",
-   "narrative": "You step onto \"Take a private job and study evenings\". Initial momentum fades quickly as concrete resource limits and honest reactions from people around you surface.",
-   "prompt": "What do you protect first here?",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "laptop",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b2"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b2"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "study",
-    "civil_exam"
-   ],
-   "scene": {
-    "caption": "Opening: Take a private job and study evenings"
-   }
-  },
-  "b2": {
-   "id": "b2",
-   "chapter": "Month 3 · First Real Pushback",
-   "title": "Unexpected real-world pushback",
-   "narrative": "Reality pushes back harder than planned. An assumption you counted on hits resistance, exposing sharper financial or interpersonal friction.",
-   "prompt": "How do you answer the pushback?",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "diploma",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b3"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b3"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e2"
-    ]
-   },
-   "tags": [
-    "study",
-    "civil_exam"
-   ],
-   "scene": {
-    "caption": "Unexpected real-world pushback"
-   }
-  },
-  "b3": {
-   "id": "b3",
-   "chapter": "Month 6 · Hidden Cost Surfaces",
-   "title": "Hidden costs start compounding",
-   "narrative": "Six months in, hidden wear compounds across your energy and savings. You must decide whether to double down or recalibrate.",
-   "prompt": "How do you adjust under rising strain?",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "diploma",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b4",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b4"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b4"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "night_apartment",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "b4",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b4"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b4"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b4",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b4"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b4"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e3"
-    ]
-   },
-   "tags": [
-    "study",
-    "civil_exam"
-   ],
-   "scene": {
-    "caption": "Hidden costs start compounding"
-   }
-  },
-  "b4": {
-   "id": "b4",
-   "chapter": "Month 9 · Turning Point",
-   "title": "The unavoidable turning point",
-   "narrative": "A defining pivot arrives: pushing forward demands a steeper price, while pulling back reshapes what you originally hoped for.",
-   "prompt": "What is your call at this turning point?",
-   "zone": "night_apartment",
-   "action": "look_horizon",
-   "mood": "storm",
-   "actorMode": "solo",
-   "prop": "diploma",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "b5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "b5"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "b5"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e4"
-    ]
-   },
-   "tags": [
-    "study",
-    "civil_exam"
-   ],
-   "scene": {
-    "caption": "The unavoidable turning point"
-   }
-  },
-  "b5": {
-   "id": "b5",
-   "chapter": "Month 12 · Year-One Reckoning",
-   "title": "Twelve-month reckoning",
-   "narrative": "A full year has passed and earlier trade-offs have hardened into real outcomes. How do you close this chapter?",
-   "prompt": "How do you close out year one?",
-   "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "diploma",
-   "anim": [
-    "archive",
-    {
-     "time": "day",
-     "obj": "thesis_volume"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "@end",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "@end"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "@end"
-      }
-     ]
-    }
-   ],
-   "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
-    "evidence": [
-     "e1"
-    ]
-   },
-   "tags": [
-    "study",
-    "civil_exam"
-   ],
-   "scene": {
-    "caption": "Twelve-month reckoning"
-   }
-  },
-  "c1": {
-   "id": "c1",
-   "chapter": "Month 1 · Opening Move",
-   "title": "Opening: Target state-backed enterprises & private roles",
-   "narrative": "You step onto \"Target state-backed enterprises & private roles\". Initial momentum fades quickly as concrete resource limits and honest reactions from people around you surface.",
-   "prompt": "What do you protect first here?",
-   "zone": "transit_bridge",
    "action": "look_horizon",
    "mood": "dawn",
    "actorMode": "solo",
    "prop": "compass",
+   "why": {
+    "text": "The sprint is over. Whether you passed or not, the stop-loss forces a pivot or a new commitment.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Open the results and accept whatever comes.",
+     "tradeoff": "You face reality but risk heartbreak.",
+     "deltas": {
+      "risk_tolerance": 10,
+      "family_pressure": 5,
+      "study_stamina": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "diploma",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Pass",
+       "text": "You passed. Relief floods in, but the stop-loss taught you that stability is earned, not given.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -10,
+        "risk_tolerance": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Fail",
+       "text": "You missed the cutoff. The stop-loss kicks in. You update your resume that night.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 10,
+        "market_currency": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Delay opening results and keep studying for next cycle.",
+     "tradeoff": "You avoid the pain but extend uncertainty.",
+     "deltas": {
+      "study_stamina": 5,
+      "family_pressure": 10,
+      "financial_runway": -10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Denial",
+       "text": "You bury yourself in books, but the stop-loss date has passed. The red mark fades.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 5,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Pressure Mounts",
+       "text": "Your family demands answers. The delay costs you trust.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": 12,
+        "financial_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "family_pressure": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Pivot immediately to job hunting as planned.",
+     "tradeoff": "You honor the stop-loss but grieve the dream.",
+     "deltas": {
+      "market_currency": 10,
+      "study_stamina": -10,
+      "family_pressure": -5
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Clean Break",
+       "text": "You update your resume and land an interview. The stop-loss gave you a path.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_currency": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Regret",
+       "text": "You wonder what if, but the stop-loss was your promise. You move forward.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": 5,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "risk_tolerance": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
    "anim": [
     "archive",
     {
@@ -1866,165 +1296,219 @@
      "obj": "thesis_volume"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "transit_bridge",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "transit_bridge",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c2",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c2"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c2"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "Month 1: The Balancing Act",
+   "title": "The Lamp and the Laptop",
+   "narrative": "Your desk lamp glows at 9 PM. The laptop screen splits: code on the left, exam PDF on the right. Your manager's Slack ping interrupts a practice question. You close the tab, but the notification lingers.",
+   "prompt": "How do you protect your evening study hours?",
+   "scene": {
+    "caption": "Home desk, 9 PM. Lamp light pools on two open screens."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "laptop",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "The first month sets the pattern: boundaries with work and consistency with study.",
     "evidence": [
      "e1"
     ]
    },
-   "tags": [
-    "study",
-    "civil_exam"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Set a hard stop at 8 PM and ignore after-hours pings.",
+     "tradeoff": "Protects study time but risks annoying your manager and missing urgent issues.",
+     "deltas": {
+      "study_stamina": 8,
+      "financial_runway": -3,
+      "risk_tolerance": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "The Quiet Boundary",
+       "text": "Your manager notices but says nothing. You gain two uninterrupted hours. The guilt fades by week two.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 10,
+        "financial_runway": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "The Escalation",
+       "text": "A colleague complains you're unreachable. Your manager schedules a 'quick chat' about commitment. Study time shrinks as you overcompensate.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -5,
+        "financial_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Answer pings until 10 PM, then study until midnight.",
+     "tradeoff": "Shows commitment at work but erodes sleep and study quality.",
+     "deltas": {
+      "study_stamina": -8,
+      "financial_runway": 5,
+      "family_pressure": -3
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "The Grind Pays Off",
+       "text": "Your manager appreciates the responsiveness. You're tired but manage to cram. The mock test score dips slightly.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": -5,
+        "financial_runway": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Burnout Looms",
+       "text": "By week three, you're falling asleep over practice questions. A mistake at work costs you a warning. The lamp feels heavier.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -12,
+        "financial_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": -15
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Use lunch breaks for flashcards and keep evenings for deep work.",
+     "tradeoff": "Maximizes efficiency but leaves no slack for rest or unexpected work.",
+     "deltas": {
+      "study_stamina": 5,
+      "financial_runway": 2,
+      "risk_tolerance": 3
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "The Efficient Slog",
+       "text": "You memorize five formulas per lunch. Evenings become focused. Your manager sees you working through lunch and assumes dedication.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 8,
+        "financial_runway": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "The Overlap Trap",
+       "text": "A lunchtime study session bleeds into a meeting. Your boss questions your focus. You salvage the evening but lose trust.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -5,
+        "financial_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 45
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Opening: Target state-backed enterprises & private roles"
-   }
-  },
-  "c2": {
-   "id": "c2",
-   "chapter": "Month 3 · First Real Pushback",
-   "title": "Unexpected real-world pushback",
-   "narrative": "Reality pushes back harder than planned. An assumption you counted on hits resistance, exposing sharper financial or interpersonal friction.",
-   "prompt": "How do you answer the pushback?",
-   "zone": "transit_bridge",
-   "action": "look_horizon",
-   "mood": "day",
-   "actorMode": "solo",
-   "prop": "diploma",
    "anim": [
     "archive",
     {
@@ -2032,165 +1516,222 @@
      "obj": "thesis_volume"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "office_tower",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "office_tower",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c3",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c3"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c3"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "Month 4: Finding Rhythm",
+   "title": "The Mock Test Plateau",
+   "narrative": "Four months in, your mock scores hover just below passing. Colleagues praise your work, but your study group chat is quiet. You wonder if evenings are enough.",
+   "prompt": "A senior colleague offers to mentor you for a promotion. Do you accept?",
+   "scene": {
+    "caption": "Cafe table, Saturday morning. Practice tests spread out, phone buzzing with a meeting invite."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "Momentum from early discipline meets a new opportunity cost: career growth versus exam focus.",
     "evidence": [
      "e2"
     ]
    },
-   "tags": [
-    "study",
-    "civil_exam"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Accept the mentorship, but cap it at one hour per week.",
+     "tradeoff": "Gains career guidance but sacrifices study time and energy.",
+     "deltas": {
+      "market_currency": 8,
+      "study_stamina": -5,
+      "financial_runway": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "The Focused Mentee",
+       "text": "Your mentor shares shortcuts and advocates for a raise. You lose an hour of study but gain confidence and a thicker wallet.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "financial_runway": 5,
+        "study_stamina": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "The Distraction",
+       "text": "Mentorship meetings expand to two hours. You skip mock tests. Your scores slip, and your mentor suggests you 'focus on work'.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -10,
+        "market_currency": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 45
+          }
+         },
+         "add": -15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Decline politely and double down on mock tests.",
+     "tradeoff": "Preserves study time but may stall your career and relationship with the mentor.",
+     "deltas": {
+      "study_stamina": 10,
+      "market_currency": -5,
+      "family_pressure": 3
+     },
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "The Solo Climb",
+       "text": "You ace the next mock. Your mentor seems distant, but your focus sharpens. The exam feels within reach.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 12,
+        "market_currency": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "The Isolation",
+       "text": "Study group members stop inviting you. You feel alone. Scores improve slightly, but motivation wanes.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": 5,
+        "market_currency": -8,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "risk_tolerance": 40
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Negotiate a four-day week to study more.",
+     "tradeoff": "Buys study time but reduces income and may mark you as uncommitted.",
+     "deltas": {
+      "study_stamina": 12,
+      "financial_runway": -12,
+      "risk_tolerance": 10
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "The Bold Ask",
+       "text": "Your boss agrees to a trial. You gain a full study day. Income drops, but your mock scores jump.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 12,
+        "financial_runway": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "The Rejection",
+       "text": "Your boss questions your dedication. You keep your salary but lose study momentum and feel watched.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -5,
+        "financial_runway": 5,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Unexpected real-world pushback"
-   }
-  },
-  "c3": {
-   "id": "c3",
-   "chapter": "Month 6 · Hidden Cost Surfaces",
-   "title": "Hidden costs start compounding",
-   "narrative": "Six months in, hidden wear compounds across your energy and savings. You must decide whether to double down or recalibrate.",
-   "prompt": "How do you adjust under rising strain?",
-   "zone": "office_tower",
-   "action": "look_horizon",
-   "mood": "dusk",
-   "actorMode": "solo",
-   "prop": "diploma",
    "anim": [
     "archive",
     {
@@ -2198,165 +1739,221 @@
      "obj": "thesis_volume"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "night_apartment",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "night_apartment",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c4",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c4"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c4"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "Month 4: The Cracks Show",
+   "title": "The Warning Sign",
+   "narrative": "Your manager calls you in: 'Your focus is slipping.' You've missed two deadlines. At home, your study notes gather dust. The exam feels like a distant island.",
+   "prompt": "A headhunter emails about a higher-paying job with longer hours. What do you do?",
+   "scene": {
+    "caption": "Office tower, 6 PM. Your manager's office, door ajar, headhunter's email glowing on your phone."
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "Friction at work threatens both income and study. A tempting offer adds risk.",
     "evidence": [
      "e3"
     ]
    },
-   "tags": [
-    "study",
-    "civil_exam"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ignore the headhunter and repair your reputation at work.",
+     "tradeoff": "Stabilizes your job but sacrifices study time to catch up on work.",
+     "deltas": {
+      "financial_runway": 8,
+      "study_stamina": -10,
+      "risk_tolerance": -5
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "The Recovery",
+       "text": "You put in extra hours, regain trust, and salvage your job. Study time shrinks, but you're back on track.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 10,
+        "study_stamina": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "The Slippery Slope",
+       "text": "Your manager remains skeptical. You're put on a performance plan. Study becomes impossible.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_runway": -10,
+        "study_stamina": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 40
+          }
+         },
+         "add": -15
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Take the headhunter's offer for more money.",
+     "tradeoff": "More income but longer hours, likely killing your study schedule.",
+     "deltas": {
+      "financial_runway": 12,
+      "study_stamina": -12,
+      "risk_tolerance": 10
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "storm",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "The Golden Handcuffs",
+       "text": "The new job pays well but demands 60 hours a week. You bank more but study only on Sundays.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 12,
+        "study_stamina": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 70
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "The Culture Shock",
+       "text": "The new team is toxic. You regret the move and lose both money and study time.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_runway": -10,
+        "study_stamina": -10,
+        "family_pressure": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "risk_tolerance": 45
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ask for a demotion to a less demanding role.",
+     "tradeoff": "Reduces stress and hours but cuts pay and status.",
+     "deltas": {
+      "financial_runway": -12,
+      "study_stamina": 12,
+      "market_currency": -8
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "The Strategic Retreat",
+       "text": "Your boss agrees. You earn less but gain evenings. Study becomes consistent again.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 12,
+        "financial_runway": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "The Stigma",
+       "text": "Colleagues see you as unambitious. Your boss questions your future. Study improves, but morale sinks.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": 10,
+        "market_currency": -12,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 45
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "Hidden costs start compounding"
-   }
-  },
-  "c4": {
-   "id": "c4",
-   "chapter": "Month 9 · Turning Point",
-   "title": "The unavoidable turning point",
-   "narrative": "A defining pivot arrives: pushing forward demands a steeper price, while pulling back reshapes what you originally hoped for.",
-   "prompt": "What is your call at this turning point?",
-   "zone": "night_apartment",
-   "action": "look_horizon",
-   "mood": "storm",
-   "actorMode": "solo",
-   "prop": "diploma",
    "anim": [
     "archive",
     {
@@ -2364,165 +1961,219 @@
      "obj": "thesis_volume"
     }
    ],
-   "choices": [
-    {
-     "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
-     "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "contract",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c5"
-      }
-     ]
-    },
-    {
-     "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
-     "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
-     },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
-     "mood": "dawn",
-     "actorMode": "solo",
-     "prop": "diploma",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c5"
-      }
-     ]
-    },
-    {
-     "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
-     "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
-     },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
-     "next": "c5",
-     "outcomes": [
-      {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
-       "band": "high",
-       "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
-       },
-       "next": "c5"
-      },
-      {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
-       "band": "moderate",
-       "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
-       },
-       "next": "c5"
-      }
-     ]
-    }
-   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "Month 8: The Final Stretch",
+   "title": "The Weekend Mock Marathon",
+   "narrative": "Eight months in, you book a study room for weekend mock tests. Your partner complains about missed dinners. Your boss hints at a promotion. The exam is three months away.",
+   "prompt": "Your partner issues an ultimatum: more time together or the relationship suffers. How do you respond?",
+   "scene": {
+    "caption": "Night apartment, 10 PM. Study books pushed aside, partner standing in the doorway."
+   },
+   "zone": "night_apartment",
+   "action": "talk_table",
+   "mood": "night",
+   "actorMode": "duo_close",
+   "prop": "compass",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "Relationships and career both demand attention as the exam nears.",
     "evidence": [
      "e4"
     ]
    },
-   "tags": [
-    "study",
-    "civil_exam"
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Schedule one date night per week, no exceptions.",
+     "tradeoff": "Preserves the relationship but costs study time and focus.",
+     "deltas": {
+      "family_pressure": -10,
+      "study_stamina": -5,
+      "risk_tolerance": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "The Balanced Pact",
+       "text": "Your partner relaxes. You lose an evening but gain peace. Study efficiency improves.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -12,
+        "study_stamina": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "The Resentment",
+       "text": "Date night feels forced. Your partner senses your distraction. Tension remains.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": -5,
+        "study_stamina": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Explain the exam's importance and ask for patience until it's over.",
+     "tradeoff": "Buys study time but strains the relationship and may cause lasting damage.",
+     "deltas": {
+      "study_stamina": 10,
+      "family_pressure": 8,
+      "financial_runway": 2
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "The Understanding",
+       "text": "Your partner agrees to give you space. You study harder, but guilt lingers.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "study_stamina": 12,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "The Breaking Point",
+       "text": "Your partner feels abandoned and leaves. Study becomes hollow. Scores drop.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "study_stamina": -10,
+        "family_pressure": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "family_pressure": 60
+          }
+         },
+         "add": -15
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Suggest a weekend getaway to reconnect, sacrificing mock tests.",
+     "tradeoff": "Strengthens the relationship but loses critical study time before the exam.",
+     "deltas": {
+      "family_pressure": -12,
+      "study_stamina": -10,
+      "financial_runway": -5
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "suitcase",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "The Reconnection",
+       "text": "The getaway rekindles warmth. You return refreshed, but behind on study. You cram harder.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "family_pressure": -12,
+        "study_stamina": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "The Guilt Trip",
+       "text": "You spend the weekend anxious about lost study time. Your partner notices. The trip backfires.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "family_pressure": -5,
+        "study_stamina": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 40
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
    ],
-   "scene": {
-    "caption": "The unavoidable turning point"
-   }
-  },
-  "c5": {
-   "id": "c5",
-   "chapter": "Month 12 · Year-One Reckoning",
-   "title": "Twelve-month reckoning",
-   "narrative": "A full year has passed and earlier trade-offs have hardened into real outcomes. How do you close this chapter?",
-   "prompt": "How do you close out year one?",
-   "zone": "horizon_overlook",
-   "action": "look_horizon",
-   "mood": "dawn",
-   "actorMode": "solo",
-   "prop": "diploma",
    "anim": [
     "archive",
     {
@@ -2530,238 +2181,1547 @@
      "obj": "thesis_volume"
     }
    ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "Month 12: The Reckoning",
+   "title": "The Exam and the Offer",
+   "narrative": "Exam week arrives. Your boss calls you in with a promotion offer, effective immediately. The exam is in three days. Your study notes are dog-eared. You must choose.",
+   "prompt": "Do you accept the promotion and skip the exam, or risk it all on the test?",
+   "scene": {
+    "caption": "Office tower, 9 AM. Your boss slides a contract across the table. Your exam admission ticket peeks from your wallet."
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "The final choice: embrace the private-sector path or gamble on the exam.",
+    "evidence": [
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ]
+   },
    "choices": [
     {
      "id": "c1",
-     "label": "Set explicit boundaries and renegotiate",
-     "tradeoff": "Protects long-term clarity at the cost of immediate tension",
+     "label": "Accept the promotion and abandon the exam.",
+     "tradeoff": "Secures immediate financial and career gains but forfeits the public-sector dream.",
      "deltas": {
-      "momentum": 7,
-      "readiness": 4,
-      "wellbeing": -4
+      "financial_runway": 12,
+      "market_currency": 12,
+      "study_stamina": -10
      },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
+     "zone": "office_tower",
+     "action": "read_contract",
      "mood": "day",
-     "actorMode": "solo",
+     "actorMode": "duo_tension",
      "prop": "contract",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o1a",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 62,
+       "id": "o1_1",
+       "title": "The Corporate Ladder",
+       "text": "You sign the contract. The salary jump feels good. The exam becomes a 'maybe next year'.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 7,
-        "readiness": 4,
-        "wellbeing": -4
+        "financial_runway": 12,
+        "market_currency": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 70
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o1b",
-       "title": "Candid reset clarifies real terms",
-       "text": "Initial friction spikes, yet putting real numbers and expectations on the table prevents deeper resentment.",
-       "baseWeight": 38,
+       "id": "o1_2",
+       "title": "The Golden Cage",
+       "text": "The promotion demands 70-hour weeks. You earn more but have no time to study. The dream fades.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "financial_runway": 12,
+        "study_stamina": -12,
+        "family_pressure": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 45
+          }
+         },
+         "add": -10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c2",
-     "label": "Double down to force a breakthrough",
-     "tradeoff": "Fastest visible progress, but strains cash and energy",
+     "label": "Decline the promotion and take the exam.",
+     "tradeoff": "Risks your job and income for a shot at stability, with no guarantee of passing.",
      "deltas": {
-      "momentum": 9,
-      "cash": -7,
-      "wellbeing": -6
+      "study_stamina": 12,
+      "financial_runway": -10,
+      "risk_tolerance": 12
      },
-     "zone": "horizon_overlook",
-     "action": "work_laptop",
+     "zone": "campus_quad",
+     "action": "look_horizon",
      "mood": "dawn",
      "actorMode": "solo",
      "prop": "diploma",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o2a",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 62,
+       "id": "o2_1",
+       "title": "The Gamble Pays",
+       "text": "You pass the exam. Your boss is shocked but respectful. You have a choice to make.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "momentum": 9,
-        "cash": -7,
-        "wellbeing": -6
+        "study_stamina": 12,
+        "risk_tolerance": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 60
+          }
+         },
+         "add": 15
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o2b",
-       "title": "Heavy push unlocks concrete traction",
-       "text": "Extra effort delivers tangible results quickly, though exhaustion and financial pressure climb noticeably.",
-       "baseWeight": 38,
+       "id": "o2_2",
+       "title": "The Missed Mark",
+       "text": "You fail by two points. Your boss hears and questions your commitment. You're back to square one.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "study_stamina": -10,
+        "financial_runway": -12,
+        "family_pressure": 10
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 45
+          }
+         },
+         "add": -10
+        }
+       ],
        "next": "@end"
       }
      ]
     },
     {
      "id": "c3",
-     "label": "Slow down and protect your backup plan",
-     "tradeoff": "Preserves your safety floor while giving up speed",
+     "label": "Negotiate a study leave and take the exam.",
+     "tradeoff": "Keeps your job but delays the promotion and risks resentment from your boss.",
      "deltas": {
-      "cash": 6,
-      "wellbeing": 5,
-      "momentum": -4
+      "study_stamina": 10,
+      "financial_runway": -5,
+      "risk_tolerance": 5
      },
-     "zone": "horizon_overlook",
-     "action": "look_horizon",
-     "mood": "day",
-     "actorMode": "solo",
-     "prop": "compass",
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
      "next": "@end",
      "outcomes": [
       {
-       "id": "o3a",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 62,
+       "id": "o3_1",
+       "title": "The Leave Granted",
+       "text": "Your boss reluctantly agrees. You study full-time for three days. The exam goes well.",
+       "baseWeight": 60,
        "band": "high",
        "deltas": {
-        "cash": 6,
-        "wellbeing": 5,
-        "momentum": -4
+        "study_stamina": 12,
+        "financial_runway": -5
        },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 50
+          }
+         },
+         "add": 10
+        }
+       ],
        "next": "@end"
       },
       {
-       "id": "o3b",
-       "title": "Measured pace absorbs the shock",
-       "text": "Keeping a safety margin shields you from the worst downside, even if momentum slows.",
-       "baseWeight": 38,
+       "id": "o3_2",
+       "title": "The Conditional",
+       "text": "Your boss agrees but expects you to be available. Study is interrupted. You do okay, but not great.",
+       "baseWeight": 40,
        "band": "moderate",
        "deltas": {
-        "cash": -4,
-        "wellbeing": -3,
-        "readiness": 5
+        "study_stamina": 5,
+        "financial_runway": -10
        },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": -10
+        }
+       ],
        "next": "@end"
       }
      ]
     }
    ],
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "Month 1",
+   "title": "The SOE Recruitment Calendar",
+   "narrative": "You print the SOE campus calendar and tape it above your desk. Five application deadlines blink in red. Your roommate glances over and mutters, 'Those places are all about connections, you know.' You ignore him and start filling out the first form.",
+   "prompt": "How do you approach the first wave of SOE applications?",
+   "scene": {
+    "caption": "You sit at your desk, the printed calendar spread out before you, laptop open to an application portal."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "laptop",
    "why": {
-    "text": "Most people on this path underestimate the hidden emotional and financial friction between months three and six.",
+    "text": "SOE recruitment values project experience over exam scores, so you need to tailor each application carefully.",
     "evidence": [
      "e1"
     ]
    },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Tailor each application to the SOE's specific projects",
+     "tradeoff": "You spend hours customizing resumes and cover letters, sacrificing sleep and study time for other opportunities.",
+     "deltas": {
+      "financial_runway": -5,
+      "study_stamina": -10,
+      "market_currency": 12,
+      "family_pressure": 0,
+      "risk_tolerance": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "First Interview Call",
+       "text": "An SOE recruiter emails: they were impressed by your tailored project description and want to schedule a first-round interview.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "study_stamina": -5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_currency": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Silent Inbox",
+       "text": "Weeks pass with no reply. Your tailored efforts feel wasted, and doubt creeps in about this path.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -5,
+        "study_stamina": -5,
+        "risk_tolerance": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Apply broadly to many SOEs with a generic resume",
+     "tradeoff": "You cast a wide net but risk seeming unfocused, and the lack of customization may hurt your chances.",
+     "deltas": {
+      "financial_runway": -2,
+      "study_stamina": -5,
+      "market_currency": 5,
+      "family_pressure": 5,
+      "risk_tolerance": 10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Multiple Responses",
+       "text": "Several SOEs invite you to online assessments. The volume feels reassuring, though you're not sure which to prioritize.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 5,
+        "risk_tolerance": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Generic Rejection",
+       "text": "Most applications bounce back with template rejections. You wonder if your broad approach signaled desperation.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -5,
+        "risk_tolerance": -5,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "market_currency": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ask a connected family friend for a referral",
+     "tradeoff": "You lean on a personal connection, which might boost your chances but could feel like admitting you can't do it alone.",
+     "deltas": {
+      "financial_runway": -2,
+      "study_stamina": -5,
+      "market_currency": 10,
+      "family_pressure": 10,
+      "risk_tolerance": -5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Referral Accepted",
+       "text": "Your family friend agrees to pass your resume to HR. You feel a mix of relief and unease about relying on connections.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "family_pressure": -10,
+        "risk_tolerance": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Awkward Refusal",
+       "text": "The friend politely declines, citing policy changes. The rejection stings more because it's personal.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -10,
+        "family_pressure": 10,
+        "risk_tolerance": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
    "tags": [
     "study",
     "civil_exam"
-   ],
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "Month 4",
+   "title": "Momentum at the SOE Fair",
+   "narrative": "You attend a state-owned enterprise job fair on campus. Recruiters nod at your project portfolio. One hands you a business card and says, 'We need people like you.' For the first time, the SOE path feels real.",
+   "prompt": "How do you capitalize on this momentum?",
    "scene": {
-    "caption": "Twelve-month reckoning"
-   }
+    "caption": "You stand in a crowded campus hall, clutching a stack of resumes and a few business cards."
+   },
+   "zone": "campus_quad",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "solo",
+   "prop": "diploma",
+   "why": {
+    "text": "SOEs value project experience, and your portfolio is gaining traction. Now you must decide where to focus your energy.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Follow up immediately with the interested recruiter",
+     "tradeoff": "You drop other applications to pursue this lead, risking missed opportunities if it falls through.",
+     "deltas": {
+      "financial_runway": -5,
+      "study_stamina": -10,
+      "market_currency": 12,
+      "family_pressure": -5,
+      "risk_tolerance": 10
+     },
+     "zone": "campus_quad",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "diploma",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Second Interview Scheduled",
+       "text": "The recruiter responds within hours, impressed by your initiative. You schedule a second-round interview for next week.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "risk_tolerance": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_currency": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Delayed Response",
+       "text": "The recruiter takes days to reply, and the trail feels colder. You worry you invested too much in one lead.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -5,
+        "risk_tolerance": -5,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Attend more fairs and collect contacts",
+     "tradeoff": "You spread yourself thin, but build a larger network that could pay off later.",
+     "deltas": {
+      "financial_runway": -10,
+      "study_stamina": -5,
+      "market_currency": 10,
+      "family_pressure": 5,
+      "risk_tolerance": 5
+     },
+     "zone": "campus_quad",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "diploma",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Expanded Network",
+       "text": "You collect a dozen business cards. Several recruiters remember your enthusiasm, and you feel more confident.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "risk_tolerance": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Overwhelmed and Scattered",
+       "text": "You lose track of which recruiter was which. The flood of information leaves you more anxious than before.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -5,
+        "study_stamina": -5,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Focus on interview prep for the lead you have",
+     "tradeoff": "You invest time in preparation, but neglect other applications and risk losing momentum.",
+     "deltas": {
+      "financial_runway": -5,
+      "study_stamina": -10,
+      "market_currency": 10,
+      "family_pressure": 0,
+      "risk_tolerance": 0
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Confident Performance",
+       "text": "Your thorough preparation pays off. The interviewer nods approvingly and says you'll hear back soon.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "study_stamina": -5,
+        "risk_tolerance": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "study_stamina": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Stumbling in the Interview",
+       "text": "You blank on a key question and leave feeling deflated. The preparation wasn't enough.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -10,
+        "study_stamina": -5,
+        "risk_tolerance": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "Month 4",
+   "title": "The Rejection Letter",
+   "narrative": "A thin envelope arrives from your top-choice SOE. The rejection is polite but final. Your mother calls that evening, asking about progress. You stare at the letter, wondering if the SOE path is just as brutal as the civil exam.",
+   "prompt": "How do you respond to this setback?",
+   "scene": {
+    "caption": "You sit on your bed, the rejection letter crumpled in your hand, phone buzzing with your mother's call."
+   },
+   "zone": "night_apartment",
+   "action": "read_contract",
+   "mood": "night",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "Rejection stings, but SOE recruitment often has multiple rounds and openings. How you pivot now matters.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Reapply to other SOEs with renewed focus",
+     "tradeoff": "You double down on SOE applications, ignoring private-sector backups, which could leave you empty-handed.",
+     "deltas": {
+      "financial_runway": -10,
+      "study_stamina": -10,
+      "market_currency": 10,
+      "family_pressure": 5,
+      "risk_tolerance": 5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "New Opportunity",
+       "text": "A smaller SOE responds positively to your revised application. You feel a glimmer of hope.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "risk_tolerance": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_currency": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Another Rejection",
+       "text": "The second rejection hits harder. You start to question whether your major is valued at all.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -5,
+        "study_stamina": -5,
+        "risk_tolerance": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Pivot to private-sector applications as a backup",
+     "tradeoff": "You broaden your search, but split your energy and risk losing focus on SOE goals.",
+     "deltas": {
+      "financial_runway": -5,
+      "study_stamina": -5,
+      "market_currency": 5,
+      "family_pressure": -5,
+      "risk_tolerance": 10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Private-Sector Interest",
+       "text": "A mid-sized company invites you for an interview. The salary is lower, but it's a safety net.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 10,
+        "market_currency": 5,
+        "risk_tolerance": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "financial_runway": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "No Replies",
+       "text": "Your private-sector applications vanish into silence. The backup plan feels just as shaky.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_runway": -5,
+        "market_currency": -5,
+        "risk_tolerance": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "market_currency": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ask your professor for SOE contacts",
+     "tradeoff": "You leverage academic connections, which might feel like begging, but could open doors.",
+     "deltas": {
+      "financial_runway": 0,
+      "study_stamina": -5,
+      "market_currency": 10,
+      "family_pressure": 10,
+      "risk_tolerance": -5
+     },
+     "zone": "campus_quad",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "diploma",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Professor's Help",
+       "text": "Your professor makes a call and secures you an informal chat with an SOE manager. You feel both grateful and embarrassed.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "family_pressure": -10,
+        "risk_tolerance": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Professor's Regret",
+       "text": "Your professor says they can't help. The refusal makes you feel small and alone in this fight.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -5,
+        "family_pressure": 5,
+        "risk_tolerance": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "Month 8",
+   "title": "The Final Interview",
+   "narrative": "You sit in a sterile conference room, three interviewers across the table. They ask about your project experience and why you chose SOEs. Your voice wavers, then steadies. This is the moment you've worked for.",
+   "prompt": "How do you handle the final interview?",
+   "scene": {
+    "caption": "You sit in a bright conference room, facing a panel of three interviewers."
+   },
+   "zone": "office_tower",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "SOE final interviews often test both technical knowledge and cultural fit. Your preparation and authenticity matter.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Emphasize your long-term commitment to the SOE",
+     "tradeoff": "You lean into stability, but might seem inflexible or overly cautious.",
+     "deltas": {
+      "financial_runway": 0,
+      "study_stamina": -5,
+      "market_currency": 10,
+      "family_pressure": -5,
+      "risk_tolerance": -5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Impressed Panel",
+       "text": "The interviewers nod, noting your dedication. One says, 'We value loyalty here.' You leave feeling hopeful.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "family_pressure": -5,
+        "risk_tolerance": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Seen as Rigid",
+       "text": "The panel probes your adaptability. You stumble, and the room feels colder.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -10,
+        "risk_tolerance": -5,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Highlight your project experience with concrete results",
+     "tradeoff": "You focus on technical prowess, but might neglect the cultural fit they seek.",
+     "deltas": {
+      "financial_runway": 0,
+      "study_stamina": -10,
+      "market_currency": 12,
+      "family_pressure": 0,
+      "risk_tolerance": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Technical Praise",
+       "text": "Your detailed project walkthrough impresses the panel. They ask follow-up questions with genuine interest.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 12,
+        "risk_tolerance": 5,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_currency": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Too Technical",
+       "text": "The panel's eyes glaze over as you dive into jargon. They wanted big-picture thinking.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -5,
+        "study_stamina": -5,
+        "risk_tolerance": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "study_stamina": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ask thoughtful questions about the SOE's future",
+     "tradeoff": "You show engagement, but might come across as challenging or overly inquisitive.",
+     "deltas": {
+      "financial_runway": 0,
+      "study_stamina": -5,
+      "market_currency": 10,
+      "family_pressure": -5,
+      "risk_tolerance": 10
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Engaged Dialogue",
+       "text": "The panel appreciates your curiosity and spends extra time discussing their strategic plans. You feel a connection.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_currency": 10,
+        "risk_tolerance": 10,
+        "family_pressure": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Defensive Response",
+       "text": "One interviewer bristles at your question, and the atmosphere grows tense. You regret pushing.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_currency": -5,
+        "risk_tolerance": -5,
+        "family_pressure": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "risk_tolerance": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "Month 12",
+   "title": "The Offer Decision",
+   "narrative": "An email arrives: you've been offered a position at a state-owned enterprise. The salary is modest but stable, the benefits solid. Your mother is thrilled. Your friend in tech scoffs. You stare at the contract, pen in hand.",
+   "prompt": "Do you sign the SOE contract?",
+   "scene": {
+    "caption": "You sit at your kitchen table, the contract spread out before you, a pen resting on the signature line."
+   },
+   "zone": "home_desk",
+   "action": "read_contract",
+   "mood": "dusk",
+   "actorMode": "solo",
+   "prop": "contract",
+   "why": {
+    "text": "This is the culmination of your SOE path. The decision hinges on your priorities: stability, family approval, or other dreams.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Sign the contract and embrace stability",
+     "tradeoff": "You accept a predictable future, possibly sacrificing higher earnings or adventure.",
+     "deltas": {
+      "financial_runway": 12,
+      "study_stamina": 0,
+      "market_currency": 10,
+      "family_pressure": -12,
+      "risk_tolerance": -10
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Peace of Mind",
+       "text": "You sign, and a weight lifts. Your mother cries happy tears. The stability feels like a warm blanket.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 10,
+        "family_pressure": -10,
+        "risk_tolerance": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "family_pressure": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Lingering Doubt",
+       "text": "You sign, but a voice whispers that you settled. The stability feels more like a cage.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_runway": 5,
+        "family_pressure": -5,
+        "risk_tolerance": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "risk_tolerance": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Negotiate for a higher salary or better role",
+     "tradeoff": "You risk the offer by pushing for more, but might gain a better position.",
+     "deltas": {
+      "financial_runway": 10,
+      "study_stamina": -5,
+      "market_currency": 12,
+      "family_pressure": -5,
+      "risk_tolerance": 10
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Negotiation Success",
+       "text": "The SOE agrees to a slightly higher salary and a role that better fits your skills. You feel valued.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 12,
+        "market_currency": 10,
+        "risk_tolerance": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_currency": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Offer Rescinded",
+       "text": "The SOE withdraws the offer, citing budget constraints. You're left with nothing.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_runway": -12,
+        "market_currency": -10,
+        "risk_tolerance": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Decline and pursue a riskier private-sector offer",
+     "tradeoff": "You walk away from stability for potential higher rewards, but risk instability.",
+     "deltas": {
+      "financial_runway": -10,
+      "study_stamina": 0,
+      "market_currency": 5,
+      "family_pressure": 12,
+      "risk_tolerance": 12
+     },
+     "zone": "home_desk",
+     "action": "read_contract",
+     "mood": "night",
+     "actorMode": "solo",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Exciting New Path",
+       "text": "You decline the SOE offer and accept a private-sector job with higher pay and growth potential. The risk feels exhilarating.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "financial_runway": 12,
+        "market_currency": 10,
+        "risk_tolerance": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "risk_tolerance": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Regret and Uncertainty",
+       "text": "The private-sector offer falls through, and you're left with no job and a disappointed family.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "financial_runway": -12,
+        "family_pressure": 12,
+        "risk_tolerance": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "financial_runway": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "archive",
+    {
+     "time": "day",
+     "obj": "thesis_volume"
+    }
+   ],
+   "tags": [
+    "study",
+    "civil_exam"
+   ]
   }
  },
  "endings": [
   {
-   "id": "strong",
-   "title": "Grounded momentum with clear boundaries",
-   "summary": "You navigated real pushback without losing your core floor, earning durable long-term leverage.",
-   "uncertain": [
-    "Watch out for quiet burnout or unspoken drift even when headline progress looks strong."
-   ],
+   "id": "ending_steady_landing",
+   "title": "The Steady Landing",
+   "summary": "Your disciplined sprint pays off. You clear the written test and the interview, and the stop-loss date never arrives.",
    "if": {
     "min": {
-     "momentum": 58
+     "study_stamina": 70,
+     "financial_runway": 60
     }
+   },
+   "uncertain": [
+    "Whether the specific department culture matches your temperament",
+    "How quickly you adapt to a fixed salary after years of uncertainty"
+   ],
+   "conclusion": {
+    "headline": "Discipline turned a gamble into a plan.",
+    "fitWhen": "You have savings, a quiet room, and a target role that fits your major.",
+    "watchOut": "Do not let the safety of the post turn into complacency about growth.",
+    "takeaways": [
+     "Write the stop-loss date before you start, not after you fail",
+     "Track mock test scores weekly to know if you are on pace",
+     "Keep one marketable skill warm in case the plan slips"
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "Grounded momentum with clear boundaries: You navigated real pushback without losing your core floor, earning durable long-term leverage.",
-    "fitWhen": "This path holds up when you keep financial buffers explicit and expectations transparent.",
-    "watchOut": "Watch out for quiet burnout or unspoken drift even when headline progress looks strong.",
-    "takeaways": [
-     "Spend two weeks testing your riskiest assumption against real-world evidence.",
-     "Have one candid conversation aligning money boundaries and timelines with key people involved.",
-     "Set a fixed calendar date to review concrete proof before making an irreversible move."
-    ]
-   }
+   ]
   },
   {
-   "id": "strain",
-   "title": "Visible traction, but wellbeing is flashing amber",
-   "summary": "You forced real movement, yet sustained stress and hidden costs are eroding daily peace.",
+   "id": "ending_double_track",
+   "title": "The Double Track",
+   "summary": "You hold the private job and still make the exam cutoff. The salary gives you leverage, and the offer gives you a real choice.",
+   "if": {
+    "min": {
+     "market_currency": 65,
+     "risk_tolerance": 55
+    }
+   },
    "uncertain": [
-    "The biggest risk exposed here is treating a high-stress sprint as a permanent lifestyle."
+    "Whether you can sustain evening study for a second cycle if needed",
+    "How your employer reacts if they learn you are interviewing elsewhere"
    ],
+   "conclusion": {
+    "headline": "Two doors open is better than one door forced.",
+    "fitWhen": "Your skills are in demand and you can protect a nightly study block.",
+    "watchOut": "Burnout creeps in quietly when work and study share the same hours.",
+    "takeaways": [
+     "Negotiate a fixed end time at work before you commit to evening prep",
+     "Use weekend mock tests to simulate real exam pressure",
+     "Bank part of each paycheck as a second-cycle fund"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "ending_soe_side_door",
+   "title": "The Side Door",
+   "summary": "You skip the civil exam crush and land an SOE post. The pay is modest, but the contract is signed and the anxiety fades.",
+   "if": {
+    "min": {
+     "family_pressure": 60,
+     "financial_runway": 45
+    }
+   },
+   "uncertain": [
+    "Whether slow promotion will frustrate you in five years",
+    "How much relocation changes your daily life and relationships"
+   ],
+   "conclusion": {
+    "headline": "Stability arrived through a door you did not expect.",
+    "fitWhen": "Your major matches SOE hiring lists and relocation is acceptable.",
+    "watchOut": "Rigid internal rules can feel as tight as any government office.",
+    "takeaways": [
+     "Read the SOE recruitment calendar early and apply to five posts",
+     "Highlight project experience, not just exam scores, in interviews",
+     "Ask current employees about promotion speed before signing"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "ending_stop_loss_pivot",
+   "title": "The Stop-Loss Pivot",
+   "summary": "The exam cycle ends without a pass. You honor the stop-loss, close the books, and move to the private market with a clear story.",
    "if": {
     "max": {
-     "wellbeing": 44
+     "study_stamina": 45
     }
+   },
+   "uncertain": [
+    "Whether employers will accept your gap explanation",
+    "If you will feel regret when the next exam cycle opens"
+   ],
+   "conclusion": {
+    "headline": "The stop-loss worked exactly as designed.",
+    "fitWhen": "Your mock scores plateaued and savings were running thin.",
+    "watchOut": "Do not drift into a second cycle without a new plan and new money.",
+    "takeaways": [
+     "Frame the gap as a focused project with measurable effort",
+     "Apply to roles that value test discipline and analytical habits",
+     "Set a rule now: no second attempt without a job or fresh savings"
+    ]
    },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "Visible traction, but wellbeing is flashing amber: You forced real movement, yet sustained stress and hidden costs are eroding daily peace.",
-    "fitWhen": "The direction can work, but the pace you carried is unsustainable without an immediate reset.",
-    "watchOut": "The biggest risk exposed here is treating a high-stress sprint as a permanent lifestyle.",
-    "takeaways": [
-     "Spend two weeks testing your riskiest assumption against real-world evidence.",
-     "Have one candid conversation aligning money boundaries and timelines with key people involved.",
-     "Set a fixed calendar date to review concrete proof before making an irreversible move."
-    ]
-   }
+   ]
   },
   {
-   "id": "balanced",
-   "title": "Clear-eyed trade-offs with options still open",
-   "summary": "This run delivered no fairy tale, yet it exposed the exact constraints you need to verify before committing.",
-   "uncertain": [
-    "Watch closely for unspoken assumptions and hidden friction with people closest to you."
-   ],
+   "id": "ending_open_road",
+   "title": "The Open Road",
+   "summary": "No single path dominates. You mix evening study, SOE applications, and private interviews, and let the market decide.",
    "if": {},
+   "uncertain": [
+    "Which opportunity will actually materialize first",
+    "Whether spreading effort thin weakens every single track"
+   ],
+   "conclusion": {
+    "headline": "When the map is unclear, keep moving on several roads.",
+    "fitWhen": "Your savings are thin and no single track has a clear edge.",
+    "watchOut": "Spreading across three tracks can mean losing ground on all of them.",
+    "takeaways": [
+     "Rank your three tracks by deadline and give each a fixed weekly slot",
+     "Drop the weakest track after one month of real data",
+     "Keep a written log of applications so nothing slips"
+    ]
+   },
    "anim": [
     "horizon",
     {
      "time": "dawn"
     }
-   ],
-   "conclusion": {
-    "headline": "Clear-eyed trade-offs with options still open: This run delivered no fairy tale, yet it exposed the exact constraints you need to verify before committing.",
-    "fitWhen": "This path works best once your cash buffer and key personal alignments are confirmed in writing.",
-    "watchOut": "Watch closely for unspoken assumptions and hidden friction with people closest to you.",
-    "takeaways": [
-     "Spend two weeks testing your riskiest assumption against real-world evidence.",
-     "Have one candid conversation aligning money boundaries and timelines with key people involved.",
-     "Set a fixed calendar date to review concrete proof before making an irreversible move."
-    ]
-   }
+   ]
   }
  ],
  "evidence": [
@@ -2769,10 +3729,10 @@
    "id": "e1",
    "provenance": "zhihu_official_api",
    "insight_type": "experience",
-   "claim": "Zhihu account: 考公真的是普通家庭孩子的最优选择吗?放弃高薪私企工作去考公值不值?",
-   "detail": "Zhihu account: 考公真的是普通家庭孩子的最优选择吗?放弃高薪私企工作去考公值不值? (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
-   "context": "First-hand Zhihu account on this dilemma",
-   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "claim": "Take the high salary first, then study for the exam while employed before thirty.",
+   "detail": "The post argues that fresh graduates most want high pay early on, so grabbing a private-sector offer and studying for the civil exam on the job is the best combination. It notes record exam registrations and friends quitting thirty-wan-yuan internet jobs to prepare full-time, then weighs whether that is a stable path or an escape from competition.",
+   "context": "Record exam applicants, high pay versus stability",
+   "limitations": "Assumes salary stays high and energy holds",
    "source_title": "考公真的是普通家庭孩子的最优选择吗?放弃高薪私企工作去考公值不值?",
    "excerpt": "阶段性需求不同，刚毕业有高薪机会就先抓住，挣几年高薪，然后在职考公，争取在30岁之前上岸，这是最优组合。 在毕业后，从学生转向职场的初期阶段，毫无疑问是最渴望高薪的，尤其是一路苦过来的孩子们。 2026年国考报名人数突破370万，报录比高达98:1，创历史新高。身边越来越多的朋友放弃互联网大厂年薪30万+的工作，选择全职备考公务员。有人说考公是普通家庭孩子最稳妥的出路，也有人说这是浪费青春、逃避现",
    "source_url": "https://www.zhihu.com/question/2040818552760964809/answer/2042160256684446457",
@@ -2785,11 +3745,11 @@
   {
    "id": "e2",
    "provenance": "zhihu_official_api",
-   "insight_type": "risk",
-   "claim": "Zhihu account: 考公、考编和企业秋招同时准备,怎样判断自己更适合哪条路?",
-   "detail": "Zhihu account: 考公、考编和企业秋招同时准备,怎样判断自己更适合哪条路? (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
-   "context": "First-hand Zhihu account on this dilemma",
-   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "insight_type": "challenge",
+   "claim": "Civil exams and corporate hiring measure different things, so stop using one ruler.",
+   "detail": "The author says preparing for civil exams, public institution exams, and autumn corporate recruiting at once is not wrong by itself. The mistake is judging all three with the same standard. Civil exams test stable entry into a system through written scores, major fit, interviews, and political review, while corporate hiring tests the value you can create, so the two demand different preparation and different self-assessment.",
+   "context": "Three tracks at once, two different rulers",
+   "limitations": "Does not say how to split limited time",
    "source_title": "考公、考编和企业秋招同时准备,怎样判断自己更适合哪条路?",
    "excerpt": "先说一个基本判断：三条路同时准备，本身不算错，错的是很多人拿同一把尺子去量它们，越量越乱。考公考编和企业秋招，评的是两种完全不同的东西，你得先承认这一点。 一、它们到底在评什么 考公考编评的是稳定进入一个体系的能力：笔试分数、专业匹配、面试表现、政审条件。这套东西确定性很强，规则写在明面上，努力和结果是线性关系，代价是赛道拥挤、周期长、可选择的空间小。 企业秋招评的是你这个人能创造多少价值：项目经",
    "source_url": "https://www.zhihu.com/question/2096642243906094159/answer/2107945297787868635",
@@ -2803,10 +3763,10 @@
    "id": "e3",
    "provenance": "zhihu_official_api",
    "insight_type": "contradiction",
-   "claim": "Zhihu account: 如何看待马督工「宁可什么不干,锻炼身体,也不要去考公」的观点?",
-   "detail": "Zhihu account: 如何看待马督工「宁可什么不干,锻炼身体,也不要去考公」的观点? (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
-   "context": "First-hand Zhihu account on this dilemma",
-   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "claim": "If you can sit still and study, full-time prep can be a good life.",
+   "detail": "Responding to the view that one should exercise rather than take civil exams, the author points to a man who prepared for exams into his late thirties and still looks young. The post argues that mockery of such people is misplaced, since most workers earn little after exhausting effort, and that a calm, study-suited temperament makes preparation time genuinely valuable rather than wasted.",
+   "context": "Long-term exam prep, mocking versus respect",
+   "limitations": "One anecdote, ignores opportunity cost",
    "source_title": "如何看待马督工「宁可什么不干,锻炼身体,也不要去考公」的观点?",
    "excerpt": "最典型的例子是脱产备考（虽然此处备的是高考）到接近四十岁的唐尚珺，看起来还是二十多岁的小伙子，同龄人大都是中年油腻大肚腩秃发男了，比唐多挣的那么点钱（甚至我估计许多人的收入不如唐），要么套在房子里要么砸给老婆孩子 之前网络上很多人嘲讽唐尚珺读书读傻了，我觉得挺可笑的，你累死累活赚的那点钱，付出代价做牛做马也就勉强养家糊口罢了，好意思嘲笑别人吗？ 如果性格适合读书备考，能静得下心来，备考生活绝对是对",
    "source_url": "https://www.zhihu.com/question/2008540584479044378/answer/2061092765816053817",
@@ -2819,11 +3779,11 @@
   {
    "id": "e4",
    "provenance": "zhihu_official_api",
-   "insight_type": "challenge",
-   "claim": "Zhihu account: 目前形势,进体制是不是最优解?",
-   "detail": "Zhihu account: 目前形势,进体制是不是最优解? (First-hand Zhihu account on this dilemma. Single Zhihu writer's account; verify against your own city and budget.)",
-   "context": "First-hand Zhihu account on this dilemma",
-   "limitations": "Single Zhihu writer's account; verify against your own city and budget.",
+   "insight_type": "risk",
+   "claim": "Inside versus outside the system, the gap in rewards can be twenty to one.",
+   "detail": "While working as a dispatched bank customer service rep, the author saw a young formal employee arrive with a rumored year-end bonus of six hundred thousand, against the author's thirty thousand. The post calculates that twenty years of saving would barely match one of her years, and argues that outside the system, even desperate grinding leaves you fearing layoffs while your ceiling may be her floor.",
+   "context": "Dispatched worker versus formal staff",
+   "limitations": "Rumor-based bonus, single workplace",
    "source_title": "目前形势,进体制是不是最优解?",
    "excerpt": "我一篇在银行做劳务派遣客服的时候，有一天卡中心空降了一个94年的领导。她是正儿八经的银行正编，传闻年终奖60万。 而我呢，年终奖3万，我当时在工位上算了一笔账：我不吃不喝干20年，才勉强抵得上人家干一年。 那是我第一次直观地感受到，在体制外，人和人的阶层差距可以大到这种地步。 在私企、在劳务派遣公司，即便拼了命地卷，也会天天提心吊胆怕被裁员，可你拼死拼活爬到的天花板，可能只是人家体制内轻轻松松的起",
    "source_url": "https://www.zhihu.com/question/649308365/answer/2102840663695946966",

@@ -1,0 +1,3781 @@
+{
+ "id": "manager_ic",
+ "cat": "career",
+ "order": 7,
+ "category": "Career",
+ "minutes": 6,
+ "version": "2.0",
+ "probModelVersion": "2.0-illustrative",
+ "v9_bespoke": true,
+ "duo": true,
+ "title": "The Manager's Chair",
+ "question": "The Manager's Chair",
+ "blurb": "Your director offers you a people-manager role: more scope, less code. Your partner watches you weigh a title against the craft you love, and the life you two are building.",
+ "anim": [
+  "boardroom",
+  {
+   "time": "day",
+   "obj": "offer_letter"
+  }
+ ],
+ "queries": [
+  "转管理 还是 继续做技术专家 职业发展 真实感受"
+ ],
+ "indicators": [
+  {
+   "id": "craft_time",
+   "icon": "clock",
+   "start": 50,
+   "label": "Hands-on Craft Time",
+   "hint": "Hours each week spent building things yourself, not reviewing or coordinating."
+  },
+  {
+   "id": "authority_real",
+   "icon": "briefcase",
+   "start": 50,
+   "label": "Real Decision Power",
+   "hint": "Whether the role lets you set goals, evaluate people, and own outcomes."
+  },
+  {
+   "id": "income_trajectory",
+   "icon": "trending",
+   "start": 50,
+   "label": "Income Trajectory",
+   "hint": "How your earnings are likely to grow over the next few years."
+  },
+  {
+   "id": "duo_alignment",
+   "icon": "heart",
+   "start": 50,
+   "label": "Alignment With Partner",
+   "hint": "How much you and your partner agree on what this move means for your shared life."
+  },
+  {
+   "id": "market_value",
+   "icon": "star",
+   "start": 50,
+   "label": "Outside Market Value",
+   "hint": "How portable your skills and reputation stay if you leave."
+  }
+ ],
+ "profile": [
+  {
+   "id": "craft_identity",
+   "label": "How much of your identity is tied to building things yourself?",
+   "type": "select",
+   "why": "This shapes whether losing hands-on time feels like growth or like loss.",
+   "options": [
+    [
+     "core",
+     "It is the core of who I am"
+    ],
+    [
+     "part",
+     "It matters, but I can let some go"
+    ],
+    [
+     "flexible",
+     "I care more about impact than craft"
+    ]
+   ]
+  },
+  {
+   "id": "partner_stance",
+   "label": "Where does your partner stand on this promotion?",
+   "type": "select",
+   "why": "A shared decision lands differently than a solo one, especially around money and time.",
+   "options": [
+    [
+     "push",
+     "They push for the title and the raise"
+    ],
+    [
+     "neutral",
+     "They want me to choose, but worry about hours"
+    ],
+    [
+     "protect",
+     "They protect my craft time and fear the stress"
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "A",
+   "title": "Take the Manager's Chair",
+   "summary": "Accept the people-manager role and trade daily craft for team outcomes.",
+   "prologue": "You sign the offer letter on the cafe table between you. Your partner smiles, then asks the question you have been avoiding: how many nights will this cost us?",
+   "best": [
+    "The role gives you real authority to set goals and evaluate people",
+    "Your income grows faster and your partner feels more secure"
+   ],
+   "costs": [
+    "Your hands-on craft time drops sharply and your technical edge softens",
+    "Early months bring longer hours and more tension at home"
+   ],
+   "assumptions": [
+    "The manager role carries real decision power, not borrowed authority",
+    "You can tolerate watching others do work you could finish faster"
+   ],
+   "zone": "office_tower",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "contract",
+   "start_event": "a1",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "B",
+   "title": "Stay the Deep Specialist",
+   "summary": "Decline the promotion and double down on craft and expert reputation.",
+   "prologue": "You tell your director no, politely. That night you and your partner sit on the night_apartment floor, honest about the money you just left on the table.",
+   "best": [
+    "You keep full craft time and grow deeper in a skill the market pays for",
+    "Your outside market value stays high and portable"
+   ],
+   "costs": [
+    "Your income plateaus sooner and the title stays out of reach",
+    "Your partner may feel the missed raise more than you do"
+   ],
+   "assumptions": [
+    "The specialist track has a real ceiling you can live with",
+    "You will actively build influence, not just wait for tasks"
+   ],
+   "zone": "home_desk",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "start_event": "b1",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "start": {}
+  },
+  {
+   "id": "C",
+   "title": "Trial the Tech-Lead Bridge",
+   "summary": "Propose a six-month hybrid: lead a small team while keeping some build time.",
+   "prologue": "You draft a trial plan on the transit_bridge commute. Your partner reads it and asks whether this is a real bridge or just a delay.",
+   "best": [
+    "You test management without burning your craft identity",
+    "You and your partner get real data before a permanent choice"
+   ],
+   "costs": [
+    "The hybrid role splits your focus and can satisfy no one",
+    "The trial may end with the same decision, just later"
+   ],
+   "assumptions": [
+    "Your director will agree to a defined trial with clear review",
+    "You can set boundaries so the trial does not quietly become permanent"
+   ],
+   "zone": "transit_bridge",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "coin_stack",
+   "start_event": "c1",
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "start": {}
+  }
+ ],
+ "events": {
+  "a1": {
+   "id": "a1",
+   "chapter": "Month 1",
+   "title": "The Offer Letter",
+   "narrative": "The cafe table holds the contract. Your partner's smile fades as they ask, 'How many nights will this cost us?' You feel the weight of the pen, the manager's chair pulling you away from the code you love.",
+   "prompt": "The pen hovers over the signature line. Your partner's eyes search yours for a promise you are not sure you can keep.",
+   "scene": {
+    "caption": "Cafe table, morning light, contract between two cups of coffee."
+   },
+   "zone": "cafe_table",
+   "action": "read_contract",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "Signing means trading daily craft for team outcomes, but your partner's question echoes: how many nights will this cost us?",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Sign with enthusiasm, promising to protect date nights.",
+     "tradeoff": "You gain the title but risk overpromising; your partner's trust hangs on your ability to balance.",
+     "deltas": {
+      "authority_real": 10,
+      "income_trajectory": 8,
+      "craft_time": -10,
+      "duo_alignment": 5
+     },
+     "zone": "cafe_table",
+     "action": "read_contract",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Partner's trust holds",
+       "text": "They nod, but their fingers tap the table. 'I'll hold you to that.' You feel the first crack in the glass.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": 5,
+        "authority_real": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Doubt lingers",
+       "text": "They pull back. 'You said that last time.' The contract feels heavier now, a wedge between you.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -10,
+        "craft_time": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Hesitate, asking for a week to think it over.",
+     "tradeoff": "You buy time but signal doubt; the company may see you as uncommitted, and your partner may see you as stalling.",
+     "deltas": {
+      "authority_real": -5,
+      "income_trajectory": -5,
+      "craft_time": 5,
+      "duo_alignment": -5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "a2b",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Partner feels heard",
+       "text": "They exhale. 'Thank you for not rushing.' But the hiring manager's email the next day is colder.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": 5,
+        "authority_real": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      },
+      {
+       "id": "o2_2",
+       "title": "Company moves on",
+       "text": "The role is offered to someone else. Your partner says it is for the best, but you hear the disappointment in their voice.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "income_trajectory": -10,
+        "duo_alignment": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "income_trajectory": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Propose a trial period with clear boundaries.",
+     "tradeoff": "You show pragmatism, but the company may see you as hesitant, and your partner may see you as negotiating rather than committing.",
+     "deltas": {
+      "authority_real": 5,
+      "income_trajectory": 3,
+      "craft_time": -5,
+      "duo_alignment": 3
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "a2a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Trial accepted",
+       "text": "The manager agrees to a three-month review. Your partner smiles, but warns, 'Boundaries are easier said than done.'",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "authority_real": 5,
+        "duo_alignment": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "authority_real": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Trial seen as weakness",
+       "text": "The manager hesitates. 'We need someone all in.' Your partner sighs. 'Maybe this is not the right time.'",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "authority_real": -5,
+        "duo_alignment": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "authority_real": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  "a2a": {
+   "id": "a2a",
+   "chapter": "Month 4",
+   "title": "First Wins, First Wounds",
+   "narrative": "Your team ships on time. The VP nods. But your partner eats dinner alone again, and the code you loved feels like a stranger's handwriting. The chair is comfortable, but the distance grows.",
+   "prompt": "You are caught between the glow of your team's success and the cold silence at home. Which fire do you tend?",
+   "scene": {
+    "caption": "Office tower at dusk, laptop glow, coffee cup cold."
+   },
+   "zone": "office_tower",
+   "action": "work_laptop",
+   "mood": "dusk",
+   "actorMode": "duo_tension",
+   "prop": "coin_stack",
+   "why": {
+    "text": "Early wins at work come at a cost: your partner feels the absence, and your craft time is slipping away.",
+    "evidence": [
+     "e2",
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Double down on management, delegating more.",
+     "tradeoff": "You gain authority but lose touch with the craft, and your partner's patience wears thin.",
+     "deltas": {
+      "authority_real": 10,
+      "income_trajectory": 5,
+      "craft_time": -10,
+      "duo_alignment": -5
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Team thrives, partner simmers",
+       "text": "The team hits every milestone. Your partner's texts grow shorter. You tell yourself it is temporary.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "authority_real": 5,
+        "duo_alignment": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "authority_real": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Partner confronts you",
+       "text": "'You are never here,' they say. The words land like a slap. You realize the chair has a price.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -12,
+        "craft_time": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Carve out protected evenings, leaving early twice a week.",
+     "tradeoff": "You risk seeming less committed at work, but you might salvage the relationship and a sliver of craft.",
+     "deltas": {
+      "authority_real": -5,
+      "craft_time": 5,
+      "duo_alignment": 10,
+      "income_trajectory": -3
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Partner softens",
+       "text": "They cook your favorite meal. 'I see you trying.' The gap closes a little, but work emails pile up.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": 10,
+        "authority_real": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Work punishes you",
+       "text": "Your manager notes your 'reduced presence.' The team questions your commitment. Your partner's smile fades at the tension.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "authority_real": -10,
+        "duo_alignment": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "authority_real": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Propose a hybrid tech-lead role to keep coding.",
+     "tradeoff": "You might satisfy both worlds, but the company may see you as indecisive, and your partner may see you as avoiding the hard choice.",
+     "deltas": {
+      "authority_real": 3,
+      "craft_time": 8,
+      "duo_alignment": 5,
+      "income_trajectory": -3
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Hybrid approved",
+       "text": "Your manager agrees to a trial. You code on Fridays. Your partner says, 'This feels more like you.'",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "craft_time": 8,
+        "duo_alignment": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Hybrid denied",
+       "text": "The answer is no. 'We need a full manager.' Your partner sighs. 'You cannot have it all.'",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "authority_real": -5,
+        "duo_alignment": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "authority_real": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  "a2b": {
+   "id": "a2b",
+   "chapter": "Month 4",
+   "title": "The Pushback",
+   "narrative": "Your team pushes back on your first decision. Your partner pushes back on your hours. The chair feels like a hot seat, and you wonder if you signed up for the wrong job.",
+   "prompt": "Friction everywhere. Do you dig in, compromise, or step back?",
+   "scene": {
+    "caption": "Office tower, storm outside, team waiting for your call."
+   },
+   "zone": "office_tower",
+   "action": "headwind",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "suitcase",
+   "why": {
+    "text": "Resistance from your team and your partner makes you question the promotion; the chair feels unstable.",
+    "evidence": [
+     "e2",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Hold firm, assert your authority.",
+     "tradeoff": "You might regain control, but you risk alienating your team and your partner.",
+     "deltas": {
+      "authority_real": 10,
+      "duo_alignment": -10,
+      "craft_time": -5
+     },
+     "zone": "office_tower",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "duo_tension",
+     "prop": "suitcase",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Team falls in line",
+       "text": "They comply, but the silence is loud. Your partner says you have changed. You feel the distance.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "authority_real": 5,
+        "duo_alignment": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "authority_real": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "Open revolt",
+       "text": "A key team member quits. Your partner says, 'I told you so.' The chair wobbles.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "authority_real": -10,
+        "duo_alignment": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "authority_real": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Listen and adapt, admitting you are learning.",
+     "tradeoff": "You show humility, but some may see it as weakness; your partner may appreciate the honesty.",
+     "deltas": {
+      "authority_real": -5,
+      "duo_alignment": 10,
+      "craft_time": 0
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Team respects honesty",
+       "text": "They open up. Your partner says, 'That is the person I married.' You feel a flicker of hope.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": 10,
+        "authority_real": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Seen as indecisive",
+       "text": "The team loses confidence. Your partner worries you are unhappy. The chair feels shakier.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "authority_real": -10,
+        "duo_alignment": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "authority_real": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Step back, ask for a co-manager or mentor.",
+     "tradeoff": "You buy support but may look unable to handle the role alone; your partner may see it as a relief.",
+     "deltas": {
+      "authority_real": -8,
+      "craft_time": 5,
+      "duo_alignment": 8
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "storm",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "a3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Support granted",
+       "text": "A senior manager steps in to mentor you. Your partner relaxes. You feel less alone.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "authority_real": 5,
+        "duo_alignment": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "authority_real": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "Support denied",
+       "text": "The request is refused. 'You asked for this.' Your partner's face falls. The chair is yours alone.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "authority_real": -10,
+        "duo_alignment": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "authority_real": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  "a3a": {
+   "id": "a3a",
+   "chapter": "Month 8",
+   "title": "The Cost of the Chair",
+   "narrative": "You have survived the first months, but the mirror shows a stranger. Your partner says you laugh less. The code you once loved is a distant memory. The chair is yours, but at what price?",
+   "prompt": "The chair is comfortable, but your heart is not. Do you keep climbing, step back, or redefine success?",
+   "scene": {
+    "caption": "Night apartment, city lights, two people on opposite sides of the room."
+   },
+   "zone": "night_apartment",
+   "action": "look_horizon",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "why": {
+    "text": "The promotion has changed you; your partner feels the distance, and you miss the craft. The chair's cost is clear.",
+    "evidence": [
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Commit fully to management, accept the new identity.",
+     "tradeoff": "You gain career momentum but risk losing yourself and your partner.",
+     "deltas": {
+      "authority_real": 10,
+      "income_trajectory": 8,
+      "craft_time": -10,
+      "duo_alignment": -10
+     },
+     "zone": "night_apartment",
+     "action": "look_horizon",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Promotion confirmed",
+       "text": "You are offered a director track. Your partner says nothing. The silence is deafening.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "authority_real": 10,
+        "duo_alignment": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "authority_real": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Partner walks",
+       "text": "'I do not know you anymore.' They pack a bag. The chair is empty without them.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -12,
+        "income_trajectory": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Negotiate a step back to senior IC with leadership duties.",
+     "tradeoff": "You might regain craft and connection, but risk stalling your career and disappointing your manager.",
+     "deltas": {
+      "authority_real": -5,
+      "craft_time": 10,
+      "duo_alignment": 10,
+      "income_trajectory": -5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Step back approved",
+       "text": "You return to code, with mentoring duties. Your partner smiles. You feel whole again.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "craft_time": 10,
+        "duo_alignment": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Career stalls",
+       "text": "The company sees you as unambitious. Your partner worries about money. The step back feels like a step down.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "authority_real": -10,
+        "income_trajectory": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "income_trajectory": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Propose a sabbatical to reconnect with craft and partner.",
+     "tradeoff": "You risk losing momentum at work, but you might save your relationship and rediscover your passion.",
+     "deltas": {
+      "authority_real": -5,
+      "craft_time": 8,
+      "duo_alignment": 12,
+      "income_trajectory": -10
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "a4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Sabbatical granted",
+       "text": "You take three months off. You code for fun, travel with your partner. The chair can wait.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "craft_time": 8,
+        "duo_alignment": 12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "a4"
+      },
+      {
+       "id": "o3_2",
+       "title": "Sabbatical denied",
+       "text": "The request is rejected. Your partner says, 'Of course.' You feel trapped in the chair.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "authority_real": -10,
+        "duo_alignment": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "authority_real": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "a4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  "a4": {
+   "id": "a4",
+   "chapter": "Month 12: Reckoning",
+   "title": "The Year in the Chair",
+   "narrative": "One year in the chair. You have shipped, hired, fired. Your partner looks at you across the table, and you see the question they asked a year ago. The answer is in your hands.",
+   "prompt": "The reckoning: do you stay, leave, or redefine? The chair is yours, but is it who you are?",
+   "scene": {
+    "caption": "Horizon overlook, dawn breaking, two figures side by side."
+   },
+   "zone": "horizon_overlook",
+   "action": "look_horizon",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "A year in the manager's chair has reshaped you; your partner asks if you are happy. The answer defines your next chapter.",
+    "evidence": [
+     "e1",
+     "e3",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Stay the course, embrace the manager's chair.",
+     "tradeoff": "You keep the title and income, but risk losing yourself and your partner over time.",
+     "deltas": {
+      "authority_real": 5,
+      "income_trajectory": 5,
+      "craft_time": -5,
+      "duo_alignment": -5
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "Promotion and partnership hold",
+       "text": "You find a rhythm. Your partner says, 'I am proud of you.' But the code is a ghost.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "authority_real": 5,
+        "duo_alignment": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "Success at a cost",
+       "text": "You are promoted again, but your partner's smile is gone. The chair is a throne of glass.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "authority_real": 10,
+        "duo_alignment": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Step down, return to craft and partnership.",
+     "tradeoff": "You lose status and income, but might regain your identity and connection.",
+     "deltas": {
+      "authority_real": -10,
+      "craft_time": 10,
+      "duo_alignment": 10,
+      "income_trajectory": -10
+     },
+     "zone": "horizon_overlook",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Craft and love restored",
+       "text": "You return to coding. Your partner says, 'Welcome back.' The chair gathers dust.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "craft_time": 10,
+        "duo_alignment": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Regret and resentment",
+       "text": "You miss the influence. Your partner feels you blame them. The step down feels like a fall.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -10,
+        "income_trajectory": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 45
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Redefine success: negotiate a hybrid role and prioritize partnership.",
+     "tradeoff": "You forge a new path, but it is uncertain; you might disappoint both work and partner.",
+     "deltas": {
+      "authority_real": 3,
+      "craft_time": 5,
+      "duo_alignment": 8,
+      "income_trajectory": 0
+     },
+     "zone": "horizon_overlook",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "New equilibrium",
+       "text": "You craft a role that fits. Your partner says, 'This is us.' The chair is just a chair.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "craft_time": 5,
+        "duo_alignment": 8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "Neither here nor there",
+       "text": "The hybrid role satisfies no one. Your partner sighs. You wonder if you should have chosen.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "authority_real": -5,
+        "duo_alignment": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "authority_real": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  "b1": {
+   "id": "b1",
+   "chapter": "Month 1",
+   "title": "The Polite No",
+   "narrative": "You tell the director no. She nods, tight-lipped. That night, your partner spreads the offer letter on the night apartment floor, tracing the salary figure with one finger. \"So we're doing this?\" she asks, voice careful.",
+   "prompt": "The first test of your choice arrives at home, not at work.",
+   "scene": {
+    "caption": "Night apartment, offer letter between you on the floor, city lights blurred through rain-streaked glass."
+   },
+   "zone": "night_apartment",
+   "action": "read_contract",
+   "mood": "night",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "Choosing craft over management means you and your partner must align on money and meaning early.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Lay out the math: less now, more later if the expertise compounds.",
+     "tradeoff": "You show her the long curve, but it asks her to trust a promise.",
+     "deltas": {
+      "craft_time": 10,
+      "authority_real": 5,
+      "income_trajectory": -5,
+      "duo_alignment": 10,
+      "market_value": 5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "She sees the curve",
+       "text": "She traces the line with you, then nods. \"Okay. But we revisit in a year.\"",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": 10,
+        "craft_time": 5,
+        "income_trajectory": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "The math doesn't soothe her",
+       "text": "She folds the letter. \"Later is a word people use when they're scared.\"",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -10,
+        "craft_time": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "income_trajectory": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Hear her fear first, no spreadsheets.",
+     "tradeoff": "You set the numbers aside to keep the bond whole, but the money question lingers.",
+     "deltas": {
+      "craft_time": 5,
+      "authority_real": 0,
+      "income_trajectory": -5,
+      "duo_alignment": 12,
+      "market_value": 0
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "She exhales",
+       "text": "She leans into your shoulder. \"I just needed to say it out loud.\"",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": 10,
+        "craft_time": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "The fear stays unnamed",
+       "text": "She thanks you, but her eyes keep drifting to the letter on the floor.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -5,
+        "income_trajectory": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Joke about the corner office you just refused.",
+     "tradeoff": "Laughter buys tonight, but may dodge the real conversation.",
+     "deltas": {
+      "craft_time": 5,
+      "authority_real": -5,
+      "income_trajectory": -5,
+      "duo_alignment": 0,
+      "market_value": 0
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "b2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "She laughs, then goes quiet",
+       "text": "The joke lands, but she doesn't pick the letter back up.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "The joke falls flat",
+       "text": "\"Don't,\" she says. \"Not tonight.\"",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -10,
+        "craft_time": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  "b2a": {
+   "id": "b2a",
+   "chapter": "Month 4",
+   "title": "The Craft Groove",
+   "narrative": "Four months in, your hands are deep in the work and it shows. A senior engineer forwards your design doc to the whole org with one line: \"This is why we keep specialists.\" Your partner leaves a sticky note on your monitor: \"Proud of you.\"",
+   "prompt": "Momentum is real. Now a new door opens: a prestigious but risky project.",
+   "scene": {
+    "caption": "Home desk cluttered with sketches, a forwarded email glowing, sticky note on the monitor."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dawn",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "Staying specialized is paying off in reputation and craft time, but new opportunities test your focus.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Take the high-risk project: it could define your expert brand.",
+     "tradeoff": "A bet on visibility that eats evenings and patience at home.",
+     "deltas": {
+      "craft_time": 12,
+      "authority_real": 10,
+      "income_trajectory": 5,
+      "duo_alignment": -5,
+      "market_value": 12
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "The project hums",
+       "text": "You ship a prototype that makes the rounds. Your name is attached.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "craft_time": 10,
+        "market_value": 10,
+        "authority_real": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "The project stalls",
+       "text": "Scope creep and late nights, and your partner starts eating dinner alone.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "craft_time": -5,
+        "duo_alignment": -10,
+        "income_trajectory": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Decline the spotlight, keep deepening your niche.",
+     "tradeoff": "You protect focus and home, but may cede visibility.",
+     "deltas": {
+      "craft_time": 12,
+      "authority_real": 5,
+      "income_trajectory": 0,
+      "duo_alignment": 10,
+      "market_value": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Deep work pays",
+       "text": "Your niche expertise becomes the go-to for the hardest problems.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "craft_time": 10,
+        "authority_real": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "Invisible expert",
+       "text": "You solve the hard problems, but the promotion committee barely knows your name.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_value": -10,
+        "authority_real": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Ask your partner to weigh in before you decide.",
+     "tradeoff": "Shared decision brings alignment but may slow your momentum.",
+     "deltas": {
+      "craft_time": 0,
+      "authority_real": 0,
+      "income_trajectory": 0,
+      "duo_alignment": 12,
+      "market_value": 0
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "She backs the risk",
+       "text": "\"Do it,\" she says. \"But we protect Sundays.\"",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": 10,
+        "craft_time": 5,
+        "market_value": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "She hesitates",
+       "text": "\"It's your call,\" she says, but her smile doesn't reach her eyes.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -5,
+        "craft_time": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b3a"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  "b2b": {
+   "id": "b2b",
+   "chapter": "Month 4",
+   "title": "The Friction",
+   "narrative": "The money talk never fully resolved. Now your partner's jaw tightens when the credit card bill arrives. \"I'm not saying you're wrong,\" she says, \"but I'm tired of being the only one worried about rent.\"",
+   "prompt": "The strain is real. You can repair, pivot, or face the hard truth.",
+   "scene": {
+    "caption": "Kitchen table, bills stacked, coffee gone cold, partner's arms crossed."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "why": {
+    "text": "Staying specialized strains finances and partnership; you must decide whether to repair or confront the cost.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Apologize and propose a concrete money plan together.",
+     "tradeoff": "You admit the strain and commit to shared budgeting, but it may slow your craft investments.",
+     "deltas": {
+      "craft_time": -5,
+      "authority_real": 0,
+      "income_trajectory": 5,
+      "duo_alignment": 12,
+      "market_value": 0
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "She softens",
+       "text": "You build a spreadsheet together. \"This I can live with,\" she says.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": 10,
+        "income_trajectory": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 50
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "She's heard promises",
+       "text": "\"We've talked about this before,\" she says, and leaves the table.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -10,
+        "craft_time": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Double down on craft: take on consulting to boost income.",
+     "tradeoff": "More money but less time, and the risk of burnout.",
+     "deltas": {
+      "craft_time": -10,
+      "authority_real": 5,
+      "income_trajectory": 12,
+      "duo_alignment": -5,
+      "market_value": 10
+     },
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "The extra income helps",
+       "text": "The consulting gig pays well, but you're rarely home before ten.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "income_trajectory": 10,
+        "craft_time": -5,
+        "duo_alignment": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_value": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Burnout looms",
+       "text": "You miss a deadline, and your partner says you're never present.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "craft_time": -12,
+        "duo_alignment": -10,
+        "income_trajectory": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Suggest a trial separation to clear the air.",
+     "tradeoff": "Space might heal or break; it's a gamble with the relationship.",
+     "deltas": {
+      "craft_time": 5,
+      "authority_real": 0,
+      "income_trajectory": 0,
+      "duo_alignment": -12,
+      "market_value": 0
+     },
+     "zone": "transit_bridge",
+     "action": "wait_luggage",
+     "mood": "dusk",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "Space brings clarity",
+       "text": "After two weeks, she calls. \"I miss you. Let's talk.\"",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": 10,
+        "craft_time": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 40
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "The silence hardens",
+       "text": "She doesn't call. The apartment feels emptier each day.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -12,
+        "craft_time": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  "b3a": {
+   "id": "b3a",
+   "chapter": "Month 8",
+   "title": "The Recognition",
+   "narrative": "Eight months in, your expertise is undeniable. A conference invite arrives, and your partner frames it on the fridge. But at the office, a manager whispers, \"You'd be a director by now if you'd taken the chair.\"",
+   "prompt": "Validation and doubt arrive together. How do you hold your ground?",
+   "scene": {
+    "caption": "Campus quad, autumn leaves, conference invite in hand, phone buzzing with a colleague's comment."
+   },
+   "zone": "campus_quad",
+   "action": "look_horizon",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "External recognition and internal doubt test your commitment to the specialist path.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Accept the conference talk and own your expert status.",
+     "tradeoff": "Visibility boosts market value but may invite more management pressure.",
+     "deltas": {
+      "craft_time": 10,
+      "authority_real": 10,
+      "income_trajectory": 5,
+      "duo_alignment": 5,
+      "market_value": 12
+     },
+     "zone": "campus_quad",
+     "action": "look_horizon",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "The talk lands",
+       "text": "You speak to a packed room. Your partner beams from the front row.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_value": 10,
+        "duo_alignment": 10,
+        "craft_time": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_value": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o1_2",
+       "title": "Nerves get the better of you",
+       "text": "You stumble through the Q&A. The doubt creeps back.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_value": -5,
+        "craft_time": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Decline the talk and keep your head down.",
+     "tradeoff": "You avoid the spotlight but may miss a chance to cement your reputation.",
+     "deltas": {
+      "craft_time": 12,
+      "authority_real": 0,
+      "income_trajectory": 0,
+      "duo_alignment": -5,
+      "market_value": -10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Deep work continues",
+       "text": "You solve a thorny bug that no one else could. Quiet satisfaction.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "craft_time": 10,
+        "authority_real": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o2_2",
+       "title": "Regret creeps in",
+       "text": "You see tweets from the conference and wonder if you hid too much.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "market_value": -10,
+        "duo_alignment": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Talk it out with your partner before deciding.",
+     "tradeoff": "Shared processing brings closeness but may delay your response.",
+     "deltas": {
+      "craft_time": 0,
+      "authority_real": 0,
+      "income_trajectory": 0,
+      "duo_alignment": 10,
+      "market_value": 0
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "b4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "She knows you",
+       "text": "\"You'd regret not doing it,\" she says. \"I'll be there.\"",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": 10,
+        "craft_time": 5,
+        "market_value": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "b4"
+      },
+      {
+       "id": "o3_2",
+       "title": "She's tired of the debate",
+       "text": "\"Just decide,\" she says. \"I can't keep reassuring you.\"",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -10,
+        "craft_time": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "b4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  "b4": {
+   "id": "b4",
+   "chapter": "Month 12",
+   "title": "The Reckoning",
+   "narrative": "One year later, you sit across from your director. She slides a new offer across the table: a principal engineer role, no management, more money. \"You were right,\" she says. \"We need you deep.\"",
+   "prompt": "The year has tested everything. Now you decide what the next chapter holds.",
+   "scene": {
+    "caption": "Office tower, corner meeting room, city skyline, contract on the table."
+   },
+   "zone": "office_tower",
+   "action": "read_contract",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "contract",
+   "why": {
+    "text": "A year of specializing culminates in an offer that validates the path, but you must weigh craft, money, and partnership.",
+    "evidence": [
+     "e1",
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Accept the principal engineer role and sign.",
+     "tradeoff": "You cement your expert path, but the money still isn't manager-level.",
+     "deltas": {
+      "craft_time": 12,
+      "authority_real": 12,
+      "income_trajectory": 10,
+      "duo_alignment": 5,
+      "market_value": 12
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "A new chapter",
+       "text": "You sign, and your partner hugs you. \"This is who you are.\"",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "craft_time": 10,
+        "authority_real": 10,
+        "duo_alignment": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "The money question lingers",
+       "text": "You sign, but that night the budget spreadsheet still doesn't balance.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "craft_time": 5,
+        "income_trajectory": -5,
+        "duo_alignment": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Negotiate for more: ask for a raise and a title bump.",
+     "tradeoff": "You risk the offer but might close the money gap.",
+     "deltas": {
+      "craft_time": 5,
+      "authority_real": 10,
+      "income_trajectory": 12,
+      "duo_alignment": 5,
+      "market_value": 10
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "She meets you halfway",
+       "text": "The director nods. \"We can do a sign-on bonus.\"",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "income_trajectory": 10,
+        "authority_real": 5,
+        "duo_alignment": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_value": 60
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "The offer cools",
+       "text": "The director's smile fades. \"Let me think about it,\" she says.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "income_trajectory": -10,
+        "authority_real": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Decline and start your own consultancy.",
+     "tradeoff": "You bet on yourself, but stability and partnership take a hit.",
+     "deltas": {
+      "craft_time": 10,
+      "authority_real": 5,
+      "income_trajectory": -5,
+      "duo_alignment": -10,
+      "market_value": 12
+     },
+     "zone": "airport_gate",
+     "action": "headwind",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "The gamble pays off",
+       "text": "Your first client signs a big contract. Your partner smiles, cautiously.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "market_value": 12,
+        "income_trajectory": 10,
+        "duo_alignment": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "market_value": 70
+          }
+         },
+         "add": 15
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "The risk bites",
+       "text": "Months pass without a client. Your partner asks, \"Was this worth it?\"",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "income_trajectory": -12,
+        "duo_alignment": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": -10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  "c1": {
+   "id": "c1",
+   "chapter": "Month 1: The Proposal",
+   "title": "Trial by Bridge",
+   "narrative": "On the transit bridge, you show your partner the six-month hybrid plan: lead two engineers, keep half your build time. They frown. 'A trial? Or a polite way to avoid deciding?'",
+   "prompt": "How do you defend the trial?",
+   "scene": {
+    "caption": "Morning commute, the bridge rattles beneath you."
+   },
+   "zone": "transit_bridge",
+   "action": "read_contract",
+   "mood": "dawn",
+   "actorMode": "duo_tension",
+   "prop": "contract",
+   "why": {
+    "text": "You want a reversible step, not a leap.",
+    "evidence": [
+     "e1"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Promise a clear yes-or-no by month six.",
+     "tradeoff": "You calm their fear of drift but box yourself into a deadline.",
+     "deltas": {
+      "duo_alignment": 8,
+      "authority_real": -5,
+      "craft_time": 5
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "They exhale",
+       "text": "Your partner nods, tension easing. 'Okay. A real deadline. I can live with that.'",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": 10,
+        "authority_real": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o1_2",
+       "title": "They push back",
+       "text": "They cross their arms. 'Six months is a long time to be in limbo. I've heard that before.'",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -5,
+        "craft_time": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Admit you're scared of losing the craft.",
+     "tradeoff": "Honesty deepens trust but exposes your hesitation.",
+     "deltas": {
+      "duo_alignment": 12,
+      "authority_real": -8,
+      "craft_time": 8
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "c2a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "They soften",
+       "text": "Your partner touches your hand. 'That's the most honest thing you've said all week. We'll figure it out.'",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": 12,
+        "authority_real": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2a"
+      },
+      {
+       "id": "o2_2",
+       "title": "They worry",
+       "text": "They sigh. 'If you're this unsure, maybe you shouldn't do it at all.' The doubt lingers.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -8,
+        "craft_time": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Dismiss their concern as premature.",
+     "tradeoff": "You protect your autonomy but leave them feeling shut out.",
+     "deltas": {
+      "duo_alignment": -10,
+      "authority_real": 5,
+      "craft_time": 0
+     },
+     "zone": "transit_bridge",
+     "action": "look_horizon",
+     "mood": "dawn",
+     "actorMode": "duo_tension",
+     "prop": "suitcase",
+     "next": "c2b",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "They go quiet",
+       "text": "Your partner turns to the window. 'Fine. Do it your way.' The silence is heavy.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": -12,
+        "authority_real": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      },
+      {
+       "id": "o3_2",
+       "title": "They challenge you",
+       "text": "'Premature? You're already planning the escape hatch. I see it.' Their voice cracks.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -8,
+        "authority_real": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c2b"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  "c2a": {
+   "id": "c2a",
+   "chapter": "Month 4: Momentum",
+   "title": "The Bridge Holds",
+   "narrative": "Your trial team ships a feature on time. Your partner brings coffee to your home desk, watching you review code. 'You seem lighter,' they say. 'Maybe this bridge is real.'",
+   "prompt": "How do you build on this momentum?",
+   "scene": {
+    "caption": "Home desk, evening, code on screen."
+   },
+   "zone": "home_desk",
+   "action": "work_laptop",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "The hybrid is working, but you need to prove it can last.",
+    "evidence": [
+     "e2"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ask for a permanent tech-lead role.",
+     "tradeoff": "You lock in the hybrid but risk overcommitting before the trial ends.",
+     "deltas": {
+      "authority_real": 10,
+      "craft_time": -5,
+      "income_trajectory": 8
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "They agree",
+       "text": "Your manager smiles. 'You've earned it. Let's make it official.'",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "authority_real": 12,
+        "income_trajectory": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "authority_real": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "They hesitate",
+       "text": "'Let's see one more quarter,' they say. You feel the ground shift.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "authority_real": -5,
+        "craft_time": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "authority_real": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Celebrate with your partner, keep the trial as is.",
+     "tradeoff": "You savor the moment but delay securing your authority.",
+     "deltas": {
+      "duo_alignment": 12,
+      "authority_real": -3,
+      "craft_time": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "A quiet toast",
+       "text": "Your partner raises their cup. 'To the bridge. May it hold.' You feel seen.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": 12,
+        "craft_time": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "A flicker of doubt",
+       "text": "They smile, but their eyes ask: 'When will you decide?' The question hangs.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -5,
+        "authority_real": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Dive deeper into code to prove you still belong.",
+     "tradeoff": "You sharpen your craft but neglect the leadership momentum.",
+     "deltas": {
+      "craft_time": 12,
+      "authority_real": -8,
+      "duo_alignment": -5
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A breakthrough",
+       "text": "You solve a tricky bug. Your partner nods, but you sense their distance.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "craft_time": 12,
+        "duo_alignment": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o3_2",
+       "title": "They call you out",
+       "text": "'You're hiding in code again,' they say. 'That's not leading.'",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -10,
+        "authority_real": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  "c2b": {
+   "id": "c2b",
+   "chapter": "Month 4: Friction",
+   "title": "The Bridge Shakes",
+   "narrative": "Your team misses a deadline. Your partner finds you at the night apartment, laptop open. 'You're working more than ever,' they say. 'And you're not even a real manager yet.'",
+   "prompt": "How do you respond to the strain?",
+   "scene": {
+    "caption": "Night apartment, laptop glow, takeout boxes."
+   },
+   "zone": "night_apartment",
+   "action": "work_laptop",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "heart_cracked",
+   "why": {
+    "text": "The trial is bleeding into your relationship and your confidence.",
+    "evidence": [
+     "e3"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Own the failure and ask for help.",
+     "tradeoff": "You show vulnerability but risk seeming weak.",
+     "deltas": {
+      "duo_alignment": 10,
+      "authority_real": -5,
+      "craft_time": 5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "They lean in",
+       "text": "Your partner pulls up a chair. 'Let's look at this together.' You feel a shift.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": 12,
+        "authority_real": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o1_2",
+       "title": "They hesitate",
+       "text": "They nod but don't move. 'I don't know how to help with that.' The gap widens.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -5,
+        "craft_time": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Promise to step back and focus on the relationship.",
+     "tradeoff": "You repair the bond but sacrifice leadership momentum.",
+     "deltas": {
+      "duo_alignment": 12,
+      "authority_real": -10,
+      "craft_time": 5
+     },
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "c3a",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "They believe you",
+       "text": "They kiss your forehead. 'Thank you. That's all I needed to hear.'",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": 12,
+        "authority_real": -8
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c3a"
+      },
+      {
+       "id": "o2_2",
+       "title": "They doubt you",
+       "text": "'You said that last time,' they sigh. The promise feels hollow.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -8,
+        "authority_real": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Defend the trial: 'This is temporary.'",
+     "tradeoff": "You hold your ground but deepen their resentment.",
+     "deltas": {
+      "duo_alignment": -12,
+      "authority_real": 5,
+      "craft_time": 0
+     },
+     "zone": "night_apartment",
+     "action": "look_horizon",
+     "mood": "night",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "They walk out",
+       "text": "They grab their coat. 'Temporary. Right.' The door clicks shut.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": -12,
+        "authority_real": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "They stay but shut down",
+       "text": "They sit in silence. The distance between you feels like a canyon.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -10,
+        "authority_real": 3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  "c3a": {
+   "id": "c3a",
+   "chapter": "Month 8: Pivot",
+   "title": "The Bridge Rebuilt",
+   "narrative": "You've learned to delegate. Your partner meets you at the campus quad, watching students. 'You're different,' they say. 'More sure. But is this the life you want?'",
+   "prompt": "How do you answer?",
+   "scene": {
+    "caption": "Campus quad, autumn leaves, a bench."
+   },
+   "zone": "campus_quad",
+   "action": "talk_table",
+   "mood": "day",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "The trial has changed you, but the final choice looms.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Say yes to the tech-lead role permanently.",
+     "tradeoff": "You commit to leadership but accept less hands-on craft.",
+     "deltas": {
+      "authority_real": 12,
+      "craft_time": -10,
+      "income_trajectory": 10
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "They support you",
+       "text": "Your partner smiles. 'You've found your footing. I'm proud of you.'",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "authority_real": 12,
+        "duo_alignment": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o1_2",
+       "title": "They worry",
+       "text": "'You'll be in meetings all day. Will you still love it?' The question stings.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "authority_real": 10,
+        "duo_alignment": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Propose a permanent hybrid role.",
+     "tradeoff": "You keep both worlds but risk being seen as indecisive.",
+     "deltas": {
+      "authority_real": 8,
+      "craft_time": 8,
+      "duo_alignment": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "They agree",
+       "text": "Your manager nods. 'We can make that work.' Your partner squeezes your hand.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "authority_real": 10,
+        "craft_time": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o2_2",
+       "title": "They push back",
+       "text": "'Hybrid again? At some point you have to choose.' The old frustration returns.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "authority_real": -5,
+        "duo_alignment": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Admit you miss the craft and want to step back.",
+     "tradeoff": "You honor your passion but risk disappointing your partner and team.",
+     "deltas": {
+      "craft_time": 12,
+      "authority_real": -12,
+      "duo_alignment": -5
+     },
+     "zone": "campus_quad",
+     "action": "look_horizon",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "heart_cracked",
+     "next": "c4",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "They understand",
+       "text": "Your partner sighs. 'I just want you happy. But what about the income?'",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "craft_time": 12,
+        "duo_alignment": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      },
+      {
+       "id": "o3_2",
+       "title": "They're upset",
+       "text": "'You dragged us through this trial for nothing?' Their voice rises.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -12,
+        "authority_real": -10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 45
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "c4"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  "c4": {
+   "id": "c4",
+   "chapter": "Month 12: Reckoning",
+   "title": "The Bridge's End",
+   "narrative": "The trial ends. Your partner sits across from you at the cafe table, hands wrapped around a mug. 'So,' they say. 'What have you decided? And what does it mean for us?'",
+   "prompt": "Choose your path forward.",
+   "scene": {
+    "caption": "Cafe table, winter light, two mugs."
+   },
+   "zone": "cafe_table",
+   "action": "talk_table",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "heart_whole",
+   "why": {
+    "text": "The trial is over. You must choose the life you want.",
+    "evidence": [
+     "e4"
+    ]
+   },
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Accept the permanent tech-lead role.",
+     "tradeoff": "You secure your authority but sacrifice deep craft time.",
+     "deltas": {
+      "authority_real": 12,
+      "craft_time": -12,
+      "income_trajectory": 12
+     },
+     "zone": "office_tower",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o1_1",
+       "title": "A new chapter",
+       "text": "Your partner smiles. 'You've grown. I'm in, if you are.'",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "authority_real": 12,
+        "duo_alignment": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o1_2",
+       "title": "A quiet doubt",
+       "text": "They nod slowly. 'I hope you're not doing this for me.' The words linger.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "authority_real": 12,
+        "duo_alignment": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "label": "Return to full-time IC work.",
+     "tradeoff": "You reclaim craft but lose leadership status.",
+     "deltas": {
+      "craft_time": 12,
+      "authority_real": -12,
+      "income_trajectory": -10
+     },
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o2_1",
+       "title": "Relief",
+       "text": "Your partner exhales. 'You seem more like yourself already.'",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "craft_time": 12,
+        "duo_alignment": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "craft_time": 60
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o2_2",
+       "title": "Concern",
+       "text": "'But the money...' they trail off. You both know the tradeoff.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "craft_time": 12,
+        "income_trajectory": -12
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "income_trajectory": 50
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "label": "Walk away from both to find a new path.",
+     "tradeoff": "You seek freedom but risk losing everything you've built.",
+     "deltas": {
+      "duo_alignment": -12,
+      "authority_real": -10,
+      "craft_time": 10
+     },
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "storm",
+     "actorMode": "duo_split",
+     "prop": "suitcase",
+     "next": "@end",
+     "outcomes": [
+      {
+       "id": "o3_1",
+       "title": "A clean break",
+       "text": "Your partner stands. 'I can't follow you there.' They walk away.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "duo_alignment": -12,
+        "craft_time": 10
+       },
+       "modifiers": [
+        {
+         "if": {
+          "max": {
+           "duo_alignment": 40
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      },
+      {
+       "id": "o3_2",
+       "title": "A fragile hope",
+       "text": "They hesitate. 'Maybe we can figure it out separately.' The door is open a crack.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "duo_alignment": -12,
+        "craft_time": 5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "min": {
+           "duo_alignment": 55
+          }
+         },
+         "add": 10
+        }
+       ],
+       "next": "@end"
+      }
+     ]
+    }
+   ],
+   "anim": [
+    "boardroom",
+    {
+     "time": "day",
+     "obj": "offer_letter"
+    }
+   ],
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  }
+ },
+ "endings": [
+  {
+   "id": "real_chair",
+   "title": "A Chair With Real Weight",
+   "summary": "You take the manager role and find it carries genuine authority. Your partner sees you grow, and the craft loss stings less than feared.",
+   "if": {
+    "min": {
+     "authority_real": 65,
+     "duo_alignment": 60
+    }
+   },
+   "uncertain": [
+    "Whether your technical edge stays sharp enough to return later",
+    "Whether the longer hours settle after the first year"
+   ],
+   "conclusion": {
+    "headline": "You chose a role with real power, and your shared life absorbed the change.",
+    "fitWhen": "The role lets you set goals and own outcomes, and your partner is aligned on the trade.",
+    "watchOut": "Protect one craft block each week so your specialist identity does not erode.",
+    "takeaways": [
+     "Confirm decision rights in writing before you accept",
+     "Agree with your partner on a weekly hours ceiling",
+     "Keep one small hands-on project alive for yourself"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "borrowed_title",
+   "title": "A Borrowed Title",
+   "summary": "The manager role turns out to be an execution job with a new name. You cannot set standards or change people, and the stress lands at home.",
+   "if": {
+    "max": {
+     "authority_real": 40
+    }
+   },
+   "uncertain": [
+    "Whether you can negotiate real authority or should exit early",
+    "How much of the tension at home is the job versus the title"
+   ],
+   "conclusion": {
+    "headline": "The title was real, the power was borrowed, and you found out too late.",
+    "fitWhen": "You can test decision rights during the interview and walk away if they are unclear.",
+    "watchOut": "A role where you must ask permission to set standards is not management.",
+    "takeaways": [
+     "Ask who signs off on goals and people decisions",
+     "Set a three-month review point to reassess",
+     "Tell your partner early if the role is not what was promised"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "deep_craft",
+   "title": "The Deep Bench",
+   "summary": "You stay a specialist and your craft deepens. Income grows slower, but your partner respects the choice and your market value stays strong.",
+   "if": {
+    "min": {
+     "craft_time": 65,
+     "market_value": 60
+    }
+   },
+   "uncertain": [
+    "Whether the salary gap becomes a sore point over years",
+    "Whether the specialist ceiling arrives sooner than expected"
+   ],
+   "conclusion": {
+    "headline": "You kept your craft and your portability, and the shared life stayed calm.",
+    "fitWhen": "You actively build influence and reputation rather than waiting for tasks.",
+    "watchOut": "A specialist who only completes tasks drifts toward the execution floor.",
+    "takeaways": [
+     "Publish or teach to build outside reputation",
+     "Review your salary against the market every year",
+     "Revisit the management question with your partner annually"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "quiet_rift",
+   "title": "The Quiet Rift",
+   "summary": "You pick a path alone. Your partner feels unheard on money and hours, and the distance grows until it is hard to ignore.",
+   "if": {
+    "max": {
+     "duo_alignment": 35
+    }
+   },
+   "uncertain": [
+    "Whether the rift is about the job or about being left out",
+    "Whether a real conversation can still repair the distance"
+   ],
+   "conclusion": {
+    "headline": "The career choice was yours alone, and the relationship paid part of the bill.",
+    "fitWhen": "You can slow down and make the decision together, not as a solo call.",
+    "watchOut": "Treating a shared-life decision as a personal one breeds quiet resentment.",
+    "takeaways": [
+     "Share the full trade-offs, money and hours, before deciding",
+     "Ask your partner what they need, not just what they think",
+     "Set a joint review date after any major career move"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "bridge_holds",
+   "title": "The Bridge Holds",
+   "summary": "Your hybrid trial works. You lead a small team, keep some build time, and you and your partner make the permanent call with real data.",
+   "if": {},
+   "uncertain": [
+    "Whether the trial quietly becomes permanent without a real review",
+    "Whether splitting focus caps both your craft and your leadership"
+   ],
+   "conclusion": {
+    "headline": "You tested the bridge instead of guessing, and the shared decision got easier.",
+    "fitWhen": "You can define a trial with clear dates, scope, and a review with your director.",
+    "watchOut": "A hybrid with no end date becomes a permanent split that satisfies no one.",
+    "takeaways": [
+     "Write the trial length and success criteria down",
+     "Book the review meeting before the trial starts",
+     "Decide with your partner at the review, not by drift"
+    ]
+   },
+   "anim": [
+    "horizon",
+    {
+     "time": "dawn"
+    }
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e1",
+   "provenance": "zhihu_official_api",
+   "insight_type": "experience",
+   "claim": "The real question is whether the manager role gives you real decision power.",
+   "detail": "The author has led teams for over twenty years and seen many manager titles. Some roles truly own results: setting team goals, writing evaluations, and standing up when things fail. Others borrow authority: standards need approval, hiring needs reports, and blame arrives first. Both look identical from outside and only separate in the first three months, after which retreating is hard.",
+   "context": "Technical career, management versus expert",
+   "limitations": "Advice from one long-tenured manager's experience",
+   "source_title": "在技术岗位上,选择晋升为管理层还是继续深耕技术成为专家?",
+   "excerpt": "到这里，真问题浮出来了：这个管理岗，给不给人做判断的条件。 我二十多年里带过团队，也见过不少挂着“经理”“主管”名头的位置。有些是真在拿结果：团队目标能定，人的评价能写，事出了能站出来担。也有些位置，名头是真的，权力是借的：定标准要请示，换人要打报告，出了事先挨骂。后一种不叫管理岗，是执行岗加了个头衔。 这两种位置从外面看长得几乎一样，进去头三个月才分得清。等分清了，再退回来就难了。 所以得在进去",
+   "source_url": "https://www.zhihu.com/question/1949801559824242391/answer/2107548317190300404",
+   "author_name": "Kevin 彭峥",
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  {
+   "id": "e2",
+   "provenance": "zhihu_official_api",
+   "insight_type": "contradiction",
+   "claim": "A new manager must accept that others take longer than you would.",
+   "detail": "The author changed how work is assigned: explaining in front of both people why work is split, what each module is worth, and how the next project rotates. Transparency itself is management. On the common complaint that a task you finish in three hours takes a new hire three days, the author offers a counterintuitive view: this is normal, and you must accept it, because ability, experience, and strengths differ.",
+   "context": "New manager struggling with delegation",
+   "limitations": "One practitioner's counterintuitive opinion",
+   "source_title": "在技术岗位上,选择晋升为管理层还是继续深耕技术成为专家?",
+   "excerpt": "后来我改了做法：分活的时候当着两个人的面讲清楚为什么这么分、两个模块各自的价值是什么、下一个项目怎么轮换。透明本身就是管理。 \"我三小时能干完的活，他干了三天\"——但我觉得这很正常 技术转管理的文章里，最常见的抱怨就是这句话。很多新经理因此痛苦，忍不住自己下场把活干了。 我想给一个反共识的看法：这很正常，而且你必须接受。 能力不同、经验不同、擅长的东西不一样。你三小时干完，是因为你在这个领域泡了五",
+   "source_url": "https://www.zhihu.com/question/1949801559824242391/answer/2064435457514067064",
+   "author_name": "薛生",
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  {
+   "id": "e3",
+   "provenance": "zhihu_official_api",
+   "insight_type": "risk",
+   "claim": "Most technical staff plateau as skilled executors unless they build influence.",
+   "detail": "The author notes most technical people end up as skilled technical backbone, steadily completing assigned research and analysis. In institutional technical roles, income rises slowly with rank and grade, and stability is real, but promotion gates from mid to senior and senior to full are narrow. Many retire stuck at one level with income plateaued early. Passively completing tasks without accumulating project resources or industry influence keeps you at the execution floor.",
+   "context": "Research institute, management versus expert",
+   "limitations": "Focused on institutional technical roles specifically",
+   "source_title": "科研单位工作人员,走管理路线还是专家路线?为什么有这样的观点:专家路线没前途,专注做技术只能在基层?",
+   "excerpt": "但绝大多数人走不到这一层。 大量技术人员最终就是熟练的技术骨干，稳定完成分配的研发、试验、分析任务。体制内的技术岗，收入会跟着职称、薪级缓慢上涨，保底稳定是真的，但职称晋升有很硬的门槛，中级到副高、副高到正高都是两道窄门，很多人到退休也卡在一个层级，收入早早进入平台期。如果只是被动完成任务，不去主动攒课题资源、搭建行业影响力，那确实会一直处在执行层，也就是大家口中的“基层”。 再看管理路线。 管理",
+   "source_url": "https://www.zhihu.com/question/11136219138/answer/2102508280367137277",
+   "author_name": "定见",
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  },
+  {
+   "id": "e4",
+   "provenance": "zhihu_official_api",
+   "insight_type": "challenge",
+   "claim": "Before choosing, inventory your own cards and the outside table.",
+   "detail": "The author advises spending time on two things before deciding a career direction. First, inventory your abilities: is your technical depth sufficient, how is your problem solving, do you have a specialty. Second, understand the external environment: what roles are hiring, what salaries look like, and how different directions develop. After these two, thinking about the choice becomes much clearer. Most technical people ultimately work inside companies.",
+   "context": "Career direction decision framework",
+   "limitations": "General framework, not a specific recommendation",
+   "source_title": "在技术岗位上,选择晋升为管理层还是继续深耕技术成为专家?",
+   "excerpt": "想做选择之前，先搞清楚两件事：自己手上有什么牌，外面有什么牌局。 所以我的建议是，在认真思考职业方向之前，先花点时间做两件事。一件是盘点自己的能力：技术深度够不够、解决问题的能力怎么样、有没有某个擅长的领域。另一件是了解外部环境：当前市场上什么岗位在招人、薪资水平怎么样、不同方向的发展空间如何。 这两件事做完，你再去想选择的问题，会清晰很多。 关于留在公司这条路 大部分技术人最终还是在公司里工作。",
+   "source_url": "https://www.zhihu.com/question/1949801559824242391/answer/2024590541271090611",
+   "author_name": "SamDeepThinking",
+   "tags": [
+    "career",
+    "manager_ic"
+   ]
+  }
+ ],
+ "stress": []
+}
