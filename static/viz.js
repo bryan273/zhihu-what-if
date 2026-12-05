@@ -10,48 +10,48 @@
     return `<svg class="hero-viz-svg" viewBox="0 0 960 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="hvBg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#F8FAFC"/><stop offset="55%" stop-color="#EFF6FF"/><stop offset="100%" stop-color="#FEF3C7"/>
+          <stop offset="0%" stop-color="#F8F4EE"/><stop offset="55%" stop-color="#EEF3FC"/><stop offset="100%" stop-color="#F5EBCB"/>
         </linearGradient>
         <radialGradient id="hvGlow" cx="76%" cy="42%" r="48%">
-          <stop offset="0%" stop-color="#2563EB" stop-opacity=".14"/><stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#1F6AD6" stop-opacity=".14"/><stop offset="100%" stop-color="#1F6AD6" stop-opacity="0"/>
         </radialGradient>
         <radialGradient id="hvOchre" cx="84%" cy="78%" r="36%">
-          <stop offset="0%" stop-color="#F59E0B" stop-opacity=".14"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#D9A24F" stop-opacity=".14"/><stop offset="100%" stop-color="#D9A24F" stop-opacity="0"/>
         </radialGradient>
         <linearGradient id="hvScrim" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#F8FAFC" stop-opacity=".96"/>
-          <stop offset="48%" stop-color="#F8FAFC" stop-opacity=".82"/>
-          <stop offset="68%" stop-color="#F8FAFC" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#F8F4EE" stop-opacity=".96"/>
+          <stop offset="48%" stop-color="#F8F4EE" stop-opacity=".82"/>
+          <stop offset="68%" stop-color="#F8F4EE" stop-opacity="0"/>
         </linearGradient>
       </defs>
       <rect width="960" height="440" fill="url(#hvBg)"/>
       <rect width="960" height="440" fill="url(#hvGlow)"/>
       <rect width="960" height="440" fill="url(#hvOchre)"/>
-      <g stroke="rgba(15,23,42,.05)" stroke-width="1">
+      <g stroke="rgba(48, 51, 66,.05)" stroke-width="1">
         ${[80,160,240,320,400].map(y=>`<line x1="0" y1="${y}" x2="960" y2="${y}"/>`).join("")}
         ${[140,280,420,560,700,840].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="440"/>`).join("")}
       </g>
       <!-- Uncertainty cone -->
-      <path d="M545,222 C655,148 780,104 950,74 L950,378 C780,346 655,298 545,222 Z" fill="rgba(37,99,235,.07)"/>
+      <path d="M545,222 C655,148 780,104 950,74 L950,378 C780,346 655,298 545,222 Z" fill="rgba(40, 120, 232,.07)"/>
       <!-- Primary diverging trajectories -->
-      <path d="M440,226 L545,222 C660,214 765,138 945,104" fill="none" stroke="#2563EB" stroke-width="3" opacity=".88"/>
-      <path d="M545,222 C665,224 775,218 945,210" fill="none" stroke="#10B981" stroke-width="2.6" opacity=".85"/>
-      <path d="M545,222 C655,248 765,302 945,334" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-dasharray="7 6" opacity=".88"/>
+      <path d="M440,226 L545,222 C660,214 765,138 945,104" fill="none" stroke="#1F6AD6" stroke-width="3" opacity=".88"/>
+      <path d="M545,222 C665,224 775,218 945,210" fill="none" stroke="#5E8C76" stroke-width="2.6" opacity=".85"/>
+      <path d="M545,222 C655,248 765,302 945,334" fill="none" stroke="#D9A24F" stroke-width="2.4" stroke-dasharray="7 6" opacity=".88"/>
       <!-- Secondary sub-branches -->
-      <path d="M695,168 C770,132 850,146 945,154" fill="none" stroke="#60A5FA" stroke-width="1.6" stroke-dasharray="4 4" opacity=".7"/>
-      <path d="M710,220 C790,252 865,268 945,274" fill="none" stroke="#34D399" stroke-width="1.6" stroke-dasharray="4 4" opacity=".68"/>
+      <path d="M695,168 C770,132 850,146 945,154" fill="none" stroke="#6C91E8" stroke-width="1.6" stroke-dasharray="4 4" opacity=".7"/>
+      <path d="M710,220 C790,252 865,268 945,274" fill="none" stroke="#7FA894" stroke-width="1.6" stroke-dasharray="4 4" opacity=".68"/>
       <!-- Committed checkpoint nodes -->
-      <circle cx="470" cy="225" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+      <circle cx="470" cy="225" r="5" fill="#FFFFFF" stroke="#1F6AD6" stroke-width="2.5"/>
       <!-- Active decision fork -->
-      <circle class="viz-pulse" cx="545" cy="222" r="16" fill="none" stroke="#2563EB" stroke-width="1.8"/>
-      <circle cx="545" cy="222" r="7.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="3.2"/>
+      <circle class="viz-pulse" cx="545" cy="222" r="16" fill="none" stroke="#1F6AD6" stroke-width="1.8"/>
+      <circle cx="545" cy="222" r="7.5" fill="#FFFFFF" stroke="#1F6AD6" stroke-width="3.2"/>
       <!-- Conditional milestone & shock nodes -->
-      <circle cx="695" cy="168" r="5.5" fill="#2563EB"/>
-      <circle cx="710" cy="220" r="5.5" fill="#10B981"/>
-      <polygon points="700,268 707,275 700,282 693,275" fill="#F59E0B"/>
-      <circle cx="845" cy="122" r="4.5" fill="#3B82F6"/>
-      <circle cx="855" cy="215" r="4.5" fill="#10B981"/>
-      <circle cx="850" cy="318" r="4.5" fill="#F59E0B"/>
+      <circle cx="695" cy="168" r="5.5" fill="#1F6AD6"/>
+      <circle cx="710" cy="220" r="5.5" fill="#5E8C76"/>
+      <polygon points="700,268 707,275 700,282 693,275" fill="#D9A24F"/>
+      <circle cx="845" cy="122" r="4.5" fill="#2878E8"/>
+      <circle cx="855" cy="215" r="4.5" fill="#5E8C76"/>
+      <circle cx="850" cy="318" r="4.5" fill="#D9A24F"/>
       <rect width="960" height="440" fill="url(#hvScrim)"/>
     </svg>`;
   }
@@ -98,7 +98,7 @@
         sPts.push({ x: Math.min(W - 24, xi), y: midY + avgShift(h.after) });
       });
       const sd = sPts.map((p, i) => (i === 0 ? `M${p.x.toFixed(1)},${p.y.toFixed(1)}` : `L${p.x.toFixed(1)},${p.y.toFixed(1)}`)).join(" ");
-      ghosts += `<path d="${sd}" fill="none" stroke="rgba(148,163,184,.34)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+      ghosts += `<path d="${sd}" fill="none" stroke="rgba(164, 154, 147,.34)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
     }
 
     // Conditional future cone if run is active
@@ -108,10 +108,10 @@
       const spread = run.mode === "stress_test" ? 44 : 34;
       cone = `
         <path d="M${curPt.x},${curPt.y} C${curPt.x+55},${curPt.y-spread} ${fx-45},${curPt.y-spread*1.15} ${fx},${Math.max(16,curPt.y-spread*1.2)} L${fx},${Math.min(H-16,curPt.y+spread*1.2)} C${fx-45},${curPt.y+spread*1.15} ${curPt.x+55},${curPt.y+spread} ${curPt.x},${curPt.y} Z" fill="rgba(30,94,255,.11)"/>
-        <path d="M${curPt.x},${curPt.y} Q${(curPt.x+fx)/2},${Math.max(18,curPt.y-spread)} ${fx},${Math.max(18,curPt.y-spread)}" fill="none" stroke="#3B82F6" stroke-width="1.6" stroke-dasharray="4 4" opacity=".75"/>
+        <path d="M${curPt.x},${curPt.y} Q${(curPt.x+fx)/2},${Math.max(18,curPt.y-spread)} ${fx},${Math.max(18,curPt.y-spread)}" fill="none" stroke="#2878E8" stroke-width="1.6" stroke-dasharray="4 4" opacity=".75"/>
         <path d="M${curPt.x},${curPt.y} Q${(curPt.x+fx)/2},${curPt.y} ${fx},${curPt.y}" fill="none" stroke="#14B88A" stroke-width="1.6" stroke-dasharray="4 4" opacity=".7"/>
         <path d="M${curPt.x},${curPt.y} Q${(curPt.x+fx)/2},${Math.min(H-18,curPt.y+spread)} ${fx},${Math.min(H-18,curPt.y+spread)}" fill="none" stroke="#D4822A" stroke-width="1.6" stroke-dasharray="4 4" opacity=".75"/>
-        <circle cx="${fx}" cy="${Math.max(18,curPt.y-spread)}" r="3.5" fill="#3B82F6" opacity=".8"/>
+        <circle cx="${fx}" cy="${Math.max(18,curPt.y-spread)}" r="3.5" fill="#2878E8" opacity=".8"/>
         <circle cx="${fx}" cy="${curPt.y}" r="3.5" fill="#14B88A" opacity=".8"/>
         <circle cx="${fx}" cy="${Math.min(H-18,curPt.y+spread)}" r="3.5" fill="#D4822A" opacity=".8"/>`;
     }
@@ -119,18 +119,18 @@
     const nodes = pts.map((p, i) => {
       const isLast = i === pts.length - 1;
       if (isLast && !ended) {
-        return `<circle class="viz-pulse" cx="${p.x}" cy="${p.y}" r="10" fill="none" stroke="#3B82F6" stroke-width="1.5"/><circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#F8FAFC" stroke="#1E5EFF" stroke-width="2.5"/>`;
+        return `<circle class="viz-pulse" cx="${p.x}" cy="${p.y}" r="10" fill="none" stroke="#2878E8" stroke-width="1.5"/><circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#F8F4EE" stroke="#1E5EFF" stroke-width="2.5"/>`;
       }
       if (p.kind === "shock") {
         return `<polygon points="${p.x},${p.y-6} ${p.x+6},${p.y} ${p.x},${p.y+6} ${p.x-6},${p.y}" fill="#D4822A" stroke="#0E1520" stroke-width="1.5"><title>${esc(p.title)}</title></polygon>`;
       }
-      return `<circle cx="${p.x}" cy="${p.y}" r="${isLast ? 6 : 4.5}" fill="${isLast ? "#14B88A" : "#3B82F6"}" stroke="#0E1520" stroke-width="1.5"><title>${esc(p.title || "Start")}</title></circle>`;
+      return `<circle cx="${p.x}" cy="${p.y}" r="${isLast ? 6 : 4.5}" fill="${isLast ? "#14B88A" : "#2878E8"}" stroke="#0E1520" stroke-width="1.5"><title>${esc(p.title || "Start")}</title></circle>`;
     }).join("");
 
     return `<svg class="traj-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Trajectory visualization">
-      <line x1="16" y1="${midY}" x2="${W-16}" y2="${midY}" stroke="rgba(148,163,184,.18)" stroke-dasharray="2 4"/>
+      <line x1="16" y1="${midY}" x2="${W-16}" y2="${midY}" stroke="rgba(164, 154, 147,.18)" stroke-dasharray="2 4"/>
       ${ghosts}${cone}
-      <path d="${pathD}" fill="none" stroke="#3B82F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${pathD}" fill="none" stroke="#2878E8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
       ${nodes}
     </svg>`;
   }
@@ -150,7 +150,7 @@
       paths += `<path d="${d}" fill="none" stroke="${(colors && colors[idx]) || "#1E5EFF"}" stroke-width="${idx === 0 ? 2.2 : 1.7}" stroke-dasharray="${idx === 0 ? "" : "4 3"}" stroke-linecap="round"/>`;
     });
     return `<svg class="spark-svg" viewBox="0 0 ${W} ${H}" aria-hidden="true">
-      <line x1="${pad}" y1="${H/2}" x2="${W-pad}" y2="${H/2}" stroke="rgba(100,116,139,.22)" stroke-dasharray="2 3"/>
+      <line x1="${pad}" y1="${H/2}" x2="${W-pad}" y2="${H/2}" stroke="rgba(107, 110, 126,.22)" stroke-dasharray="2 3"/>
       ${paths}
     </svg>`;
   }
@@ -544,17 +544,17 @@
     const m = buildCausalModel(kase, run, opts);
     const showCf = opts.showCounterfactuals !== false;
     const stages = [
-      { key: "ic", label: lbl(opts, "s_ic"), color: "#4F46E5", count: m.initialConditions.length, x: 76 },
-      { key: "dec", label: lbl(opts, "s_dec"), color: "#2563EB", count: m.decisions.length, x: 228 },
+      { key: "ic", label: lbl(opts, "s_ic"), color: "#2878E8", count: m.initialConditions.length, x: 76 },
+      { key: "dec", label: lbl(opts, "s_dec"), color: "#1F6AD6", count: m.decisions.length, x: 228 },
       { key: "ie", label: lbl(opts, "s_ie"), color: "#0D9488", count: m.intermediateEvents.length, x: 380 },
-      { key: "tp", label: lbl(opts, "s_tp"), color: "#E11D48", count: m.turningPoints.length, x: 532 },
-      { key: "con", label: lbl(opts, "s_con"), color: "#7C3AED", count: m.consequences.length, x: 684 },
+      { key: "tp", label: lbl(opts, "s_tp"), color: "#C25670", count: m.turningPoints.length, x: 532 },
+      { key: "con", label: lbl(opts, "s_con"), color: "#2878E8", count: m.consequences.length, x: 684 },
     ];
 
     const spineSvg = `<svg class="cm-spine-svg" viewBox="0 0 760 102" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(lbl(opts, "s_ic"))} -> ${esc(lbl(opts, "s_con"))}">
       <defs>
         <linearGradient id="cmLine" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#4F46E5"/><stop offset="35%" stop-color="#2563EB"/><stop offset="65%" stop-color="#0D9488"/><stop offset="85%" stop-color="#E11D48"/><stop offset="100%" stop-color="#7C3AED"/>
+          <stop offset="0%" stop-color="#2878E8"/><stop offset="35%" stop-color="#1F6AD6"/><stop offset="65%" stop-color="#0D9488"/><stop offset="85%" stop-color="#C25670"/><stop offset="100%" stop-color="#2878E8"/>
         </linearGradient>
       </defs>
       <path d="M76,42 L684,42" stroke="url(#cmLine)" stroke-width="3" stroke-linecap="round" opacity=".5"/>
@@ -562,7 +562,7 @@
         ${idx < stages.length - 1 ? `<polygon points="${st.x + 70},37 ${st.x + 80},42 ${st.x + 70},47" fill="${st.color}" opacity=".7"/>` : ""}
         <circle cx="${st.x}" cy="42" r="18" fill="#FFFFFF" stroke="${st.color}" stroke-width="3"/>
         <text x="${st.x}" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="${st.color}">${st.count}</text>
-        <text x="${st.x}" y="82" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">${esc(st.label)}</text>
+        <text x="${st.x}" y="82" text-anchor="middle" font-size="11.5" font-weight="700" fill="#303342">${esc(st.label)}</text>
       `).join("")}
     </svg>`;
 
@@ -635,9 +635,9 @@
     const nw = Math.max(0, 180 - gw - cw);
     const aria = cleanText(`${lbl(opts, "gain")}: ${g}, ${lbl(opts, "cost")}: ${c}${n ? ", " + lbl(opts, "risk") + ": " + n : ""}`);
     return `<svg class="cmp-bal-svg" viewBox="0 0 180 10" width="180" height="10" role="img" aria-label="${esc(aria)}">
-      <rect x="0" y="1" width="${gw}" height="8" rx="4" fill="#10B981"/>
-      <rect x="${gw + 2}" y="1" width="${Math.max(4, cw - 2)}" height="8" rx="4" fill="#F59E0B"/>
-      ${nw > 2 ? `<rect x="${gw + cw + 2}" y="1" width="${nw - 2}" height="8" rx="4" fill="#E11D48"/>` : ""}
+      <rect x="0" y="1" width="${gw}" height="8" rx="4" fill="#5E8C76"/>
+      <rect x="${gw + 2}" y="1" width="${Math.max(4, cw - 2)}" height="8" rx="4" fill="#D9A24F"/>
+      ${nw > 2 ? `<rect x="${gw + cw + 2}" y="1" width="${nw - 2}" height="8" rx="4" fill="#C25670"/>` : ""}
     </svg>`;
   }
 

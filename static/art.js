@@ -7,21 +7,21 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   const MOODS = {
-    day:      { sky1: "#CFE4FF", sky2: "#EFF6FF", desk: "#E4ECF7", deskLine: "#C8D6EA", sun: "#FBBF24", accent: "#2563EB", warm: "#F59E0B", ink: "#1E293B" },
-    dawn:     { sky1: "#FDE3C8", sky2: "#FFF7ED", desk: "#EFE9E2", deskLine: "#DDD1C3", sun: "#F59E0B", accent: "#2563EB", warm: "#EA580C", ink: "#1E293B" },
-    dusk:     { sky1: "#D9E2FA", sky2: "#FBE8D6", desk: "#E7E5F0", deskLine: "#CFCBDF", sun: "#F97316", accent: "#4F46E5", warm: "#D97706", ink: "#1E293B" },
-    night:    { sky1: "#D9E4FF", sky2: "#F1F5FF", desk: "#E5EAF5", deskLine: "#C9D4E8", sun: "#F59E0B", accent: "#2563EB", warm: "#EA580C", ink: "#1E293B" },
-    overcast: { sky1: "#D5DFEC", sky2: "#EEF2F7", desk: "#DFE6EF", deskLine: "#C3CEDD", sun: "#94A3B8", accent: "#475569", warm: "#DC2626", ink: "#1E293B" },
-    love:     { sky1: "#FFE4E6", sky2: "#FFF7ED", desk: "#F9ECEC", deskLine: "#EBD3D6", sun: "#F43F5E", accent: "#E11D48", warm: "#F59E0B", ink: "#1E293B" },
-    storm:    { sky1: "#CBD5E1", sky2: "#E2E8F0", desk: "#D6DEE9", deskLine: "#B8C4D4", sun: "#64748B", accent: "#334155", warm: "#DC2626", ink: "#1E293B" },
-    // v13 Expressive Deep Indigo / Vivid Violet / Electric Blue / Coral Game Palettes
-    career_power:          { dark: true, sky1: "#0D0B21", sky2: "#1D1846", desk: "#131032", deskLine: "#312E81", sun: "#3B82F6", accent: "#7C3AED", warm: "#FF6B5B", ink: "#F8FAFC" },
-    love_relationships:    { dark: true, sky1: "#140D26", sky2: "#3B1A3E", desk: "#1C1330", deskLine: "#5B2168", sun: "#FF6B5B", accent: "#EC4899", warm: "#F59E0B", ink: "#F8FAFC" },
-    marriage_family:       { dark: true, sky1: "#11102A", sky2: "#2E2547", desk: "#181636", deskLine: "#4338CA", sun: "#F59E0B", accent: "#FF6B5B", warm: "#FBBF24", ink: "#F8FAFC" },
-    money_survival:        { dark: true, sky1: "#0B1124", sky2: "#162C46", desk: "#101830", deskLine: "#1E40AF", sun: "#10B981", accent: "#38BDF8", warm: "#F59E0B", ink: "#F8FAFC" },
-    ethics_dilemmas:       { dark: true, sky1: "#0D0B21", sky2: "#241B4B", desk: "#151236", deskLine: "#4C1D95", sun: "#FF6B5B", accent: "#7C3AED", warm: "#38BDF8", ink: "#F8FAFC" },
-    identity_life:         { dark: true, sky1: "#0E102B", sky2: "#252968", desk: "#161940", deskLine: "#4338CA", sun: "#C4B5FD", accent: "#38BDF8", warm: "#FF6B5B", ink: "#F8FAFC" },
-    unexpected_situations: { dark: true, sky1: "#0C1226", sky2: "#1F2A54", desk: "#121A36", deskLine: "#3730A3", sun: "#38BDF8", accent: "#7C3AED", warm: "#FF6B5B", ink: "#F8FAFC" },
+    day:      { sky1: "#CFE4FF", sky2: "#EEF3FC", desk: "#E4ECF7", deskLine: "#C8D6EA", sun: "#FBBF24", accent: "#1F6AD6", warm: "#D9A24F", ink: "#303342" },
+    dawn:     { sky1: "#FDE3C8", sky2: "#FBF1E6", desk: "#EFE9E2", deskLine: "#DDD1C3", sun: "#D9A24F", accent: "#1F6AD6", warm: "#EA580C", ink: "#303342" },
+    dusk:     { sky1: "#D9E2FA", sky2: "#FBE8D6", desk: "#E7E5F0", deskLine: "#CFCBDF", sun: "#E07B55", accent: "#2878E8", warm: "#B9863A", ink: "#303342" },
+    night:    { sky1: "#D9E4FF", sky2: "#F1F5FF", desk: "#E5EAF5", deskLine: "#C9D4E8", sun: "#D9A24F", accent: "#1F6AD6", warm: "#EA580C", ink: "#303342" },
+    overcast: { sky1: "#D5DFEC", sky2: "#EEF2F7", desk: "#DFE6EF", deskLine: "#C3CEDD", sun: "#A49A93", accent: "#4A4D5E", warm: "#C2583F", ink: "#303342" },
+    love:     { sky1: "#F6E1E5", sky2: "#FBF1E6", desk: "#F9ECEC", deskLine: "#EBD3D6", sun: "#F43F5E", accent: "#C25670", warm: "#D9A24F", ink: "#303342" },
+    storm:    { sky1: "#D6CABD", sky2: "#E8DFD5", desk: "#D6DEE9", deskLine: "#B8C4D4", sun: "#6B6E7E", accent: "#3B3E4F", warm: "#C2583F", ink: "#303342" },
+    // v14 Sunroom After Hours category palettes (bright, warm, per-category atmosphere)
+    career_power:          { sky1: "#CFE0F7", sky2: "#F3E9DC", desk: "#E9E1D6", deskLine: "#C9BCAE", sun: "#D9B96F", accent: "#2878E8", warm: "#E98770", ink: "#303342" },
+    love_relationships:    { sky1: "#EBC9D3", sky2: "#F8EDE6", desk: "#F2E3E2", deskLine: "#DDBFC5", sun: "#E98770", accent: "#C25670", warm: "#D9B96F", ink: "#303342" },
+    marriage_family:       { sky1: "#F3D6C3", sky2: "#F8F1E7", desk: "#EFE4D8", deskLine: "#D8C4B0", sun: "#E8B28B", accent: "#E98770", warm: "#D9B96F", ink: "#303342" },
+    money_survival:        { sky1: "#CFE3DE", sky2: "#F1F0E6", desk: "#E2E7E0", deskLine: "#BFCFC6", sun: "#D9B96F", accent: "#2878E8", warm: "#E98770", ink: "#303342" },
+    ethics_dilemmas:       { sky1: "#D7D3EC", sky2: "#F1EAF0", desk: "#E6E1EC", deskLine: "#C7BFD8", sun: "#E98770", accent: "#7775B9", warm: "#D9B96F", ink: "#303342" },
+    identity_life:         { sky1: "#DCD2EA", sky2: "#F8EBDF", desk: "#EAE2E6", deskLine: "#CDBFD0", sun: "#E8B28B", accent: "#A58BBE", warm: "#E98770", ink: "#303342" },
+    unexpected_situations: { sky1: "#CADCE6", sky2: "#EEF1EE", desk: "#DFE6E8", deskLine: "#BCCBD2", sun: "#7BA9BD", accent: "#2878E8", warm: "#E98770", ink: "#303342" },
   };
 
   const ALIAS = {
@@ -332,47 +332,47 @@
     return `<svg class="hero-branch-svg" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="${g1}" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#0D0B21"/><stop offset="55%" stop-color="#151236"/><stop offset="100%" stop-color="#271647"/>
+          <stop offset="0%" stop-color="#303342"/><stop offset="55%" stop-color="#3B3E4F"/><stop offset="100%" stop-color="#3B3E5F"/>
         </linearGradient>
         <radialGradient id="${g2}" cx="70%" cy="46%" r="48%">
-          <stop offset="0%" stop-color="#7C3AED" stop-opacity=".34"/><stop offset="52%" stop-color="#38BDF8" stop-opacity=".16"/><stop offset="100%" stop-color="#0D0B21" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#2878E8" stop-opacity=".34"/><stop offset="52%" stop-color="#7BA9BD" stop-opacity=".16"/><stop offset="100%" stop-color="#303342" stop-opacity="0"/>
         </radialGradient>
         <radialGradient id="${g3}" cx="86%" cy="76%" r="32%">
-          <stop offset="0%" stop-color="#FF6B5B" stop-opacity=".22"/><stop offset="100%" stop-color="#0D0B21" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#E98770" stop-opacity=".22"/><stop offset="100%" stop-color="#303342" stop-opacity="0"/>
         </radialGradient>
       </defs>
       <rect width="1200" height="620" fill="url(#${g1})"/>
       <rect width="1200" height="620" fill="url(#${g2})"/>
       <rect width="1200" height="620" fill="url(#${g3})"/>
-      <g stroke="rgba(196,181,253,.08)" stroke-width="1">
+      <g stroke="rgba(217, 166, 184,.08)" stroke-width="1">
         <line x1="0" y1="155" x2="1200" y2="155"/><line x1="0" y1="310" x2="1200" y2="310"/><line x1="0" y1="465" x2="1200" y2="465"/>
         <line x1="620" y1="0" x2="620" y2="620"/><line x1="860" y1="0" x2="860" y2="620"/><line x1="1080" y1="0" x2="1080" y2="620"/>
       </g>
       <!-- Isometric floating crossroads platform -->
-      <polygon points="550,332 660,276 770,332 660,388" fill="#1D1846" stroke="#7C3AED" stroke-width="2.5"/>
-      <polygon points="550,332 660,388 660,418 550,362" fill="#131032" stroke="#4C1D95" stroke-width="1.5"/>
-      <polygon points="770,332 660,388 660,418 770,362" fill="#0D0B21" stroke="#4C1D95" stroke-width="1.5"/>
+      <polygon points="550,332 660,276 770,332 660,388" fill="#3B3E4F" stroke="#2878E8" stroke-width="2.5"/>
+      <polygon points="550,332 660,388 660,418 550,362" fill="#131032" stroke="#4F4B8C" stroke-width="1.5"/>
+      <polygon points="770,332 660,388 660,418 770,362" fill="#303342" stroke="#4F4B8C" stroke-width="1.5"/>
       <!-- Diverging luminous path ribbons -->
-      <path d="M660,332 C760,295 850,185 1120,126" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" opacity=".92"/>
-      <path d="M660,332 C790,332 900,316 1140,308" fill="none" stroke="#C4B5FD" stroke-width="2.8" stroke-dasharray="8 8" stroke-linecap="round" opacity=".78"/>
-      <path d="M660,332 C765,375 845,480 1110,518" fill="none" stroke="#FF6B5B" stroke-width="4" stroke-linecap="round" opacity=".92"/>
+      <path d="M660,332 C760,295 850,185 1120,126" fill="none" stroke="#7BA9BD" stroke-width="4" stroke-linecap="round" opacity=".92"/>
+      <path d="M660,332 C790,332 900,316 1140,308" fill="none" stroke="#D9A6B8" stroke-width="2.8" stroke-dasharray="8 8" stroke-linecap="round" opacity=".78"/>
+      <path d="M660,332 C765,375 845,480 1110,518" fill="none" stroke="#E98770" stroke-width="4" stroke-linecap="round" opacity=".92"/>
       <!-- Beveled milestone pillars & symbolic nodes -->
       <g transform="translate(880,192)">
-        <polygon points="-24,18 0,6 24,18 0,30" fill="#1E3A8A" stroke="#38BDF8" stroke-width="2"/>
-        <circle cx="0" cy="-10" r="14" fill="#0D0B21" stroke="#38BDF8" stroke-width="3"/>
-        <circle cx="0" cy="-10" r="5" fill="#38BDF8"/>
+        <polygon points="-24,18 0,6 24,18 0,30" fill="#1E4F9E" stroke="#7BA9BD" stroke-width="2"/>
+        <circle cx="0" cy="-10" r="14" fill="#303342" stroke="#7BA9BD" stroke-width="3"/>
+        <circle cx="0" cy="-10" r="5" fill="#7BA9BD"/>
       </g>
       <g transform="translate(990,308)">
-        <polygon points="-22,16 0,5 22,16 0,27" fill="#312E81" stroke="#C4B5FD" stroke-width="2"/>
-        <polygon points="0,-24 12,-6 0,8 -12,-6" fill="#7C3AED" stroke="#C4B5FD" stroke-width="2"/>
+        <polygon points="-22,16 0,5 22,16 0,27" fill="#3B3E5F" stroke="#D9A6B8" stroke-width="2"/>
+        <polygon points="0,-24 12,-6 0,8 -12,-6" fill="#2878E8" stroke="#D9A6B8" stroke-width="2"/>
       </g>
       <g transform="translate(915,442)">
-        <polygon points="-24,18 0,6 24,18 0,30" fill="#4C1D3D" stroke="#FF6B5B" stroke-width="2"/>
-        <circle cx="0" cy="-10" r="14" fill="#0D0B21" stroke="#FF6B5B" stroke-width="3"/>
-        <path d="M-5,-10 L5,-10 M0,-15 L0,-5" stroke="#FF6B5B" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="-24,18 0,6 24,18 0,30" fill="#6E3A4C" stroke="#E98770" stroke-width="2"/>
+        <circle cx="0" cy="-10" r="14" fill="#303342" stroke="#E98770" stroke-width="3"/>
+        <path d="M-5,-10 L5,-10 M0,-15 L0,-5" stroke="#E98770" stroke-width="2.5" stroke-linecap="round"/>
       </g>
       <!-- Central decision prism -->
-      <polygon points="660,292 678,324 660,348 642,324" fill="#7C3AED" stroke="#F8FAFC" stroke-width="2"/>
+      <polygon points="660,292 678,324 660,348 642,324" fill="#2878E8" stroke="#F8F4EE" stroke-width="2"/>
       <circle cx="660" cy="322" r="5" fill="#FFFFFF"/>
     </svg>`;
   }
@@ -382,45 +382,45 @@
     if (step === 1) {
       return `<svg class="step-svg" viewBox="0 0 280 140" aria-hidden="true">
         <defs>
-          <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0D0B21"/><stop offset="100%" stop-color="#1D1846"/></linearGradient>
+          <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#303342"/><stop offset="100%" stop-color="#3B3E4F"/></linearGradient>
         </defs>
         <rect width="280" height="140" rx="12" fill="url(#${g})"/>
-        <polygon points="56,112 140,86 224,112 140,130" fill="#151236" stroke="#4C1D95" stroke-width="1.4"/>
-        <rect x="96" y="20" width="88" height="84" rx="10" fill="#1E1B4B" stroke="#38BDF8" stroke-width="2.2"/>
-        <rect x="108" y="32" width="64" height="60" rx="6" fill="#312E81" stroke="#C4B5FD" stroke-opacity=".5"/>
-        <rect x="44" y="38" width="44" height="58" rx="6" fill="#151236" stroke="#7C3AED" stroke-width="1.5" transform="rotate(-8 66 67)"/>
-        <rect x="192" y="38" width="44" height="58" rx="6" fill="#151236" stroke="#FF6B5B" stroke-width="1.5" transform="rotate(8 214 67)"/>
-        <circle cx="140" cy="62" r="13" fill="#38BDF8" fill-opacity=".22" stroke="#38BDF8" stroke-width="2"/>
+        <polygon points="56,112 140,86 224,112 140,130" fill="#3B3E4F" stroke="#4F4B8C" stroke-width="1.4"/>
+        <rect x="96" y="20" width="88" height="84" rx="10" fill="#303342" stroke="#7BA9BD" stroke-width="2.2"/>
+        <rect x="108" y="32" width="64" height="60" rx="6" fill="#3B3E5F" stroke="#D9A6B8" stroke-opacity=".5"/>
+        <rect x="44" y="38" width="44" height="58" rx="6" fill="#3B3E4F" stroke="#2878E8" stroke-width="1.5" transform="rotate(-8 66 67)"/>
+        <rect x="192" y="38" width="44" height="58" rx="6" fill="#3B3E4F" stroke="#E98770" stroke-width="1.5" transform="rotate(8 214 67)"/>
+        <circle cx="140" cy="62" r="13" fill="#7BA9BD" fill-opacity=".22" stroke="#7BA9BD" stroke-width="2"/>
         <path d="M134 62h12M142 57l5 5-5 5" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>`;
     }
     if (step === 2) {
       return `<svg class="step-svg" viewBox="0 0 280 140" aria-hidden="true">
         <defs>
-          <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0D0B21"/><stop offset="100%" stop-color="#271647"/></linearGradient>
+          <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#303342"/><stop offset="100%" stop-color="#3B3E5F"/></linearGradient>
         </defs>
         <rect width="280" height="140" rx="12" fill="url(#${g})"/>
-        <polygon points="52,114 140,94 228,114 140,128" fill="#151236" stroke="#4C1D95" stroke-width="1.4"/>
-        <line x1="140" y1="28" x2="140" y2="108" stroke="#C4B5FD" stroke-width="3" stroke-linecap="round"/>
-        <line x1="68" y1="54" x2="212" y2="40" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>
-        <path d="M68,54 L54,84 H82 Z" fill="none" stroke="#38BDF8" stroke-width="2"/>
-        <ellipse cx="68" cy="86" rx="18" ry="6" fill="#38BDF8" fill-opacity=".35" stroke="#38BDF8" stroke-width="1.8"/>
-        <path d="M212,40 L198,70 H226 Z" fill="none" stroke="#FF6B5B" stroke-width="2"/>
-        <ellipse cx="212" cy="72" rx="18" ry="6" fill="#FF6B5B" fill-opacity=".35" stroke="#FF6B5B" stroke-width="1.8"/>
-        <circle cx="140" cy="46" r="8" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2"/>
+        <polygon points="52,114 140,94 228,114 140,128" fill="#3B3E4F" stroke="#4F4B8C" stroke-width="1.4"/>
+        <line x1="140" y1="28" x2="140" y2="108" stroke="#D9A6B8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="68" y1="54" x2="212" y2="40" stroke="#F8F4EE" stroke-width="3" stroke-linecap="round"/>
+        <path d="M68,54 L54,84 H82 Z" fill="none" stroke="#7BA9BD" stroke-width="2"/>
+        <ellipse cx="68" cy="86" rx="18" ry="6" fill="#7BA9BD" fill-opacity=".35" stroke="#7BA9BD" stroke-width="1.8"/>
+        <path d="M212,40 L198,70 H226 Z" fill="none" stroke="#E98770" stroke-width="2"/>
+        <ellipse cx="212" cy="72" rx="18" ry="6" fill="#E98770" fill-opacity=".35" stroke="#E98770" stroke-width="1.8"/>
+        <circle cx="140" cy="46" r="8" fill="#2878E8" stroke="#FFFFFF" stroke-width="2"/>
       </svg>`;
     }
     return `<svg class="step-svg" viewBox="0 0 280 140" aria-hidden="true">
       <defs>
-        <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0D0B21"/><stop offset="100%" stop-color="#1D1846"/></linearGradient>
+        <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#303342"/><stop offset="100%" stop-color="#3B3E4F"/></linearGradient>
       </defs>
       <rect width="280" height="140" rx="12" fill="url(#${g})"/>
-      <path d="M32 72 Q94 72 140 50 Q190 28 248 34" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-      <path d="M32 72 Q94 72 140 94 Q190 116 248 106" fill="none" stroke="#FF6B5B" stroke-width="3" stroke-linecap="round"/>
-      <rect x="46" y="28" width="84" height="84" rx="10" fill="#064E3B" fill-opacity=".45" stroke="#10B981" stroke-width="2"/>
-      <rect x="150" y="28" width="84" height="84" rx="10" fill="#4C1D3D" fill-opacity=".45" stroke="#FF6B5B" stroke-width="2"/>
-      <polygon points="88,48 104,70 88,92 72,70" fill="#34D399" stroke="#ECFDF5" stroke-width="1.5"/>
-      <path d="M176 54l32 32M208 54l-32 32" fill="none" stroke="#FF6B5B" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M32 72 Q94 72 140 50 Q190 28 248 34" fill="none" stroke="#5E8C76" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 72 Q94 72 140 94 Q190 116 248 106" fill="none" stroke="#E98770" stroke-width="3" stroke-linecap="round"/>
+      <rect x="46" y="28" width="84" height="84" rx="10" fill="#2F5E4A" fill-opacity=".45" stroke="#5E8C76" stroke-width="2"/>
+      <rect x="150" y="28" width="84" height="84" rx="10" fill="#6E3A4C" fill-opacity=".45" stroke="#E98770" stroke-width="2"/>
+      <polygon points="88,48 104,70 88,92 72,70" fill="#7FA894" stroke="#EDF3F0" stroke-width="1.5"/>
+      <path d="M176 54l32 32M208 54l-32 32" fill="none" stroke="#E98770" stroke-width="3.2" stroke-linecap="round"/>
     </svg>`;
   }
 
@@ -432,10 +432,10 @@
     const hair = spec.hair || {};
     const outfit = spec.outfit || {};
     const skin = face.skinTone || "#ECC7AA";
-    const hairCol = spec.ageGroup === "elder" ? "#CBD5E1" : (hair.color || "#18181B");
-    const coatHex = typeof outfit.primary === "number" ? ("#" + outfit.primary.toString(16).padStart(6, "0")) : (outfit.primary || "#312E81");
-    const secHex = typeof outfit.secondary === "number" ? ("#" + outfit.secondary.toString(16).padStart(6, "0")) : (outfit.secondary || "#7C3AED");
-    const accHex = typeof outfit.accent === "number" ? ("#" + outfit.accent.toString(16).padStart(6, "0")) : (outfit.accent || "#FF6B5B");
+    const hairCol = spec.ageGroup === "elder" ? "#D6CABD" : (hair.color || "#2A2A33");
+    const coatHex = typeof outfit.primary === "number" ? ("#" + outfit.primary.toString(16).padStart(6, "0")) : (outfit.primary || "#3B3E5F");
+    const secHex = typeof outfit.secondary === "number" ? ("#" + outfit.secondary.toString(16).padStart(6, "0")) : (outfit.secondary || "#2878E8");
+    const accHex = typeof outfit.accent === "number" ? ("#" + outfit.accent.toString(16).padStart(6, "0")) : (outfit.accent || "#E98770");
     const acc = new Set(spec.accessories || []);
     const rx = face.shape === "angular" ? 13 : face.shape === "round" ? 16 : 14.5;
     const ry = face.shape === "round" ? 15 : 17;
@@ -450,7 +450,7 @@
     }
 
     const glasses = (acc.has("glasses_round") || acc.has("glasses_rect"))
-      ? `<g fill="none" stroke="#1E293B" stroke-width="1.6"><rect x="21" y="27" width="9" height="6" rx="${acc.has("glasses_round") ? 3 : 1}"/><rect x="34" y="27" width="9" height="6" rx="${acc.has("glasses_round") ? 3 : 1}"/><line x1="30" y1="30" x2="34" y2="30"/></g>`
+      ? `<g fill="none" stroke="#303342" stroke-width="1.6"><rect x="21" y="27" width="9" height="6" rx="${acc.has("glasses_round") ? 3 : 1}"/><rect x="34" y="27" width="9" height="6" rx="${acc.has("glasses_round") ? 3 : 1}"/><line x1="30" y1="30" x2="34" y2="30"/></g>`
       : "";
     const scarf = acc.has("scarf_knit")
       ? `<path d="M21 44 Q32 51 43 44 L45 50 Q32 56 19 50 Z" fill="${accHex}"/>`
@@ -459,24 +459,104 @@
       ? `<path d="M23 26 L29 28 M41 26 L35 28" stroke="${hairCol}" stroke-width="1.6" stroke-linecap="round"/>`
       : `<path d="M23 27 Q26 25 29 27 M35 27 Q38 25 41 27" stroke="${hairCol}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
 
+    const cpId = gid("cp");
     return `<svg class="char-portrait" width="${size}" height="${size}" viewBox="0 0 64 64" role="img" aria-label="${esc(spec.name || "Character")}">
       <defs>
-        <linearGradient id="${gid("cp")}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#151236"/><stop offset="100%" stop-color="${secHex}" stop-opacity=".55"/></linearGradient>
+        <linearGradient id="${cpId}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F3E9DC"/><stop offset="100%" stop-color="${secHex}" stop-opacity=".55"/></linearGradient>
       </defs>
-      <circle cx="32" cy="32" r="30" fill="url(#${gid("cp")})" stroke="${secHex}" stroke-width="2"/>
+      <circle cx="32" cy="32" r="30" fill="url(#${cpId})" stroke="${secHex}" stroke-width="2"/>
       <path d="M11 61 C12 48, 22 44, 32 44 C42 44, 52 48, 53 61 Z" fill="${coatHex}"/>
-      <path d="M27 45 L32 54 L37 45" fill="#F8FAFC" opacity=".88"/>
+      <path d="M27 45 L32 54 L37 45" fill="#F8F4EE" opacity=".88"/>
       ${scarf}
       <rect x="28" y="39" width="8" height="8" rx="3" fill="${skin}"/>
       <ellipse cx="32" cy="31" rx="${rx}" ry="${ry}" fill="${skin}"/>
       ${hairPath}
-      <circle cx="26" cy="30" r="1.6" fill="#0F172A"/>
-      <circle cx="38" cy="30" r="1.6" fill="#0F172A"/>
+      <circle cx="26" cy="30" r="1.6" fill="#303342"/>
+      <circle cx="38" cy="30" r="1.6" fill="#303342"/>
       ${brows}
-      <path d="M28 38 Q32 ${face.mouth === "confident_smile" ? 41 : face.mouth === "worried_arc" ? 36 : 38.5} 36 38" stroke="#7C2D12" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M28 38 Q32 ${face.mouth === "confident_smile" ? 41 : face.mouth === "worried_arc" ? 36 : 38.5} 36 38" stroke="#7A3626" stroke-width="1.6" fill="none" stroke-linecap="round"/>
       ${glasses}
     </svg>`;
   }
 
-  window.WhatIfArt = { NAMES, COLOR, scene, choiceThumb, icon, kindOf, wiIcon, heroVisual, stepVisual, charPortrait };
+  /* v14 Sunroom After Hours landing story-beat illustrations (1 Enter, 2 People, 4 Consequences) */
+  function beatVisual(n) {
+    const a = gid("bv"), b = gid("bv"), c = gid("bv");
+    if (n === 1) {
+      return `<svg class="sb-svg" viewBox="0 0 480 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="${a}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A6B8B0"/><stop offset="55%" stop-color="#7BA9BD"/><stop offset="100%" stop-color="#2878E8"/></linearGradient>
+          <linearGradient id="${b}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF6E6" stop-opacity=".95"/><stop offset="100%" stop-color="#F3E9DC" stop-opacity=".2"/></linearGradient>
+          <radialGradient id="${c}" cx=".5" cy=".45" r=".6"><stop offset="0%" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="480" height="300" fill="url(#${a})"/>
+        <path d="M0 236 L480 210 L480 300 L0 300 Z" fill="#F3E9DC" opacity=".9"/>
+        <path d="M0 252 L480 232 L480 300 L0 300 Z" fill="#E9DDE4"/>
+        <rect x="40" y="70" width="70" height="150" rx="4" fill="#F8F4EE" opacity=".22"/>
+        <rect x="370" y="52" width="80" height="170" rx="4" fill="#F8F4EE" opacity=".18"/>
+        <rect x="190" y="40" width="100" height="190" rx="50" fill="#303342" opacity=".9"/>
+        <rect x="198" y="48" width="84" height="182" rx="42" fill="url(#${b})"/>
+        <circle cx="240" cy="120" r="90" fill="url(#${c})"/>
+        <path d="M198 230 L150 300 L330 300 L282 230 Z" fill="#FFF6E6" opacity=".55"/>
+        <g transform="translate(240 196)">
+          <ellipse cx="0" cy="34" rx="22" ry="5" fill="#303342" opacity=".25"/>
+          <path d="M-11 32 L-8 6 L8 6 L11 32 Z" fill="#303342"/>
+          <path d="M-13 8 Q0 -8 13 8 L11 -12 Q0 -20 -11 -12 Z" fill="#E98770"/>
+          <circle cx="0" cy="-22" r="9" fill="#303342"/>
+          <rect x="9" y="-8" width="10" height="14" rx="2" fill="#D9B96F"/>
+        </g>
+        <g fill="#FFFFFF" opacity=".8"><circle cx="120" cy="60" r="2"/><circle cx="330" cy="90" r="1.6"/><circle cx="410" cy="34" r="2.2"/><circle cx="70" cy="130" r="1.4"/></g>
+      </svg>`;
+    }
+    if (n === 2) {
+      const bust = (x, y, s, coat, hair, skin, hairD, extra) => `<g transform="translate(${x} ${y}) scale(${s})">
+          <ellipse cx="0" cy="96" rx="46" ry="8" fill="#303342" opacity=".18"/>
+          <path d="M-44 96 C-42 58 -24 46 0 46 C24 46 42 58 44 96 Z" fill="${coat}"/>
+          <rect x="-8" y="30" width="16" height="20" rx="6" fill="${skin}"/>
+          <ellipse cx="0" cy="12" rx="22" ry="26" fill="${skin}"/>
+          <path d="${hairD}" fill="${hair}"/>
+          <circle cx="-8" cy="12" r="2.2" fill="#303342"/><circle cx="8" cy="12" r="2.2" fill="#303342"/>
+          ${extra || ""}
+        </g>`;
+      return `<svg class="sb-svg" viewBox="0 0 480 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="${a}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F3E9DC"/><stop offset="60%" stop-color="#E9DDE4"/><stop offset="100%" stop-color="#D9A6B8"/></linearGradient>
+          <linearGradient id="${b}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E98770" stop-opacity=".0"/><stop offset="50%" stop-color="#E98770" stop-opacity=".35"/><stop offset="100%" stop-color="#E98770" stop-opacity="0"/></linearGradient>
+        </defs>
+        <rect width="480" height="300" fill="url(#${a})"/>
+        <rect x="30" y="36" width="150" height="110" rx="6" fill="#FFFDF9" opacity=".7"/>
+        <rect x="40" y="46" width="130" height="90" rx="4" fill="#E8B28B" opacity=".45"/>
+        <rect x="330" y="30" width="110" height="150" rx="6" fill="#FFFDF9" opacity=".55"/>
+        <rect x="0" y="200" width="480" height="100" fill="#F8F4EE"/>
+        <rect x="0" y="196" width="480" height="10" fill="url(#${b})"/>
+        ${bust(118, 120, 1.05, "#2878E8", "#2A2A33", "#E8C3A4", "M-23 8 C-24 -18 24 -18 23 8 C20 -6 -20 -6 -23 8 Z", '<rect x="-15" y="8" width="12" height="8" rx="3" fill="none" stroke="#303342" stroke-width="1.6"/><rect x="3" y="8" width="12" height="8" rx="3" fill="none" stroke="#303342" stroke-width="1.6"/>')}
+        ${bust(244, 96, 1.25, "#E98770", "#5A3A2E", "#D9A889", "M-25 20 C-28 -22 28 -22 25 20 L26 44 L18 40 L18 10 C12 0 -12 0 -18 10 L-18 40 L-26 44 Z", '<path d="M-14 34 Q0 40 14 34" stroke="#8E5670" stroke-width="1.8" fill="none"/>')}
+        ${bust(368, 128, 0.95, "#7775B9", "#C9C2BA", "#C69273", "M-22 6 C-22 -4 -17 -8 -16 0 L-20 10 Z M22 6 C22 -4 17 -8 16 0 L20 10 Z", '<path d="M-30 60 Q0 74 30 60 L32 70 Q0 84 -32 70 Z" fill="#D9B96F"/>')}
+        <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#303342" opacity=".75">
+          <rect x="70" y="236" width="96" height="22" rx="4" fill="#FFFFFF"/><text x="80" y="251">MENTOR</text>
+          <rect x="196" y="236" width="96" height="22" rx="4" fill="#FFFFFF"/><text x="206" y="251">PARTNER</text>
+          <rect x="322" y="236" width="96" height="22" rx="4" fill="#FFFFFF"/><text x="332" y="251">PARENT</text>
+        </g>
+      </svg>`;
+    }
+    return `<svg class="sb-svg" viewBox="0 0 480 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="${a}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E98770"/><stop offset="55%" stop-color="#E8B28B"/><stop offset="100%" stop-color="#E9D4A5"/></linearGradient>
+        <radialGradient id="${b}" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#FFF6E6"/><stop offset="100%" stop-color="#FFF6E6" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="480" height="300" fill="url(#${a})"/>
+      <circle cx="240" cy="150" r="110" fill="url(#${b})"/>
+      <circle cx="240" cy="150" r="34" fill="#FFF6E6"/>
+      <path d="M0 178 Q120 150 240 168 T480 160 L480 300 L0 300 Z" fill="#A6B8B0" opacity=".85"/>
+      <path d="M0 206 Q140 186 260 200 T480 196 L480 300 L0 300 Z" fill="#7BA9BD" opacity=".55"/>
+      <path d="M240 300 C240 260 236 236 240 214" stroke="#F8F4EE" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M240 214 C220 196 170 190 110 186" stroke="#F8F4EE" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M240 214 C262 196 320 188 384 182" stroke="#F8F4EE" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="2 14"/>
+      <g transform="translate(110 150)"><rect x="-38" y="-26" width="76" height="30" rx="5" fill="#FFFDF9"/><rect x="-30" y="-17" width="40" height="5" rx="2" fill="#3F7D62"/><rect x="-30" y="-8" width="24" height="5" rx="2" fill="#B5523C"/></g>
+      <g transform="translate(384 146)"><rect x="-38" y="-26" width="76" height="30" rx="5" fill="#FFFDF9" opacity=".75"/><rect x="-30" y="-17" width="20" height="5" rx="2" fill="#3F7D62"/><rect x="-30" y="-8" width="46" height="5" rx="2" fill="#B5523C"/></g>
+      <g transform="translate(240 236)"><ellipse cx="0" cy="24" rx="16" ry="4" fill="#303342" opacity=".25"/><path d="M-8 22 L-6 2 L6 2 L8 22 Z" fill="#303342"/><path d="M-10 4 Q0 -8 10 4 L8 -10 Q0 -16 -8 -10 Z" fill="#2878E8"/><circle cx="0" cy="-18" r="7" fill="#303342"/></g>
+    </svg>`;
+  }
+
+  window.WhatIfArt = { NAMES, COLOR, scene, choiceThumb, icon, kindOf, wiIcon, heroVisual, stepVisual, charPortrait, beatVisual };
 })();

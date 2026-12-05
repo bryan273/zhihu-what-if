@@ -171,7 +171,7 @@
     ctx.fillStyle = "#ffffff";
     roundRect(ctx, x - 8, y - 8, size + 16, size + 16, 14);
     ctx.fill();
-    ctx.strokeStyle = "#e2e8f0";
+    ctx.strokeStyle = "#e8dfd5";
     ctx.lineWidth = 2;
     ctx.stroke();
 
@@ -187,14 +187,14 @@
       for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
         const edge = r === 0 || r === 6 || c === 0 || c === 6;
         const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-        ctx.fillStyle = (edge || inner) ? "#0f172a" : "#ffffff";
+        ctx.fillStyle = (edge || inner) ? "#303342" : "#ffffff";
         ctx.fillRect(x + (c0 + c) * cell, y + (r0 + r) * cell, cell + 0.4, cell + 0.4);
       }
     };
     const inFinder = (r, c) =>
       (r < 8 && c < 8) || (r < 8 && c >= n - 8) || (r >= n - 8 && c < 8);
 
-    ctx.fillStyle = "#0f172a";
+    ctx.fillStyle = "#303342";
     for (let r = 0; r < n; r++) {
       for (let c = 0; c < n; c++) {
         if (inFinder(r, c)) continue;
@@ -222,85 +222,98 @@
     const L = Object.assign({}, baseL, opts.labels || {});
     const slogan = cleanShareStr(opts.slogan || L.slogan || baseL.slogan);
 
-    // Expressive Indigo / Violet / Coral studio backdrop
+    // v14 Sunroom After Hours backdrop (Cloud Ivory -> Sunroom -> Afterglow)
     const bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, "#eef2ff");
-    bg.addColorStop(0.5, "#f5f3ff");
-    bg.addColorStop(1, "#fff1f2");
+    bg.addColorStop(0, "#f8f4ee");
+    bg.addColorStop(0.5, "#f3e9dc");
+    bg.addColorStop(1, "#e9dde4");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    ctx.fillStyle = "rgba(79, 70, 229, 0.10)";
+    ctx.fillStyle = "rgba(23, 114, 246, 0.10)";
     ctx.beginPath(); ctx.arc(1050, 180, 260, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "rgba(224, 90, 71, 0.10)";
+    ctx.fillStyle = "rgba(233, 135, 112, 0.12)";
     ctx.beginPath(); ctx.arc(140, 1420, 280, 0, Math.PI * 2); ctx.fill();
 
-    // Main elevated card
+    // Main elevated receipt paper
     ctx.save();
-    ctx.shadowColor = "rgba(15, 23, 42, 0.10)";
+    ctx.shadowColor = "rgba(48, 51, 66, 0.14)";
     ctx.shadowBlur = 40;
     ctx.shadowOffsetY = 16;
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "#fffdf9";
     roundRect(ctx, 64, 64, W - 128, H - 128, 36);
     ctx.fill();
     ctx.restore();
 
-    ctx.strokeStyle = "#e2e8f0";
+    // Signature Cobalt Ombre header band (inset to the corner radius, no clipping needed)
+    const ombre = ctx.createLinearGradient(100, 0, W - 100, 0);
+    ombre.addColorStop(0, "#1772f6");
+    ombre.addColorStop(0.52, "#6c91e8");
+    ombre.addColorStop(1, "#d9a6b8");
+    ctx.fillStyle = ombre;
+    roundRect(ctx, 100, 64, W - 200, 12, 6);
+    ctx.fill();
+
+    ctx.strokeStyle = "#e4dad0";
     ctx.lineWidth = 2;
     roundRect(ctx, 64, 64, W - 128, H - 128, 36);
     ctx.stroke();
 
-    const fontStack = '"Be Vietnam Pro", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
+    const fontStack = '"Inter", "Be Vietnam Pro", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
+    const displayStack = '"Space Grotesk", "Be Vietnam Pro", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
+    const monoStack = '"IBM Plex Mono", ui-monospace, Consolas, "PingFang SC", "Microsoft YaHei", monospace';
     const fy = H - 236;
-    let y = 128;
+    let y = 136;
 
     // Header brand badge ("WHAT IF" + "Every Choice Has a Price.")
-    ctx.fillStyle = "#4f46e5";
+    ctx.fillStyle = "#2878e8";
     roundRect(ctx, 116, y - 34, 54, 54, 14);
     ctx.fill();
     ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4; ctx.lineCap = "round";
     ctx.beginPath(); ctx.moveTo(130, y + 2); ctx.lineTo(155, y - 18); ctx.stroke();
+    ctx.strokeStyle = "#e98770";
     ctx.beginPath(); ctx.moveTo(130, y + 2); ctx.lineTo(157, y - 2); ctx.stroke();
+    ctx.strokeStyle = "#ffffff";
     ctx.beginPath(); ctx.moveTo(130, y + 2); ctx.lineTo(153, y + 10); ctx.stroke();
 
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "800 30px " + fontStack;
+    ctx.fillStyle = "#303342";
+    ctx.font = "700 30px " + displayStack;
     ctx.fillText("WHAT IF", 184, y - 4);
-    ctx.fillStyle = "#64748b";
+    ctx.fillStyle = "#6b6e7e";
     ctx.font = "600 18px " + fontStack;
     ctx.fillText(slogan.slice(0, 56), 184, y + 22);
 
     // Outcome badge pill on right
     const badge = cleanShareStr(opts.badge || "THE PRICE OF CHOICE").toUpperCase().slice(0, 26);
-    ctx.font = "700 18px " + fontStack;
+    ctx.font = "600 17px " + monoStack;
     const bw = ctx.measureText(badge).width + 36;
-    ctx.fillStyle = "#eef2ff";
-    roundRect(ctx, W - 116 - bw, y - 28, bw, 42, 21);
+    ctx.fillStyle = "#303342";
+    roundRect(ctx, W - 116 - bw, y - 28, bw, 42, 8);
     ctx.fill();
-    ctx.fillStyle = "#4338ca";
+    ctx.fillStyle = "#f8f4ee";
     ctx.fillText(badge, W - 116 - bw + 18, y);
 
     y += 66;
     // Scenario title + road subtitle
-    ctx.fillStyle = "#4338ca";
+    ctx.fillStyle = "#1a5fc4";
     ctx.font = "700 24px " + fontStack;
     const scLines = wrapLines(ctx, cleanShareStr(opts.caseTitle || "WHAT IF"), W - 232, 2);
     for (const ln of scLines) { ctx.fillText(ln, 116, y); y += 32; }
     if (opts.roadTitle) {
-      ctx.fillStyle = "#64748b";
+      ctx.fillStyle = "#6b6e7e";
       ctx.font = "600 21px " + fontStack;
       ctx.fillText(`${L.path}: ${cleanShareStr(opts.roadTitle).slice(0, 56)}`, 116, y + 2);
       y += 34;
     }
 
     // Divider
-    ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 2;
+    ctx.strokeStyle = "#e8dfd5"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(116, y); ctx.lineTo(W - 116, y); ctx.stroke();
     y += 48;
 
     // Fate Headline
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "800 42px " + fontStack;
+    ctx.fillStyle = "#303342";
+    ctx.font = "700 42px " + displayStack;
     const headLines = wrapLines(ctx, cleanShareStr(opts.headline || opts.endTitle || slogan), W - 232, 2);
     for (const ln of headLines) { ctx.fillText(ln, 116, y); y += 54; }
     y += 8;
@@ -312,13 +325,13 @@
       ctx.font = "600 23px " + fontStack;
       const iLines = wrapLines(ctx, insight, W - 292, 3);
       const boxH = iLines.length * 32 + 34;
-      ctx.fillStyle = "#eef2ff";
+      ctx.fillStyle = "#f3e9dc";
       roundRect(ctx, 116, y, W - 232, boxH, 18);
       ctx.fill();
-      ctx.fillStyle = "#4f46e5";
+      ctx.fillStyle = "#e98770";
       roundRect(ctx, 116, y, 8, boxH, 4);
       ctx.fill();
-      ctx.fillStyle = "#1e1b4b";
+      ctx.fillStyle = "#303342";
       let iy = y + 36;
       for (const ln of iLines) { ctx.fillText(ln, 146, iy); iy += 32; }
       y += boxH + 22;
@@ -334,12 +347,12 @@
       const colW = (W - 256) / 2;
       const boxH = 240;
       const lineMaxW = colW - 44;
-      ctx.fillStyle = "#f0fdf4";
+      ctx.fillStyle = "#edf3f0";
       roundRect(ctx, 116, y, colW, boxH, 18); ctx.fill();
-      ctx.strokeStyle = "#bbf7d0"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = "#15803d"; ctx.font = "800 17px " + fontStack;
+      ctx.strokeStyle = "#c9dcd2"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#3f7d62"; ctx.font = "600 17px " + monoStack;
       ctx.fillText(String(L.gain).toUpperCase(), 140, y + 34);
-      ctx.fillStyle = "#14532d"; ctx.font = "500 20px " + fontStack;
+      ctx.fillStyle = "#2f5e4a"; ctx.font = "500 20px " + fontStack;
       let gy = y + 68;
       for (const g of gained) {
         const gl = wrapLines(ctx, "+ " + g.text, lineMaxW, 3);
@@ -348,14 +361,14 @@
       }
 
       const rx = 116 + colW + 24;
-      ctx.fillStyle = "#fef2f2";
+      ctx.fillStyle = "#fbede7";
       roundRect(ctx, rx, y, colW, boxH, 18); ctx.fill();
-      ctx.strokeStyle = "#fecaca"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = "#b91c1c"; ctx.font = "800 17px " + fontStack;
+      ctx.strokeStyle = "#f1c9bd"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#b5523c"; ctx.font = "600 17px " + monoStack;
       ctx.fillText(String(L.pay).toUpperCase(), rx + 24, y + 34);
       let ly = y + 68;
       for (const l of lost) {
-        ctx.fillStyle = "#7f1d1d"; ctx.font = "500 20px " + fontStack;
+        ctx.fillStyle = "#7a3626"; ctx.font = "500 20px " + fontStack;
         const combined = l.estTag ? (`- ${l.text} ${l.estTag}`) : (`- ${l.text}`);
         const unclipped = wrapLines(ctx, combined, lineMaxW, 0);
         if (unclipped.length <= 2) {
@@ -364,7 +377,7 @@
           const ll = wrapLines(ctx, "- " + l.text, lineMaxW, 2);
           for (const ln of ll) { ctx.fillText(ln, rx + 24, ly); ly += 25; }
           if (l.estTag) {
-            ctx.fillStyle = "#b91c1c"; ctx.font = "700 17px " + fontStack;
+            ctx.fillStyle = "#b5523c"; ctx.font = "700 17px " + fontStack;
             const el = wrapLines(ctx, "  " + l.estTag, lineMaxW, 1);
             for (const eln of el) { ctx.fillText(eln, rx + 24, ly); ly += 22; }
           }
@@ -387,19 +400,19 @@
       if (unexpText) {
         ctx.font = "600 19px " + fontStack;
         const ul = wrapLines(ctx, `${L.unexp}: ${unexpText}`, W - 280, 2);
-        for (const l of ul) bannerLines.push({ text: l, color: "#991b1b" });
+        for (const l of ul) bannerLines.push({ text: l, color: "#9a4431" });
       }
       if (remText) {
         ctx.font = "600 19px " + fontStack;
         const rl = wrapLines(ctx, `${L.remains}: ${remText}`, W - 280, 1);
-        for (const l of rl) bannerLines.push({ text: l, color: "#1e3a8a" });
+        for (const l of rl) bannerLines.push({ text: l, color: "#1e4f9e" });
       }
       if (bannerLines.length) {
         const bH = bannerLines.length * 28 + 30;
         if (y + bH + 18 < fy) {
-          ctx.fillStyle = "#fff7ed";
+          ctx.fillStyle = "#fbf1e6";
           roundRect(ctx, 116, y, W - 232, bH, 16); ctx.fill();
-          ctx.strokeStyle = "#fed7aa"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.strokeStyle = "#f0d2b5"; ctx.lineWidth = 2; ctx.stroke();
           ctx.font = "600 19px " + fontStack;
           let by = y + 32;
           for (const bl of bannerLines) {
@@ -416,41 +429,41 @@
     const metrics = (opts.metrics || []).slice(0, 5);
     const maxBars = Math.max(0, Math.floor((fy - y - 48) / 48));
     if (metrics.length && maxBars > 0) {
-      ctx.fillStyle = "#475569";
-      ctx.font = "800 17px " + fontStack;
+      ctx.fillStyle = "#4A4D5E";
+      ctx.font = "600 17px " + monoStack;
       ctx.fillText(String(L.snap).toUpperCase(), 116, y + 10);
       y += 28;
       const barW = W - 232;
       for (const m of metrics.slice(0, maxBars)) {
         const v = Math.max(0, Math.min(100, Number(m.value || 0)));
-        ctx.fillStyle = "#0f172a"; ctx.font = "600 19px " + fontStack;
+        ctx.fillStyle = "#303342"; ctx.font = "600 19px " + fontStack;
         ctx.fillText(cleanShareStr(m.label || m.id).slice(0, 34), 116, y + 18);
-        ctx.fillStyle = "#4f46e5"; ctx.font = "800 19px " + fontStack;
+        ctx.fillStyle = "#1f6ad6"; ctx.font = "600 19px " + monoStack;
         const vs = String(Math.round(v));
         ctx.fillText(vs, W - 116 - ctx.measureText(vs).width, y + 18);
-        ctx.fillStyle = "#e2e8f0";
+        ctx.fillStyle = "#e4dad0";
         roundRect(ctx, 116, y + 26, barW, 10, 5); ctx.fill();
-        ctx.fillStyle = v >= 65 ? "#10b981" : v >= 40 ? "#4f46e5" : "#f59e0b";
+        ctx.fillStyle = v >= 65 ? "#5e8c76" : v >= 40 ? "#2878e8" : "#e98770";
         roundRect(ctx, 116, y + 26, Math.max(10, barW * (v / 100)), 10, 5); ctx.fill();
         y += 48;
       }
     }
 
     // Watermark Footer Bar
-    ctx.fillStyle = "#0f172a";
+    ctx.fillStyle = "#303342";
     roundRect(ctx, 116, fy, W - 232, 134, 22);
     ctx.fill();
 
     const shareUrl = opts.shareUrl || "https://getunfoldia.com/whatif/";
     drawQrBadge(ctx, W - 116 - 116, fy + 21, 92, shareUrl);
 
-    ctx.fillStyle = "#93c5fd";
-    ctx.font = "700 17px " + fontStack;
+    ctx.fillStyle = "#d9a6b8";
+    ctx.font = "600 16px " + monoStack;
     ctx.fillText(String(L.powered).toUpperCase(), 148, fy + 42);
     ctx.fillStyle = "#ffffff";
-    ctx.font = "800 25px " + fontStack;
+    ctx.font = "700 25px " + displayStack;
     ctx.fillText(cleanShareStr(L.cta), 148, fy + 78);
-    ctx.fillStyle = "#cbd5e1";
+    ctx.fillStyle = "#d6cabd";
     ctx.font = "500 19px " + fontStack;
     ctx.fillText(shareUrl.replace(/^https?:\/\//, "").slice(0, 52), 148, fy + 110);
 

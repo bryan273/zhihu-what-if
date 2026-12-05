@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0D0B21">
+<meta name="theme-color" content="#F8F4EE">
 <title>WHAT IF | Every Choice Has a Price.</title>
 <meta name="description" content="Experience the possibilities. Understand the trade-offs. Discover what you're willing to lose.">
 <meta property="og:title" content="WHAT IF | Every Choice Has a Price.">
 <meta property="og:description" content="Interactive scenario exploration platform. Experience the possibilities before you commit.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563EB'/><path d='M8 21 Q15 15 24 9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/><path d='M8 21 Q16 20 24 19' fill='none' stroke='%2393C5FD' stroke-width='2.2' stroke-linecap='round'/><circle cx='8' cy='21' r='2.5' fill='white'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232878E8'/><path d='M8 21 Q15 15 24 9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/><path d='M8 21 Q16 20 24 19' fill='none' stroke='%23E98770' stroke-width='2.2' stroke-linecap='round'/><circle cx='8' cy='21' r='2.5' fill='white'/></svg>">
 <script>if(/\/index\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
 <link rel="stylesheet" href="static/fonts.css">
 <link rel="stylesheet" href="static/art.css">
@@ -87,67 +87,107 @@
 <template x-if="ready">
 <div>
 
-<!-- ================= SURFACE 1: SEPARATE CINEMATIC LANDING PAGE (#/) ================= -->
+<!-- ================= SURFACE 1: GAME TITLE SCREEN LANDING (#/) - v14 Sunroom After Hours ================= -->
 <template x-if="route.name==='home'">
-<div>
-  <section class="ed-hero">
+<div class="title-page">
+  <section class="ed-hero title-screen">
     <div id="hero3d" class="ed-hero-bg" x-show="has3d"></div>
     <div class="ed-hero-bg" x-show="!has3d" x-html="heroVisual()"></div>
-    <div class="ed-hero-scrim"></div>
-    <div class="ed-hero-inner">
-      <div class="ed-hero-copy">
-        <p class="ed-brand-eyebrow" x-text="t('hero_kicker')"></p>
-        <h1 class="ed-hero-h1" x-text="t('hero_h')"></h1>
-        <p class="ed-hero-sub" x-text="t('hero_p')"></p>
-        <div class="ed-hero-ctas">
-          <a class="btn ed-primary" href="#/explore" x-text="t('hero_cta')"></a>
-          <a class="btn ed-outline-light" href="#how-it-works" @click.prevent="scrollToHow()" x-text="t('hero_how')"></a>
+    <div class="ed-hero-scrim title-scrim"></div>
+    <div class="title-sun" aria-hidden="true"></div>
+    <div class="title-grain" aria-hidden="true"></div>
+    <div class="ed-hero-inner title-inner">
+      <div class="ed-hero-copy title-copy">
+        <p class="title-chapter"><span class="title-chapter-dot" aria-hidden="true"></span><span x-text="t('title_kicker')"></span></p>
+        <p class="title-wordmark" aria-label="WHAT IF"><span class="tw-what">WHAT</span><span class="tw-if">IF</span></p>
+        <h1 class="ed-hero-h1 title-slogan" x-text="t('hero_h')"></h1>
+        <p class="ed-hero-sub title-bridge-1" x-text="t('title_bridge_1')"></p>
+        <p class="title-bridge-2" x-text="t('title_bridge_2')"></p>
+        <div class="ed-hero-ctas title-ctas">
+          <a class="btn ed-primary title-start" href="#/explore"><span class="title-start-key" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span x-text="t('title_cta_enter')"></span></a>
+          <a class="btn ed-outline-light title-own" href="#/own" x-text="t('title_cta_own')"></a>
         </div>
+        <p class="title-indep" x-text="t('title_indep')"></p>
       </div>
+      <aside class="title-preview" aria-hidden="true">
+        <div class="tp-head"><span class="tp-live"></span><span x-text="t('title_ex_kicker')"></span></div>
+        <p class="tp-q" x-text="t('title_ex_q')"></p>
+        <div class="tp-opt tp-opt-a"><span class="tp-key mono">A</span><span x-text="t('title_ex_a')"></span></div>
+        <div class="tp-opt tp-opt-b"><span class="tp-key mono">B</span><span x-text="t('title_ex_b')"></span></div>
+        <div class="tp-price"><span class="mono" x-text="t('title_ex_price')"></span></div>
+      </aside>
     </div>
+    <a class="title-scroll" href="#how-it-works" @click.prevent="scrollToHow()"><span x-text="t('beats_scroll')"></span><span class="title-scroll-line" aria-hidden="true"></span></a>
   </section>
 
-  <!-- Visual 3-Step Strip: EXPLORE -> DECIDE -> DISCOVER -->
-  <section class="ed-sec" id="how-it-works">
+  <!-- Narrative Story Beats: Enter -> People -> Choices -> Consequences -> Price -->
+  <section class="story-beats" id="how-it-works">
+    <div class="wrap sb-head">
+      <p class="sb-kicker" x-text="t('beats_kicker')"></p>
+      <h2 x-text="t('beats_h')"></h2>
+      <p class="sb-head-sub" x-text="t('beats_sub')"></p>
+    </div>
+    <ol class="sb-track">
+      <li class="sb sb-world">
+        <div class="wrap sb-grid">
+          <div class="sb-art" x-html="beatVisual(1)"></div>
+          <div class="sb-copy"><span class="sb-num">01</span><h3 x-text="t('beat1_h')"></h3><p x-text="t('beat1_p')"></p></div>
+        </div>
+      </li>
+      <li class="sb sb-people sb-rev">
+        <div class="wrap sb-grid">
+          <div class="sb-art" x-html="beatVisual(2)"></div>
+          <div class="sb-copy"><span class="sb-num">02</span><h3 x-text="t('beat2_h')"></h3><p x-text="t('beat2_p')"></p></div>
+        </div>
+      </li>
+      <li class="sb sb-choices">
+        <div class="wrap sb-grid">
+          <div class="sb-art sb-art-ui" aria-hidden="true">
+            <div class="sb-panel">
+              <p class="sb-panel-kicker mono" x-text="t('beat3_mock_step')"></p>
+              <p class="sb-panel-q" x-text="t('beat3_mock_q')"></p>
+              <div class="sb-opt is-picked"><span class="sb-opt-rail"></span><span x-text="t('beat3_mock_a')"></span></div>
+              <div class="sb-opt"><span class="sb-opt-rail"></span><span x-text="t('beat3_mock_b')"></span></div>
+              <div class="sb-opt"><span class="sb-opt-rail"></span><span x-text="t('beat3_mock_c')"></span></div>
+            </div>
+          </div>
+          <div class="sb-copy"><span class="sb-num">03</span><h3 x-text="t('beat3_h')"></h3><p x-text="t('beat3_p')"></p></div>
+        </div>
+      </li>
+      <li class="sb sb-golden sb-rev">
+        <div class="wrap sb-grid">
+          <div class="sb-art" x-html="beatVisual(4)"></div>
+          <div class="sb-copy"><span class="sb-num">04</span><h3 x-text="t('beat4_h')"></h3><p x-text="t('beat4_p')"></p></div>
+        </div>
+      </li>
+      <li class="sb sb-after">
+        <div class="wrap sb-grid">
+          <div class="sb-art sb-art-ui" aria-hidden="true">
+            <div class="sb-slip">
+              <p class="sb-slip-brand mono">WHAT IF · RECEIPT</p>
+              <p class="sb-slip-hook" x-text="t('rc_bill_hook')"></p>
+              <div class="sb-slip-row"><span x-text="t('rc_hl_gain')"></span><b class="mono gain">+ 2</b></div>
+              <div class="sb-slip-row"><span x-text="t('rc_hl_pay')"></span><b class="mono loss">- 3</b></div>
+              <div class="sb-slip-row"><span x-text="t('rc_hl_forgone')"></span><b class="mono">1</b></div>
+              <div class="sb-slip-total"><span x-text="t('rc_hl_remains')"></span><b class="mono">?</b></div>
+            </div>
+          </div>
+          <div class="sb-copy"><span class="sb-num">05</span><h3 x-text="t('beat5_h')"></h3><p x-text="t('beat5_p')"></p></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Chapter Select: Featured Scenarios -->
+  <section class="ed-sec chapter-select">
     <div class="wrap">
       <div class="ed-sec-head">
         <div>
-          <h2 x-text="t('how_h')"></h2>
-          <p class="ed-sec-sub" x-text="t('how_sub')"></p>
-        </div>
-      </div>
-      <div class="ed-how-grid">
-        <article class="ed-how-card">
-          <div class="ed-how-art" x-html="stepVisual(1)"></div>
-          <span class="ed-how-num">01</span>
-          <h3 x-text="t('how1')"></h3>
-          <p x-text="t('how1p')"></p>
-        </article>
-        <article class="ed-how-card">
-          <div class="ed-how-art" x-html="stepVisual(2)"></div>
-          <span class="ed-how-num">02</span>
-          <h3 x-text="t('how2')"></h3>
-          <p x-text="t('how2p')"></p>
-        </article>
-        <article class="ed-how-card">
-          <div class="ed-how-art" x-html="stepVisual(3)"></div>
-          <span class="ed-how-num">03</span>
-          <h3 x-text="t('how3')"></h3>
-          <p x-text="t('how3p')"></p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Asymmetric Featured Scenarios Showcase -->
-  <section class="ed-sec" style="padding-top:12px">
-    <div class="wrap">
-      <div class="ed-sec-head">
-        <div>
+          <p class="sb-kicker" x-text="t('chapter_kicker')"></p>
           <h2 x-text="t('feat_h')"></h2>
           <p class="ed-sec-sub" x-text="t('feat_sub')"></p>
         </div>
-        <a class="ed-shelf-link" href="#/explore" x-text="t('hero_cta') + ' →'"></a>
+        <a class="ed-shelf-link" href="#/explore" x-text="t('title_cta_enter') + ' →'"></a>
       </div>
       <template x-if="featuredItems().length">
         <div class="ed-feat-grid">
@@ -179,38 +219,16 @@
     </div>
   </section>
 
-  <!-- Product Value Trio + Personalization Band -->
-  <section class="ed-sec" style="padding-top:18px">
-    <div class="wrap">
-      <div class="ed-sec-head">
-        <h2 x-text="t('val_h')"></h2>
+  <!-- Reflection band: the personalization question -->
+  <section class="reflect-band">
+    <div class="wrap reflect-inner">
+      <div>
+        <p class="sb-kicker" x-text="t('pers_kicker')"></p>
+        <p class="reflect-q" x-text="t('reflect_q')"></p>
+        <p class="reflect-p" x-text="t('hero_p')"></p>
+        <p class="reflect-p" x-text="t('pers_p')"></p>
       </div>
-      <div class="ed-val-grid">
-        <div class="ed-val-item">
-          <div class="ed-val-bar"></div>
-          <h3 x-text="t('val1')"></h3>
-          <p x-text="t('val1p')"></p>
-        </div>
-        <div class="ed-val-item">
-          <div class="ed-val-bar"></div>
-          <h3 x-text="t('val2')"></h3>
-          <p x-text="t('val2p')"></p>
-        </div>
-        <div class="ed-val-item">
-          <div class="ed-val-bar"></div>
-          <h3 x-text="t('val3')"></h3>
-          <p x-text="t('val3p')"></p>
-        </div>
-      </div>
-
-      <div class="ed-pers-band">
-        <div>
-          <span class="ed-brand-eyebrow" style="margin-bottom:8px" x-text="t('pers_kicker')"></span>
-          <h3 x-text="t('pers_h')"></h3>
-          <p x-text="t('pers_p')"></p>
-        </div>
-        <a class="btn ed-coral" href="#/own" x-text="t('pers_cta')"></a>
-      </div>
+      <a class="btn ed-coral" href="#/own" x-text="t('pers_cta')"></a>
     </div>
   </section>
 
@@ -220,7 +238,7 @@
       <h2 x-text="t('final_h')"></h2>
       <p x-text="t('final_p')"></p>
       <div class="ed-hero-ctas" style="justify-content:center">
-        <a class="btn ed-primary" href="#/explore" x-text="t('hero_cta')"></a>
+        <a class="btn ed-primary" href="#/explore" x-text="t('title_cta_enter')"></a>
         <a class="btn ed-outline-light" href="#/own" x-text="t('own_h')"></a>
       </div>
     </div>
@@ -458,7 +476,7 @@
 <div>
   <section class="ed-cat-hero">
     <div class="wrap">
-      <a class="ed-shelf-link" style="color:#93C5FD" href="#/explore" x-text="'← ' + t('detail_back')"></a>
+      <a class="ed-shelf-link" style="color:#9DBDF0" href="#/explore" x-text="'← ' + t('detail_back')"></a>
       <h1 x-text="t('cat_'+(route.id||'career_power'))"></h1>
       <p x-text="t('cat_desc_'+(route.id||'career_power'))"></p>
       <div class="ed-cat-strip">
@@ -504,12 +522,12 @@
   <section class="ed-detail-hero">
     <div class="wrap">
       <div class="row" style="margin:0;gap:8px;align-items:center">
-        <a class="ed-shelf-link" style="color:#93C5FD" href="#/explore" x-text="'← ' + t('detail_back')"></a>
+        <a class="ed-shelf-link" style="color:#9DBDF0" href="#/explore" x-text="'← ' + t('detail_back')"></a>
         <template x-if="catalogItem(kase.id)">
-          <span style="color:#64748B">/</span>
+          <span style="color:#6B6E7E">/</span>
         </template>
         <template x-if="catalogItem(kase.id)">
-          <a class="ed-shelf-link" style="color:#CBD5E1" :href="'#/category/'+catalogItem(kase.id).cat" x-text="catalogItem(kase.id).category"></a>
+          <a class="ed-shelf-link" style="color:#D6CABD" :href="'#/category/'+catalogItem(kase.id).cat" x-text="catalogItem(kase.id).category"></a>
         </template>
       </div>
       <div class="ed-detail-grid">
@@ -593,20 +611,27 @@
 </div>
 </template>
 
-<!-- ================= SETUP: Single-Screen 4-Pillar Adaptive Personalization & Decision Profile ================= -->
+<!-- ================= SETUP: Progressive Character Dossier (v14) ================= -->
 <template x-if="route.name==='setup' && hasCase">
-<section class="wrap pad setup-wrap setup-board-wrap">
-  <div class="setup-card setup-board-card">
-    <div class="setup-top">
-      <div>
-        <span class="kicker" style="margin:0">
+<section class="wrap pad setup-wrap setup-board-wrap dossier-wrap">
+  <div class="setup-card setup-board-card dossier-card">
+    <div class="setup-top dossier-top">
+      <div class="dossier-id">
+        <span class="kicker dossier-case" style="margin:0">
           <span x-text="f(kase.title)"></span>
           <template x-if="kase.custom"><span class="lang-pill" x-text="langBadge(kase.lang)"></span></template>
         </span>
-        <h1 class="h2" style="margin:4px 0 4px" x-text="t('setup_title')"></h1>
-        <p class="muted small" style="margin:0" x-text="t('setup_sub')"></p>
+        <h1 class="h2 dossier-title" x-text="t('dz_title')"></h1>
+        <p class="muted small dossier-sub" x-text="t('dz_sub')"></p>
       </div>
-      <button type="button" class="btn ghost sm" @click="skipSetup()" x-text="t('skip_setup_all')"></button>
+      <div class="dossier-top-actions">
+        <div class="dossier-ready" role="progressbar" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="dossierReadiness()" :aria-label="t('dz_ready')">
+          <div class="dossier-ready-top"><span x-text="t('dz_ready')"></span><b class="mono" x-text="dossierReadiness() + '%'"></b></div>
+          <span class="dossier-ready-bar"><span :style="'width:' + Math.max(4, dossierReadiness()) + '%'"></span></span>
+          <span class="dossier-ready-note" x-text="t('dz_ready_note')"></span>
+        </div>
+        <button type="button" class="btn dossier-skip" @click="skipSetup()"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg><span x-text="t('dz_skip')"></span></button>
+      </div>
     </div>
 
     <!-- v10 Contextual Stakes Recognition Card (Custom Scenarios) -->
@@ -655,11 +680,12 @@
       <!-- Left: 4-Pillar Adaptive Personalization -->
       <div class="setup-pillars">
 
-        <!-- PILLAR 1: WHAT DO YOU HAVE? -->
-        <section class="pillar-card">
+        <!-- DOSSIER 01: PERSONAL BACKGROUND, RESOURCES & CONSTRAINTS (essential) -->
+        <section class="pillar-card dz-sec dz-essential">
           <div class="pillar-head">
-            <h2 class="h3" x-text="t('p4_have_h')"></h2>
-            <p class="muted small" x-text="t('p4_have_sub')"></p>
+            <span class="dz-tab mono" x-text="t('dz_essential')"></span>
+            <h2 class="h3" x-text="t('dz_bg_h')"></h2>
+            <p class="muted small" x-text="t('dz_bg_sub')"></p>
             <p class="pillar-context" x-show="kase.adaptivePillars?.have?.summary" x-text="kase.adaptivePillars?.have?.summary"></p>
           </div>
           <template x-for="fl in pillarFields('have')" :key="'have-'+fl.id">
@@ -747,10 +773,36 @@
           </div>
         </section>
 
-        <!-- PILLAR 2: WHAT MUST YOU PROTECT? -->
-        <section class="pillar-card">
+        <!-- DOSSIER 02: REFUSE TO LOSE (essential non-negotiables) -->
+        <section class="pillar-card dz-sec dz-essential dz-refuse">
           <div class="pillar-head">
-            <h2 class="h3" x-text="t('p4_protect_h')"></h2>
+            <span class="dz-tab mono" x-text="t('dz_essential')"></span>
+            <h2 class="h3" x-text="t('dz_refuse_h')"></h2>
+            <p class="muted small" x-text="t('dz_refuse_sub')"></p>
+          </div>
+          <div class="p-field">
+            <label class="p-label" x-text="t('nn_lbl')"></label>
+            <div class="chips">
+              <template x-for="nn in ['family_time','health_sleep','integrity_ethics','financial_floor','autonomy','relationship_trust']" :key="nn">
+                <button type="button" class="chip chip-nn" :class="{on: (setup.draft.protect?.nonNegotiables||[]).includes(nn)}" @click="togglePillarMulti('protect','nonNegotiables',nn)" x-text="nnLabel(nn)"></button>
+              </template>
+            </div>
+          </div>
+        </section>
+
+        <!-- Progressive disclosure: optional personalization -->
+        <div class="dossier-more" :class="{open: dossierMoreOpen}">
+          <button type="button" class="dossier-more-toggle" @click="dossierMoreOpen=!dossierMoreOpen" :aria-expanded="dossierMoreOpen">
+            <span class="dmt-plus" aria-hidden="true"></span>
+            <span class="dmt-txt"><strong x-text="t('dz_more_h')"></strong><small x-text="t('dz_more_sub')"></small></span>
+            <span class="dmt-opt mono" x-text="t('dz_optional')"></span>
+          </button>
+          <div class="dossier-more-body" x-show="dossierMoreOpen" x-cloak>
+
+        <!-- DOSSIER 03 (optional): WHAT YOU PROTECT -->
+        <section class="pillar-card dz-sec">
+          <div class="pillar-head">
+            <h2 class="h3" x-text="t('dz_protect_h')"></h2>
             <p class="muted small" x-text="t('p4_protect_sub')"></p>
             <p class="pillar-context" x-show="kase.adaptivePillars?.protect?.summary" x-text="kase.adaptivePillars?.protect?.summary"></p>
           </div>
@@ -807,20 +859,12 @@
             </div>
           </template>
 
-          <div class="p-field">
-            <label class="p-label" x-text="t('nn_lbl')"></label>
-            <div class="chips">
-              <template x-for="nn in ['family_time','health_sleep','integrity_ethics','financial_floor','autonomy','relationship_trust']" :key="nn">
-                <button type="button" class="chip chip-nn" :class="{on: (setup.draft.protect?.nonNegotiables||[]).includes(nn)}" @click="togglePillarMulti('protect','nonNegotiables',nn)" x-text="nnLabel(nn)"></button>
-              </template>
-            </div>
-          </div>
         </section>
 
-        <!-- PILLAR 3: WHAT ARE YOU WILLING TO TRADE? -->
-        <section class="pillar-card">
+        <!-- DOSSIER 04 (optional): WILLING TO SACRIFICE -->
+        <section class="pillar-card dz-sec">
           <div class="pillar-head">
-            <h2 class="h3" x-text="t('p4_trade_h')"></h2>
+            <h2 class="h3" x-text="t('dz_sacrifice_h')"></h2>
             <p class="muted small" x-text="t('p4_trade_sub')"></p>
             <p class="pillar-context" x-show="kase.adaptivePillars?.trade?.summary" x-text="kase.adaptivePillars?.trade?.summary"></p>
           </div>
@@ -890,10 +934,10 @@
           </template>
         </section>
 
-        <!-- PILLAR 4: WHAT DO YOU WANT TO GAIN? -->
-        <section class="pillar-card">
+        <!-- DOSSIER 05 (optional): GOALS -->
+        <section class="pillar-card dz-sec">
           <div class="pillar-head">
-            <h2 class="h3" x-text="t('p4_gain_h')"></h2>
+            <h2 class="h3" x-text="t('dz_goals_h')"></h2>
             <p class="muted small" x-text="t('p4_gain_sub')"></p>
             <p class="pillar-context" x-show="kase.adaptivePillars?.gain?.summary" x-text="kase.adaptivePillars?.gain?.summary"></p>
           </div>
@@ -946,13 +990,15 @@
             <input class="input" x-model="setup.draft.gain.successDefinition" :placeholder="t('gn_def_ph')" maxlength="140">
           </div>
         </section>
+          </div>
+        </div>
       </div>
 
       <!-- Right: Live Editable Personal Decision Profile -->
       <aside class="profile-card" :class="{'mob-open': setup.mobileProfileOpen}">
         <div class="profile-card-head" @click="setup.mobileProfileOpen = !setup.mobileProfileOpen">
           <div>
-            <p class="kicker" style="margin:0" x-text="t('pdp_title')"></p>
+            <p class="kicker" style="margin:0" x-text="t('dz_card_title')"></p>
             <p class="muted small" style="margin:2px 0 0" x-text="t('pdp_sub')"></p>
           </div>
           <span class="profile-mob-toggle" x-text="setup.mobileProfileOpen ? '▲' : '▼'"></span>
@@ -1017,8 +1063,8 @@
     <div class="setup-foot">
       <button type="button" class="btn ghost" @click="setupBack()" x-text="t('back')"></button>
       <div class="row" style="margin-top:0">
-        <button type="button" class="btn ghost" @click="skipSetup()" x-text="t('skip')"></button>
-        <button type="button" class="btn primary" @click="finishSetup()" x-text="t('done')"></button>
+        <button type="button" class="btn ghost dossier-skip-foot" @click="skipSetup()" x-text="t('dz_skip')"></button>
+        <button type="button" class="btn primary" @click="finishSetup()" x-text="t('dz_start')"></button>
       </div>
     </div>
     <div class="row between" style="margin-top:12px;align-items:center">
@@ -1202,7 +1248,7 @@
             <template x-if="kase.custom"><span class="lang-pill" x-text="langBadge(kase.lang)"></span></template>
           </p>
           <h1 style="margin:0 0 6px" x-text="t('roads_h')"></h1>
-          <p style="margin:0;color:#CBD5E1;font-size:14.5px" x-text="t('roads_p')"></p>
+          <p style="margin:0;color:#D6CABD;font-size:14.5px" x-text="t('roads_p')"></p>
         </div>
 
         <template x-if="(kase.stress||[]).length || !kase.custom">
@@ -1355,7 +1401,7 @@
 
         <template x-if="customPath.stage==='transition'">
           <div class="cp-emerges-card">
-            <p class="kicker" style="margin:0 0 4px;color:#6D28D9" x-text="t('cp_emerges')"></p>
+            <p class="kicker" style="margin:0 0 4px;color:#6A5FA8" x-text="t('cp_emerges')"></p>
             <template x-if="customPath.busy">
               <div class="ai-prog" style="margin:8px 0">
                 <div class="ai-prog-head"><span x-text="t('prog_cp_h')"></span><span class="mono" x-text="Math.round(prog.pct)+'%'"></span></div>
@@ -1652,7 +1698,7 @@
               </template>
               <template x-if="customPath.stage==='transition'">
                 <div class="cp-emerges-card">
-                  <p class="kicker" style="margin:0 0 4px;color:#6D28D9" x-text="t('cp_emerges')"></p>
+                  <p class="kicker" style="margin:0 0 4px;color:#6A5FA8" x-text="t('cp_emerges')"></p>
                   <template x-if="customPath.busy">
                     <div class="ai-prog" style="margin:6px 0">
                       <div class="ai-prog-head"><span x-text="t('prog_cp_h')"></span><span class="mono" x-text="Math.round(prog.pct)+'%'"></span></div>
@@ -1697,7 +1743,7 @@
 
         <template x-if="(beat?.delayedNotes||[]).length">
           <div class="beat-echoes">
-            <p class="kicker" style="margin:0 0 4px;color:#6D28D9" x-text="t('echoes_h')"></p>
+            <p class="kicker" style="margin:0 0 4px;color:#6A5FA8" x-text="t('echoes_h')"></p>
             <template x-for="(dn, di) in (beat?.delayedNotes||[])" :key="di">
               <div class="echo-item">
                 <strong x-text="f(dn.title)"></strong>
@@ -1727,9 +1773,9 @@
 
         <template x-if="(beat?.nnConflicts||[]).length">
           <div class="beat-nn-conflict">
-            <p class="kicker" style="margin:0 0 4px;color:#B91C1C" x-text="'⚠ ' + t('nn_beat_h')"></p>
+            <p class="kicker" style="margin:0 0 4px;color:#B5523C" x-text="'⚠ ' + t('nn_beat_h')"></p>
             <template x-for="(nc, ni) in (beat?.nnConflicts||[])" :key="'nc'+ni">
-              <p class="small" style="margin:2px 0;color:#7F1D1D" x-text="nc.note || (nc.severity==='crossed' ? t('nn_beat_crossed', {nn: nc.label || nnLabel(nc.nnId)}) : t('nn_beat_strained', {nn: nc.label || nnLabel(nc.nnId)}))"></p>
+              <p class="small" style="margin:2px 0;color:#7A3626" x-text="nc.note || (nc.severity==='crossed' ? t('nn_beat_crossed', {nn: nc.label || nnLabel(nc.nnId)}) : t('nn_beat_strained', {nn: nc.label || nnLabel(nc.nnId)}))"></p>
             </template>
           </div>
         </template>
@@ -1759,7 +1805,7 @@
         <!-- 2-3 Action-Relevant Expandable Zhihu Experience Cards -->
         <template x-if="(beat?.zhPosts||[]).length">
           <div class="zh-rel">
-            <p class="kicker" style="margin:0 0 6px;color:#B45309" x-text="t('zh_rel_h')"></p>
+            <p class="kicker" style="margin:0 0 6px;color:#8A6A1F" x-text="t('zh_rel_h')"></p>
             <div class="zh-rel-grid">
               <template x-for="(zp, zi) in (beat?.zhPosts||[])" :key="zp.url||zi">
                 <div class="zh-peek">
@@ -1787,7 +1833,7 @@
         </template>
         <template x-if="atMilestone()">
           <div class="milestone-gate">
-            <p class="small" style="margin:0 0 8px;font-weight:700;color:#1E3A8A" x-text="t('milestone_h')"></p>
+            <p class="small" style="margin:0 0 8px;font-weight:700;color:#1E4F9E" x-text="t('milestone_h')"></p>
             <div class="milestone-btns">
               <button class="btn primary big nextbtn" @click="nextMoment()" :disabled="beat?.wait" x-text="beat?.wait ? t('writing_moment') : t('milestone_continue')"></button>
               <button class="btn big milestone-stop" @click="finishNow()" :disabled="beat?.wait" x-text="t('milestone_stop')"></button>
@@ -1821,6 +1867,7 @@
         <template x-if="activePriceReceipt()">
           <section class="receipt-shell" :class="{'is-revealed': receiptReveal}" aria-labelledby="receipt-title-h">
             <header class="receipt-masthead">
+              <div class="receipt-perf" aria-hidden="true"></div>
               <div class="receipt-stamp-row">
                 <span class="receipt-brand-pill">WHAT IF · RECEIPT</span>
                 <span class="mono small muted" x-text="(activePriceReceipt().pathTitle ? activePriceReceipt().pathTitle + ' · ' : '') + t('rc_steps_lbl', {n: activePriceReceipt().summaryStats.stepsTaken})"></span>
@@ -1830,6 +1877,20 @@
               <p class="receipt-question" x-text="activePriceReceipt().questionHeader || t('rc_question')"></p>
             </header>
 
+            <!-- v14 Signature ledger: concise top-level highlights -->
+            <ol class="rc-ledger" :aria-label="t('rc_ledger_aria')">
+              <template x-for="(hl, hi) in receiptHighlights()" :key="'hl'+hl.key">
+                <li class="rc-line" :class="'tone-' + hl.tone" :style="'--i:' + hi">
+                  <span class="rc-line-k" x-text="hl.label"></span>
+                  <span class="rc-line-dots" aria-hidden="true"></span>
+                  <span class="rc-line-v"><b class="rc-line-sign mono" x-show="hl.sign" x-text="hl.sign"></b><span x-text="hl.value"></span></span>
+                </li>
+              </template>
+            </ol>
+            <p class="rc-sim-note" x-text="t('rc_sim_note')"></p>
+
+            <details class="rc-acc">
+              <summary><span x-text="t('rc_acc_ledger')"></span><span class="rc-acc-n mono" x-text="(activePriceReceipt().gain.length + activePriceReceipt().pay.length)"></span></summary>
             <div class="receipt-grid">
               <!-- 1. What You Gain -->
               <article class="rc-sec rc-gain">
@@ -1875,8 +1936,11 @@
                 </ul>
               </article>
             </div>
+            </details>
 
             <!-- 3. Risks You Accepted (Materialized vs Remaining) -->
+            <details class="rc-acc">
+              <summary><span x-text="t('rc_risks_h')"></span><span class="rc-acc-n mono" x-text="(activePriceReceipt().risksOccurred.length + activePriceReceipt().risksRemaining.length)"></span></summary>
             <article class="rc-sec rc-risks">
               <div class="rc-sec-head">
                 <h4 x-text="t('rc_risks_h')"></h4>
@@ -1912,8 +1976,11 @@
                 </div>
               </div>
             </article>
+            </details>
 
             <!-- 4. What Remains -->
+            <details class="rc-acc">
+              <summary><span x-text="t('rc_remains_h')"></span><span class="rc-acc-n mono" x-text="activePriceReceipt().remains.length"></span></summary>
             <article class="rc-sec rc-remains">
               <div class="rc-sec-head">
                 <h4 x-text="t('rc_remains_h')"></h4>
@@ -1928,6 +1995,7 @@
                 </template>
               </ul>
             </article>
+            </details>
 
             <!-- 5. The Unexpected Price (tied to Non-Negotiables & Personal Stakes) -->
             <template x-if="activePriceReceipt().unexpectedPrice">
@@ -2116,7 +2184,7 @@
           <section class="contrib-card">
             <template x-if="contrib.step === 'rating' || contrib.step === 'thanks'">
               <div>
-                <p class="kicker" style="margin:0 0 4px;color:#5B21B6" x-text="t('contrib_real_q')"></p>
+                <p class="kicker" style="margin:0 0 4px;color:#8E5670" x-text="t('contrib_real_q')"></p>
                 <p class="small" style="margin:0 0 10px;font-weight:600" x-text="t('contrib_exp_q')"></p>
                 <div class="contrib-opts">
                   <button type="button" class="contrib-opt" :class="{on: contrib.realityMatch==='accurate'}" @click="startContribution('accurate')" x-text="t('contrib_opt_accurate')"></button>
@@ -2201,7 +2269,7 @@
             <template x-if="contrib.step === 'submitted' && contrib.result">
               <div class="contrib-analysis">
                 <div class="row between" style="margin:0 0 6px;gap:8px;flex-wrap:wrap">
-                  <span class="pill" style="background:#EEF2FF;color:#4338CA" x-text="contribStatusLabel(contrib.result.moderationStatus)"></span>
+                  <span class="pill" style="background:#EEF0F8;color:#1A5FC4" x-text="contribStatusLabel(contrib.result.moderationStatus)"></span>
                   <span class="privacy-pill" x-text="'🔒 ' + t('local_only_badge')"></span>
                 </div>
                 <strong class="small" x-text="t('contrib_analysis_h')"></strong>
@@ -2280,7 +2348,7 @@
     <div class="wrap narrow">
       <p class="ed-brand-eyebrow" style="margin-bottom:8px" x-text="t('own_badge')"></p>
       <h1 style="margin:0 0 8px" x-text="t('own_h')"></h1>
-      <p style="margin:0;color:#CBD5E1;font-size:15px" x-text="t('pers_p')"></p>
+      <p style="margin:0;color:#D6CABD;font-size:15px" x-text="t('pers_p')"></p>
     </div>
   </section>
 <section class="wrap pad narrow">
@@ -2528,7 +2596,7 @@
       <div class="row between" style="margin-top:0;align-items:flex-end">
         <div>
           <h1 style="margin:0 0 6px" x-text="t('nav_my')"></h1>
-          <p style="margin:0;color:#CBD5E1;font-size:14.5px" x-text="t('private')"></p>
+          <p style="margin:0;color:#D6CABD;font-size:14.5px" x-text="t('private')"></p>
         </div>
         <div class="row" style="margin-top:0">
           <a class="btn ed-coral" href="#/own" x-text="'+ ' + t('own_h')"></a>
@@ -2678,7 +2746,7 @@
           <article class="card">
             <div class="row between" style="margin-top:0;gap:8px;flex-wrap:wrap">
               <div class="row" style="margin:0;gap:6px;flex-wrap:wrap">
-                <span class="pill" style="background:#EEF2FF;color:#4338CA" x-text="contribStatusLabel(ct.moderationStatus)"></span>
+                <span class="pill" style="background:#EEF0F8;color:#1A5FC4" x-text="contribStatusLabel(ct.moderationStatus)"></span>
                 <span class="pill" x-text="contribEpistemicLabel(ct.analysis?.epistemicType)"></span>
                 <span class="muted small" x-text="ct.attribution?.displayName || t('contrib_attr_anon')"></span>
               </div>
@@ -2895,14 +2963,14 @@
                         <div class="row" style="margin:0 0 4px;gap:6px">
                           <span class="lang-pill" x-text="(c.lang||'en').toUpperCase()"></span>
                           <span class="pill" x-text="'Guest #' + (c.visitor||'').slice(0,8)"></span>
-                          <span class="pill" x-show="c.stop" style="background:#FEF2F2;color:#DC2626" x-text="'STOP: '+c.stop?.reason"></span>
+                          <span class="pill" x-show="c.stop" style="background:#FBEDE7;color:#C2583F" x-text="'STOP: '+c.stop?.reason"></span>
                           <span class="muted small mono" x-text="new Date(c.updated_at).toLocaleString()"></span>
                         </div>
                         <strong style="font-size:15px" x-text="c.reframedTitle || c.question || c.cid"></strong>
                         <p class="muted small" style="margin:3px 0 0" x-show="c.question && c.question !== c.reframedTitle" x-text="c.question"></p>
                       </div>
                       <div style="text-align:right">
-                        <strong class="mono" style="color:#059669;font-size:15px" x-text="fmtMoney(c.cost_usd)"></strong>
+                        <strong class="mono" style="color:#4F7D66;font-size:15px" x-text="fmtMoney(c.cost_usd)"></strong>
                         <div class="muted small mono" x-text="c.calls + ' calls · ' + ((c.pt+c.ct)).toLocaleString() + ' tok'"></div>
                         <span class="link-btn" x-text="adm.openCid === c.cid ? 'Hide full trace ▲' : 'Inspect full trace ▼'"></span>
                       </div>

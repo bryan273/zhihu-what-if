@@ -544,14 +544,14 @@
 
   // ==================== 2. 18 CANONICAL 3D SCENARIO STAGES & ALIASES ====================
   const MOOD_PRESETS = {
-    dawn:      { top: 0x312E81, mid: 0xF59E0B, bot: 0xFEF3C7, fog: 0xFDE6C9, hemiSky: 0xFFF4E6, hemiGnd: 0x6366F1, sun: 0xF59E0B, sunInt: 1.50, amb: 0.74, sunPos: [18, 16, -24] },
-    day:       { top: 0x1E3A8A, mid: 0x60A5FA, bot: 0xEFF6FF, fog: 0xDBEAFE, hemiSky: 0xFFFFFF, hemiGnd: 0x64748B, sun: 0xFFFBEB, sunInt: 1.48, amb: 0.78, sunPos: [16, 26, -18] },
-    dusk:      { top: 0x1E1B4B, mid: 0x7C3AED, bot: 0xFF6B5B, fog: 0xDDD6FE, hemiSky: 0xFDE68A, hemiGnd: 0x312E81, sun: 0xFF6B5B, sunInt: 1.42, amb: 0.66, sunPos: [-18, 12, -22] },
-    night:     { top: 0x09071A, mid: 0x1E1B4B, bot: 0x312E81, fog: 0x151236, hemiSky: 0x93C5FD, hemiGnd: 0x0D0B21, sun: 0x38BDF8, sunInt: 1.05, amb: 0.56, sunPos: [-14, 18, -20] },
-    cinematic: { top: 0x0D0B21, mid: 0x1D1846, bot: 0x3B1F4E, fog: 0x151236, hemiSky: 0xC4B5FD, hemiGnd: 0x0D0B21, sun: 0xFF6B5B, sunInt: 1.38, amb: 0.64, sunPos: [16, 15, 10] },
-    storm:     { top: 0x1E1B4B, mid: 0x475569, bot: 0x94A3B8, fog: 0x64748B, hemiSky: 0xE2E8F0, hemiGnd: 0x1E1B4B, sun: 0xCBD5E1, sunInt: 0.96, amb: 0.60, sunPos: [10, 20, -16] },
+    dawn:      { top: 0x6C91E8, mid: 0xE8B28B, bot: 0xF3E9DC, fog: 0xF3E4D4, hemiSky: 0xFFF4E6, hemiGnd: 0x7775B9, sun: 0xE8B28B, sunInt: 1.50, amb: 0.74, sunPos: [18, 16, -24] },
+    day:       { top: 0x2878E8, mid: 0x7BA9BD, bot: 0xF8F4EE, fog: 0xE3ECF2, hemiSky: 0xFFFFFF, hemiGnd: 0x6B6E7E, sun: 0xFFF6E6, sunInt: 1.48, amb: 0.78, sunPos: [16, 26, -18] },
+    dusk:      { top: 0x7775B9, mid: 0xA58BBE, bot: 0xE98770, fog: 0xE9DDE4, hemiSky: 0xE9D4A5, hemiGnd: 0x5A5878, sun: 0xE98770, sunInt: 1.42, amb: 0.66, sunPos: [-18, 12, -22] },
+    night:     { top: 0x3B3E5F, mid: 0x7775B9, bot: 0xA58BBE, fog: 0x8F8AB2, hemiSky: 0xD9DDF2, hemiGnd: 0x303342, sun: 0xB7C6EE, sunInt: 1.05, amb: 0.56, sunPos: [-14, 18, -20] },
+    cinematic: { top: 0x6C91E8, mid: 0xD9A6B8, bot: 0xF3E9DC, fog: 0xEADFD8, hemiSky: 0xFFF4E8, hemiGnd: 0x7A6E78, sun: 0xE8B28B, sunInt: 1.38, amb: 0.64, sunPos: [16, 15, 10] },
+    storm:     { top: 0x4A4D5E, mid: 0x7BA9BD, bot: 0xA6B8B0, fog: 0x9AA7A6, hemiSky: 0xE8DFD5, hemiGnd: 0x3B3E4F, sun: 0xCBD5E1, sunInt: 0.96, amb: 0.60, sunPos: [10, 20, -16] },
     overcast:  { top: 0x1E293B, mid: 0x64748B, bot: 0xCBD5E1, fog: 0x94A3B8, hemiSky: 0xE2E8F0, hemiGnd: 0x334155, sun: 0xE2E8F0, sunInt: 1.02, amb: 0.65, sunPos: [12, 22, -16] },
-    love:      { top: 0x2E1065, mid: 0xBE185D, bot: 0xFFE4E6, fog: 0xFCE7F3, hemiSky: 0xFFF1F2, hemiGnd: 0x4C1D95, sun: 0xFF6B5B, sunInt: 1.38, amb: 0.72, sunPos: [-12, 14, -18] },
+    love:      { top: 0x7775B9, mid: 0xD9A6B8, bot: 0xF6E1E5, fog: 0xF2E3E6, hemiSky: 0xFFF4EE, hemiGnd: 0x8E5670, sun: 0xE98770, sunInt: 1.38, amb: 0.72, sunPos: [-12, 14, -18] },
   };
 
   // 18 unobstructed architectural diorama islands spaced 18u along X, Z in [-1.3, +0.7]
@@ -1310,7 +1310,7 @@
       g.add(base, scr);
     } else if (kind === "compass") {
       const ring = new THREE.Mesh(pool.geo("prop_cmpr", () => new THREE.TorusGeometry(0.38, 0.05, 8, 20)), pool.mat(0xF59E0B, { metalness: 0.45 }));
-      const needle = new THREE.Mesh(pool.geo("prop_cmpn", () => new THREE.OctahedronGeometry(0.18, 0)), pool.mat(0x7C3AED, { emissive: 0x7C3AED, emissiveIntensity: 0.35 }));
+      const needle = new THREE.Mesh(pool.geo("prop_cmpn", () => new THREE.OctahedronGeometry(0.18, 0)), pool.mat(0x7775B9, { emissive: 0x7775B9, emissiveIntensity: 0.35 }));
       needle.scale.set(0.45, 1.5, 0.45);
       g.add(ring, needle);
     }
@@ -1328,7 +1328,7 @@
     const wallWarm = pool.mat(0x3B2F2F, { roughness: 0.70 });
     const trimMat = pool.mat(0xC4B5FD, { roughness: 0.45 });
     const accentBlue = pool.mat(0x3B82F6, { roughness: 0.35, emissive: 0x3B82F6, emissiveIntensity: 0.22 });
-    const accentViolet = pool.mat(0x7C3AED, { roughness: 0.35, emissive: 0x7C3AED, emissiveIntensity: 0.24 });
+    const accentViolet = pool.mat(0x7775B9, { roughness: 0.35, emissive: 0x7775B9, emissiveIntensity: 0.24 });
     const accentGold = pool.mat(0xF59E0B, { roughness: 0.38, emissive: 0xF59E0B, emissiveIntensity: 0.28 });
     const accentCoral = pool.mat(0xFF6B5B, { roughness: 0.38, emissive: 0xFF6B5B, emissiveIntensity: 0.22 });
     const accentGreen = pool.mat(0x10B981, { roughness: 0.50, emissive: 0x10B981, emissiveIntensity: 0.14 });
@@ -1630,7 +1630,7 @@
     deck.receiveShadow = true;
     const stripe = new THREE.Mesh(
       new THREE.BoxGeometry(0.16, 0.04, Math.max(0.4, len - 0.3)),
-      pool.mat(0x7C3AED, { emissive: 0x7C3AED, emissiveIntensity: 0.35 })
+      pool.mat(0x7775B9, { emissive: 0x7775B9, emissiveIntensity: 0.35 })
     );
     stripe.position.y = 0.08;
     grp.add(deck, stripe);
@@ -1812,7 +1812,7 @@
     const sun = new THREE.DirectionalLight(m0.sun, m0.sunInt);
     sun.position.set(m0.sunPos[0], m0.sunPos[1], m0.sunPos[2]);
     sun.castShadow = true; sun.shadow.mapSize.set(512, 512);
-    const rim = new THREE.PointLight(0x7C3AED, 0.9, 24);
+    const rim = new THREE.PointLight(0x7775B9, 0.9, 24);
     scene.add(dome, backdrop, hemi, sun, rim);
 
     const zoneNames = Object.keys(ZONE_POS);
@@ -1850,7 +1850,7 @@
     let targetPos = new THREE.Vector3(startP[0], startP[1], startP[2] + 0.65);
     let compTargetPos = new THREE.Vector3(startP[0] + 1.1, startP[1], startP[2] + 0.65);
     let targetMood = m0;
-    let rimTargetColor = new THREE.Color(0x7C3AED);
+    let rimTargetColor = new THREE.Color(0x7775B9);
     let hoverBiasX = 0;
     let raf = 0, disposed = false;
 
@@ -2078,7 +2078,7 @@
         if (react === "up" || react === "high") rimTargetColor.setHex(0x10B981);
         else if (react === "down" || react === "low") rimTargetColor.setHex(0xFF6B5B);
         else if (react === "mix" || react === "moderate") rimTargetColor.setHex(0xF59E0B);
-        else rimTargetColor.setHex(0x7C3AED);
+        else rimTargetColor.setHex(0x7775B9);
         applyExpression(protagonist, curMood, react, curTension > 0.45);
       },
       dispose() {

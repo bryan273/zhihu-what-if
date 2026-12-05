@@ -1,42 +1,48 @@
-# WHAT IF (V13 Master Upgrade) - Mandatory Quality, Game Authenticity & AI Reasoning Contract
+# WHAT IF (V14 Master Upgrade - Sunroom After Hours) - Mandatory Art Direction, Product & QA Contract
 
-Every agent, subagent, and `/teamwork` worker operating in `C:\w\zhihu-what-if` MUST obey these rules without exception.
+Every agent (Claude Opus, Antigravity Carbon/Neon, subagents, and `/teamwork` workers) operating in `C:\w\zhihu-what-if` MUST obey these rules without exception.
 
-## 1. Canonical Master Specification (Read in Full Before Coding)
-The complete, authoritative 3-part specification (`1,990` lines) is stored locally at:
-- **`docs/specs/prompt_whatif_master_spec.txt`** (Part 1: Core Game Experience, Adaptive Personalization & Signature Price Receipt; Part 2: Game Authenticity, Character/Environment Diversity & 4-Level Deep AI Causal Reasoning; Part 3: Player-Created Paths & Community Experience Contribution).
-- Also read `HANDOFF.md` for architecture, safety, and deployment rules.
+## 1. Canonical Master Specifications (Single Source of Truth)
+Read these before modifying any code:
+1. **`docs/specs/WHAT_IF_Art_Direction_Sunroom_After_Hours.md`** - **PRIMARY VISUAL & ART DIRECTION AUTHORITY** ("SUNROOM AFTER HOURS" warm-bright palette, 4 Signature Ombre Gradients, Game Title Landing Page, HUD, Dossier, Decision Receipt, Motion, Responsive). **Supersedes all older dark indigo / purple-violet color notes.**
+2. **`docs/specs/WHAT_IF_Product_Gameplay_Master_Prompt.md`** - **PRIMARY PRODUCT, GAMEPLAY & PROVENANCE AUTHORITY** (Zhihu-to-What-If honest positioning, Progressive Personalization that changes simulation, Journey Pacing vs Quiz/Checklist, 4-Level Epistemic Provenance, Waypoint Character Movement, Missing Path Creation, Consent-Aware Community Loop, 16-item DoD).
+3. **`docs/specs/prompt_whatif_master_spec.txt`** & **`HANDOFF.md`** - Supplementary implementation details, architecture, Zhihu API quotas, safety gates, and deployment rules. (Whenever visual colors conflict, `WHAT_IF_Art_Direction_Sunroom_After_Hours.md` wins.)
 
-## 2. Production Safety & Trust Boundaries
-- **`C:\w\v2push` Protection**: Pushing `main` in `C:\w\v2push` deploys Unfoldia production. Test any backend/edge-function changes locally first (`scripts/e2e/localfn/run.py` on `127.0.0.1:8799`) and **NEVER push `C:\w\v2push` or `C:\w\unfoldia-site` to remote production without Bryan's explicit approval.**
-- **Secrets & Privacy**: Never print, log, or commit `.env` secrets (`ZHIHU_ACCESS_SECRET`, `DEEPSEEK_KEY`, `RKAPI_KEY`). Never auto-publish private user scenarios, custom paths, or experience contributions into the Shared Scenario Library without explicit opt-in/review. Keep `<meta name="robots" content="noindex">`.
-- **Epistemic Honesty (4-Level Provenance Law)**: Strictly separate (1) Source-Supported Facts, (2) Supported Inferences, (3) Plausible Hypotheses, and (4) Simulated Gameplay Events. Never fabricate real user quotes/URLs or claim simulated numbers are guaranteed real-world predictions.
-- **Formatting**: Zero em-dashes in UI copy, AI post-processing, or user reports. Never reuse `"Diễn tập các tương lai khác nhau trước khi cam kết."`. Never self-award fake scores ("9.8/10").
+## 2. Locked Visual Identity: "SUNROOM AFTER HOURS" & 4 Signature Ombres
+- **Core Principle**: A vibrant, bright, warm, sophisticated cinematic indie adventure game ("Every Choice Has a Price."). NEVER a dark horror scene, corporate SaaS homepage, quiz app, or generic purple-blue AI gradient template.
+- **Locked Brand Palette**:
+  - `Zhihu Blue`: `#1772F6` (Brand recognition & knowledge connection - never dominate every screen)
+  - `Cobalt Blue`: `#2878E8` (Primary interactive brand color)
+  - `Persimmon`: `#E98770` (Consequential decisions, actions, emotional moments)
+  - `Rose Mauve`: `#D9A6B8` (Characters, narrative, emotional storytelling)
+  - `Soft Ochre`: `#D9B96F` (Discovery, rewards, opportunities)
+  - `Sage Mist`: `#A6B8B0` (Calm environments & secondary visual elements)
+  - `Sunroom`: `#F3E9DC` (Warm light surfaces)
+  - `Afterglow`: `#E9DDE4` (Soft transitional surfaces)
+  - `Ink Plum`: `#303342` (Typography, high-contrast dark HUD surfaces)
+  - `Cloud Ivory`: `#F8F4EE` (Readable light surfaces & backgrounds)
+- **Locked 4 Signature Ombre Gradients** (smooth, atmospheric, controlled; never on every button/card):
+  1. `Signature Cobalt Ombre`: `#1772F6 -> #6C91E8 -> #D9A6B8` (Main brand expression, landing hero support, transitions, loading)
+  2. `Golden Hour Ombre`: `#E98770 -> #E8B28B -> #E9D4A5` (Warm narrative scenes, discovery, positive transitions)
+  3. `After Hours Ombre`: `#7775B9 -> #A58BBE -> #D9A6B8` (Emotional scenarios, reflection, alternative paths)
+  4. `World Transition Ombre`: `#A6B8B0 -> #7BA9BD -> #2878E8` (Entering worlds, scenario transitions, unlocking paths)
+- **Typography**: Display: `Space Grotesk` (or `Sora`); Body: `Inter` / `Manrope` / `Be Vietnam Pro` + CJK stack; Numbers/Receipt: `IBM Plex Mono` (`tabular-nums`).
+- **Banned Legacy Visuals**: Retire legacy dark-purple SaaS tokens (`#0D0B21`, `#151236`, `#7C3AED`, `#8B5CF6`, `#F4F2FB`), stick-figure/clone recolor mannequins, oversized SaaS feature grids, and static-rotation-only choices.
 
-## 3. Mandatory 5-Slice Architecture (Never Shortcut the 1,990-Line Spec)
-To prevent shallow placeholders, build and gate all 3 parts of `docs/specs/prompt_whatif_master_spec.txt` across **5 sequential slices** (each slice must pass Gates 1-3 before starting the next):
+## 3. Production Safety, Epistemic Honesty & Protected E2E Hooks
+- **Production Safety**: Pushing `main` in `C:\w\v2push` deploys Unfoldia production. Test backend changes locally first (`scripts/e2e/localfn/run.py` on `127.0.0.1:8799`). **NEVER push `C:\w\v2push` or `C:\w\unfoldia-site` without Bryan's explicit approval.** Keep `<meta name="robots" content="noindex">`.
+- **Secrets & Privacy**: Never print, log, or commit `.env` secrets (`ZHIHU_ACCESS_SECRET`, `DEEPSEEK_KEY`, `RKAPI_KEY`). Consent-aware community contributions must stay isolated from verified sources until reviewed.
+- **4-Level Epistemic Provenance**: Strictly distinguish (1) `Sourced Experience` (real Zhihu post with author + link), (2) `AI Synthesis`, (3) `Reasoned Bridge`, and (4) `Hypothetical Scenario` (simulated gameplay). Never claim official Zhihu partnership or present simulated numbers as real predictions.
+- **Zero Em-Dashes**: Never use em-dashes in UI copy, i18n strings, AI outputs, or user reports.
+- **Protected Functional & E2E Class Hooks**: Preserve Alpine.js state/bindings in `static/index.html` + `game.js` (including the Option 2 Floating Glass desktop play/outcome layout) and keep these E2E selector hooks intact while restyling:
+  `button.burger`, `#lang`, `.setup-foot .btn.primary`, `.dock .btn.primary`, `.road .btn.primary`, `.choice`, `.beat`, `.milestone-stop`, `.end`, `.receipt-shell`, `.cmp-path-card.is-custom`, `img.share-preview`, `textarea.share-text`, `.contrib-card`, `.contrib-opt`, `.cp-trigger-card`, `.cp-emerges-card`.
 
-1. **Slice 1 - Immersive Narrative Game Visuals, Diverse Characters & Distinct Locations**:
-   - Replace dull/corporate UI and repetitive capsule mannequins + cartoon props in `game.css`, `art.js`, and `world3d.js` with an **expressive, playful, modern, 3D-dimensional narrative game aesthetic** (deep indigo, vivid violet, electric blue, warm coral/lavender accents, expressive display typography, clean mobile text-contrast zones).
-   - Build a **Character Diversity & Continuity System** (varied age, silhouette, posture, facial structure, outfit, personality, speaking style; persistent identity across scenes; anti-repetition tracking) + **Scenario-Specific Game Environments** (cramped startup apartment, boardroom, restaurant, home desk, corridor) and varied decision mechanics (negotiation, resource allocation, time-pressure, incomplete info).
-   - Fix all HUD layout bugs: zero duplicate status pills in `.play-strip` (`Phase 1` / `Horizon reached`), zero sticky `.end-actions` occluding bottom content.
-
-2. **Slice 2 - Adaptive Personalization, Decision Profile & Non-Negotiable Story Conflicts**:
-   - Implement fast, adaptive scenario-specific personalization (`What Do You Have?`, `What Must You Protect?`, `What Are You Willing to Trade?`, `What Do You Want to Gain?` + `"Prefer not to say"` / quick-skip) producing an editable **Personal Decision Profile** (`Current Position`, `What Matters`, `Willing to Trade`, `Refuse to Sacrifice`).
-   - Wire this profile directly into opening context, realistic option availability, consequence severity, AND mid-game dilemmas that actively test the player's stated **Non-Negotiables**.
-
-3. **Slice 3 - Deep AI Multi-Case Causal Reasoning & 4-Level Provenance**:
-   - Upgrade scenario & custom-dilemma reasoning to reconstruct missing intermediate steps (`Initial Conditions -> Decision -> Intermediate Events -> Turning Points -> Consequences`), surface overlooked blind spots through character perspectives (co-founder vs family vs investor), generate counterfactual branches, and maintain strict memory/resource consistency + 4-level provenance view without cluttering narrative prose with platform logos.
-
-4. **Slice 4 - Signature Ending: `"THE PRICE OF YOUR CHOICE"` Receipt & Path Comparison**:
-   - Build the iconic game ending moment (**"You made the choice. Now here's the bill."** - checkout/receipt metaphor ONLY on the ending reveal) itemizing: `What You Gain`, `What You Pay` (with estimated quantity/duration/severity clearly labeled), `Risks You Accepted` (materialized vs remaining), `What Remains`, and `The Unexpected Price` (tied to the player's Non-Negotiables), plus side-by-side **Alternative Path Comparison** and updated `Share to Zhihu` PNG card (`WHAT IF` brand, zero old simulator jargon).
-
-5. **Slice 5 - Player-Created Paths (`"What would you do differently?"`) & Experience Contribution Loop**:
-   - At road selection and decision points, let players propose their own natural-language choice (`"None of these paths feels right. What would you do differently?"` -> `"A new possibility emerges..."`), generating a full **playable continuation branch** grounded in their profile/constraints (saved & comparable in Personal Library, never a detached chatbot).
-   - Post-ending lightweight feedback (`"Did this experience feel real to you?"` / `"Have you personally experienced a situation like this?"`) -> optional conversational Experience Contribution (`What was different?`, `What actually happened?`, `What should the scenario include?`) with AI pattern/contradiction analysis and strict Personal vs Shared Library isolation.
-
-## 4. Mandatory 4-Gate Verification Pipeline
-1. **Gate 1 (Static, Unit Tests & Build):** `node scripts/check_cases.js en|zh|vi`, `pytest -q`, `scripts/build_static.py` (`exit code 0`).
-2. **Gate 2 (Mechanical UX + Live AI Accuracy + Feature Gate):** `python scripts/e2e/run_all_whatif_gates.py` (`exit code 0`: zero sticky occlusion, zero duplicate pills, valid Price Receipt sections, working in-game Custom Path branch, working Post-Scenario Contribution flow, 5/5 AI entity fidelity, distinct branches, grounded `Ask analyst`, valid Zhihu provenance, clean `Share` PNG).
-3. **Gate 3 (Adversarial Multi-Persona Blind Critic):** Separate read-only `blind-critic` worker audits screenshots, AI outputs, character/environment variety, and `.mp4` videos against `docs/specs/prompt_whatif_master_spec.txt`. Must return `VERDICT: APPROVE (0 BLOCKER, 0 MAJOR)`.
-4. **Gate 4 (Video-First `.mp4` Deliverables for Bryan):** Smooth recorded user-session videos (`scripts/e2e/out/whatif_desktop_ai_journey.mp4` and `scripts/e2e/out/whatif_mobile_zh_journey.mp4`) with visible cursor & click ripples showing Personalization -> Diverse Scene Play -> Player-Created Custom Path -> Price Receipt ("Here's the bill") -> Experience Contribution, approved by `blind-critic` before notifying Bryan.
+## 4. Sequential Wave Execution Plan
+1. **Wave 1 (Claude Opus - Art Direction, Design System & Game Title Landing Page)**:
+   - Implement `Sunroom After Hours` CSS tokens + 4 Signature Ombres in `static/game.css` & `static/art.css`, transform Landing Page (`#/`), Explore/Scenario Library (`#/explore`), Progressive Character Dossier (`SETUP` + `Skip and start playing`), Compact Game HUD (`PLAY`, keeping 30-35% desktop Floating Glass panel), and Signature **Decision Receipt** (`"You made the choice. Now here's the bill."`) across EN/ZH/VI (`static/i18n4.js`, `static/share.js`).
+2. **Wave 2A (3D World, Distinct Characters, Waypoint Movement & Cinematic Camera)**:
+   - Upgrade `static/world3d.js`, `static/art.js`, `static/bg.js` with bright scenario-specific environments (golden-hour, daylight campus, warm cafe, modern office, city dusk), distinct character silhouettes/proportions, real waypoint walking/interactions on choices, and 5-shot camera transitions (wide, medium, OTS, close-up, pan) + documented asset prompt map.
+3. **Wave 2B (Gameplay Journey Pacing, Profile Impact, 4-Level Provenance & Community Loop)**:
+   - Upgrade `static/engine.js`, `static/game.js`, scenario flows, and local-tested AI prompts so Dossier profile & Non-Negotiables materially alter options/pressure/consequences, pacing mixes observation/cinematic beats with Action/Decision/Reflection choices, 4-level provenance is inspectable, and Missing Path + Consent-Aware Contribution work end-to-end.
+4. **Wave 3 (Responsive Polish & 4-Gate Adversarial Video QA)**:
+   - Verify Desktop (`1366x768`), Tablet (`768x1024`), and Mobile (`390x844`); pass `node scripts/check_cases.js en|zh|vi`, `pytest -q`, `python scripts/build_static.py`, `python scripts/e2e/run_all_whatif_gates.py`, and `safety_api.py`; pass independent fresh-context **Blind Critic** (`0 BLOCKER, 0 MAJOR`); deliver `.mp4` videos + report to Studio HQ Inbox.

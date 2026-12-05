@@ -51,7 +51,7 @@ function app() {
     catMenu: false, searchQ: "", myTab: "all",
     store: { profiles: {}, baseProfile: null, runs: {}, custom: {}, customPaths: {}, contributions: [], lang: null, quests: {}, savedIds: [] },
     ai: { ok: false, zhihu: false, checked: false, v7: false }, srcs: {}, hots: {}, zd: { key: "", state: "idle", text: "" },
-    setup: { step: 0, draft: {}, editingBlock: "", mobileProfileOpen: false }, stress: false, starting: null, roadErr: null, pend: {},
+    setup: { step: 0, draft: {}, editingBlock: "", mobileProfileOpen: false }, dossierMoreOpen: false, stress: false, starting: null, roadErr: null, pend: {},
     beat: null, waitNext: false, hoverChoice: null, more: false, expPost: {},
     timelineOpen: false, cardDrawer: "",
     concluding: false, receiptReveal: false, has3d: false, walking: false,
@@ -213,6 +213,7 @@ function app() {
     },
     heroVisual() { return ART && ART.heroVisual ? ART.heroVisual() : this.heroViz(); },
     stepVisual(n) { return ART && ART.stepVisual ? ART.stepVisual(n) : ""; },
+    beatVisual(n) { return ART && ART.beatVisual ? ART.beatVisual(n) : ""; },
     async health() {
       try {
         const r = await fetch(AI_URL + "/health?" + REGION, { cache: "no-store" });
@@ -429,7 +430,7 @@ function app() {
     cmpSpark(indId) {
       if (!VIZ) return "";
       const rs = this.cmpRuns();
-      const colors = ["#2563EB", "#10B981", "#D97706"];
+      const colors = ["#1F6AD6", "#5E8C76", "#B9863A"];
       return VIZ.sparkline(rs.map((r) => E.series(this.kase, r)[indId] || []), colors);
     },
     prof(cid) { return this.store.profiles[cid] || {}; },
@@ -488,22 +489,22 @@ function app() {
       if (!text) return false;
       return this.shortNarrative(text).length + 12 < String(text).trim().length;
     },
-    icon(ind, size) { const kind = ART.kindOf(ind); return `<span class="si" style="color:${ART.COLOR[kind] || "#2563EB"}">${ART.icon(kind, size)}</span>`; },
+    icon(ind, size) { const kind = ART.kindOf(ind); return `<span class="si" style="color:${ART.COLOR[kind] || "#1F6AD6"}">${ART.icon(kind, size)}</span>`; },
     statColor(ind, idx) {
       const kind = ART && ART.kindOf ? ART.kindOf(ind) : "rise";
       const map = {
-        coin: "#F59E0B",
-        clock: "#3B82F6",
-        check: "#10B981",
-        target: "#10B981",
+        coin: "#D9A24F",
+        clock: "#2878E8",
+        check: "#5E8C76",
+        target: "#5E8C76",
         book: "#818CF8",
-        door: "#A78BFA",
-        users: "#38BDF8",
+        door: "#A58BBE",
+        users: "#7BA9BD",
         heart: "#FB7185",
         star: "#FBBF24",
-        rise: "#60A5FA",
+        rise: "#6C91E8",
       };
-      const palette = ["#F59E0B", "#3B82F6", "#10B981", "#818CF8", "#38BDF8", "#FB7185"];
+      const palette = ["#D9A24F", "#2878E8", "#5E8C76", "#818CF8", "#7BA9BD", "#FB7185"];
       const inds = (this.kase && this.kase.indicators) || [];
       const used = new Set();
       for (let i = 0; i < inds.length; i++) {
@@ -1560,7 +1561,7 @@ function app() {
     },
 
     // ---------- Zhihu APIs + Action-Relevant Matching ----------
-    voiceTypeColor(t) { return { opportunity: "#2563EB", challenge: "#D97706", risk: "#EF4444", contradiction: "#6366F1", experience: "#10B981", open_question: "#64748B" }[t] || "#64748B"; },
+    voiceTypeColor(t) { return { opportunity: "#1F6AD6", challenge: "#B9863A", risk: "#D0634B", contradiction: "#7775B9", experience: "#5E8C76", open_question: "#6B6E7E" }[t] || "#6B6E7E"; },
     zhihuFor(name) {
       if (!this.ai.zhihu) return;
       if (name === "explore") this.loadHot();
@@ -2066,6 +2067,47 @@ function app() {
         estimateDisclaimer: clean(raw.estimateDisclaimer || this.t("rc_est_note")),
         summaryStats: raw.summaryStats || { stepsTaken: 0, gainsCount: 0, costsCount: 0, conflictsCount: 0, shocksCount: 0, reversible: true },
       };
+    },
+    /* v14 presentation-only: concise top-level Decision Receipt ledger lines derived from activePriceReceipt(). */
+    receiptHighlights() {
+      const rc = this.activePriceReceipt();
+      if (!rc) return [];
+      const pick = (arr, n) => (arr || []).map((x) => x && x.label).filter(Boolean).slice(0, n).join(" · ");
+      const path = this.hasRun ? this.pathOf(this.run) : null;
+      const forgoneItems = (rc.pay || []).filter((p) => p.category === "opportunity");
+      let forgone = pick(forgoneItems, 1);
+      if (!forgone && this.kase && Array.isArray(this.kase.paths) && path) {
+        forgone = this.kase.paths.filter((p) => p.id !== path.id).map((p) => p.title).filter(Boolean).slice(0, 2).join(" · ");
+      }
+      const paidItems = (rc.pay || []).filter((p) => p.category !== "opportunity");
+      const paidShown = (paidItems.length ? paidItems : (rc.pay || [])).slice(0, 2);
+      const longItems = (rc.pay || []).filter((p) => p.horizon === "long_term" && !forgoneItems.includes(p) && !paidShown.includes(p));
+      const risks = (rc.risksOccurred || []).concat(rc.risksRemaining || []);
+      const rows = [
+        { key: "path", label: this.t("rc_hl_path"), value: rc.pathTitle || (path && path.title) || "", tone: "cobalt" },
+        { key: "gain", label: this.t("rc_hl_gain"), value: pick(rc.gain, 2), tone: "gain", sign: "+", count: (rc.gain || []).length },
+        { key: "pay", label: this.t("rc_hl_pay"), value: pick(paidItems.length ? paidItems : rc.pay, 2), tone: "loss", sign: "-", count: (rc.pay || []).length },
+        { key: "risk", label: this.t("rc_hl_risk"), value: pick(risks, 1), tone: "persimmon", count: risks.length },
+        { key: "forgone", label: this.t("rc_hl_forgone"), value: forgone, tone: "mauve" },
+        { key: "remains", label: this.t("rc_hl_remains"), value: pick(rc.remains, 2), tone: "sage", count: (rc.remains || []).length },
+        { key: "long", label: this.t("rc_hl_long"), value: pick(longItems, 1) || (rc.unexpectedPrice && rc.unexpectedPrice.title) || "", tone: "after" },
+      ];
+      return rows.filter((r) => r.value);
+    },
+    /* v14 presentation-only: dossier readiness (informational, never blocks entry). */
+    dossierReadiness() {
+      const d = this.setup && this.setup.draft;
+      if (!d || !d.have) return 0;
+      const filled = (v) => Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim());
+      const checks = [];
+      for (const fl of this.pillarFields("have")) checks.push(filled(d[fl.id]));
+      checks.push(filled(d.have.runwayBand) || filled(d.have.obligations));
+      checks.push(filled(d.protect && d.protect.nonNegotiables));
+      checks.push(filled(d.gain && d.gain.desiredOutcome));
+      checks.push(filled(d.trade && d.trade.acceptableSacrifices));
+      checks.push(filled(d.protect && d.protect.stakes));
+      if (!checks.length) return 0;
+      return Math.round((checks.filter(Boolean).length / checks.length) * 100);
     },
     replay(mode) {
       if (!this.hasRun) return;
