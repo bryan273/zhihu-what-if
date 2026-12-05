@@ -178,7 +178,7 @@
 
       // ---------- 14 NEW v10 DISTINCT STORY CENTERPIECES ----------
       case "silicon_wafer":
-        art = `<circle cx="0" cy="0" r="102" fill="#0F172A" stroke="#10B981" stroke-width="4"/><circle cx="0" cy="0" r="84" fill="#1E293B" stroke="#34D399" stroke-width="1.5" stroke-dasharray="6 4"/><rect x="-52" y="-52" width="104" height="104" rx="12" fill="#10B981" opacity=".2" stroke="#10B981" stroke-width="2.5"/><rect x="-26" y="-26" width="52" height="52" rx="6" fill="#10B981"/><path d="M-92,0 L-52,0 M52,0 L92,0 M0,-92 L0,-52 M0,52 L0,92" stroke="#34D399" stroke-width="3"/><circle cx="62" cy="-54" r="18" fill="#F43F5E" opacity=".92"/><path d="M55,-54 L62,-48 L69,-54" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>`;
+        art = `<circle cx="0" cy="0" r="102" fill="#303342" stroke="#6E9887" stroke-width="4"/><circle cx="0" cy="0" r="84" fill="#3B3E4F" stroke="#A6B8B0" stroke-width="1.5" stroke-dasharray="6 4"/><rect x="-52" y="-52" width="104" height="104" rx="12" fill="#A6B8B0" opacity=".22" stroke="#6E9887" stroke-width="2.5"/><rect x="-26" y="-26" width="52" height="52" rx="6" fill="#2878E8"/><path d="M-92,0 L-52,0 M52,0 L92,0 M0,-92 L0,-52 M0,52 L0,92" stroke="#D9B96F" stroke-width="3"/><circle cx="62" cy="-54" r="18" fill="#E98770" opacity=".95"/><path d="M55,-54 L62,-48 L69,-54" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>`;
         break;
       case "wedding_rings":
         art = `<circle cx="-44" cy="4" r="64" fill="none" stroke="#F59E0B" stroke-width="14"/><circle cx="-44" cy="4" r="64" fill="none" stroke="#FEF3C7" stroke-width="3"/><circle cx="44" cy="4" r="64" fill="none" stroke="#E11D48" stroke-width="14"/><circle cx="44" cy="4" r="64" fill="none" stroke="#FFE4E6" stroke-width="3"/><polygon points="44,-76 58,-58 44,-44 30,-58" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2"/>`;
@@ -208,7 +208,7 @@
         art = `<path d="M-168,64 Q-84,-64 0,64 Q84,-64 168,64" fill="none" stroke="#2563EB" stroke-width="10" stroke-linecap="round"/><line x1="-176" y1="64" x2="176" y2="64" stroke="#1E293B" stroke-width="8" stroke-linecap="round"/><circle cx="-118" cy="-16" r="28" fill="#FEF3C7" stroke="#F59E0B" stroke-width="4"/><circle cx="118" cy="-16" r="28" fill="#FFE4E6" stroke="#E11D48" stroke-width="4"/>`;
         break;
       case "stock_candle":
-        art = `<rect x="-170" y="-96" width="340" height="196" rx="16" fill="#0F172A" stroke="#334155" stroke-width="2.5"/><g stroke-width="4"><line x1="-112" y1="-56" x2="-112" y2="54" stroke="#10B981"/><rect x="-126" y="-26" width="28" height="58" rx="4" fill="#10B981"/><line x1="-54" y1="-64" x2="-54" y2="42" stroke="#10B981"/><rect x="-68" y="-44" width="28" height="54" rx="4" fill="#10B981"/><line x1="6" y1="-48" x2="6" y2="72" stroke="#EF4444"/><rect x="-8" y="-22" width="28" height="68" rx="4" fill="#EF4444"/><line x1="66" y1="-16" x2="66" y2="80" stroke="#EF4444"/><rect x="52" y="4" width="28" height="54" rx="4" fill="#EF4444"/><line x1="122" y1="-72" x2="122" y2="34" stroke="#38BDF8"/><rect x="108" y="-48" width="28" height="56" rx="4" fill="#38BDF8"/></g>`;
+        art = `<rect x="-170" y="-96" width="340" height="196" rx="16" fill="#F8F4EE" stroke="#D6C7B2" stroke-width="2.5"/><g stroke-width="4"><line x1="-112" y1="-56" x2="-112" y2="54" stroke="#628578"/><rect x="-126" y="-26" width="28" height="58" rx="4" fill="#628578"/><line x1="-54" y1="-64" x2="-54" y2="42" stroke="#2878E8"/><rect x="-68" y="-44" width="28" height="54" rx="4" fill="#2878E8"/><line x1="6" y1="-48" x2="6" y2="72" stroke="#E98770"/><rect x="-8" y="-22" width="28" height="68" rx="4" fill="#E98770"/><line x1="66" y1="-16" x2="66" y2="80" stroke="#D9B96F"/><rect x="52" y="4" width="28" height="54" rx="4" fill="#D9B96F"/><line x1="122" y1="-72" x2="122" y2="34" stroke="#2878E8"/><rect x="108" y="-48" width="28" height="56" rx="4" fill="#2878E8"/></g>`;
         break;
       case "backpack_nomad":
         art = `<rect x="-82" y="-76" width="164" height="178" rx="42" fill="#2563EB" stroke="#1D4ED8" stroke-width="4"/><path d="M-36,-76 C-36,-112 36,-112 36,-76" fill="none" stroke="#1E3A8A" stroke-width="10"/><rect x="-56" y="10" width="112" height="66" rx="16" fill="#EFF6FF" stroke="#93C5FD" stroke-width="3"/><circle cx="0" cy="-26" r="22" fill="#F59E0B"/><path d="M-12,-26 L12,-26 M0,-38 L0,-14" stroke="#FFFFFF" stroke-width="3"/>`;
@@ -281,9 +281,9 @@
   }
 
   const COLOR = {
-    rise: "#2563EB", coin: "#D97706", check: "#059669", heart: "#E11D48",
-    door: "#6366F1", target: "#059669", star: "#D97706", book: "#2563EB",
-    users: "#0284C7", clock: "#475569",
+    rise: "#2878E8", coin: "#D9B96F", check: "#628578", heart: "#E98770",
+    door: "#7775B9", target: "#628578", star: "#D9B96F", book: "#2878E8",
+    users: "#7BA9BD", clock: "#303342",
   };
   const ICON = {
     rise: `<path d="M4 18L10 12L14 15L20 7M20 7H15M20 7V12" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
@@ -349,9 +349,9 @@
         <line x1="620" y1="0" x2="620" y2="620"/><line x1="860" y1="0" x2="860" y2="620"/><line x1="1080" y1="0" x2="1080" y2="620"/>
       </g>
       <!-- Isometric floating crossroads platform -->
-      <polygon points="550,332 660,276 770,332 660,388" fill="#3B3E4F" stroke="#2878E8" stroke-width="2.5"/>
-      <polygon points="550,332 660,388 660,418 550,362" fill="#131032" stroke="#4F4B8C" stroke-width="1.5"/>
-      <polygon points="770,332 660,388 660,418 770,362" fill="#303342" stroke="#4F4B8C" stroke-width="1.5"/>
+      <polygon points="550,332 660,276 770,332 660,388" fill="#F3E9DC" fill-opacity=".22" stroke="#D9B96F" stroke-width="2.5"/>
+      <polygon points="550,332 660,388 660,418 550,362" fill="#303342" stroke="#7775B9" stroke-width="1.5"/>
+      <polygon points="770,332 660,388 660,418 770,362" fill="#3B3E5F" stroke="#7775B9" stroke-width="1.5"/>
       <!-- Diverging luminous path ribbons -->
       <path d="M660,332 C760,295 850,185 1120,126" fill="none" stroke="#7BA9BD" stroke-width="4" stroke-linecap="round" opacity=".92"/>
       <path d="M660,332 C790,332 900,316 1140,308" fill="none" stroke="#D9A6B8" stroke-width="2.8" stroke-dasharray="8 8" stroke-linecap="round" opacity=".78"/>
@@ -433,9 +433,10 @@
     const outfit = spec.outfit || {};
     const skin = face.skinTone || "#ECC7AA";
     const hairCol = spec.ageGroup === "elder" ? "#D6CABD" : (hair.color || "#2A2A33");
-    const coatHex = typeof outfit.primary === "number" ? ("#" + outfit.primary.toString(16).padStart(6, "0")) : (outfit.primary || "#3B3E5F");
-    const secHex = typeof outfit.secondary === "number" ? ("#" + outfit.secondary.toString(16).padStart(6, "0")) : (outfit.secondary || "#2878E8");
+    const coatHex = typeof outfit.primary === "number" ? ("#" + outfit.primary.toString(16).padStart(6, "0")) : (outfit.primary || "#2878E8");
+    const secHex = typeof outfit.secondary === "number" ? ("#" + outfit.secondary.toString(16).padStart(6, "0")) : (outfit.secondary || "#F8F4EE");
     const accHex = typeof outfit.accent === "number" ? ("#" + outfit.accent.toString(16).padStart(6, "0")) : (outfit.accent || "#E98770");
+    const irisHex = face.eyeColor || "#3B281E";
     const acc = new Set(spec.accessories || []);
     const rx = face.shape === "angular" ? 13 : face.shape === "round" ? 16 : 14.5;
     const ry = face.shape === "round" ? 15 : 17;
@@ -444,13 +445,21 @@
     if (hair.style === "bob_cut" || hair.style === "long_waves") {
       hairPath = `<path d="M15 32 C15 13, 49 13, 49 32 L50 47 L42 44 L42 29 C38 22, 26 22, 22 29 L22 44 L14 47 Z" fill="${hairCol}"/>`;
     } else if (hair.style === "high_bun") {
-      hairPath = `<circle cx="32" cy="11" r="7" fill="${hairCol}"/><path d="M17 30 C17 16, 47 16, 47 30 C44 21, 20 21, 17 30 Z" fill="${hairCol}"/>`;
+      hairPath = `<circle cx="32" cy="11" r="7" fill="${hairCol}"/><path d="M26 15 Q32 18 38 15" stroke="${accHex}" stroke-width="2" fill="none"/><path d="M17 30 C17 16, 47 16, 47 30 C44 21, 20 21, 17 30 Z" fill="${hairCol}"/>`;
+    } else if (hair.style === "ponytail") {
+      hairPath = `<path d="M44 26 Q53 31 50 44 Q45 38 44 30 Z" fill="${hairCol}"/><path d="M17 30 C17 16, 47 16, 47 30 C44 21, 20 21, 17 30 Z" fill="${hairCol}"/>`;
     } else if (hair.style === "receding_silver") {
       hairPath = `<path d="M16 32 C16 22, 21 20, 22 26 L18 35 Z M48 32 C48 22, 43 20, 42 26 L46 35 Z" fill="${hairCol}"/>`;
     }
 
+    const lapelDetail = outfit.style === "apron_craft"
+      ? `<rect x="24" y="47" width="16" height="14" rx="2" fill="${coatHex}" stroke="${accHex}" stroke-width="1.2"/>`
+      : `<path d="M25 45 L32 55 L39 45" fill="${secHex}" opacity=".94"/><path d="M25 45 L29 54 M39 45 L35 54" stroke="${accHex}" stroke-width="1.4" stroke-linecap="round"/>`;
+    const satchelStrap = acc.has("satchel")
+      ? `<line x1="21" y1="46" x2="41" y2="60" stroke="#9C5A3C" stroke-width="2.4" stroke-linecap="round"/>`
+      : "";
     const glasses = (acc.has("glasses_round") || acc.has("glasses_rect"))
-      ? `<g fill="none" stroke="#303342" stroke-width="1.6"><rect x="21" y="27" width="9" height="6" rx="${acc.has("glasses_round") ? 3 : 1}"/><rect x="34" y="27" width="9" height="6" rx="${acc.has("glasses_round") ? 3 : 1}"/><line x1="30" y1="30" x2="34" y2="30"/></g>`
+      ? `<g fill="none" stroke="#303342" stroke-width="1.5"><rect x="21" y="27" width="9" height="6" rx="${acc.has("glasses_round") ? 3 : 1}"/><rect x="34" y="27" width="9" height="6" rx="${acc.has("glasses_round") ? 3 : 1}"/><line x1="30" y1="30" x2="34" y2="30"/></g>`
       : "";
     const scarf = acc.has("scarf_knit")
       ? `<path d="M21 44 Q32 51 43 44 L45 50 Q32 56 19 50 Z" fill="${accHex}"/>`
@@ -462,19 +471,26 @@
     const cpId = gid("cp");
     return `<svg class="char-portrait" width="${size}" height="${size}" viewBox="0 0 64 64" role="img" aria-label="${esc(spec.name || "Character")}">
       <defs>
-        <linearGradient id="${cpId}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F3E9DC"/><stop offset="100%" stop-color="${secHex}" stop-opacity=".55"/></linearGradient>
+        <linearGradient id="${cpId}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F3E9DC"/><stop offset="100%" stop-color="#E9DDE4"/></linearGradient>
       </defs>
-      <circle cx="32" cy="32" r="30" fill="url(#${cpId})" stroke="${secHex}" stroke-width="2"/>
+      <circle cx="32" cy="32" r="30" fill="url(#${cpId})" stroke="${coatHex}" stroke-width="2"/>
       <path d="M11 61 C12 48, 22 44, 32 44 C42 44, 52 48, 53 61 Z" fill="${coatHex}"/>
-      <path d="M27 45 L32 54 L37 45" fill="#F8F4EE" opacity=".88"/>
+      ${lapelDetail}
+      ${satchelStrap}
       ${scarf}
       <rect x="28" y="39" width="8" height="8" rx="3" fill="${skin}"/>
       <ellipse cx="32" cy="31" rx="${rx}" ry="${ry}" fill="${skin}"/>
+      <ellipse cx="23.5" cy="34" rx="2.6" ry="1.4" fill="#E98770" opacity=".28"/>
+      <ellipse cx="40.5" cy="34" rx="2.6" ry="1.4" fill="#E98770" opacity=".28"/>
       ${hairPath}
-      <circle cx="26" cy="30" r="1.6" fill="#303342"/>
-      <circle cx="38" cy="30" r="1.6" fill="#303342"/>
+      <ellipse cx="26" cy="30" rx="2.7" ry="2.1" fill="#FFFFFF"/>
+      <ellipse cx="38" cy="30" rx="2.7" ry="2.1" fill="#FFFFFF"/>
+      <circle cx="26" cy="30" r="1.5" fill="${irisHex}"/>
+      <circle cx="38" cy="30" r="1.5" fill="${irisHex}"/>
+      <circle cx="26.4" cy="29.6" r=".6" fill="#FFFFFF"/>
+      <circle cx="38.4" cy="29.6" r=".6" fill="#FFFFFF"/>
       ${brows}
-      <path d="M28 38 Q32 ${face.mouth === "confident_smile" ? 41 : face.mouth === "worried_arc" ? 36 : 38.5} 36 38" stroke="#7A3626" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M28 38 Q32 ${face.mouth === "confident_smile" ? 41 : face.mouth === "worried_arc" ? 36 : 38.5} 36 38" stroke="#8C4A42" stroke-width="1.6" fill="none" stroke-linecap="round"/>
       ${glasses}
     </svg>`;
   }

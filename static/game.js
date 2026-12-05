@@ -304,6 +304,8 @@ function app() {
                 kase: this.kase,
                 ev,
                 run: this.run,
+                turnIndex: (this.run.history || []).length,
+                hasPerspective: Boolean(ev && this.turnPerspective(ev)),
                 cast: window.WhatIfCharRegistry && window.WhatIfCharRegistry.localizeCast
                   ? window.WhatIfCharRegistry.localizeCast(this.run.cast, this.kase, L)
                   : this.run.cast,
@@ -324,11 +326,11 @@ function app() {
     onHoverChoice(c, idx) {
       this.hoverChoice = c;
       if (!_worldPlay) return;
-      if (!c) { _worldPlay.preview("", 1); return; }
+      if (!c) { _worldPlay.preview("", 1, { choice: null }); return; }
       const ds = Object.values(c.deltas || {}).filter(Boolean);
       const pos = ds.filter((v) => v > 0).length, neg = ds.filter((v) => v < 0).length;
-      const react = pos && !neg ? "up" : neg && !pos ? "down" : ds.length ? "mix" : "";
-      _worldPlay.preview(react, idx);
+      const react = pos && !neg ? "up" : neg && !pos ? "down" : ds.length ? "mix" : "moderate";
+      _worldPlay.preview(react, idx, { choice: c, idx });
     },
 
     // ---------- Routing ----------
@@ -1880,11 +1882,20 @@ function app() {
         ? window.WhatIfWorld3D.normalizeSceneSpec(rawScene, k, nextEv || ev)
         : rawScene;
       if (_worldPlay) {
-        _worldPlay.walkTo(norm.zone, norm.action, norm.mood, norm.actorMode, norm.prop);
+        const choiceRows = this.availableChoiceRows ? this.availableChoiceRows() : [];
+        const choiceIdx = choiceRows.findIndex((r) => r && r.choice && r.choice.id === cid);
         _worldPlay.setTension && _worldPlay.setTension(this.calcTension(postRun));
-        _worldPlay.preview((h && h.outcomeBand) || c.band || "moderate", 1);
+        _worldPlay.walkTo(norm.zone, norm.action, norm.mood, norm.actorMode, norm.prop, {
+          choiceIdx: choiceIdx >= 0 ? choiceIdx : 1,
+          choice: c,
+          band: (h && h.outcomeBand) || c.band || "moderate",
+          nnConflict: nnConflicts.length > 0,
+          hasSpeaker: Boolean(beatPerspective || this.turnPerspective(nextEv || ev)),
+          atMilestone: postRun.history.length === 4 || postRun.history.length === 7,
+          turnIndex: postRun.history.length,
+        });
         this.walking = true;
-        setTimeout(() => { this.walking = false; }, 650);
+        setTimeout(() => { this.walking = false; }, 720);
       }
 
       this.beat = beatObj;
@@ -1923,9 +1934,30 @@ function app() {
       this.resetPlayCardScroll();
       if (this.run.status === "ended") {
         this.triggerReceiptReveal();
-        if (_worldPlay) _worldPlay.walkTo("horizon_overlook", "look_horizon", "dawn");
+        if (_worldPlay) _worldPlay.walkTo("horizon_overlook", "look_horizon", "dawn", this.kase.duo ? "duo_close" : "solo", "compass", { isEnding: true, band: "high" });
         if (this.kase.custom && this.ai.v7 && !this.run.conclusion) this.loadConclusion();
       } else {
+        const curEv = this.ev(), path = this.pathOf(this.run);
+        if (_worldPlay && curEv && _worldPlay.syncTurn) {
+          const prevEv = b && b.evRef;
+          const chapterChanged = Boolean(prevEv && curEv && (prevEv.chapter_id || prevEv.chapter) !== (curEv.chapter_id || curEv.chapter));
+          const rawTurn = {
+            zone: curEv.zone || (path && path.zone) || "transit_bridge",
+            action: curEv.action || "look_horizon",
+            mood: curEv.mood || (path && path.mood) || "day",
+            actorMode: curEv.actorMode || (path && path.actorMode) || (this.kase.duo ? "duo_close" : "solo"),
+            prop: curEv.prop || (path && path.prop) || "none",
+          };
+          const normTurn = window.WhatIfWorld3D && window.WhatIfWorld3D.normalizeSceneSpec
+            ? window.WhatIfWorld3D.normalizeSceneSpec(rawTurn, this.kase, curEv)
+            : rawTurn;
+          _worldPlay.syncTurn(normTurn, {
+            turnIndex: (this.run.history || []).length,
+            chapterChanged,
+            hasSpeaker: Boolean(this.turnPerspective(curEv)),
+            atMilestone: this.atMilestone(),
+          });
+        }
         this.prefetchCustom();
       }
     },
@@ -1944,7 +1976,7 @@ function app() {
       this.beat = null; this.hoverChoice = null; this.more = false; this.walking = false; this.cardDrawer = ""; this.timelineOpen = false;
       this.resetPlayCardScroll();
       this.triggerReceiptReveal();
-      if (_worldPlay) _worldPlay.walkTo("horizon_overlook", "look_horizon", "dawn", this.kase.duo ? "duo_close" : "solo", "compass");
+      if (_worldPlay) _worldPlay.walkTo("horizon_overlook", "look_horizon", "dawn", this.kase.duo ? "duo_close" : "solo", "compass", { isEnding: true, band: "high" });
       if (this.kase.custom && this.ai.v7 && !ended.conclusion) this.loadConclusion();
     },
     async loadConclusion() {

@@ -2005,6 +2005,64 @@ def test_m6_delcustom_prunes_custom_paths_and_increments_cprev():
     assert out["revDelta"] == 1
 
 
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_wave2a_world3d_waypoints_camera_and_zero_purple_capsules():
+    for rel in ("static/world3d.js", "static/art.js", "static/bg.js", "docs/VISUAL_ASSET_PROMPT_MAP.md"):
+        txt = (ROOT / rel).read_text(encoding="utf-8")
+        assert "\u2014" not in txt, f"Forbidden em dash in {rel}"
+
+    out = _run_node("""
+    const fs = require('fs');
+    const vm = require('vm');
+    const sandbox = {
+      window: { localStorage: { getItem: () => null, setItem: () => {} } },
+      localStorage: { getItem: () => null, setItem: () => {} },
+      document: { documentElement: { lang: 'en' } },
+      console,
+    };
+    vm.runInNewContext(fs.readFileSync('./static/world3d.js', 'utf8'), sandbox);
+    const W = sandbox.window.WhatIfWorld3D;
+    const R = sandbox.window.WhatIfCharRegistry;
+    const bannedPurple = new Set([0x312e81, 0x6366f1, 0x581c87, 0xa855f7, 0x7c3aed, 0x8b5cf6, 0xc4b5fd]);
+    const badPal = R.OUTFIT_PALETTES.some((p) => bannedPurple.has(p.primary) || bannedPurple.has(p.secondary));
+    const samCast = R.castForScenario({ id: 'sam_board_coup' }, null, 'en');
+    const badSam = bannedPurple.has(samCast.protagonist.outfit.primary);
+
+    // Same-zone consecutive moves in career (transit_bridge) & masters (campus_quad) must walk > 1.3u
+    const wpsCareer = W.getZoneWaypoints('transit_bridge');
+    const r1 = W.computeWaypointRoute(wpsCareer.center, 'transit_bridge', 'solo', 'look_horizon', 0, 1);
+    const r2 = W.computeWaypointRoute(r1.waypoints[r1.waypoints.length - 1], 'transit_bridge', 'solo', 'look_horizon', 0, 2);
+    const wpsMasters = W.getZoneWaypoints('campus_quad');
+    const r3 = W.computeWaypointRoute(wpsMasters.center, 'campus_quad', 'solo', 'read_contract', 1, 1);
+
+    // Verify all 5 shot modes resolve deterministically
+    const shots = [
+      W.resolveCameraShot({ turnIndex: 0, actorMode: 'solo' }),
+      W.resolveCameraShot({ turnIndex: 2, actorMode: 'solo' }),
+      W.resolveCameraShot({ turnIndex: 2, actorMode: 'duo_tension', hasSpeaker: true }),
+      W.resolveCameraShot({ turnIndex: 3, actorMode: 'solo', nnConflict: true }),
+      W.resolveCameraShot({ turnIndex: 1, actorMode: 'solo', isWalking: true }),
+    ];
+    console.log(JSON.stringify({
+      badPal, badSam,
+      zonesCount: W.ALL_ZONES.length,
+      d1: r1.totalDistance,
+      d2: r2.totalDistance,
+      d3: r3.totalDistance,
+      shots,
+      shotModes: W.SHOT_MODES,
+    }));
+    """)
+    assert out["badPal"] is False
+    assert out["badSam"] is False
+    assert out["zonesCount"] == 18
+    assert out["d1"] > 1.3
+    assert out["d2"] > 1.3
+    assert out["d3"] > 1.3
+    assert set(out["shots"]) == set(out["shotModes"])
+
+
+
 
 
 
