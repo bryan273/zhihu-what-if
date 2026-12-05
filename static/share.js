@@ -12,7 +12,7 @@
       remains: "WHAT REMAINS",
       snap: "FINAL STATE SNAPSHOT",
       cta: "Explore this choice on WHAT IF",
-      powered: "POWERED BY UNFOLDIA STUDIO",
+      powered: "POWERED BY UNFOLDIA STUDIO · ZHIHU",
       estShort: "est.",
     },
     zh: {
@@ -24,7 +24,7 @@
       remains: "依然保留",
       snap: "终点筹码快照",
       cta: "来 WHAT IF 体验你的版本",
-      powered: "由 UNFOLDIA STUDIO 打造",
+      powered: "UNFOLDIA STUDIO · 知乎 联合驱动",
       estShort: "估算",
     },
     vi: {
@@ -36,7 +36,7 @@
       remains: "CÒN LẠI",
       snap: "TRẠNG THÁI CUỐI",
       cta: "Tự trải nghiệm trên WHAT IF",
-      powered: "PHÁT TRIỂN BỞI UNFOLDIA STUDIO",
+      powered: "VẬN HÀNH BỞI UNFOLDIA STUDIO · ZHIHU",
       estShort: "ước tính",
     },
   };
@@ -245,11 +245,11 @@
     ctx.fill();
     ctx.restore();
 
-    // Signature Cobalt Ombre header band (inset to the corner radius, no clipping needed)
+    // Signature Golden Hour Ombre header band (inset to the corner radius, no clipping needed)
     const ombre = ctx.createLinearGradient(100, 0, W - 100, 0);
-    ombre.addColorStop(0, "#1772f6");
-    ombre.addColorStop(0.52, "#6c91e8");
-    ombre.addColorStop(1, "#d9a6b8");
+    ombre.addColorStop(0, "#e8592c");
+    ombre.addColorStop(0.52, "#e8b28b");
+    ombre.addColorStop(1, "#fde6d4");
     ctx.fillStyle = ombre;
     roundRect(ctx, 100, 64, W - 200, 12, 6);
     ctx.fill();
@@ -265,18 +265,16 @@
     const fy = H - 236;
     let y = 136;
 
-    // Header brand badge ("WHAT IF" + "Every Choice Has a Price.")
-    ctx.fillStyle = "#2878e8";
+    // Header brand badge ("WHAT IF" + "Every Choice Has a Price.") - Deep Espresso + Linen/Persimmon isometric fork
+    ctx.fillStyle = "#1e1915";
     roundRect(ctx, 116, y - 34, 54, 54, 14);
     ctx.fill();
-    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(130, y + 2); ctx.lineTo(155, y - 18); ctx.stroke();
-    ctx.strokeStyle = "#e98770";
-    ctx.beginPath(); ctx.moveTo(130, y + 2); ctx.lineTo(157, y - 2); ctx.stroke();
-    ctx.strokeStyle = "#ffffff";
-    ctx.beginPath(); ctx.moveTo(130, y + 2); ctx.lineTo(153, y + 10); ctx.stroke();
+    ctx.strokeStyle = "#faf7f1"; ctx.lineWidth = 3.5; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(143, y - 22); ctx.lineTo(128, y - 7); ctx.lineTo(143, y + 8); ctx.stroke();
+    ctx.strokeStyle = "#e8592c";
+    ctx.beginPath(); ctx.moveTo(143, y - 22); ctx.lineTo(158, y - 7); ctx.lineTo(143, y + 8); ctx.stroke();
 
-    ctx.fillStyle = "#303342";
+    ctx.fillStyle = "#1e1915";
     ctx.font = "700 30px " + displayStack;
     ctx.fillText("WHAT IF", 184, y - 4);
     ctx.fillStyle = "#6b6e7e";
@@ -287,15 +285,15 @@
     const badge = cleanShareStr(opts.badge || "THE PRICE OF CHOICE").toUpperCase().slice(0, 26);
     ctx.font = "600 17px " + monoStack;
     const bw = ctx.measureText(badge).width + 36;
-    ctx.fillStyle = "#303342";
+    ctx.fillStyle = "#1e1915";
     roundRect(ctx, W - 116 - bw, y - 28, bw, 42, 8);
     ctx.fill();
-    ctx.fillStyle = "#f8f4ee";
+    ctx.fillStyle = "#faf7f1";
     ctx.fillText(badge, W - 116 - bw + 18, y);
 
     y += 66;
     // Scenario title + road subtitle
-    ctx.fillStyle = "#1a5fc4";
+    ctx.fillStyle = "#b5523c";
     ctx.font = "700 24px " + fontStack;
     const scLines = wrapLines(ctx, cleanShareStr(opts.caseTitle || "WHAT IF"), W - 232, 2);
     for (const ln of scLines) { ctx.fillText(ln, 116, y); y += 32; }

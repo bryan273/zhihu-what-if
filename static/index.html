@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#F8F4EE">
+<meta name="theme-color" content="#FAF7F1">
 <title>WHAT IF | Every Choice Has a Price.</title>
 <meta name="description" content="Experience the possibilities. Understand the trade-offs. Discover what you're willing to lose.">
 <meta property="og:title" content="WHAT IF | Every Choice Has a Price.">
 <meta property="og:description" content="Interactive scenario exploration platform. Experience the possibilities before you commit.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232878E8'/><path d='M8 21 Q15 15 24 9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/><path d='M8 21 Q16 20 24 19' fill='none' stroke='%23E98770' stroke-width='2.2' stroke-linecap='round'/><circle cx='8' cy='21' r='2.5' fill='white'/></svg>">
+<link rel="icon" type="image/png" href="static/img/whatif_icon.png">
 <script>if(/\/index\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
 <link rel="stylesheet" href="static/fonts.css">
 <link rel="stylesheet" href="static/art.css">
@@ -60,10 +60,24 @@
         <span x-text="t('nav_my')"></span>
         <span class="nav-badge" x-show="myCount() > 0" x-text="myCount()"></span>
       </a>
-      <template x-if="!auth.user">
-        <button type="button" class="auth-chip" @click="auth.open=true; auth.err=''" x-text="t('auth_signin')"></button>
+      <template x-if="!zhAuth.signedIn && !auth.user">
+        <button type="button" class="auth-chip zh-oauth-nav-btn" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
+          <span class="zh-badge-dot" aria-hidden="true">知</span>
+          <span x-text="zhAuth.busy ? t('zh_oauth_connecting') : t('zh_oauth_signin')"></span>
+        </button>
       </template>
-      <template x-if="auth.user">
+      <template x-if="zhAuth.signedIn">
+        <span class="row zh-auth-signed" style="margin:0;gap:6px;align-items:center">
+          <span class="auth-chip is-zhihu">
+            <img class="zh-avatar" x-show="zhAuth.profile && zhAuth.profile.avatar_url" :src="zhAuth.profile && zhAuth.profile.avatar_url" alt="" width="18" height="18">
+            <span class="zh-badge-dot" x-show="!zhAuth.profile || !zhAuth.profile.avatar_url" aria-hidden="true">知</span>
+            <span x-text="zhihuDisplayName()"></span>
+          </span>
+          <button type="button" class="btn ghost xs zh-admin-btn" x-show="zhAuth.isAdmin || adm.token" @click="go('admin'); menu=false">Admin</button>
+          <button type="button" class="btn ghost xs zh-signout-btn" @click="signOutZhihu()" x-text="t('zh_oauth_signout')"></button>
+        </span>
+      </template>
+      <template x-if="!zhAuth.signedIn && auth.user">
         <span class="row" style="margin:0;gap:6px;align-items:center">
           <span class="auth-chip" @click="syncToCloud()" :title="auth.syncedAt ? t('auth_synced') : ''" x-text="'👤 ' + auth.user.display"></span>
           <span class="sync-dot" x-show="auth.syncing || auth.syncedAt" x-text="auth.syncing ? t('auth_syncing') : t('auth_synced')"></span>
@@ -194,9 +208,12 @@
           <a class="ed-feat-lead" :href="'#/scenario/'+featuredItems()[0].id" @mouseenter="heroLook(0)">
             <div class="ed-feat-lead-art" x-html="sceneFor(featuredItems()[0],'cover')"></div>
             <div class="ed-feat-lead-body">
-              <div class="ed-detail-meta" style="margin:0">
+              <div class="ed-detail-meta" style="margin:0;flex-wrap:wrap">
                 <span class="ed-detail-pill cat" x-text="featuredItems()[0].category"></span>
                 <span class="ed-detail-pill" x-text="featuredItems()[0].minutes + ' ' + t('min')"></span>
+                <template x-for="tg in (featuredItems()[0].tags || []).slice(0, 3)" :key="tg">
+                  <span class="ed-detail-pill" x-text="tg"></span>
+                </template>
               </div>
               <h3 x-text="featuredItems()[0].title"></h3>
               <p x-text="featuredItems()[0].blurb"></p>
@@ -476,7 +493,7 @@
 <div>
   <section class="ed-cat-hero">
     <div class="wrap">
-      <a class="ed-shelf-link" style="color:#9DBDF0" href="#/explore" x-text="'← ' + t('detail_back')"></a>
+      <a class="ed-shelf-link" style="color:var(--persimmon-deep)" href="#/explore" x-text="'← ' + t('detail_back')"></a>
       <h1 x-text="t('cat_'+(route.id||'career_power'))"></h1>
       <p x-text="t('cat_desc_'+(route.id||'career_power'))"></p>
       <div class="ed-cat-strip">
@@ -522,12 +539,12 @@
   <section class="ed-detail-hero">
     <div class="wrap">
       <div class="row" style="margin:0;gap:8px;align-items:center">
-        <a class="ed-shelf-link" style="color:#9DBDF0" href="#/explore" x-text="'← ' + t('detail_back')"></a>
+        <a class="ed-shelf-link" style="color:var(--persimmon-deep)" href="#/explore" x-text="'← ' + t('detail_back')"></a>
         <template x-if="catalogItem(kase.id)">
           <span style="color:#6B6E7E">/</span>
         </template>
         <template x-if="catalogItem(kase.id)">
-          <a class="ed-shelf-link" style="color:#D6CABD" :href="'#/category/'+catalogItem(kase.id).cat" x-text="catalogItem(kase.id).category"></a>
+          <a class="ed-shelf-link" style="color:var(--ink-plum-2)" :href="'#/category/'+catalogItem(kase.id).cat" x-text="catalogItem(kase.id).category"></a>
         </template>
       </div>
       <div class="ed-detail-grid">
@@ -574,7 +591,7 @@
           </div>
         </div>
         <div class="ed-stakes-card">
-          <h2 x-text="t('roads_h')"></h2>
+          <h2 x-text="(kase.paths||[]).length===4 ? t('roads_h_4') : t('roads_h')"></h2>
           <div class="ed-path-list">
             <template x-for="p in (kase.paths || [])" :key="p.id">
               <button type="button" class="ed-path-item" @click="beginCase(kase.id)">
@@ -631,6 +648,46 @@
           <span class="dossier-ready-note" x-text="t('dz_ready_note')"></span>
         </div>
         <button type="button" class="btn dossier-skip" @click="skipSetup()"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg><span x-text="t('dz_skip')"></span></button>
+      </div>
+    </div>
+
+    <!-- Wave 3: Optional Zhihu Interests Sync (5 Official Zhihu User Data Endpoints) -->
+    <div class="dz-zhihu-sync">
+      <div class="dz-zhihu-head">
+        <div class="dz-zhihu-copy">
+          <span class="dz-zhihu-kicker mono" x-text="t('zh_sync_kicker')"></span>
+          <p class="small muted" style="margin:2px 0 0" x-text="zhAuth.signedIn ? t('zh_sync_signed_sub') : t('zh_sync_out_hint')"></p>
+        </div>
+        <div class="dz-zhihu-actions">
+          <template x-if="zhAuth.signedIn">
+            <button type="button" class="btn zh-sync-btn" @click="syncZhihuInterests()" :disabled="zhAuth.syncing">
+              <span class="zh-badge-dot" aria-hidden="true">知</span>
+              <span x-text="zhAuth.syncing ? t('zh_sync_busy') : t('zh_sync_btn')"></span>
+            </button>
+          </template>
+          <template x-if="!zhAuth.signedIn">
+            <button type="button" class="btn ghost sm zh-signin-hint-btn" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
+              <span class="zh-badge-dot" aria-hidden="true">知</span>
+              <span x-text="zhAuth.busy ? t('zh_oauth_connecting') : t('zh_oauth_signin')"></span>
+            </button>
+          </template>
+        </div>
+      </div>
+      <p class="dz-zhihu-notice small" x-show="zhAuth.notice" x-text="zhAuth.notice"></p>
+      <div class="dz-zhihu-topics" x-show="(setup.draft.zhihuTopics && setup.draft.zhihuTopics.length) || zhAuth.signedIn">
+        <div class="chips" style="margin:6px 0" x-show="setup.draft.zhihuTopics && setup.draft.zhihuTopics.length">
+          <template x-for="(zt, zti) in (setup.draft.zhihuTopics || [])" :key="'zt-'+zti">
+            <span class="pdp-chip zh-topic-chip">
+              <span x-text="zt"></span>
+              <button type="button" class="zh-topic-x" @click="removeZhihuTopic(zti)" aria-label="Remove topic">×</button>
+            </span>
+          </template>
+          <button type="button" class="link-btn danger-link" @click="clearZhihuTopics()" x-text="t('zh_sync_clear')"></button>
+        </div>
+        <form class="dz-zhihu-add" @submit.prevent="addZhihuTopic()">
+          <input class="input sm" type="text" maxlength="64" x-model="zhAuth.topicDraft" :placeholder="t('zh_sync_add_ph')">
+          <button type="submit" class="btn sm" x-text="t('zh_sync_add_btn')"></button>
+        </form>
       </div>
     </div>
 
@@ -1057,6 +1114,10 @@
             <input class="input pdp-input" x-show="setup.editingBlock==='refuse'" x-model="setup.draft.profileNotes.refuse" :placeholder="t('pdp_note_ph')" maxlength="140">
           </div>
         </div>
+        <div class="pdp-clear-row" x-show="hasSavedProfile(kase.id) || dossierReadiness() > 0 || profileClearedToast">
+          <span class="fine" style="margin:0;color:var(--gain)" x-show="profileClearedToast" x-text="t('dz_cleared_note')"></span>
+          <button type="button" class="link-btn danger-link" x-show="hasSavedProfile(kase.id) || dossierReadiness() > 0" @click="clearProfile(kase.id)" x-text="t('dz_clear_btn')"></button>
+        </div>
       </aside>
     </div>
 
@@ -1247,7 +1308,7 @@
             <template x-if="kase.custom"><span class="ai-pill" x-text="t('ai_badge')"></span></template>
             <template x-if="kase.custom"><span class="lang-pill" x-text="langBadge(kase.lang)"></span></template>
           </p>
-          <h1 style="margin:0 0 6px" x-text="t('roads_h')"></h1>
+          <h1 style="margin:0 0 6px" x-text="(kase.paths||[]).length===4 ? t('roads_h_4') : t('roads_h')"></h1>
           <p style="margin:0;color:#D6CABD;font-size:14.5px" x-text="t('roads_p')"></p>
         </div>
 
@@ -1267,13 +1328,25 @@
     <div class="roads-profile-bar">
       <div class="roads-profile-head">
         <span class="kicker" style="margin:0" x-text="t('roads_profile_h')"></span>
-        <a class="link-btn" :href="'#/setup/'+kase.id" x-text="t('roads_profile_edit')"></a>
+        <div class="row" style="margin:0;gap:12px">
+          <a class="link-btn" :href="'#/setup/'+kase.id" x-text="t('roads_profile_edit')"></a>
+          <button type="button" class="link-btn danger-link" @click="clearProfile(kase.id)" x-text="t('dz_clear_btn')"></button>
+        </div>
       </div>
       <div class="roads-profile-chips">
         <template x-for="(it, ii) in activeProfileView().position.slice(0,3)" :key="'rp'+ii"><span class="pdp-chip" x-text="it"></span></template>
         <template x-for="(it, ii) in activeProfileView().matters.slice(0,2)" :key="'rm'+ii"><span class="pdp-chip" x-text="it"></span></template>
         <template x-for="(it, ii) in activeProfileView().refuse" :key="'rr'+ii"><span class="pdp-chip nn" x-text="it"></span></template>
       </div>
+    </div>
+  </template>
+  <template x-if="!activeProfileView()">
+    <div class="roads-assumed-bar">
+      <div class="roads-assumed-copy">
+        <span class="pill assumed-pill" x-text="t('dz_assumed_badge')"></span>
+        <span class="small muted" x-text="t('dz_assumed_note')"></span>
+      </div>
+      <a class="link-btn" :href="'#/setup/'+kase.id" x-text="t('dz_set_link') + ' →'"></a>
     </div>
   </template>
 
@@ -1401,7 +1474,10 @@
 
         <template x-if="customPath.stage==='transition'">
           <div class="cp-emerges-card">
-            <p class="kicker" style="margin:0 0 4px;color:#6A5FA8" x-text="t('cp_emerges')"></p>
+            <div class="row between" style="margin:0 0 4px;gap:6px;align-items:center">
+              <p class="kicker" style="margin:0;color:var(--mauve-deep)" x-text="t('cp_emerges')"></p>
+              <span class="cm-prov l4" x-text="provenanceLabel(4)"></span>
+            </div>
             <template x-if="customPath.busy">
               <div class="ai-prog" style="margin:8px 0">
                 <div class="ai-prog-head"><span x-text="t('prog_cp_h')"></span><span class="mono" x-text="Math.round(prog.pct)+'%'"></span></div>
@@ -1412,6 +1488,7 @@
               <div>
                 <h3 class="h4" style="margin:4px 0" x-text="customPath.generated.pathObj.title"></h3>
                 <p class="small" style="margin:0 0 8px" x-text="customPath.generated.pathObj.summary"></p>
+                <p class="cp-sim-note" x-text="customPath.generated.eligibility?.simulationNotice || t('cp_sim_notice')"></p>
                 <div class="cp-assump-box" x-show="(customPath.generated.eligibility?.assumptions || []).length">
                   <strong class="small" x-text="t('cp_assumptions_h') + ':'"></strong>
                   <ul class="small" style="margin:4px 0 0;padding-left:18px">
@@ -1539,11 +1616,12 @@
   <!-- Floating Glass Card Right (Active Turn, Consequence Beat, and Outcome Summary) -->
   <div class="play3d-overlay" :class="{'is-end': run.status==='ended' && !beat, 'is-walking': walking}">
     <!-- Active Decision -->
-    <template x-if="run.status==='active' && ev() && !beat">
+    <template x-if="run.status==='active' && ev() && !beat && !breather">
       <div class="game-dock">
         <div class="gd-card-head">
           <div class="gd-card-badges">
             <span class="gd-step-badge" x-text="chapterPill()"></span>
+            <span class="gd-kind-pill" :class="'kind-'+(turnPacing(ev())?.promptKind||'decision')" x-show="turnPacing(ev())" x-text="turnPacing(ev())?.promptKindLabel"></span>
             <span class="cp-active-pill" x-show="run.customPathId || (pathOf(run) && pathOf(run).isCustomPath)" x-text="t('cp_active_badge')"></span>
             <span class="pill hard-pill" x-show="run.stress" x-text="t('stress_badge')"></span>
           </div>
@@ -1569,6 +1647,12 @@
                 <div class="gd-profile-note">
                   <strong x-text="t('gd_cal_lbl') + ': '"></strong>
                   <span x-text="[...activeProfileView().position.slice(0,2), ...activeProfileView().refuse.slice(0,2)].join(' · ')"></span>
+                </div>
+              </template>
+              <template x-if="run.history.length===0 && !activeProfileView()">
+                <div class="gd-profile-note">
+                  <strong x-text="t('dz_assumed_badge') + ': '"></strong>
+                  <span x-text="t('dz_assumed_note')"></span>
                 </div>
               </template>
               <div class="gd-meta-row" x-show="mechanicLabels(ev()).length || castMembers()">
@@ -1698,7 +1782,10 @@
               </template>
               <template x-if="customPath.stage==='transition'">
                 <div class="cp-emerges-card">
-                  <p class="kicker" style="margin:0 0 4px;color:#6A5FA8" x-text="t('cp_emerges')"></p>
+                  <div class="row between" style="margin:0 0 4px;gap:6px;align-items:center">
+                    <p class="kicker" style="margin:0;color:var(--mauve-deep)" x-text="t('cp_emerges')"></p>
+                    <span class="cm-prov l4" x-text="provenanceShort(4)"></span>
+                  </div>
                   <template x-if="customPath.busy">
                     <div class="ai-prog" style="margin:6px 0">
                       <div class="ai-prog-head"><span x-text="t('prog_cp_h')"></span><span class="mono" x-text="Math.round(prog.pct)+'%'"></span></div>
@@ -1709,6 +1796,7 @@
                     <div>
                       <strong x-text="customPath.generated.pathObj.title"></strong>
                       <p class="small" style="margin:4px 0 6px" x-text="customPath.generated.pathObj.summary"></p>
+                      <p class="cp-sim-note" x-text="customPath.generated.eligibility?.simulationNotice || t('cp_sim_notice')"></p>
                       <div class="cp-assump-box" x-show="(customPath.generated.eligibility?.assumptions || []).length">
                         <span class="muted small" x-text="t('cp_assumptions_h') + ': ' + (customPath.generated.eligibility?.assumptions || []).join('; ')"></span>
                       </div>
@@ -1723,6 +1811,39 @@
             </div>
           </template>
         </div>
+      </div>
+    </template>
+
+    <!-- Wave 2B: Non-Question Observation & Dialogue Breather Beat -->
+    <template x-if="run.status==='active' && breather && !beat">
+      <div class="game-dock beat breather-beat">
+        <div class="beat-head">
+          <span class="kicker" style="margin:0;color:var(--mauve-deep)" x-text="breather.kicker || t('breather_kicker')"></span>
+          <span class="cm-prov" :class="'l'+(breather.provenanceLevel||4)" x-text="provenanceLabel(breather.provenanceLevel||4)"></span>
+        </div>
+        <div class="breather-stage-row">
+          <span class="gd-step-badge" x-text="breather.stageLabel"></span>
+          <span class="small muted" x-show="breather.bridgeNote" x-text="breather.bridgeNote"></span>
+        </div>
+        <h3 class="m-title" style="margin:4px 0 6px" x-text="breather.title"></h3>
+        <div class="breather-env" x-show="breather.sceneObservation">
+          <span class="breather-lbl mono" x-text="t('breather_env_lbl')"></span>
+          <p style="margin:3px 0 0" x-text="breather.sceneObservation"></p>
+        </div>
+        <template x-if="breather.perspective && breather.perspective.quote">
+          <div class="beat-perspective">
+            <strong x-text="breather.perspective.speaker + (breather.perspective.role ? ' (' + breather.perspective.role + ')' : '')"></strong>
+            <span x-text="breather.perspective.quote"></span>
+          </div>
+        </template>
+        <template x-if="breather.discovery && breather.discovery.insight">
+          <div class="beat-blindspot">
+            <span class="bs-tag" x-text="t('bs_kicker')"></span>
+            <strong x-text="breather.discovery.title"></strong>
+            <span x-text="breather.discovery.insight"></span>
+          </div>
+        </template>
+        <button type="button" class="btn primary big block nextbtn breather-cta-btn" @click="continueBreather()" x-text="breather.ctaLabel || t('breather_cta')"></button>
       </div>
     </template>
 
@@ -1810,7 +1931,7 @@
               <template x-for="(zp, zi) in (beat?.zhPosts||[])" :key="zp.url||zi">
                 <div class="zh-peek">
                   <div class="row between" style="margin:0 0 4px;align-items:center">
-                    <span class="cm-prov l1" x-text="t('prov_l1_code') + ' · Zhihu'"></span>
+                    <span class="cm-prov l1" x-text="provenanceLabel(1)"></span>
                   </div>
                   <p class="zp-claim" x-text="zp.claim"></p>
                   <p class="zp-detail" x-show="expPost['b'+zi]" x-text="zp.detail"></p>
@@ -1833,7 +1954,7 @@
         </template>
         <template x-if="atMilestone()">
           <div class="milestone-gate">
-            <p class="small" style="margin:0 0 8px;font-weight:700;color:#1E4F9E" x-text="t('milestone_h')"></p>
+            <p class="small" style="margin:0 0 8px;font-weight:700;color:var(--persimmon-deep)" x-text="t('milestone_h')"></p>
             <div class="milestone-btns">
               <button class="btn primary big nextbtn" @click="nextMoment()" :disabled="beat?.wait" x-text="beat?.wait ? t('writing_moment') : t('milestone_continue')"></button>
               <button class="btn big milestone-stop" @click="finishNow()" :disabled="beat?.wait" x-text="t('milestone_stop')"></button>
@@ -2017,6 +2138,7 @@
                 <strong class="rc-total-h" x-text="t('rc_total_h')"></strong>
                 <p class="rc-total-sum" x-text="activePriceReceipt().totalSummary"></p>
                 <p class="rc-total-note" x-text="activePriceReceipt().estimateDisclaimer || t('rc_est_note')"></p>
+                <p class="rc-studio-credit mono" x-text="t('attr_powered_joint')"></p>
               </div>
               <a class="btn primary rc-compare-cta" :href="'#/compare/'+kase.id" x-text="t('rc_compare_paths')"></a>
             </footer>
@@ -2211,6 +2333,15 @@
                 </div>
 
                 <div class="contrib-field">
+                  <strong class="small" x-text="t('contrib_persp_h')"></strong>
+                  <div class="chips" style="margin-top:4px">
+                    <button type="button" class="chip" :class="{on: contrib.perspectiveType==='personal_experience'}" @click="setContribPerspective('personal_experience')" x-text="t('contrib_persp_personal')"></button>
+                    <button type="button" class="chip" :class="{on: contrib.perspectiveType==='observed_other'}" @click="setContribPerspective('observed_other')" x-text="t('contrib_persp_observed')"></button>
+                    <button type="button" class="chip" :class="{on: contrib.perspectiveType==='general_opinion'}" @click="setContribPerspective('general_opinion')" x-text="t('contrib_persp_opinion')"></button>
+                  </div>
+                </div>
+
+                <div class="contrib-field">
                   <strong class="small" x-text="t('contrib_diff_h')"></strong>
                   <div class="chips" style="margin-top:4px">
                     <template x-for="df in [['financial','contrib_diff_fin'],['choices','contrib_diff_choices'],['consequences','contrib_diff_cons'],['missing_person','contrib_diff_person'],['sequence','contrib_diff_seq']]" :key="'cdf'+df[0]">
@@ -2232,10 +2363,30 @@
                 <div class="contrib-field">
                   <strong class="small" x-text="t('contrib_inc_h')"></strong>
                   <div class="chips" style="margin-top:4px">
-                    <template x-for="inc in [['missing_decision','contrib_inc_dec'],['alt_path','contrib_inc_path'],['overlooked_risk','contrib_inc_risk'],['realistic_cost','contrib_inc_cost'],['intermediate_event','contrib_inc_event'],['other_perspective','contrib_inc_persp']]" :key="'cic'+inc[0]">
+                    <template x-for="inc in [['missing_decision','contrib_inc_dec'],['alt_path','contrib_inc_path'],['overlooked_risk','contrib_inc_risk'],['realistic_cost','contrib_inc_cost'],['intermediate_event','contrib_inc_event'],['practical_constraint','contrib_inc_constraint'],['alt_outcome','contrib_inc_outcome'],['other_perspective','contrib_inc_persp']]" :key="'cic'+inc[0]">
                       <button type="button" class="chip" :class="{on: (contrib.includeTags||[]).includes(inc[0])}" @click="toggleContribTag('includeTags', inc[0])" x-text="t(inc[1])"></button>
                     </template>
                   </div>
+                  <input class="input" style="margin-top:6px" x-model="contrib.includeNote" :placeholder="t('contrib_inc_note_ph')" maxlength="240">
+                </div>
+
+                <div class="contrib-field contrib-consent-box">
+                  <strong class="small" x-text="t('contrib_consent_h')"></strong>
+                  <div class="chips" style="margin-top:4px">
+                    <button type="button" class="chip" :class="{on: contrib.consentScope==='private_device'}" @click="setConsentScope('private_device')" x-text="t('contrib_consent_priv')"></button>
+                    <button type="button" class="chip" :class="{on: contrib.consentScope==='anonymous_review'}" @click="setConsentScope('anonymous_review')" x-text="t('contrib_consent_anon')"></button>
+                    <button type="button" class="chip" :class="{on: contrib.consentScope==='attributed_review'}" @click="setConsentScope('attributed_review')" x-text="t('contrib_consent_attr')"></button>
+                  </div>
+                  <template x-if="contrib.consentScope==='attributed_review'">
+                    <div style="margin-top:6px">
+                      <div class="chips" style="margin:0 0 6px" x-show="auth.user">
+                        <button type="button" class="chip" :class="{on: contrib.attributionMode==='pseudonym'}" @click="contrib.attributionMode='pseudonym'" x-text="t('contrib_attr_pseudo')"></button>
+                        <button type="button" class="chip" :class="{on: contrib.attributionMode==='account'}" @click="contrib.attributionMode='account'" x-text="t('contrib_attr_acct')"></button>
+                      </div>
+                      <input class="input" x-show="contrib.attributionMode==='pseudonym' || !auth.user" x-model="contrib.pseudonym" :placeholder="t('contrib_pseudo_ph')" maxlength="40">
+                    </div>
+                  </template>
+                  <p class="fine" style="margin:6px 0 0" x-text="t('contrib_l1_sep_note')"></p>
                 </div>
 
                 <details class="contrib-ctx-details">
@@ -2247,14 +2398,6 @@
                     <input class="input" x-model="contrib.optionalContext.roleIndustry" :placeholder="t('contrib_ctx_role')" maxlength="60">
                     <input class="input" x-model="contrib.optionalContext.responsibilities" :placeholder="t('contrib_ctx_resp')" maxlength="60">
                   </div>
-                  <div class="chips" style="margin-top:8px">
-                    <button type="button" class="chip" :class="{on: contrib.attributionMode==='anonymous'}" @click="contrib.attributionMode='anonymous'" x-text="t('contrib_attr_anon')"></button>
-                    <button type="button" class="chip" :class="{on: contrib.attributionMode==='pseudonym'}" @click="contrib.attributionMode='pseudonym'" x-text="t('contrib_attr_pseudo')"></button>
-                    <template x-if="auth.user">
-                      <button type="button" class="chip" :class="{on: contrib.attributionMode==='account'}" @click="contrib.attributionMode='account'" x-text="t('contrib_attr_acct')"></button>
-                    </template>
-                  </div>
-                  <input class="input" style="margin-top:6px" x-show="contrib.attributionMode==='pseudonym'" x-model="contrib.pseudonym" :placeholder="t('contrib_pseudo_ph')" maxlength="40">
                 </details>
 
                 <p class="fine" style="margin:6px 0" x-text="t('contrib_consent_note')"></p>
@@ -2269,7 +2412,7 @@
             <template x-if="contrib.step === 'submitted' && contrib.result">
               <div class="contrib-analysis">
                 <div class="row between" style="margin:0 0 6px;gap:8px;flex-wrap:wrap">
-                  <span class="pill" style="background:#EEF0F8;color:#1A5FC4" x-text="contribStatusLabel(contrib.result.moderationStatus)"></span>
+                  <span class="pill" style="background:var(--amber-soft);color:var(--ochre-deep)" x-text="contribStatusLabel(contrib.result.moderationStatus)"></span>
                   <span class="privacy-pill" x-text="'🔒 ' + t('local_only_badge')"></span>
                 </div>
                 <strong class="small" x-text="t('contrib_analysis_h')"></strong>
@@ -2296,7 +2439,7 @@
       </div>
     </template>
   </div>
-  <a class="play-studio-pill" href="https://getunfoldia.com" target="_blank" rel="noopener"><span x-text="t('powered_by')"></span> <b x-text="t('unfoldia_studio')"></b></a>
+  <a class="play-studio-pill" href="https://getunfoldia.com" target="_blank" rel="noopener"><span x-text="t('attr_powered_joint')"></span></a>
 
   <!-- Scenario Analyst Drawer -->
   <template x-if="ask.open">
@@ -2459,6 +2602,7 @@
               <div class="row" style="margin:0;gap:6px;align-items:center">
                 <span class="cmp-path-id" x-text="row.pathId"></span>
                 <span class="cmp-custom-badge" x-show="row.isCustomPath" x-text="t('cmp_custom_badge')"></span>
+                <span class="cm-prov l4" x-show="row.isCustomPath" x-text="provenanceShort(4)"></span>
               </div>
               <span class="cmp-path-status" :class="row.playedRun ? (row.playedRun.status==='ended' ? 'done' : 'live') : 'alt'" x-text="row.playedRun ? (row.playedRun.status==='ended' ? t('cmp_played_badge') : t('cmp_active_badge')) : t('cmp_unplayed_badge')"></span>
             </div>
@@ -2505,6 +2649,17 @@
                 <template x-for="(rr, rri) in (row.risksRemaining||[])" :key="'crr-'+rri"><li x-text="rr"></li></template>
               </ul>
             </div>
+
+            <template x-if="row.receiptHighlights">
+              <div class="cmp-dim cmp-rc-mini">
+                <strong x-text="t('cmp_rc_box_h')"></strong>
+                <div class="cmp-rc-lines">
+                  <div x-show="(row.receiptHighlights.forgone||[]).length"><span class="cmp-rc-k" x-text="t('rc_hl_forgone') + ':'"></span> <span x-text="(row.receiptHighlights.forgone||[]).join(' · ')"></span></div>
+                  <div x-show="(row.receiptHighlights.remains||[]).length"><span class="cmp-rc-k" x-text="t('rc_hl_remains') + ':'"></span> <span x-text="(row.receiptHighlights.remains||[]).join(' · ')"></span></div>
+                  <div x-show="row.receiptHighlights.longTerm"><span class="cmp-rc-k" x-text="t('rc_hl_long') + ':'"></span> <span x-text="row.receiptHighlights.longTerm"></span></div>
+                </div>
+              </div>
+            </template>
 
             <div class="cmp-path-actions">
               <template x-if="row.playedRun">
@@ -2746,7 +2901,7 @@
           <article class="card">
             <div class="row between" style="margin-top:0;gap:8px;flex-wrap:wrap">
               <div class="row" style="margin:0;gap:6px;flex-wrap:wrap">
-                <span class="pill" style="background:#EEF0F8;color:#1A5FC4" x-text="contribStatusLabel(ct.moderationStatus)"></span>
+                <span class="pill" style="background:var(--amber-soft);color:var(--ochre-deep)" x-text="contribStatusLabel(ct.moderationStatus)"></span>
                 <span class="pill" x-text="contribEpistemicLabel(ct.analysis?.epistemicType)"></span>
                 <span class="muted small" x-text="ct.attribution?.displayName || t('contrib_attr_anon')"></span>
               </div>
@@ -3040,7 +3195,12 @@
         <h2 class="h3" style="margin:0" x-text="t('auth_title')"></h2>
         <button type="button" class="x" @click="auth.open=false" aria-label="Close">×</button>
       </div>
-      <p class="muted small" style="margin:6px 0 14px" x-text="t('auth_sub')"></p>
+      <p class="muted small" style="margin:6px 0 12px" x-text="t('auth_sub')"></p>
+      <p class="dz-zhihu-notice small" style="margin:0 0 12px" x-show="zhAuth.notice" x-text="zhAuth.notice"></p>
+      <button type="button" class="btn zh-sync-btn" style="width:100%;justify-content:center;margin-bottom:14px" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
+        <span class="zh-badge-dot" aria-hidden="true">知</span>
+        <span x-text="zhAuth.busy ? t('zh_oauth_connecting') : t('zh_oauth_signin')"></span>
+      </button>
       <div class="lang-seg" style="margin-bottom:14px">
         <button type="button" :class="{on: auth.mode==='login'}" @click="auth.mode='login'; auth.err=''" x-text="t('auth_signin')"></button>
         <button type="button" :class="{on: auth.mode==='register'}" @click="auth.mode='register'; auth.err=''" x-text="t('auth_register')"></button>
@@ -3221,36 +3381,31 @@
             </template>
           </div>
         </template>
-        <!-- L3: Plausible Hypotheses (Missing Info / Blind Spots / Counterfactuals) -->
-        <template x-if="evidenceDrawer.levelFilter==='all' || Number(evidenceDrawer.levelFilter)===3">
+        <!-- L3: Reasoned Bridge (Intermediate Practical Steps & Hypotheses) -->
+        <template x-if="(evidenceDrawer.levelFilter==='all' || Number(evidenceDrawer.levelFilter)===3) && drawerL3Items().length">
           <div class="ev-sec">
             <h3 class="mcs-card-h" x-text="provenanceLabel(3)"></h3>
-            <template x-for="(mi, mii) in ((buildMultiCaseSynthesis()&&buildMultiCaseSynthesis().missingInformation)||[]).slice(0,3)" :key="'edl3-'+mii">
+            <template x-for="(mi, mii) in drawerL3Items()" :key="'edl3-'+mii">
               <div class="ev-row">
                 <span class="cm-prov l3" x-text="t('prov_l3_code')"></span>
                 <div><span x-text="mi.text"></span><div class="small muted" x-show="mi.sub" x-text="mi.sub"></div></div>
               </div>
             </template>
-            <template x-for="(bs, bsi) in ((hasRun && memoryLedgerView() ? memoryLedgerView().blindSpots : [])||[])" :key="'edl3b-'+bsi">
-              <div class="ev-row">
-                <span class="cm-prov l3" x-text="t('prov_l3_code')"></span>
-                <span x-text="bs.text"></span>
-              </div>
-            </template>
           </div>
         </template>
-        <!-- L4: Simulated Gameplay Events -->
-        <template x-if="(evidenceDrawer.levelFilter==='all' || Number(evidenceDrawer.levelFilter)===4) && hasRun">
+        <!-- L4: Hypothetical Scenario (Simulated Gameplay Events & Branches) -->
+        <template x-if="(evidenceDrawer.levelFilter==='all' || Number(evidenceDrawer.levelFilter)===4) && drawerL4Items().length">
           <div class="ev-sec">
             <h3 class="mcs-card-h" x-text="provenanceLabel(4)"></h3>
-            <template x-for="(h, hi) in (run.history||[]).slice(-5)" :key="'edl4-'+hi">
+            <template x-for="(hTxt, hi) in drawerL4Items()" :key="'edl4-'+hi">
               <div class="ev-row">
                 <span class="cm-prov l4" x-text="t('prov_l4_code')"></span>
-                <span x-text="f(h.label) + (h.outcomeTitle ? ' -> ' + h.outcomeTitle : '')"></span>
+                <span x-text="hTxt"></span>
               </div>
             </template>
           </div>
         </template>
+        <p class="fine prov-honesty-foot" x-text="t('prov_honesty_note')"></p>
       </div>
     </div>
   </div>
@@ -3260,7 +3415,7 @@
   <div class="foot-in">
     <span x-text="t('foot')"></span>
     <span class="row" style="margin:0;gap:10px;align-items:center">
-      <a class="studio-foot" href="https://getunfoldia.com" target="_blank" rel="noopener"><span x-text="t('powered_by')"></span> <b x-text="t('unfoldia_studio')"></b></a>
+      <a class="studio-foot" href="https://getunfoldia.com" target="_blank" rel="noopener"><b x-text="t('attr_powered_joint')"></b></a>
       <span>WHAT IF · Interactive Scenarios</span>
     </span>
   </div>

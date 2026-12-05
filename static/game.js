@@ -51,8 +51,8 @@ function app() {
     catMenu: false, searchQ: "", myTab: "all",
     store: { profiles: {}, baseProfile: null, runs: {}, custom: {}, customPaths: {}, contributions: [], lang: null, quests: {}, savedIds: [] },
     ai: { ok: false, zhihu: false, checked: false, v7: false }, srcs: {}, hots: {}, zd: { key: "", state: "idle", text: "" },
-    setup: { step: 0, draft: {}, editingBlock: "", mobileProfileOpen: false }, dossierMoreOpen: false, stress: false, starting: null, roadErr: null, pend: {},
-    beat: null, waitNext: false, hoverChoice: null, more: false, expPost: {},
+    setup: { step: 0, draft: {}, editingBlock: "", mobileProfileOpen: false }, dossierMoreOpen: false, profileClearedToast: false, stress: false, starting: null, roadErr: null, pend: {},
+    beat: null, breather: null, waitNext: false, hoverChoice: null, more: false, expPost: {},
     timelineOpen: false, cardDrawer: "",
     concluding: false, receiptReveal: false, has3d: false, walking: false,
     ask: { open: false, msgs: [], q: "", busy: false },
@@ -64,18 +64,20 @@ function app() {
     prog: { kind: "", pct: 0, idx: 0, label: "", steps: [], _tm: null },
     adm: { loading: false, err: "", days: 30, cur: "USD", q: "", data: null, openCid: "", tab: "cases", token: "", email: "", pass: "", authed: false, loginErr: "", loginBusy: false },
     auth: { open: false, mode: "login", username: "", password: "", busy: false, err: "", user: null, token: "", syncing: false, syncedAt: "", _tm: null },
+    zhAuth: { signedIn: false, isAdmin: false, busy: false, syncing: false, sessionToken: "", expiresAt: 0, profile: null, signals: null, topicDraft: "", notice: "", err: "" },
     share: { open: false, mode: "result", dataUrl: "", text: "", copied: false, opts: null, caseId: "" },
     pubList: [], zhFilter: "all", showOrigZh: {},
     cmpPick: [], copied: false,
     cpRev: 0,
     customPath: { open: false, origin: "road", stage: "compose", input: "", followUpQuestion: "", followUpAnswer: "", busy: false, err: "", suggestedPivot: "", eligibility: null, generated: null },
-    contrib: { runId: "", step: "rating", realityMatch: "", hasPersonalExperience: "", expanded: false, diffTags: [], diffNote: "", actual: "", followUpAnswer: "", needsFollowUp: false, includeTags: [], includeNote: "", optionalContext: { timePeriod: "", financialRange: "", roleIndustry: "", responsibilities: "" }, attributionMode: "anonymous", pseudonym: "", visibilityIntent: "submit_for_review", busy: false, err: "", result: null },
+    contrib: { runId: "", step: "rating", realityMatch: "", hasPersonalExperience: "", perspectiveType: "personal_experience", consentScope: "anonymous_review", expanded: false, diffTags: [], diffNote: "", actual: "", followUpAnswer: "", needsFollowUp: false, includeTags: [], includeNote: "", optionalContext: { timePeriod: "", financialRange: "", roleIndustry: "", responsibilities: "" }, attributionMode: "anonymous", pseudonym: "", visibilityIntent: "submit_for_review", busy: false, err: "", result: null },
     scenarioUpdates: {},
 
     async init() {
       this.has3d = !!(window.WhatIfWorld3D && window.WhatIfWorld3D.available());
       this.load();
       this.loadAuthSession();
+      this.loadZhihuOAuthSession();
       const nav = (navigator.language || "en").toLowerCase();
       this.lang = this.store.lang || (nav.startsWith("zh") ? "zh" : nav.startsWith("vi") ? "vi" : "en");
       this.own.lang = this.lang;
@@ -83,6 +85,7 @@ function app() {
       window.addEventListener("hashchange", () => this.parse());
       window.addEventListener("keydown", (e) => this.key(e));
       this.recover();
+      await this.handleZhihuOAuthCallback();
       await this.loadCases();
       this.parse();
       this.health();
@@ -347,7 +350,7 @@ function app() {
       }
       this.route = { name, id, run: parts[2] || null };
       this.menu = false; this.catMenu = false; this.ask.open = false; this.causal.open = false; this.evidenceDrawer.open = false;
-      this.provFilter = "all"; this.beat = null; this.waitNext = false;
+      this.provFilter = "all"; this.beat = null; this.breather = null; this.profileClearedToast = false; this.waitNext = false;
       this.hoverChoice = null; this.more = false; this.expPost = {}; this.receiptReveal = false;
       this.timelineOpen = false; this.cardDrawer = "";
       this.customPath = Object.assign({}, this.customPath, { open: false, stage: "compose", err: "", suggestedPivot: "", busy: false, generated: null });
@@ -641,6 +644,267 @@ function app() {
       this.auth.token = ""; this.auth.user = null; this.auth.syncedAt = "";
       try { localStorage.removeItem("wi_user_tok"); localStorage.removeItem("wi_user_obj"); } catch (e) { /* blocked */ }
     },
+    zhihuRedirectUri() {
+      try {
+        const org = String(location.origin || "");
+        if (/getunfoldia\.com$/i.test(location.hostname || "")) return "https://getunfoldia.com/whatif/";
+        if (/^https?:\/\//i.test(org)) return org + (location.pathname || "/");
+      } catch (e) { /* sandbox */ }
+      return "https://getunfoldia.com/whatif/";
+    },
+    zhihuDisplayName() {
+      const p = this.zhAuth && this.zhAuth.profile;
+      return (p && (p.name || p.uid)) ? String(p.name || p.uid) : this.t("zh_oauth_user_fallback");
+    },
+    loadZhihuOAuthSession() {
+      try {
+        const raw = sessionStorage.getItem("wi_zh_oauth") || localStorage.getItem("wi_zh_oauth") || "";
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.sessionToken) return;
+        if (parsed.expiresAt && Number(parsed.expiresAt) < Date.now()) {
+          this.signOutZhihu();
+          return;
+        }
+        this.zhAuth.signedIn = true;
+        this.zhAuth.sessionToken = String(parsed.sessionToken);
+        this.zhAuth.expiresAt = Number(parsed.expiresAt) || 0;
+        this.zhAuth.profile = parsed.profile || {};
+        this.zhAuth.signals = parsed.signals || null;
+        this.zhAuth.isAdmin = Boolean(parsed.isAdmin);
+      } catch (e) { /* storage blocked */ }
+    },
+    persistZhihuOAuthSession() {
+      const payload = JSON.stringify({
+        sessionToken: this.zhAuth.sessionToken,
+        expiresAt: this.zhAuth.expiresAt,
+        profile: this.zhAuth.profile || {},
+        signals: this.zhAuth.signals || null,
+        isAdmin: Boolean(this.zhAuth.isAdmin),
+      });
+      try { sessionStorage.setItem("wi_zh_oauth", payload); } catch (e) { /* blocked */ }
+      try { localStorage.setItem("wi_zh_oauth", payload); } catch (e) { /* blocked */ }
+    },
+    signOutZhihu() {
+      const wasZhAdmin = Boolean(this.zhAuth.isAdmin);
+      this.zhAuth.signedIn = false;
+      this.zhAuth.busy = false;
+      this.zhAuth.syncing = false;
+      this.zhAuth.sessionToken = "";
+      this.zhAuth.expiresAt = 0;
+      this.zhAuth.profile = null;
+      this.zhAuth.signals = null;
+      this.zhAuth.isAdmin = false;
+      this.zhAuth.notice = "";
+      this.zhAuth.err = "";
+      if (wasZhAdmin) this.adminLogout();
+      try { sessionStorage.removeItem("wi_zh_oauth"); sessionStorage.removeItem("wi_zh_oauth_pending"); } catch (e) { /* blocked */ }
+      try { localStorage.removeItem("wi_zh_oauth"); } catch (e) { /* blocked */ }
+    },
+    async startZhihuOAuth() {
+      if (this.zhAuth.busy) return;
+      this.zhAuth.busy = true;
+      this.zhAuth.err = "";
+      this.zhAuth.notice = "";
+      const redirectUri = this.zhihuRedirectUri();
+      try {
+        try {
+          sessionStorage.setItem("wi_zh_oauth_pending", JSON.stringify({
+            hash: location.hash || "#/",
+            redirectUri,
+            at: Date.now(),
+          }));
+        } catch (e) { /* blocked */ }
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 8000);
+        let r = null;
+        try {
+          r = await fetch(`${AI_URL}/oauth/start?redirect_uri=${encodeURIComponent(redirectUri)}&${REGION}`, { signal: ctrl.signal, cache: "no-store" });
+        } finally { clearTimeout(tm); }
+        const j = r ? await r.json().catch(() => ({})) : {};
+        if (r && r.ok && j && j.ok && j.authorize_url) {
+          try {
+            sessionStorage.setItem("wi_zh_oauth_pending", JSON.stringify({
+              hash: location.hash || "#/",
+              redirectUri: j.redirect_uri || redirectUri,
+              state: j.state || "",
+              at: Date.now(),
+            }));
+          } catch (e) { /* blocked */ }
+          window.location.assign(j.authorize_url);
+          return;
+        }
+        this.zhAuth.notice = this.t("zh_oauth_offline_hint");
+        this.auth.open = true;
+      } catch (e) {
+        this.zhAuth.notice = this.t("zh_oauth_offline_hint");
+        this.auth.open = true;
+      }
+      this.zhAuth.busy = false;
+    },
+    async handleZhihuOAuthCallback() {
+      let params = null;
+      try { params = new URLSearchParams(location.search || ""); } catch (e) { return; }
+      const code = String(params.get("authorization_code") || params.get("code") || "").trim();
+      const state = String(params.get("state") || "").trim();
+      const hasOAuthErr = params.has("error") || params.has("error_description");
+      if (!code && !hasOAuthErr) return;
+
+      let pending = null;
+      try {
+        pending = JSON.parse(sessionStorage.getItem("wi_zh_oauth_pending") || "null");
+        sessionStorage.removeItem("wi_zh_oauth_pending");
+      } catch (e) { pending = null; }
+
+      try {
+        ["code", "authorization_code", "state", "error", "error_description"].forEach((k) => params.delete(k));
+        const qs = params.toString();
+        const targetHash = location.hash || (pending && pending.hash) || "#/";
+        if (window.history && typeof window.history.replaceState === "function") {
+          window.history.replaceState(null, "", (location.pathname || "/") + (qs ? "?" + qs : "") + targetHash);
+        }
+      } catch (e) { /* non-fatal */ }
+
+      if (!code) {
+        this.zhAuth.notice = this.t("zh_oauth_offline_hint");
+        return;
+      }
+      this.zhAuth.busy = true;
+      this.zhAuth.err = "";
+      try {
+        const redirectUri = (pending && pending.redirectUri) || this.zhihuRedirectUri();
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 15000);
+        let r = null;
+        try {
+          r = await fetch(`${AI_URL}/oauth/exchange?${REGION}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ code, authorization_code: code, state, redirect_uri: redirectUri }),
+            signal: ctrl.signal,
+          });
+        } finally { clearTimeout(tm); }
+        const j = r ? await r.json().catch(() => ({})) : {};
+        if (r && r.ok && j && j.ok && j.oauth_token_session) {
+          const ttlSec = Math.max(60, Number(j.expires_in) || 7200);
+          this.zhAuth.signedIn = true;
+          this.zhAuth.sessionToken = String(j.oauth_token_session);
+          this.zhAuth.expiresAt = Date.now() + ttlSec * 1000;
+          this.zhAuth.profile = j.profile || {};
+          this.zhAuth.isAdmin = Boolean(j.is_admin && j.admin_token);
+          if (this.zhAuth.isAdmin) {
+            this.adm.token = String(j.admin_token);
+            try { sessionStorage.setItem("wi_adm_tok", this.adm.token); } catch (e) { /* blocked */ }
+          }
+          this.persistZhihuOAuthSession();
+        } else {
+          this.zhAuth.notice = this.t("zh_oauth_offline_hint");
+        }
+      } catch (e) {
+        this.zhAuth.notice = this.t("zh_oauth_offline_hint");
+      }
+      this.zhAuth.busy = false;
+    },
+    applyZhihuTopicsToDraft(topics) {
+      if (!this.setup || !this.setup.draft) return;
+      const cur = Array.isArray(this.setup.draft.zhihuTopics) ? this.setup.draft.zhihuTopics.slice() : [];
+      for (const raw of topics || []) {
+        const clean = String(raw || "").replace(/\u2014/g, "-").trim().slice(0, 64);
+        if (clean && !cur.includes(clean) && cur.length < 8) cur.push(clean);
+      }
+      this.setup.draft.zhihuTopics = cur;
+      this.store.baseProfile = Object.assign({}, this.store.baseProfile || {}, { zhihuTopics: cur.slice() });
+      if (this.kase && this.kase.id) {
+        this.store.profiles[this.kase.id] = Object.assign({}, this.store.profiles[this.kase.id] || {}, { zhihuTopics: cur.slice() });
+      }
+      this.save();
+    },
+    addZhihuTopic() {
+      const val = String(this.zhAuth.topicDraft || "").replace(/\u2014/g, "-").trim().slice(0, 64);
+      if (!val) return;
+      this.applyZhihuTopicsToDraft([val]);
+      this.zhAuth.topicDraft = "";
+    },
+    removeZhihuTopic(idx) {
+      if (!this.setup?.draft || !Array.isArray(this.setup.draft.zhihuTopics)) return;
+      this.setup.draft.zhihuTopics.splice(idx, 1);
+      const cur = this.setup.draft.zhihuTopics.slice();
+      this.store.baseProfile = Object.assign({}, this.store.baseProfile || {}, { zhihuTopics: cur });
+      if (this.kase && this.kase.id && this.store.profiles[this.kase.id]) {
+        this.store.profiles[this.kase.id].zhihuTopics = cur;
+      }
+      this.save();
+    },
+    clearZhihuTopics() {
+      if (this.setup?.draft) this.setup.draft.zhihuTopics = [];
+      this.store.baseProfile = Object.assign({}, this.store.baseProfile || {}, { zhihuTopics: [] });
+      if (this.kase && this.kase.id && this.store.profiles[this.kase.id]) {
+        this.store.profiles[this.kase.id].zhihuTopics = [];
+      }
+      this.zhAuth.notice = "";
+      this.save();
+    },
+    fallbackScenarioTopics() {
+      const k = this.kase;
+      const out = [];
+      for (const q of (k && k.queries) || []) {
+        const s = String(q || "").trim().slice(0, 48);
+        if (s && !out.includes(s) && out.length < 4) out.push(s);
+      }
+      if (!out.length && k && k.category) out.push(String(k.category));
+      return out;
+    },
+    async syncZhihuInterests() {
+      if (this.zhAuth.syncing) return;
+      if (!this.zhAuth.signedIn || !this.zhAuth.sessionToken) {
+        await this.startZhihuOAuth();
+        return;
+      }
+      this.zhAuth.syncing = true;
+      this.zhAuth.err = "";
+      this.zhAuth.notice = "";
+      try {
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 14000);
+        let r = null;
+        try {
+          r = await fetch(`${AI_URL}/oauth/user-signals?${REGION}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ oauth_token_session: this.zhAuth.sessionToken }),
+            signal: ctrl.signal,
+          });
+        } finally { clearTimeout(tm); }
+        const j = r ? await r.json().catch(() => ({})) : {};
+        if (r && r.status === 401) {
+          this.signOutZhihu();
+          this.zhAuth.notice = this.t("zh_oauth_offline_hint");
+          this.zhAuth.syncing = false;
+          return;
+        }
+        if (r && r.ok && j && j.ok && j.summary) {
+          this.zhAuth.signals = j;
+          this.persistZhihuOAuthSession();
+          const topics = Array.isArray(j.summary.topics) ? j.summary.topics : [];
+          if (topics.length) {
+            this.applyZhihuTopicsToDraft(topics);
+            this.zhAuth.notice = this.t("zh_sync_done", { n: topics.length, m: j.summary.availableCount ?? 0 });
+          } else {
+            this.zhAuth.notice = this.t("zh_sync_empty_ok");
+          }
+          this.zhAuth.syncing = false;
+          return;
+        }
+        const fb = this.fallbackScenarioTopics();
+        this.applyZhihuTopicsToDraft(fb);
+        this.zhAuth.notice = this.t("zh_sync_offline");
+      } catch (e) {
+        const fb = this.fallbackScenarioTopics();
+        this.applyZhihuTopicsToDraft(fb);
+        this.zhAuth.notice = this.t("zh_sync_offline");
+      }
+      this.zhAuth.syncing = false;
+    },
     scheduleCloudSave() {
       if (this.auth._tm) clearTimeout(this.auth._tm);
       this.auth._tm = setTimeout(() => this.syncToCloud(), 1400);
@@ -748,6 +1012,7 @@ function app() {
 
     // ---------- Slice 3: 4-Level Provenance, Multi-Case Synthesis, Causal Map & Insights ----------
     provenanceLevelOf(item) {
+      if (E && typeof E.classifyProvenance === "function") return E.classifyProvenance(item);
       if (!item || typeof item !== "object") return 3;
       const explicit = Number(item.provenanceLevel);
       if ([1, 2, 3, 4].includes(explicit)) return explicit;
@@ -758,6 +1023,49 @@ function app() {
       if (prov === "ai_generated" || prov === "hypothesis") return 3;
       if (prov === "simulated" || prov === "gameplay") return 4;
       return url && /^https:\/\//.test(url) ? 1 : 3;
+    },
+    drawerL3Items() {
+      const out = [];
+      const seen = new Set();
+      const push = (text, sub) => {
+        const clean = this.cleanInsightText(text);
+        if (!clean) return;
+        const key = clean.toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        out.push({ text: clean, sub: this.cleanInsightText(sub || "") });
+      };
+      const mcs = this.buildMultiCaseSynthesis();
+      for (const mi of ((mcs && mcs.missingInformation) || []).slice(0, 3)) push(mi.text, mi.sub);
+      if (this.hasRun) {
+        const curEv = this.ev();
+        if (curEv && curEv.why && curEv.why.text) push(this.f(curEv.why.text), this.f(curEv.title || ""));
+        const ml = this.memoryLedgerView();
+        for (const bs of ((ml && ml.blindSpots) || []).slice(-3)) push(bs.text || bs, "");
+      }
+      if (!out.length && this.kase && Array.isArray(this.kase.paths)) {
+        for (const p of this.kase.paths.slice(0, 2)) {
+          if (p.assumptions && p.assumptions[0]) push(p.assumptions[0], p.title || "");
+        }
+      }
+      return out.slice(0, 5);
+    },
+    drawerL4Items() {
+      const out = [];
+      if (this.hasRun) {
+        const curEv = this.ev();
+        if (curEv && curEv.title) {
+          out.push(this.cleanInsightText(this.f(curEv.title) + (curEv.prompt ? ": " + this.f(curEv.prompt) : "")));
+        }
+        for (const h of (this.run.history || []).slice(-5)) {
+          out.push(this.cleanInsightText(this.f(h.label) + (h.outcomeTitle ? " -> " + h.outcomeTitle : "")));
+        }
+      } else if (this.kase && Array.isArray(this.kase.paths)) {
+        for (const p of this.kase.paths.slice(0, 3)) {
+          out.push(this.cleanInsightText((p.title || p.id) + (p.summary ? ": " + p.summary : "")));
+        }
+      }
+      return out.filter(Boolean).slice(0, 5);
     },
     provenanceLabel(lvl) {
       const n = [1, 2, 3, 4].includes(Number(lvl)) ? Number(lvl) : 3;
@@ -1267,6 +1575,9 @@ function app() {
           trade: sv.profileNotes?.trade || "",
           refuse: sv.profileNotes?.refuse || "",
         },
+        zhihuTopics: Array.isArray(sv.zhihuTopics)
+          ? sv.zhihuTopics.slice()
+          : (Array.isArray(base.zhihuTopics) ? base.zhihuTopics.slice() : []),
         _meta: { skipped: false, updatedAt: Date.now() },
       };
       for (const f of k.profile || []) {
@@ -1501,6 +1812,7 @@ function app() {
         pushUniq(mat, Array.isArray(v) ? v.map(lab).join(", ") : (fl.options ? lab(v) : v));
       }
       if (d.profileNotes?.matters) pushUniq(mat, d.profileNotes.matters);
+      for (const zt of d.zhihuTopics || []) pushUniq(mat, zt);
       if (!mat.length && Array.isArray(dp?.matters)) dp.matters.forEach((x) => pushUniq(mat, x));
 
       const trd = [];
@@ -1528,10 +1840,53 @@ function app() {
       return { position: pos, matters: mat, trade: trd, refuse: ref };
     },
     countries() { return COUNTRIES[this.lang] || COUNTRIES.en; },
+    hasSavedProfile(cid) {
+      const id = cid || (this.kase && this.kase.id);
+      if (!id) return false;
+      const p = (this.store.profiles || {})[id];
+      return Boolean((p && Object.keys(p).length > 0) || this.store.baseProfile);
+    },
+    isProfileSkipped(cid) {
+      const id = cid || (this.kase && this.kase.id);
+      if (!id) return false;
+      const p = (this.store.profiles || {})[id];
+      if (!p || !Object.keys(p).length) return true;
+      if (p._meta && p._meta.skipped) return true;
+      return E && E.hasMeaningfulProfile ? !E.hasMeaningfulProfile(p) : false;
+    },
+    clearProfile(cid) {
+      const id = cid || (this.kase && this.kase.id);
+      if (id && this.store.profiles) {
+        const nextProfiles = Object.assign({}, this.store.profiles);
+        delete nextProfiles[id];
+        this.store.profiles = nextProfiles;
+      }
+      this.store.baseProfile = null;
+      this.save();
+      if (this.route.name === "setup" && this.hasCase) {
+        const blank = {
+          have: { runwayBand: "", runwayMonthsExact: "", networkStrength: "", obligations: [] },
+          protect: { stakes: [], dependentsLoad: "", nonNegotiables: [] },
+          trade: { acceptableSacrifices: [], lossBoundary: "", riskTolerance: "", acceptablePayCut: "" },
+          gain: { desiredOutcome: "", horizon: "", regretAvoidance: "", successDefinition: "" },
+          profileNotes: { position: "", matters: "", trade: "", refuse: "" },
+          zhihuTopics: [],
+          _meta: { skipped: false, updatedAt: Date.now() },
+        };
+        for (const f of this.kase.profile || []) {
+          blank[f.id] = Array.isArray(f.default) ? [] : "";
+          for (const fu of f.followUps || []) blank[fu.id] = "";
+        }
+        this.setup.draft = blank;
+        this.setup.editingBlock = "";
+      }
+      this.profileClearedToast = true;
+    },
     skipSetup() {
       const k = this.kase;
-      if (this.setup.draft && this.setup.draft._meta) this.setup.draft._meta.skipped = true;
-      this.store.profiles[k.id] = JSON.parse(JSON.stringify(this.setup.draft));
+      this.store.profiles[k.id] = {
+        _meta: { skipped: true, illustrativeDefaults: true, updatedAt: Date.now() },
+      };
       this.save();
       if (k.custom && !k.paths.length && !k.streaming) this.streamCustomRoads(k.id);
       this.go((k.custom ? "#/voices/" : "#/roads/") + k.id);
@@ -1548,6 +1903,7 @@ function app() {
       this.store.baseProfile = {
         have: { runwayBand: snap.have?.runwayBand || "", networkStrength: snap.have?.networkStrength || "", obligations: (snap.have?.obligations || []).slice() },
         protect: { stakes: (snap.protect?.stakes || []).slice(), nonNegotiables: (snap.protect?.nonNegotiables || []).slice() },
+        zhihuTopics: (snap.zhihuTopics || []).slice(),
       };
       this.save();
       if (k.custom && !k.paths.length && !k.streaming) this.streamCustomRoads(k.id);
@@ -1563,7 +1919,7 @@ function app() {
     },
 
     // ---------- Zhihu APIs + Action-Relevant Matching ----------
-    voiceTypeColor(t) { return { opportunity: "#1F6AD6", challenge: "#B9863A", risk: "#D0634B", contradiction: "#7775B9", experience: "#5E8C76", open_question: "#6B6E7E" }[t] || "#6B6E7E"; },
+    voiceTypeColor(t) { return { opportunity: "#3F7D58", challenge: "#B9863A", risk: "#D0634B", contradiction: "#8E5670", experience: "#4F6A60", open_question: "#6B6E7E" }[t] || "#6B6E7E"; },
     zhihuFor(name) {
       if (!this.ai.zhihu) return;
       if (name === "explore") this.loadHot();
@@ -1750,10 +2106,18 @@ function app() {
     formatLockReason(reason) {
       if (!reason) return this.t("locked_choice_lbl");
       if (typeof reason === "string") return reason;
+      if (reason.code === "need_runway_no_dep") return this.t("lock_need_runway_no_dep");
+      if (reason.code === "need_low_obligations") return this.t("lock_need_low_obligations");
       if (reason.code === "need_runway") return this.t("lock_need_runway");
       if (reason.code === "need_network") return this.t("lock_need_network");
       if (reason.code === "need_min") return this.t("lock_need_min", { ind: reason.indLabel || reason.indId || "", v: reason.minVal || 50 });
       return this.t("lock_need_condition");
+    },
+    turnPacing(evOverride) {
+      const ev = evOverride || this.ev();
+      if (!ev || !this.hasRun || !E || typeof E.classifyTurnPacing !== "function") return null;
+      const L = this.kase.custom ? this.kase.lang : this.lang;
+      return E.classifyTurnPacing(this.kase, this.run, ev, L);
     },
     formatScaleNote(adj) {
       if (!adj) return "";
@@ -1908,7 +2272,34 @@ function app() {
           .catch(() => { if (this.beat === myBeat) myBeat.wiBusy = false; });
       }
     },
+    continueBreather() {
+      this.breather = null;
+      this.resetPlayCardScroll();
+      const curEv = this.ev(), path = this.pathOf(this.run);
+      if (_worldPlay && curEv && _worldPlay.syncTurn) {
+        const rawTurn = {
+          zone: curEv.zone || (path && path.zone) || "transit_bridge",
+          action: curEv.action || "look_horizon",
+          mood: curEv.mood || (path && path.mood) || "day",
+          actorMode: curEv.actorMode || (path && path.actorMode) || (this.kase.duo ? "duo_close" : "solo"),
+          prop: curEv.prop || (path && path.prop) || "none",
+        };
+        const normTurn = window.WhatIfWorld3D && window.WhatIfWorld3D.normalizeSceneSpec
+          ? window.WhatIfWorld3D.normalizeSceneSpec(rawTurn, this.kase, curEv)
+          : rawTurn;
+        _worldPlay.syncTurn(normTurn, {
+          turnIndex: (this.run.history || []).length,
+          chapterChanged: false,
+          hasSpeaker: Boolean(this.turnPerspective(curEv)),
+          atMilestone: this.atMilestone(),
+        });
+      }
+    },
     async nextMoment() {
+      if (this.breather && !this.beat) {
+        this.continueBreather();
+        return;
+      }
       const b = this.beat; if (!b || b.wait) return;
       if (b.cid) {
         const k = this.kase, c = this.choices().find((x) => x.id === b.cid);
@@ -1933,14 +2324,26 @@ function app() {
       this.hoverChoice = null; this.more = false; this.cardDrawer = ""; this.timelineOpen = false;
       this.resetPlayCardScroll();
       if (this.run.status === "ended") {
+        this.breather = null;
         this.triggerReceiptReveal();
         if (_worldPlay) _worldPlay.walkTo("horizon_overlook", "look_horizon", "dawn", this.kase.duo ? "duo_close" : "solo", "compass", { isEnding: true, band: "high" });
         if (this.kase.custom && this.ai.v7 && !this.run.conclusion) this.loadConclusion();
       } else {
         const curEv = this.ev(), path = this.pathOf(this.run);
+        const L = this.kase.custom ? this.kase.lang : this.lang;
+        if (curEv && E.shouldInsertBreather && E.shouldInsertBreather(this.kase, this.run, curEv)) {
+          this.breather = E.buildJourneyBreather(this.kase, this.run, curEv, {
+            lang: L,
+            sceneCaption: curEv.scene && curEv.scene.caption ? this.f(curEv.scene.caption) : "",
+            perspective: this.turnPerspective(curEv),
+            blindSpot: this.turnBlindSpot(curEv),
+          });
+        } else {
+          this.breather = null;
+        }
         if (_worldPlay && curEv && _worldPlay.syncTurn) {
           const prevEv = b && b.evRef;
-          const chapterChanged = Boolean(prevEv && curEv && (prevEv.chapter_id || prevEv.chapter) !== (curEv.chapter_id || curEv.chapter));
+          const chapterChanged = Boolean(this.breather || (prevEv && curEv && (prevEv.chapter_id || prevEv.chapter) !== (curEv.chapter_id || curEv.chapter)));
           const rawTurn = {
             zone: curEv.zone || (path && path.zone) || "transit_bridge",
             action: curEv.action || "look_horizon",
@@ -1973,7 +2376,7 @@ function app() {
       }
       const ended = E.finishAtMilestone(this.kase, curRun);
       this.store.runs = Object.assign({}, this.store.runs, { [ended.id]: ended }); this.save();
-      this.beat = null; this.hoverChoice = null; this.more = false; this.walking = false; this.cardDrawer = ""; this.timelineOpen = false;
+      this.beat = null; this.breather = null; this.hoverChoice = null; this.more = false; this.walking = false; this.cardDrawer = ""; this.timelineOpen = false;
       this.resetPlayCardScroll();
       this.triggerReceiptReveal();
       if (_worldPlay) _worldPlay.walkTo("horizon_overlook", "look_horizon", "dawn", this.kase.duo ? "duo_close" : "solo", "compass", { isEnding: true, band: "high" });
@@ -2114,6 +2517,13 @@ function app() {
       const paidItems = (rc.pay || []).filter((p) => p.category !== "opportunity");
       const paidShown = (paidItems.length ? paidItems : (rc.pay || [])).slice(0, 2);
       const longItems = (rc.pay || []).filter((p) => p.horizon === "long_term" && !forgoneItems.includes(p) && !paidShown.includes(p));
+      const anyLongItem = (rc.pay || []).find((p) => p.horizon === "long_term");
+      const conc = this.activeConclusion();
+      const longFallback = pick(longItems, 1)
+        || (conc && conc.sacrificed && conc.sacrificed.longTerm ? this.cleanInsightText(conc.sacrificed.longTerm) : "")
+        || (anyLongItem && anyLongItem.label ? anyLongItem.label : "")
+        || (rc.unexpectedPrice && rc.unexpectedPrice.description ? rc.unexpectedPrice.description : "")
+        || (rc.unexpectedPrice && rc.unexpectedPrice.title ? rc.unexpectedPrice.title : "");
       const risks = (rc.risksOccurred || []).concat(rc.risksRemaining || []);
       const rows = [
         { key: "path", label: this.t("rc_hl_path"), value: rc.pathTitle || (path && path.title) || "", tone: "cobalt" },
@@ -2122,7 +2532,7 @@ function app() {
         { key: "risk", label: this.t("rc_hl_risk"), value: pick(risks, 1), tone: "persimmon", count: risks.length },
         { key: "forgone", label: this.t("rc_hl_forgone"), value: forgone, tone: "mauve" },
         { key: "remains", label: this.t("rc_hl_remains"), value: pick(rc.remains, 2), tone: "sage", count: (rc.remains || []).length },
-        { key: "long", label: this.t("rc_hl_long"), value: pick(longItems, 1) || (rc.unexpectedPrice && rc.unexpectedPrice.title) || "", tone: "after" },
+        { key: "long", label: this.t("rc_hl_long"), value: longFallback, tone: "after" },
       ];
       return rows.filter((r) => r.value);
     },
@@ -2153,10 +2563,10 @@ function app() {
     key(e) {
       if (this.route.name !== "play" || this.ask.open || e.ctrlKey || e.metaKey || e.altKey) return;
       if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "")) return;
-      if (this.beat && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); this.nextMoment(); return; }
+      if ((this.beat || this.breather) && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); this.nextMoment(); return; }
       const i = "1234".indexOf(e.key);
       const cs = this.choices();
-      if (!this.beat && i >= 0 && cs[i]) { e.preventDefault(); this.choose(cs[i].id); }
+      if (!this.beat && !this.breather && i >= 0 && cs[i]) { e.preventDefault(); this.choose(cs[i].id); }
     },
     structuredProfile(k) {
       const p = this.prof(k.id);
@@ -2611,6 +3021,16 @@ function app() {
             note: clean((row.priorityAlignment && row.priorityAlignment.note) || ""),
           },
           risksRemaining: (row.risksRemaining || []).map(clean),
+          receiptHighlights: row.receiptHighlights ? {
+            chosenPath: clean(row.receiptHighlights.chosenPath),
+            gained: (row.receiptHighlights.gained || []).map(clean).filter(Boolean),
+            paid: (row.receiptHighlights.paid || []).map(clean).filter(Boolean),
+            risksAccepted: (row.receiptHighlights.risksAccepted || []).map(clean).filter(Boolean),
+            forgone: (row.receiptHighlights.forgone || []).map(clean).filter(Boolean),
+            remains: (row.receiptHighlights.remains || []).map(clean).filter(Boolean),
+            longTerm: clean(row.receiptHighlights.longTerm || ""),
+          } : null,
+          epistemicLevel: row.epistemicLevel || (row.isCustomPath ? 4 : 3),
           playedRun: row.playedRun ? {
             runId: row.playedRun.runId,
             status: row.playedRun.status,
@@ -2978,6 +3398,8 @@ function app() {
           step: "submitted",
           realityMatch: existing.realityMatch || "partial",
           hasPersonalExperience: existing.hasPersonalExperience || "",
+          perspectiveType: existing.perspectiveType || "personal_experience",
+          consentScope: existing.consentScope || "anonymous_review",
           expanded: true,
           diffTags: existing.whatWasDifferent || [],
           diffNote: existing.whatWasDifferentNote || "",
@@ -2989,7 +3411,7 @@ function app() {
           optionalContext: existing.optionalContext || { timePeriod: "", financialRange: "", roleIndustry: "", responsibilities: "" },
           attributionMode: (existing.attribution && existing.attribution.mode) || "anonymous",
           pseudonym: (existing.attribution && existing.attribution.displayName) || "",
-          visibilityIntent: "submit_for_review",
+          visibilityIntent: existing.consentScope === "private_device" ? "private_only" : "submit_for_review",
           busy: false,
           err: "",
           result: existing,
@@ -3000,6 +3422,8 @@ function app() {
           step: "rating",
           realityMatch: "",
           hasPersonalExperience: "",
+          perspectiveType: "personal_experience",
+          consentScope: "anonymous_review",
           expanded: false,
           diffTags: [],
           diffNote: "",
@@ -3018,6 +3442,23 @@ function app() {
         };
       }
     },
+    setContribPerspective(persp) {
+      this.contrib.perspectiveType = persp;
+      this.contrib.hasPersonalExperience = persp === "personal_experience" ? "yes" : (persp === "observed_other" ? "related" : "unsure");
+    },
+    setConsentScope(scope) {
+      this.contrib.consentScope = scope;
+      if (scope === "private_device") {
+        this.contrib.visibilityIntent = "private_only";
+        this.contrib.attributionMode = "anonymous";
+      } else if (scope === "attributed_review") {
+        this.contrib.visibilityIntent = "submit_for_review";
+        this.contrib.attributionMode = this.auth.user ? "account" : "pseudonym";
+      } else {
+        this.contrib.visibilityIntent = "submit_for_review";
+        this.contrib.attributionMode = "anonymous";
+      }
+    },
     startContribution(realityMatch) {
       const expMap = {
         accurate: "yes",
@@ -3026,9 +3467,18 @@ function app() {
         domain_knowledge: "related",
         unsure: "unsure",
       };
+      const perspMap = {
+        accurate: "personal_experience",
+        partial: "personal_experience",
+        different: "personal_experience",
+        domain_knowledge: "observed_other",
+        unsure: "general_opinion",
+      };
       this.contrib.runId = this.hasRun ? this.run.id : "";
       this.contrib.realityMatch = realityMatch;
       this.contrib.hasPersonalExperience = expMap[realityMatch] || "unsure";
+      this.contrib.perspectiveType = perspMap[realityMatch] || "personal_experience";
+      if (!this.contrib.consentScope) this.contrib.consentScope = "anonymous_review";
       if (realityMatch === "partial" || realityMatch === "different" || realityMatch === "domain_knowledge") {
         this.contrib.step = "form";
         this.contrib.expanded = true;
@@ -3096,6 +3546,7 @@ function app() {
       this.contrib.busy = true;
       this.contrib.err = "";
 
+      const consentScope = this.contrib.consentScope || "anonymous_review";
       const payload = {
         caseId: k.id,
         caseTitle: this.displayTitle(k),
@@ -3106,6 +3557,9 @@ function app() {
         lang: L,
         realityMatch: this.contrib.realityMatch || "partial",
         hasPersonalExperience: this.contrib.hasPersonalExperience || "yes",
+        perspectiveType: this.contrib.perspectiveType || "personal_experience",
+        consentScope,
+        visibilityIntent: consentScope === "private_device" ? "private_only" : (this.contrib.visibilityIntent || "submit_for_review"),
         whatWasDifferent: (this.contrib.diffTags || []).slice(),
         whatWasDifferentNote: String(this.contrib.diffNote || "").trim(),
         whatActuallyHappened: actualCombined,
@@ -3118,10 +3572,10 @@ function app() {
       const localAnalysis = E.analyzeContributionLocal(k, r, payload, L);
       let finalAnalysis = localAnalysis;
       let contributionId = "ct_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
-      let modStatus = localAnalysis.moderationStatus || "pending_review";
+      let modStatus = localAnalysis.moderationStatus || (consentScope === "private_device" ? "private" : "pending_review");
       let rejectedByServer = false;
 
-      if (this.ai.ok) {
+      if (this.ai.ok && consentScope !== "private_device") {
         try {
           const feltMap = { accurate: "yes", partial: "partial", different: "no", domain_knowledge: "knowledge_only", unsure: "unsure" };
           const d = await aiCall("contribute", {
@@ -3160,8 +3614,14 @@ function app() {
         return;
       }
 
-      const attrMode = this.contrib.attributionMode === "pseudonym" ? "pseudonym" : (this.contrib.attributionMode === "account" && this.auth.user ? "account" : "anonymous");
-      const attrName = attrMode === "pseudonym"
+      const attrMode = consentScope === "private_device"
+        ? "private"
+        : (this.contrib.attributionMode === "pseudonym"
+          ? "pseudonym"
+          : (this.contrib.attributionMode === "account" && this.auth.user ? "account" : "anonymous"));
+      const attrName = attrMode === "private"
+        ? this.t("contrib_consent_priv")
+        : attrMode === "pseudonym"
         ? (String(this.contrib.pseudonym || "").trim() || this.t("contrib_attr_pseudo"))
         : attrMode === "account" && this.auth.user
         ? this.auth.user.display
@@ -3178,6 +3638,8 @@ function app() {
         lang: L,
         realityMatch: payload.realityMatch,
         hasPersonalExperience: payload.hasPersonalExperience,
+        perspectiveType: payload.perspectiveType,
+        consentScope,
         whatWasDifferent: payload.whatWasDifferent,
         whatWasDifferentNote: payload.whatWasDifferentNote,
         whatActuallyHappened: payload.whatActuallyHappened,
@@ -3186,7 +3648,9 @@ function app() {
         optionalContext: payload.optionalContext,
         followUpAnswer: payload.followUpAnswer,
         attribution: { mode: attrMode, displayName: attrName },
-        consentGiven: true,
+        consentGiven: consentScope !== "private_device",
+        provenanceLevel: 4,
+        isVerifiedL1: false,
         analysis: finalAnalysis,
         moderationStatus: modStatus,
         sharedCatalogEligible: false,

@@ -1212,7 +1212,7 @@ def test_slice4_price_receipt_all_33_cases_and_personalization():
       hasPendingDelayedRisk: rcStrict.risksRemaining.some((rk) => rk.label.includes('Delayed board audit')),
     }));
     """)
-    assert out["tested"] == 99
+    assert out["tested"] == 102
     assert out["failures"] == []
     assert out["strictUnexp"]["tiedToNonNegotiable"] is True
     assert out["strictUnexp"]["nonNegotiableId"] in ("relationship_trust", "financial_floor")
@@ -2060,6 +2060,583 @@ def test_wave2a_world3d_waypoints_camera_and_zero_purple_capsules():
     assert out["d2"] > 1.3
     assert out["d3"] > 1.3
     assert set(out["shots"]) == set(out["shotModes"])
+
+
+# =========================================================================
+# WAVE 2B TESTS: Dossier Impact, Breathers, L1-L4 Provenance & Consent Loop
+# =========================================================================
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_wave2b_contrasting_dossier_profiles_skip_and_clear():
+    out = _run_node("""
+    const fs = require('fs');
+    const vm = require('vm');
+    const E = require('./static/engine.js');
+    const je = JSON.parse(fs.readFileSync('./static/data/en/jaycent_elyssa.json', 'utf8'));
+    const cafe = JSON.parse(fs.readFileSync('./static/data/en/brick_cafe.json', 'utf8'));
+
+    const highProf = {
+      have: { runwayBand: 'long', networkStrength: 'strong', obligations: [] },
+      trade: { riskTolerance: 'high' },
+      protect: { stakes: [], nonNegotiables: [] },
+    };
+    const tightProf = {
+      have: { runwayBand: 'short', networkStrength: 'limited', obligations: ['dependents', 'debt'] },
+      trade: { riskTolerance: 'low' },
+      protect: { stakes: ['family_duty'], nonNegotiables: ['family_time', 'financial_floor', 'health_sleep'] },
+    };
+
+    const rJeHigh = E.startRun(je, 'A', highProf, { seed: 42 });
+    const rJeTight = E.startRun(je, 'A', tightProf, { seed: 42 });
+    const rCafeHigh = E.startRun(cafe, 'A', highProf, { seed: 42 });
+    const rCafeTight = E.startRun(cafe, 'A', tightProf, { seed: 42 });
+
+    const cCafeHigh0 = E.choiceAvailability(cafe, rCafeHigh);
+    const cCafeTight0 = E.choiceAvailability(cafe, rCafeTight);
+    const cushionHigh = cCafeHigh0.find((r) => r.choice.id === 'c_prof_cushion');
+    const cushionTight = cCafeTight0.find((r) => r.choice.id === 'c_prof_cushion');
+
+    const finIndId = cafe.indicators[0].id;
+    const scHigh = E.scaleDeltasWithProfile(rCafeHigh, cafe, { [finIndId]: -10 });
+    const scTight = E.scaleDeltasWithProfile(rCafeTight, cafe, { [finIndId]: -10 });
+
+    // Advance one step on tightProf to inspect mid-game Non-Negotiable conflict trigger
+    const visTight0 = E.visibleChoices(cafe, rCafeTight);
+    const rCafeTight1 = E.choose(cafe, rCafeTight, visTight0[0].id);
+    const cCafeTight1 = E.visibleChoices(cafe, rCafeTight1);
+    const anyNnMidGame = cCafeTight1.some((c) => E.precheckChoiceConflict(cafe, rCafeTight1, c).length >= 1);
+
+    // Test skipSetup() + clearProfile() in game.js
+    const sandbox = {
+      window: {
+        WhatIfEngine: E,
+        WhatIfArt: { scene: () => '', kindOf: () => 'rise', icon: () => '', COLOR: {}, wiIcon: () => '' },
+        WhatIfViz: {},
+        WI_STORY: {},
+        location: { search: '', hash: '#/setup/brick_cafe' },
+      },
+      location: { search: '', hash: '#/setup/brick_cafe' },
+      document: { documentElement: { lang: 'en' } },
+      localStorage: { getItem: () => null, setItem: () => {} },
+      sessionStorage: { getItem: () => null, setItem: () => {} },
+      navigator: { language: 'en' },
+      URLSearchParams,
+      setTimeout: (fn) => fn(),
+      console,
+    };
+    vm.runInNewContext(fs.readFileSync('./static/i18n4.js', 'utf8'), sandbox);
+    vm.runInNewContext(fs.readFileSync('./static/game.js', 'utf8'), sandbox);
+    const a = sandbox.window.app();
+    a.lang = 'en';
+    a.cases = { brick_cafe: cafe };
+    a.route = { name: 'setup', id: 'brick_cafe', run: null };
+    a.skipSetup();
+    const skippedFlag = a.isProfileSkipped('brick_cafe');
+    const meaningfulAfterSkip = E.hasMeaningfulProfile(a.store.profiles.brick_cafe);
+    const rCafeSkip = E.startRun(cafe, 'A', a.store.profiles.brick_cafe, { seed: 42 });
+    const skipPFlags = (rCafeSkip.flags || []).filter((k) => k.startsWith('p_'));
+
+    // Save real profile then clear it
+    a.store.profiles.brick_cafe = E.normalizeProfile(highProf, cafe);
+    a.store.baseProfile = { have: { runwayBand: 'long' } };
+    const savedBeforeClear = a.hasSavedProfile('brick_cafe');
+    const skippedWhenSaved = a.isProfileSkipped('brick_cafe');
+    a.clearProfile('brick_cafe');
+    const savedAfterClear = a.hasSavedProfile('brick_cafe');
+
+    console.log(JSON.stringify({
+      jeVarsDiff: JSON.stringify(rJeHigh.startVars) !== JSON.stringify(rJeTight.startVars),
+      cafeVarsDiff: JSON.stringify(rCafeHigh.startVars) !== JSON.stringify(rCafeTight.startVars),
+      scaleDiff: scHigh.deltas[finIndId] !== scTight.deltas[finIndId] && scTight.deltas[finIndId] < scHigh.deltas[finIndId],
+      cushionHighUnlocked: Boolean(cushionHigh && cushionHigh.available && cushionHigh.unlockedByProfile),
+      cushionHighEnLabel: cushionHigh ? cushionHigh.choice.label : '',
+      cushionTightLockedCode: cushionTight && !cushionTight.available && cushionTight.lockReason ? cushionTight.lockReason.code : null,
+      anyNnMidGame,
+      skippedFlag,
+      meaningfulAfterSkip,
+      skipPFlagsLen: skipPFlags.length,
+      skipEqualsNeutralVars: JSON.stringify(rCafeSkip.startVars) === JSON.stringify(E.startRun(cafe, 'A', null, { seed: 42 }).startVars),
+      savedBeforeClear,
+      skippedWhenSaved,
+      savedAfterClear,
+    }));
+    """)
+    assert out["jeVarsDiff"] is True
+    assert out["cafeVarsDiff"] is True
+    assert out["scaleDiff"] is True
+    assert out["cushionHighUnlocked"] is True
+    assert "Deploy reserve cushion" in out["cushionHighEnLabel"]
+    assert out["cushionTightLockedCode"] == "need_runway_no_dep"
+    assert out["anyNnMidGame"] is True
+    assert out["skippedFlag"] is True
+    assert out["meaningfulAfterSkip"] is False
+    assert out["skipPFlagsLen"] == 0
+    assert out["skipEqualsNeutralVars"] is True
+    assert out["savedBeforeClear"] is True
+    assert out["skippedWhenSaved"] is False
+    assert out["savedAfterClear"] is False
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_wave2b_journey_pacing_and_cinematic_breathers():
+    out = _run_node("""
+    const fs = require('fs');
+    const vm = require('vm');
+    const E = require('./static/engine.js');
+    const cafe = JSON.parse(fs.readFileSync('./static/data/en/brick_cafe.json', 'utf8'));
+
+    let run = E.startRun(cafe, 'A', null, { seed: 42 });
+    const breatherAt0 = E.shouldInsertBreather(cafe, run, E.currentEvent(cafe, run));
+    const ch0 = E.visibleChoices(cafe, run)[0];
+    run = E.choose(cafe, run, ch0.id);
+    const ev1 = E.currentEvent(cafe, run);
+    const breatherAt1 = E.shouldInsertBreather(cafe, run, ev1);
+    const bEn = E.buildJourneyBreather(cafe, run, ev1, { lang: 'en' });
+    const bZh = E.buildJourneyBreather(cafe, run, ev1, { lang: 'zh' });
+    const bVi = E.buildJourneyBreather(cafe, run, ev1, { lang: 'vi' });
+
+    const cpRun = Object.assign({}, run, { pathId: 'CP1' });
+    const breatherOnCp = E.shouldInsertBreather(cafe, cpRun, ev1);
+
+    const pAction = E.classifyTurnPacing(cafe, { history: [1] }, { prompt: 'How do you prepare the lease terms?' }, 'en');
+    const pReflect = E.classifyTurnPacing(cafe, { history: [1, 2] }, { prompt: 'Looking back, what matters most to weigh?' }, 'en');
+    const pDecision = E.classifyTurnPacing(cafe, { history: [] }, { prompt: 'Which path do you choose?' }, 'en');
+
+    // Verify game.js choose() -> nextMoment() -> breather -> continueBreather()
+    const sandbox = {
+      window: {
+        WhatIfEngine: E,
+        WhatIfArt: { scene: () => '', kindOf: () => 'rise', icon: () => '', COLOR: {}, wiIcon: () => '' },
+        WhatIfViz: {},
+        WI_STORY: {},
+        location: { search: '', hash: '#/play/brick_cafe' },
+      },
+      location: { search: '', hash: '#/play/brick_cafe' },
+      document: { documentElement: { lang: 'en' } },
+      localStorage: { getItem: () => null, setItem: () => {} },
+      sessionStorage: { getItem: () => null, setItem: () => {} },
+      navigator: { language: 'en' },
+      URLSearchParams,
+      setTimeout: (fn) => fn(),
+      console,
+    };
+    vm.runInNewContext(fs.readFileSync('./static/i18n4.js', 'utf8'), sandbox);
+    vm.runInNewContext(fs.readFileSync('./static/game.js', 'utf8'), sandbox);
+    const a = sandbox.window.app();
+    a.lang = 'en';
+    a.cases = { brick_cafe: cafe };
+    const rPlay = E.startRun(cafe, 'A', null, { seed: 42 });
+    a.route = { name: 'play', id: 'brick_cafe', run: rPlay.id };
+    a.store.runs = { [rPlay.id]: rPlay };
+
+    (async () => {
+      await a.choose(E.visibleChoices(cafe, a.run)[0].id);
+      const hasBeatAfterPick = Boolean(a.beat && !a.breather);
+      await a.nextMoment();
+      const hasBreatherAfterStep1 = Boolean(!a.beat && a.breather && a.breather.sceneObservation);
+      a.continueBreather();
+      const readyForStep2Choices = Boolean(!a.beat && !a.breather && a.choices().length >= 2);
+
+      const blob = JSON.stringify({ bEn, bZh, bVi });
+      console.log(JSON.stringify({
+        breatherAt0,
+        breatherAt1,
+        breatherOnCp,
+        bEnValid: Boolean(bEn && bEn.isBreather && bEn.kicker && bEn.sceneObservation && bEn.ctaLabel),
+        bZhValid: Boolean(bZh && bZh.isBreather && bZh.kicker && bZh.sceneObservation && bZh.ctaLabel),
+        bViValid: Boolean(bVi && bVi.isBreather && bVi.kicker && bVi.sceneObservation && bVi.ctaLabel),
+        kinds: [pAction.promptKind, pReflect.promptKind, pDecision.promptKind],
+        hasBeatAfterPick,
+        hasBreatherAfterStep1,
+        readyForStep2Choices,
+        hasEmDash: blob.includes(String.fromCharCode(0x2014)),
+      }));
+    })();
+    """)
+    assert out["breatherAt0"] is False
+    assert out["breatherAt1"] is True
+    assert out["breatherOnCp"] is False
+    assert out["bEnValid"] is True
+    assert out["bZhValid"] is True
+    assert out["bViValid"] is True
+    assert out["kinds"] == ["action", "reflection", "decision"]
+    assert out["hasBeatAfterPick"] is True
+    assert out["hasBreatherAfterStep1"] is True
+    assert out["readyForStep2Choices"] is True
+    assert out["hasEmDash"] is False
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_wave2b_four_level_provenance_and_strict_l1_isolation():
+    out = _run_node("""
+    const fs = require('fs');
+    const vm = require('vm');
+    const E = require('./static/engine.js');
+    const je = JSON.parse(fs.readFileSync('./static/data/en/jaycent_elyssa.json', 'utf8'));
+
+    const pL1 = E.classifyProvenance({ url: 'https://www.zhihu.com/question/12345/answer/67890', author: 'Elyssa', provenance: 'sourced_experience' });
+    const pSpoofContrib = E.classifyProvenance({
+      consentScope: 'anonymous_review',
+      moderationStatus: 'pending_review',
+      isVerifiedL1: false,
+      url: 'https://www.zhihu.com/question/99999/answer/11111',
+      author: 'Anon',
+    });
+    const pCustomPath = E.classifyProvenance({ isCustomPath: true, title: 'Forked path' });
+    const pAiSynth = E.classifyProvenance({ provenance: 'ai_synthesis' });
+    const pBridge = E.classifyProvenance({ provenance: 'reasoned_bridge' });
+    const pHypo = E.classifyProvenance({ provenance: 'hypothetical_scenario' });
+
+    const sandbox = {
+      window: {
+        WhatIfEngine: E,
+        WhatIfArt: { scene: () => '', kindOf: () => 'rise', icon: () => '', COLOR: {}, wiIcon: () => '' },
+        WhatIfViz: {},
+        WI_STORY: {},
+        location: { search: '', hash: '#/play/jaycent_elyssa' },
+      },
+      location: { search: '', hash: '#/play/jaycent_elyssa' },
+      document: { documentElement: { lang: 'en' } },
+      localStorage: { getItem: () => null, setItem: () => {} },
+      sessionStorage: { getItem: () => null, setItem: () => {} },
+      navigator: { language: 'en' },
+      URLSearchParams,
+      console,
+    };
+    vm.runInNewContext(fs.readFileSync('./static/i18n4.js', 'utf8'), sandbox);
+    vm.runInNewContext(fs.readFileSync('./static/game.js', 'utf8'), sandbox);
+    const a = sandbox.window.app();
+    a.cases = { jaycent_elyssa: je };
+    const r1 = E.startRun(je, 'A', null, { seed: 42 });
+    a.route = { name: 'play', id: 'jaycent_elyssa', run: r1.id };
+    a.store.runs = { [r1.id]: r1 };
+
+    const labelsByLang = {};
+    for (const lg of ['en', 'zh', 'vi']) {
+      a.lang = lg;
+      labelsByLang[lg] = [1, 2, 3, 4].map((lv) => a.provenanceLabel(lv));
+    }
+    a.lang = 'en';
+    const l3Count = a.drawerL3Items().length;
+    const l4Count = a.drawerL4Items().length;
+
+    console.log(JSON.stringify({
+      levelsCount: Object.keys(E.PROVENANCE_LEVELS).length,
+      l1Lvl: pL1,
+      spoofLvl: pSpoofContrib,
+      customPathLvl: pCustomPath,
+      aiSynthLvl: pAiSynth,
+      bridgeLvl: pBridge,
+      hypoLvl: pHypo,
+      labelsByLang,
+      l3Count,
+      l4Count,
+    }));
+    """)
+    assert out["levelsCount"] == 4
+    assert out["l1Lvl"] == 1
+    assert out["spoofLvl"] == 4
+    assert out["customPathLvl"] == 4
+    assert out["aiSynthLvl"] == 2
+    assert out["bridgeLvl"] == 3
+    assert out["hypoLvl"] == 4
+    assert out["labelsByLang"]["en"] == [
+        "L1 · Sourced Experience",
+        "L2 · AI Synthesis",
+        "L3 · Reasoned Bridge",
+        "L4 · Hypothetical Scenario",
+    ]
+    assert len(out["labelsByLang"]["zh"]) == 4 and all(lbl.startswith(f"L{i+1}") for i, lbl in enumerate(out["labelsByLang"]["zh"]))
+    assert len(out["labelsByLang"]["vi"]) == 4 and all(lbl.startswith(f"L{i+1}") for i, lbl in enumerate(out["labelsByLang"]["vi"]))
+    assert out["l3Count"] >= 1
+    assert out["l4Count"] >= 1
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_wave2b_consent_aware_contribution_and_compare_receipt_highlights():
+    for rel in (
+        "static/engine.js",
+        "static/game.js",
+        "static/i18n4.js",
+        "static/index.html",
+        "static/game.css",
+    ):
+        txt = (ROOT / rel).read_text(encoding="utf-8")
+        assert "\u2014" not in txt, f"Forbidden em dash in {rel}"
+
+    out = _run_node("""
+    const fs = require('fs');
+    const vm = require('vm');
+    const E = require('./static/engine.js');
+    const je = JSON.parse(fs.readFileSync('./static/data/en/jaycent_elyssa.json', 'utf8'));
+
+    const privA = E.analyzeContributionLocal(je, null, {
+      realityMatch: 'partial',
+      perspectiveType: 'personal_experience',
+      consentScope: 'private_device',
+      whatWasDifferent: ['practical_constraint'],
+      whatActuallyHappened: 'Our regional bank froze escrow release for 45 days until local tax clearance arrived.',
+      whatShouldInclude: ['alt_outcome'],
+    }, 'en');
+
+    const anonA = E.analyzeContributionLocal(je, null, {
+      realityMatch: 'partial',
+      perspectiveType: 'observed_other',
+      consentScope: 'anonymous_review',
+      whatActuallyHappened: 'Watched a peer team face a 60-day regulatory hold during expansion.',
+    }, 'en');
+
+    const attrA = E.analyzeContributionLocal(je, null, {
+      realityMatch: 'domain_knowledge',
+      perspectiveType: 'general_opinion',
+      consentScope: 'attributed_review',
+      pseudonym: 'OpsLeadSG',
+      whatActuallyHappened: 'Cross-border diligence normally requires local counsel sign-off first.',
+    }, 'en');
+
+    // Custom path L4 metadata + Compare receiptHighlights
+    const cpEval = E.evaluateCustomPathInput(
+      je, null, { have: { runwayBand: 'long' } },
+      'Structure a 90-day pilot joint venture before full equity transfer',
+      { lang: 'en' }
+    );
+    let run0 = E.startRun(je, 'A', null, { seed: 42 });
+    run0 = E.choose(je, run0, E.visibleChoices(je, run0)[0].id);
+    const branch = E.buildLocalCustomPathBranch(
+      je, run0, null,
+      'Structure a 90-day pilot joint venture before full equity transfer',
+      { lang: 'en', pathId: 'CP1' }
+    );
+    const merged = Object.assign({}, je, {
+      paths: [...je.paths, branch.pathObj],
+      events: Object.assign({}, je.events, branch.events),
+      endings: [...branch.endings, ...je.endings],
+    });
+    let forked = E.forkCustomBranch(merged, run0, branch);
+    while (forked.status === 'active') {
+      forked = E.choose(merged, forked, E.visibleChoices(merged, forked)[0].id);
+    }
+    const cmp = E.buildPathComparison(merged, [forked], { lang: 'en' });
+    const cpCmp = cmp.allPaths.find((p) => p.pathId === 'CP1');
+
+    // Verify private_device submitContribution skips network fetch
+    let fetchCount = 0;
+    const sandbox = {
+      window: {
+        WhatIfEngine: E,
+        WhatIfArt: { scene: () => '', kindOf: () => 'rise', icon: () => '', COLOR: {}, wiIcon: () => '' },
+        WhatIfViz: {},
+        WI_STORY: {},
+        location: { search: '', hash: '#/play/jaycent_elyssa' },
+      },
+      location: { search: '', hash: '#/play/jaycent_elyssa' },
+      document: { documentElement: { lang: 'en' } },
+      localStorage: { getItem: () => null, setItem: () => {} },
+      sessionStorage: { getItem: () => null, setItem: () => {} },
+      navigator: { language: 'en' },
+      URLSearchParams,
+      fetch: async () => { fetchCount += 1; return { ok: true, json: async () => ({ ok: true }) }; },
+      console,
+    };
+    vm.runInNewContext(fs.readFileSync('./static/i18n4.js', 'utf8'), sandbox);
+    vm.runInNewContext(fs.readFileSync('./static/game.js', 'utf8'), sandbox);
+    const WI4 = sandbox.window.WI4;
+    const a = sandbox.window.app();
+    a.lang = 'en';
+    a.cases = { jaycent_elyssa: je };
+    a.route = { name: 'play', id: 'jaycent_elyssa', run: forked.id };
+    a.store.runs = { [forked.id]: forked };
+    a.ai = { ok: true, checked: true };
+
+    const wave2bKeys = [
+      'prov_l1_lbl', 'prov_l2_lbl', 'prov_l3_lbl', 'prov_l4_lbl', 'prov_honesty_note',
+      'dz_clear_btn', 'dz_assumed_badge', 'dz_assumed_note', 'lock_need_runway_no_dep',
+      'breather_kicker', 'breather_env_lbl', 'breather_cta', 'cp_sim_notice', 'cmp_rc_box_h',
+      'contrib_persp_h', 'contrib_persp_personal', 'contrib_persp_observed', 'contrib_persp_opinion',
+      'contrib_consent_h', 'contrib_consent_priv', 'contrib_consent_anon', 'contrib_consent_attr',
+      'contrib_l1_sep_note',
+    ];
+    const missingKeys = [];
+    for (const lg of ['en', 'zh', 'vi']) {
+      for (const k of wave2bKeys) {
+        if (!WI4[lg] || !WI4[lg][k]) missingKeys.push(lg + ':' + k);
+      }
+    }
+
+    (async () => {
+      a.startContribution('partial');
+      a.setContribPerspective('personal_experience');
+      a.setConsentScope('private_device');
+      a.contrib.actual = 'Private local device reflection note only for offline personal review.';
+      await a.submitContribution();
+      console.log(JSON.stringify({
+        privStatus: privA.moderationStatus,
+        privNetAllowed: privA.networkSubmissionAllowed,
+        privEp: privA.epistemicType,
+        privL1: privA.isVerifiedL1,
+        anonStatus: anonA.moderationStatus,
+        anonNetAllowed: anonA.networkSubmissionAllowed,
+        anonEp: anonA.epistemicType,
+        anonAutoPub: anonA.autoPublished,
+        attrStatus: attrA.moderationStatus,
+        attrEp: attrA.epistemicType,
+        cpEvalL4: cpEval.epistemicLevel,
+        cpHasSimNotice: Boolean(cpEval.simulationNotice),
+        cpCmpHasRc: Boolean(cpCmp && cpCmp.receiptHighlights && cpCmp.receiptHighlights.gained && cpCmp.receiptHighlights.paid && cpCmp.receiptHighlights.longTerm),
+        cpCmpL4: cpCmp ? cpCmp.epistemicLevel : null,
+        fetchCountAfterPrivate: fetchCount,
+        savedPrivConsent: a.store.contributions[0] ? a.store.contributions[0].consentScope : null,
+        missingKeys,
+      }));
+    })();
+    """)
+    assert out["privStatus"] == "private"
+    assert out["privNetAllowed"] is False
+    assert out["privEp"] == "first_person"
+    assert out["privL1"] is False
+    assert out["anonStatus"] == "pending_review"
+    assert out["anonNetAllowed"] is True
+    assert out["anonEp"] == "second_hand"
+    assert out["anonAutoPub"] is False
+    assert out["attrStatus"] == "pending_review"
+    assert out["attrEp"] == "general_suggestion"
+    assert out["cpEvalL4"] == 4
+    assert out["cpHasSimNotice"] is True
+    assert out["cpCmpHasRc"] is True
+    assert out["cpCmpL4"] == 4
+    assert out["fetchCountAfterPrivate"] == 0
+    assert out["savedPrivConsent"] == "private_device"
+    assert out["missingKeys"] == []
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_wave3_spotlight_oauth_ui_and_zero_em_legacy_hex():
+    import re
+    legacy_re = re.compile(r"#(0d0b21|151236|7c3aed|8b5cf6|f4f2fb|2563eb|3b82f6|1d4ed8)\b", re.I)
+    for p in sorted((ROOT / "static").rglob("*")):
+        if not p.is_file() or p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp", ".woff", ".woff2", ".ttf", ".ico"):
+            continue
+        txt = p.read_text(encoding="utf-8")
+        assert "\u2014" not in txt, f"Forbidden em dash in {p}"
+        m = legacy_re.search(txt)
+        assert not m, f"Forbidden legacy hex {m.group(0)} in {p}"
+
+    for lang in ("en", "zh", "vi"):
+        cat = json.loads((ROOT / "static" / "data" / lang / "catalog.json").read_text(encoding="utf-8"))
+        assert len(cat) == 34
+        assert cat[0]["id"] == "accounting_to_dev"
+        assert cat[0]["featured"] is True
+
+    assert (ROOT / "static" / "img" / "whatif_icon.png").exists()
+
+    out = _run_node("""
+    const fs = require('fs');
+    const vm = require('vm');
+    const E = require('./static/engine.js');
+    const ad = JSON.parse(fs.readFileSync('./static/data/zh/accounting_to_dev.json', 'utf8'));
+
+    let replacedUrl = '';
+    const memLocal = {};
+    const memSess = {};
+    const ctx = vm.createContext({
+      console, setTimeout, clearTimeout, URLSearchParams, AbortController,
+      navigator: { language: 'zh-CN' },
+      document: { documentElement: { lang: 'zh-CN' } },
+      location: {
+        origin: 'http://127.0.0.1:8766',
+        hostname: '127.0.0.1',
+        pathname: '/whatif/',
+        search: '?authorization_code=test_code_123&state=st_abc',
+        hash: '#/setup/accounting_to_dev',
+      },
+      history: {
+        replaceState: (_s, _t, u) => { replacedUrl = u; },
+      },
+      localStorage: {
+        getItem: (k) => memLocal[k] || null,
+        setItem: (k, v) => { memLocal[k] = String(v); },
+        removeItem: (k) => { delete memLocal[k]; },
+      },
+      sessionStorage: {
+        getItem: (k) => memSess[k] || null,
+        setItem: (k, v) => { memSess[k] = String(v); },
+        removeItem: (k) => { delete memSess[k]; },
+      },
+      fetch: async (url) => {
+        const s = String(url);
+        if (s.includes('/oauth/exchange')) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              ok: true,
+              oauth_token_session: 'zos1.mock.session',
+              expires_in: 7200,
+              profile: { name: '林会计', avatar_url: '', headline: '纺织制造业财务' },
+            }),
+          };
+        }
+        if (s.includes('/oauth/user-signals')) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              ok: true,
+              summary: {
+                topics: ['会计转码真实经历', '制造业ERP数字化', 'Python数据分析'],
+                availableCount: 5,
+                totalInterfaces: 5,
+              },
+            }),
+          };
+        }
+        throw new Error('offline');
+      },
+    });
+    ctx.window = ctx;
+    for (const rel of ['static/art.js', 'static/world3d.js', 'static/viz.js', 'static/story.js', 'static/i18n4.js', 'static/share.js']) {
+      vm.runInContext(fs.readFileSync(rel, 'utf8'), ctx);
+    }
+    ctx.window.WhatIfEngine = E;
+    vm.runInContext(fs.readFileSync('static/game.js', 'utf8'), ctx);
+
+    (async () => {
+      const a = ctx.app();
+      a.lang = 'zh';
+      a.cases = { accounting_to_dev: ad };
+      a.route = { name: 'setup', id: 'accounting_to_dev', run: null };
+      a.startSetup();
+      await a.handleZhihuOAuthCallback();
+      const signedAfterExchange = a.zhAuth.signedIn;
+      const nameAfterExchange = a.zhihuDisplayName();
+      await a.syncZhihuInterests();
+      const syncedTopics = (a.setup.draft.zhihuTopics || []).slice();
+      a.removeZhihuTopic(1);
+      const afterRemove = (a.setup.draft.zhihuTopics || []).slice();
+      a.signOutZhihu();
+      const signedAfterOut = a.zhAuth.signedIn;
+      console.log(JSON.stringify({
+        replacedUrl,
+        signedAfterExchange,
+        nameAfterExchange,
+        syncedTopics,
+        afterRemove,
+        signedAfterOut,
+        zhSigninText: a.t('zh_oauth_signin'),
+        zhAttrText: a.t('attr_powered_joint'),
+      }));
+    })();
+    """)
+    assert out["replacedUrl"] == "/whatif/#/setup/accounting_to_dev"
+    assert out["signedAfterExchange"] is True
+    assert out["nameAfterExchange"] == "林会计"
+    assert out["syncedTopics"] == ["会计转码真实经历", "制造业ERP数字化", "Python数据分析"]
+    assert out["afterRemove"] == ["会计转码真实经历", "Python数据分析"]
+    assert out["signedAfterOut"] is False
+    assert out["zhSigninText"] == "知乎登录"
+    assert out["zhAttrText"] == "Unfoldia Studio · 知乎 联合驱动"
+
+
 
 
 

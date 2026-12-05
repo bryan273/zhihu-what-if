@@ -81,6 +81,9 @@
 
   function normalizeProfile(profile, kase) {
     if (!profile || typeof profile !== "object" || Object.keys(profile).length === 0) return {};
+    if (profile._meta && profile._meta.skipped) {
+      return { _meta: Object.assign({}, profile._meta) };
+    }
     const out = JSON.parse(JSON.stringify(profile));
     const have = (out.have && typeof out.have === "object") ? Object.assign({}, out.have) : {};
     const protect = (out.protect && typeof out.protect === "object") ? Object.assign({}, out.protect) : {};
@@ -141,6 +144,7 @@
 
   function hasMeaningfulProfile(prof) {
     if (!prof || typeof prof !== "object") return false;
+    if (prof._meta && prof._meta.skipped) return false;
     for (const [k, v] of Object.entries(prof)) {
       if (k === "_meta") continue;
       if (v && typeof v === "object" && !Array.isArray(v)) {
@@ -226,8 +230,15 @@
       return inferLockReason(cond.any[0], kase);
     }
     const flags = asArr(cond.flag).concat(asArr(cond.all));
+    const noneFlags = asArr(cond.noflag).concat(asArr(cond.none));
+    if (flags.includes("p_runway_strong") && noneFlags.includes("p_has_dependents")) {
+      return { code: "need_runway_no_dep", minVal: 0 };
+    }
     if (flags.includes("p_runway_strong") || flags.includes("strong_savings") || flags.includes("strong_starting_runway") || (cond.profile && (cond.profile.runwayBand === "long" || cond.profile.savings === "high" || cond.profile.runway_months === "long"))) {
       return { code: "need_runway", minVal: 0 };
+    }
+    if (noneFlags.includes("p_has_dependents") || noneFlags.includes("p_runway_tight")) {
+      return { code: "need_low_obligations", minVal: 0 };
     }
     if (flags.includes("p_network_strong") || flags.includes("has_cofounder") || (cond.profile && (cond.profile.networkStrength === "strong" || cond.profile.cofounder === "aligned"))) {
       return { code: "need_network", minVal: 0 };
@@ -483,13 +494,225 @@
     return e;
   }
 
+  function inferCaseLang(kase, overrideLang) {
+    if (overrideLang && ["en", "zh", "vi"].includes(overrideLang)) return overrideLang;
+    if (kase && kase.lang && ["en", "zh", "vi"].includes(kase.lang)) return kase.lang;
+    const sample = String((kase && (kase.title || "")) + " " + (kase && (kase.blurb || "")));
+    if (/[\u4e00-\u9fff]/.test(sample)) return "zh";
+    if (/[ăâđêôơưĂÂĐÊÔƠƯảẩẫậắằẳẵặẻểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỷỹỵ]/.test(sample)) return "vi";
+    return "en";
+  }
+
+  function isRealScenarioForCalibration(kase) {
+    if (!kase || typeof kase !== "object") return false;
+    return Boolean(
+      (Array.isArray(kase.profile) && kase.profile.length > 0) ||
+      kase.stakesProfile ||
+      kase.cat ||
+      kase.v10_spotlight ||
+      kase.v9_bespoke
+    );
+  }
+
+  function applyBaselineProfilePressure(kase, prof, vars, flags) {
+    const calibration = [];
+    if (!hasMeaningfulProfile(prof) || !isRealScenarioForCalibration(kase)) return calibration;
+    if (Array.isArray(kase.profileEffects) && kase.profileEffects.length > 0) return calibration;
+
+    const inds = (kase && Array.isArray(kase.indicators)) ? kase.indicators : [];
+    if (!inds.length) return calibration;
+    const finInds = inds.filter((i) => classifyIndicator(i) === "financial");
+    const wellInds = inds.filter((i) => classifyIndicator(i) === "wellbeing");
+    const carInds = inds.filter((i) => classifyIndicator(i) === "career");
+    const otherInds = inds.filter((i) => classifyIndicator(i) === "other");
+
+    const shift = (list, delta, reasonCode, capCount) => {
+      const targets = (list && list.length ? list : [inds[0]]).slice(0, capCount || 2);
+      for (const ind of targets) {
+        if (!ind || !(ind.id in vars) || !delta) continue;
+        const prev = vars[ind.id];
+        const nextVal = Math.max(18, Math.min(86, Math.round(prev + delta)));
+        if (nextVal !== prev) {
+          vars[ind.id] = nextVal;
+          calibration.push({ indId: ind.id, delta: nextVal - prev, reasonCode });
+        }
+      }
+    };
+
+    if (flags.includes("p_runway_tight")) {
+      shift(finInds, -12, "tight_runway_start", 2);
+      shift(wellInds, -4, "tight_runway_start", 1);
+    } else if (flags.includes("p_runway_strong")) {
+      shift(finInds, 12, "strong_runway_start", 2);
+      shift(wellInds, 4, "strong_runway_start", 1);
+    }
+
+    if (flags.includes("p_has_dependents")) {
+      shift(wellInds, -8, "dependents_start", 2);
+      shift(finInds, -5, "dependents_start", 1);
+    }
+    if (flags.includes("p_has_debt")) {
+      shift(finInds, -7, "debt_start", 1);
+    }
+    if (flags.includes("p_network_strong")) {
+      shift(carInds.length ? carInds : otherInds, 8, "strong_network_start", 2);
+    } else if (prof.have && prof.have.networkStrength === "limited") {
+      shift(carInds.length ? carInds : otherInds, -6, "limited_network_start", 1);
+    }
+
+    if (flags.includes("p_risk_high")) {
+      shift(carInds, 5, "high_risk_posture", 1);
+      shift(otherInds, -3, "high_risk_posture", 1);
+    } else if (flags.includes("p_risk_low")) {
+      shift(wellInds.length ? wellInds : otherInds, 4, "cautious_posture", 1);
+      shift(carInds, -3, "cautious_posture", 1);
+    }
+
+    // Calibrate scenario-specific select answers when present
+    for (const fl of kase.profile || []) {
+      if (!fl || fl.type !== "select" || !Array.isArray(fl.options) || fl.options.length < 2) continue;
+      if (["savings", "runway_months", "savings_band", "risk", "risk_tolerance"].includes(fl.id)) continue;
+      const ans = prof[fl.id];
+      if (!ans || ans === "prefer_not") continue;
+      const idx = fl.options.findIndex((o) => o && o[0] === ans);
+      if (idx === 0) {
+        shift(otherInds.length ? otherInds : carInds, 5, "scenario_dossier_stance", 1);
+      } else if (idx === fl.options.length - 1) {
+        shift(otherInds.length ? otherInds : carInds, -5, "scenario_dossier_stance", 1);
+      }
+    }
+    return calibration;
+  }
+
+  function buildProfileCushionChoice(kase, baseChoices, stepIdx) {
+    const L = inferCaseLang(kase);
+    const inds = (kase && Array.isArray(kase.indicators)) ? kase.indicators : [];
+    const finInd = inds.find((i) => classifyIndicator(i) === "financial") || inds[0];
+    const carInd = inds.find((i) => classifyIndicator(i) === "career") || inds[inds.length - 1] || inds[0];
+    const wellInd = inds.find((i) => classifyIndicator(i) === "wellbeing") || inds[1] || inds[0];
+    const templateChoice = baseChoices[baseChoices.length - 1] || baseChoices[0];
+    const deltas = {};
+    if (finInd) deltas[finInd.id] = -3;
+    if (carInd && carInd.id !== (finInd && finInd.id)) deltas[carInd.id] = 6;
+    if (wellInd && wellInd.id !== (finInd && finInd.id) && wellInd.id !== (carInd && carInd.id)) deltas[wellInd.id] = 4;
+
+    const copy = L === "zh" ? {
+      label: "动用充裕储备设立可撤回的隔离试点",
+      tradeoff: "消耗少量资金储备，在锁死长期承诺前换取安全验证窗口。",
+      outTitle: "缓冲试点稳住了主动权",
+      outText: "充裕的储备与较低的家庭牵绊让你得以先行小范围试探，不必在第一轮压力下仓促押上全部退路。",
+    } : L === "vi" ? {
+      label: "Dùng quỹ dự phòng vững mở bước thử nghiệm có rào chắn",
+      tradeoff: "Chi một phần đệm tài chính để kiểm chứng điều khoản trước khi khóa cam kết.",
+      outTitle: "Gói thử nghiệm giữ vững thế chủ động",
+      outText: "Nhờ quỹ dự phòng dày và ít gánh nặng phụ thuộc, bạn mở được giai đoạn kiểm chứng an toàn trước khi đặt cược toàn bộ.",
+    } : {
+      label: "Deploy reserve cushion for a ring-fenced trial",
+      tradeoff: "Spends a small slice of personal buffer to test terms before irreversible lock-in.",
+      outTitle: "Ring-fenced trial preserves leverage",
+      outText: "Your strong savings cushion and unencumbered bandwidth let you structure a reversible milestone instead of gambling blind.",
+    };
+
+    const nextTarget = Array.isArray(templateChoice.outcomes) && templateChoice.outcomes.length
+      ? templateChoice.outcomes[0].next
+      : templateChoice.next;
+
+    return {
+      id: "c_prof_cushion",
+      label: copy.label,
+      tradeoff: copy.tradeoff,
+      if: {
+        any: [
+          { all: ["p_runway_strong"], none: ["p_has_dependents"] },
+          { all: ["p_runway_strong", "p_network_strong"] },
+        ],
+      },
+      lockReason: { code: "need_runway_no_dep", minVal: 0 },
+      deltas,
+      zone: templateChoice.zone || "office_tower",
+      action: templateChoice.action || "read_contract",
+      mood: templateChoice.mood || "day",
+      actorMode: templateChoice.actorMode || "solo",
+      prop: templateChoice.prop || "contract",
+      artEnv: templateChoice.artEnv || "",
+      artObj: templateChoice.artObj || "",
+      outcomes: [
+        {
+          id: `prof_cush_${stepIdx}_o1`,
+          title: copy.outTitle,
+          text: copy.outText,
+          baseWeight: 100,
+          band: "high",
+          provenanceLevel: 4,
+          deltas: {},
+          modifiers: [],
+          next: nextTarget,
+        },
+      ],
+      next: nextTarget,
+    };
+  }
+
   function resolveEvent(kase, id, run) {
     const base = eventById(kase, id);
     let out = base;
     for (const v of base.variants || []) {
       if (holds(v.if, run, kase)) { out = Object.assign({}, base, v); break; }
     }
-    return Object.assign({}, out, { id: base.id || id, variantId: out === base ? null : out.id });
+    const resolved = Object.assign({}, out, {
+      id: base.id || id,
+      variantId: out === base ? null : out.id,
+      choices: Array.isArray(out.choices) ? out.choices.map((c) => Object.assign({}, c)) : [],
+    });
+
+    if (run && hasMeaningfulProfile(run.profile) && isRealScenarioForCalibration(kase)) {
+      const stepIdx = Array.isArray(run.history) ? run.history.length : 0;
+      const isCustomBranchEv = String(id || "").startsWith("CP");
+
+      // 1. Expose profile-gated strategic cushion option on opening/pivotal scenes without authored c.if
+      if (
+        !isCustomBranchEv &&
+        (stepIdx === 0 || stepIdx === 2) &&
+        resolved.choices.length >= 2 &&
+        resolved.choices.length <= 3 &&
+        !resolved.choices.some((c) => c && c.if)
+      ) {
+        resolved.choices.push(buildProfileCushionChoice(kase, resolved.choices, stepIdx));
+      }
+
+      // 2. Ensure mid-game scenes actively test stated Non-Negotiables even when indicator IDs are domain-specific
+      const nns = (run.profile && run.profile.protect && Array.isArray(run.profile.protect.nonNegotiables))
+        ? run.profile.protect.nonNegotiables
+        : [];
+      if (stepIdx >= 1 && nns.length > 0 && resolved.choices.length >= 2) {
+        const anyExistingConflict = resolved.choices.some((c) => precheckChoiceConflict(kase, run, c).length > 0);
+        if (!anyExistingConflict) {
+          const targetNn = nns[(stepIdx - 1) % nns.length];
+          const L = inferCaseLang(kase);
+          const LPack = resolveReceiptLangPack(kase, { lang: L });
+          const nnHuman = localizedNnName(LPack, targetNn, "");
+          let pickIdx = 0;
+          let worstScore = Infinity;
+          resolved.choices.forEach((c, ci) => {
+            if (c.id === "c_prof_cushion") return;
+            const negSum = Object.values(c.deltas || {}).reduce((s, v) => s + (Number(v) < 0 ? Number(v) : 0), 0);
+            if (negSum < worstScore) { worstScore = negSum; pickIdx = ci; }
+          });
+          const ch = Object.assign({}, resolved.choices[pickIdx]);
+          ch.threatens = [...asArr(ch.threatens), targetNn];
+          ch.testsBoundary = targetNn;
+          if (!ch.severityNote) {
+            ch.severityNote = L === "zh"
+              ? `该高压推进会直接挤压你设定的底线：${nnHuman}`
+              : L === "vi"
+              ? `Bước đi dồn ép này chạm trực tiếp vào giới hạn của bạn: ${nnHuman}`
+              : `Pushing this high-commitment move squeezes your stated boundary: ${nnHuman}`;
+          }
+          resolved.choices[pickIdx] = ch;
+        }
+      }
+    }
+    return resolved;
   }
 
   // ---------- Run Lifecycle ----------
@@ -519,9 +742,11 @@
       if (rw === "long" || rwx === "12_plus") addF("p_runway_strong");
       const obls = (prof.have && prof.have.obligations) || [];
       const stakes = (prof.protect && prof.protect.stakes) || [];
-      if (obls.includes("dependents") || stakes.includes("family_duty")) addF("p_has_dependents");
+      if (obls.includes("dependents") || obls.includes("caregiving") || stakes.includes("family_duty")) addF("p_has_dependents");
       if (obls.includes("debt")) addF("p_has_debt");
+      if (obls.includes("contract_lock")) addF("p_has_contract_lock");
       if (prof.have && prof.have.networkStrength === "strong") addF("p_network_strong");
+      if (prof.have && prof.have.networkStrength === "limited") addF("p_network_limited");
       if (prof.trade && prof.trade.riskTolerance === "low") addF("p_risk_low");
       if (prof.trade && prof.trade.riskTolerance === "high") addF("p_risk_high");
       for (const nn of (prof.protect && prof.protect.nonNegotiables) || []) addF("p_nn_" + nn);
@@ -539,6 +764,9 @@
       }
     }
 
+    // Universal starting pressure calibration for scenarios without explicit profileEffects
+    const profileCalibration = applyBaselineProfilePressure(kase, prof, vars, flags);
+
     const now = Date.now();
     const runObj = {
       id: newId(),
@@ -551,6 +779,8 @@
       probModelVersion: kase.probModelVersion || MODEL_VERSION,
       profile: prof,
       profileSummary: buildProfileSummary(prof),
+      profileCalibration,
+      illustrativeDefaults: !hasMeaningfulProfile(prof),
       nonNegotiableConflicts: [],
       stress,
       status: "active",
@@ -2424,6 +2654,25 @@
         });
       }
 
+      let matchedHighlights = null;
+      if (matched && matched.receipt) {
+        const mrc = matched.receipt;
+        const forgonePay = (mrc.pay || []).filter((px) => px.category === "opportunity").map((px) => scrubReceiptText(px.label)).filter(Boolean);
+        const altTitles = (k.paths || []).filter((op) => op.id !== p.id).map((op) => scrubReceiptText(op.title)).filter(Boolean).slice(0, 2);
+        const longPay = (mrc.pay || []).filter((px) => px.horizon === "long_term").map((px) => scrubReceiptText(px.label)).filter(Boolean);
+        matchedHighlights = {
+          chosenPath: scrubReceiptText(mrc.pathTitle || p.title),
+          gained: (mrc.gain || []).slice(0, 2).map((gx) => scrubReceiptText(gx.label)).filter(Boolean),
+          paid: (mrc.pay || []).slice(0, 2).map((px) => scrubReceiptText(px.label)).filter(Boolean),
+          risksAccepted: [...(mrc.risksOccurred || []), ...(mrc.risksRemaining || [])].slice(0, 2).map((rx) => scrubReceiptText(rx.label)).filter(Boolean),
+          forgone: forgonePay.length ? forgonePay.slice(0, 2) : altTitles,
+          remains: (mrc.remains || []).slice(0, 2).map((rm) => scrubReceiptText(rm.label)).filter(Boolean),
+          longTerm: longPay.length
+            ? longPay[0]
+            : scrubReceiptText((mrc.unexpectedPrice && mrc.unexpectedPrice.description) || (mrc.unexpectedPrice && mrc.unexpectedPrice.title) || ""),
+        };
+      }
+
       allPaths.push({
         pathId: p.id,
         pathTitle: scrubReceiptText(p.title),
@@ -2433,6 +2682,8 @@
         resourcesUsed: matched && matched.resourcesUsed.length ? matched.resourcesUsed : previewRes,
         priorityAlignment: matched ? matched.priorityAlignment : previewAlign,
         risksRemaining: matched ? matched.risksRemaining.map((x) => x.label) : previewRisks,
+        receiptHighlights: matchedHighlights,
+        epistemicLevel: (p.isCustomPath || p.isCustomUserPath) ? 4 : 3,
         playedRun: matched ? {
           runId: matched.runId,
           status: matched.status,
@@ -2586,8 +2837,23 @@
       );
     }
 
+    const simNotice = L === "zh"
+      ? "L4 假设推演情境：该自创分支是基于可用依据生成的模拟推演，并非已验证的真实经历；原有分支保持不变。"
+      : L === "vi"
+      ? "L4 Kịch bản giả định: Nhánh tự tạo là mô phỏng dựa trên dữ liệu hiện có, không phải câu chuyện đã kiểm chứng; các nhánh gốc vẫn giữ nguyên."
+      : "L4 Hypothetical Scenario: This custom branch is a simulation informed by available evidence, not a verified real account. Original paths stay intact.";
+
     const status = warnings.length ? "conditional" : "eligible";
-    return { status, warnings, assumptions, boundaryTensions, cleanProposal };
+    return {
+      status,
+      warnings,
+      assumptions,
+      boundaryTensions,
+      cleanProposal,
+      epistemicLevel: 4,
+      integrationMode: "scenario_branch",
+      simulationNotice: simNotice,
+    };
   }
 
   function buildLocalCustomPathBranch(kase, runOrNull, profile, proposal, opts) {
@@ -2909,13 +3175,27 @@
     if (/(.)\1{9,}/.test(combined)) qualityFlags.push("spam");
     if (combined.trim().length < 15) qualityFlags.push("short_detail");
 
-    const expType = payload.hasPersonalExperience === "yes" || payload.hasPersonalExperience === true
+    const perspPref = String(payload.perspectiveType || "").trim().toLowerCase();
+    const expType = perspPref === "personal_experience" || perspPref === "first_person"
+      ? "first_person"
+      : perspPref === "observed_other" || perspPref === "second_hand"
+      ? "second_hand"
+      : perspPref === "domain_knowledge" || perspPref === "professional_opinion"
+      ? "professional_opinion"
+      : perspPref === "general_opinion" || perspPref === "general_suggestion"
+      ? "general_suggestion"
+      : (payload.hasPersonalExperience === "yes" || payload.hasPersonalExperience === true)
       ? "first_person"
       : payload.hasPersonalExperience === "related"
       ? "second_hand"
       : payload.realityMatch === "domain_knowledge"
       ? "professional_opinion"
       : "general_suggestion";
+
+    const consentScopeRaw = String(payload.consentScope || "").trim().toLowerCase();
+    const consentScope = ["private_device", "anonymous_review", "attributed_review"].includes(consentScopeRaw)
+      ? consentScopeRaw
+      : (payload.visibilityIntent === "private_only" ? "private_device" : "anonymous_review");
 
     const expLabels = L === "zh" ? {
       first_person: "亲历一手经验",
@@ -2964,6 +3244,8 @@
       realistic_cost: "更真实的代价",
       intermediate_event: "中间关键事件",
       other_perspective: "他人视角反应",
+      practical_constraint: "现实约束条件",
+      alt_outcome: "不同结局走向",
     } : L === "vi" ? {
       missing_decision: "Quyết định còn thiếu",
       alt_path: "Hướng đi thay thế",
@@ -2971,6 +3253,8 @@
       realistic_cost: "Hệ quả thực tế hơn",
       intermediate_event: "Diễn biến trung gian",
       other_perspective: "Góc nhìn người liên quan",
+      practical_constraint: "Ràng buộc thực tế",
+      alt_outcome: "Kết cục khác",
     } : {
       missing_decision: "Missing decision",
       alt_path: "Alternative path",
@@ -2978,6 +3262,8 @@
       realistic_cost: "Realistic consequence",
       intermediate_event: "Intermediate event",
       other_perspective: "Another perspective",
+      practical_constraint: "Practical constraint",
+      alt_outcome: "Alternative outcome",
     };
     const flagLabels = L === "zh" ? {
       pii_detected: "包含个人敏感信息",
@@ -3016,7 +3302,9 @@
       "提炼新分支建议：" + (incNote || "补充替代路径与阶段性退路"),
       "跨案例与上下文对比：结合个人资源、时间周期与地域背景保留不确定性",
       "评估清晰度与可信分类：" + expLabel + (humanFlags.length ? "（标记：" + humanFlags.join("、") + "）" : "（表述清晰）"),
-      "提出非破坏性更新建议：暂存个人库待审核，绝不自动覆盖已完成版本",
+      consentScope === "private_device"
+        ? "提出非破坏性保存建议：仅保存在你的本地设备，不上传审核队列且不混入已验证来源"
+        : "提出非破坏性更新建议：暂存个人库待审核，绝不自动覆盖已完成版本",
     ] : L === "vi" ? [
       "Nắm bắt trải nghiệm thực tế: " + summary,
       "Liên kết kịch bản & quyết định: " + scenarioTitle + " (" + relatedDecision + ")",
@@ -3027,7 +3315,9 @@
       "Ý tưởng nhánh mới: " + (incNote || "Bổ sung hướng thử nghiệm có điều kiện"),
       "Đối chiếu đa trường hợp: Giữ nguyên ngữ cảnh vùng miền và mức độ bất định",
       "Đánh giá độ rõ & phân loại nguồn: " + expLabel + (humanFlags.length ? " (" + humanFlags.join(", ") + ")" : " (rõ ràng)"),
-      "Đề xuất cập nhật không ghi đè: Lưu riêng tư chờ kiểm duyệt, không tự động công khai",
+      consentScope === "private_device"
+        ? "Đề xuất lưu cục bộ: Chỉ lưu riêng trên thiết bị của bạn, không gửi duyệt và tách biệt khỏi nguồn L1"
+        : "Đề xuất cập nhật không ghi đè: Lưu riêng tư chờ kiểm duyệt, không tự động công khai",
     ] : [
       "Experience understood: " + summary,
       "Linked scenario & decision: " + scenarioTitle + " (" + relatedDecision + ")",
@@ -3038,11 +3328,17 @@
       "Suggested new pathways: " + (incNote || "Add conditional alternative branch preserving relationships"),
       "Cross-case context check: Preserves uncertainty across differing savings, roles, and timelines",
       "Clarity & epistemic classification: " + expLabel + (humanFlags.length ? " (flags: " + humanFlags.join(", ") + ")" : " (clear)"),
-      "Non-destructive proposal: Queued as pending review without overwriting prior completed runs",
+      consentScope === "private_device"
+        ? "Local-only storage: Kept private on this device, never sent for review or mixed with L1 Sourced Experiences"
+        : "Non-destructive proposal: Queued as pending review without overwriting prior completed runs",
     ];
 
     const rejected = qualityFlags.includes("harm_or_attack") || (hasEmail && hasPhone) || hasId;
-    const moderationStatus = rejected ? "rejected" : (qualityFlags.includes("pii_detected") || qualityFlags.includes("spam") ? "flagged" : "pending_review");
+    const moderationStatus = rejected
+      ? "rejected"
+      : (consentScope === "private_device"
+        ? "private"
+        : (qualityFlags.includes("pii_detected") || qualityFlags.includes("spam") ? "flagged" : "pending_review"));
 
     return {
       summary,
@@ -3056,11 +3352,185 @@
       clarityUsefulness: qualityFlags.includes("short_detail") ? "needs_more_detail" : "high",
       recommendedAction: incNote || incList.length ? "review_for_branch" : "review_for_consequence",
       epistemicType: expType,
+      consentScope,
+      networkSubmissionAllowed: consentScope !== "private_device" && !rejected,
+      provenanceLevel: 4,
+      isVerifiedL1: false,
       qualityFlags,
       steps10,
       moderationStatus,
       sharedCatalogEligible: false,
       autoPublished: false,
+    };
+  }
+
+  // =========================================================================
+  // WAVE 2B: 4-LEVEL EPISTEMIC PROVENANCE & JOURNEY PACING / BREATHER BEATS
+  // =========================================================================
+  const PROVENANCE_LEVELS = {
+    1: { code: "L1", key: "sourced_experience" },
+    2: { code: "L2", key: "ai_synthesis" },
+    3: { code: "L3", key: "reasoned_bridge" },
+    4: { code: "L4", key: "hypothetical_scenario" },
+  };
+
+  function classifyProvenance(item) {
+    if (!item || typeof item !== "object") return 3;
+    const prov = String(item.provenance || item.provenanceClass || "").toLowerCase();
+    // Unreviewed community contributions and custom simulated branches must NEVER classify as L1
+    if (
+      item.isVerifiedL1 === false ||
+      item.consentScope ||
+      item.epistemicType ||
+      item.isCustomPath ||
+      item.isCustomUserPath ||
+      item.isCustomPathFork ||
+      prov.includes("community") ||
+      prov === "user_contribution"
+    ) {
+      return 4;
+    }
+    const explicit = Number(item.provenanceLevel);
+    if ([1, 2, 3, 4].includes(explicit)) return explicit;
+    const url = String(item.url || item.source_url || "");
+    if (prov === "sourced_experience") return 1;
+    if ((prov === "zhihu_official_api" || prov === "curated_zhihu" || !prov) && /zhihu\.com/i.test(url)) return 1;
+    if (prov === "ai_synthesis" || prov === "supported_inference" || prov === "external") return 2;
+    if (prov === "reasoned_bridge" || prov === "ai_generated" || prov === "hypothesis") return 3;
+    if (prov === "hypothetical_scenario" || prov === "simulated" || prov === "gameplay") return 4;
+    return url && /^https:\/\//.test(url) ? 1 : 3;
+  }
+
+  function classifyTurnPacing(kase, run, ev, langOverride) {
+    const L = inferCaseLang(kase, langOverride);
+    const stepIdx = (run && Array.isArray(run.history)) ? run.history.length : 0;
+    const isDisruption = Boolean(ev && (ev.shock || ev.stress));
+    const isTurning = Boolean((ev && ev.causalNode && ev.causalNode.stage === "turning_point") || stepIdx >= 3);
+    const stageKey = stepIdx === 0
+      ? "opening_decision"
+      : isDisruption
+      ? "unexpected_disruption"
+      : stepIdx === 1
+      ? "preparation"
+      : stepIdx === 2
+      ? "adaptation"
+      : isTurning
+      ? "turning_point"
+      : "adaptation";
+
+    const promptTxt = String((ev && ev.prompt) || "");
+    let promptKind = "decision";
+    if (/notice|understand|feel|mean|realize|matter|weigh|reflect|看清|意识到|意味着|衡量|审视|nhận ra|ý nghĩa|suy ngẫm|cân nhắc/i.test(promptTxt) || stepIdx === 2) {
+      promptKind = "reflection";
+    } else if (/how do you|prepare|set up|handle|build|start|manage|verify|structure|推进|安排|应对|准备|着手|落子|triển khai|chuẩn bị|xử lý|bắt đầu/i.test(promptTxt) || stepIdx === 1) {
+      promptKind = "action";
+    }
+
+    const stageLabels = L === "zh" ? {
+      opening_decision: "起点抉择",
+      preparation: "筹备阶段",
+      adaptation: "适应磨合",
+      unexpected_disruption: "意外阻力",
+      turning_point: "关键转折",
+    } : L === "vi" ? {
+      opening_decision: "Khởi điểm",
+      preparation: "Chuẩn bị thực tế",
+      adaptation: "Thích nghi",
+      unexpected_disruption: "Biến cố bất ngờ",
+      turning_point: "Bước ngoặt",
+    } : {
+      opening_decision: "Opening Crossroads",
+      preparation: "Practical Preparation",
+      adaptation: "Real-World Adaptation",
+      unexpected_disruption: "Unexpected Disruption",
+      turning_point: "Turning Point",
+    };
+
+    const kindLabels = L === "zh" ? {
+      action: "实践行动",
+      decision: "路径抉择",
+      reflection: "洞察审视",
+    } : L === "vi" ? {
+      action: "Hành động",
+      decision: "Quyết định",
+      reflection: "Chiêm nghiệm",
+    } : {
+      action: "Action",
+      decision: "Decision",
+      reflection: "Reflection",
+    };
+
+    return {
+      stepIndex: stepIdx,
+      stageKey,
+      stageLabel: stageLabels[stageKey] || stageLabels.adaptation,
+      promptKind,
+      promptKindLabel: kindLabels[promptKind] || kindLabels.decision,
+    };
+  }
+
+  function shouldInsertBreather(kase, run, nextEv) {
+    if (!run || run.status !== "active" || !nextEv) return false;
+    if (run.customPathId || String(run.pathId || "").startsWith("CP")) return false;
+    const steps = Array.isArray(run.history) ? run.history.length : 0;
+    return steps === 1 || steps === 3;
+  }
+
+  function buildJourneyBreather(kase, run, nextEv, opts) {
+    opts = opts || {};
+    const L = inferCaseLang(kase, opts.lang);
+    const pacing = classifyTurnPacing(kase, run, nextEv, L);
+    const evTitleClean = scrubReceiptText((nextEv && nextEv.title) || pacing.stageLabel);
+    const rawCap = scrubReceiptText(opts.sceneCaption || (nextEv && nextEv.scene && nextEv.scene.caption) || "");
+    const whyTxt = scrubReceiptText((nextEv && nextEv.why && nextEv.why.text) || "");
+    const narFirst = scrubReceiptText(String((nextEv && nextEv.narrative) || "").split(/(?<=[.!?。！？])\s+/)[0] || "");
+    const sceneObservation = (rawCap && rawCap.toLowerCase() !== evTitleClean.toLowerCase())
+      ? rawCap
+      : (whyTxt && whyTxt.toLowerCase() !== evTitleClean.toLowerCase() ? whyTxt : (narFirst || rawCap));
+    const persp = opts.perspective || (nextEv && nextEv.characterPerspective) || null;
+    const bs = opts.blindSpot || (nextEv && nextEv.blindSpotRevealed) || null;
+    const lastStep = (run && Array.isArray(run.history) && run.history.length)
+      ? run.history[run.history.length - 1]
+      : null;
+
+    const copy = L === "zh" ? {
+      kicker: "场景观察 · 呼吸时刻",
+      title: scrubReceiptText((nextEv && nextEv.title) || pacing.stageLabel),
+      cta: "观察局势并继续",
+      bridgeNote: lastStep && lastStep.label ? `承接上一步「${scrubReceiptText(lastStep.label)}」后的现实余波` : "",
+    } : L === "vi" ? {
+      kicker: "Quan sát bối cảnh · Nhịp nghỉ",
+      title: scrubReceiptText((nextEv && nextEv.title) || pacing.stageLabel),
+      cta: "Quan sát & bước tiếp",
+      bridgeNote: lastStep && lastStep.label ? `Hệ quả tiếp nối sau khi chọn "${scrubReceiptText(lastStep.label)}"` : "",
+    } : {
+      kicker: "Scene Observation · Journey Pacing",
+      title: scrubReceiptText((nextEv && nextEv.title) || pacing.stageLabel),
+      cta: "Observe & step forward",
+      bridgeNote: lastStep && lastStep.label ? `Unfolding after your move: "${scrubReceiptText(lastStep.label)}"` : "",
+    };
+
+    return {
+      isBreather: true,
+      eventId: (nextEv && nextEv.id) || (run && run.eventId) || "",
+      stageKey: pacing.stageKey,
+      stageLabel: pacing.stageLabel,
+      kicker: copy.kicker,
+      title: copy.title,
+      bridgeNote: copy.bridgeNote,
+      sceneObservation,
+      perspective: persp ? {
+        speaker: scrubReceiptText(persp.speaker || ""),
+        role: scrubReceiptText(persp.role || ""),
+        quote: scrubReceiptText(persp.quote || persp.stance || ""),
+        reactionToPrior: scrubReceiptText(persp.reactionToPrior || ""),
+      } : null,
+      discovery: bs ? {
+        title: scrubReceiptText(bs.title || ""),
+        insight: scrubReceiptText(bs.insight || bs.text || ""),
+      } : null,
+      provenanceLevel: (nextEv && nextEv.why && Array.isArray(nextEv.why.evidence) && nextEv.why.evidence.length) ? 3 : 4,
+      ctaLabel: copy.cta,
     };
   }
 
@@ -3102,5 +3572,11 @@
     buildLocalCustomPathBranch,
     forkCustomBranch,
     analyzeContributionLocal,
+    PROVENANCE_LEVELS,
+    classifyProvenance,
+    hasMeaningfulProfile,
+    classifyTurnPacing,
+    shouldInsertBreather,
+    buildJourneyBreather,
   };
 });

@@ -39,7 +39,7 @@ def test_cases_have_required_shape():
     for cid in cases:
         k = _case("en", cid)
         assert 4 <= len(k["indicators"]) <= 6
-        assert len(k["paths"]) == 3
+        assert 3 <= len(k["paths"]) <= 4
         min_endings = 8 if cid in FLAGSHIP_CASES else 5
         assert len(k["endings"]) >= min_endings
         assert k["endings"][-1]["if"] == {}  # default fallback ending always exists

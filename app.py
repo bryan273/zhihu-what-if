@@ -156,6 +156,11 @@ def index():
     return send_from_directory(app.static_folder, "index.html")
 
 
+@app.get("/img/<path:filename>")
+def static_img_alias(filename: str):
+    return send_from_directory(str(ROOT / "static" / "img"), filename)
+
+
 
 @app.get("/api/zhihu/search")
 def zhihu_search():

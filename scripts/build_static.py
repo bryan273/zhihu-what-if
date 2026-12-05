@@ -31,6 +31,12 @@ for item in (ROOT / "static").iterdir():
     else:
         shutil.copy2(item, out / "static" / item.name)
 
+icon_src = ROOT / "static" / "img" / "whatif_icon.png"
+if icon_src.exists():
+    for icon_dst in (out / "static" / "img" / "whatif_icon.png", out / "img" / "whatif_icon.png"):
+        icon_dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(icon_src, icon_dst)
+
 api = a.api.rstrip("/")
 idx = (ROOT / "static" / "index.html").read_text(encoding="utf-8")
 if api:

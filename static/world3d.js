@@ -207,6 +207,28 @@
   }
 
   const BUILTIN_CASTS = {
+    accounting_to_dev: {
+      protagonist: {
+        id: "textile_intern", name: "You", names: { en: "You", zh: "你", vi: "Bạn" },
+        role: "analyst", ageGroup: "young_adult",
+        silhouette: "compact_energetic", personality: "ambitious",
+        face: { shape: "oval", skinTone: "#ECC7AA", brows: "expressive", mouth: "tense_line", beard: "none" },
+        hair: { style: "messy_tech", color: "#2A211D" },
+        outfit: { style: "cardigan_knit", primary: 0x3F7D58, secondary: 0xFAF7F1, accent: 0xE8592C, pants: 0x303342, shoes: 0x4A3525 },
+        accessories: ["glasses_round", "satchel"],
+        framingBias: "over_shoulder",
+      },
+      companion: {
+        id: "tech_mentor", name: "Tech Lead Chen", names: { en: "Tech Lead Chen", zh: "陈工", vi: "Kỹ sư trưởng Trần" },
+        role: "manager", ageGroup: "mid_career",
+        silhouette: "tall_lean", personality: "reserved",
+        face: { shape: "angular", skinTone: "#DFB38D", brows: "furrowed", mouth: "neutral", beard: "trimmed" },
+        hair: { style: "cropped_side", color: "#231F20" },
+        outfit: { style: "button_down", primary: 0xE8592C, secondary: 0xFAF7F1, accent: 0xD9B96F, pants: 0x303342, shoes: 0x3D2E24 },
+        accessories: ["glasses_rect", "lanyard_badge", "folder_folio"],
+        framingBias: "two_shot_wide",
+      },
+    },
     jaycent_elyssa: {
       protagonist: {
         id: "jaycent_huang", name: "Jaycent", names: { en: "Jaycent", zh: "杰森", vi: "Jaycent" },
@@ -557,15 +579,17 @@
     if (sessionLock[lockKey]) return sessionLock[lockKey];
 
     let cast = null;
-    if (kase && kase.characters && kase.characters.protagonist) {
+    if (BUILTIN_CASTS[cid]) {
+      const pOver = (kase && kase.characters && kase.characters.protagonist && kase.characters.protagonist.outfit) ? kase.characters.protagonist : {};
+      const cOver = (kase && kase.characters && kase.characters.companion && kase.characters.companion.outfit) ? kase.characters.companion : {};
+      cast = {
+        protagonist: makeSpec(Object.assign({}, BUILTIN_CASTS[cid].protagonist, pOver), L),
+        companion: makeSpec(Object.assign({}, BUILTIN_CASTS[cid].companion, cOver), L),
+      };
+    } else if (kase && kase.characters && kase.characters.protagonist) {
       cast = {
         protagonist: makeSpec(kase.characters.protagonist, L),
         companion: makeSpec(kase.characters.companion || buildDynamicPair(kase, ev, choice, L).companion, L),
-      };
-    } else if (BUILTIN_CASTS[cid]) {
-      cast = {
-        protagonist: makeSpec(BUILTIN_CASTS[cid].protagonist, L),
-        companion: makeSpec(BUILTIN_CASTS[cid].companion, L),
       };
     } else {
       cast = buildDynamicPair(kase || { id: cid }, ev, choice, L);

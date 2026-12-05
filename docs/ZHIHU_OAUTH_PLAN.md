@@ -1,44 +1,44 @@
-# Zhihu OAuth Integration Blueprint (Verified Against Official Docs)
+# Zhihu OAuth, Backup Secret Failover & User Data API Blueprint (Verified from Official `zhihu-hackathon-skill_v2026s2.zip`)
 
-Status: **Waiting for `app_id` and `app_key`**.
-- **Hackathon Portal (`https://www.zhihu.com/hackathon?activity_code=zhihu_hackathon_2026_p3`)**: button `创建项目` opens **5 Dec 10:00 Beijing time** (`创建项目通道将于12月5日10:00开启`).
-- **Official Open Platform Docs (`https://developer.zhihu.com/docs?key=zhihu_oauth_integrated`)**: also lists email application to `openplatform@zhihu.com` with subject `<公司/组织/产品名称>申请接入知乎 OAuth 服务` (app name, intro, >=256x256 icon attachment, `redirect_uri`, applicant name/phone/Zhihu profile URL, requested scopes).
+Status: **`ZHIHU_APP_ID`, `ZHIHU_APP_KEY`, and `ZHIHU_ACCESS_SECRET_BACKUP` are stored safely in gitignored `C:\w\zhihu-what-if\.env` and GitHub Secrets on `bryan273/paper-repro-agentv2`.**
+*(Never print, commit, or echo any secret values in code, logs, or chat.)*
 
-## 1. Official Endpoints (Verified 3 Dec 2026)
-1. **Authorize URL (GET redirect)**:
-   `https://openapi.zhihu.com/authorize?redirect_uri={redirect_uri}&app_id={app_id}&response_type=code`
-2. **Callback query parameter**:
-   `{redirect_uri}?authorization_code={authorization_code}`
-   *(Note: parameter name is `authorization_code`, not `code`.)*
-3. **Token Exchange (POST `application/x-www-form-urlencoded`, server-side only)**:
-   - URL: `https://openapi.zhihu.com/access_token`
-   - Body: `app_id`, `app_key`, `grant_type=authorization_code`, `redirect_uri`, `code={authorization_code}`
-   - Response: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 3600 }`
-4. **Redirect URI to register**:
-   `https://getunfoldia.com/whatif/`
+---
 
-## 2. Security & Secret Rules (HANDOFF.md sections 6 & 9)
-- `ZHIHU_APP_ID`: public client id (safe to return from `/whatif-ai/oauth/start`).
-- `ZHIHU_APP_KEY`: secret (NEVER in frontend code, git repo, logs, or browser storage).
-- Store `ZHIHU_APP_ID` and `ZHIHU_APP_KEY` in GitHub Secrets on `bryan273/paper-repro-agentv2`, then sync ONLY those secrets via `set-whatif-secrets.yml` (never `set-supabase-secrets.yml`).
+## 1. Official Endpoints & Exact Headers (Verified from Official `lib/oauth.mjs`)
 
-## 3. Backend Routes (`C:\w\v2push\supabase\functions\whatif-ai\index.ts`)
-1. `GET /whatif-ai/health`:
-   - Add `"zhihu_oauth": Boolean(Deno.env.get("ZHIHU_APP_ID") && Deno.env.get("ZHIHU_APP_KEY"))`.
-2. `GET /whatif-ai/oauth/start?redirect_uri=...`:
-   - Validates `redirect_uri` is on `ORIGINS` (`https://getunfoldia.com/whatif/` or localhost).
-   - Returns `{ authorize_url }` built with `ZHIHU_APP_ID`.
-3. `POST /whatif-ai/oauth/exchange`:
-   - Accepts `{ authorization_code, redirect_uri }`.
-   - Exchanges `authorization_code` server-side at `https://openapi.zhihu.com/access_token` (`application/x-www-form-urlencoded`).
-   - Returns signed/minimal login confirmation without exposing `ZHIHU_APP_KEY` or raw secret credentials.
+1. **Authorize Redirect (`GET`)**:
+   - `https://openapi.zhihu.com/authorize?redirect_uri=https%3A%2F%2Fgetunfoldia.com%2Fwhatif%2F&app_id=1233&response_type=code&state={state}`
+   - Registered Public Callback URI: `https://getunfoldia.com/whatif/` *(Note: `127.0.0.1` / `localhost` cannot complete live Zhihu login; local UI previews configured state while real login executes on `https://getunfoldia.com/whatif/`).*
+2. **Callback Query Parameters**:
+   - `?authorization_code={code}&state={state}` *(fallback check `code` if `authorization_code` absent; note Zhihu callback may omit `state` in hackathon sandbox - handle gracefully).*
+3. **Server-Side Token Exchange (`POST https://openapi.zhihu.com/access_token`)**:
+   - `Content-Type: application/x-www-form-urlencoded`
+   - Body: `app_id`, `app_key` (`ZHIHU_APP_KEY`), `grant_type=authorization_code`, `redirect_uri=https://getunfoldia.com/whatif/`, `code`
+   - Returns: `access_token` (`payload.access_token || payload.data?.access_token || payload.Data?.access_token`) + `expires_in`.
+4. **Authenticated User Profile (`GET https://openapi.zhihu.com/user`)**:
+   - Required Headers on ALL user-scoped calls:
+     - `Authorization: Bearer ${activeAccessSecret}`
+     - `X-OAuth-Token: ${oauthToken}`
+     - `X-Request-Timestamp: ${Math.floor(Date.now() / 1000)}`
+     - `Content-Type: application/json`
+   - Fields: `name || Fullname || fullname`, `avatar_url || AvatarUrl`, `headline || Headline`, `url || Url` *(schema is best-effort; never fail login if `/user` omits fields).*
+5. **5 Official Zhihu User Data Endpoints (`知乎用户数据`, `https://developer.zhihu.com/api/v1/user/...`)**:
+   - `contents` (`我的创作`): `/api/v1/user/contents?Limit=3&ContentType=all&Offset=0&SortField=ts&SortOrder=desc`
+   - `followees` (`我的关注`): `/api/v1/user/followees?Limit=3&Offset=0`
+   - `favlists` (`收藏夹`): `/api/v1/user/favlists?Limit=3` (extract first `UrlToken` for `favlist_contents`)
+   - `favlist_contents` (`收藏内容`): `/api/v1/user/favlist_contents?FavlistUrlToken={token}&Limit=3&Offset=0`
+   - `collections` (`近期收藏`): `/api/v1/user/collections?Limit=3`
+   - *Value in WHAT IF*: Optional user-consented **"Sync Zhihu Interests to Dossier / Evidence Signals"** button for signed-in Zhihu players (activates `知乎用户数据` capability in hackathon telemetry & boosts `使用人数`!).
 
-## 4. Frontend (`static/index.html`, `static/game.js`, `static/i18n4.js`)
-- Show a subtle "Sign in with Zhihu" button in the top bar / setup screen only when `ai.zhihu_oauth === true`.
-- On return (`?authorization_code=...`), strip query params via `history.replaceState`, call `POST /whatif-ai/oauth/exchange`, and show signed-in badge in `localStorage`.
+---
 
-## 5. Deployment Order (Ask Bryan before pushing `v2push` `main`)
-1. Obtain `app_id` & `app_key` (on 5 Dec 10:00 via `创建项目` or via `openplatform@zhihu.com`).
-2. Add `ZHIHU_APP_ID` & `ZHIHU_APP_KEY` to `set-whatif-secrets.yml` and GitHub Secrets.
-3. Implement routes in `whatif-ai/index.ts`, run `npx -y deno@2.5.6 check`, ask Bryan before pushing `v2push` `main`.
-4. Implement frontend button + callback, run `pytest`, `check_cases.js`, `build_static.py`, and deploy to `unfoldia-site`.
+## 2. Automatic `ZHIHU_ACCESS_SECRET_BACKUP` Failover (`whatif-ai/index.ts`)
+- In `zhCall()`, read primary `Deno.env.get("ZHIHU_ACCESS_SECRET")` and fallback `Deno.env.get("ZHIHU_ACCESS_SECRET_BACKUP")`.
+- If the primary secret returns HTTP `401`/`403`/`429` or `j.Code === 30001` (quota exhausted), automatically retry once using `ZHIHU_ACCESS_SECRET_BACKUP`!
+
+---
+
+## 3. Workflow Sync (`C:\w\v2push\.github\workflows\set-whatif-secrets.yml`)
+- Extend `set-whatif-secrets.yml` to push ONLY What If's 4 secrets (`ZHIHU_ACCESS_SECRET`, `ZHIHU_ACCESS_SECRET_BACKUP`, `ZHIHU_APP_ID`, `ZHIHU_APP_KEY`) to Supabase (`wzdkroxbfrlqijbeiwpk`), leaving all Unfoldia secrets untouched.
+- **Safety Rule**: Ask Bryan's explicit approval before pushing `C:\w\v2push` `main`!
