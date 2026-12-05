@@ -277,6 +277,17 @@
        ],
        "next": "a2a"
       }
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "energy_reserve": -7,
+        "boundary_strength": -4
+       },
+       "title": "Quá tải ngoài giờ tạo hệ quả kiệt sức",
+       "text": "Hai tuần sau, việc không đặt ranh giới sớm bắt đầu bào mòn sức bền buổi tối và lịch phỏng vấn."
+      }
      ]
     },
     {
@@ -339,6 +350,9 @@
        ],
        "next": "a2a"
       }
+     ],
+     "flags": [
+      "documented_scope"
      ]
     },
     {
@@ -414,7 +428,12 @@
    "tags": [
     "career",
     "toxic_boss"
-   ]
+   ],
+   "mechanic": [
+    "conflict_resolution",
+    "multi_stage"
+   ],
+   "deadline": "Trước họp thứ Hai"
   },
   "a2a": {
    "id": "a2a",
@@ -622,6 +641,44 @@
        "next": "a4"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "label": "Dùng nhật ký bàn giao và cơ hội thị trường để đặt lại phạm vi công việc",
+     "tradeoff": "Thiết lập giờ làm hợp lý bằng chứng cứ bình tĩnh thay vì tranh cãi cảm tính.",
+     "if": {
+      "any": [
+       {
+        "flag": "documented_scope"
+       },
+       {
+        "min": {
+         "market_leverage": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "boundary_strength": 7,
+      "market_leverage": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Hồ sơ văn bản xoay chuyển cán cân âm thầm",
+       "text": "Nhật ký bàn giao rõ ràng khiến quản lý không còn cớ vượt ranh giới.",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
+     "next": "a3a"
     }
    ],
    "anim": [
@@ -634,6 +691,10 @@
    "tags": [
     "career",
     "toxic_boss"
+   ],
+   "mechanic": [
+    "info_discovery",
+    "negotiation"
    ]
   },
   "a2b": {
@@ -1075,6 +1136,18 @@
    "tags": [
     "career",
     "toxic_boss"
+   ],
+   "mechanic": [
+    "time_pressure"
+   ],
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "documented_scope"
+     },
+     "title": "Thư mời làm việc (Đã chuẩn bị)"
+    }
    ]
   },
   "a4": {
@@ -3536,6 +3609,94 @@
     "career",
     "toxic_boss"
    ]
+  },
+  "tb_sh_reorg": {
+   "id": "tb_sh_reorg",
+   "chapter": "Biến cố thế giới · Tái cơ cấu",
+   "title": "Rò rỉ sơ đồ tái cơ cấu phòng ban đột ngột",
+   "narrative": "Nhân sự rò rỉ bản thảo gộp hai nhóm áp lực cao, khiến sếp của bạn chịu gấp đôi áp lực báo cáo chỉ sau một đêm.",
+   "prompt": "Bạn định vị bản thân ra sao trước khi sơ đồ mới chốt?",
+   "scene": {
+    "caption": "Hành lang văn phòng sáng đèn với thông báo sơ đồ tổ chức trên màn hình."
+   },
+   "why": {
+    "text": "Áp lực quản lý thường đổ dồn xuống dưới mỗi khi công ty tái cơ cấu.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "cafe_table",
+   "action": "look_horizon",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Gửi báo cáo thành tích súc tích lên cấp trên của sếp",
+     "tradeoff": "Bảo vệ sự ghi nhận độc lập, chấp nhận ma sát ngắn hạn.",
+     "deltas": {
+      "market_leverage": 5,
+      "boundary_strength": 4
+     },
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "Cấp trên ghi nhận năng lực tự chủ của bạn",
+       "text": "Số liệu rõ ràng giúp uy tín của bạn tách khỏi sự hỗn loạn.",
+       "baseWeight": 65,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "Cấp trên ghi nhận năng lực tự chủ của bạn.",
+       "text": "Số liệu rõ ràng giúp uy tín của bạn tách khỏi sự hỗn loạn.",
+       "baseWeight": 35,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "Âm thầm đẩy nhanh lịch phỏng vấn bên ngoài tuần này",
+     "tradeoff": "Giữ trọn quyền lựa chọn rút lui, tốn thêm sức lực buổi tối.",
+     "deltas": {
+      "market_leverage": 6,
+      "energy_reserve": -4
+     },
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "Chốt được hai buổi phỏng vấn trước thứ Sáu",
+       "text": "Đà tiến triển bên ngoài lập tức giúp bạn bớt lo âu nơi công sở.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "Chốt được hai buổi phỏng vấn trước thứ Sáu.",
+       "text": "Đà tiến triển bên ngoài lập tức giúp bạn bớt lo âu nơi công sở.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -3759,5 +3920,36 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "tb_sh_reorg",
+   "before": "a3a"
+  },
+  {
+   "event": "tb_sh_reorg",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_tb_sh_reorg",
+   "eventId": "tb_sh_reorg",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ]
 }

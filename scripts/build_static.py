@@ -33,7 +33,8 @@ for item in (ROOT / "static").iterdir():
 
 api = a.api.rstrip("/")
 idx = (ROOT / "static" / "index.html").read_text(encoding="utf-8")
-idx = idx.replace('window.WHATIF_API = window.WHATIF_API || "";', f'window.WHATIF_API = "{api or "none"}";')
+if api:
+    idx = idx.replace('window.WHATIF_AI = window.WHATIF_AI || "";', f'window.WHATIF_AI = "{api}";')
 if a.index:
     idx = idx.replace('<meta name="robots" content="noindex">\n', "")
 # Cache busting: the CDN keeps css/js for 4 h but html for 10 min, so asset URLs must change with content.

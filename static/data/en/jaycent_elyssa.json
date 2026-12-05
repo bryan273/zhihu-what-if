@@ -78,7 +78,8 @@
      "none",
      "Nothing, they believe it is pure business"
     ]
-   ]
+   ],
+   "pillar": "protect"
   },
   {
    "id": "elyssa_read",
@@ -98,7 +99,8 @@
      "leverage",
      "A hold on you that outlives any contract"
     ]
-   ]
+   ],
+   "pillar": "gain"
   }
  ],
  "paths": [
@@ -119,10 +121,10 @@
     "Elyssa values the relationship beyond the channel",
     "The board can be managed through a controlled disclosure"
    ],
-   "zone": "The private dining room at 11pm, phones face-down",
-   "mood": "Intoxicating, then claustrophobic",
-   "actorMode": "Charming principal who believes he can hold every thread",
-   "prop": "Two glasses and one unsigned term sheet",
+   "zone": "penthouse",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "contract",
    "start_event": "a1",
    "anim": [
     "penthouse",
@@ -150,10 +152,10 @@
     "The commercial logic survives without personal warmth",
     "Elyssa prioritizes capacity over chemistry"
    ],
-   "zone": "Glass-walled conference rooms with counsel present",
-   "mood": "Disciplined, quietly grieving",
-   "actorMode": "Operator who chooses process over pulse",
-   "prop": "A compliance memo with your own signature on it",
+   "zone": "boardroom",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "start_event": "b1",
    "anim": [
     "boardroom",
@@ -181,10 +183,10 @@
     "Alternative partners can absorb the volume",
     "The board rewards clean structure over growth optics"
    ],
-   "zone": "A handover meeting where you are the second signature",
-   "mood": "Sober, slightly hollow",
-   "actorMode": "Architect who dismantles his own leverage",
-   "prop": "An org chart with your name crossed out",
+   "zone": "senate",
+   "mood": "overcast",
+   "actorMode": "duo_split",
+   "prop": "suitcase",
    "start_event": "c1",
    "anim": [
     "senate",
@@ -202,7 +204,6 @@
    "choices": [
     {
      "id": "c1",
-     "text": "Sign the term sheet and book a private dinner to celebrate.",
      "artObj": "term_sheet",
      "actorMode": "duo_close",
      "prop": "contract",
@@ -213,13 +214,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": -10,
-        "board_confidence": 5,
-        "export_compliance": -15,
-        "asian_revenue": 10,
-        "personal_leverage": 5
-       },
        "next": "a2a",
        "evidence": "e1",
        "band": "high",
@@ -240,19 +234,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: a2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Signed before midnight; celebratory dinner booked",
+       "text": "You ink the 10,000-GPU term sheet on the spot and reserve a private table. MegaVelocity accelerates allocation, while Linda stares at the forwarded calendar alert."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": -5,
-        "board_confidence": 10,
-        "export_compliance": -10,
-        "asian_revenue": 5,
-        "personal_leverage": 10
-       },
        "next": "a2b",
        "evidence": "e2",
        "band": "moderate",
@@ -273,18 +260,35 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: a2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Midnight ink triggers immediate Senate scrutiny",
+       "text": "Your signature locks the first shipment, yet the un-vetted timing sparks an urgent Senate staffer follow-up and sharp questions from Linda at home."
       }
      ],
      "label": "Sign the term sheet and book a private dinner to celebrate.",
-     "tradeoff": "Sign the term sheet and book a private dinner to celebrate.",
+     "tradeoff": "Locks $4B revenue velocity immediately, while planting an off-record audit fuse.",
      "deltas": {},
-     "next": "a2a"
+     "next": "a2a",
+     "flags": [
+      "signed_midnight_sheet"
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "export_compliance": -7,
+        "board_confidence": -5
+       },
+       "title": "Midnight Term Sheet Audit Echo",
+       "text": "The un-vetted midnight signature triggers a formal compliance query two steps later."
+      }
+     ],
+     "threatens": [
+      "relationship_trust",
+      "integrity_ethics"
+     ]
     },
     {
      "id": "c2",
-     "text": "Delay signing and ask Elyssa to clarify the Senate inquiry.",
      "artObj": "gavel_subpoena",
      "actorMode": "duo_tension",
      "prop": "laptop",
@@ -295,13 +299,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 5,
-        "board_confidence": -5,
-        "export_compliance": 10,
-        "asian_revenue": -10,
-        "personal_leverage": -5
-       },
        "next": "a2a",
        "evidence": "e1",
        "band": "high",
@@ -322,19 +319,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: a2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Clarifying the inquiry buys cautious breathing room",
+       "text": "Pausing to probe the Senate query impresses compliance counsel. Elyssa keeps the term sheet warm for another night, though her smile turns guarded."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 10,
-        "board_confidence": 0,
-        "export_compliance": 5,
-        "asian_revenue": -5,
-        "personal_leverage": 0
-       },
        "next": "a2b",
        "evidence": "e2",
        "band": "moderate",
@@ -355,18 +345,23 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: a2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Delay cools Singapore urgency and invites rivals",
+       "text": "Asking for Senate clarification before signing rattles Elyssa. She hints another sovereign-cloud buyer can take the GPU slot if Nuvidia stalls."
       }
      ],
      "label": "Delay signing and ask Elyssa to clarify the Senate inquiry.",
-     "tradeoff": "Delay signing and ask Elyssa to clarify the Senate inquiry.",
+     "tradeoff": "Uncovers Senate inquiry facts first, at the cost of cooling Elyssa's urgency.",
      "deltas": {},
-     "next": "a2b"
+     "next": "a2b",
+     "flags": [
+      "senate_briefed"
+     ],
+     "threatens": [
+      "integrity_ethics"
+     ]
     },
     {
      "id": "c3",
-     "text": "Pocket the term sheet unsigned and take the late flight home to Linda.",
      "artObj": "wedding_rings",
      "actorMode": "solo",
      "prop": "suitcase",
@@ -377,13 +372,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 15,
-        "board_confidence": -10,
-        "export_compliance": 5,
-        "asian_revenue": -15,
-        "personal_leverage": -10
-       },
        "next": "a2a",
        "evidence": "e1",
        "band": "high",
@@ -404,19 +392,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: a2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Late flight home calms Linda, stalls deal",
+       "text": "Boarding the red-eye unsigned reassures Linda tonight and cools export optics, while Elyssa freezes morning allocation talks in Singapore."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 5,
-        "board_confidence": -5,
-        "export_compliance": 0,
-        "asian_revenue": -10,
-        "personal_leverage": -5
-       },
        "next": "a2b",
        "evidence": "e2",
        "band": "moderate",
@@ -437,14 +418,86 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: a2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Walking out leaves MegaVelocity courting rivals",
+       "text": "Leaving the term sheet unsigned protects your marriage for now, yet by sunrise MegaVelocity engineers are already scheduling calls with rival silicon."
       }
      ],
      "label": "Pocket the term sheet unsigned and take the late flight home to Linda.",
-     "tradeoff": "Pocket the term sheet unsigned and take the late flight home to Linda.",
+     "tradeoff": "Protects marriage trust tonight, risking MegaVelocity shifting to rival chips.",
      "deltas": {},
      "next": "a2a"
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "board_prebriefed"
+       },
+       {
+        "flag": "p_network_strong"
+       }
+      ]
+     },
+     "label": "Bring your lead director onto a fast tri-party GPU sign-off call.",
+     "tradeoff": "Protects governance and ships half the allocation, at the cost of cooling the private evening.",
+     "lockReason": "Requires prior board disclosure or strong executive backing.",
+     "deltas": {
+      "board_confidence": 6,
+      "export_compliance": 6,
+      "asian_revenue": 4
+     },
+     "artObj": "shield_boundary",
+     "zone": "boardroom",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Audit-clean fast track approved",
+       "text": "Your lead director appreciates the transparency and clears 5,000 GPUs under written compliance terms.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "board_confidence": 8,
+        "export_compliance": 8,
+        "asian_revenue": 6,
+        "marriage_stability": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Elyssa slows the remaining tranche",
+       "text": "The initial shipment clears cleanly, yet Elyssa signals rival vendors move faster without committee calls.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "board_confidence": 4,
+        "export_compliance": 6,
+        "asian_revenue": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
     }
    ],
    "id": "a1",
@@ -458,7 +511,7 @@
     }
    ],
    "scene": {
-    "caption": "a1"
+    "caption": "The Midnight Term Sheet"
    },
    "why": {
     "text": "",
@@ -470,14 +523,40 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "Phase 1"
+   "title": "The Midnight Term Sheet",
+   "mechanic": [
+    "negotiation",
+    "time_pressure"
+   ],
+   "deadline": "Tonight",
+   "variants": [
+    {
+     "id": "v_none",
+     "if": {
+      "profile": {
+       "disclosure_stance": "none"
+      }
+     },
+     "title": "The Unbriefed Table",
+     "narrative": "Because your board believes Singapore is strictly commercial, this unsigned sheet is pure dynamite. Elyssa whispers that 10,000 GPUs ship tonight if you sign, while your wife Linda pings about the forwarded invite."
+    },
+    {
+     "id": "v_full",
+     "if": {
+      "profile": {
+       "disclosure_stance": "full"
+      }
+     },
+     "title": "Under Board Watch",
+     "narrative": "Your board already knows about the Singapore dinners, which buys slim air cover but zero tolerance for surprise. Elyssa slides the 10,000-GPU term sheet across as Senate staffers press for line-item clarity."
+    }
+   ]
   },
   "a2a": {
    "narrative": "Elyssa's team celebrates the signed term sheet at a private hawker dinner. She leans close, whispering about a secret GPU corridor through Jakarta. Your phone lights up: Linda has found the forwarded invite and is asking who Elyssa really is.",
    "choices": [
     {
      "id": "c1",
-     "text": "Tell Linda the truth about the partnership and the chemistry.",
      "artObj": "split_heart_glass",
      "actorMode": "duo_split",
      "prop": "heart_cracked",
@@ -488,13 +567,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": -20,
-        "board_confidence": -5,
-        "export_compliance": 0,
-        "asian_revenue": 0,
-        "personal_leverage": -10
-       },
        "next": "a3a",
        "evidence": "e1",
        "band": "high",
@@ -515,19 +587,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: a3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Confessing the chemistry fractures home peace",
+       "text": "You tell Linda the unvarnished truth about Singapore. She respects your candor less than she fears the bond, demanding an immediate end to private trips."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": -10,
-        "board_confidence": 0,
-        "export_compliance": 5,
-        "asian_revenue": 5,
-        "personal_leverage": -5
-       },
        "next": "a4",
        "evidence": "e2",
        "band": "moderate",
@@ -548,18 +613,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: a4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Honest admission clears secrecy before the storm",
+       "text": "Admitting the attraction to Linda hurts tonight, yet strips away blackmail leverage just as regulators open the Jakarta corridor files."
       }
      ],
      "label": "Tell Linda the truth about the partnership and the chemistry.",
-     "tradeoff": "Tell Linda the truth about the partnership and the chemistry.",
+     "tradeoff": "Honesty eases conscience at home, but triggers sharp marital fallout tonight.",
      "deltas": {},
      "next": "a3a"
     },
     {
      "id": "c2",
-     "text": "Hide the dinner and instruct Elyssa to keep everything off record.",
      "artObj": "secret_chat",
      "actorMode": "duo_tension",
      "prop": "laptop",
@@ -570,13 +634,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": -15,
-        "board_confidence": -10,
-        "export_compliance": -10,
-        "asian_revenue": 5,
-        "personal_leverage": 10
-       },
        "next": "a3a",
        "evidence": "e1",
        "band": "high",
@@ -597,19 +654,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: a3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Off-record pact deepens mutual leverage",
+       "text": "Keeping the hawker dinner secret keeps GPU shipments humming, yet both you and Elyssa now hold dangerous truths that bind you together."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": -5,
-        "board_confidence": -5,
-        "export_compliance": -5,
-        "asian_revenue": 0,
-        "personal_leverage": 5
-       },
        "next": "a4",
        "evidence": "e2",
        "band": "moderate",
@@ -630,18 +680,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: a4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Cover-up fuels whispered board suspicion",
+       "text": "Deleting dinner logs calms nothing for long; an assistant notices the gap in your Singapore calendar and flags compliance counsel."
       }
      ],
      "label": "Hide the dinner and instruct Elyssa to keep everything off record.",
-     "tradeoff": "Hide the dinner and instruct Elyssa to keep everything off record.",
+     "tradeoff": "Keeps channel momentum smooth short-term, while compounding blackmail leverage.",
      "deltas": {},
      "next": "a4"
     },
     {
      "id": "c3",
-     "text": "Bring Linda into the loop as a compliance witness.",
      "artObj": "shield_boundary",
      "actorMode": "solo",
      "prop": "compass",
@@ -652,13 +701,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 10,
-        "board_confidence": 5,
-        "export_compliance": 15,
-        "asian_revenue": -5,
-        "personal_leverage": -5
-       },
        "next": "a3a",
        "evidence": "e1",
        "band": "high",
@@ -679,19 +721,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: a3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Linda as witness formalizes every exchange",
+       "text": "Adding Linda to compliance briefings proves zero hidden agenda to auditors, though every dinner table at home now feels like a board hearing."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 5,
-        "board_confidence": 0,
-        "export_compliance": 10,
-        "asian_revenue": -10,
-        "personal_leverage": -10
-       },
        "next": "a4",
        "evidence": "e2",
        "band": "moderate",
@@ -712,13 +747,53 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: a4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Witness protocol chills Elyssa on Jakarta route",
+       "text": "Bringing Linda into the oversight loop safeguards export compliance, while Elyssa abruptly shelves the Jakarta corridor pitch."
       }
      ],
      "label": "Bring Linda into the loop as a compliance witness.",
-     "tradeoff": "Bring Linda into the loop as a compliance witness.",
+     "tradeoff": "Turns secrecy into documented governance, though domestic tension turns formal.",
      "deltas": {},
+     "next": "a3a"
+    },
+    {
+     "id": "c4",
+     "label": "Present pre-cleared compliance carve-out to the audit chair",
+     "tradeoff": "Uses earlier Senate intelligence to protect the channel cleanly, cooling personal secrecy.",
+     "if": {
+      "any": [
+       {
+        "flag": "senate_briefed"
+       },
+       {
+        "min": {
+         "board_confidence": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "board_confidence": 6,
+      "export_compliance": 8,
+      "asian_revenue": 2
+     },
+     "zone": "boardroom",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "artObj": "shield_boundary",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Carve-out narrows audit friction",
+       "text": "The audit chair signs off on the clean carve-out, giving you breathing room with both the board and Linda.",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
      "next": "a3a"
     }
    ],
@@ -733,7 +808,7 @@
     }
    ],
    "scene": {
-    "caption": "a2a"
+    "caption": "Hawker Dinner Aftermath"
    },
    "why": {
     "text": "",
@@ -745,14 +820,17 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "Phase 2"
+   "title": "Hawker Dinner Aftermath",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "a2b": {
    "narrative": "Elyssa cools after you delay the term sheet, hinting a rival cloud firm is circling. At the board meeting, directors grill you about the Senate inquiry. Linda texts: 'We need to talk about Singapore.' The deal and your marriage both hang by a thread.",
    "choices": [
     {
      "id": "c1",
-     "text": "Reassure Elyssa with a side letter and a private dinner.",
      "artObj": "offer_letter",
      "actorMode": "duo_close",
      "prop": "contract",
@@ -763,13 +841,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": -10,
-        "board_confidence": -5,
-        "export_compliance": -10,
-        "asian_revenue": 10,
-        "personal_leverage": 5
-       },
        "next": "a3a",
        "evidence": "e1",
        "band": "high",
@@ -790,19 +861,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: a3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Side letter revives deal at audit expense",
+       "text": "A private dinner and side letter pull Elyssa back from rival silicon, yet the informal carve-out immediately catches the compliance team eye."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": -5,
-        "board_confidence": 0,
-        "export_compliance": -5,
-        "asian_revenue": 5,
-        "personal_leverage": 0
-       },
        "next": "a4",
        "evidence": "e2",
        "band": "moderate",
@@ -823,18 +887,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: a4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Private reassurance buys fragile week-long truce",
+       "text": "Elyssa accepts the side letter for now, while Senate aides flag the sudden resumption of Singapore shipments on their watch list."
       }
      ],
      "label": "Reassure Elyssa with a side letter and a private dinner.",
-     "tradeoff": "Reassure Elyssa with a side letter and a private dinner.",
+     "tradeoff": "Saves the MegaVelocity deal today, at the expense of fresh export-audit exposure.",
      "deltas": {},
      "next": "a3a"
     },
     {
      "id": "c2",
-     "text": "Hold firm on compliance and offer Elyssa a public, audited deal.",
      "artObj": "gavel_subpoena",
      "actorMode": "solo",
      "prop": "laptop",
@@ -845,13 +908,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 5,
-        "board_confidence": 10,
-        "export_compliance": 15,
-        "asian_revenue": -5,
-        "personal_leverage": -5
-       },
        "next": "a3a",
        "evidence": "e1",
        "band": "high",
@@ -872,19 +928,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: a3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Audited terms pass scrutiny, test Elyssa pride",
+       "text": "Insisting on a public, audited contract wins board applause and cools Senate inquiries, even as Elyssa warns she hates being treated like a suspect."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 10,
-        "board_confidence": 5,
-        "export_compliance": 10,
-        "asian_revenue": -10,
-        "personal_leverage": -10
-       },
        "next": "a4",
        "evidence": "e2",
        "band": "moderate",
@@ -905,18 +954,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: a4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Clean public terms slow $4B ramp sharply",
+       "text": "Requiring full public audits shields Nuvidia legally, though MegaVelocity trims its near-term GPU commitment in retaliation."
       }
      ],
      "label": "Hold firm on compliance and offer Elyssa a public, audited deal.",
-     "tradeoff": "Hold firm on compliance and offer Elyssa a public, audited deal.",
+     "tradeoff": "Passes US audit scrutiny cleanly, while leaving Elyssa feeling sidelined.",
      "deltas": {},
      "next": "a4"
     },
     {
      "id": "c3",
-     "text": "Confide in Linda about Elyssa and the deal pressure.",
      "artObj": "wedding_rings",
      "actorMode": "duo_tension",
      "prop": "heart_whole",
@@ -927,13 +975,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 15,
-        "board_confidence": -5,
-        "export_compliance": 0,
-        "asian_revenue": -5,
-        "personal_leverage": -10
-       },
        "next": "a3a",
        "evidence": "e1",
        "band": "high",
@@ -954,19 +995,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: a3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Confiding in Linda steadies home front first",
+       "text": "Opening up to Linda about the pressure stops the rumors from ambushing your marriage, even as Singapore talks stall without your reply."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 5,
-        "board_confidence": -10,
-        "export_compliance": -5,
-        "asian_revenue": -10,
-        "personal_leverage": -5
-       },
        "next": "a4",
        "evidence": "e2",
        "band": "moderate",
@@ -987,12 +1021,12 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: a4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Marital candor slows deal while counsel steps in",
+       "text": "Sharing everything with Linda clears the air at home, while Nuvidia legal counsel steps in to pause MegaVelocity shipments."
       }
      ],
      "label": "Confide in Linda about Elyssa and the deal pressure.",
-     "tradeoff": "Confide in Linda about Elyssa and the deal pressure.",
+     "tradeoff": "Rebuilds trust with Linda before leaks hit, slowing deal closure speed.",
      "deltas": {},
      "next": "a3a"
     }
@@ -1008,7 +1042,7 @@
     }
    ],
    "scene": {
-    "caption": "a2b"
+    "caption": "Rival Cloud Shadow"
    },
    "why": {
     "text": "",
@@ -1020,14 +1054,17 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "Phase 2"
+   "title": "Rival Cloud Shadow",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "a3a": {
    "narrative": "A Senate subpoena lands on your desk, demanding all communications with Elyssa. The board convenes an emergency session. Elyssa calls, pleading to keep the private channel open. Linda packs a bag. You have one chance to testify and salvage what remains.",
    "choices": [
     {
      "id": "c1",
-     "text": "Testify honestly, disclose the relationship, and recuse from the deal.",
      "artObj": "gavel_subpoena",
      "actorMode": "solo",
      "prop": "compass",
@@ -1038,13 +1075,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 10,
-        "board_confidence": -15,
-        "export_compliance": 20,
-        "asian_revenue": -15,
-        "personal_leverage": -10
-       },
        "next": "a4",
        "evidence": "e3",
        "band": "high",
@@ -1065,19 +1095,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: a4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Full testimony earns Senate leniency, costs control",
+       "text": "Disclosing every dinner under oath spares Nuvidia a criminal probe, though the board immediately strips you of MegaVelocity signing authority."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 5,
-        "board_confidence": -10,
-        "export_compliance": 15,
-        "asian_revenue": -10,
-        "personal_leverage": -5
-       },
        "next": "a4",
        "evidence": "e4",
        "band": "moderate",
@@ -1098,18 +1121,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: a4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Recusal protects Nuvidia while Linda stays wary",
+       "text": "Stepping back from the deal proves institutional integrity, yet Linda still asks why it took a subpoena for you to recuse."
       }
      ],
      "label": "Testify honestly, disclose the relationship, and recuse from the deal.",
-     "tradeoff": "Testify honestly, disclose the relationship, and recuse from the deal.",
+     "tradeoff": "Preserves legal integrity and board respect, while relinquishing direct deal control.",
      "deltas": {},
      "next": "a4"
     },
     {
      "id": "c2",
-     "text": "Stonewall the subpoena and lean on Elyssa to do the same.",
      "artObj": "secret_chat",
      "actorMode": "duo_tension",
      "prop": "laptop",
@@ -1120,13 +1142,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": -15,
-        "board_confidence": -20,
-        "export_compliance": -25,
-        "asian_revenue": 5,
-        "personal_leverage": -15
-       },
        "next": "a4",
        "evidence": "e3",
        "band": "high",
@@ -1147,19 +1162,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: a4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Stonewalling holds channel line, alarms directors",
+       "text": "Refusing to volunteer private messages keeps Elyssa shielded for 48 hours, while three independent directors draft an emergency ouster memo."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": -10,
-        "board_confidence": -15,
-        "export_compliance": -20,
-        "asian_revenue": 0,
-        "personal_leverage": -10
-       },
        "next": "a4",
        "evidence": "e4",
        "band": "moderate",
@@ -1180,18 +1188,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: a4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Defiance triggers obstruction probe and home rift",
+       "text": "Leaning on Elyssa to stay silent backfires when a leaked voicemail surfaces, accelerating both a Senate contempt warning and Linda packing."
       }
      ],
      "label": "Stonewall the subpoena and lean on Elyssa to do the same.",
-     "tradeoff": "Stonewall the subpoena and lean on Elyssa to do the same.",
+     "tradeoff": "Shields the private line briefly, risking obstruction charges and board revolt.",
      "deltas": {},
      "next": "a4"
     },
     {
      "id": "c3",
-     "text": "Resign temporarily, hand the deal to an independent committee, and fight to save your marriage.",
      "artObj": "split_heart_glass",
      "actorMode": "duo_split",
      "prop": "heart_cracked",
@@ -1202,13 +1209,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 20,
-        "board_confidence": -10,
-        "export_compliance": 10,
-        "asian_revenue": -20,
-        "personal_leverage": -15
-       },
        "next": "a4",
        "evidence": "e3",
        "band": "high",
@@ -1229,19 +1229,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: a4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Temporary leave saves marriage, rattles street",
+       "text": "Handing the deal to an independent committee stops Linda at the door, even as Nuvidia stock drops 6% on surprise leadership leave."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 10,
-        "board_confidence": -5,
-        "export_compliance": 5,
-        "asian_revenue": -15,
-        "personal_leverage": -10
-       },
        "next": "a4",
        "evidence": "e4",
        "band": "moderate",
@@ -1262,12 +1255,12 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: a4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Committee takeover buys domestic truce at high cost",
+       "text": "Stepping aside lets you fight for your 30-year marriage, though directors begin openly auditioning your permanent successor."
       }
      ],
      "label": "Resign temporarily, hand the deal to an independent committee, and fight to save your marriage.",
-     "tradeoff": "Resign temporarily, hand the deal to an independent committee, and fight to save your marriage.",
+     "tradeoff": "Buys space to repair your marriage, at a steep cost to CEO authority.",
      "deltas": {},
      "next": "a4"
     }
@@ -1283,7 +1276,7 @@
     }
    ],
    "scene": {
-    "caption": "a3a"
+    "caption": "Senate Subpoena Morning"
    },
    "why": {
     "text": "",
@@ -1295,14 +1288,26 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "Phase 3"
+   "title": "Senate Subpoena Morning",
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ],
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "signed_midnight_sheet"
+     },
+     "title": "Senate Subpoena Morning (High Stakes)"
+    }
+   ]
   },
   "a4": {
    "narrative": "After 12 days of crisis, you stand on the rooftop at dawn. The board has offered reinstatement if you cut all private ties to Elyssa. Linda waits in the car, unsure. Elyssa's final message: 'The cluster is yours if you want it.' One decision remains.",
    "choices": [
     {
      "id": "c1",
-     "text": "Accept reinstatement and publicly sever personal ties with Elyssa.",
      "artObj": "shield_boundary",
      "actorMode": "solo",
      "prop": "compass",
@@ -1313,13 +1318,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 15,
-        "board_confidence": 20,
-        "export_compliance": 15,
-        "asian_revenue": -10,
-        "personal_leverage": -5
-       },
        "next": "@end",
        "evidence": "e4",
        "band": "high",
@@ -1340,19 +1338,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Reinstated at Nuvidia; Elyssa channel ends clean",
+       "text": "You accept the board conditions, walk downstairs to Linda, and send a formal farewell to Singapore. The empire holds, quieter and heavier than before."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 10,
-        "board_confidence": 15,
-        "export_compliance": 10,
-        "asian_revenue": -5,
-        "personal_leverage": -10
-       },
        "next": "@end",
        "evidence": "e4",
        "band": "moderate",
@@ -1373,18 +1364,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Crown and marriage survive; Asia share trims",
+       "text": "Reinstatement stabilizes Wall Street and saves your home, though MegaVelocity routes a third of its next GPU order elsewhere."
       }
      ],
      "label": "Accept reinstatement and publicly sever personal ties with Elyssa.",
-     "tradeoff": "Accept reinstatement and publicly sever personal ties with Elyssa.",
+     "tradeoff": "Keeps the Nuvidia helm and marriage intact, ending personal ties with Elyssa permanently.",
      "deltas": {},
      "next": "@end"
     },
     {
      "id": "c2",
-     "text": "Reject the board, keep the private channel, and gamble on Elyssa.",
      "artObj": "split_heart_glass",
      "actorMode": "duo_split",
      "prop": "heart_cracked",
@@ -1395,13 +1385,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": -25,
-        "board_confidence": -20,
-        "export_compliance": -10,
-        "asian_revenue": 10,
-        "personal_leverage": 15
-       },
        "next": "@end",
        "evidence": "e4",
        "band": "high",
@@ -1422,19 +1405,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Board rejected; private Singapore bet takes all",
+       "text": "You walk away from Nuvidia chairship to back Elyssa cluster, winning fierce personal freedom while your 30-year marriage ends in silence."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": -20,
-        "board_confidence": -15,
-        "export_compliance": -5,
-        "asian_revenue": 5,
-        "personal_leverage": 10
-       },
        "next": "@end",
        "evidence": "e4",
        "band": "moderate",
@@ -1455,18 +1431,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Rebel channel opens amid bitter proxy fight",
+       "text": "Choosing Elyssa over the board ignites an ugly governance war and divorce filing, leaving the $4B deal tied up in injunctions."
       }
      ],
      "label": "Reject the board, keep the private channel, and gamble on Elyssa.",
-     "tradeoff": "Reject the board, keep the private channel, and gamble on Elyssa.",
+     "tradeoff": "Claims the relationship and channel upside, sacrificing your board seat and home.",
      "deltas": {},
      "next": "@end"
     },
     {
      "id": "c3",
-     "text": "Walk away from both, hand Nuvidia to a successor, and start over.",
      "artObj": "wedding_rings",
      "actorMode": "solo",
      "prop": "suitcase",
@@ -1477,13 +1452,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 20,
-        "board_confidence": -15,
-        "export_compliance": 5,
-        "asian_revenue": -25,
-        "personal_leverage": -20
-       },
        "next": "@end",
        "evidence": "e4",
        "band": "high",
@@ -1504,19 +1472,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Clean exit hands Nuvidia to next generation",
+       "text": "You turn down both the board rope and Elyssa cluster, stepping into the car with Linda to rebuild a life nobody can subpoena."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 15,
-        "board_confidence": -10,
-        "export_compliance": 0,
-        "asian_revenue": -20,
-        "personal_leverage": -15
-       },
        "next": "@end",
        "evidence": "e4",
        "band": "moderate",
@@ -1537,12 +1498,12 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Dual abdication shocks market, clears conscience",
+       "text": "Walking away from both power and temptation leaves the board scrambling for a successor, while you finally breathe without looking at your phone."
       }
      ],
      "label": "Walk away from both, hand Nuvidia to a successor, and start over.",
-     "tradeoff": "Walk away from both, hand Nuvidia to a successor, and start over.",
+     "tradeoff": "Walks away clean from both traps, surrendering the empire you built.",
      "deltas": {},
      "next": "@end"
     }
@@ -1558,7 +1519,7 @@
     }
    ],
    "scene": {
-    "caption": "a4"
+    "caption": "Rooftop Ultimatum"
    },
    "why": {
     "text": "",
@@ -1570,14 +1531,16 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "Phase 4"
+   "title": "Rooftop Ultimatum",
+   "mechanic": [
+    "risk_management"
+   ]
   },
   "b1": {
    "narrative": "At the Singapore office, Jaycent Huang slides a written channel charter across the table. Elyssa Huang reads it twice, her jaw tight, while counsel hovers. She says the audit terms treat her like a suspect, and the $4B cluster order now hangs on her signature.",
    "choices": [
     {
      "id": "c1",
-     "text": "Hold the line and ask Elyssa to sign the charter as written",
      "artObj": "term_sheet",
      "outcomes": [
       {
@@ -1599,8 +1562,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Momentum holds under scrutiny: b2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Written charter signed cleanly in front of counsel",
+       "text": "Elyssa signs the strict charter with jaw clenched. Compliance cheers the ironclad paper trail, though the room turns noticeably colder."
       },
       {
        "id": "o1_2",
@@ -1621,18 +1584,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Unexpected friction surfaces: b2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Strict charter triggers Elyssa pushback on volume",
+       "text": "Standing firm on every audit clause protects Nuvidia legally, yet Elyssa withholds half the Phase-2 GPU tranche pending review."
       }
      ],
      "label": "Hold the line and ask Elyssa to sign the charter as written",
-     "tradeoff": "Hold the line and ask Elyssa to sign the charter as written",
+     "tradeoff": "Establishes ironclad governance on day one, risking a slower ramp in Singapore.",
      "deltas": {},
      "next": "b2a"
     },
     {
      "id": "c2",
-     "text": "Offer a side letter softening the audit clause for MegaVelocity",
      "artObj": "secret_chat",
      "outcomes": [
       {
@@ -1654,8 +1616,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Momentum holds under scrutiny: b2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Softened audit side letter keeps warmth alive",
+       "text": "Offering a tailored side letter relaxes Elyssa shoulders and speeds signatures, while auditors quietly flag the exception in their notes."
       },
       {
        "id": "o2_2",
@@ -1676,18 +1638,20 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Unexpected friction surfaces: b2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Audit carve-out draws sharp board follow-up",
+       "text": "Softening the clause saves the dinner warmth today, yet directors demand a full explanation of why MegaVelocity received special terms."
       }
      ],
      "label": "Offer a side letter softening the audit clause for MegaVelocity",
-     "tradeoff": "Offer a side letter softening the audit clause for MegaVelocity",
+     "tradeoff": "Keeps Elyssa warm and cooperative, while opening an audit vulnerability.",
      "deltas": {},
-     "next": "b2b"
+     "next": "b2b",
+     "threatens": [
+      "relationship_trust"
+     ]
     },
     {
      "id": "c3",
-     "text": "Walk Elyssa through the compliance logic privately, no counsel in the room",
      "artObj": "handshake_split",
      "outcomes": [
       {
@@ -1709,8 +1673,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Momentum holds under scrutiny: b2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Private walkthrough wins understanding without lawyers",
+       "text": "Dismissing counsel for ten minutes lets you explain US pressure candidly. Elyssa signs, though your closed-door meeting feeds office gossip."
       },
       {
        "id": "o3_2",
@@ -1731,14 +1695,83 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Unexpected friction surfaces: b2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Counsel-free talk leaves compliance trail incomplete",
+       "text": "Explaining the logic alone eases tension in the room, yet general counsel warns that un-minuted side talks invite audit suspicion."
       }
      ],
      "label": "Walk Elyssa through the compliance logic privately, no counsel in the room",
-     "tradeoff": "Walk Elyssa through the compliance logic privately, no counsel in the room",
+     "tradeoff": "Explains the why without legal friction, though off-record optics linger.",
      "deltas": {},
      "next": "b2a"
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "p_runway_strong"
+       },
+       {
+        "flag": "p_network_strong"
+       }
+      ]
+     },
+     "label": "Counter-anchor capacity with two rival sovereign clouds on standby.",
+     "tradeoff": "Keeps MegaVelocity honest on compliance terms, while signaling you will not be cornered.",
+     "lockReason": "Requires strong financial cushion or parallel industry network.",
+     "deltas": {
+      "asian_revenue": 4,
+      "export_compliance": 6
+     },
+     "artObj": "compass_node",
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Backup clouds hold pricing steady",
+       "text": "Having Tokyo and Seoul term sheets ready forces MegaVelocity to accept your written audit charter.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "export_compliance": 8,
+        "asian_revenue": 6,
+        "board_confidence": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Short-term friction over allocation",
+       "text": "Elyssa matches your formal posture with colder terms, trimming next-quarter volume by ten percent.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "export_compliance": 4,
+        "asian_revenue": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
     }
    ],
    "actorMode": "duo_tension",
@@ -1762,7 +1795,7 @@
     }
    ],
    "scene": {
-    "caption": "b1"
+    "caption": "The Written Charter"
    },
    "why": {
     "text": "",
@@ -1774,14 +1807,40 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "Phase 1"
+   "title": "The Written Charter",
+   "mechanic": [
+    "negotiation",
+    "time_pressure"
+   ],
+   "deadline": "Tonight",
+   "variants": [
+    {
+     "id": "v_chips",
+     "if": {
+      "profile": {
+       "elyssa_read": "chips"
+      }
+     },
+     "title": "Strict Terms, Cool Room",
+     "narrative": "Viewing her warmth as tactical leverage makes the formal charter cleaner to enforce. Counsel joins every call, though Elyssa's silence hints rival silicon vendors are already waiting in her lobby."
+    },
+    {
+     "id": "v_both",
+     "if": {
+      "profile": {
+       "elyssa_read": "both"
+      }
+     },
+     "title": "The Cost of Keeping Distance",
+     "narrative": "Because you suspect the pull between you is genuine, moving every meeting into a crowded boardroom cuts deeper. Your compliance posture holds steady while personal warmth drains out of every reply."
+    }
+   ]
   },
   "b2a": {
    "narrative": "Elyssa signs, then tests the boundary anyway: a midnight text, a private dinner invite framed as deal talk. Jaycent forwards it to counsel and copies his assistant. Elyssa's replies cool to one line. The board praises the discipline; the Asian pipeline starts to feel fragile.",
    "choices": [
     {
      "id": "c1",
-     "text": "Keep copying counsel on every Elyssa message",
      "artObj": "shield_boundary",
      "outcomes": [
       {
@@ -1803,8 +1862,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Momentum holds under scrutiny: b3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Copied counsel builds airtight wall, chills Elyssa",
+       "text": "Forwarding her midnight message to legal proves spotless governance to the board, while Elyssa stops sending anything beyond bare purchase orders."
       },
       {
        "id": "o1_2",
@@ -1825,18 +1884,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Legal CC discipline saves audit, shrinks pipeline",
+       "text": "Keeping counsel on every thread guarantees zero personal exposure, yet MegaVelocity slows Q4 expansion talks noticeably."
       }
      ],
      "label": "Keep copying counsel on every Elyssa message",
-     "tradeoff": "Keep copying counsel on every Elyssa message",
+     "tradeoff": "Creates an airtight paper trail, cooling any unspoken warmth between you.",
      "deltas": {},
      "next": "b3a"
     },
     {
      "id": "c2",
-     "text": "Take the dinner but bring a Nuvidia lawyer as note taker",
      "artObj": "gavel_subpoena",
      "outcomes": [
       {
@@ -1858,8 +1916,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Momentum holds under scrutiny: b3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Chaperoned dinner keeps deal alive under tension",
+       "text": "Bringing a Nuvidia lawyer to the table preserves face-to-face momentum while every word stays on record and unmistakably stiff."
       },
       {
        "id": "o2_2",
@@ -1880,18 +1938,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Lawyer at dinner turns warmth into cold formality",
+       "text": "Elyssa endures the note-taking dinner politely, then cancels next week trip and shifts meetings to junior procurement staff."
       }
      ],
      "label": "Take the dinner but bring a Nuvidia lawyer as note taker",
-     "tradeoff": "Take the dinner but bring a Nuvidia lawyer as note taker",
+     "tradeoff": "Maintains face-to-face rapport under legal guard, making dinner visibly tense.",
      "deltas": {},
      "next": "b4"
     },
     {
      "id": "c3",
-     "text": "Decline outright and route MegaVelocity to the regional sales desk",
      "artObj": "compass_node",
      "outcomes": [
       {
@@ -1913,8 +1970,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Momentum holds under scrutiny: b3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Routing to regional desk ends personal exposure",
+       "text": "Declining dinner outright and handing MegaVelocity to regional sales gives Linda peace of mind and leaves audit logs spotless."
       },
       {
        "id": "o3_2",
@@ -1935,13 +1992,53 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Sales handoff costs intimacy and 15% upside",
+       "text": "Pushing Elyssa to the regional sales desk keeps your boundaries intact, though MegaVelocity trims high-margin custom rack orders."
       }
      ],
      "label": "Decline outright and route MegaVelocity to the regional sales desk",
-     "tradeoff": "Decline outright and route MegaVelocity to the regional sales desk",
+     "tradeoff": "Eliminates personal exposure fast, risking MegaVelocity volume attrition.",
      "deltas": {},
+     "next": "b3a"
+    },
+    {
+     "id": "c4",
+     "label": "Present pre-cleared compliance carve-out to the audit chair",
+     "tradeoff": "Uses earlier Senate intelligence to protect the channel cleanly, cooling personal secrecy.",
+     "if": {
+      "any": [
+       {
+        "flag": "senate_briefed"
+       },
+       {
+        "min": {
+         "board_confidence": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "board_confidence": 6,
+      "export_compliance": 8,
+      "asian_revenue": 2
+     },
+     "zone": "boardroom",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "artObj": "shield_boundary",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Carve-out narrows audit friction",
+       "text": "The audit chair signs off on the clean carve-out, giving you breathing room with both the board and Linda.",
+       "deltas": {},
+       "next": "b3a"
+      }
+     ],
      "next": "b3a"
     }
    ],
@@ -1966,7 +2063,7 @@
     }
    ],
    "scene": {
-    "caption": "b2a"
+    "caption": "Midnight Text Boundary"
    },
    "why": {
     "text": "",
@@ -1978,14 +2075,17 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "Phase 2"
+   "title": "Midnight Text Boundary",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "b2b": {
    "narrative": "Elyssa takes the softened terms, then quietly courts a rival silicon vendor and lets the rumor reach Jaycent through his board chair. She says she needs optionality if Nuvidia treats her as a risk. The $4B cluster now has a competing bid on the table.",
    "choices": [
     {
      "id": "c1",
-     "text": "Confront Elyssa and demand she kill the rival bid",
      "artObj": "stock_candle",
      "outcomes": [
       {
@@ -2007,8 +2107,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Momentum holds under scrutiny: b3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Direct confrontation forces Elyssa to drop rival",
+       "text": "Demanding she kill the rival bid shows Nuvidia still commands scarcity. Elyssa backs down angrily, keeping the core cluster intact."
       },
       {
        "id": "o1_2",
@@ -2029,18 +2129,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Ultimatum backfires into sharp channel split",
+       "text": "Pressuring Elyssa to drop rival silicon bruises her pride; she splits future cloud capacity evenly between Nuvidia and a competitor."
       }
      ],
      "label": "Confront Elyssa and demand she kill the rival bid",
-     "tradeoff": "Confront Elyssa and demand she kill the rival bid",
+     "tradeoff": "Asserts dominance over the channel, risking an outright break with Elyssa.",
      "deltas": {},
      "next": "b3a"
     },
     {
      "id": "c2",
-     "text": "Counter with a better allocation and a clean audit addendum",
      "artObj": "offer_letter",
      "outcomes": [
       {
@@ -2062,8 +2161,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Momentum holds under scrutiny: b3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Better allocation + clean addendum locks deal",
+       "text": "Offering priority GPU delivery alongside an airtight audit addendum wins both Elyssa team and Nuvidia legal counsel."
       },
       {
        "id": "o2_2",
@@ -2084,18 +2183,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Addendum holds deal while margin takes a trim",
+       "text": "Priority allocation keeps rival silicon out of Singapore, at the cost of thinner gross margin and tighter supply for US clients."
       }
      ],
      "label": "Counter with a better allocation and a clean audit addendum",
-     "tradeoff": "Counter with a better allocation and a clean audit addendum",
+     "tradeoff": "Trades margin and GPU allocation to keep compliance clean and rivals out.",
      "deltas": {},
      "next": "b4"
     },
     {
      "id": "c3",
-     "text": "Let her walk and brief the board on the lost channel",
      "artObj": "runway_ledger",
      "outcomes": [
       {
@@ -2117,8 +2215,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Momentum holds under scrutiny: b3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Letting Elyssa walk wins board governance praise",
+       "text": "Refusing to chase a hedged partner earns deep respect from the audit chair, even as Q3 guidance absorbs a visible dent."
       },
       {
        "id": "o3_2",
@@ -2139,12 +2237,12 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Channel exit leaves $1.2B quarterly revenue hole",
+       "text": "Letting MegaVelocity walk keeps Nuvidia compliance spotless, forcing you to spend the quarter scrambling for replacement Asian buyers."
       }
      ],
      "label": "Let her walk and brief the board on the lost channel",
-     "tradeoff": "Let her walk and brief the board on the lost channel",
+     "tradeoff": "Protects governance standards fully, absorbing a painful Q3 revenue miss.",
      "deltas": {},
      "next": "b3a"
     }
@@ -2170,7 +2268,7 @@
     }
    ],
    "scene": {
-    "caption": "b2b"
+    "caption": "The Competing Bid"
    },
    "why": {
     "text": "",
@@ -2182,14 +2280,17 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "Phase 2"
+   "title": "The Competing Bid",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "b3a": {
    "narrative": "The audit closes clean, but Elyssa sends one last message: she will keep the channel only if Jaycent meets her alone, no counsel, no notes. His board chair warns him the optics are fatal. Elyssa waits at the airport gate with the signed order in hand.",
    "choices": [
     {
      "id": "c1",
-     "text": "Meet Elyssa alone and state the boundary face to face",
      "artObj": "dual_clock",
      "outcomes": [
       {
@@ -2211,8 +2312,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Solo gate meeting sets clear boundary, keeps order",
+       "text": "Looking Elyssa in the eye alone at the gate lets you draw an unmistakable line. She signs the order quietly and boards without drama."
       },
       {
        "id": "o1_2",
@@ -2233,18 +2334,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Unwitnessed gate talk sparks board chair alarm",
+       "text": "Meeting Elyssa without counsel closes the signature, yet a photo from the lounge reaches your board chair before your plane lands."
       }
      ],
      "label": "Meet Elyssa alone and state the boundary face to face",
-     "tradeoff": "Meet Elyssa alone and state the boundary face to face",
+     "tradeoff": "Closes the emotional loop directly, carrying high risk of misinterpretation.",
      "deltas": {},
      "next": "b4"
     },
     {
      "id": "c2",
-     "text": "Send counsel instead and accept the deal may die",
      "artObj": "silicon_wafer",
      "outcomes": [
       {
@@ -2266,8 +2366,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Sending counsel preserves armor; deal shrinks",
+       "text": "Having general counsel meet Elyssa at the gate removes every legal risk, though she signs only half the original GPU volume."
       },
       {
        "id": "o2_2",
@@ -2288,18 +2388,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Lawyer-only handoff kills Elyssa trust at gate",
+       "text": "When your lawyer steps up instead of you, Elyssa tears the draft in half and boards her flight without signing."
       }
      ],
      "label": "Send counsel instead and accept the deal may die",
-     "tradeoff": "Send counsel instead and accept the deal may die",
+     "tradeoff": "Keeps legal armor spotless, even if the $4B channel walks out the door.",
      "deltas": {},
      "next": "b4"
     },
     {
      "id": "c3",
-     "text": "Call Elyssa and propose a public, witnessed signing",
      "artObj": "wedding_rings",
      "outcomes": [
       {
@@ -2321,8 +2420,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Daylight witnessed signing rescues deal cleanly",
+       "text": "Proposing a public, witnessed signing at the terminal business center strips away secrecy while keeping the core order alive."
       },
       {
        "id": "o3_2",
@@ -2343,12 +2442,12 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Public signing demand cools Elyssa final gesture",
+       "text": "Insisting on witnesses satisfies Nuvidia governance rules, though Elyssa delays counter-signing until her board reviews rival bids."
       }
      ],
      "label": "Call Elyssa and propose a public, witnessed signing",
-     "tradeoff": "Call Elyssa and propose a public, witnessed signing",
+     "tradeoff": "Forces transparency in daylight, stripping away private leverage.",
      "deltas": {},
      "next": "b4"
     }
@@ -2374,7 +2473,7 @@
     }
    ],
    "scene": {
-    "caption": "b3a"
+    "caption": "Audit Clearance & Last Ask"
    },
    "why": {
     "text": "",
@@ -2386,14 +2485,26 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "Phase 3"
+   "title": "Audit Clearance & Last Ask",
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ],
+   "variants": [
+    {
+     "id": "b3a_v1",
+     "if": {
+      "flag": "signed_midnight_sheet"
+     },
+     "title": "Audit Clearance & Last Ask (High Stakes)"
+    }
+   ]
   },
   "b4": {
    "narrative": "Quarter end. The MegaVelocity channel survives on paper, thinner than before. Elyssa signs with a rival for the overflow volume. At home, Jaycent finds the dinner table set for two, and his spouse says nothing about Singapore. The audit file sits closed. He wonders what the boundary actually bought.",
    "choices": [
     {
      "id": "c1",
-     "text": "Recommit to the marriage and hand MegaVelocity to a deputy",
      "artObj": "split_heart_glass",
      "outcomes": [
       {
@@ -2415,8 +2526,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Marriage warmed; MegaVelocity handed to deputy",
+       "text": "You turn MegaVelocity over to a trusted VP and sit down across from Linda. The dinner table is quiet, honest, and finally yours again."
       },
       {
        "id": "o1_2",
@@ -2437,18 +2548,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Home healed while Singapore overflow slips away",
+       "text": "Stepping back personally restores your 30-year marriage, though Nuvidia deputy misses half the regional cloud expansion."
       }
      ],
      "label": "Recommit to the marriage and hand MegaVelocity to a deputy",
-     "tradeoff": "Recommit to the marriage and hand MegaVelocity to a deputy",
+     "tradeoff": "Restores warmth at home and clean succession, losing daily channel intimacy.",
      "deltas": {},
      "next": "@end"
     },
     {
      "id": "c2",
-     "text": "Keep the channel and accept the cold personal cost",
      "artObj": "stage_mic",
      "outcomes": [
       {
@@ -2470,8 +2580,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Channel volume maximizes; home stays frostbound",
+       "text": "Holding onto MegaVelocity personally delivers record Asian GPU numbers, while dinner with Linda passes in polite, distant silence."
       },
       {
        "id": "o2_2",
@@ -2492,18 +2602,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Iron boundary keeps work intact, leaves life hollow",
+       "text": "You proved you could stay compliant and keep the channel, yet every empty evening reminds you how high a wall you built around yourself."
       }
      ],
      "label": "Keep the channel and accept the cold personal cost",
-     "tradeoff": "Keep the channel and accept the cold personal cost",
+     "tradeoff": "Maximizes Asian GPU utilization, leaving marriage and personal peace chilled.",
      "deltas": {},
      "next": "@end"
     },
     {
      "id": "c3",
-     "text": "Publish the full compliance record and let the market judge",
      "artObj": "silicon_wafer",
      "outcomes": [
       {
@@ -2525,8 +2634,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Published audit record sets new governance bar",
+       "text": "Releasing the full compliance review silences Senate critics and lifts board confidence, even as analysts gossip about the narrow escape."
       },
       {
        "id": "o3_2",
@@ -2547,12 +2656,12 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Transparency wins regulators, exposes raw friction",
+       "text": "Putting the entire record in daylight satisfies every auditor, yet both Elyssa and Linda resent seeing private stress laid out for analysts."
       }
      ],
      "label": "Publish the full compliance record and let the market judge",
-     "tradeoff": "Publish the full compliance record and let the market judge",
+     "tradeoff": "Proves clean stewardship to regulators, exposing private friction to analysts.",
      "deltas": {},
      "next": "@end"
     }
@@ -2581,7 +2690,7 @@
     }
    ],
    "scene": {
-    "caption": "b4"
+    "caption": "Quarter-End Ledger"
    },
    "why": {
     "text": "",
@@ -2593,7 +2702,10 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "Phase 4"
+   "title": "Quarter-End Ledger",
+   "mechanic": [
+    "risk_management"
+   ]
   },
   "c1": {
    "id": "c1",
@@ -2606,11 +2718,10 @@
    "choices": [
     {
      "id": "c1",
-     "text": "Hand oversight to independent executives and brief the board fully.",
      "artObj": "handshake_split",
      "next": "c2a",
      "label": "Hand oversight to independent executives and brief the board fully.",
-     "tradeoff": "Hand oversight to independent executives and brief the board fully.",
+     "tradeoff": "Removes conflict of interest immediately, triggering two quarters of revenue dip.",
      "deltas": {},
      "outcomes": [
       {
@@ -2632,8 +2743,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Independent execs take over; board breathes easy",
+       "text": "Handing oversight to independent directors earns immediate praise for governance discipline, even as Q3 Asian projections dip."
       },
       {
        "id": "o1_2",
@@ -2654,18 +2765,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Swift recusal triggers two-quarter revenue sag",
+       "text": "Stepping back cleanly eliminates every conflict risk tonight, yet MegaVelocity slows deployment while learning a new Nuvidia chain of command."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Open parallel talks with alternative regional cloud partners first.",
      "artObj": "dual_clock",
      "next": "c2b",
      "label": "Open parallel talks with alternative regional cloud partners first.",
-     "tradeoff": "Open parallel talks with alternative regional cloud partners first.",
+     "tradeoff": "Builds backup demand leverage first, risking Elyssa feeling betrayed.",
      "deltas": {},
      "outcomes": [
       {
@@ -2687,8 +2797,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Parallel cloud talks build real backup leverage",
+       "text": "Opening talks with two regional clouds gives Nuvidia credible insurance if Singapore wobbles, without waiting for an audit crisis."
       },
       {
        "id": "o2_2",
@@ -2709,18 +2819,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Backup talks sting Elyssa into defensive posture",
+       "text": "Hearing you shopped rival regional clouds before briefing her personally turns Elyssa brisk, guarded, and quick to hedge with rival chips."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Ask Elyssa to name her own independent successor.",
      "artObj": "secret_chat",
      "next": "c2b",
      "label": "Ask Elyssa to name her own independent successor.",
-     "tradeoff": "Ask Elyssa to name her own independent successor.",
+     "tradeoff": "Preserves MegaVelocity continuity gracefully, sacrificing direct oversight.",
      "deltas": {},
      "outcomes": [
       {
@@ -2742,8 +2851,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Elyssa picks neutral deputy, saving continuity",
+       "text": "Letting Elyssa vet an independent liaison preserves MegaVelocity goodwill while keeping you strictly outside the signature chain."
       },
       {
        "id": "o3_2",
@@ -2764,8 +2873,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Successor pick still draws audit questions",
+       "text": "Having Elyssa nominate the liaison keeps shipping smooth, though auditors ask whether the new executive is truly independent of her."
       }
      ]
     }
@@ -2800,7 +2909,7 @@
     }
    ],
    "scene": {
-    "caption": "c1"
+    "caption": "Handing Over the Seat"
    },
    "why": {
     "text": "",
@@ -2812,7 +2921,30 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "Phase 1"
+   "title": "Handing Over the Seat",
+   "mechanic": [
+    "negotiation",
+    "time_pressure"
+   ],
+   "deadline": "Tonight",
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "No Margin for a Revenue Dip",
+     "narrative": "With thin financial cushion behind your current position, handing away MegaVelocity oversight risks an immediate guidance bruise. Yet your board demands clean structure before export auditors arrive."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "title": "Calling in Parallel Partners",
+     "narrative": "Your broad executive network lets you open backup cloud talks across Tokyo and Seoul overnight. Stepping back from MegaVelocity still stings, yet you enter the restructure with real alternatives."
+    }
+   ]
   },
   "c2a": {
    "id": "c2a",
@@ -2826,11 +2958,10 @@
    "choices": [
     {
      "id": "c1",
-     "text": "Hold the clean line and let the audit speak for itself.",
      "artObj": "shield_boundary",
      "next": "c3a",
      "label": "Hold the clean line and let the audit speak for itself.",
-     "tradeoff": "Hold the clean line and let the audit speak for itself.",
+     "tradeoff": "Lets clean numbers calm auditors, while press rumors swirl unanswered.",
      "deltas": {},
      "outcomes": [
       {
@@ -2852,8 +2983,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Clean audit numbers quiet market rumor mill",
+       "text": "Refusing to chase gossip lets the spotless Q3 compliance filing speak louder than trade press speculation."
       },
       {
        "id": "o1_2",
@@ -2874,18 +3005,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Silent discipline lets trade rumors linger longer",
+       "text": "Staying quiet preserves board dignity while auditors finish, though unnamed leaks keep analysts guessing about a Singapore rift."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Reassure the board with a public governance statement.",
      "artObj": "gavel_subpoena",
      "next": "c4",
      "label": "Reassure the board with a public governance statement.",
-     "tradeoff": "Reassure the board with a public governance statement.",
+     "tradeoff": "Reassures institutional shareholders fast, putting extra spotlight on Singapore.",
      "deltas": {},
      "outcomes": [
       {
@@ -2907,8 +3037,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Governance statement calms institutional funds",
+       "text": "Issuing a clear board-backed governance note stops institutional selling and frames the handover as mature succession."
       },
       {
        "id": "o2_2",
@@ -2929,18 +3059,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Public statement draws fresh media scrutiny to Singapore",
+       "text": "Trying to reassure investors publicly inadvertently sends reporters digging into why you stepped off MegaVelocity so suddenly."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Quietly ask Elyssa to vouch for the restructure.",
      "artObj": "secret_chat",
      "next": "c4",
      "label": "Quietly ask Elyssa to vouch for the restructure.",
-     "tradeoff": "Quietly ask Elyssa to vouch for the restructure.",
+     "tradeoff": "Uses Elyssa's stature to quiet skeptics, reopening personal obligation.",
      "deltas": {},
      "outcomes": [
       {
@@ -2962,8 +3091,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Elyssa public vouch steadies shares, revives tie",
+       "text": "Asking Elyssa to endorse the restructure calms analysts overnight, though you now owe her a personal favor again."
       },
       {
        "id": "o3_2",
@@ -2984,8 +3113,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Backchannel request reopens compliance scrutiny",
+       "text": "Reaching out quietly for Elyssa endorsement solves the press headache, yet counsel warns any private ask undermines your recusal."
       }
      ]
     }
@@ -3020,7 +3149,7 @@
     }
    ],
    "scene": {
-    "caption": "c2a"
+    "caption": "Trade Press Rumors"
    },
    "why": {
     "text": "",
@@ -3032,7 +3161,11 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "Phase 2"
+   "title": "Trade Press Rumors",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "c2b": {
    "id": "c2b",
@@ -3046,11 +3179,10 @@
    "choices": [
     {
      "id": "c1",
-     "text": "Keep both partners and split the channel cleanly.",
      "artObj": "handshake_split",
      "next": "c3a",
      "label": "Keep both partners and split the channel cleanly.",
-     "tradeoff": "Keep both partners and split the channel cleanly.",
+     "tradeoff": "Diversifies sovereign-cloud risk cleanly, trimming MegaVelocity's exclusivity.",
      "deltas": {},
      "outcomes": [
       {
@@ -3072,8 +3204,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Split Asian channel balances sovereign-cloud risk",
+       "text": "Keeping both MegaVelocity and the new cloud pilots running creates a resilient multi-partner Asia grid with zero single-point dependence."
       },
       {
        "id": "o1_2",
@@ -3094,18 +3226,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Splitting exclusivity trims MegaVelocity fervor",
+       "text": "Diversifying across partners protects Nuvidia long term, while Elyssa scales back her flagship marketing tie-ins."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Offer MegaVelocity a non-voting advisory seat to stay close.",
      "artObj": "term_sheet",
      "next": "c4",
      "label": "Offer MegaVelocity a non-voting advisory seat to stay close.",
-     "tradeoff": "Offer MegaVelocity a non-voting advisory seat to stay close.",
+     "tradeoff": "Keeps Elyssa in your orbit politely, inviting lingering conflict questions.",
      "deltas": {},
      "outcomes": [
       {
@@ -3127,8 +3258,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Advisory seat keeps Elyssa cordial, raises eyebrows",
+       "text": "Giving MegaVelocity a non-voting advisory seat keeps strategic ties warm without giving Elyssa formal board leverage."
       },
       {
        "id": "o2_2",
@@ -3149,18 +3280,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Advisory offer sparks fresh conflict-of-interest query",
+       "text": "Trying to keep Elyssa close via an advisory seat immediately draws a sharp question from Senate auditors about disguised influence."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Let Elyssa keep the channel and step back personally.",
      "artObj": "split_heart_glass",
      "next": "c4",
      "label": "Let Elyssa keep the channel and step back personally.",
-     "tradeoff": "Let Elyssa keep the channel and step back personally.",
+     "tradeoff": "Honors the clean break completely, closing the personal chapter for good.",
      "deltas": {},
      "outcomes": [
       {
@@ -3182,8 +3312,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Full personal step-back honors marriage and rules",
+       "text": "Letting Elyssa work purely with your deputy completes the clean break. Your wife exhales across the table, visibly lighter."
       },
       {
        "id": "o3_2",
@@ -3204,8 +3334,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Clean step-back leaves long-term growth flatter",
+       "text": "Closing the personal door permanently saves both governance and marriage, though MegaVelocity expands at a measured, purely transactional pace."
       }
      ]
     }
@@ -3240,7 +3370,7 @@
     }
    ],
    "scene": {
-    "caption": "c2b"
+    "caption": "Parallel Cloud Pilots"
    },
    "why": {
     "text": "",
@@ -3252,7 +3382,11 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "Phase 2"
+   "title": "Parallel Cloud Pilots",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "c3a": {
    "id": "c3a",
@@ -3266,11 +3400,10 @@
    "choices": [
     {
      "id": "c1",
-     "text": "Publish the clean governance report and close the loop.",
      "artObj": "gavel_subpoena",
      "next": "c4",
      "label": "Publish the clean governance report and close the loop.",
-     "tradeoff": "Publish the clean governance report and close the loop.",
+     "tradeoff": "Cements clean governance reputation, sealing the handover permanently.",
      "deltas": {},
      "outcomes": [
       {
@@ -3292,8 +3425,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Published governance report closes chapter cleanly",
+       "text": "Filing the zero-finding audit report wins unanimous board praise and turns the Singapore restructure into a textbook governance case."
       },
       {
        "id": "o1_2",
@@ -3314,18 +3447,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Closed governance loop leaves quiet personal ache",
+       "text": "The published report proves Nuvidia stood above suspicion, yet reading the cold prose confirms how completely you erased what mattered in Singapore."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Keep the alternative cloud pilots running as insurance.",
      "artObj": "compass_node",
      "next": "c4",
      "label": "Keep the alternative cloud pilots running as insurance.",
-     "tradeoff": "Keep the alternative cloud pilots running as insurance.",
+     "tradeoff": "Protects supply resilience if Singapore wobbles, doubling operational overhead.",
      "deltas": {},
      "outcomes": [
       {
@@ -3347,8 +3479,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Backup cloud pilots insure Asia supply chain",
+       "text": "Keeping alternative regional pilots active prevents single-customer risk while keeping MegaVelocity motivated to stay competitive."
       },
       {
        "id": "o2_2",
@@ -3369,18 +3501,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Dual-pilot insurance stretches engineering bandwidth",
+       "text": "Running parallel cloud pilots keeps leverage high, at the cost of extra engineering support and slower quarterly delivery."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Call Elyssa once, as a colleague, to thank her.",
      "artObj": "secret_chat",
      "next": "c4",
      "label": "Call Elyssa once, as a colleague, to thank her.",
-     "tradeoff": "Call Elyssa once, as a colleague, to thank her.",
+     "tradeoff": "Gives humane closure without crossing lines, stirring brief emotional ache.",
      "deltas": {},
      "outcomes": [
       {
@@ -3402,8 +3533,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Brief colleague call brings respectful closure",
+       "text": "One short daytime call lets you thank Elyssa as a peer. Neither crosses a line, and the goodbye leaves dignity intact on both sides."
       },
       {
        "id": "o3_2",
@@ -3424,8 +3555,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Final thank-you call stirs brief quiet ache",
+       "text": "Hearing Elyssa sound relieved rather than bitter brings peace, even as hanging up leaves you staring out the window for a long minute."
       }
      ]
     }
@@ -3460,7 +3591,7 @@
     }
    ],
    "scene": {
-    "caption": "c3a"
+    "caption": "Zero-Finding Audit"
    },
    "why": {
     "text": "",
@@ -3472,7 +3603,11 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "Phase 3"
+   "title": "Zero-Finding Audit",
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ]
   },
   "c4": {
    "id": "c4",
@@ -3486,11 +3621,10 @@
    "choices": [
     {
      "id": "c1",
-     "text": "Board the flight and close the quarter clean.",
      "artObj": "stock_candle",
      "next": "@end",
      "label": "Board the flight and close the quarter clean.",
-     "tradeoff": "Board the flight and close the quarter clean.",
+     "tradeoff": "Secures a clean quarter and steady board, leaving what-ifs behind in Singapore.",
      "deltas": {},
      "outcomes": [
       {
@@ -3512,8 +3646,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Flight departs on time; quarter closes clean",
+       "text": "You buckle in for the flight home with a spotless audit, rising Asian recovery, and a board that trusts your word again."
       },
       {
        "id": "o1_2",
@@ -3534,18 +3668,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Clean quarter secured; Singapore what-ifs linger",
+       "text": "Boarding the jet locks in a model corporate recovery, though the Singapore skyline below still feels like an unfinished sentence."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Send your wife a message before takeoff.",
      "artObj": "wedding_rings",
      "next": "@end",
      "label": "Send your wife a message before takeoff.",
-     "tradeoff": "Send your wife a message before takeoff.",
+     "tradeoff": "Centers your marriage before takeoff, acknowledging the quiet price paid.",
      "deltas": {},
      "outcomes": [
       {
@@ -3567,8 +3700,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Pre-takeoff text honors 30-year marriage first",
+       "text": "Texting Linda before cabin doors close puts your real anchor first, acknowledging quietly what this quarter cost both of you."
       },
       {
        "id": "o2_2",
@@ -3589,18 +3722,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Warm reply from Linda meets steady silence",
+       "text": "Linda replies with three simple words before takeoff, reminding you that rebuilding daily trust takes longer than closing an audit."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Forward Elyssa's successor the final term sheet.",
      "artObj": "offer_letter",
      "next": "@end",
      "label": "Forward Elyssa's successor the final term sheet.",
-     "tradeoff": "Forward Elyssa's successor the final term sheet.",
+     "tradeoff": "Completes institutional continuity cleanly, handing away your closest ally.",
      "deltas": {},
      "outcomes": [
       {
@@ -3622,8 +3754,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Final term sheet handed to Elyssa successor",
+       "text": "Forwarding the clean term sheet to MegaVelocity new lead completes full institutional continuity without a single personal string attached."
       },
       {
        "id": "o3_2",
@@ -3644,8 +3776,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Smooth successor handoff ends personal alliance",
+       "text": "Sending the final sheet seals a durable commercial bridge, while officially retiring the personal spark that started the entire crisis."
       }
      ]
     }
@@ -3680,7 +3812,7 @@
     }
    ],
    "scene": {
-    "caption": "c4"
+    "caption": "Airport Gate Departure"
    },
    "why": {
     "text": "",
@@ -3692,7 +3824,106 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "Phase 4"
+   "title": "Airport Gate Departure",
+   "mechanic": [
+    "risk_management"
+   ]
+  },
+  "je_sh_press": {
+   "id": "je_sh_press",
+   "chapter": "World Event · Trade Press",
+   "title": "Trade Press Leaks the Singapore Line",
+   "narrative": "A tech newsletter publishes a leaked calendar snippet linking your Singapore trips to MegaVelocity's un-audited GPU allocation. Within twenty minutes, two board directors request an emergency briefing while your phone lights up from home.",
+   "prompt": "How do you respond before markets open?",
+   "scene": {
+    "caption": "Morning sunlight over a glass boardroom as breaking trade headlines hit your phone."
+   },
+   "why": {
+    "text": "Public leaks compress governance timelines; transparent paper trails outlast improvised spin.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "boardroom",
+   "action": "talk_table",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Release the formal channel charter and recuse from pricing",
+     "tradeoff": "Calms regulators fast, surrendering direct deal warmth.",
+     "deltas": {
+      "board_confidence": 6,
+      "export_compliance": 8,
+      "asian_revenue": -5
+     },
+     "flags": [
+      "press_disclosed"
+     ],
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "Charter calm restores board footing",
+       "text": "Auditors accept the charter memo, though Elyssa's team notes the sudden distance.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "Markets linger on the gossip",
+       "text": "Shares steady, yet analysts keep probing your Singapore visits.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "Dismiss it as routine sovereign-cloud travel and keep pushing",
+     "tradeoff": "Protects short-term revenue velocity, amplifying audit suspicion.",
+     "deltas": {
+      "asian_revenue": 5,
+      "export_compliance": -7,
+      "personal_leverage": 6
+     },
+     "flags": [
+      "press_deflected"
+     ],
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "Sales team keeps shipping on schedule",
+       "text": "MegaVelocity stays warm for now, while compliance counsel drafts warning memos.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "Reporters dig deeper into calendar logs",
+       "text": "Follow-up questions land on Linda's assistant's desk by noon.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -4117,5 +4348,94 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "je_sh_press",
+   "before": "a3a"
+  },
+  {
+   "event": "je_sh_press",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_je_sh_press",
+   "eventId": "je_sh_press",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ],
+ "profileEffects": [
+  {
+   "if": {
+    "profile": {
+     "disclosure_stance": "full"
+    }
+   },
+   "deltas": {
+    "board_confidence": 8,
+    "personal_leverage": -6
+   },
+   "flags": [
+    "board_prebriefed"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "disclosure_stance": "none"
+    }
+   },
+   "deltas": {
+    "board_confidence": -6,
+    "personal_leverage": 8
+   },
+   "flags": [
+    "secret_exposure_high"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "elyssa_read": "leverage"
+    }
+   },
+   "deltas": {
+    "personal_leverage": 6,
+    "export_compliance": -4
+   }
+  },
+  {
+   "if": {
+    "flag": "p_network_strong"
+   },
+   "deltas": {
+    "board_confidence": 5,
+    "asian_revenue": 4
+   }
+  },
+  {
+   "if": {
+    "flag": "p_runway_tight"
+   },
+   "deltas": {
+    "personal_leverage": 6
+   }
+  }
+ ]
 }

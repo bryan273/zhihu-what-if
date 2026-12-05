@@ -77,7 +77,8 @@
      "critical",
      "Nguy kịch, sớm cần hỗ trợ hằng ngày"
     ]
-   ]
+   ],
+   "pillar": "have"
   },
   {
    "id": "partner_stance",
@@ -97,7 +98,8 @@
      "undecided",
      "Chưa quyết, muốn thêm thông tin"
     ]
-   ]
+   ],
+   "pillar": "protect"
   }
  ],
  "paths": [
@@ -279,6 +281,17 @@
        ],
        "next": "a2b"
       }
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "partner_alignment": -6,
+        "time_pressure": -5
+       },
+       "title": "Sự mệt mỏi âm ỉ của bạn đời lộ rõ",
+       "text": "Hai tháng sau, việc tự gánh lịch chăm sóc làm căng thẳng buổi tối và công việc."
+      }
      ]
     },
     {
@@ -343,6 +356,13 @@
        ],
        "next": "a2b"
       }
+     ],
+     "flags": [
+      "care_audit_done"
+     ],
+     "threatens": [
+      "relationship_trust",
+      "family_time"
      ]
     },
     {
@@ -408,6 +428,75 @@
        "next": "a2b"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "p_runway_strong"
+       },
+       {
+        "flag": "p_network_strong"
+       }
+      ]
+     },
+     "label": "Thuê đội điều phối chuyển nhà để hai người có một buổi tối nghỉ ngơi.",
+     "tradeoff": "Chi thêm từ quỹ dự trữ để bảo vệ sức bền tinh thần của bạn đời và cha mẹ.",
+     "lockReason": "Cần quỹ dự phòng vững hoặc sự hỗ trợ đáng tin tại chỗ.",
+     "deltas": {
+      "partner_alignment": 6,
+      "care_access": 4,
+      "career_momentum": 2
+     },
+     "artObj": "family_bridge",
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Khoảng nghỉ biến căng thẳng thành đồng lòng",
+       "text": "Nhờ thuê ngoài phần việc nặng, hai bạn đi dạo buổi tối và thẳng thắn thống nhất kế hoạch.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_alignment": 8,
+        "financial_buffer": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Chi phí nhỉnh hơn báo giá ban đầu",
+       "text": "Tinh thần hai người nhẹ hơn hẳn, dù hóa đơn phát sinh làm hụt nhẹ tiền dự phòng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_alignment": 5,
+        "financial_buffer": -7
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
     }
    ],
    "anim": [
@@ -420,6 +509,33 @@
    "tags": [
     "life",
     "aging_parents"
+   ],
+   "mechanic": [
+    "resource_allocation",
+    "conflict_resolution"
+   ],
+   "deadline": "Kế hoạch chăm sóc",
+   "variants": [
+    {
+     "id": "v_crit",
+     "if": {
+      "profile": {
+       "parent_condition": "critical"
+      }
+     },
+     "title": "Chuyển nhà chạy đua với bệnh án",
+     "narrative": "Vì cha mẹ sắp cần hỗ trợ hằng ngày, từng thùng đồ dán băng keo hôm nay như chạy đua với lịch viện. Bạn đời hỏi khẽ liệu hai người chọn cuộc sống này hay chỉ phản ứng vì sợ hãi."
+    },
+    {
+     "id": "v_root",
+     "if": {
+      "profile": {
+       "partner_stance": "rooted"
+      }
+     },
+     "title": "Nhổ rễ người bạn đời gắn bó thành phố",
+     "narrative": "Bạn đời rời bỏ mạng lưới quen thuộc ở thành phố chỉ vì tình nghĩa với bạn. Giữa những thùng đồ dở dang, nỗi ấm ức thầm lặng nằm ngay dưới từng câu hỏi thực tế."
+    }
    ]
   },
   "a2a": {
@@ -634,6 +750,44 @@
        "next": "a3a"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "label": "Kết hợp điều dưỡng theo giờ với lịch luân phiên gia đình",
+     "tradeoff": "Dùng quỹ đệm khôn ngoan để bảo vệ cả việc chăm cha mẹ lẫn bình yên hôn nhân.",
+     "if": {
+      "any": [
+       {
+        "flag": "care_audit_done"
+       },
+       {
+        "min": {
+         "financial_buffer": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "care_access": 7,
+      "partner_alignment": 5
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "compass",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Lịch luân phiên giảm hẳn căng thẳng hằng ngày",
+       "text": "Giờ hỗ trợ chuyên nghiệp trả lại khoảng thở cho sự nghiệp và gia đình.",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
+     "next": "a3a"
     }
    ],
    "anim": [
@@ -646,6 +800,10 @@
    "tags": [
     "life",
     "aging_parents"
+   ],
+   "mechanic": [
+    "negotiation",
+    "multi_stage"
    ]
   },
   "a2b": {
@@ -1100,6 +1258,18 @@
    "tags": [
     "life",
     "aging_parents"
+   ],
+   "mechanic": [
+    "delayed_consequence"
+   ],
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "care_audit_done"
+     },
+     "title": "Lịch của người chăm sóc (Đã chuẩn bị)"
+    }
    ]
   },
   "a4": {
@@ -1414,6 +1584,10 @@
        ],
        "next": "b2a"
       }
+     ],
+     "threatens": [
+      "family_time",
+      "financial_floor"
      ]
     },
     {
@@ -1478,6 +1652,9 @@
        ],
        "next": "b2b"
       }
+     ],
+     "threatens": [
+      "family_time"
      ]
     },
     {
@@ -1543,6 +1720,67 @@
        "next": "b2a"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "label": "Đặt cọc trước 6 tháng điều phối viên chăm sóc kèm lịch khám định kỳ.",
+     "tradeoff": "Khóa được sự theo dõi hằng tuần cho cha mẹ nhưng phải xuất tiền mặt trước.",
+     "lockReason": "Cần quỹ dự phòng tài chính vững vàng.",
+     "deltas": {
+      "care_access": 6,
+      "financial_buffer": -6
+     },
+     "artObj": "boarding_pass",
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Điều phối viên phát hiện sớm nhầm lẫn thuốc",
+       "text": "Việc kiểm tra hằng tuần giúp nếp sinh hoạt của cha mẹ ổn định và bạn đời đỡ lo.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "care_access": 10,
+        "partner_alignment": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Cha mẹ ban đầu ngại người ngoài",
+       "text": "Hệ thống chăm sóc vận hành tốt nhưng bạn mất ba tuần gọi điện thuyết phục.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "care_access": 6,
+        "time_pressure": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
     }
    ],
    "anim": [
@@ -1555,6 +1793,24 @@
    "tags": [
     "life",
     "aging_parents"
+   ],
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "Chi phí chăm sóc đụng quỹ mỏng",
+     "narrative": "Bảng tính thuê điều dưỡng và vé máy bay trông gọn gàng cho đến khi đặt cạnh quỹ dự phòng hạn hẹp của bạn. Chỉ một lần nhập viện đột xuất cũng đủ xóa sạch biên an toàn."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "title": "Mua thời gian bằng quỹ vững",
+     "narrative": "Quỹ tiết kiệm dày giúp bạn chi trả dịch vụ chăm sóc mà chưa làm lung lay sinh hoạt. Dẫu vậy, bạn đời vẫn thấy tâm trí bạn bị trói chặt vào màn hình điện thoại."
+    }
    ]
   },
   "b2a": {
@@ -2679,6 +2935,26 @@
    "tags": [
     "life",
     "aging_parents"
+   ],
+   "variants": [
+    {
+     "id": "v_open",
+     "if": {
+      "profile": {
+       "partner_stance": "open"
+      }
+     },
+     "title": "Thử nghiệm chung trên cửa tủ lạnh",
+     "narrative": "Vì bạn đời cởi mở với phương án luân phiên theo mùa, tờ lịch trên tủ lạnh mang chút hy vọng chung. Dù vậy, chưa ai thử cảnh bốn người lớn sống chung một căn bếp."
+    },
+    {
+     "id": "v_dep",
+     "if": {
+      "flag": "p_has_dependents"
+     },
+     "title": "Áp lực thế hệ bánh kẹp",
+     "narrative": "Khi trong nhà đã có người phụ thuộc, việc đón cha mẹ lên ở luân phiên kéo căng cả không gian lẫn buổi tối. Từng ô lịch trên tủ lạnh đều nặng gánh trách nhiệm."
+    }
    ]
   },
   "c2a": {
@@ -3550,6 +3826,96 @@
     "life",
     "aging_parents"
    ]
+  },
+  "ap_sh_hosp": {
+   "id": "ap_sh_hosp",
+   "chapter": "Biến cố thế giới · Lịch khám",
+   "title": "Phòng khám chuyên khoa đổi lịch tái khám",
+   "narrative": "Phòng khám gọi báo dời lịch kiểm tra chuyên khoa sang đúng tuần cao điểm hạn chót lớn nhất của bạn ở công ty.",
+   "prompt": "Bạn điều phối cú va chạm lịch này ra sao?",
+   "scene": {
+    "caption": "Bàn bếp ấm áp với cuốn lịch treo tường đánh dấu hai màu mực."
+   },
+   "why": {
+    "text": "Nhu cầu chăm sóc người thân thường va chạm đúng lúc công việc không còn dư địa.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "transit_bridge",
+   "action": "look_horizon",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Đặt dịch vụ điều dưỡng đưa khám và bàn rõ với bạn đời",
+     "tradeoff": "Giữ tiến độ công việc, chi một phần quỹ dự phòng hợp lý.",
+     "deltas": {
+      "financial_buffer": -5,
+      "care_access": 5,
+      "partner_alignment": 4
+     },
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "Buổi khám chuyên khoa diễn ra suôn sẻ",
+       "text": "Phối hợp cởi mở giúp tránh trách móc ngầm giữa nhà và công ty.",
+       "baseWeight": 65,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "Buổi khám chuyên khoa diễn ra suôn sẻ.",
+       "text": "Phối hợp cởi mở giúp tránh trách móc ngầm giữa nhà và công ty.",
+       "baseWeight": 35,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "Xin dời hạn công việc để tự lái xe đưa cha mẹ đi khám",
+     "tradeoff": "Đem lại sự an tâm trọn vẹn cho cha mẹ, làm chậm đà sự nghiệp.",
+     "deltas": {
+      "career_momentum": -6,
+      "care_access": 6,
+      "time_pressure": -4
+     },
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "Cha mẹ cảm thấy được che chở vững vàng",
+       "text": "Bạn tự tay nắm rõ lời dặn bác sĩ, dù việc công ty chất đống hơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "Cha mẹ cảm thấy được che chở vững vàng.",
+       "text": "Bạn tự tay nắm rõ lời dặn bác sĩ, dù việc công ty chất đống hơn.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -3773,5 +4139,92 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "ap_sh_hosp",
+   "before": "a3a"
+  },
+  {
+   "event": "ap_sh_hosp",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_ap_sh_hosp",
+   "eventId": "ap_sh_hosp",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ],
+ "profileEffects": [
+  {
+   "if": {
+    "profile": {
+     "parent_condition": "critical"
+    }
+   },
+   "deltas": {
+    "time_pressure": 10,
+    "care_access": -8
+   },
+   "flags": [
+    "urgent_care_needed"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "partner_stance": "rooted"
+    }
+   },
+   "deltas": {
+    "partner_alignment": -10
+   },
+   "flags": [
+    "partner_city_rooted"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "partner_stance": "open"
+    }
+   },
+   "deltas": {
+    "partner_alignment": 10
+   }
+  },
+  {
+   "if": {
+    "flag": "p_runway_tight"
+   },
+   "deltas": {
+    "financial_buffer": -10,
+    "time_pressure": 5
+   }
+  },
+  {
+   "if": {
+    "flag": "p_runway_strong"
+   },
+   "deltas": {
+    "financial_buffer": 10
+   }
+  }
+ ]
 }

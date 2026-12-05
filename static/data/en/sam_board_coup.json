@@ -78,7 +78,8 @@
      "cofounder",
      "Dr. Suts's personal trust"
     ]
-   ]
+   ],
+   "pillar": "have"
   },
   {
    "id": "risk_tolerance",
@@ -98,7 +99,8 @@
      "acceptable",
      "Acceptable, safety voices can be rebuilt"
     ]
-   ]
+   ],
+   "pillar": "trade"
   }
  ],
  "paths": [
@@ -119,10 +121,10 @@
     "Employees will actually walk out",
     "Hyperscalers will back you over the board"
    ],
-   "zone": "High-stakes confrontation",
-   "mood": "Defiant, electric, exhausting",
-   "actorMode": "Public rally and private arm-twisting",
-   "prop": "A draft employee letter and a phone that will not stop ringing",
+   "zone": "boardroom",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "start_event": "a1",
    "anim": [
     "boardroom",
@@ -150,10 +152,10 @@
     "Dr. Suts still trusts your word",
     "The board will honor a truce it did not broker"
    ],
-   "zone": "Quiet negotiation under deadline",
-   "mood": "Tense, intimate, fragile",
-   "actorMode": "One-on-one persuasion",
-   "prop": "A whiteboard covered in launch dates and red lines",
+   "zone": "office_tower",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "laptop",
    "start_event": "b1",
    "anim": [
     "office",
@@ -181,10 +183,10 @@
     "The cloud partner will fund a new venture",
     "Key researchers will follow you"
    ],
-   "zone": "Strategic exit",
-   "mood": "Liberating and lonely",
-   "actorMode": "Deal-making behind closed doors",
-   "prop": "A resignation letter and a term sheet",
+   "zone": "senate",
+   "mood": "overcast",
+   "actorMode": "duo_split",
+   "prop": "suitcase",
    "start_event": "c1",
    "anim": [
     "senate",
@@ -200,7 +202,7 @@
   "a1": {
    "id": "a1",
    "title": "The Noon Letter",
-   "narrative": "Samual Altman stands at the office_tower window as 600 employee signatures hit his inbox. Dr. Ilia Suts corners him by the elevator, warning the safety board will call the vote tonight. Board chair Helen Marsh wants a private word before markets open.",
+   "narrative": "Samual Altman stands at the high-rise glass office window as 600 employee signatures hit his inbox. Dr. Ilia Suts corners him by the elevator, warning the safety board will call the vote tonight. Board chair Helen Marsh wants a private word before markets open.",
    "zone": "office_tower",
    "action": "read_contract",
    "mood": "storm",
@@ -218,11 +220,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicators": {
-        "public_standing": 12,
-        "employee_loyalty": 10,
-        "board_control": -8
-       },
        "band": "high",
        "deltas": {
         "public_standing": 12,
@@ -240,17 +237,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: The Walkout",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Press leak ignites instant staff solidarity",
+       "text": "Within two hours of your leak, reporters camp outside headquarters and 600 engineers rally publicly behind you, putting the board on the defensive."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicators": {
-        "public_standing": -6,
-        "employee_loyalty": 4,
-        "investor_confidence": -5
-       },
        "band": "moderate",
        "deltas": {
         "public_standing": -6,
@@ -268,13 +260,31 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: The Investor Call",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Public leak hardens board chair into war footing",
+       "text": "Going straight to the press fires up employees, yet Helen Marsh locks the boardroom doors and moves the ouster motion up before markets open."
       }
      ],
-     "tradeoff": "Leak the employee letter to the press and dare the board",
+     "tradeoff": "Mobilizes public and employee pressure fast, turning the board fight irreversible.",
      "deltas": {},
-     "next": "a2a"
+     "next": "a2a",
+     "flags": [
+      "leaked_letter"
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "safety_trust": -6,
+        "public_standing": -4
+       },
+       "title": "Press Leak Trust Backlash",
+       "text": "Leaking the internal letter hardens neutral directors two steps into the weekend."
+      }
+     ],
+     "threatens": [
+      "integrity_ethics",
+      "relationship_trust"
+     ]
     },
     {
      "id": "c2",
@@ -285,11 +295,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicators": {
-        "investor_confidence": 14,
-        "board_control": -6,
-        "safety_trust": -5
-       },
        "band": "high",
        "deltas": {
         "investor_confidence": 12,
@@ -307,16 +312,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: The Walkout",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Hyperscaler chief backs $90B tender leverage",
+       "text": "Your early call locks in the cloud partner backing. With billions in compute and tender cash behind you, directors suddenly hesitate."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicators": {
-        "investor_confidence": -8,
-        "public_standing": -4
-       },
        "band": "moderate",
        "deltas": {
         "investor_confidence": -8,
@@ -333,13 +334,19 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: The Investor Call",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Cloud-first move alarms Dr. Suts on safety",
+       "text": "Calling investors before talking to Ilia confirms his worst fear: commercial momentum is outrunning governance, prompting him to rally safety hawks."
       }
      ],
-     "tradeoff": "Call the cloud partner and lock the tender offer first",
+     "tradeoff": "Secures hyperscaler capital leverage first, risking Dr. Suts calling an immediate vote.",
      "deltas": {},
-     "next": "a2b"
+     "next": "a2b",
+     "flags": [
+      "discovered_board_vote"
+     ],
+     "threatens": [
+      "autonomy"
+     ]
     },
     {
      "id": "c3",
@@ -350,11 +357,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicators": {
-        "safety_trust": 10,
-        "employee_loyalty": 5,
-        "investor_confidence": -6
-       },
        "band": "high",
        "deltas": {
         "safety_trust": 10,
@@ -372,16 +374,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: The Walkout",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Safety review pledge buys 24-hour ceasefire",
+       "text": "Promising Ilia a real pre-launch safety audit earns a fragile 24-hour pause, keeping the board vote off tonight docket."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicators": {
-        "safety_trust": -9,
-        "board_control": 5
-       },
        "band": "moderate",
        "deltas": {
         "safety_trust": -9,
@@ -398,13 +396,83 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: The Investor Call",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "24-hour promise fuels doubts about sincerity",
+       "text": "Buying one day with a review pledge calms the hallway briefly, yet Helen Marsh warns directors you are only stalling until tender close."
       }
      ],
-     "tradeoff": "Promise Dr. Suts a real safety review to buy one day",
+     "tradeoff": "Buys 24 hours of breathing room, raising expectations you may struggle to meet.",
      "deltas": {},
      "next": "a2a"
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "investor_lever_active"
+       },
+       {
+        "flag": "p_network_strong"
+       }
+      ]
+     },
+     "label": "Convene an emergency mediator backed by lead cloud & tender investors.",
+     "tradeoff": "Forces a structured board compromise fast, while conceding independent seat reforms.",
+     "lockReason": "Requires strong investor backing or executive ally network.",
+     "deltas": {
+      "investor_confidence": 8,
+      "board_control": 6
+     },
+     "artObj": "term_sheet",
+     "zone": "boardroom",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Mediator freezes Monday ouster vote",
+       "text": "With tender backers in the room, Helen Marsh pauses the Monday vote in favor of a 48-hour governance reset.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "board_control": 8,
+        "investor_confidence": 8,
+        "safety_trust": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Board demands tighter CEO guardrails",
+       "text": "The vote stalls, yet the board insists on adding two independent safety seats to stay on board.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "board_control": 4,
+        "safety_trust": 6,
+        "public_standing": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
     }
    ],
    "chapter": "Phase 1",
@@ -428,12 +496,39 @@
    "tags": [
     "startup",
     "sam_board_coup"
+   ],
+   "mechanic": [
+    "negotiation",
+    "time_pressure"
+   ],
+   "deadline": "48h",
+   "variants": [
+    {
+     "id": "v_emp",
+     "if": {
+      "profile": {
+       "leverage": "employees"
+      }
+     },
+     "title": "Six Hundred Voices Ready",
+     "narrative": "With engineers already drafting a walkout pledge, your strongest lever sits right outside your glass door. Dr. Suts watches the inbox counter climb while board chair Helen Marsh asks for an urgent call."
+    },
+    {
+     "id": "v_inv",
+     "if": {
+      "profile": {
+       "leverage": "investors"
+      }
+     },
+     "title": "The $90B Anchor",
+     "narrative": "Your tender-offer backers have already signaled they will pull capital if the board ousts you. That gives you massive leverage at the table, even as Dr. Suts warns safety credibility is cracking."
+    }
    ]
   },
   "a2a": {
    "id": "a2a",
-   "title": "The Walkout",
-   "narrative": "At the cafe_table, 700 employees sign a walkout pledge if the board fires Samual. Helen Marsh calls it hostage tactics. Dr. Ilia Suts tells Samual the safety team will resign rather than endorse the launch schedule. Investors hover on speakerphone.",
+   "title": "The Walkout Pledge",
+   "narrative": "At the corner cafe, 700 employees sign a walkout pledge if the board fires Samual. Helen Marsh calls it hostage tactics. Dr. Ilia Suts tells Samual the safety team will resign rather than endorse the launch schedule. Investors hover on speakerphone.",
    "zone": "cafe_table",
    "action": "talk_table",
    "mood": "day",
@@ -451,11 +546,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicators": {
-        "employee_loyalty": 14,
-        "public_standing": 8,
-        "board_control": -10
-       },
        "band": "high",
        "deltas": {
         "employee_loyalty": 12,
@@ -473,16 +563,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: The Friday Showdown",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "700 walkout pledges box the board into a corner",
+       "text": "Amplifying the staff pledge turns internal support into an unmistakable message: fire Samual and FrontierAI loses its builders overnight."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicators": {
-        "employee_loyalty": -7,
-        "safety_trust": -6
-       },
        "band": "moderate",
        "deltas": {
         "employee_loyalty": -7,
@@ -499,11 +585,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: The Verdict at Dawn",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Public walkout threat deepens nonprofit distrust",
+       "text": "Broadcasting the 700-signature pledge rallies talent while convincing safety purists that populism has replaced mission oversight."
       }
      ],
-     "tradeoff": "Amplify the walkout pledge on every channel",
+     "tradeoff": "Turns staff loyalty into a public weapon, hardening board resistance.",
      "deltas": {},
      "next": "a3a"
     },
@@ -516,11 +602,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicators": {
-        "safety_trust": 9,
-        "investor_confidence": -7,
-        "employee_loyalty": 4
-       },
        "band": "high",
        "deltas": {
         "safety_trust": 9,
@@ -538,16 +619,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: The Verdict at Dawn",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Launch pause keeps Dr. Suts silent in meeting",
+       "text": "Trading a short launch delay for Ilia silence removes the board most credible technical witness right before the showdown."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicators": {
-        "safety_trust": -8,
-        "board_control": 6
-       },
        "band": "moderate",
        "deltas": {
         "safety_trust": -8,
@@ -564,11 +641,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: The Friday Showdown",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Delayed flagship release rattles anxious backers",
+       "text": "Slowing the release calms Ilia briefly, yet hyperscaler executives on speakerphone ask why product timelines are suddenly hostage to internal politics."
       }
      ],
-     "tradeoff": "Trade a launch delay for Dr. Suts staying silent",
+     "tradeoff": "Keeps Dr. Suts from testifying against you, slowing the flagship release.",
      "deltas": {},
      "next": "a4"
     },
@@ -581,11 +658,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicators": {
-        "investor_confidence": 12,
-        "board_control": -7,
-        "safety_trust": -4
-       },
        "band": "high",
        "deltas": {
         "investor_confidence": 12,
@@ -603,16 +675,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: The Friday Showdown",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Hyperscaler public backing shakes board resolve",
+       "text": "When the cloud chief states publicly that compute follows Samual, two hesitant directors quietly pivot toward compromise."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicators": {
-        "investor_confidence": -9,
-        "public_standing": -5
-       },
        "band": "moderate",
        "deltas": {
         "investor_confidence": -9,
@@ -629,12 +697,52 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: The Verdict at Dawn",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Capital ultimatum turns co-founders into strangers",
+       "text": "Using $90B capital pressure to intimidate the board protects your seat today while severing the last shred of trust with Dr. Suts."
       }
      ],
-     "tradeoff": "Ask the cloud partner to publicly back you now",
+     "tradeoff": "Forces the board to confront a $90B capital flight, deepening nonprofit distrust.",
      "deltas": {},
+     "next": "a3a"
+    },
+    {
+     "id": "c4",
+     "label": "Flip the swing director with a binding safety charter",
+     "tradeoff": "Leverages backchannel vote intel to break the board deadlock without firing threats.",
+     "if": {
+      "any": [
+       {
+        "flag": "discovered_board_vote"
+       },
+       {
+        "min": {
+         "investor_confidence": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "board_control": 8,
+      "safety_trust": 4,
+      "public_standing": 3
+     },
+     "zone": "boardroom",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "artObj": "shield_boundary",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Swing vote shifts before the roll call",
+       "text": "Your targeted safety commitment flips the swing seat, turning an ouster vote into a negotiated charter.",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
      "next": "a3a"
     }
    ],
@@ -659,12 +767,16 @@
    "tags": [
     "startup",
     "sam_board_coup"
+   ],
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
    ]
   },
   "a2b": {
    "id": "a2b",
-   "title": "The Investor Call",
-   "narrative": "On the transit_bridge, Samual dials the hyperscaler chief while Dr. Ilia Suts watches. The board has scheduled the ouster vote for Friday night. Helen Marsh warns that leaking anything will burn the tender offer. Two board seats hang in the balance.",
+   "title": "The Hyperscaler Call",
+   "narrative": "On the cross-harbor bridge, Samual dials the hyperscaler chief while Dr. Ilia Suts watches. The board has scheduled the ouster vote for Friday night. Helen Marsh warns that leaking anything will burn the tender offer. Two board seats hang in the balance.",
    "zone": "transit_bridge",
    "action": "headwind",
    "mood": "dusk",
@@ -682,11 +794,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicators": {
-        "investor_confidence": 15,
-        "board_control": -9,
-        "employee_loyalty": 3
-       },
        "band": "high",
        "deltas": {
         "investor_confidence": 12,
@@ -704,16 +811,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: The Friday Showdown",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Written investor ultimatum freezes ouster timetable",
+       "text": "Delivering a signed hyperscaler warning forces Helen Marsh to delay Friday vote while legal counsel scrambles to assess fiduciary risk."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicators": {
-        "investor_confidence": -10,
-        "public_standing": -4
-       },
        "band": "moderate",
        "deltas": {
         "investor_confidence": -10,
@@ -730,11 +833,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: The Verdict at Dawn",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Hard financial threat burns diplomatic bridges",
+       "text": "Handing the board an ultimatum protects the tender offer short term, yet directors vow never to yield quietly to external coercion."
       }
      ],
-     "tradeoff": "Secure a written investor ultimatum to the board",
+     "tradeoff": "Hands the board a hard financial ultimatum, burning diplomatic bridges.",
      "deltas": {},
      "next": "a3a"
     },
@@ -747,11 +850,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicators": {
-        "safety_trust": 11,
-        "employee_loyalty": 7,
-        "board_control": -5
-       },
        "band": "high",
        "deltas": {
         "safety_trust": 11,
@@ -769,16 +867,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: The Verdict at Dawn",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Co-CEO offer pulls Dr. Suts back from the edge",
+       "text": "Sharing the top title stuns Ilia on the bridge. For the first time in 48 hours, he lowers his guard and agrees to talk before Friday."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicators": {
-        "safety_trust": -9,
-        "investor_confidence": -5
-       },
        "band": "moderate",
        "deltas": {
         "safety_trust": -9,
@@ -795,11 +889,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: The Friday Showdown",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Shared-CEO offer breeds confusion across teams",
+       "text": "Offering co-CEO authority eases Ilia anger tonight, yet investors immediately demand to know who holds final launch sign-off."
       }
      ],
-     "tradeoff": "Offer Dr. Suts co-CEO title to keep him close",
+     "tradeoff": "Shares power to keep your co-founder close, diluting sole CEO authority.",
      "deltas": {},
      "next": "a4"
     },
@@ -812,11 +906,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicators": {
-        "board_control": -12,
-        "public_standing": 7,
-        "safety_trust": -6
-       },
        "band": "high",
        "deltas": {
         "board_control": -12,
@@ -834,16 +923,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: The Friday Showdown",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Threatening memo leak shifts board power balance",
+       "text": "Hinting that you will publish the board internal safety memos spooks two directors into backing down before a public scandal hits."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicators": {
-        "board_control": 8,
-        "public_standing": -8
-       },
        "band": "moderate",
        "deltas": {
         "board_control": 8,
@@ -860,11 +945,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: The Verdict at Dawn",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Leak threat sparks regulatory and press backlash",
+       "text": "Weaponizing confidential safety memos alarms regulators and leaks to reporters anyway, leaving both you and the board bruised."
       }
      ],
-     "tradeoff": "Threaten to expose the board's secret safety memo",
+     "tradeoff": "Weaponizes board leaks for leverage, inviting regulatory and press backlash.",
      "deltas": {},
      "next": "a3a"
     }
@@ -890,12 +975,16 @@
    "tags": [
     "startup",
     "sam_board_coup"
+   ],
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
    ]
   },
   "a3a": {
    "id": "a3a",
    "title": "The Friday Showdown",
-   "narrative": "Friday night at the office_tower, the board convenes. Helen Marsh reads the ouster motion. Dr. Ilia Suts sits silent, safety report in hand. Outside, 700 employees wait with signed walkout cards. The cloud partner's ultimatum sits on the table.",
+   "narrative": "Friday night at the glass office tower, the board convenes. Helen Marsh reads the ouster motion. Dr. Ilia Suts sits silent, safety report in hand. Outside, 700 employees wait with signed walkout cards. The cloud partner's ultimatum sits on the table.",
    "zone": "office_tower",
    "action": "read_contract",
    "mood": "night",
@@ -913,11 +1002,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicators": {
-        "employee_loyalty": 13,
-        "public_standing": 10,
-        "board_control": -12
-       },
        "band": "high",
        "deltas": {
         "employee_loyalty": 12,
@@ -935,16 +1019,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: The Verdict at Dawn",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Public standoff forces board to blink first",
+       "text": "Daring the board to fire you with 700 staff waiting outside turns the room around; two directors abstain and the ouster fails."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicators": {
-        "board_control": 9,
-        "investor_confidence": -8
-       },
        "band": "moderate",
        "deltas": {
         "board_control": 9,
@@ -961,11 +1041,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: The Verdict at Dawn",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Daring the board ends in tense tie and standoff",
+       "text": "Refusing to blink makes you a hero to staff outside, yet Helen Marsh locks the room into a bitter deadlock that freezes the tender."
       }
      ],
-     "tradeoff": "Force the board to fire you in front of everyone",
+     "tradeoff": "Makes any firing a public martyrdom, risking actual removal before walkouts bite.",
      "deltas": {},
      "next": "a4"
     },
@@ -978,11 +1058,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicators": {
-        "investor_confidence": 13,
-        "board_control": -8,
-        "safety_trust": -4
-       },
        "band": "high",
        "deltas": {
         "investor_confidence": 12,
@@ -1000,16 +1075,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: The Verdict at Dawn",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Investor ultimatum forces Friday vote postponement",
+       "text": "Placing the cloud partner ultimatum beside the ouster motion leaves directors little choice; the vote is tabled indefinitely."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicators": {
-        "investor_confidence": -9,
-        "public_standing": -5
-       },
        "band": "moderate",
        "deltas": {
         "investor_confidence": -9,
@@ -1026,11 +1097,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: The Verdict at Dawn",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Raw financial muscle alienates safety researchers",
+       "text": "Blocking the vote with hyperscaler leverage saves your job tonight, while twenty senior alignment researchers quietly pack their desks."
       }
      ],
-     "tradeoff": "Present the investor ultimatum and demand a vote delay",
+     "tradeoff": "Puts raw investor muscle on the table, alienating safety purists inside the lab.",
      "deltas": {},
      "next": "a4"
     },
@@ -1043,11 +1114,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicators": {
-        "safety_trust": 12,
-        "board_control": -6,
-        "employee_loyalty": 5
-       },
        "band": "high",
        "deltas": {
         "safety_trust": 12,
@@ -1065,16 +1131,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: The Verdict at Dawn",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Granting Ilia safety veto fractures board majority",
+       "text": "Handing Dr. Suts real launch-veto power satisfies moderate directors, collapsing Helen Marsh ouster coalition from within."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicators": {
-        "safety_trust": -7,
-        "board_control": 7
-       },
        "band": "moderate",
        "deltas": {
         "safety_trust": -7,
@@ -1091,11 +1153,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: The Verdict at Dawn",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Safety veto saves FrontierAI at high speed cost",
+       "text": "Ceding launch veto to Ilia defuses the boardroom coup cleanly, though every major model release now answers to his safety gate."
       }
      ],
-     "tradeoff": "Hand Dr. Suts the safety veto to split the board",
+     "tradeoff": "Splits the board coalition wide open, ceding real launch-veto power to Ilia.",
      "deltas": {},
      "next": "a4"
     }
@@ -1121,12 +1183,26 @@
    "tags": [
     "startup",
     "sam_board_coup"
+   ],
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ],
+   "deadline": "12h",
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "discovered_board_vote"
+     },
+     "title": "The Friday Showdown (High Stakes)"
+    }
    ]
   },
   "a4": {
    "id": "a4",
    "title": "The Verdict at Dawn",
-   "narrative": "Dawn at the horizon_overlook. The board backs down, but Dr. Ilia Suts has not spoken to Samual in hours. Helen Marsh resigns. The tender offer closes Monday, and the safety team's trust is a crater. Samual holds the company, alone at the top.",
+   "narrative": "Dawn at the skyline overlook. The board backs down, but Dr. Ilia Suts has not spoken to Samual in hours. Helen Marsh resigns. The tender offer closes Monday, and the safety team's trust is a crater. Samual holds the company, alone at the top.",
    "zone": "horizon_overlook",
    "action": "look_horizon",
    "mood": "dawn",
@@ -1144,11 +1220,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicators": {
-        "investor_confidence": 12,
-        "public_standing": 8,
-        "safety_trust": -6
-       },
        "band": "high",
        "deltas": {
         "investor_confidence": 12,
@@ -1166,16 +1237,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: The Verdict at Dawn",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Full-speed roadmap resumes under new charter",
+       "text": "Announcing rapid launches alongside a fresh charter delights customers and closes the $90B tender cleanly on Monday morning."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicators": {
-        "safety_trust": -10,
-        "employee_loyalty": -5
-       },
        "band": "moderate",
        "deltas": {
         "safety_trust": -10,
@@ -1192,11 +1259,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: The Verdict at Dawn",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Speed-first pledge leaves safety charter doubted",
+       "text": "Market applause greets your full-speed pledge, yet watchdogs dismiss the new safety charter as window dressing without Helen Marsh."
       }
      ],
-     "tradeoff": "Announce full-speed launches and a new safety charter",
+     "tradeoff": "Reclaims full operational speed, leaving the safety charter vulnerable to skepticism.",
      "deltas": {},
      "next": "@end"
     },
@@ -1209,11 +1276,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicators": {
-        "safety_trust": 11,
-        "employee_loyalty": 6,
-        "board_control": -4
-       },
        "band": "high",
        "deltas": {
         "safety_trust": 11,
@@ -1231,16 +1293,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: The Verdict at Dawn",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Autonomous safety institute repairs founder breach",
+       "text": "Funding an independent safety institute under Dr. Suts gives him real scientific sovereignty and keeps him at FrontierAI."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicators": {
-        "safety_trust": -8,
-        "investor_confidence": -6
-       },
        "band": "moderate",
        "deltas": {
         "safety_trust": -8,
@@ -1257,11 +1315,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: The Verdict at Dawn",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Separate institute splits FrontierAI culture",
+       "text": "Carving out Ilia own institute avoids a dramatic resignation, while splitting FrontierAI into two rival camps under one roof."
       }
      ],
-     "tradeoff": "Offer Dr. Suts an independent safety institute",
+     "tradeoff": "Gives Ilia an autonomous safety realm, fragmenting FrontierAI's unified culture.",
      "deltas": {},
      "next": "@end"
     },
@@ -1274,11 +1332,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicators": {
-        "investor_confidence": 14,
-        "board_control": -10,
-        "public_standing": -5
-       },
        "band": "high",
        "deltas": {
         "investor_confidence": 12,
@@ -1296,16 +1349,12 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: The Verdict at Dawn",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Tender closes; nonprofit board bought out cleanly",
+       "text": "Buying out the nonprofit structure ends governance ambiguity forever, locking in unprecedented investor backing and sole CEO command."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicators": {
-        "investor_confidence": -7,
-        "public_standing": -9
-       },
        "band": "moderate",
        "deltas": {
         "investor_confidence": -7,
@@ -1322,11 +1371,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: The Verdict at Dawn",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Total victory costs soul and mission legitimacy",
+       "text": "Replacing the nonprofit board locks down control and valuation, while critics call it the day FrontierAI abandoned its founding charter."
       }
      ],
-     "tradeoff": "Close the tender offer and buy out the nonprofit board",
+     "tradeoff": "Ends nonprofit oversight permanently, locking in massive investor control.",
      "deltas": {},
      "next": "@end"
     }
@@ -1352,6 +1401,9 @@
    "tags": [
     "startup",
     "sam_board_coup"
+   ],
+   "mechanic": [
+    "risk_management"
    ]
   },
   "b1": {
@@ -1392,8 +1444,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Signed moratorium seals genuine co-founder truce",
+       "text": "Signing Ilia oversight charter without flinching rebuilds deep personal trust across the kitchen table before the $90B clock expires."
       },
       {
        "id": "o1_2",
@@ -1420,11 +1472,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Moratorium signature rattles tender investors",
+       "text": "Accepting the launch freeze wins Ilia over tonight, yet Priya Raman calls within an hour asking how you plan to justify the pause."
       }
      ],
-     "tradeoff": "Sign the charter and accept the moratorium",
+     "tradeoff": "Rebuilds co-founder trust immediately, freezing commercial launches at a critical hour.",
      "deltas": {},
      "next": "b2a"
     },
@@ -1458,8 +1510,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Phased launch + joint veto wins careful nod",
+       "text": "Proposing gated milestones with shared veto satisfies Ilia safety standards while preserving a credible path to Q4 revenue."
       },
       {
        "id": "o2_2",
@@ -1486,11 +1538,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Joint veto compromise leaves both sides wary",
+       "text": "Splitting launch control keeps talks alive tonight, though Ilia worries phased gates can be gamed while investors dislike shared veto."
       }
      ],
-     "tradeoff": "Counter with a phased launch and joint veto",
+     "tradeoff": "Protects launch cadence via joint veto, testing Ilia's patience for compromise.",
      "deltas": {},
      "next": "b2b"
     },
@@ -1524,8 +1576,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Personal handshake works on borrowed goodwill",
+       "text": "Asking Ilia to trust your spoken promise avoids rigid paperwork today, resting the entire $90B truce on personal loyalty."
       },
       {
        "id": "o3_2",
@@ -1552,13 +1604,81 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Refusing paper terms pushes Ilia toward board allies",
+       "text": "Asking for trust without signatures reminds Ilia of past broken assurances; he leaves the table ready to back written board enforcement."
       }
      ],
-     "tradeoff": "Ask Ilia to trust your word without paper",
+     "tradeoff": "Avoids bureaucratic drag today, risking collapse if Ilia refuses informal promises.",
      "deltas": {},
      "next": "b2a"
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "cofounder_lever_active"
+       },
+       {
+        "flag": "p_runway_strong"
+       }
+      ]
+     },
+     "label": "Propose a co-chaired safety veto with automatic release milestones.",
+     "tradeoff": "Restores Dr. Suts's trust directly, while capping unilateral launch speed.",
+     "lockReason": "Requires co-founder trust leverage or strong personal buffer.",
+     "deltas": {
+      "safety_trust": 8,
+      "employee_loyalty": 4
+     },
+     "artObj": "handshake_split",
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Dr. Suts signs the shared veto draft",
+       "text": "Clear release gates convince him the mission is safe, turning a hostile vote into a united front.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "safety_trust": 10,
+        "board_control": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Investors question the veto clause",
+       "text": "Dr. Suts agrees to pause conflict, though lead investors call asking how much delay it introduces.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "safety_trust": 8,
+        "investor_confidence": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
     }
    ],
    "evidence": [
@@ -1575,7 +1695,7 @@
     }
    ],
    "scene": {
-    "caption": "b1"
+    "caption": "Kitchen Table Charter"
    },
    "why": {
     "text": "",
@@ -1587,7 +1707,34 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "Phase 1"
+   "title": "Kitchen Table Charter",
+   "mechanic": [
+    "negotiation",
+    "time_pressure"
+   ],
+   "deadline": "48h",
+   "variants": [
+    {
+     "id": "v_unacc",
+     "if": {
+      "profile": {
+       "risk_tolerance": "unacceptable"
+      }
+     },
+     "title": "No Split Allowed",
+     "narrative": "You refuse to let the founding team fracture permanently. Sitting at Dr. Suts's kitchen table at midnight, you know conceding launch speed is the price of keeping him in the room."
+    },
+    {
+     "id": "v_acc",
+     "if": {
+      "profile": {
+       "risk_tolerance": "acceptable"
+      }
+     },
+     "title": "Testing a Tactical Pause",
+     "narrative": "Even if you could survive a split, you come to the kitchen table to see whether a bounded safety charter buys board peace without surrendering commercial speed."
+    }
+   ]
   },
   "b2a": {
    "narrative": "The charter is signed. Ilia Suts briefs the safety board while Samual Altman faces lead investor Priya Raman, who wants the launch date kept. Employees watch the two founders walk the campus quad together, unsure if the truce is real.",
@@ -1627,8 +1774,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "United founder briefing earns Priya reluctant patience",
+       "text": "Facing Priya Raman together proves the truce is real. She trims no tender cash, asking only for weekly safety-gate updates."
       },
       {
        "id": "o1_2",
@@ -1655,11 +1802,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Holding the moratorium tests investor patience",
+       "text": "Standing beside Ilia keeps internal morale calm, yet Priya warns that rival labs are shipping while FrontierAI holds the pad."
       }
      ],
-     "tradeoff": "Hold the moratorium and brief Priya together",
+     "tradeoff": "Presents a united founding front to investors, slowing short-term revenue.",
      "deltas": {},
      "next": "b3a"
     },
@@ -1693,8 +1840,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Public oversight rules boost FrontierAI credibility",
+       "text": "Letting Ilia publish the safety charter wins praise from researchers and regulators, framing FrontierAI as an industry standard-setter."
       },
       {
        "id": "o2_2",
@@ -1721,11 +1868,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Published safety rules lock roadmap into rigid gates",
+       "text": "Going public with strict release gates wins acclaim, while giving competitors an exact blueprint of how slowly you now ship."
       }
      ],
-     "tradeoff": "Let Ilia publish the oversight terms publicly",
+     "tradeoff": "Wins public safety credibility, boxing you into rigid release gates.",
      "deltas": {},
      "next": "b4"
     },
@@ -1759,8 +1906,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Backchannel date pledge buys investor quiet for now",
+       "text": "Whispering an accelerated target to Priya keeps tender capital calm today, planting a hidden contradiction beneath the truce."
       },
       {
        "id": "o3_2",
@@ -1787,12 +1934,52 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b3a",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Double promise leaks back to safety desk fast",
+       "text": "Promising Priya a faster launch behind Ilia back reaches the safety team within days, turning truce skepticism into open fury."
       }
      ],
-     "tradeoff": "Quietly promise Priya a faster date",
+     "tradeoff": "Placates Priya privately, planting a time bomb if Ilia discovers the double promise.",
      "deltas": {},
+     "next": "b3a"
+    },
+    {
+     "id": "c4",
+     "label": "Flip the swing director with a binding safety charter",
+     "tradeoff": "Leverages backchannel vote intel to break the board deadlock without firing threats.",
+     "if": {
+      "any": [
+       {
+        "flag": "discovered_board_vote"
+       },
+       {
+        "min": {
+         "investor_confidence": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "board_control": 8,
+      "safety_trust": 4,
+      "public_standing": 3
+     },
+     "zone": "boardroom",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "artObj": "shield_boundary",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Swing vote shifts before the roll call",
+       "text": "Your targeted safety commitment flips the swing seat, turning an ouster vote into a negotiated charter.",
+       "deltas": {},
+       "next": "b3a"
+      }
+     ],
      "next": "b3a"
     }
    ],
@@ -1810,7 +1997,7 @@
     }
    ],
    "scene": {
-    "caption": "b2a"
+    "caption": "Investor Pushback"
    },
    "why": {
     "text": "",
@@ -1822,7 +2009,11 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "Phase 2"
+   "title": "Investor Pushback",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "b2b": {
    "narrative": "Ilia Suts refuses the handshake and demands written oversight. Word leaks to the board that the founders are divided. Samual Altman stands at the airport gate, phone hot with Priya Raman and nervous employees, the tender offer still live.",
@@ -1862,8 +2053,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Returning to sign full charter saves truce at gate",
+       "text": "Turning back from the airport gate to sign Ilia full text stops the board leak cold and restores co-founder alignment."
       },
       {
        "id": "o1_2",
@@ -1890,11 +2081,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Late signature costs leverage with tender bankers",
+       "text": "Flying back to sign keeps Ilia on board, yet tender bankers trim valuation slightly after seeing how near collapse talks came."
       }
      ],
-     "tradeoff": "Return and sign Ilia's full charter",
+     "tradeoff": "Saves the founding truce at the eleventh hour, surrendering unilateral speed.",
      "deltas": {},
      "next": "b3a"
     },
@@ -1928,8 +2119,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Employee rally forces board to step back",
+       "text": "Mobilizing staff from the terminal shows directors they cannot remove you cleanly without triggering a company-wide walkout."
       },
       {
        "id": "o2_2",
@@ -1956,11 +2147,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b3a",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Staff rally escalates breach with Dr. Suts",
+       "text": "Rallying employees against board action saves your flank while convincing Ilia that you prefer crowds over written rules."
       }
      ],
-     "tradeoff": "Rally employees to pressure the board",
+     "tradeoff": "Applies grassroots pressure on directors, escalating conflict with Ilia.",
      "deltas": {},
      "next": "b4"
     },
@@ -1994,8 +2185,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Slower roadmap buys Ilia silence through Friday",
+       "text": "Conceding a quarter on the release schedule persuades Ilia to stay quiet before the board, keeping the tender alive."
       },
       {
        "id": "o3_2",
@@ -2022,11 +2213,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Slow-roadmap deal leaves neither camp satisfied",
+       "text": "Trading release speed for quiet leaves engineers restless and Priya questioning whether FrontierAI still has killer urgency."
       }
      ],
-     "tradeoff": "Trade a slower roadmap for Ilia's silence",
+     "tradeoff": "Buys Ilia's silence with a slower roadmap, satisfying neither camp fully.",
      "deltas": {},
      "next": "b3a"
     }
@@ -2045,7 +2236,7 @@
     }
    ],
    "scene": {
-    "caption": "b2b"
+    "caption": "The Refused Handshake"
    },
    "why": {
     "text": "",
@@ -2057,7 +2248,11 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "Phase 2"
+   "title": "The Refused Handshake",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "b3a": {
    "narrative": "The Friday board meeting begins. Ilia Suts presents the binding oversight plan while Samual Altman works the room. Board chair Margaret Voss holds the gavel and the ouster vote, watching whether the founders hold one line.",
@@ -2097,8 +2292,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Joint endorsement kills ouster motion on the spot",
+       "text": "Backing Ilia oversight plan in full stuns Margaret Voss; with zero founder split left to exploit, the ouster collapses."
       },
       {
        "id": "o1_2",
@@ -2125,11 +2320,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Binding safety plan clips solo CEO agility",
+       "text": "Defeating the ouster together secures long-term survival, at the price of locking major launches behind joint governance sign-off."
       }
      ],
-     "tradeoff": "Back Ilia's plan fully before the vote",
+     "tradeoff": "Kills the ouster vote with unity, binding your roadmap to Ilia's safety sign-off.",
      "deltas": {},
      "next": "b4"
     },
@@ -2163,8 +2358,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Fixed launch calendar reassures nervous directors",
+       "text": "Presenting clear quarterly milestones satisfies Margaret Voss need for predictability without dismantling safety gates."
       },
       {
        "id": "o2_2",
@@ -2191,11 +2386,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Rigid release calendar squeezes AI research agility",
+       "text": "Trading flexibility for a fixed board calendar wins the gavel today, while forcing research teams into brittle deadline sprints."
       }
      ],
-     "tradeoff": "Offer the board a fixed launch calendar",
+     "tradeoff": "Gives directors predictable milestones, narrowing room for rapid AI iteration.",
      "deltas": {},
      "next": "b4"
     },
@@ -2229,8 +2424,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Packed staff gallery reminds board who builds AI",
+       "text": "Having engineers silently fill the gallery underlines the human cost of an ouster, nudging Margaret Voss to table the vote."
       },
       {
        "id": "o3_2",
@@ -2257,11 +2452,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Crowd pressure looks coercive during fragile truce",
+       "text": "Filling the gallery stops the gavel tonight, yet several independent directors resent what feels like intimidation inside a truce."
       }
      ],
-     "tradeoff": "Ask employees to pack the gallery",
+     "tradeoff": "Shows overwhelming staff backing, risking looking coercive during a truce.",
      "deltas": {},
      "next": "b4"
     }
@@ -2280,7 +2475,7 @@
     }
    ],
    "scene": {
-    "caption": "b3a"
+    "caption": "Boardroom Vote Hour"
    },
    "why": {
     "text": "",
@@ -2292,7 +2487,21 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "Phase 3"
+   "title": "Boardroom Vote Hour",
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ],
+   "deadline": "12h",
+   "variants": [
+    {
+     "id": "b3a_v1",
+     "if": {
+      "flag": "discovered_board_vote"
+     },
+     "title": "Boardroom Vote Hour (High Stakes)"
+    }
+   ]
   },
   "b4": {
    "narrative": "Dusk on the horizon overlook. The ouster vote is withdrawn, the tender renegotiated. Ilia Suts stands beside Samual Altman, neither smiling. The truce holds, but Priya Raman warns patience has a price and a rival lab is closing.",
@@ -2332,8 +2541,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Durable charter locks in peaceful co-leadership",
+       "text": "Committing long term to the oversight charter turns a fragile ceasefire into a working constitution for FrontierAI next decade."
       },
       {
        "id": "o1_2",
@@ -2360,11 +2569,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Steady governance pace lets nimble rival close in",
+       "text": "Choosing long-term charter discipline builds durable internal peace, even as a faster rival eats into developer mindshare."
       }
      ],
-     "tradeoff": "Commit to the oversight charter long term",
+     "tradeoff": "Cements durable governance peace, accepting a slower commercial sprint.",
      "deltas": {},
      "next": "@end"
     },
@@ -2398,8 +2607,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "H2 acceleration pledge keeps Priya capital intact",
+       "text": "Promising Priya a faster second half saves the tender economics while preserving enough safety calm to exit the quarter alive."
       },
       {
        "id": "o2_2",
@@ -2426,11 +2635,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "H2 sprint pledge loads pressure onto quiet truce",
+       "text": "Buying six months of investor calm puts immense delivery stress on the exact safety truce you just barely stitched together."
       }
      ],
-     "tradeoff": "Promise Priya a faster second half",
+     "tradeoff": "Buys investor patience for six months, raising pressure on H2 delivery.",
      "deltas": {},
      "next": "@end"
     },
@@ -2464,8 +2673,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Public truce pledge anchors accountability in daylight",
+       "text": "Turning the truce into a public governance commitment wins industry trust and makes breaking faith costly for either founder."
       },
       {
        "id": "o3_2",
@@ -2492,11 +2701,11 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Public vow raises stakes on every future slip",
+       "text": "Making the truce public quiets critics tonight, yet every future disagreement between you and Ilia now plays out under spotlight."
       }
      ],
-     "tradeoff": "Announce the truce as a public pledge",
+     "tradeoff": "Turns a private truce into public accountability, raising stakes for any slip.",
      "deltas": {},
      "next": "@end"
     }
@@ -2516,7 +2725,7 @@
     }
    ],
    "scene": {
-    "caption": "b4"
+    "caption": "Dawn Overlook Truce"
    },
    "why": {
     "text": "",
@@ -2528,7 +2737,10 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "Phase 4"
+   "title": "Dawn Overlook Truce",
+   "mechanic": [
+    "risk_management"
+   ]
   },
   "c1": {
    "narrative": "At dawn in the night apartment, Samual Altman reads the resignation draft while Dr. Ilia Suts texts a warning that the board moved the vote to Friday noon. Cloud partner CEO Mara Quinn calls back, offering a term sheet and a legal shield if he signs before the gavel falls.",
@@ -2544,7 +2756,7 @@
      "artObj": "term_sheet",
      "outcome": "o1",
      "evidence": "e1",
-     "tradeoff": "Sign Mara Quinn's term sheet tonight",
+     "tradeoff": "Locks in backing for a fresh vehicle fast, burning the bridge back to FrontierAI.",
      "deltas": {},
      "next": "c2a",
      "outcomes": [
@@ -2567,8 +2779,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Mara Quinn sheet signed; clean exit vehicle born",
+       "text": "Signing Mara Quinn term sheet before noon locks in legal shield and billion-dollar compute for your next independent lab."
       },
       {
        "id": "o1_2",
@@ -2589,9 +2801,12 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Early term sheet leaks and locks FrontierAI door",
+       "text": "Inking Mara sheet before the vote guarantees a landing pad, while burning every remaining bridge back to FrontierAI."
       }
+     ],
+     "threatens": [
+      "autonomy"
      ]
     },
     {
@@ -2600,7 +2815,7 @@
      "artObj": "secret_chat",
      "outcome": "o2",
      "evidence": "e2",
-     "tradeoff": "Call Dr. Ilia Suts to warn her first",
+     "tradeoff": "Honors a decade of co-founding loyalty, giving Ilia time to block your exit.",
      "deltas": {},
      "next": "c2b",
      "outcomes": [
@@ -2623,8 +2838,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Warning Ilia first preserves respect amid exit",
+       "text": "Calling Dr. Suts before signing honors a decade of friendship. She hates seeing you leave, yet stays silent instead of ambushing you."
       },
       {
        "id": "o2_2",
@@ -2645,8 +2860,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Pre-exit call alerts board to block transfer",
+       "text": "Warning Ilia gives your co-founder honesty, while prompting directors to slap an emergency freeze on your equity and devices."
       }
      ]
     },
@@ -2656,7 +2871,7 @@
      "artObj": "stage_mic",
      "outcome": "o1",
      "evidence": "e3",
-     "tradeoff": "Draft a public resignation statement",
+     "tradeoff": "Seizes the public narrative first, inviting immediate board counter-strikes.",
      "deltas": {},
      "next": "c2a",
      "outcomes": [
@@ -2679,8 +2894,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Public resignation letter claims moral high ground",
+       "text": "Publishing your own departure note first frames you as stepping aside to stop civil war, winning widespread sympathy."
       },
       {
        "id": "o3_2",
@@ -2701,8 +2916,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Solo resignation note triggers immediate board strike",
+       "text": "Going public without warning stings the board into issuing a blunt counter-statement questioning your departure motives."
       }
      ]
     }
@@ -2748,7 +2963,7 @@
     }
    ],
    "scene": {
-    "caption": "c1"
+    "caption": "Dawn Resignation Draft"
    },
    "why": {
     "text": "",
@@ -2760,7 +2975,30 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "Phase 1"
+   "title": "Dawn Resignation Draft",
+   "mechanic": [
+    "negotiation",
+    "time_pressure"
+   ],
+   "deadline": "48h",
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "Walking Without a Net",
+     "narrative": "Leaving before Monday's vote means stepping away without a personal financial cushion to absorb months of litigation. The cloud partner promises backing, yet every term now depends on their signature."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "title": "Backers on Speed Dial",
+     "narrative": "Strong investor allies are already lined up behind your new entity before sunrise. Resigning tonight hurts the brand you built, yet your ability to spin up a rival lab is undeniable."
+    }
+   ]
   },
   "c2a": {
    "narrative": "At the cafe table, Mara Quinn slides the term sheet across while her counsel warns that poaching FrontierAI engineers invites a talent lawsuit. Samual Altman weighs the runway ledger against the offer letter, knowing every signature burns a bridge to Dr. Ilia Suts and the old board.",
@@ -2776,7 +3014,7 @@
      "artObj": "offer_letter",
      "outcome": "o1",
      "evidence": "e1",
-     "tradeoff": "Accept the term sheet and start poaching",
+     "tradeoff": "Transfers top talent swiftly, virtually guaranteeing trade-secret and poaching suits.",
      "deltas": {},
      "next": "c3a",
      "outcomes": [
@@ -2799,8 +3037,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Poaching sprint seeds world-class core team fast",
+       "text": "Accepting Mara terms and recruiting top FrontierAI builders populates your new lab in days, giving investors instant confidence."
       },
       {
        "id": "o1_2",
@@ -2821,8 +3059,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Aggressive poaching triggers immediate trade-secret suit",
+       "text": "Recruiting FrontierAI engineers aggressively brings brilliant minds onboard along with a sweeping injunction and poaching lawsuit."
       }
      ]
     },
@@ -2832,7 +3070,7 @@
      "artObj": "handshake_split",
      "outcome": "o2",
      "evidence": "e2",
-     "tradeoff": "Negotiate a no-poach clause for safety",
+     "tradeoff": "Prevents catastrophic legal war, leaving your new venture short on key researchers.",
      "deltas": {},
      "next": "c4",
      "outcomes": [
@@ -2855,8 +3093,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "No-poach clause averts legal war cleanly",
+       "text": "Writing a strict no-poach covenant into Mara term sheet keeps FrontierAI lawyers at bay and lets you build cleanly from day one."
       },
       {
        "id": "o2_2",
@@ -2877,8 +3115,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "No-poach covenant slows initial hiring cadence",
+       "text": "Avoiding talent lawsuits keeps your launch clean, though building a frontier model team from scratch costs six extra months."
       }
      ]
     },
@@ -2888,7 +3126,7 @@
      "artObj": "stock_candle",
      "outcome": "o1",
      "evidence": "e3",
-     "tradeoff": "Ask Mara Quinn to match the $90B bid",
+     "tradeoff": "Tests how deeply Mara values you, risking walking away empty-handed.",
      "deltas": {},
      "next": "c3a",
      "outcomes": [
@@ -2911,8 +3149,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Mara backs bold valuation match for new lab",
+       "text": "Pushing Mara Quinn to match FrontierAI tender scale forces a gut check; she signs off on a massive compute commitment."
       },
       {
        "id": "o3_2",
@@ -2933,8 +3171,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Asking for $90B match leaves Mara cold at table",
+       "text": "Demanding parity with a mature incumbent makes Mara pull back her pen, warning you are building a startup, not buying an empire."
       }
      ]
     }
@@ -2980,7 +3218,7 @@
     }
    ],
    "scene": {
-    "caption": "c2a"
+    "caption": "The Poaching Clause"
    },
    "why": {
     "text": "",
@@ -2992,7 +3230,11 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "Phase 2"
+   "title": "The Poaching Clause",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "c2b": {
    "narrative": "Dr. Ilia Suts meets Samual Altman on the transit bridge, rain streaking the glass. She says the board will subpoena his private chats and that Mara Quinn's offer letter is already circulating. Samual must choose between transparency with his co-founder and the clean exit he promised.",
@@ -3008,7 +3250,7 @@
      "artObj": "secret_chat",
      "outcome": "o1",
      "evidence": "e2",
-     "tradeoff": "Show Ilia the full term sheet",
+     "tradeoff": "Treats your co-founder with candor, giving her your whole playbook.",
      "deltas": {},
      "next": "c3a",
      "outcomes": [
@@ -3031,8 +3273,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Full term-sheet candor preserves bridge-side dignity",
+       "text": "Showing Ilia the entire document proves you have nothing to hide. She hands back the sheets in the rain and lets you go in peace."
       },
       {
        "id": "o1_2",
@@ -3053,8 +3295,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Showing the whole sheet arms board subpoena team",
+       "text": "Putting every clause in Ilia hands clears your conscience tonight, while handing directors exact details for tomorrow subpoena."
       }
      ]
     },
@@ -3064,7 +3306,7 @@
      "artObj": "handshake_split",
      "outcome": "o2",
      "evidence": "e1",
-     "tradeoff": "Offer Ilia a co-founder seat at the new venture",
+     "tradeoff": "Offers a bold reset together, risking an emotional refusal on the bridge.",
      "deltas": {},
      "next": "c4",
      "outcomes": [
@@ -3087,8 +3329,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Co-founder seat offer sparks fierce pause on bridge",
+       "text": "Inviting Ilia to build the new venture together stops him cold; even if he hesitates, the bridge fight softens into grief."
       },
       {
        "id": "o2_2",
@@ -3109,8 +3351,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Co-founder invite rejected firmly in the rain",
+       "text": "Offering Ilia a seat at Mara venture stings his pride; he refuses flatly, insisting he stayed at FrontierAI for mission, not a rescue boat."
       }
      ]
     },
@@ -3120,7 +3362,7 @@
      "artObj": "split_heart_glass",
      "outcome": "o1",
      "evidence": "e4",
-     "tradeoff": "Deny everything and walk away",
+     "tradeoff": "Shields exit mechanics tonight, shattering whatever personal bond remained.",
      "deltas": {},
      "next": "c3a",
      "outcomes": [
@@ -3143,8 +3385,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Stone-faced denial shields exit logistics tonight",
+       "text": "Denying everything and walking off the bridge keeps Mara launch mechanics secret for 24 more hours."
       },
       {
        "id": "o3_2",
@@ -3165,8 +3407,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Cold denial shatters last bond with co-founder",
+       "text": "Walking away with a flat lie ends any chance of private reconciliation; Ilia turns back toward the tower ready for full legal war."
       }
      ]
     }
@@ -3212,7 +3454,7 @@
     }
    ],
    "scene": {
-    "caption": "c2b"
+    "caption": "Rain on the Bridge"
    },
    "why": {
     "text": "",
@@ -3224,7 +3466,11 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "Phase 2"
+   "title": "Rain on the Bridge",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "c3a": {
    "narrative": "In the office tower, the board's gavel subpoena lands as Samual Altman clears his desk. Dr. Ilia Suts watches from the doorway, holding the safety report he never signed. Mara Quinn's lawyers call: the offer letter is valid, but the non-compete clock starts now.",
@@ -3240,7 +3486,7 @@
      "artObj": "gavel_subpoena",
      "outcome": "o1",
      "evidence": "e1",
-     "tradeoff": "Sign the resignation and hand over the badge",
+     "tradeoff": "Leaves cleanly without sabotage, closing your FrontierAI chapter for good.",
      "deltas": {},
      "next": "c4",
      "outcomes": [
@@ -3263,8 +3509,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Badge surrendered cleanly; departure stays dignified",
+       "text": "Signing the resignation and handing over your badge without sabotage wins quiet respect from staff and closes the chapter clean."
       },
       {
        "id": "o1_2",
@@ -3285,8 +3531,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Clean handover starts non-compete clock early",
+       "text": "Handing back the badge keeps your exit spotless, though FrontierAI counsel immediately enforces the strictest non-compete window."
       }
      ]
     },
@@ -3296,7 +3542,7 @@
      "artObj": "split_heart_glass",
      "outcome": "o2",
      "evidence": "e4",
-     "tradeoff": "Leave the safety report unsigned as leverage",
+     "tradeoff": "Holds onto a bargaining chip, inviting harsh legal retaliation from directors.",
      "deltas": {},
      "next": "c4",
      "outcomes": [
@@ -3319,8 +3565,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Unsigned safety report preserves bargaining chip",
+       "text": "Refusing to sign the retrospective safety report gives your lawyers real leverage to negotiate a narrower non-compete exit."
       },
       {
        "id": "o2_2",
@@ -3341,8 +3587,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Withholding signature triggers immediate legal retaliation",
+       "text": "Holding onto the unsigned report enrages directors, who slap you with a sweeping subpoena before your boxes reach the lobby."
       }
      ]
     },
@@ -3352,7 +3598,7 @@
      "artObj": "stage_mic",
      "outcome": "o1",
      "evidence": "e3",
-     "tradeoff": "Announce the new venture to all 700 employees",
+     "tradeoff": "Sparks a dramatic mass defection, turning departure into open civil war.",
      "deltas": {},
      "next": "c4",
      "outcomes": [
@@ -3375,8 +3621,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "All-staff announcement sparks mass walkout wave",
+       "text": "Unveiling the new venture to 700 employees ignites an overnight talent migration that shakes FrontierAI to its foundation."
       },
       {
        "id": "o3_2",
@@ -3397,8 +3643,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Mass defection pitch turns exit into civil war",
+       "text": "Calling all 700 employees to follow you forces FrontierAI into emergency lockouts and triggers multi-year litigation."
       }
      ]
     }
@@ -3444,7 +3690,7 @@
     }
    ],
    "scene": {
-    "caption": "c3a"
+    "caption": "Clearing the Desk"
    },
    "why": {
     "text": "",
@@ -3456,7 +3702,12 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "Phase 3"
+   "title": "Clearing the Desk",
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ],
+   "deadline": "12h"
   },
   "c4": {
    "narrative": "At the horizon overlook, Samual Altman stands with Mara Quinn as the FrontierAI logo fades from his laptop. Dr. Ilia Suts sends one final message: the lawsuit is filed, but the safety charter survives. The compass node points to a new runway, and the split heart glass catches the dusk light.",
@@ -3472,7 +3723,7 @@
      "artObj": "stage_mic",
      "outcome": "o1",
      "evidence": "e3",
-     "tradeoff": "Launch the independent venture publicly",
+     "tradeoff": "Launches with maximum market fanfare, inviting fierce scrutiny and lawsuits.",
      "deltas": {},
      "next": "@end",
      "outcomes": [
@@ -3495,8 +3746,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Independent venture launches with roaring momentum",
+       "text": "Unveiling your new lab publicly captures front-page buzz, investor queues, and hundreds of eager engineering applicants."
       },
       {
        "id": "o1_2",
@@ -3517,8 +3768,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Loud public debut draws fierce court injunctions",
+       "text": "Launching with maximum fanfare puts your new venture on the map overnight, while giving FrontierAI lawyers fresh exhibits for court."
       }
      ]
     },
@@ -3528,7 +3779,7 @@
      "artObj": "handshake_split",
      "outcome": "o2",
      "evidence": "e2",
-     "tradeoff": "Settle quietly with the board and Ilia",
+     "tradeoff": "Buys peace and clean IP boundaries, softening the explosive debut.",
      "deltas": {},
      "next": "@end",
      "outcomes": [
@@ -3551,8 +3802,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Quiet settlement clears IP deck for fresh start",
+       "text": "Settling calmly with the board and Ilia buys clean IP boundaries and lets your new lab build without court shadows."
       },
       {
        "id": "o2_2",
@@ -3573,8 +3824,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Quiet settlement softens debut while buying peace",
+       "text": "Trading fireworks for a clean IP settlement cools launch buzz, leaving you free to focus purely on engineering."
       }
      ]
     },
@@ -3584,7 +3835,7 @@
      "artObj": "shield_boundary",
      "outcome": "o1",
      "evidence": "e4",
-     "tradeoff": "Keep the safety charter as the new venture's core",
+     "tradeoff": "Proves you still believe in safety first, slowing your commercial sprint.",
      "deltas": {},
      "next": "@end",
      "outcomes": [
@@ -3607,8 +3858,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Safety charter core proves mission outlived exit",
+       "text": "Embedding the safety charter at the heart of your new venture wins back skeptical researchers and surprises Dr. Suts."
       },
       {
        "id": "o3_2",
@@ -3629,8 +3880,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Safety-first charter slows commercial sprint ahead",
+       "text": "Honoring the safety charter inside your new company earns deep respect, even as backers remind you that speed still decides survival."
       }
      ]
     }
@@ -3676,7 +3927,7 @@
     }
    ],
    "scene": {
-    "caption": "c4"
+    "caption": "The New Venture Horizon"
    },
    "why": {
     "text": "",
@@ -3688,7 +3939,106 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "Phase 4"
+   "title": "The New Venture Horizon",
+   "mechanic": [
+    "risk_management"
+   ]
+  },
+  "sb_sh_tender": {
+   "id": "sb_sh_tender",
+   "chapter": "World Event · Tender Clock",
+   "title": "$90B Tender Window Narrows",
+   "narrative": "Lead tender counsel calls with a hard deadline: if governance uncertainty stretches past Sunday midnight, institutional buyers will pull back half of the $90B tender commitment, hitting employee equity liquidity.",
+   "prompt": "How do you handle the tender countdown?",
+   "scene": {
+    "caption": "Glowing financial terminal inside an office tower at dusk as tender clocks tick down."
+   },
+   "why": {
+    "text": "Capital commitments vanish faster than board votes; liquidity timing shapes who blinks first.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "boardroom",
+   "action": "talk_table",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Share the deadline transparently with directors and staff",
+     "tradeoff": "Increases urgency for a truce, risking panic among junior researchers.",
+     "deltas": {
+      "investor_confidence": 5,
+      "board_control": 4,
+      "safety_trust": 2
+     },
+     "flags": [
+      "tender_disclosed"
+     ],
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "Deadline focuses directors on a weekend deal",
+       "text": "Both sides realize delay destroys shared value.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "Anxiety ripples through research Slack",
+       "text": "Rumors of a freeze push several leads to call headhunters.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "Ask lead investors for a 72-hour grace letter",
+     "tradeoff": "Buys time for quiet negotiation, costing leverage on valuation.",
+     "deltas": {
+      "investor_confidence": -4,
+      "employee_loyalty": 4,
+      "public_standing": 3
+     },
+     "flags": [
+      "tender_extended"
+     ],
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "Investors grant a conditional 72-hour bridge",
+       "text": "You gain room to breathe, though terms tighten noticeably.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "Wall Street doubts the extension holds",
+       "text": "Press coverage frames the weekend as a leadership stalemate.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -4113,5 +4463,97 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "sb_sh_tender",
+   "before": "a3a"
+  },
+  {
+   "event": "sb_sh_tender",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_sb_sh_tender",
+   "eventId": "sb_sh_tender",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ],
+ "profileEffects": [
+  {
+   "if": {
+    "profile": {
+     "leverage": "employees"
+    }
+   },
+   "deltas": {
+    "employee_loyalty": 10
+   },
+   "flags": [
+    "staff_lever_active"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "leverage": "investors"
+    }
+   },
+   "deltas": {
+    "investor_confidence": 10
+   },
+   "flags": [
+    "investor_lever_active"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "leverage": "cofounder"
+    }
+   },
+   "deltas": {
+    "safety_trust": 10
+   },
+   "flags": [
+    "cofounder_lever_active"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "risk_tolerance": "unacceptable"
+    }
+   },
+   "deltas": {
+    "safety_trust": 4,
+    "board_control": -4
+   }
+  },
+  {
+   "if": {
+    "flag": "p_network_strong"
+   },
+   "deltas": {
+    "investor_confidence": 6,
+    "board_control": 4
+   }
+  }
+ ]
 }

@@ -285,6 +285,17 @@
        ],
        "next": "a2b"
       }
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "cash_runway": -6,
+        "sleep_quality": -5
+       },
+       "title": "Hóa đơn bất ngờ đánh vào quỹ đệm bằng không",
+       "text": "Hai tháng sau khi vét sạch tiền tiết kiệm, một hóa đơn khẩn cấp thử thách túi tiền mỏng manh."
+      }
      ]
     },
     {
@@ -355,6 +366,9 @@
        ],
        "next": "a2b"
       }
+     ],
+     "flags": [
+      "kept_floor_buffer"
      ]
     },
     {
@@ -438,7 +452,12 @@
    "tags": [
     "money",
     "debt_payoff"
-   ]
+   ],
+   "mechanic": [
+    "resource_allocation",
+    "delayed_consequence"
+   ],
+   "deadline": "Chốt sổ hàng tháng"
   },
   "a2a": {
    "id": "a2a",
@@ -670,6 +689,45 @@
        "next": "a4"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "label": "Đảo nợ lãi suất cao mà vẫn giữ nguyên sàn dự phòng",
+     "tradeoff": "Cắt giảm tiền lãi mà không tự đẩy mình vào thế cạn tiền.",
+     "if": {
+      "any": [
+       {
+        "flag": "kept_floor_buffer"
+       },
+       {
+        "min": {
+         "cash_runway": 52
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "cash_runway": 6,
+      "interest_drag": 5,
+      "sleep_quality": 4
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "compass",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Gộp khoản vay giảm mạnh gánh nặng lãi",
+       "text": "Nhờ giữ sàn dự phòng, bạn đàm phán được mức lãi suất dễ thở hơn.",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
+     "next": "a3a"
     }
    ],
    "anim": [
@@ -682,6 +740,10 @@
    "tags": [
     "money",
     "debt_payoff"
+   ],
+   "mechanic": [
+    "risk_management",
+    "resource_allocation"
    ]
   },
   "a2b": {
@@ -1170,6 +1232,18 @@
    "tags": [
     "money",
     "debt_payoff"
+   ],
+   "mechanic": [
+    "multi_stage"
+   ],
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "kept_floor_buffer"
+     },
+     "title": "Phục hồi và quyết tâm (Đã chuẩn bị)"
+    }
    ]
   },
   "a4": {
@@ -3651,6 +3725,96 @@
     "money",
     "debt_payoff"
    ]
+  },
+  "dp_sh_bill": {
+   "id": "dp_sh_bill",
+   "chapter": "Biến cố thế giới · Chi phí đột xuất",
+   "title": "Hỏng bình nóng lạnh và hóa đơn nha khoa cùng tuần",
+   "narrative": "Hai khoản chi ngoài dự tính ập đến cùng tuần, tổng cộng đúng bằng khoản trả nợ gốc thêm của cả tháng.",
+   "prompt": "Bạn xoay xở hóa đơn bất ngờ này ra sao?",
+   "scene": {
+    "caption": "Bàn làm việc yên tĩnh với bảng tính mở sẵn cạnh hai giấy báo phí."
+   },
+   "why": {
+    "text": "Kế hoạch trả nợ không quỹ đệm rất dễ chao đảo khi chi phí đời thường dồn vào cùng lúc.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "cafe_table",
+   "action": "look_horizon",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Tạm dừng trả thêm gốc một tháng để trả tiền mặt",
+     "tradeoff": "Tránh phát sinh thẻ tín dụng lãi cao, chỉ lùi nhẹ ngày hết nợ.",
+     "deltas": {
+      "cash_runway": -4,
+      "sleep_quality": 4,
+      "interest_drag": -2
+     },
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "Tiền mặt giải quyết gọn không phát sinh nợ mới",
+       "text": "Giữ bình tĩnh giúp nhịp trả nợ dài hạn không bị gãy.",
+       "baseWeight": 65,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "Tiền mặt giải quyết gọn không phát sinh nợ mới.",
+       "text": "Giữ bình tĩnh giúp nhịp trả nợ dài hạn không bị gãy.",
+       "baseWeight": 35,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "Quẹt thẻ trả góp để giữ nguyên tiến độ trả gốc",
+     "tradeoff": "Giữ chuỗi trả nợ trên giấy, nhưng gánh thêm lãi suất ẩn.",
+     "deltas": {
+      "interest_drag": -5,
+      "sleep_quality": -4,
+      "optionality": 2
+     },
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "Giữ được chuỗi mục tiêu nhưng nợ phụ tăng",
+       "text": "Bạn đạt chỉ tiêu tháng, song dư nợ mới khiến giấc ngủ bớt ngon.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "Giữ được chuỗi mục tiêu nhưng nợ phụ tăng.",
+       "text": "Bạn đạt chỉ tiêu tháng, song dư nợ mới khiến giấc ngủ bớt ngon.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -3874,5 +4038,36 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "dp_sh_bill",
+   "before": "a3a"
+  },
+  {
+   "event": "dp_sh_bill",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_dp_sh_bill",
+   "eventId": "dp_sh_bill",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ]
 }

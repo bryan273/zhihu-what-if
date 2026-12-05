@@ -71,7 +71,8 @@
    "type": "text",
    "default": "",
    "placeholder": "e.g. Indonesia",
-   "why": "Used to word the scenes naturally. Any country works."
+   "why": "Used to word the scenes naturally. Any country works.",
+   "pillar": "have"
   },
   {
    "id": "dest",
@@ -79,7 +80,8 @@
    "type": "text",
    "default": "",
    "placeholder": "e.g. Singapore",
-   "why": "Used to word the scenes naturally. Any country works."
+   "why": "Used to word the scenes naturally. Any country works.",
+   "pillar": "have"
   },
   {
    "id": "savings",
@@ -100,7 +102,8 @@
     ]
    ],
    "default": "medium",
-   "why": "Calibrates your starting cash runway for relocation deposits and search buffers."
+   "why": "Calibrates your starting cash runway for relocation deposits and search buffers.",
+   "pillar": "have"
   },
   {
    "id": "language",
@@ -121,7 +124,8 @@
     ]
    ],
    "default": "working",
-   "why": "Adjusts starting readiness and live-meeting friction abroad."
+   "why": "Adjusts starting readiness and live-meeting friction abroad.",
+   "pillar": "have"
   },
   {
    "id": "constraints",
@@ -143,7 +147,8 @@
    ],
    "default": [],
    "optional": true,
-   "why": "Optional. Shapes permit, capacity, and family-event modifiers. Not legal advice."
+   "why": "Optional. Shapes permit, capacity, and family-event modifiers. Not legal advice.",
+   "pillar": "protect"
   },
   {
    "id": "risk",
@@ -164,7 +169,8 @@
     ]
    ],
    "default": "medium",
-   "why": "Calibrates starting balance between cautious stability and bold momentum."
+   "why": "Calibrates starting balance between cautious stability and bold momentum.",
+   "pillar": "trade"
   }
  ],
  "profileEffects": [
@@ -742,12 +748,102 @@
        ],
        "next": "ca_a4"
       }
+     ],
+     "threatens": [
+      "health_sleep"
+     ]
+    },
+    {
+     "id": "relocation_cushion_direct",
+     "if": {
+      "any": [
+       {
+        "flag": "p_runway_strong"
+       },
+       {
+        "flag": "strong_savings"
+       }
+      ]
+     },
+     "label": "Book an exploratory week in {dest} for in-person coffee chats",
+     "tradeoff": "Turns cold outreach into face-to-face trust, while spending relocation cash early.",
+     "lockReason": "Requires strong savings cushion (9+ months).",
+     "deltas": {
+      "career_momentum": 6,
+      "cash_runway": -4,
+      "skill_readiness": 4
+     },
+     "artObj": "boarding_pass",
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Two hiring managers fast-track your loop",
+       "text": "Showing up in person signals seriousness and skips two initial screening queues.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 8,
+        "network_trust": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "ca_a2"
+      },
+      {
+       "id": "o4_2",
+       "title": "Travel week drains cash faster than expected",
+       "text": "You leave with sharper market clarity on {dest} salaries, though flights and hotel eat into savings.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "skill_readiness": 5,
+        "cash_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "ca_a2"
+      }
      ]
     }
    ],
    "zone": "transit_bridge",
    "action": "look_horizon",
-   "mood": "dawn"
+   "mood": "dawn",
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "A Signal You Cannot Afford to Chase Blindly",
+     "narrative": "A recruiter pings about {dest} while your savings sit under three months. Relocation deposits and visa gaps leave zero room for a slow interview loop without a warm sponsor."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "title": "Nine Months of Cushion Behind the Move",
+     "narrative": "With comfortable savings backing your search in {home}, the {dest} recruiter note reads as an option you can evaluate on merit rather than urgency."
+    }
+   ]
   },
   "ca_a2": {
    "id": "ca_a2",
@@ -3825,11 +3921,90 @@
        "next": "ca_b2"
       }
      ]
+    },
+    {
+     "id": "sponsor_council_check",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "label": "Ask a senior mentor in {home} to co-design your next promotion scope",
+     "tradeoff": "Builds internal sponsorship quickly, while locking expectations with current leadership.",
+     "lockReason": "Requires strong professional allies in your network.",
+     "deltas": {
+      "network_trust": 6,
+      "career_momentum": 5
+     },
+     "artObj": "offer_letter",
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Mentor backs a visible cross-team mandate",
+       "text": "Your sponsor puts your name forward for a high-visibility regional lead role in {home}.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 8,
+        "network_trust": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "ca_b2"
+      },
+      {
+       "id": "o4_2",
+       "title": "Mandate adds hours without immediate pay bump",
+       "text": "You gain real leadership scope, though salary bands remain frozen until next review cycle.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 4,
+        "time_capacity": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "ca_b2"
+      }
+     ]
     }
    ],
    "zone": "office_tower",
    "action": "work_laptop",
-   "mood": "day"
+   "mood": "day",
+   "variants": [
+    {
+     "id": "v_dep",
+     "if": {
+      "flag": "p_has_dependents"
+     },
+     "title": "Anchoring Near People Who Rely on You",
+     "narrative": "Staying in {home} carries real family weight when dependents rely on your steady paycheck. Auditing your local ceiling is how you push for growth without uprooting everyone."
+    },
+    {
+     "id": "v_net",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "title": "Warm Local Leverage",
+     "narrative": "With strong allies already in {home}, benchmarking your internal ceiling against outside local offers gives you genuine bargaining power."
+    }
+   ]
   },
   "ca_b2": {
    "id": "ca_b2",
@@ -6005,6 +6180,10 @@
        ],
        "next": "ca_c2"
       }
+     ],
+     "threatens": [
+      "health_sleep",
+      "family_time"
      ]
     },
     {
@@ -6066,7 +6245,25 @@
    ],
    "zone": "home_desk",
    "action": "work_laptop",
-   "mood": "dusk"
+   "mood": "dusk",
+   "variants": [
+    {
+     "id": "v_lowrisk",
+     "if": {
+      "flag": "p_risk_low"
+     },
+     "title": "Protecting Stability While Testing Both",
+     "narrative": "Because you prefer keeping downside bounded, a strict twelve-week dual search in {home} and {dest} lets you test real market feedback before risking your current seat."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "title": "Dual-Track With Cushion",
+     "narrative": "With solid savings behind you, running parallel tracks between {home} and {dest} turns into a disciplined comparison of real offers rather than guesswork."
+    }
+   ]
   },
   "ca_c2": {
    "id": "ca_c2",

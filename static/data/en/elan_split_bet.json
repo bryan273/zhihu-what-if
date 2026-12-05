@@ -78,7 +78,8 @@
      "control",
      "Losing the right to decide my own direction"
     ]
-   ]
+   ],
+   "pillar": "gain"
   },
   {
    "id": "risk_floor",
@@ -98,7 +99,8 @@
      "name",
      "I will protect my name and credibility above all"
     ]
-   ]
+   ],
+   "pillar": "protect"
   }
  ],
  "paths": [
@@ -119,10 +121,10 @@
     "The final launch can succeed on the existing team",
     "The car round can close before the bridge burns out"
    ],
-   "zone": "Sleepless high-wire",
-   "mood": "Defiant, stretched thin",
-   "actorMode": "Operator juggling two fires",
-   "prop": "Whiteboard split into two columns",
+   "zone": "lab",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "coin_stack",
    "start_event": "a1",
    "anim": [
     "lab",
@@ -150,10 +152,10 @@
     "The car round closes if you show full commitment",
     "OrbitalX IP and assets recover meaningful cash"
    ],
-   "zone": "Cold triage",
-   "mood": "Resolute, grieving",
-   "actorMode": "Founder making a hard cut",
-   "prop": "Wind-down order on the hangar desk",
+   "zone": "harbor",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "compass",
    "start_event": "b1",
    "anim": [
     "harbor",
@@ -181,10 +183,10 @@
     "Outside investors can run these companies better than you can right now",
     "Your remaining equity is worth more than your authority"
    ],
-   "zone": "Controlled retreat",
-   "mood": "Sober, relieved, diminished",
-   "actorMode": "Founder becoming shareholder",
-   "prop": "Four-page term sheet with a title clause",
+   "zone": "night_apartment",
+   "mood": "overcast",
+   "actorMode": "duo_split",
+   "prop": "heart_cracked",
    "start_event": "c1",
    "anim": [
     "apartment",
@@ -202,7 +204,6 @@
    "choices": [
     {
      "id": "c1",
-     "text": "Sign the split allocation tonight.",
      "artObj": "handshake_split",
      "outcomes": [
       {
@@ -225,8 +226,8 @@
         "time_pressure": -5
        },
        "next": "a2a",
-       "title": "Momentum holds under scrutiny: a2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Split signed at 3 a.m.; both firms get 30 days",
+       "text": "Inking twenty and twenty on the spot keeps VoltaMotors assembly lights on and fuels OrbitalX pad prep, leaving zero spare margin."
       },
       {
        "id": "o1_2",
@@ -248,18 +249,35 @@
         "reputation": 6
        },
        "next": "a2b",
-       "title": "Unexpected friction surfaces: a2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Split wire leaves both desks gasping for margin",
+       "text": "Signing the equal split tonight prevents instant shutdowns, yet Dana warns one late supplier invoice will tip both books red."
       }
      ],
      "label": "Sign the split allocation tonight.",
-     "tradeoff": "Sign the split allocation tonight.",
+     "tradeoff": "Buys both companies 30 days of life, leaving zero margin for a single slip.",
      "deltas": {},
-     "next": "a2a"
+     "next": "a2a",
+     "flags": [
+      "split_allocated"
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "cash_runway": -6,
+        "time_pressure": -5
+       },
+       "title": "Split-Bet Cash Crunch Echo",
+       "text": "Dividing the last $40M thin leaves neither side cushioned when urgent invoices clear."
+      }
+     ],
+     "threatens": [
+      "financial_floor",
+      "health_sleep"
+     ]
     },
     {
      "id": "c2",
-     "text": "Call Dana and the board first.",
      "artObj": "secret_chat",
      "outcomes": [
       {
@@ -282,8 +300,8 @@
         "time_pressure": -5
        },
        "next": "a2a",
-       "title": "Momentum holds under scrutiny: a2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Board call aligns sign-off before cash leaves",
+       "text": "Waking Dana and key directors first wins clean fiduciary cover, letting the split wire move before markets open."
       },
       {
        "id": "o2_2",
@@ -305,18 +323,17 @@
         "reputation": 6
        },
        "next": "a2b",
-       "title": "Unexpected friction surfaces: a2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Board review burns hours as payroll clock shrinks",
+       "text": "Routing the split through board calls protects governance optics, while eating six tense hours off VoltaMotors payroll deadline."
       }
      ],
      "label": "Call Dana and the board first.",
-     "tradeoff": "Call Dana and the board first.",
+     "tradeoff": "Aligns governance before wiring cash, losing precious hours before payroll.",
      "deltas": {},
      "next": "a2b"
     },
     {
      "id": "c3",
-     "text": "Quietly move half into a personal fortress account.",
      "artObj": "split_heart_glass",
      "outcomes": [
       {
@@ -339,8 +356,8 @@
         "time_pressure": -5
        },
        "next": "a2a",
-       "title": "Momentum holds under scrutiny: a2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Personal fortress account shields family floor",
+       "text": "Moving half into a protected family reserve secures your children future tonight, leaving operating teams to scramble with half cash."
       },
       {
        "id": "o3_2",
@@ -362,14 +379,83 @@
         "reputation": 6
        },
        "next": "a2b",
-       "title": "Unexpected friction surfaces: a2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Ring-fenced half triggers Dana wire freeze",
+       "text": "Diverting $20M into a personal reserve alarms Dana when balances drop; she freezes outgoing wires until you sign personally."
       }
      ],
      "label": "Quietly move half into a personal fortress account.",
-     "tradeoff": "Quietly move half into a personal fortress account.",
+     "tradeoff": "Secures family fallback first, starving both ventures of critical runway.",
      "deltas": {},
      "next": "a2a"
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "p_runway_strong"
+       },
+       {
+        "flag": "p_network_strong"
+       }
+      ]
+     },
+     "label": "Syndicate a 45-day bridge note with two loyal early backers.",
+     "tradeoff": "Buys extra payroll runway without draining every reserve, while diluting future equity.",
+     "lockReason": "Requires strong personal cushion or loyal investor network.",
+     "deltas": {
+      "cash_runway": 6,
+      "team_loyalty": 4
+     },
+     "artObj": "runway_ledger",
+     "zone": "lab",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Two backers wire $8M overnight",
+       "text": "Your track record pulls in an emergency bridge note, giving both desks breathing room past New Year.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 10,
+        "time_pressure": -6,
+        "personal_fortress": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Bridge terms carry steep warrants",
+       "text": "Payroll clears on time, though the emergency warrants cut deeply into your founder stake.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 8,
+        "reputation": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
     }
    ],
    "actorMode": "duo_tension",
@@ -392,7 +478,7 @@
     }
    ],
    "scene": {
-    "caption": "a1"
+    "caption": "3 A.M. Cash Board"
    },
    "why": {
     "text": "",
@@ -404,14 +490,38 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "Phase 1"
+   "title": "3 A.M. Cash Board",
+   "mechanic": [
+    "resource_allocation",
+    "time_pressure"
+   ],
+   "deadline": "72h",
+   "variants": [
+    {
+     "id": "v_fam",
+     "if": {
+      "profile": {
+       "risk_floor": "family"
+      }
+     },
+     "title": "The Family Floor in Pencil",
+     "narrative": "Before dividing the last $40M, you circle a minimum reserve for your children and household in red ink. Splitting evenly leaves both companies razor-thin unless you touch that protected line."
+    },
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "Empty Pockets Behind the Board",
+     "narrative": "Your personal reserve is already near zero. Every dollar wired to the rocket pad or car factory tonight carries no backup safety net if either closes late."
+    }
+   ]
   },
   "a2a": {
    "narrative": "Dana Reyes wires $20M to VoltaMotors payroll and $20M to OrbitalX. At the cafe, launch director Priya Nandakumar says the final rocket needs a fuel valve nobody has paid for. Elan's ex-wife calls about the divorce filing.",
    "choices": [
     {
      "id": "c1",
-     "text": "Approve the valve purchase on the spot.",
      "artObj": "term_sheet",
      "outcomes": [
       {
@@ -434,8 +544,8 @@
         "time_pressure": -5
        },
        "next": "a3a",
-       "title": "Momentum holds under scrutiny: a3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Spot valve approval keeps OrbitalX pad green",
+       "text": "Paying for the fuel valve immediately keeps the final launch on schedule, buying OrbitalX its one clean shot at orbit."
       },
       {
        "id": "o1_2",
@@ -457,18 +567,17 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Unexpected friction surfaces: a4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Valve bill drains emergency car payroll cushion",
+       "text": "Approving the rocket valve saves launch readiness today, while forcing VoltaMotors to dip into overtime reserves."
       }
      ],
      "label": "Approve the valve purchase on the spot.",
-     "tradeoff": "Approve the valve purchase on the spot.",
+     "tradeoff": "Saves the launch window on schedule, draining emergency car-payroll cash.",
      "deltas": {},
      "next": "a3a"
     },
     {
      "id": "c2",
-     "text": "Ask Priya to cannibalize the spare rocket.",
      "artObj": "silicon_wafer",
      "outcomes": [
       {
@@ -491,8 +600,8 @@
         "time_pressure": -5
        },
        "next": "a3a",
-       "title": "Momentum holds under scrutiny: a4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Spare-rocket cannibalization saves cash cleanly",
+       "text": "Pulling the valve from the backup hull preserves $3M in payroll cash and keeps Priya crew moving toward pad rollout."
       },
       {
        "id": "o2_2",
@@ -514,18 +623,17 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Unexpected friction surfaces: a3a",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Salvaged valve raises pad reliability jitters",
+       "text": "Cannibalizing the spare rocket saves cash now, yet engineers spend two sleepless nights testing seals under rising pressure."
       }
      ],
      "label": "Ask Priya to cannibalize the spare rocket.",
-     "tradeoff": "Ask Priya to cannibalize the spare rocket.",
+     "tradeoff": "Preserves cash on hand, risking hardware reliability on the pad.",
      "deltas": {},
      "next": "a4"
     },
     {
      "id": "c3",
-     "text": "Tell Dana to delay VoltaMotors payroll by a week.",
      "artObj": "runway_ledger",
      "outcomes": [
       {
@@ -548,8 +656,8 @@
         "time_pressure": -5
        },
        "next": "a3a",
-       "title": "Momentum holds under scrutiny: a3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Delayed car payroll fuels OrbitalX countdown",
+       "text": "Holding VoltaMotors payroll one week keeps rocket propellant flowing, trusting factory loyalty to hold through Friday."
       },
       {
        "id": "o3_2",
@@ -571,13 +679,46 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Unexpected friction surfaces: a4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Deferred payroll sparks factory floor walkout scare",
+       "text": "Delaying paychecks saves rocket hardware cash while igniting furious whispers on the VoltaMotors line and drawing union calls."
       }
      ],
      "label": "Tell Dana to delay VoltaMotors payroll by a week.",
-     "tradeoff": "Tell Dana to delay VoltaMotors payroll by a week.",
+     "tradeoff": "Keeps rocket fuel flowing, pushing loyal factory staff to the breaking point.",
      "deltas": {},
+     "next": "a3a"
+    },
+    {
+     "id": "c4",
+     "label": "Draw emergency bridge credit backed by verified runway",
+     "tradeoff": "Leverages remaining cash cushion to unlock a short bridge without dumping IP.",
+     "if": {
+      "min": {
+       "cash_runway": 52
+      }
+     },
+     "deltas": {
+      "cash_runway": 8,
+      "time_pressure": 5,
+      "team_loyalty": 3
+     },
+     "zone": "ledger",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "artObj": "shield_boundary",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Bridge facility covers Friday payroll",
+       "text": "Your remaining runway satisfies the credit desk, extending breathing room across both factories.",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
      "next": "a3a"
     }
    ],
@@ -601,7 +742,7 @@
     }
    ],
    "scene": {
-    "caption": "a2a"
+    "caption": "Valve Crisis at the Cafe"
    },
    "why": {
     "text": "",
@@ -613,14 +754,17 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "Phase 2"
+   "title": "Valve Crisis at the Cafe",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "a2b": {
    "narrative": "Dana Reyes holds the wire until Elan signs. At the airport gate, Priya Nandakumar pleads for the OrbitalX tranche while VoltaMotors banker Marcus Vale threatens to walk from the financing round. Both clocks tick.",
    "choices": [
     {
      "id": "c1",
-     "text": "Sign both wires before boarding.",
      "artObj": "dual_clock",
      "outcomes": [
       {
@@ -643,8 +787,8 @@
         "time_pressure": -5
        },
        "next": "a3a",
-       "title": "Momentum holds under scrutiny: a3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Both wires signed at gate; clocks reset cleanly",
+       "text": "Signing both transfers before boarding saves VoltaMotors payroll and keeps OrbitalX pad alive right as your flight boards."
       },
       {
        "id": "o1_2",
@@ -666,18 +810,17 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Unexpected friction surfaces: a4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Dual gate wire leaves corporate treasury near zero",
+       "text": "Clearing both holds keeps teams working tonight, yet Dana texts a screenshot showing company cash down to fumes."
       }
      ],
      "label": "Sign both wires before boarding.",
-     "tradeoff": "Sign both wires before boarding.",
+     "tradeoff": "Clears payroll and launch holds simultaneously, emptying the tank to zero.",
      "deltas": {},
      "next": "a3a"
     },
     {
      "id": "c2",
-     "text": "Promise Marcus a bigger VoltaMotors stake.",
      "artObj": "stock_candle",
      "outcomes": [
       {
@@ -700,8 +843,8 @@
         "time_pressure": -5
        },
        "next": "a3a",
-       "title": "Momentum holds under scrutiny: a4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Extra equity pledge locks Marcus financing line",
+       "text": "Offering Marcus Vale a sweetener keeps the VoltaMotors round alive without pulling cash away from OrbitalX pad."
       },
       {
        "id": "o2_2",
@@ -723,18 +866,17 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Unexpected friction surfaces: a3a",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Equity concession shrinks founder control steeply",
+       "text": "Giving Marcus extra VoltaMotors shares bridges payroll today, permanently diluting your voting stake below comfort."
       }
      ],
      "label": "Promise Marcus a bigger VoltaMotors stake.",
-     "tradeoff": "Promise Marcus a bigger VoltaMotors stake.",
+     "tradeoff": "Bridges cash via equity dilution, shrinking your long-term founder stake.",
      "deltas": {},
      "next": "a4"
     },
     {
      "id": "c3",
-     "text": "Ask Priya to sell OrbitalX IP as backup.",
      "artObj": "gavel_subpoena",
      "outcomes": [
       {
@@ -757,8 +899,8 @@
         "time_pressure": -5
        },
        "next": "a3a",
-       "title": "Momentum holds under scrutiny: a3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "IP pledge buys emergency payroll liquidity",
+       "text": "Authorizing Priya to collateralize OrbitalX patents brings quick bridge cash, keeping both teams employed through launch week."
       },
       {
        "id": "o3_2",
@@ -780,12 +922,12 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Unexpected friction surfaces: a4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Mortgaging OrbitalX IP alarms long-time engineers",
+       "text": "Putting OrbitalX crown-jewel patents on the block calms bankers tonight, while core propulsion leads feel their life work pawned."
       }
      ],
      "label": "Ask Priya to sell OrbitalX IP as backup.",
-     "tradeoff": "Ask Priya to sell OrbitalX IP as backup.",
+     "tradeoff": "Protects payroll liquidity, mortgaging OrbitalX's core intellectual property.",
      "deltas": {},
      "next": "a3a"
     }
@@ -810,7 +952,7 @@
     }
    ],
    "scene": {
-    "caption": "a2b"
+    "caption": "Airport Gate Wire"
    },
    "why": {
     "text": "",
@@ -822,14 +964,17 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "Phase 2"
+   "title": "Airport Gate Wire",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "a3a": {
    "narrative": "Launch night. Priya Nandakumar counts down while Dana Reyes watches the VoltaMotors ledger on a second screen. The rocket clears the tower. Elan's phone buzzes: Marcus Vale wants the financing close moved up to dawn.",
    "choices": [
     {
      "id": "c1",
-     "text": "Fly straight to Marcus and close.",
      "artObj": "offer_letter",
      "outcomes": [
       {
@@ -852,8 +997,8 @@
         "time_pressure": -5
        },
        "next": "a4",
-       "title": "Momentum holds under scrutiny: a4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Red-eye flight closes Marcus financing at dawn",
+       "text": "Landing directly at Marcus office gets the VoltaMotors rescue signed by sunrise, while Priya monitors orbit insertion remotely."
       },
       {
        "id": "o1_2",
@@ -875,18 +1020,17 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Unexpected friction surfaces: a4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Dawn close saves car firm; you miss rocket liftoff",
+       "text": "Signing with Marcus saves VoltaMotors solvency cleanly, yet missing OrbitalX decisive night stings both you and Priya."
       }
      ],
      "label": "Fly straight to Marcus and close.",
-     "tradeoff": "Fly straight to Marcus and close.",
+     "tradeoff": "Closes the financing in person, missing OrbitalX's decisive liftoff moment.",
      "deltas": {},
      "next": "a4"
     },
     {
      "id": "c2",
-     "text": "Stay with Priya through payload deploy.",
      "artObj": "stage_mic",
      "outcomes": [
       {
@@ -909,8 +1053,8 @@
         "time_pressure": -5
        },
        "next": "a4",
-       "title": "Momentum holds under scrutiny: a4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Staying on console sees payload deploy cleanly",
+       "text": "Standing behind Priya console through orbital deploy unites the rocket team and proves OrbitalX can deliver under pressure."
       },
       {
        "id": "o2_2",
@@ -932,18 +1076,17 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Unexpected friction surfaces: a4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Payload succeeds while Marcus fumes at dawn delay",
+       "text": "Watching the satellite deploy safely lifts OrbitalX valuation, yet Marcus delays final signatures in irritation over your absence."
       }
      ],
      "label": "Stay with Priya through payload deploy.",
-     "tradeoff": "Stay with Priya through payload deploy.",
+     "tradeoff": "Stands beside your rocket crew, risking Marcus pulling the car term sheet.",
      "deltas": {},
      "next": "a4"
     },
     {
      "id": "c3",
-     "text": "Send Dana to close while Elan sleeps.",
      "artObj": "shield_boundary",
      "outcomes": [
       {
@@ -966,8 +1109,8 @@
         "time_pressure": -5
        },
        "next": "a4",
-       "title": "Momentum holds under scrutiny: a4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Dana closes financing solo while Elan rests",
+       "text": "Trusting Dana to lead the dawn signing lets you catch three hours of sleep and proves your leadership bench can carry weight."
       },
       {
        "id": "o3_2",
@@ -989,12 +1132,12 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Unexpected friction surfaces: a4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Delegating dawn close draws banker skepticism",
+       "text": "Sending Dana alone preserves your stamina, though Marcus complains privately that the founder could not spare an hour to close."
       }
      ],
      "label": "Send Dana to close while Elan sleeps.",
-     "tradeoff": "Send Dana to close while Elan sleeps.",
+     "tradeoff": "Protects your health and delegates well, betting Dana can close without you.",
      "deltas": {},
      "next": "a4"
     }
@@ -1019,7 +1162,7 @@
     }
    ],
    "scene": {
-    "caption": "a3a"
+    "caption": "Split-Screen Launch Night"
    },
    "why": {
     "text": "",
@@ -1031,14 +1174,29 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "Phase 3"
+   "title": "Split-Screen Launch Night",
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ],
+   "deadline": "24h",
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "max": {
+       "cash_runway": 48
+      }
+     },
+     "title": "Split-Screen Launch Night (High Stakes)"
+    }
+   ]
   },
   "a4": {
    "narrative": "January. Elan Marsk stands on the overlook as Dana Reyes reports both companies alive but his personal account near zero. Priya Nandakumar toasts the launch. Marcus Vale signs. The divorce papers wait unsigned on the desk.",
    "choices": [
     {
      "id": "c1",
-     "text": "Sign the divorce papers and start fresh.",
      "artObj": "wedding_rings",
      "outcomes": [
       {
@@ -1061,8 +1219,8 @@
         "time_pressure": -5
        },
        "next": "@end",
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Divorce papers signed; personal air finally clears",
+       "text": "Putting pen to the settlement ends months of legal limbo, leaving your desk clear for the next build cycle."
       },
       {
        "id": "o1_2",
@@ -1084,18 +1242,17 @@
         "reputation": 6
        },
        "next": "@end",
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Signed divorce closes chapter at steep personal toll",
+       "text": "Settling the divorce removes domestic distraction while stripping the last personal savings cushion from your ledger."
       }
      ],
      "label": "Sign the divorce papers and start fresh.",
-     "tradeoff": "Sign the divorce papers and start fresh.",
+     "tradeoff": "Ends a painful stalemate at home, freeing focus at steep personal cost.",
      "deltas": {},
      "next": "@end"
     },
     {
      "id": "c2",
-     "text": "Raise a new round to rebuild the runway.",
      "artObj": "stock_candle",
      "outcomes": [
       {
@@ -1118,8 +1275,8 @@
         "time_pressure": -5
        },
        "next": "@end",
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Fresh institutional round refills both runways",
+       "text": "Riding the orbital success into a new raise brings nine figures of fresh capital across both companies."
       },
       {
        "id": "o2_2",
@@ -1141,18 +1298,17 @@
         "reputation": 6
        },
        "next": "@end",
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "New raise brings cash alongside strict board collars",
+       "text": "Raising fresh institutional capital keeps payroll safe for two years, binding you to tighter spending guardrails."
       }
      ],
      "label": "Raise a new round to rebuild the runway.",
-     "tradeoff": "Raise a new round to rebuild the runway.",
+     "tradeoff": "Rebuilds institutional runway quickly, accepting heavier investor oversight.",
      "deltas": {},
      "next": "@end"
     },
     {
      "id": "c3",
-     "text": "Hand Priya the CEO title at OrbitalX.",
      "artObj": "compass_node",
      "outcomes": [
       {
@@ -1175,8 +1331,8 @@
         "time_pressure": -5
        },
        "next": "@end",
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Priya named OrbitalX CEO; rocket legacy thrives",
+       "text": "Promoting Priya rewards the engineer who held the pad together and lets OrbitalX scale under steady leadership."
       },
       {
        "id": "o3_2",
@@ -1198,12 +1354,12 @@
         "reputation": 6
        },
        "next": "@end",
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Handing CEO seat to Priya stirs bittersweet relief",
+       "text": "Stepping back at OrbitalX lifts half the crushing weight from your shoulders, even as watching someone else run your rocket aches."
       }
      ],
      "label": "Hand Priya the CEO title at OrbitalX.",
-     "tradeoff": "Hand Priya the CEO title at OrbitalX.",
+     "tradeoff": "Rewards loyal execution and shares load, giving up day-to-day rocket command.",
      "deltas": {},
      "next": "@end"
     }
@@ -1228,7 +1384,7 @@
     }
    ],
    "scene": {
-    "caption": "a4"
+    "caption": "January Overlook"
    },
    "why": {
     "text": "",
@@ -1240,18 +1396,20 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "Phase 4"
+   "title": "January Overlook",
+   "mechanic": [
+    "risk_management"
+   ]
   },
   "b1": {
    "narrative": "Elan Marsk stands on the cold factory floor as VoltaMotors payroll hits a 72-hour cliff. Priya, his CFO, slides the term sheet across the hood of a half-built sedan. The last OrbitalX engineers watch from the doorway, waiting for him to choose the car over the rocket.",
    "choices": [
     {
      "id": "c1",
-     "text": "Sign the full $40M into VoltaMotors tonight.",
      "artObj": "term_sheet",
      "outcome": "o1",
      "label": "Sign the full $40M into VoltaMotors tonight.",
-     "tradeoff": "Sign the full $40M into VoltaMotors tonight.",
+     "tradeoff": "Saves VoltaMotors payroll immediately, sealing OrbitalX's wind-down fate.",
      "deltas": {},
      "next": "b2a",
      "outcomes": [
@@ -1274,8 +1432,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Full $40M wired to car line; sedan plant hums",
+       "text": "Signing all $40M into VoltaMotors saves payroll immediately and sparks assembly cheers, while the hangar across town falls quiet."
       },
       {
        "id": "o1_2",
@@ -1296,18 +1454,21 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "All-in car bet triggers OrbitalX wind-down grief",
+       "text": "Rescuing VoltaMotors keeps 800 factory jobs safe tonight, while the last OrbitalX engineers fold their blueprints in silence."
       }
+     ],
+     "threatens": [
+      "autonomy",
+      "relationship_trust"
      ]
     },
     {
      "id": "c2",
-     "text": "Call the round lead and demand better terms before signing.",
      "artObj": "handshake_split",
      "outcome": "o2",
      "label": "Call the round lead and demand better terms before signing.",
-     "tradeoff": "Call the round lead and demand better terms before signing.",
+     "tradeoff": "Fights for fairer valuation under duress, risking the round walking away.",
      "deltas": {},
      "next": "b2b",
      "outcomes": [
@@ -1330,8 +1491,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Tough counter-call wins cleaner valuation terms",
+       "text": "Pushing back on the round lead under pressure strips out two punitive liquidation clauses without losing the wire."
       },
       {
        "id": "o2_2",
@@ -1352,18 +1513,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Term-sheet pushback stalls wire past midnight",
+       "text": "Demanding fairer valuation terms makes the round lead pause; payroll clears hours late amid frantic bridge calls."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Tell Priya to wire payroll first and negotiate after.",
      "artObj": "runway_ledger",
      "outcome": "o1",
      "label": "Tell Priya to wire payroll first and negotiate after.",
-     "tradeoff": "Tell Priya to wire payroll first and negotiate after.",
+     "tradeoff": "Buys goodwill on the factory floor, weakening leverage at the negotiating table.",
      "deltas": {},
      "next": "b2a",
      "outcomes": [
@@ -1386,8 +1546,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Factory payroll paid first; shop floor rallies",
+       "text": "Wiring payroll before arguing terms earns fierce loyalty from factory leads who work double shifts to hit sedan targets."
       },
       {
        "id": "o3_2",
@@ -1408,8 +1568,69 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Pre-wire drains leverage at morning term table",
+       "text": "Putting payroll cash out before signing costs your negotiating edge; Halden Voss tightens board demands at dawn."
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "label": "Spin out OrbitalX launch IP to a strategic defense partner for cash.",
+     "tradeoff": "Saves VoltaMotors payroll and keeps rocket engineers employed, while losing sole IP control.",
+     "lockReason": "Requires strong external partner network.",
+     "deltas": {
+      "cash_runway": 5,
+      "reputation": 4
+     },
+     "artObj": "compass_node",
+     "zone": "harbor",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Strategic license closes before payroll",
+       "text": "A $12M non-exclusive license keeps rocket crews paid and lets the car round close cleanly.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 10,
+        "team_loyalty": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Partner demands milestone exclusivity",
+       "text": "Cash lands in time for Friday payroll, though key propulsion rights sit under joint lock.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 6,
+        "personal_fortress": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
       }
      ]
     }
@@ -1451,7 +1672,7 @@
     }
    ],
    "scene": {
-    "caption": "b1"
+    "caption": "72-Hour Payroll Cliff"
    },
    "why": {
     "text": "",
@@ -1463,18 +1684,44 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "Phase 1"
+   "title": "72-Hour Payroll Cliff",
+   "mechanic": [
+    "resource_allocation",
+    "time_pressure"
+   ],
+   "deadline": "72h",
+   "variants": [
+    {
+     "id": "v_rocket",
+     "if": {
+      "profile": {
+       "identity_anchor": "rocket"
+      }
+     },
+     "title": "Leaving the Pad Behind",
+     "narrative": "Because spaceflight was the dream that started all of this, pulling the plug on OrbitalX to save car payroll feels like amputating your own ambition in order to survive Friday."
+    },
+    {
+     "id": "v_car",
+     "if": {
+      "profile": {
+       "identity_anchor": "car"
+      }
+     },
+     "title": "Defending the Factory Line",
+     "narrative": "You believe the consumer automaker has the clearer path to scale. Concentrating all $40M here aligns with your anchor, though laying off rocket engineers in December still weighs heavy."
+    }
+   ]
   },
   "b2a": {
    "narrative": "The money lands and the line restarts, but Priya warns the burn still outruns the cash. Board member Halden Voss pushes to sell OrbitalX IP by Friday. In the hangar, engineer Mara begs Elan to save the last rocket. Two fires, one wallet.",
    "choices": [
     {
      "id": "c1",
-     "text": "Sell OrbitalX patents to Halden's buyer and fund the car.",
      "artObj": "gavel_subpoena",
      "outcome": "o1",
      "label": "Sell OrbitalX patents to Halden's buyer and fund the car.",
-     "tradeoff": "Sell OrbitalX patents to Halden's buyer and fund the car.",
+     "tradeoff": "Extends car runway decisively, burying OrbitalX's lifelong space mission.",
      "deltas": {},
      "next": "b3a",
      "outcomes": [
@@ -1497,8 +1744,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "OrbitalX patent sale funds full sedan ramp",
+       "text": "Selling OrbitalX propulsion patents to Halden buyer eliminates car-line bankruptcy risk and funds tooling through launch."
       },
       {
        "id": "o1_2",
@@ -1519,18 +1766,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Patent sale saves VoltaMotors, buries rocket dream",
+       "text": "Closing the IP sale fills car bank accounts while Mara walks out of the shuttered hangar carrying a cardboard box."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Promise Mara one final launch, funded from the car's marketing budget.",
      "artObj": "stage_mic",
      "outcome": "o2",
      "label": "Promise Mara one final launch, funded from the car's marketing budget.",
-     "tradeoff": "Promise Mara one final launch, funded from the car's marketing budget.",
+     "tradeoff": "Honors your rocket crew one last time, straining VoltaMotors' launch budget.",
      "deltas": {},
      "next": "b4",
      "outcomes": [
@@ -1553,8 +1799,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Car marketing cash funds triumphant final launch",
+       "text": "Diverting VoltaMotors ad budget gives Mara rocket one glorious sendoff that doubles as free global publicity for the sedan."
       },
       {
        "id": "o2_2",
@@ -1575,18 +1821,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Marketing raid strains sedan pre-order push",
+       "text": "Funding Mara final launch from car ads thrills space engineers, while VoltaMotors sales chief warns Q1 bookings dipped."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Ask Priya to reforecast and buy a week before deciding.",
      "artObj": "dual_clock",
      "outcome": "o1",
      "label": "Ask Priya to reforecast and buy a week before deciding.",
-     "tradeoff": "Ask Priya to reforecast and buy a week before deciding.",
+     "tradeoff": "Gets cleaner numbers before cutting deep, burning another week of payroll.",
      "deltas": {},
      "next": "b3a",
      "outcomes": [
@@ -1609,8 +1854,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Seven-day reforecast uncovers hidden supplier savings",
+       "text": "Asking Priya to model every line item buys a week and turns up $4M in renegotiable tooling deposits."
       },
       {
        "id": "o3_2",
@@ -1631,10 +1876,43 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Seven-day pause burns precious cash without truce",
+       "text": "Waiting a week for fresh spreadsheets satisfies neither Halden nor Mara, costing another million in idle burn."
       }
      ]
+    },
+    {
+     "id": "c4",
+     "label": "Draw emergency bridge credit backed by verified runway",
+     "tradeoff": "Leverages remaining cash cushion to unlock a short bridge without dumping IP.",
+     "if": {
+      "min": {
+       "cash_runway": 52
+      }
+     },
+     "deltas": {
+      "cash_runway": 8,
+      "time_pressure": 5,
+      "team_loyalty": 3
+     },
+     "zone": "ledger",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "artObj": "shield_boundary",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Bridge facility covers Friday payroll",
+       "text": "Your remaining runway satisfies the credit desk, extending breathing room across both factories.",
+       "deltas": {},
+       "next": "b3a"
+      }
+     ],
+     "next": "b3a"
     }
    ],
    "outcomes": {
@@ -1674,7 +1952,7 @@
     }
    ],
    "scene": {
-    "caption": "b2a"
+    "caption": "Cold Hangar Triage"
    },
    "why": {
     "text": "",
@@ -1686,18 +1964,21 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "Phase 2"
+   "title": "Cold Hangar Triage",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "b2b": {
    "narrative": "Halden Voss stalls the round, demanding a board seat and a lower valuation. Priya holds payroll by a thread while Elan's ex-wife leaves a voicemail about the settlement. At the airport gate, Mara corners him: the last rocket crew will resign unless he answers.",
    "choices": [
     {
      "id": "c1",
-     "text": "Accept Halden's terms to close the round now.",
      "artObj": "offer_letter",
      "outcome": "o1",
      "label": "Accept Halden's terms to close the round now.",
-     "tradeoff": "Accept Halden's terms to close the round now.",
+     "tradeoff": "Guarantees survival cash tonight, handing Halden deep control and dilution.",
      "deltas": {},
      "next": "b3a",
      "outcomes": [
@@ -1720,8 +2001,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Halden hard terms close round; factory lights stay on",
+       "text": "Accepting Halden board seat and lower valuation ends the cash crunch tonight and keeps every sedan welder on shift."
       },
       {
        "id": "o1_2",
@@ -1742,18 +2023,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Survival round hands Halden Voss board steering wheel",
+       "text": "Taking Halden deal saves VoltaMotors from bankruptcy while quietly making him the real power behind your CEO chair."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Walk from Halden and pitch a rival fund tonight.",
      "artObj": "compass_node",
      "outcome": "o2",
      "label": "Walk from Halden and pitch a rival fund tonight.",
-     "tradeoff": "Walk from Halden and pitch a rival fund tonight.",
+     "tradeoff": "Refuses predatory terms on principle, betting everything on an overnight pitch.",
      "deltas": {},
      "next": "b4",
      "outcomes": [
@@ -1776,8 +2056,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Overnight rival pitch lands cleaner term sheet",
+       "text": "Walking out on Halden and pitching a competing fund till 4 a.m. brings a cleaner rescue offer with founder votes intact."
       },
       {
        "id": "o2_2",
@@ -1798,18 +2078,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Midnight rival pitch fails; you crawl back worse off",
+       "text": "Walking out on Halden leaves you pitching empty-handed until dawn, forcing you to accept even harsher terms next afternoon."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Ask Priya to bridge payroll with personal cash.",
      "artObj": "runway_ledger",
      "outcome": "o1",
      "label": "Ask Priya to bridge payroll with personal cash.",
-     "tradeoff": "Ask Priya to bridge payroll with personal cash.",
+     "tradeoff": "Protects equity cap table, shifting unbearable personal strain onto Priya.",
      "deltas": {},
      "next": "b3a",
      "outcomes": [
@@ -1832,8 +2111,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Priya personal bridge preserves cap table equity",
+       "text": "Priya empties her savings to cover Friday payroll, preserving your cap table while putting deep personal gratitude on your shoulders."
       },
       {
        "id": "o3_2",
@@ -1854,8 +2133,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Personal bridge puts crushing strain on loyal CFO",
+       "text": "Using Priya personal cash spares your shares tonight, yet watching your CFO risk her home for payroll leaves bitter tension."
       }
      ]
     }
@@ -1897,7 +2176,7 @@
     }
    ],
    "scene": {
-    "caption": "b2b"
+    "caption": "Halden's Valuation Squeeze"
    },
    "why": {
     "text": "",
@@ -1909,18 +2188,21 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "Phase 2"
+   "title": "Halden's Valuation Squeeze",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "b3a": {
    "narrative": "The round closes, but Halden Voss now controls the board and Priya reports the burn still outpaces the cash. Mara sends a final photo from the shuttered hangar, the last rocket sold for scrap. Elan must decide what the car company becomes, and who he becomes inside it.",
    "choices": [
     {
      "id": "c1",
-     "text": "Announce a public launch date and stake his name on it.",
      "artObj": "stage_mic",
      "outcome": "o1",
      "label": "Announce a public launch date and stake his name on it.",
-     "tradeoff": "Announce a public launch date and stake his name on it.",
+     "tradeoff": "Rallies market excitement around a hard date, leaving zero room for delays.",
      "deltas": {},
      "next": "b4",
      "outcomes": [
@@ -1943,8 +2225,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Public launch date rallies buyers and deposits",
+       "text": "Staking your name on a hard delivery date triggers 25,000 new sedan deposits in 48 hours, giving runway fresh oxygen."
       },
       {
        "id": "o1_2",
@@ -1965,18 +2247,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Public launch pledge traps plant in brutal crunch",
+       "text": "Naming a public rollout date sparks pre-orders while locking factory engineers into 100-hour weeks with zero tolerance for bugs."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Quietly sell personal shares to extend runway.",
      "artObj": "stock_candle",
      "outcome": "o2",
      "label": "Quietly sell personal shares to extend runway.",
-     "tradeoff": "Quietly sell personal shares to extend runway.",
+     "tradeoff": "Extends runway without board fights, shrinking your ownership and signaling doubt.",
      "deltas": {},
      "next": "b4",
      "outcomes": [
@@ -1999,8 +2280,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Quiet share sale extends car runway six months",
+       "text": "Selling personal stock off-market keeps VoltaMotors humming for six more months without handing Halden a single extra vote."
       },
       {
        "id": "o2_2",
@@ -2021,18 +2302,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Personal stock sale leaks and spooks short sellers",
+       "text": "Offloading founder shares buys payroll cash today, until a regulatory filing leaks and short sellers hammer VoltaMotors stock."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Hand the CEO title to Halden's pick and stay as founder.",
      "artObj": "handshake_split",
      "outcome": "o1",
      "label": "Hand the CEO title to Halden's pick and stay as founder.",
-     "tradeoff": "Hand the CEO title to Halden's pick and stay as founder.",
+     "tradeoff": "Wins calm operational backing, accepting secondary status in your own company.",
      "deltas": {},
      "next": "b4",
      "outcomes": [
@@ -2055,8 +2335,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: b4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Professional CEO install calms Halden and supply chain",
+       "text": "Stepping into founder-architect role under Halden executive pick brings instant supply-chain credit and steady production rhythm."
       },
       {
        "id": "o3_2",
@@ -2077,8 +2357,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: b4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Founder demotion saves company while stinging ego",
+       "text": "Handing the corner office to Halden pick stabilizes VoltaMotors cleanly, leaving you an honored guest in the firm you built."
       }
      ]
     }
@@ -2120,7 +2400,7 @@
     }
    ],
    "scene": {
-    "caption": "b3a"
+    "caption": "Boardroom Takeover Risk"
    },
    "why": {
     "text": "",
@@ -2132,18 +2412,33 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "Phase 3"
+   "title": "Boardroom Takeover Risk",
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ],
+   "deadline": "24h",
+   "variants": [
+    {
+     "id": "b3a_v1",
+     "if": {
+      "max": {
+       "cash_runway": 48
+      }
+     },
+     "title": "Boardroom Takeover Risk (High Stakes)"
+    }
+   ]
   },
   "b4": {
    "narrative": "Dawn breaks over the factory as the first VoltaMotors sedan rolls off the line. Priya reads the runway number aloud. Halden Voss smiles from the board table. Mara's resignation letter sits unopened on Elan's desk, and the rocket hangar stands dark behind him.",
    "choices": [
     {
      "id": "c1",
-     "text": "Drive the first car to Mara's house and apologize.",
      "artObj": "wedding_rings",
      "outcome": "o1",
      "label": "Drive the first car to Mara's house and apologize.",
-     "tradeoff": "Drive the first car to Mara's house and apologize.",
+     "tradeoff": "Shows humility and tangible progress at home, unable to undo months of absence.",
      "deltas": {},
      "next": "@end",
      "outcomes": [
@@ -2166,8 +2461,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "First sedan at Mara doorstep mends quiet rift",
+       "text": "Driving production unit #001 to Mara house does not undo the closed hangar, yet she touches the hood and whispers congratulations."
       },
       {
        "id": "o1_2",
@@ -2188,18 +2483,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Sedan apology meets polite, distant doorstep nod",
+       "text": "Parking the new car outside Mara door shows you kept fighting, though she hands back her hangar key without stepping inside."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Call an all-hands and promise the car will fund the next rocket.",
      "artObj": "stage_mic",
      "outcome": "o2",
      "label": "Call an all-hands and promise the car will fund the next rocket.",
-     "tradeoff": "Call an all-hands and promise the car will fund the next rocket.",
+     "tradeoff": "Keeps the dream alive for engineers, risking overpromising on fragile cash.",
      "deltas": {},
      "next": "@end",
      "outcomes": [
@@ -2222,8 +2516,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "All-hands rocket pledge reignites factory spirit",
+       "text": "Promising the sedan profits will build the next launch vehicle brings thunderous applause from engineers who feared the dream died."
       },
       {
        "id": "o2_2",
@@ -2244,18 +2538,17 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Big rocket promise draws Halden budget eye-roll",
+       "text": "Inspiring the shop floor with future-rocket vows lifts morale today, while Halden reminds you cars still owe two billion."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Stand alone on the overlook and let the past go.",
      "artObj": "split_heart_glass",
      "outcome": "o1",
      "label": "Stand alone on the overlook and let the past go.",
-     "tradeoff": "Stand alone on the overlook and let the past go.",
+     "tradeoff": "Claims inner peace after the storm, accepting the chapter that closed.",
      "deltas": {},
      "next": "@end",
      "outcomes": [
@@ -2278,8 +2571,8 @@
          "add": 15
         }
        ],
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Overlook solitude brings hard-won peace at sunrise",
+       "text": "Standing alone above the valley as the first sedan rolls out, you finally forgive yourself for choosing survival over perfection."
       },
       {
        "id": "o3_2",
@@ -2300,8 +2593,8 @@
          "add": -10
         }
        ],
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Silent dawn victory feels lonelier than failure",
+       "text": "You saved VoltaMotors from the cliff, yet watching sunrise alone with Mara unopened envelope proves survival carries its own weight."
       }
      ]
     }
@@ -2343,7 +2636,7 @@
     }
    ],
    "scene": {
-    "caption": "b4"
+    "caption": "First Sedan Off the Line"
    },
    "why": {
     "text": "",
@@ -2355,7 +2648,10 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "Phase 4"
+   "title": "First Sedan Off the Line",
+   "mechanic": [
+    "risk_management"
+   ]
   },
   "c1": {
    "id": "c1",
@@ -2393,8 +2689,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Momentum holds under scrutiny: c2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Family $10M ring-fence signed before storm breaks",
+       "text": "Locking away $10M at your home desk protects your family floor permanently, even as investor calls intensify."
       },
       {
        "id": "o1_2",
@@ -2415,11 +2711,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Unexpected friction surfaces: c2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Ring-fence signature alarms Victor Hale team",
+       "text": "Securing the $10M family reserve calms your mother, while Victor Hale counsel cites the transfer to demand your CEO seat."
       }
      ],
-     "tradeoff": "Sign the $10M ring-fence first",
+     "tradeoff": "Protects family security before any storm hits, shrinking operating leverage.",
      "deltas": {},
      "next": "c2a"
     },
@@ -2447,8 +2743,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Momentum holds under scrutiny: c2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Dana trims Hale worst clawback clauses overnight",
+       "text": "Calling Dana first lets your lawyer soften Hale personal-liability clauses before Christmas bankruptcy hits."
       },
       {
        "id": "o2_2",
@@ -2469,11 +2765,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Unexpected friction surfaces: c2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Renegotiation drags while Christmas payroll nears",
+       "text": "Pushing Dana to haggle buys better legal wording, yet factory suppliers threaten to halt deliveries before talks finish."
       }
      ],
-     "tradeoff": "Call Dana to renegotiate terms",
+     "tradeoff": "Tests if Dana can soften investor terms, delaying emergency liquidity.",
      "deltas": {},
      "next": "c2b"
     },
@@ -2501,8 +2797,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Momentum holds under scrutiny: c2a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Mother quiet counsel anchors priorities before vote",
+       "text": "Pausing to hear your mother voice reminds you that companies can be rebuilt while broken family bonds cannot."
       },
       {
        "id": "o3_2",
@@ -2523,11 +2819,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Unexpected friction surfaces: c2b",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Family pause costs 12 hours in rescue talks",
+       "text": "Taking time to consult your mother grounds your values tonight, while Victor Hale raises his demand by one extra board seat."
       }
      ],
-     "tradeoff": "Delay and consult your mother",
+     "tradeoff": "Honors family counsel first, losing momentum while clocks keep ticking.",
      "deltas": {},
      "next": "c2a"
     }
@@ -2542,7 +2838,7 @@
     }
    ],
    "scene": {
-    "caption": "c1"
+    "caption": "The $10M Ring-Fence"
    },
    "why": {
     "text": "",
@@ -2554,7 +2850,32 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "Phase 1"
+   "title": "The $10M Ring-Fence",
+   "mechanic": [
+    "resource_allocation",
+    "time_pressure"
+   ],
+   "deadline": "72h",
+   "variants": [
+    {
+     "id": "v_ctrl",
+     "if": {
+      "profile": {
+       "identity_anchor": "control"
+      }
+     },
+     "title": "The Title on the Dotted Line",
+     "narrative": "You have always feared losing control of your own direction. Now the rescue term sheet asks for your CEO seat in exchange for saving both payrolls and locking a $10M family fence."
+    },
+    {
+     "id": "v_dep",
+     "if": {
+      "flag": "p_has_dependents"
+     },
+     "title": "Dependents Waiting on Stability",
+     "narrative": "With family obligations weighing on your shoulders, the $10M ring-fence reads less like retreat and more like shelter, even as handing over the CEO seat stings your pride."
+    }
+   ]
   },
   "c2a": {
    "id": "c2a",
@@ -2592,8 +2913,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Momentum holds under scrutiny: c3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "CEO title surrendered; both ventures rescued alive",
+       "text": "Signing Hale rescue terms hands away your executive throne while saving 1,200 jobs and keeping the $10M fence untouched."
       },
       {
        "id": "o1_2",
@@ -2614,11 +2935,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Rescue closes fast while founder aura fades",
+       "text": "Accepting Hale terms avoids bankruptcy cleanly, yet watching his deputies walk into your headquarters stings deeply."
       }
      ],
-     "tradeoff": "Accept Hale's terms and hand over the title",
+     "tradeoff": "Rescues both ventures and jobs tonight, surrendering your CEO title.",
      "deltas": {},
      "next": "c3a"
     },
@@ -2646,8 +2967,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Momentum holds under scrutiny: c3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Co-CEO pitch wins compromise chair for Elan",
+       "text": "Pressing for shared command persuades Hale to keep you as Co-CEO over product & rockets while his partner runs finance."
       },
       {
        "id": "o2_2",
@@ -2668,11 +2989,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Co-CEO demand sparks Hale walkout threat",
+       "text": "Refusing to hand over sole command makes Hale snap his briefcase shut, leaving Dana scrambling to stop him at the cafe door."
       }
      ],
-     "tradeoff": "Push for a co-CEO arrangement",
+     "tradeoff": "Preserves partial executive voice, risking Hale walking out over split power.",
      "deltas": {},
      "next": "c4"
     },
@@ -2700,8 +3021,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Momentum holds under scrutiny: c3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Walking out fuels Mira gritty solo launch bid",
+       "text": "Refusing Hale terms and calling Mira directly rallies the rocket crew around one lean, uncompromised orbital push."
       },
       {
        "id": "o3_2",
@@ -2722,11 +3043,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Walking out leaves VoltaMotors staring at default",
+       "text": "Choosing pride with Mira at OrbitalX keeps your title intact tonight, while VoltaMotors misses a critical debt payment."
       }
      ],
-     "tradeoff": "Walk out and call Mira at OrbitalX",
+     "tradeoff": "Refuses to surrender control, gambling on a miracle at OrbitalX alone.",
      "deltas": {},
      "next": "c3a"
     }
@@ -2741,7 +3062,7 @@
     }
    ],
    "scene": {
-    "caption": "c2a"
+    "caption": "Title for Liquidity"
    },
    "why": {
     "text": "",
@@ -2753,7 +3074,11 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "Phase 2"
+   "title": "Title for Liquidity",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "c2b": {
    "id": "c2b",
@@ -2791,8 +3116,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Momentum holds under scrutiny: c3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Title signed over; payroll and launch pad saved",
+       "text": "Trading the CEO chair for Victor Hale rescue keeps both firms breathing and clears Mira Friday rocket launch."
       },
       {
        "id": "o1_2",
@@ -2813,11 +3138,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Rescued firms survive while you rent your own house",
+       "text": "Signing over command saves every team you built, leaving you an advisor watching strangers steer your creation."
       }
      ],
-     "tradeoff": "Sign over the title to save both firms",
+     "tradeoff": "Saves payroll and launch crews together, becoming a shareholder in your own house.",
      "deltas": {},
      "next": "c3a"
     },
@@ -2845,8 +3170,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Momentum holds under scrutiny: c3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Two-week bridge keeps rival bidders in play",
+       "text": "Forcing a short bridge window lets Dana pull a second term sheet from sovereign buyers, cutting Hale leverage in half."
       },
       {
        "id": "o2_2",
@@ -2867,11 +3192,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Two-week bridge pushes payroll to knife edge",
+       "text": "Demanding two extra weeks without signing leaves cash perilously thin; suppliers put every truck on cash-on-delivery."
       }
      ],
-     "tradeoff": "Demand a two-week bridge before signing",
+     "tradeoff": "Buys time to seek rival terms, pushing payroll perilously close to default.",
      "deltas": {},
      "next": "c4"
     },
@@ -2899,8 +3224,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Momentum holds under scrutiny: c3a",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Mira holds pad discipline without losing crew",
+       "text": "Asking Mira to hold launch readiness calmly keeps OrbitalX from burning cash prematurely while Hale audits wrap."
       },
       {
        "id": "o3_2",
@@ -2921,11 +3246,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Stalled launch leaves rocket crew restless on empty tanks",
+       "text": "Pausing Friday liftoff saves money on paper while testing the patience of OrbitalX engineers who slept in the hangar."
       }
      ],
-     "tradeoff": "Ask Mira to stall the launch decision",
+     "tradeoff": "Keeps launch optionality alive briefly, testing crew morale on empty tanks.",
      "deltas": {},
      "next": "c3a"
     }
@@ -2940,7 +3265,7 @@
     }
    ],
    "scene": {
-    "caption": "c2b"
+    "caption": "Audit While Divorce Calls"
    },
    "why": {
     "text": "",
@@ -2952,7 +3277,11 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "Phase 2"
+   "title": "Audit While Divorce Calls",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "c3a": {
    "id": "c3a",
@@ -2990,8 +3319,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Final papers signed before takeoff; rescue locked",
+       "text": "Boarding the jet after signing closes the rescue package cleanly, securing both firms and your $10M family shield."
       },
       {
        "id": "o1_2",
@@ -3012,11 +3341,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Clean handover flight ends founder chapter quietly",
+       "text": "Signing the final closing papers settles every creditor and clears your calendar, though stepping aboard feels like exile."
       }
      ],
-     "tradeoff": "Board the flight and sign the final papers",
+     "tradeoff": "Completes the rescue cleanly, locking in your transition out of command.",
      "deltas": {},
      "next": "c4"
     },
@@ -3044,8 +3373,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Last launch authorized; OrbitalX reaches orbit clean",
+       "text": "Calling Mira from the gate to light the engines gives OrbitalX one unforgettable farewell flight into clean orbit."
       },
       {
        "id": "o2_2",
@@ -3066,11 +3395,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Unauthorized launch triggers Hale board fury",
+       "text": "Greenlighting Mira liftoff before the board vote infuriates Hale incoming directors, sparking an emergency governance rebuke."
       }
      ],
-     "tradeoff": "Call Mira to authorize the last launch",
+     "tradeoff": "Gives OrbitalX one final shot before handover, risking investor anger.",
      "deltas": {},
      "next": "c4"
     },
@@ -3098,8 +3427,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Momentum holds under scrutiny: c4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Last-minute clause push wins executive chair title",
+       "text": "Having Dana fight one last round at the gate keeps you as non-executive founder chair instead of a clean zero."
       },
       {
        "id": "o3_2",
@@ -3120,11 +3449,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Unexpected friction surfaces: c4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Gate renegotiation nearly torpedoes closing night",
+       "text": "Asking Dana to reopen the title clause at the airport makes Hale lawyers threaten to pull the wire off the runway."
       }
      ],
-     "tradeoff": "Ask Dana to renegotiate the title clause",
+     "tradeoff": "Fights for founder dignity to the end, threatening the fragile closing.",
      "deltas": {},
      "next": "c4"
     }
@@ -3139,7 +3468,7 @@
     }
    ],
    "scene": {
-    "caption": "c3a"
+    "caption": "Boarding with Handover Papers"
    },
    "why": {
     "text": "",
@@ -3151,7 +3480,12 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "Phase 3"
+   "title": "Boarding with Handover Papers",
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ],
+   "deadline": "24h"
   },
   "c4": {
    "id": "c4",
@@ -3189,8 +3523,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Dignified handover preserves respect and $10M fence",
+       "text": "Stepping back with grace keeps employees loyal, your $10M family fence safe, and your reputation intact for what comes next."
       },
       {
        "id": "o1_2",
@@ -3211,11 +3545,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Graceful exit watches strangers steer your life work",
+       "text": "Handing over the wheel peacefully saves every paycheck and rocket, while teaching you how quiet life feels after command."
       }
      ],
-     "tradeoff": "Accept the handover with dignity",
+     "tradeoff": "Leaves with respect and $10M intact, letting others steer your creations.",
      "deltas": {},
      "next": "@end"
     },
@@ -3243,8 +3577,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Secret notebook with Mira seeds next-gen venture",
+       "text": "Sketching a clean-sheet propulsion concept with Mira over dawn coffee turns tonight ending into tomorrow comeback."
       },
       {
        "id": "o2_2",
@@ -3265,11 +3599,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Comeback plan stirs fresh friction with Hale board",
+       "text": "Drafting a future venture with Mira before the ink dries prompts Hale counsel to remind you of every non-compete page."
       }
      ],
-     "tradeoff": "Draft a comeback plan with Mira",
+     "tradeoff": "Plants seeds for your next chapter, risking friction with Hale's board.",
      "deltas": {},
      "next": "@end"
     },
@@ -3297,8 +3631,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Momentum holds under scrutiny: Phase 4",
-       "text": "Your move shifts leverage in your favor for now, though the opposing side is already recalibrating its next play."
+       "title": "Call to mother and signed divorce heal oldest wounds",
+       "text": "Phoning your mother from the overlook and closing the divorce cleanly finally reconnects you with the life outside spreadsheets."
       },
       {
        "id": "o3_2",
@@ -3319,11 +3653,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Unexpected friction surfaces: Phase 4",
-       "text": "Pushback arrives sooner than modeled, exposing a vulnerability you now have to contain under pressure."
+       "title": "Closed divorce and safe family greet quiet solo horizon",
+       "text": "Ending the divorce and reassuring your mother closes every storm cleanly, leaving you rich in peace and unsure what to build next."
       }
      ],
-     "tradeoff": "Call your mother and close the divorce",
+     "tradeoff": "Closes personal wounds honestly, facing an uncertain solo horizon.",
      "deltas": {},
      "next": "@end"
     }
@@ -3338,7 +3672,7 @@
     }
    ],
    "scene": {
-    "caption": "c4"
+    "caption": "Founder Turned Shareholder"
    },
    "why": {
     "text": "",
@@ -3350,7 +3684,106 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "Phase 4"
+   "title": "Founder Turned Shareholder",
+   "mechanic": [
+    "risk_management"
+   ]
+  },
+  "es_sh_margin": {
+   "id": "es_sh_margin",
+   "chapter": "World Event · Creditor Squeeze",
+   "title": "Creditor Demands Personal Collateral",
+   "narrative": "VoltaMotors' largest battery supplier freezes shipments unless Elan personally co-signs a $12M credit guarantee before 5 p.m. Dana warns signing puts your remaining personal fortress on the line.",
+   "prompt": "Do you pledge personal assets to keep the line moving?",
+   "scene": {
+    "caption": "Ledger screen glowing inside a quiet factory lab as supplier demands arrive."
+   },
+   "why": {
+    "text": "When corporate credit dries up, suppliers test how far a founder's personal commitment goes.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "ledger",
+   "action": "talk_table",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Sign the personal guarantee to release battery shipments",
+     "tradeoff": "Keeps factory assembly alive this week, exposing personal assets directly.",
+     "deltas": {
+      "team_loyalty": 6,
+      "cash_runway": 4,
+      "personal_fortress": -9
+     },
+     "flags": [
+      "collateral_pledged"
+     ],
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "Trucks roll into the VoltaMotors bay by dusk",
+       "text": "Workers cheer the battery delivery, though your lawyer warns nothing shields you now.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "Supplier still caps credit at two weeks",
+       "text": "You kept the line moving, yet every bolt now carries personal liability.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "Refuse personal guarantee and offer accelerated equity warrants",
+     "tradeoff": "Shields family security floor, diluting equity and delaying delivery.",
+     "deltas": {
+      "personal_fortress": 6,
+      "reputation": -4,
+      "time_pressure": -5
+     },
+     "flags": [
+      "warrants_offered"
+     ],
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "Supplier accepts warrants after tense call",
+       "text": "Personal savings stay fenced, at the cost of extra dilution.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "Battery delivery slips 48 hours",
+       "text": "Assembly shifts pause briefly while teams re-sequence tasks.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -3775,5 +4208,90 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "es_sh_margin",
+   "before": "a3a"
+  },
+  {
+   "event": "es_sh_margin",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_es_sh_margin",
+   "eventId": "es_sh_margin",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ],
+ "profileEffects": [
+  {
+   "if": {
+    "profile": {
+     "risk_floor": "family"
+    }
+   },
+   "deltas": {
+    "personal_fortress": 10,
+    "cash_runway": -4
+   },
+   "flags": [
+    "family_floor_locked"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "risk_floor": "nothing"
+    }
+   },
+   "deltas": {
+    "personal_fortress": -8,
+    "cash_runway": 6
+   }
+  },
+  {
+   "if": {
+    "flag": "p_runway_tight"
+   },
+   "deltas": {
+    "cash_runway": -10,
+    "time_pressure": 8
+   }
+  },
+  {
+   "if": {
+    "flag": "p_runway_strong"
+   },
+   "deltas": {
+    "cash_runway": 10,
+    "personal_fortress": 5
+   }
+  },
+  {
+   "if": {
+    "flag": "p_has_dependents"
+   },
+   "deltas": {
+    "personal_fortress": -6,
+    "time_pressure": 6
+   }
+  }
+ ]
 }

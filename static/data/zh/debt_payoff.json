@@ -105,7 +105,7 @@
    "id": "A",
    "title": "全力还债",
    "summary": "把整笔奖金和每一分闲钱都砸向债务。只留象征性的现金缓冲。",
-   "prologue": "你在家中的书桌前打开银行App。奖金到账了。你把它全部转到贷款门户，然后设置每个发薪日次日自动转账。余额快速下降。应急基金保持为零。",
+   "prologue": "你在家中的书桌前打开手机银行。奖金到账了。你把它全部转到贷款门户，然后设置每个发薪日次日自动转账。余额快速下降。应急基金保持为零。",
    "best": [
     "债务利率高于6%且固定",
     "收入稳定且医疗保险已覆盖"
@@ -285,6 +285,17 @@
        ],
        "next": "a2b"
       }
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "cash_runway": -6,
+        "sleep_quality": -5
+       },
+       "title": "零缓冲后的账单冲击回响",
+       "text": "清空存款两个月后，一笔突发医疗或家用账单直接撞上了见底的现金缓冲。"
+      }
      ]
     },
     {
@@ -355,6 +366,9 @@
        ],
        "next": "a2b"
       }
+     ],
+     "flags": [
+      "kept_floor_buffer"
      ]
     },
     {
@@ -438,7 +452,12 @@
    "tags": [
     "money",
     "debt_payoff"
-   ]
+   ],
+   "mechanic": [
+    "resource_allocation",
+    "delayed_consequence"
+   ],
+   "deadline": "月度账单截止日"
   },
   "a2a": {
    "id": "a2a",
@@ -670,6 +689,45 @@
        "next": "a4"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "label": "保留应急底线同时置换高息分期",
+     "tradeoff": "砍掉高息吸血，又不至于陷入零现金恐慌。",
+     "if": {
+      "any": [
+       {
+        "flag": "kept_floor_buffer"
+       },
+       {
+        "min": {
+         "cash_runway": 52
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "cash_runway": 6,
+      "interest_drag": 5,
+      "sleep_quality": 4
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "compass",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "利率整合显著降低了利息消耗",
+       "text": "手握应急现金让你从容谈下了更低的置换年化率。",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
+     "next": "a3a"
     }
    ],
    "anim": [
@@ -682,6 +740,10 @@
    "tags": [
     "money",
     "debt_payoff"
+   ],
+   "mechanic": [
+    "risk_management",
+    "resource_allocation"
    ]
   },
   "a2b": {
@@ -1170,6 +1232,18 @@
    "tags": [
     "money",
     "debt_payoff"
+   ],
+   "mechanic": [
+    "multi_stage"
+   ],
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "kept_floor_buffer"
+     },
+     "title": "恢复与决心（有备而来）"
+    }
    ]
   },
   "a4": {
@@ -3651,6 +3725,96 @@
     "money",
     "debt_payoff"
    ]
+  },
+  "dp_sh_bill": {
+   "id": "dp_sh_bill",
+   "chapter": "突发变局 · 意外账单",
+   "title": "家电维修与牙科急诊同周到来",
+   "narrative": "两笔计划外开支在同一周找上门：热水器故障加急诊牙冠，总额刚好相当于你一个月的额外还本计划。",
+   "prompt": "这笔突发开销你怎么处理？",
+   "scene": {
+    "caption": "夜深人静的书桌前，电子表格旁放着两张缴费单。"
+   },
+   "why": {
+    "text": "毫无应急缓冲的激进还债计划，最怕遇到生活小意外扎堆到来。",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "cafe_table",
+   "action": "look_horizon",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "暂停一个月额外还本，用现金结清账单",
+     "tradeoff": "避免新增高息消费贷，仅略微推迟清零日期。",
+     "deltas": {
+      "cash_runway": -4,
+      "sleep_quality": 4,
+      "interest_drag": -2
+     },
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "现金结清未新增任何高息负债",
+       "text": "稳住节奏比盲目追求账面清零速度更重要。",
+       "baseWeight": 65,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "现金结清未新增任何高息负债.",
+       "text": "稳住节奏比盲目追求账面清零速度更重要。",
+       "baseWeight": 35,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "刷信用卡分期应急，继续按原计划还本",
+     "tradeoff": "账面还本连续纪录不断，却增加了隐性利息拖累。",
+     "deltas": {
+      "interest_drag": -5,
+      "sleep_quality": -4,
+      "optionality": 2
+     },
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "还本目标达成但债务结构变重",
+       "text": "你保住了本月进度条，但多出的分期账单让人睡不踏实。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "还本目标达成但债务结构变重.",
+       "text": "你保住了本月进度条，但多出的分期账单让人睡不踏实。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -3874,5 +4038,36 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "dp_sh_bill",
+   "before": "a3a"
+  },
+  {
+   "event": "dp_sh_bill",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_dp_sh_bill",
+   "eventId": "dp_sh_bill",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ]
 }

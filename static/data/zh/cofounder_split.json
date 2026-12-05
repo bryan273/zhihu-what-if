@@ -277,6 +277,17 @@
        ],
        "next": "a2b"
       }
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "equity_clarity": -7,
+        "trust_index": -4
+       },
+       "title": "尽调阶段暴露口头股权隐患",
+       "text": "两个迭代后，潜在种子轮投资人指出了最初口头协议的权属模糊。"
+      }
      ]
     },
     {
@@ -339,6 +350,9 @@
        ],
        "next": "a2b"
       }
+     ],
+     "flags": [
+      "audited_vesting"
      ]
     },
     {
@@ -414,7 +428,12 @@
    "tags": [
     "startup",
     "cofounder_split"
-   ]
+   ],
+   "mechanic": [
+    "negotiation",
+    "info_discovery"
+   ],
+   "deadline": "48小时归属审核"
   },
   "a2a": {
    "id": "a2a",
@@ -622,6 +641,44 @@
        "next": "a4"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "label": "提出基于客观里程碑的成熟条款",
+     "tradeoff": "用清晰的交付指标公平绑定双方付出。",
+     "if": {
+      "any": [
+       {
+        "flag": "audited_vesting"
+       },
+       {
+        "min": {
+         "equity_clarity": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "equity_clarity": 7,
+      "trust_index": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "里程碑成熟条款消除了猜忌",
+       "text": "可量化的交付节点让股权分配告别情绪化拉扯。",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
+     "next": "a3a"
     }
    ],
    "anim": [
@@ -634,6 +691,10 @@
    "tags": [
     "startup",
     "cofounder_split"
+   ],
+   "mechanic": [
+    "negotiation",
+    "conflict_resolution"
    ]
   },
   "a2b": {
@@ -1074,6 +1135,18 @@
    "tags": [
     "startup",
     "cofounder_split"
+   ],
+   "mechanic": [
+    "multi_stage"
+   ],
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "audited_vesting"
+     },
+     "title": "重置大体站住了（有备而来）"
+    }
    ]
   },
   "a4": {
@@ -2073,7 +2146,7 @@
       },
       {
        "id": "o2_2",
-       "title": "疑虑 lingering",
+       "title": "疑虑久久未散",
        "text": "亚历克斯签了字，但说你的怀疑会传染。章程感觉脆弱，你们都怀疑是否太晚了。",
        "baseWeight": 40,
        "band": "moderate",
@@ -3501,6 +3574,94 @@
     "startup",
     "cofounder_split"
    ]
+  },
+  "cs_sh_diligence": {
+   "id": "cs_sh_diligence",
+   "chapter": "突发变局 · 尽职调查",
+   "title": "领投天使要求72小时内提交权属核查",
+   "narrative": "一位意向天使投资人要求在72小时内看到双方签署的知识产权归属与成熟协议，否则暂缓打款。",
+   "prompt": "面对尽调要求，你们如何应对？",
+   "scene": {
+    "caption": "咖啡桌上摆着两台笔记本与并排的股权结构表。"
+   },
+   "why": {
+    "text": "外部投资尽调往往会立刻照出合伙人之间悬而未决的模糊地带。",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "office_tower",
+   "action": "look_horizon",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "今晚坐下来当面签清干净的成熟条款",
+     "tradeoff": "迅速打消投资人疑虑，代价是必须直面公平性摊牌。",
+     "deltas": {
+      "equity_clarity": 8,
+      "team_morale": 3
+     },
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "清晰股权表顺利通过尽调",
+       "text": "一起把规则落到纸面，反而让团队协作更加踏实。",
+       "baseWeight": 65,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "清晰股权表顺利通过尽调.",
+       "text": "一起把规则落到纸面，反而让团队协作更加踏实。",
+       "baseWeight": 35,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "向投资人申请延期并暂缓内部摊牌",
+     "tradeoff": "避开今晚的尴尬对话，却释放了治理隐患信号。",
+     "deltas": {
+      "runway_health": -5,
+      "trust_index": -4
+     },
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "投资人对拖延产生顾虑",
+       "text": "天使投资人决定暂停打款，直到看见白纸黑字的权属文件。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "投资人对拖延产生顾虑.",
+       "text": "天使投资人决定暂停打款，直到看见白纸黑字的权属文件。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -3725,5 +3886,36 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "cs_sh_diligence",
+   "before": "a3a"
+  },
+  {
+   "event": "cs_sh_diligence",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_cs_sh_diligence",
+   "eventId": "cs_sh_diligence",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ]
 }

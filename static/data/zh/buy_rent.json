@@ -77,7 +77,8 @@
      "uncertain",
      "不确定或波动"
     ]
-   ]
+   ],
+   "pillar": "have"
   },
   {
    "id": "family_support",
@@ -97,7 +98,8 @@
      "none",
      "没有家庭支持"
     ]
-   ]
+   ],
+   "pillar": "have"
   }
  ],
  "paths": [
@@ -136,7 +138,7 @@
    "id": "B",
    "title": "聪明租房，投资差额",
    "summary": "继续租一个舒适的地方，把首付储蓄投入流动性好、多元化的投资。",
-   "prologue": "你看了一套采光好、租约灵活的出租房。房东看起来通情达理。你算了一下，把原本要付首付的钱拿去投资，哪怕回报 modest，几十年后也可能超过房产增值。你的伴侣喜欢不被绑住的感觉。",
+   "prologue": "你看了一套采光好、租约灵活的出租房。房东看起来通情达理。你算了一下，把原本要付首付的钱拿去投资，哪怕回报温和稳健，几十年后也可能跑赢房产增值。你的伴侣喜欢不被绑住的感觉。",
    "best": [
     "流动性投资随时可取",
     "可以自由搬迁，追求更好的工作或生活方式"
@@ -276,6 +278,17 @@
        ],
        "next": "a2a"
       }
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "monthly_cashflow": -6,
+        "savings_buffer": -4
+       },
+       "title": "物业专项维修与月供上调",
+       "text": "交房两个月后，一笔计划外的物业分摊费用推高了每月固定支出。"
+      }
      ]
     },
     {
@@ -337,6 +350,12 @@
        ],
        "next": "a2a"
       }
+     ],
+     "flags": [
+      "inspected_building"
+     ],
+     "threatens": [
+      "financial_floor"
      ]
     },
     {
@@ -399,6 +418,81 @@
        ],
        "next": "a2b"
       }
+     ],
+     "threatens": [
+      "relationship_trust",
+      "financial_floor"
+     ]
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "p_runway_strong"
+       },
+       {
+        "profile": {
+         "family_support": "generous"
+        }
+       }
+      ]
+     },
+     "label": "先单独锁死十二个月月供应急金，再决定软装与家具预算。",
+     "tradeoff": "推迟半年精致装修，换取两人面对三十年房贷时的真实安全垫。",
+     "lockReason": "需要充裕资金缓冲或无条件家庭首付支持。",
+     "deltas": {
+      "savings_buffer": 4,
+      "monthly_cashflow": 4,
+      "relationship_harmony": 4
+     },
+     "artObj": "mortgage_house",
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "独立应急账户安抚了月供焦虑",
+       "text": "看到账上稳稳躺着十二个月的月供储备，阳台上原本沉重的压力感轻了一半。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 6,
+        "relationship_harmony": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "简陋客厅带来一点生活不便",
+       "text": "财务防线非常稳固，只是先用折叠椅凑合的日子让周末多了几句小抱怨。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": 8,
+        "relationship_harmony": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      }
      ]
     }
    ],
@@ -412,6 +506,33 @@
    "tags": [
     "money",
     "buy_rent"
+   ],
+   "mechanic": [
+    "resource_allocation",
+    "delayed_consequence"
+   ],
+   "deadline": "30天交割期",
+   "variants": [
+    {
+     "id": "v_unc",
+     "if": {
+      "profile": {
+       "income_trajectory": "uncertain"
+      }
+     },
+     "title": "悬着收入预期接过钥匙",
+     "narrative": "手里握着新房钥匙的确让人安心，但未来两年并不明朗的收入预期，让每月的房贷扣款日显得格外清晰。"
+    },
+    {
+     "id": "v_solo",
+     "if": {
+      "profile": {
+       "family_support": "none"
+      }
+     },
+     "title": "全靠自己凑齐的首付",
+     "narrative": "没有父母钱包兜底，签下贷款几乎掏空了你们全部的现金储蓄。站在阳台上看着夜景，踏实感与脆弱感同时存在。"
+    }
    ]
   },
   "a2a": {
@@ -620,6 +741,44 @@
        "next": "a4"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "label": "凭备付金与验房记录提前置换低息贷",
+     "tradeoff": "利用充足储蓄缓冲锁定更低月供压力。",
+     "if": {
+      "any": [
+       {
+        "flag": "inspected_building"
+       },
+       {
+        "min": {
+         "savings_buffer": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "savings_buffer": 6,
+      "monthly_cashflow": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "compass",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "置换方案压低了月供压力",
+       "text": "充足的储蓄证明帮你抢在利率上行前完成低息置换。",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
+     "next": "a3a"
     }
    ],
    "anim": [
@@ -632,6 +791,10 @@
    "tags": [
     "money",
     "buy_rent"
+   ],
+   "mechanic": [
+    "info_discovery",
+    "resource_allocation"
    ]
   },
   "a2b": {
@@ -1067,6 +1230,18 @@
    "tags": [
     "money",
     "buy_rent"
+   ],
+   "mechanic": [
+    "multi_stage"
+   ],
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "inspected_building"
+     },
+     "title": "漫长的中间（有备而来）"
+    }
    ]
   },
   "a4": {
@@ -1494,6 +1669,67 @@
        "next": "b2b"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "label": "在每月交租的同一天自动定投分散指数资产。",
+     "tradeoff": "把租房变成有纪律的资产积累，代价是日常娱乐和旅行预算收紧。",
+     "lockReason": "需要较充裕的起始储蓄缓冲。",
+     "deltas": {
+      "savings_buffer": 6,
+      "time_freedom": 4
+     },
+     "artObj": "stock_candle",
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "自动扣款免去了每月争论",
+       "text": "看着流动资产稳步增长，你们不再因为零碎消费产生内耗。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 8,
+        "relationship_harmony": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "收紧的预算略显清苦",
+       "text": "投资账户涨得踏实，但连着取消两次短途旅行后你们认真复盘了一次生活质量。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": 6,
+        "time_freedom": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
     }
    ],
    "anim": [
@@ -1506,6 +1742,24 @@
    "tags": [
     "money",
     "buy_rent"
+   ],
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "把有限现金留在手里",
+     "narrative": "签下灵活租约至少保住了本就偏紧的现金流，不至于一次性锁死在砖瓦里。只是清晨刷到房价新闻时，心里依然会泛起一丝动摇。"
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "title": "主动选择的流动性优势",
+     "narrative": "手里握有可随时配置的充裕资金，继续租房更像一种主动策略而非无奈妥协。伴侣轻声问你，我们打算保持这种轻装状态多久。"
+    }
    ]
   },
   "b2a": {
@@ -2494,6 +2748,9 @@
        ],
        "next": "c2a"
       }
+     ],
+     "threatens": [
+      "autonomy"
      ]
     },
     {
@@ -2632,6 +2889,26 @@
    "tags": [
     "money",
     "buy_rent"
+   ],
+   "variants": [
+    {
+     "id": "v_grow",
+     "if": {
+      "profile": {
+       "income_trajectory": "growing"
+      }
+     },
+     "title": "把赌注押在增长曲线上",
+     "narrative": "未来两年有明确的升职与涨薪预期，暂缓买房在账面上站得住脚。但等待二十四个月，依然考验伴侣对不确定性的耐心。"
+    },
+    {
+     "id": "v_dep",
+     "if": {
+      "flag": "p_has_dependents"
+     },
+     "title": "家庭责任下的两年观望",
+     "narrative": "当家里有需要照顾的成员与长辈期待时，观望二十四个月意味着不断面对关于学区与安稳居所的追问。"
+    }
    ]
   },
   "c2a": {
@@ -3465,7 +3742,7 @@
       {
        "id": "o3_1",
        "title": "钥匙",
-       "text": "你买了一个 modest 的地方。房贷紧张，但他们眼中的骄傲值得。",
+       "text": "你买下一套朴素实用的房子。房贷紧张，但他们眼中的骄傲值得。",
        "baseWeight": 60,
        "band": "high",
        "deltas": {
@@ -3520,13 +3797,101 @@
     "money",
     "buy_rent"
    ]
+  },
+  "br_sh_rate": {
+   "id": "br_sh_rate",
+   "chapter": "突发变局 · 政策调整",
+   "title": "片区房产税费重估通知",
+   "narrative": "市政部门宣布对所在片区进行年度税费重估，持有成本微幅上调，同时周边租房挂牌量明显收紧。",
+   "prompt": "你如何调整自己的居住预算？",
+   "scene": {
+    "caption": "台灯下的书桌旁放着计算器与房产税费重估通知。"
+   },
+   "why": {
+    "text": "安居决策不仅取决于个人首付，也受外部税费与市场周期牵动。",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "home_desk",
+   "action": "look_horizon",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "立刻单独划出一笔房屋维护预备金",
+     "tradeoff": "稳住现金安全感，减少周末消费支出。",
+     "deltas": {
+      "savings_buffer": 5,
+      "time_freedom": -3
+     },
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "预备金顺利消化了税费上调",
+       "text": "提前留出安全垫让每月家庭账本保持稳健。",
+       "baseWeight": 65,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "预备金顺利消化了税费上调.",
+       "text": "提前留出安全垫让每月家庭账本保持稳健。",
+       "baseWeight": 35,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "周末多接兼职项目对冲新增支出",
+     "tradeoff": "迅速补齐月度现金流，挤压陪伴家人时间。",
+     "deltas": {
+      "monthly_cashflow": 6,
+      "relationship_harmony": -4
+     },
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "额外收入覆盖了税费增量",
+       "text": "现金流保持宽裕，但共同相处的夜晚明显减少。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "额外收入覆盖了税费增量.",
+       "text": "现金流保持宽裕，但共同相处的夜晚明显减少。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
   {
    "id": "E1",
    "title": "钥匙的重量",
-   "summary": "你买下了公寓。月供 manageable，但失去的储蓄缓冲让你对任何意外开销都感到焦虑。你的伴侣也感受到压力。",
+   "summary": "你买下了公寓。月供尚在承受范围内，但失去的储蓄缓冲让你对任何意外开销都感到焦虑。你的伴侣也感受到压力。",
    "if": {
     "min": {
      "savings_buffer": 30,
@@ -3744,5 +4109,95 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "br_sh_rate",
+   "before": "a3a"
+  },
+  {
+   "event": "br_sh_rate",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_br_sh_rate",
+   "eventId": "br_sh_rate",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ],
+ "profileEffects": [
+  {
+   "if": {
+    "profile": {
+     "income_trajectory": "growing"
+    }
+   },
+   "deltas": {
+    "monthly_cashflow": 8,
+    "career_growth": 6
+   }
+  },
+  {
+   "if": {
+    "profile": {
+     "income_trajectory": "uncertain"
+    }
+   },
+   "deltas": {
+    "monthly_cashflow": -8,
+    "savings_buffer": -6
+   },
+   "flags": [
+    "fragile_income"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "family_support": "generous"
+    }
+   },
+   "deltas": {
+    "savings_buffer": 12
+   }
+  },
+  {
+   "if": {
+    "profile": {
+     "family_support": "none"
+    }
+   },
+   "deltas": {
+    "savings_buffer": -10
+   },
+   "flags": [
+    "solo_downpayment"
+   ]
+  },
+  {
+   "if": {
+    "flag": "p_has_dependents"
+   },
+   "deltas": {
+    "monthly_cashflow": -6,
+    "time_freedom": -6
+   }
+  }
+ ]
 }

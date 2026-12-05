@@ -78,7 +78,8 @@
      "none",
      "Không gì cả, họ tin đó là thuần công việc"
     ]
-   ]
+   ],
+   "pillar": "protect"
   },
   {
    "id": "elyssa_read",
@@ -98,7 +99,8 @@
      "leverage",
      "Một sự ràng buộc với bạn vượt qua mọi hợp đồng"
     ]
-   ]
+   ],
+   "pillar": "gain"
   }
  ],
  "paths": [
@@ -119,10 +121,10 @@
     "Elyssa coi trọng mối quan hệ hơn cả kênh",
     "Hội đồng có thể được quản lý qua một tiết lộ có kiểm soát"
    ],
-   "zone": "The private dining room at 11pm, phones face-down",
-   "mood": "Intoxicating, then claustrophobic",
-   "actorMode": "Charming principal who believes he can hold every thread",
-   "prop": "Two glasses and one unsigned term sheet",
+   "zone": "penthouse",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "contract",
    "start_event": "a1",
    "anim": [
     "penthouse",
@@ -150,10 +152,10 @@
     "Logic thương mại vẫn sống mà không cần sự ấm áp cá nhân",
     "Elyssa ưu tiên công suất hơn sự hấp dẫn"
    ],
-   "zone": "Glass-walled conference rooms with counsel present",
-   "mood": "Disciplined, quietly grieving",
-   "actorMode": "Operator who chooses process over pulse",
-   "prop": "A compliance memo with your own signature on it",
+   "zone": "boardroom",
+   "mood": "day",
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "start_event": "b1",
    "anim": [
     "boardroom",
@@ -181,10 +183,10 @@
     "Các đối tác thay thế có thể hấp thụ khối lượng",
     "Hội đồng thưởng cho cấu trúc sạch hơn hình ảnh tăng trưởng"
    ],
-   "zone": "A handover meeting where you are the second signature",
-   "mood": "Sober, slightly hollow",
-   "actorMode": "Architect who dismantles his own leverage",
-   "prop": "An org chart with your name crossed out",
+   "zone": "senate",
+   "mood": "overcast",
+   "actorMode": "duo_split",
+   "prop": "suitcase",
    "start_event": "c1",
    "anim": [
     "senate",
@@ -202,7 +204,6 @@
    "choices": [
     {
      "id": "c1",
-     "text": "Sign the term sheet and book a private dinner to celebrate.",
      "artObj": "term_sheet",
      "actorMode": "duo_close",
      "prop": "contract",
@@ -213,13 +214,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": -10,
-        "board_confidence": 5,
-        "export_compliance": -15,
-        "asian_revenue": 10,
-        "personal_leverage": 5
-       },
        "next": "a2a",
        "evidence": "e1",
        "band": "high",
@@ -240,19 +234,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: a2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Ký trước nửa đêm, đặt bàn ăn mừng riêng",
+       "text": "Bạn ký ngay bản điều khoản 10.000 GPU và đặt phòng ăn riêng. MegaVelocity lập tức đẩy nhanh phân bổ, còn Linda nhìn chằm chằm vào thư mời lịch bị chuyển tiếp."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": -5,
-        "board_confidence": 10,
-        "export_compliance": -10,
-        "asian_revenue": 5,
-        "personal_leverage": 10
-       },
        "next": "a2b",
        "evidence": "e2",
        "band": "moderate",
@@ -273,18 +260,35 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: a2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Chữ ký nửa đêm kéo theo chất vấn Thượng viện",
+       "text": "Chữ ký giúp khóa lô hàng đầu, nhưng thời điểm thiếu thẩm định lập tức khiến nhân viên Thượng viện truy hỏi gắt gao và Linda chất vấn gay gắt."
       }
      ],
      "label": "Ký bản điều khoản và đặt bữa tối riêng để ăn mừng.",
-     "tradeoff": "Ký bản điều khoản và đặt bữa tối riêng để ăn mừng.",
+     "tradeoff": "Khóa nhanh doanh thu 4 tỷ USD nhưng châm ngòi rủi ro kiểm toán ngầm.",
      "deltas": {},
-     "next": "a2a"
+     "next": "a2a",
+     "flags": [
+      "signed_midnight_sheet"
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "export_compliance": -7,
+        "board_confidence": -5
+       },
+       "title": "Hệ quả kiểm toán từ bản ký nửa đêm",
+       "text": "Chữ ký vội nửa đêm không qua rà soát kích hoạt chất vấn tuân thủ sau hai lượt."
+      }
+     ],
+     "threatens": [
+      "relationship_trust",
+      "integrity_ethics"
+     ]
     },
     {
      "id": "c2",
-     "text": "Delay signing and ask Elyssa to clarify the Senate inquiry.",
      "artObj": "gavel_subpoena",
      "actorMode": "duo_tension",
      "prop": "laptop",
@@ -295,13 +299,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 5,
-        "board_confidence": -5,
-        "export_compliance": 10,
-        "asian_revenue": -10,
-        "personal_leverage": -5
-       },
        "next": "a2a",
        "evidence": "e1",
        "band": "high",
@@ -322,19 +319,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: a2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Hoãn ký để làm rõ điều tra tạo khoảng thở",
+       "text": "Việc dừng lại xác minh câu hỏi Thượng viện làm cố vấn tuân thủ hài lòng. Elyssa giữ bản điều khoản thêm một đêm nhưng nụ cười đã dè dặt."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 10,
-        "board_confidence": 0,
-        "export_compliance": 5,
-        "asian_revenue": -5,
-        "personal_leverage": 0
-       },
        "next": "a2b",
        "evidence": "e2",
        "band": "moderate",
@@ -355,18 +345,23 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: a2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Trì hoãn làm nguội thương vụ và mở cửa cho đối thủ",
+       "text": "Việc hỏi rõ điều tra trước khi ký khiến Elyssa mất kiên nhẫn. Cô úp mở một hãng chip đối thủ sẵn sàng thế chỗ nếu Nuvidia chần chừ."
       }
      ],
      "label": "Trì hoãn việc ký kết và yêu cầu Elyssa làm rõ cuộc điều tra của Thượng viện.",
-     "tradeoff": "Trì hoãn việc ký kết và yêu cầu Elyssa làm rõ cuộc điều tra của Thượng viện.",
+     "tradeoff": "Làm rõ cuộc điều tra Thượng viện trước, đổi lại Elyssa nguội dần nhiệt huyết.",
      "deltas": {},
-     "next": "a2b"
+     "next": "a2b",
+     "flags": [
+      "senate_briefed"
+     ],
+     "threatens": [
+      "integrity_ethics"
+     ]
     },
     {
      "id": "c3",
-     "text": "Pocket the term sheet unsigned and take the late flight home to Linda.",
      "artObj": "wedding_rings",
      "actorMode": "solo",
      "prop": "suitcase",
@@ -377,13 +372,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 15,
-        "board_confidence": -10,
-        "export_compliance": 5,
-        "asian_revenue": -15,
-        "personal_leverage": -10
-       },
        "next": "a2a",
        "evidence": "e1",
        "band": "high",
@@ -404,19 +392,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: a2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Chuyến bay đêm về với Linda xoa dịu gia đình",
+       "text": "Bạn cất bản hợp đồng chưa ký để bay đêm về nhà, giúp Linda yên tâm hơn, nhưng đàm phán phân bổ sáng hôm sau tại Singapore lập tức đóng băng."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 5,
-        "board_confidence": -5,
-        "export_compliance": 0,
-        "asian_revenue": -10,
-        "personal_leverage": -5
-       },
        "next": "a2b",
        "evidence": "e2",
        "band": "moderate",
@@ -437,14 +418,86 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: a2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Rời đi tay trắng khiến đối tác quay sang đối thủ",
+       "text": "Không ký giúp bảo vệ hôn nhân đêm nay, nhưng tới bình minh đội kỹ sư MegaVelocity đã hẹn họp với nhà cung cấp silicon đối thủ."
       }
      ],
      "label": "Cất bản điều khoản chưa ký vào túi và bắt chuyến bay muộn về nhà với Linda.",
-     "tradeoff": "Cất bản điều khoản chưa ký vào túi và bắt chuyến bay muộn về nhà với Linda.",
+     "tradeoff": "Giữ trọn niềm tin hôn nhân tối nay, nhưng đối thủ có thể cướp mất kênh GPU.",
      "deltas": {},
      "next": "a2a"
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "board_prebriefed"
+       },
+       {
+        "flag": "p_network_strong"
+       }
+      ]
+     },
+     "label": "Mời giám đốc độc lập tham gia cuộc gọi ký nhanh ba bên.",
+     "tradeoff": "Giữ sạch quản trị và giao trước nửa lô GPU, đổi lại không khí riêng tư tối nay nguội lạnh.",
+     "lockReason": "Cần đã báo trước với hội đồng hoặc có hậu thuẫn điều hành mạnh.",
+     "deltas": {
+      "board_confidence": 6,
+      "export_compliance": 6,
+      "asian_revenue": 4
+     },
+     "artObj": "shield_boundary",
+     "zone": "boardroom",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Thông qua tuyến nhanh chuẩn kiểm toán",
+       "text": "Giám đốc chủ chốt đánh giá cao sự minh bạch và duyệt xuất 5.000 GPU kèm điều khoản văn bản.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "board_confidence": 8,
+        "export_compliance": 8,
+        "asian_revenue": 6,
+        "marriage_stability": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Elyssa giảm tốc phần còn lại",
+       "text": "Lô đầu thông qua gọn, nhưng Elyssa nhắc rằng đối thủ duyệt nhanh hơn khi không qua ủy ban.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "board_confidence": 4,
+        "export_compliance": 6,
+        "asian_revenue": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
     }
    ],
    "id": "a1",
@@ -458,7 +511,7 @@
     }
    ],
    "scene": {
-    "caption": "a1"
+    "caption": "Bản điều khoản nửa đêm"
    },
    "why": {
     "text": "",
@@ -470,14 +523,40 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "a1"
+   "title": "Bản điều khoản nửa đêm",
+   "mechanic": [
+    "negotiation",
+    "time_pressure"
+   ],
+   "deadline": "Tối nay",
+   "variants": [
+    {
+     "id": "v_none",
+     "if": {
+      "profile": {
+       "disclosure_stance": "none"
+      }
+     },
+     "title": "Bàn đàm phán không báo trước",
+     "narrative": "Vì hội đồng quản trị tin chuyến đi Singapore thuần túy là thương mại, bản điều khoản này như mồi lửa. Elyssa nói nhỏ lô 10.000 GPU sẽ xuất bến đêm nay nếu bạn ký, đúng lúc vợ bạn nhắn hỏi về lịch hẹn."
+    },
+    {
+     "id": "v_full",
+     "if": {
+      "profile": {
+       "disclosure_stance": "full"
+      }
+     },
+     "title": "Dưới ánh nhìn của Hội đồng",
+     "narrative": "Hội đồng đã biết về những bữa tối tại Singapore, tạo chút đệm mỏng nhưng không còn chỗ cho bất ngờ. Elyssa đẩy bản điều khoản qua bàn đúng lúc nhân viên Thượng viện yêu cầu làm rõ."
+    }
+   ]
   },
   "a2a": {
    "narrative": "Đội của Elyssa ăn mừng bản điều khoản tóm tắt đã ký tại một bữa tối riêng ở quán ăn vỉa hè. Cô ấy nghiêng người lại gần, thì thầm về một hành lang GPU bí mật qua Jakarta. Điện thoại bạn sáng lên: Linda đã tìm thấy lời mời được chuyển tiếp và đang hỏi Elyssa thực sự là ai.",
    "choices": [
     {
      "id": "c1",
-     "text": "Tell Linda the truth about the partnership and the chemistry.",
      "artObj": "split_heart_glass",
      "actorMode": "duo_split",
      "prop": "heart_cracked",
@@ -488,13 +567,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": -20,
-        "board_confidence": -5,
-        "export_compliance": 0,
-        "asian_revenue": 0,
-        "personal_leverage": -10
-       },
        "next": "a3a",
        "evidence": "e1",
        "band": "high",
@@ -515,19 +587,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: a3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Thú nhận sự thật khiến bình yên gia đình rạn nứt",
+       "text": "Bạn nói thật với Linda về thương vụ và cảm xúc riêng. Cô ấy không quát tháo, chỉ yêu cầu chấm dứt ngay mọi chuyến đi riêng tư."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": -10,
-        "board_confidence": 0,
-        "export_compliance": 5,
-        "asian_revenue": 5,
-        "personal_leverage": -5
-       },
        "next": "a4",
        "evidence": "e2",
        "band": "moderate",
@@ -548,18 +613,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Lời thú nhận đau lòng nhưng tháo ngòi tống tiền",
+       "text": "Nói thật với Linda khiến đêm nay nặng nề, nhưng lại xóa bỏ đòn bẩy uy hiếp ngay trước khi thanh tra mở hồ sơ hành lang Jakarta."
       }
      ],
      "label": "Nói thật với Linda về quan hệ đối tác và sự hấp dẫn đó.",
-     "tradeoff": "Nói thật với Linda về quan hệ đối tác và sự hấp dẫn đó.",
+     "tradeoff": "Nói thật giúp nhẹ lòng nhưng thổi bùng cơn bão gia đình ngay đêm nay.",
      "deltas": {},
      "next": "a3a"
     },
     {
      "id": "c2",
-     "text": "Hide the dinner and instruct Elyssa to keep everything off record.",
      "artObj": "secret_chat",
      "actorMode": "duo_tension",
      "prop": "laptop",
@@ -570,13 +634,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": -15,
-        "board_confidence": -10,
-        "export_compliance": -10,
-        "asian_revenue": 5,
-        "personal_leverage": 10
-       },
        "next": "a3a",
        "evidence": "e1",
        "band": "high",
@@ -597,19 +654,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: a3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Thỏa thuận kín giữ nhịp giao hàng nhưng tăng rủi ro",
+       "text": "Giữ kín bữa tối giúp lô GPU chạy tiếp êm thấm, nhưng cả bạn và Elyssa giờ đều nắm giữ bí mật đủ sức hạ bệ nhau."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": -5,
-        "board_confidence": -5,
-        "export_compliance": -5,
-        "asian_revenue": 0,
-        "personal_leverage": 5
-       },
        "next": "a4",
        "evidence": "e2",
        "band": "moderate",
@@ -630,18 +680,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Che giấu bữa tối làm dấy lên nghi ngờ nội bộ",
+       "text": "Việc xóa lịch trình không qua được mắt trợ lý. Người này nhận ra khoảng trống ở Singapore và báo ngay cho bộ phận tuân thủ."
       }
      ],
      "label": "Giấu bữa tối và dặn Elyssa giữ mọi thứ ngoài hồ sơ.",
-     "tradeoff": "Giấu bữa tối và dặn Elyssa giữ mọi thứ ngoài hồ sơ.",
+     "tradeoff": "Giữ đà hợp tác ngắn hạn, nhưng đòn bẩy bí mật ngày càng nguy hiểm.",
      "deltas": {},
      "next": "a4"
     },
     {
      "id": "c3",
-     "text": "Bring Linda into the loop as a compliance witness.",
      "artObj": "shield_boundary",
      "actorMode": "solo",
      "prop": "compass",
@@ -652,13 +701,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 10,
-        "board_confidence": 5,
-        "export_compliance": 15,
-        "asian_revenue": -5,
-        "personal_leverage": -5
-       },
        "next": "a3a",
        "evidence": "e1",
        "band": "high",
@@ -679,19 +721,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: a3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Đưa Linda vào vai trò nhân chứng giúp sạch hồ sơ",
+       "text": "Mời Linda tham gia giám sát tuân thủ xóa tan nghi ngờ kiểm toán, nhưng bữa cơm gia đình từ đó lạnh lẽo như phiên điều trần."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 5,
-        "board_confidence": 0,
-        "export_compliance": 10,
-        "asian_revenue": -10,
-        "personal_leverage": -10
-       },
        "next": "a4",
        "evidence": "e2",
        "band": "moderate",
@@ -712,13 +747,53 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Cơ chế giám sát khiến Elyssa rút lui khỏi kế hoạch kín",
+       "text": "Có Linda giám sát giúp an toàn pháp lý, còn Elyssa lập tức gác lại đề xuất hành lang Jakarta và chỉ trả lời ngắn gọn qua email."
       }
      ],
      "label": "Đưa Linda vào cuộc với tư cách nhân chứng tuân thủ.",
-     "tradeoff": "Đưa Linda vào cuộc với tư cách nhân chứng tuân thủ.",
+     "tradeoff": "Chuyển quan hệ vào khuôn khổ kiểm toán, khiến không khí gia đình trở nên căng cứng.",
      "deltas": {},
+     "next": "a3a"
+    },
+    {
+     "id": "c4",
+     "label": "Trình phương án miễn trừ tuân thủ đã rà soát trước cho chủ tịch kiểm toán",
+     "tradeoff": "Tận dụng thông tin Thượng viện thu thập trước đó để giữ kênh sạch sẽ, giảm lệ thuộc bí mật riêng.",
+     "if": {
+      "any": [
+       {
+        "flag": "senate_briefed"
+       },
+       {
+        "min": {
+         "board_confidence": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "board_confidence": 6,
+      "export_compliance": 8,
+      "asian_revenue": 2
+     },
+     "zone": "boardroom",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "artObj": "shield_boundary",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Phương án miễn trừ thu hẹp ma sát kiểm toán",
+       "text": "Chủ tịch kiểm toán ký duyệt phụ lục sạch, giúp bạn có thêm khoảng thở với cả hội đồng và Linda.",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
      "next": "a3a"
     }
    ],
@@ -733,7 +808,7 @@
     }
    ],
    "scene": {
-    "caption": "a2a"
+    "caption": "Bữa tối mừng ký kết"
    },
    "why": {
     "text": "",
@@ -745,14 +820,17 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "a2a"
+   "title": "Bữa tối mừng ký kết",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "a2b": {
    "narrative": "Elyssa lạnh nhạt sau khi bạn trì hoãn bản điều khoản tóm tắt, ngụ ý một công ty đám mây đối thủ đang lượn lờ. Tại cuộc họp hội đồng quản trị, các giám đốc chất vấn bạn về cuộc điều tra của Thượng viện. Linda nhắn: 'Chúng ta cần nói về Singapore.' Thương vụ và cuộc hôn nhân của bạn đều treo trên sợi chỉ.",
    "choices": [
     {
      "id": "c1",
-     "text": "Reassure Elyssa with a side letter and a private dinner.",
      "artObj": "offer_letter",
      "actorMode": "duo_close",
      "prop": "contract",
@@ -763,13 +841,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": -10,
-        "board_confidence": -5,
-        "export_compliance": -10,
-        "asian_revenue": 10,
-        "personal_leverage": 5
-       },
        "next": "a3a",
        "evidence": "e1",
        "band": "high",
@@ -790,19 +861,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: a3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Thư phụ lục cứu thương vụ nhưng hở sườn kiểm toán",
+       "text": "Bữa tối riêng và thư phụ lục kéo Elyssa khỏi đối thủ, nhưng điều khoản ngoài luồng này lập tức lọt vào tầm ngắm thanh tra."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": -5,
-        "board_confidence": 0,
-        "export_compliance": -5,
-        "asian_revenue": 5,
-        "personal_leverage": 0
-       },
        "next": "a4",
        "evidence": "e2",
        "band": "moderate",
@@ -823,18 +887,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Trấn an riêng giúp giữ nhịp một tuần mong manh",
+       "text": "Elyssa tạm chấp nhận thư phụ lục, trong khi trợ lý Thượng viện đánh dấu ngay việc nối lại giao hàng sang Singapore."
       }
      ],
      "label": "Trấn an Elyssa bằng một phụ lục và một bữa tối riêng.",
-     "tradeoff": "Trấn an Elyssa bằng một phụ lục và một bữa tối riêng.",
+     "tradeoff": "Cứu thỏa thuận MegaVelocity hôm nay nhưng tự mở cửa rủi ro xuất khẩu.",
      "deltas": {},
      "next": "a3a"
     },
     {
      "id": "c2",
-     "text": "Hold firm on compliance and offer Elyssa a public, audited deal.",
      "artObj": "gavel_subpoena",
      "actorMode": "solo",
      "prop": "laptop",
@@ -845,13 +908,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 5,
-        "board_confidence": 10,
-        "export_compliance": 15,
-        "asian_revenue": -5,
-        "personal_leverage": -5
-       },
        "next": "a3a",
        "evidence": "e1",
        "band": "high",
@@ -872,19 +928,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: a3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Điều khoản kiểm toán công khai ghi điểm với hội đồng",
+       "text": "Kiên quyết dùng hợp đồng kiểm toán công khai giúp hội đồng yên tâm, dù Elyssa tức giận vì cảm thấy bị đối xử như nghi phạm."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 10,
-        "board_confidence": 5,
-        "export_compliance": 10,
-        "asian_revenue": -10,
-        "personal_leverage": -10
-       },
        "next": "a4",
        "evidence": "e2",
        "band": "moderate",
@@ -905,18 +954,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Tuân thủ cứng rắn làm chậm tốc độ đơn hàng 4 tỷ USD",
+       "text": "Điều khoản công khai bảo vệ Nuvidia về pháp lý, nhưng MegaVelocity lập tức cắt giảm lượng GPU cam kết trong quý này."
       }
      ],
      "label": "Giữ vững lập trường tuân thủ và đề nghị Elyssa một thỏa thuận công khai, có kiểm toán.",
-     "tradeoff": "Giữ vững lập trường tuân thủ và đề nghị Elyssa một thỏa thuận công khai, có kiểm toán.",
+     "tradeoff": "Vượt qua thanh tra Mỹ sạch sẽ, song khiến Elyssa thấy bị gạt ra ngoài.",
      "deltas": {},
      "next": "a4"
     },
     {
      "id": "c3",
-     "text": "Confide in Linda about Elyssa and the deal pressure.",
      "artObj": "wedding_rings",
      "actorMode": "duo_tension",
      "prop": "heart_whole",
@@ -927,13 +975,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 15,
-        "board_confidence": -5,
-        "export_compliance": 0,
-        "asian_revenue": -5,
-        "personal_leverage": -10
-       },
        "next": "a3a",
        "evidence": "e1",
        "band": "high",
@@ -954,19 +995,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: a3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Tâm sự với Linda giữ vững hậu phương trước tin đồn",
+       "text": "Chia sẻ thẳng thắn với Linda giúp hôn nhân không bị tin đồn đánh úp, dù đàm phán ở Singapore chững lại vì thiếu phản hồi."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 5,
-        "board_confidence": -10,
-        "export_compliance": -5,
-        "asian_revenue": -10,
-        "personal_leverage": -5
-       },
        "next": "a4",
        "evidence": "e2",
        "band": "moderate",
@@ -987,12 +1021,12 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Sự chân thành ở nhà đi kèm lệnh tạm dừng từ pháp chế",
+       "text": "Nói hết với Linda giúp không khí gia đình nhẹ nhõm, còn bộ phận pháp chế nhân cơ hội tạm hoãn lô hàng MegaVelocity."
       }
      ],
      "label": "Tâm sự với Linda về Elyssa và áp lực của thương vụ.",
-     "tradeoff": "Tâm sự với Linda về Elyssa và áp lực của thương vụ.",
+     "tradeoff": "Chia sẻ sớm với Linda trước khi tin lọt ra ngoài, làm chậm tốc độ chốt đơn.",
      "deltas": {},
      "next": "a3a"
     }
@@ -1008,7 +1042,7 @@
     }
    ],
    "scene": {
-    "caption": "a2b"
+    "caption": "Bóng dáng đối thủ đám mây"
    },
    "why": {
     "text": "",
@@ -1020,14 +1054,17 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "a2b"
+   "title": "Bóng dáng đối thủ đám mây",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "a3a": {
    "narrative": "Một trát đòi của Thượng viện đặt trên bàn bạn, yêu cầu toàn bộ liên lạc với Elyssa. Hội đồng quản trị triệu tập một phiên họp khẩn cấp. Elyssa gọi điện, van xin giữ kênh riêng mở. Linda xếp hành lý. Bạn có một cơ hội để làm chứng và cứu vãn những gì còn lại.",
    "choices": [
     {
      "id": "c1",
-     "text": "Testify honestly, disclose the relationship, and recuse from the deal.",
      "artObj": "gavel_subpoena",
      "actorMode": "solo",
      "prop": "compass",
@@ -1038,13 +1075,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 10,
-        "board_confidence": -15,
-        "export_compliance": 20,
-        "asian_revenue": -15,
-        "personal_leverage": -10
-       },
        "next": "a4",
        "evidence": "e3",
        "band": "high",
@@ -1065,19 +1095,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: a4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Điều trần trung thực tránh điều tra hình sự nhưng mất quyền ký",
+       "text": "Khai báo đầy đủ dưới lời thề giúp Nuvidia thoát án hình sự, nhưng hội đồng lập tức tước quyền ký kết thương vụ MegaVelocity của bạn."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 5,
-        "board_confidence": -10,
-        "export_compliance": 15,
-        "asian_revenue": -10,
-        "personal_leverage": -5
-       },
        "next": "a4",
        "evidence": "e4",
        "band": "moderate",
@@ -1098,18 +1121,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Tự rút khỏi thương vụ giữ uy tín nhưng Linda vẫn nghi ngại",
+       "text": "Việc tự rút lui bảo vệ danh tiếng Nuvidia, nhưng Linda vẫn hỏi liệu bạn có làm vậy nếu không có trát hầu tòa hay không."
       }
      ],
      "label": "Làm chứng trung thực, công bố mối quan hệ và tự rút khỏi thương vụ.",
-     "tradeoff": "Làm chứng trung thực, công bố mối quan hệ và tự rút khỏi thương vụ.",
+     "tradeoff": "Giữ liêm chính pháp lý và uy tín hội đồng, mất quyền trực tiếp cầm trịch thương vụ.",
      "deltas": {},
      "next": "a4"
     },
     {
      "id": "c2",
-     "text": "Stonewall the subpoena and lean on Elyssa to do the same.",
      "artObj": "secret_chat",
      "actorMode": "duo_tension",
      "prop": "laptop",
@@ -1120,13 +1142,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": -15,
-        "board_confidence": -20,
-        "export_compliance": -25,
-        "asian_revenue": 5,
-        "personal_leverage": -15
-       },
        "next": "a4",
        "evidence": "e3",
        "band": "high",
@@ -1147,19 +1162,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: a4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Cố thủ trước trát tòa khiến các giám đốc nổi giận",
+       "text": "Từ chối nộp tin nhắn riêng giúp che chắn cho Elyssa được 48 giờ, nhưng ba thành viên hội đồng lập tức soạn kiến nghị phế truất."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": -10,
-        "board_confidence": -15,
-        "export_compliance": -20,
-        "asian_revenue": 0,
-        "personal_leverage": -10
-       },
        "next": "a4",
        "evidence": "e4",
        "band": "moderate",
@@ -1180,18 +1188,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Im lặng đối đầu kéo theo cáo buộc cản trở và rạn nứt",
+       "text": "Việc kéo Elyssa cùng im lặng phản tác dụng khi một thư thoại bị rò rỉ, vừa bị Thượng viện cảnh cáo vừa khiến Linda xách vali rời đi."
       }
      ],
      "label": "Cự tuyệt trát đòi và gây sức ép để Elyssa cũng làm vậy.",
-     "tradeoff": "Cự tuyệt trát đòi và gây sức ép để Elyssa cũng làm vậy.",
+     "tradeoff": "Che chắn kênh riêng nhất thời, đối mặt cáo buộc cản trở và phản ứng hội đồng.",
      "deltas": {},
      "next": "a4"
     },
     {
      "id": "c3",
-     "text": "Resign temporarily, hand the deal to an independent committee, and fight to save your marriage.",
      "artObj": "split_heart_glass",
      "actorMode": "duo_split",
      "prop": "heart_cracked",
@@ -1202,13 +1209,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 20,
-        "board_confidence": -10,
-        "export_compliance": 10,
-        "asian_revenue": -20,
-        "personal_leverage": -15
-       },
        "next": "a4",
        "evidence": "e3",
        "band": "high",
@@ -1229,19 +1229,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: a4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Tạm nghỉ để cứu hôn nhân làm cổ phiếu chao đảo",
+       "text": "Chuyển thương vụ cho ủy ban độc lập giúp giữ chân Linda trước cửa, dù cổ phiếu Nuvidia giảm 6% vì tin lãnh đạo tạm rút."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 10,
-        "board_confidence": -5,
-        "export_compliance": 5,
-        "asian_revenue": -15,
-        "personal_leverage": -10
-       },
        "next": "a4",
        "evidence": "e4",
        "band": "moderate",
@@ -1262,12 +1255,12 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Giao quyền cho ủy ban mở đường hàn gắn nhưng mất ghế",
+       "text": "Tạm lùi bước giúp bạn có cơ hội cứu cuộc hôn nhân 30 năm, nhưng hội đồng bắt đầu tìm kiếm người kế nhiệm lâu dài."
       }
      ],
      "label": "Tạm từ chức, giao thương vụ cho một ủy ban độc lập và đấu tranh để cứu cuộc hôn nhân.",
-     "tradeoff": "Tạm từ chức, giao thương vụ cho một ủy ban độc lập và đấu tranh để cứu cuộc hôn nhân.",
+     "tradeoff": "Mua khoảng lặng cứu hôn nhân nhưng phải trả giá bằng quyền lực CEO.",
      "deltas": {},
      "next": "a4"
     }
@@ -1283,7 +1276,7 @@
     }
    ],
    "scene": {
-    "caption": "a3a"
+    "caption": "Trát đòi từ Thượng viện"
    },
    "why": {
     "text": "",
@@ -1295,14 +1288,26 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "a3a"
+   "title": "Trát đòi từ Thượng viện",
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ],
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "signed_midnight_sheet"
+     },
+     "title": "Trát đòi từ Thượng viện (Áp lực cao)"
+    }
+   ]
   },
   "a4": {
    "narrative": "Sau 12 ngày khủng hoảng, bạn đứng trên sân thượng lúc bình minh. Hội đồng quản trị đã đề nghị phục chức nếu bạn cắt đứt mọi quan hệ riêng tư với Elyssa. Linda chờ trong xe, không chắc chắn. Tin nhắn cuối cùng của Elyssa: 'Cụm máy chủ là của anh nếu anh muốn.' Chỉ còn một quyết định.",
    "choices": [
     {
      "id": "c1",
-     "text": "Accept reinstatement and publicly sever personal ties with Elyssa.",
      "artObj": "shield_boundary",
      "actorMode": "solo",
      "prop": "compass",
@@ -1313,13 +1318,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 15,
-        "board_confidence": 20,
-        "export_compliance": 15,
-        "asian_revenue": -10,
-        "personal_leverage": -5
-       },
        "next": "@end",
        "evidence": "e4",
        "band": "high",
@@ -1340,19 +1338,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: a4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Phục chức tại Nuvidia, khép lại hoàn toàn dây dưa riêng",
+       "text": "Bạn chấp nhận điều kiện hội đồng, bước xuống xe cùng Linda và gửi lời chia tay chính thức tới Singapore. Đế chế còn nguyên, lòng nặng trĩu."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 10,
-        "board_confidence": 15,
-        "export_compliance": 10,
-        "asian_revenue": -5,
-        "personal_leverage": -10
-       },
        "next": "@end",
        "evidence": "e4",
        "band": "moderate",
@@ -1373,18 +1364,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Giữ được cả ghế CEO lẫn hôn nhân, doanh số châu Á giảm nhẹ",
+       "text": "Việc phục chức trấn an Phố Wall và giữ được gia đình, dù MegaVelocity chuyển một phần ba đơn hàng GPU tiếp theo sang đối tác khác."
       }
      ],
      "label": "Chấp nhận phục chức và công khai cắt đứt quan hệ cá nhân với Elyssa.",
-     "tradeoff": "Chấp nhận phục chức và công khai cắt đứt quan hệ cá nhân với Elyssa.",
+     "tradeoff": "Giữ vững ghế CEO Nuvidia và gia đình, cắt đứt vĩnh viễn gắn kết riêng với Elyssa.",
      "deltas": {},
      "next": "@end"
     },
     {
      "id": "c2",
-     "text": "Reject the board, keep the private channel, and gamble on Elyssa.",
      "artObj": "split_heart_glass",
      "actorMode": "duo_split",
      "prop": "heart_cracked",
@@ -1395,13 +1385,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": -25,
-        "board_confidence": -20,
-        "export_compliance": -10,
-        "asian_revenue": 10,
-        "personal_leverage": 15
-       },
        "next": "@end",
        "evidence": "e4",
        "band": "high",
@@ -1422,19 +1405,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: a4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Từ chối hội đồng, đặt cược toàn bộ vào kênh Singapore",
+       "text": "Bạn từ bỏ ghế chủ tịch Nuvidia để sát cánh cùng Elyssa, đổi lấy tự do và thương vụ mới trong khi cuộc hôn nhân 30 năm khép lại."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": -20,
-        "board_confidence": -15,
-        "export_compliance": -5,
-        "asian_revenue": 5,
-        "personal_leverage": 10
-       },
        "next": "@end",
        "evidence": "e4",
        "band": "moderate",
@@ -1455,18 +1431,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Chọn Elyssa kích hoạt cuộc chiến ủy quyền và ly hôn",
+       "text": "Từ chối hội đồng châm ngòi cho kiện tụng quản trị và đơn ly hôn, khiến thương vụ 4 tỷ USD bị kẹt trong lệnh phong tỏa."
       }
      ],
      "label": "Từ chối hội đồng quản trị, giữ kênh riêng và đánh cược vào Elyssa.",
-     "tradeoff": "Từ chối hội đồng quản trị, giữ kênh riêng và đánh cược vào Elyssa.",
+     "tradeoff": "Giữ lấy tình cảm và kênh riêng, đánh đổi ghế hội đồng và mái ấm.",
      "deltas": {},
      "next": "@end"
     },
     {
      "id": "c3",
-     "text": "Walk away from both, hand Nuvidia to a successor, and start over.",
      "artObj": "wedding_rings",
      "actorMode": "solo",
      "prop": "suitcase",
@@ -1477,13 +1452,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicatorMods": {
-        "marriage_stability": 20,
-        "board_confidence": -15,
-        "export_compliance": 5,
-        "asian_revenue": -25,
-        "personal_leverage": -20
-       },
        "next": "@end",
        "evidence": "e4",
        "band": "high",
@@ -1504,19 +1472,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: a4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Rút lui sạch sẽ khỏi cả hai, làm lại từ đầu",
+       "text": "Bạn từ chối cả chiếc ghế Nuvidia lẫn lời mời từ Singapore, bước lên xe cùng Linda để bắt đầu cuộc sống không còn trát hầu tòa."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicatorMods": {
-        "marriage_stability": 15,
-        "board_confidence": -10,
-        "export_compliance": 0,
-        "asian_revenue": -20,
-        "personal_leverage": -15
-       },
        "next": "@end",
        "evidence": "e4",
        "band": "moderate",
@@ -1537,12 +1498,12 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Từ bỏ cả quyền lực lẫn cám dỗ để tìm lại thanh thản",
+       "text": "Việc buông bỏ cả hai khiến hội đồng chao đảo tìm người thay thế, còn bạn lần đầu tiên tắt điện thoại mà không lo âu."
       }
      ],
      "label": "Rời bỏ cả hai, giao Nuvidia cho người kế nhiệm và làm lại từ đầu.",
-     "tradeoff": "Rời bỏ cả hai, giao Nuvidia cho người kế nhiệm và làm lại từ đầu.",
+     "tradeoff": "Rút lui sạch khỏi cả hai cái bẫy, nhường lại đế chế bạn gây dựng.",
      "deltas": {},
      "next": "@end"
     }
@@ -1558,7 +1519,7 @@
     }
    ],
    "scene": {
-    "caption": "a4"
+    "caption": "Tối hậu thư trên sân thượng"
    },
    "why": {
     "text": "",
@@ -1570,14 +1531,16 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "a4"
+   "title": "Tối hậu thư trên sân thượng",
+   "mechanic": [
+    "risk_management"
+   ]
   },
   "b1": {
    "narrative": "Tại văn phòng Singapore, Jaycent Huang đẩy bản điều lệ kênh viết tay qua bàn. Elyssa Huang đọc hai lần, hàm siết chặt, trong khi luật sư đứng chờ. Cô nói các điều khoản kiểm toán coi cô như nghi phạm, và đơn hàng cụm 4 tỷ đô giờ treo trên chữ ký của cô.",
    "choices": [
     {
      "id": "c1",
-     "text": "Hold the line and ask Elyssa to sign the charter as written",
      "artObj": "term_sheet",
      "outcomes": [
       {
@@ -1599,8 +1562,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Thế chủ động tạm giữ vững: b2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Ký điều lệ cứng rắn trước mặt luật sư, không khí lạnh đi",
+       "text": "Elyssa nghiến răng ký bản điều lệ chặt chẽ. Pháp chế hoan nghênh hồ sơ sạch sẽ, nhưng căn phòng trở nên lạnh lẽo rõ rệt."
       },
       {
        "id": "o1_2",
@@ -1621,18 +1584,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: b2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Giữ nguyên điều lệ khiến Elyssa ghìm lại đơn hàng giai đoạn 2",
+       "text": "Kiên quyết giữ điều khoản kiểm toán giúp bảo vệ Nuvidia, nhưng Elyssa lập tức giữ lại một nửa lượng GPU giai đoạn hai."
       }
      ],
      "label": "Giữ vững lập trường và yêu cầu Elyssa ký hiến chương đúng như bản thảo",
-     "tradeoff": "Giữ vững lập trường và yêu cầu Elyssa ký hiến chương đúng như bản thảo",
+     "tradeoff": "Dựng hàng rào quản trị thép từ ngày đầu, chấp nhận tốc độ tăng trưởng chậm hơn.",
      "deltas": {},
      "next": "b2a"
     },
     {
      "id": "c2",
-     "text": "Offer a side letter softening the audit clause for MegaVelocity",
      "artObj": "secret_chat",
      "outcomes": [
       {
@@ -1654,8 +1616,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Thế chủ động tạm giữ vững: b2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Thư phụ lục mềm mỏng giữ thiện chí nhưng để lại dấu hỏi",
+       "text": "Đề xuất thư phụ lục giúp Elyssa dịu lại và ký nhanh, nhưng kiểm toán viên lặng lẽ ghi chú ngoại lệ vào hồ sơ."
       },
       {
        "id": "o2_2",
@@ -1676,18 +1638,20 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: b2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Nới lỏng điều khoản khiến hội đồng đòi giải trình",
+       "text": "Nhượng bộ giúp giữ hòa khí, nhưng các giám đốc nhanh chóng yêu cầu giải thích vì sao MegaVelocity được ưu ái riêng."
       }
      ],
      "label": "Đưa ra một phụ lục nới lỏng điều khoản kiểm toán cho MegaVelocity",
-     "tradeoff": "Đưa ra một phụ lục nới lỏng điều khoản kiểm toán cho MegaVelocity",
+     "tradeoff": "Giữ Elyssa hợp tác, nhưng mở kẽ hở trong điều khoản kiểm toán.",
      "deltas": {},
-     "next": "b2b"
+     "next": "b2b",
+     "threatens": [
+      "relationship_trust"
+     ]
     },
     {
      "id": "c3",
-     "text": "Walk Elyssa through the compliance logic privately, no counsel in the room",
      "artObj": "handshake_split",
      "outcomes": [
       {
@@ -1709,8 +1673,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Thế chủ động tạm giữ vững: b2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Giải thích riêng không luật sư giúp Elyssa hiểu áp lực",
+       "text": "Mời luật sư ra ngoài 10 phút giúp bạn nói rõ áp lực quy định. Elyssa đồng ý ký, nhưng cuộc họp kín lại làm dấy lên lời đồn."
       },
       {
        "id": "o3_2",
@@ -1731,14 +1695,83 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: b2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Cuộc trao đổi không biên bản tạo lỗ hổng hồ sơ tuân thủ",
+       "text": "Nói chuyện riêng giúp giảm căng thẳng tức thì, nhưng cố vấn pháp lý cảnh báo việc thiếu biên bản dễ gây nghi ngờ khi thanh tra."
       }
      ],
      "label": "Giải thích riêng cho Elyssa logic tuân thủ, không có luật sư trong phòng",
-     "tradeoff": "Giải thích riêng cho Elyssa logic tuân thủ, không có luật sư trong phòng",
+     "tradeoff": "Giảm căng thẳng luật sư, song vẫn để lại nghi ngại gặp riêng ngoài sổ sách.",
      "deltas": {},
      "next": "b2a"
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "p_runway_strong"
+       },
+       {
+        "flag": "p_network_strong"
+       }
+      ]
+     },
+     "label": "Đặt hai đối tác đám mây dự phòng vào thế đối trọng công suất.",
+     "tradeoff": "Giữ vững điều khoản tuân thủ và chứng minh bạn có lối thoát, nhưng làm quan hệ thêm lạnh.",
+     "lockReason": "Cần quỹ dự phòng vững hoặc mạng lưới đối tác song song.",
+     "deltas": {
+      "asian_revenue": 4,
+      "export_compliance": 6
+     },
+     "artObj": "compass_node",
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Kênh dự phòng giữ ổn định điều khoản",
+       "text": "Các bản chào từ Tokyo và Seoul buộc MegaVelocity chấp nhận hiến chương kiểm toán của bạn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "export_compliance": 8,
+        "asian_revenue": 6,
+        "board_confidence": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Ma sát ngắn hạn về sản lượng",
+       "text": "Elyssa đáp lại bằng văn bản cứng rắn, cắt nhẹ 10% sản lượng quý tới.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "export_compliance": 4,
+        "asian_revenue": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
     }
    ],
    "actorMode": "duo_tension",
@@ -1762,7 +1795,7 @@
     }
    ],
    "scene": {
-    "caption": "b1"
+    "caption": "Hiến chương bằng văn bản"
    },
    "why": {
     "text": "",
@@ -1774,14 +1807,40 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "b1"
+   "title": "Hiến chương bằng văn bản",
+   "mechanic": [
+    "negotiation",
+    "time_pressure"
+   ],
+   "deadline": "Tối nay",
+   "variants": [
+    {
+     "id": "v_chips",
+     "if": {
+      "profile": {
+       "elyssa_read": "chips"
+      }
+     },
+     "title": "Ranh giới lạnh trên văn bản",
+     "narrative": "Khi nhìn sự nồng nhiệt ấy như đòn bẩy đàm phán, việc đưa mọi thứ vào hiến chương rõ ràng hơn hẳn. Luật sư tham gia mọi cuộc gọi, nhưng sự im lặng của Elyssa báo hiệu đối thủ đang chờ sẵn."
+    },
+    {
+     "id": "v_both",
+     "if": {
+      "profile": {
+       "elyssa_read": "both"
+      }
+     },
+     "title": "Cái giá của khoảng cách",
+     "narrative": "Vì bạn tin sức hút giữa hai người là thật, việc chuyển mọi buổi gặp vào phòng họp đông người càng trở nên nặng nề. Hồ sơ tuân thủ an toàn, nhưng hơi ấm biến mất khỏi từng tin nhắn."
+    }
+   ]
   },
   "b2a": {
    "narrative": "Elyssa ký, rồi vẫn thử ranh giới: một tin nhắn lúc nửa đêm, một lời mời ăn tối riêng được gói như bàn chuyện làm ăn. Jaycent chuyển tiếp cho luật sư và sao cho trợ lý. Những câu trả lời của Elyssa nguội dần còn một dòng. Hội đồng khen ngợi sự kỷ luật; đường ống châu Á bắt đầu mong manh.",
    "choices": [
     {
      "id": "c1",
-     "text": "Keep copying counsel on every Elyssa message",
      "artObj": "shield_boundary",
      "outcomes": [
       {
@@ -1803,8 +1862,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Thế chủ động tạm giữ vững: b3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Sao chép email cho pháp chế dựng bức tường băng giá",
+       "text": "Chuyển tiếp tin nhắn nửa đêm cho luật sư ghi điểm tuyệt đối về quản trị, còn Elyssa từ đó chỉ gửi đơn hàng khô khan."
       },
       {
        "id": "o1_2",
@@ -1825,18 +1884,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Kỷ luật pháp chế giữ sạch kiểm toán nhưng thu hẹp đơn hàng",
+       "text": "Luôn có luật sư trong mọi trao đổi giúp loại bỏ rủi ro cá nhân, nhưng MegaVelocity chậm hẳn kế hoạch mở rộng quý 4."
       }
      ],
      "label": "Tiếp tục sao gửi luật sư trong mọi tin nhắn cho Elyssa",
-     "tradeoff": "Tiếp tục sao gửi luật sư trong mọi tin nhắn cho Elyssa",
+     "tradeoff": "Tạo bằng chứng giấy tờ kín kẽ, làm nguội hẳn sự ăn ý riêng tư.",
      "deltas": {},
      "next": "b3a"
     },
     {
      "id": "c2",
-     "text": "Take the dinner but bring a Nuvidia lawyer as note taker",
      "artObj": "gavel_subpoena",
      "outcomes": [
       {
@@ -1858,8 +1916,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Thế chủ động tạm giữ vững: b3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Bữa tối có luật sư đi kèm giữ thương vụ trong căng thẳng",
+       "text": "Đưa luật sư theo cùng giúp giữ nhịp trao đổi trực tiếp, nhưng mọi câu nói đều bị ghi chép khiến bữa ăn nặng nề."
       },
       {
        "id": "o2_2",
@@ -1880,18 +1938,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Sự có mặt của luật sư biến thiện chí thành xã giao lạnh nhạt",
+       "text": "Elyssa lịch sự dùng hết bữa tối có người ghi biên bản, rồi hủy chuyến gặp tuần sau và đẩy việc sang nhân viên thu mua."
       }
      ],
      "label": "Nhận lời ăn tối nhưng mang theo một luật sư Nuvidia làm người ghi chép",
-     "tradeoff": "Nhận lời ăn tối nhưng mang theo một luật sư Nuvidia làm người ghi chép",
+     "tradeoff": "Giữ giao tiếp trực tiếp có luật sư đi cùng, khiến bữa tối đầy dè chừng.",
      "deltas": {},
      "next": "b4"
     },
     {
      "id": "c3",
-     "text": "Decline outright and route MegaVelocity to the regional sales desk",
      "artObj": "compass_node",
      "outcomes": [
       {
@@ -1913,8 +1970,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Thế chủ động tạm giữ vững: b3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Từ chối thẳng và chuyển sang đội khu vực giúp sạch rủi ro",
+       "text": "Từ chối bữa tối và giao MegaVelocity cho bộ phận bán hàng khu vực giúp Linda yên tâm và hồ sơ hoàn toàn sạch sẽ."
       },
       {
        "id": "o3_2",
@@ -1935,13 +1992,53 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Chuyển giao đội khu vực làm giảm 15% đơn hàng biên lợi nhuận cao",
+       "text": "Giữ được ranh giới cá nhân nhưng việc đẩy Elyssa sang bộ phận khu vực khiến đối tác cắt giảm đơn hàng tùy chỉnh."
       }
      ],
      "label": "Từ chối thẳng thừng và chuyển MegaVelocity cho bộ phận bán hàng khu vực",
-     "tradeoff": "Từ chối thẳng thừng và chuyển MegaVelocity cho bộ phận bán hàng khu vực",
+     "tradeoff": "Cắt đứt rủi ro cá nhân ngay lập tức, đánh đổi bằng sụt giảm sản lượng.",
      "deltas": {},
+     "next": "b3a"
+    },
+    {
+     "id": "c4",
+     "label": "Trình phương án miễn trừ tuân thủ đã rà soát trước cho chủ tịch kiểm toán",
+     "tradeoff": "Tận dụng thông tin Thượng viện thu thập trước đó để giữ kênh sạch sẽ, giảm lệ thuộc bí mật riêng.",
+     "if": {
+      "any": [
+       {
+        "flag": "senate_briefed"
+       },
+       {
+        "min": {
+         "board_confidence": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "board_confidence": 6,
+      "export_compliance": 8,
+      "asian_revenue": 2
+     },
+     "zone": "boardroom",
+     "action": "read_contract",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "artObj": "shield_boundary",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Phương án miễn trừ thu hẹp ma sát kiểm toán",
+       "text": "Chủ tịch kiểm toán ký duyệt phụ lục sạch, giúp bạn có thêm khoảng thở với cả hội đồng và Linda.",
+       "deltas": {},
+       "next": "b3a"
+      }
+     ],
      "next": "b3a"
     }
    ],
@@ -1966,7 +2063,7 @@
     }
    ],
    "scene": {
-    "caption": "b2a"
+    "caption": "Tin nhắn thử ranh giới"
    },
    "why": {
     "text": "",
@@ -1978,14 +2075,17 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "b2a"
+   "title": "Tin nhắn thử ranh giới",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "b2b": {
    "narrative": "Elyssa nhận các điều khoản đã được nới lỏng, rồi lặng lẽ tiếp cận một nhà cung cấp silicon đối thủ và để tin đồn đến tai Jaycent qua chủ tịch hội đồng của anh. Cô nói cô cần quyền lựa chọn nếu Nuvidia coi cô là rủi ro. Cụm 4 tỷ đô giờ có một giá chào cạnh tranh trên bàn.",
    "choices": [
     {
      "id": "c1",
-     "text": "Confront Elyssa and demand she kill the rival bid",
      "artObj": "stock_candle",
      "outcomes": [
       {
@@ -2007,8 +2107,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Thế chủ động tạm giữ vững: b3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Đối chất trực diện buộc Elyssa hủy đàm phán đối thủ",
+       "text": "Yêu cầu cô ấy dừng ngay lời mời đối thủ cho thấy Nuvidia vẫn nắm quyền lực nguồn cung. Elyssa bực bội nhượng bộ."
       },
       {
        "id": "o1_2",
@@ -2029,18 +2129,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Tối hậu thư phản tác dụng, đối tác chia đôi nguồn cung",
+       "text": "Ép Elyssa bỏ đối thủ chạm vào tự ái của cô. Cô quyết định chia đều công suất tương lai giữa Nuvidia và hãng khác."
       }
      ],
      "label": "Đối chất với Elyssa và yêu cầu cô ấy hủy giá thầu đối thủ",
-     "tradeoff": "Đối chất với Elyssa và yêu cầu cô ấy hủy giá thầu đối thủ",
+     "tradeoff": "Khẳng định thế thượng phong quyết liệt, dễ đẩy Elyssa sang phía đối thủ.",
      "deltas": {},
      "next": "b3a"
     },
     {
      "id": "c2",
-     "text": "Counter with a better allocation and a clean audit addendum",
      "artObj": "offer_letter",
      "outcomes": [
       {
@@ -2062,8 +2161,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Thế chủ động tạm giữ vững: b3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Ưu tiên phân bổ kèm phụ lục sạch giúp giữ chặt thương vụ",
+       "text": "Đổi quyền ưu tiên giao GPU lấy phụ lục kiểm toán chặt chẽ vừa giữ được đội Elyssa vừa làm hài lòng pháp chế."
       },
       {
        "id": "o2_2",
@@ -2084,18 +2183,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Giữ được đơn hàng Singapore nhưng biên lợi nhuận bị thu hẹp",
+       "text": "Ưu tiên phân bổ ngăn được đối thủ vào Singapore, nhưng khiến biên lợi nhuận giảm và nguồn cung cho khách Mỹ bị hụt."
       }
      ],
      "label": "Phản đề bằng một phân bổ tốt hơn và một phụ lục kiểm toán sạch",
-     "tradeoff": "Phản đề bằng một phân bổ tốt hơn và một phụ lục kiểm toán sạch",
+     "tradeoff": "Nhường thêm phân bổ GPU để giữ phụ lục kiểm toán sạch bóng.",
      "deltas": {},
      "next": "b4"
     },
     {
      "id": "c3",
-     "text": "Let her walk and brief the board on the lost channel",
      "artObj": "runway_ledger",
      "outcomes": [
       {
@@ -2117,8 +2215,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Thế chủ động tạm giữ vững: b3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Chấp nhận mất kênh để bảo toàn quản trị được hội đồng khen ngợi",
+       "text": "Không chạy theo đối tác hai lòng giúp bạn nhận sự tôn trọng từ chủ tịch kiểm toán, dù doanh thu quý 3 sụt giảm."
       },
       {
        "id": "o3_2",
@@ -2139,12 +2237,12 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Để Elyssa rời đi tạo khoảng trống lớn trong doanh thu quý",
+       "text": "Giữ sạch hồ sơ tuân thủ nhưng việc mất MegaVelocity buộc bạn phải chật vật tìm khách hàng châu Á thay thế."
       }
      ],
      "label": "Để cô ấy rời đi và báo cáo hội đồng về kênh bị mất",
-     "tradeoff": "Để cô ấy rời đi và báo cáo hội đồng về kênh bị mất",
+     "tradeoff": "Bảo vệ chuẩn mực quản trị tuyệt đối, chấp nhận hụt doanh thu quý này.",
      "deltas": {},
      "next": "b3a"
     }
@@ -2170,7 +2268,7 @@
     }
    ],
    "scene": {
-    "caption": "b2b"
+    "caption": "Giá thầu cạnh tranh"
    },
    "why": {
     "text": "",
@@ -2182,14 +2280,17 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "b2b"
+   "title": "Giá thầu cạnh tranh",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "b3a": {
    "narrative": "Cuộc kiểm toán khép lại trong sạch, nhưng Elyssa gửi một tin nhắn cuối: cô sẽ giữ kênh chỉ nếu Jaycent gặp riêng cô, không luật sư, không ghi chú. Chủ tịch hội đồng cảnh báo anh rằng hình ảnh sẽ là thảm họa. Elyssa chờ ở cổng sân bay với đơn hàng đã ký trong tay.",
    "choices": [
     {
      "id": "c1",
-     "text": "Meet Elyssa alone and state the boundary face to face",
      "artObj": "dual_clock",
      "outcomes": [
       {
@@ -2211,8 +2312,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Gặp riêng tại cổng bay vạch rõ ranh giới, giữ được đơn hàng",
+       "text": "Nhìn thẳng vào mắt Elyssa tại cổng bay giúp bạn đặt ra lằn ranh dứt khoát. Cô lặng lẽ ký đơn hàng rồi lên máy bay."
       },
       {
        "id": "o1_2",
@@ -2233,18 +2334,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Cuộc gặp không nhân chứng tại sân bay gây báo động hội đồng",
+       "text": "Gặp riêng không luật sư giúp lấy được chữ ký, nhưng bức ảnh tại phòng chờ đã đến tay chủ tịch hội đồng trước khi bạn hạ cánh."
       }
      ],
      "label": "Gặp riêng Elyssa và nêu rõ ranh giới trực tiếp",
-     "tradeoff": "Gặp riêng Elyssa và nêu rõ ranh giới trực tiếp",
+     "tradeoff": "Chốt ranh giới mặt đối mặt không mơ hồ, nhưng rất dễ bị hiểu lầm nếu lộ tin.",
      "deltas": {},
      "next": "b4"
     },
     {
      "id": "c2",
-     "text": "Send counsel instead and accept the deal may die",
      "artObj": "silicon_wafer",
      "outcomes": [
       {
@@ -2266,8 +2366,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Cử luật sư đi thay giữ an toàn pháp lý nhưng đơn hàng bị cắt nửa",
+       "text": "Để cố vấn pháp lý ra sân bay loại bỏ mọi rủi ro, nhưng Elyssa chỉ chịu ký một nửa số lượng GPU ban đầu."
       },
       {
        "id": "o2_2",
@@ -2288,18 +2388,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Thấy luật sư thay vì bạn, Elyssa xé bản nháp ngay tại cổng",
+       "text": "Khi chỉ có luật sư xuất hiện, Elyssa xé đôi bản thảo hợp đồng và lên máy bay mà không ký kết gì."
       }
      ],
      "label": "Cử luật sư thay mặt và chấp nhận thương vụ có thể đổ vỡ",
-     "tradeoff": "Cử luật sư thay mặt và chấp nhận thương vụ có thể đổ vỡ",
+     "tradeoff": "Giữ lá chắn pháp lý hoàn hảo ngay cả khi thương vụ 4 tỷ USD tan vỡ.",
      "deltas": {},
      "next": "b4"
     },
     {
      "id": "c3",
-     "text": "Call Elyssa and propose a public, witnessed signing",
      "artObj": "wedding_rings",
      "outcomes": [
       {
@@ -2321,8 +2420,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Ký công khai có nhân chứng tại sân bay cứu vãn hợp đồng",
+       "text": "Đề xuất ký công khai có nhân chứng tại trung tâm thương mại sân bay giúp xóa bỏ nghi ngờ mà vẫn giữ được đơn hàng chính."
       },
       {
        "id": "o3_2",
@@ -2343,12 +2442,12 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Yêu cầu ký công khai khiến Elyssa trì hoãn để cân nhắc đối thủ",
+       "text": "Việc đòi có nhân chứng đạt chuẩn quản trị, nhưng Elyssa hoãn ký để hội đồng của cô xem xét thêm chào giá đối thủ."
       }
      ],
      "label": "Gọi cho Elyssa và đề xuất một buổi ký công khai có nhân chứng",
-     "tradeoff": "Gọi cho Elyssa và đề xuất một buổi ký công khai có nhân chứng",
+     "tradeoff": "Ép mọi thứ ra ánh sáng công khai, từ bỏ mọi khoảng lùi riêng tư.",
      "deltas": {},
      "next": "b4"
     }
@@ -2374,7 +2473,7 @@
     }
    ],
    "scene": {
-    "caption": "b3a"
+    "caption": "Qua kiểm toán và lời mời cuối"
    },
    "why": {
     "text": "",
@@ -2386,14 +2485,26 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "b3a"
+   "title": "Qua kiểm toán và lời mời cuối",
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ],
+   "variants": [
+    {
+     "id": "b3a_v1",
+     "if": {
+      "flag": "signed_midnight_sheet"
+     },
+     "title": "Qua kiểm toán và lời mời cuối (Áp lực cao)"
+    }
+   ]
   },
   "b4": {
    "narrative": "Cuối quý. Kênh MegaVelocity sống sót trên giấy, mỏng hơn trước. Elyssa ký với một đối thủ cho khối lượng tràn. Ở nhà, Jaycent thấy bàn ăn đặt cho hai người, và vợ/chồng anh không nói gì về Singapore. Hồ sơ kiểm toán nằm đóng. Anh tự hỏi ranh giới ấy thực sự đã mua được gì.",
    "choices": [
     {
      "id": "c1",
-     "text": "Recommit to the marriage and hand MegaVelocity to a deputy",
      "artObj": "split_heart_glass",
      "outcomes": [
       {
@@ -2415,8 +2526,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Bàn giao kênh cho cấp phó, sưởi ấm lại bàn ăn gia đình",
+       "text": "Bạn giao MegaVelocity cho một phó chủ tịch tin cậy và ngồi xuống ăn tối cùng Linda. Sự ấm áp chân thành đã trở lại."
       },
       {
        "id": "o1_2",
@@ -2437,18 +2548,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Hôn nhân hàn gắn nhưng đơn hàng mở rộng ở Singapore sụt giảm",
+       "text": "Lùi lại giúp giữ vững cuộc hôn nhân 30 năm, dù cấp phó của bạn để vuột mất một nửa lượng mở rộng ở khu vực."
       }
      ],
      "label": "Tái cam kết với cuộc hôn nhân và giao MegaVelocity cho một cấp phó",
-     "tradeoff": "Tái cam kết với cuộc hôn nhân và giao MegaVelocity cho một cấp phó",
+     "tradeoff": "Hàn gắn mái ấm và bàn giao êm thấm, mất đi kết nối sâu sát hằng ngày.",
      "deltas": {},
      "next": "@end"
     },
     {
      "id": "c2",
-     "text": "Keep the channel and accept the cold personal cost",
      "artObj": "stage_mic",
      "outcomes": [
       {
@@ -2470,8 +2580,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Doanh thu châu Á đạt đỉnh nhưng bữa tối ở nhà lạnh lẽo",
+       "text": "Trực tiếp giữ kênh MegaVelocity giúp sản lượng GPU lập kỷ lục, nhưng không khí gia đình đóng băng trong im lặng xã giao."
       },
       {
        "id": "o2_2",
@@ -2492,18 +2602,17 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Giữ được công việc sạch sẽ nhưng đánh mất niềm vui sống",
+       "text": "Bạn chứng minh mình vừa tuân thủ vừa giữ được kênh bán, nhưng mỗi buổi tối trống trải đều nhắc nhở cái giá phải trả."
       }
      ],
      "label": "Giữ kênh và chấp nhận cái giá cá nhân lạnh lẽo",
-     "tradeoff": "Giữ kênh và chấp nhận cái giá cá nhân lạnh lẽo",
+     "tradeoff": "Tối đa hóa công suất chip châu Á, để lại khoảng lạnh kéo dài trong hôn nhân.",
      "deltas": {},
      "next": "@end"
     },
     {
      "id": "c3",
-     "text": "Publish the full compliance record and let the market judge",
      "artObj": "silicon_wafer",
      "outcomes": [
       {
@@ -2525,8 +2634,8 @@
         "marriage_stability": 8,
         "board_confidence": -5
        },
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Công bố toàn bộ hồ sơ kiểm toán thiết lập chuẩn mực mới",
+       "text": "Công khai báo cáo tuân thủ giúp dập tắt chỉ trích từ Thượng viện, dù giới phân tích vẫn bàn tán về sự rạn nứt ngầm."
       },
       {
        "id": "o3_2",
@@ -2547,12 +2656,12 @@
         "board_confidence": -7,
         "export_compliance": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Minh bạch làm hài lòng thanh tra nhưng phơi bày vết xước riêng",
+       "text": "Đưa mọi thứ ra ánh sáng giúp qua cửa kiểm toán, nhưng cả Elyssa lẫn Linda đều khó chịu khi căng thẳng riêng bị soi mói."
       }
      ],
      "label": "Công bố toàn bộ hồ sơ tuân thủ và để thị trường phán xét",
-     "tradeoff": "Công bố toàn bộ hồ sơ tuân thủ và để thị trường phán xét",
+     "tradeoff": "Chứng minh sự trong sạch với cơ quan quản lý, phơi bày ma sát nội bộ trước thị trường.",
      "deltas": {},
      "next": "@end"
     }
@@ -2581,7 +2690,7 @@
     }
    ],
    "scene": {
-    "caption": "b4"
+    "caption": "Chốt sổ cuối quý"
    },
    "why": {
     "text": "",
@@ -2593,7 +2702,10 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "b4"
+   "title": "Chốt sổ cuối quý",
+   "mechanic": [
+    "risk_management"
+   ]
   },
   "c1": {
    "id": "c1",
@@ -2606,11 +2718,10 @@
    "choices": [
     {
      "id": "c1",
-     "text": "Hand oversight to independent executives and brief the board fully.",
      "artObj": "handshake_split",
      "next": "c2a",
      "label": "Giao quyền giám sát cho các giám đốc điều hành độc lập và báo cáo đầy đủ cho hội đồng.",
-     "tradeoff": "Giao quyền giám sát cho các giám đốc điều hành độc lập và báo cáo đầy đủ cho hội đồng.",
+     "tradeoff": "Xóa bỏ xung đột lợi ích tức thì, chịu sụt giảm doanh thu hai quý liên tiếp.",
      "deltas": {},
      "outcomes": [
       {
@@ -2632,8 +2743,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Giám đốc độc lập tiếp quản, hội đồng thở phào nhẹ nhõm",
+       "text": "Chuyển giao giám sát cho lãnh đạo độc lập được hội đồng đánh giá cao về kỷ luật, dù dự báo doanh thu quý 3 giảm."
       },
       {
        "id": "o1_2",
@@ -2654,18 +2765,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Rút lui dứt khoát xóa xung đột nhưng doanh thu chững hai quý",
+       "text": "Chuyển giao sạch sẽ giúp hết rủi ro, nhưng MegaVelocity chậm triển khai trong lúc làm quen với đội ngũ quản lý mới."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Open parallel talks with alternative regional cloud partners first.",
      "artObj": "dual_clock",
      "next": "c2b",
      "label": "Mở các cuộc đàm phán song song với các đối tác đám mây khu vực thay thế trước tiên.",
-     "tradeoff": "Mở các cuộc đàm phán song song với các đối tác đám mây khu vực thay thế trước tiên.",
+     "tradeoff": "Tạo thế cân bằng từ đối tác mới trước, dễ khiến Elyssa thấy bị phản bội.",
      "deltas": {},
      "outcomes": [
       {
@@ -2687,8 +2797,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Đàm phán song song với đối tác đám mây khác tạo đòn bẩy dự phòng",
+       "text": "Mở kênh với hai nhà cung cấp khu vực khác giúp Nuvidia có phương án thay thế vững chắc nếu Singapore biến động."
       },
       {
        "id": "o2_2",
@@ -2709,18 +2819,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Tìm đối tác dự phòng khiến Elyssa tự ái và phòng thủ",
+       "text": "Biết bạn đàm phán song song với hãng khác khiến Elyssa trở nên lạnh nhạt và bắt đầu tìm kiếm nguồn chip dự phòng."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Ask Elyssa to name her own independent successor.",
      "artObj": "secret_chat",
      "next": "c2b",
      "label": "Yêu cầu Elyssa tự chỉ định người kế nhiệm độc lập của cô ấy.",
-     "tradeoff": "Yêu cầu Elyssa tự chỉ định người kế nhiệm độc lập của cô ấy.",
+     "tradeoff": "Giữ mạch kinh doanh khéo léo nhưng mất quyền trực tiếp điều phối.",
      "deltas": {},
      "outcomes": [
       {
@@ -2742,8 +2851,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Để Elyssa chọn người điều phối độc lập giữ sự êm thấm",
+       "text": "Để Elyssa đề xuất một đại diện độc lập giúp giữ thiện chí đôi bên mà bạn vẫn tách khỏi chuỗi phê duyệt."
       },
       {
        "id": "o3_2",
@@ -2764,8 +2873,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Người do Elyssa chọn vẫn bị kiểm toán đặt dấu hỏi độc lập",
+       "text": "Việc để Elyssa chọn người thay thế giữ nhịp giao hàng tốt, nhưng kiểm toán vẫn nghi ngờ tính độc lập thực sự của nhân sự này."
       }
      ]
     }
@@ -2800,7 +2909,7 @@
     }
    ],
    "scene": {
-    "caption": "c1"
+    "caption": "Chuyển giao quyền giám sát"
    },
    "why": {
     "text": "",
@@ -2812,7 +2921,30 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "c1"
+   "title": "Chuyển giao quyền giám sát",
+   "mechanic": [
+    "negotiation",
+    "time_pressure"
+   ],
+   "deadline": "Tối nay",
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "Không còn dư địa cho sụt giảm",
+     "narrative": "Với nền đệm tài chính mỏng, việc giao quyền giám sát MegaVelocity có thể làm hụt doanh thu quý ngay lập tức. Nhưng hội đồng đòi hỏi cấu trúc sạch trước giờ kiểm toán."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "title": "Kích hoạt đối tác song song",
+     "narrative": "Mạng lưới quan hệ mạnh giúp bạn mở đàm phán dự phòng ở Tokyo và Seoul chỉ sau một đêm. Rời ghế giám sát MegaVelocity vẫn tiếc, nhưng bạn có phương án thay thế thực sự."
+    }
+   ]
   },
   "c2a": {
    "id": "c2a",
@@ -2826,11 +2958,10 @@
    "choices": [
     {
      "id": "c1",
-     "text": "Hold the clean line and let the audit speak for itself.",
      "artObj": "shield_boundary",
      "next": "c3a",
      "label": "Giữ vững đường lối trong sạch và để cuộc kiểm toán tự lên tiếng.",
-     "tradeoff": "Giữ vững đường lối trong sạch và để cuộc kiểm toán tự lên tiếng.",
+     "tradeoff": "Để kết quả kiểm toán tự chứng minh, chấp nhận tin đồn báo chí tạm thời.",
      "deltas": {},
      "outcomes": [
       {
@@ -2852,8 +2983,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Số liệu kiểm toán sạch dập tắt tin đồn thị trường",
+       "text": "Không đôi co với báo chí, báo cáo tuân thủ không tì vết quý 3 tự lên tiếng mạnh mẽ hơn mọi lời đồn."
       },
       {
        "id": "o1_2",
@@ -2874,18 +3005,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Im lặng giữ thể diện nhưng để tin đồn kéo dài thêm nhiều tuần",
+       "text": "Giữ im lặng giúp bảo toàn hình ảnh hội đồng, nhưng tin đồn rạn nứt tại Singapore vẫn âm ỉ trên mặt báo."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Reassure the board with a public governance statement.",
      "artObj": "gavel_subpoena",
      "next": "c4",
      "label": "Trấn an hội đồng bằng một tuyên bố quản trị công khai.",
-     "tradeoff": "Trấn an hội đồng bằng một tuyên bố quản trị công khai.",
+     "tradeoff": "Trấn an cổ đông lớn nhanh chóng, đồng thời kéo sự chú ý về Singapore.",
      "deltas": {},
      "outcomes": [
       {
@@ -2907,8 +3037,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Tuyên bố quản trị giúp các quỹ đầu tư lớn yên tâm",
+       "text": "Thông cáo quản trị rõ ràng từ hội đồng ngăn làn sóng bán tháo và định hình cuộc chuyển giao là bước đi chuyên nghiệp."
       },
       {
        "id": "o2_2",
@@ -2929,18 +3059,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Thông cáo công khai vô tình kéo báo chí soi kỹ vụ Singapore",
+       "text": "Việc lên tiếng trấn an cổ đông lại khiến phóng viên tò mò đào sâu lý do bạn đột ngột rút khỏi MegaVelocity."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Quietly ask Elyssa to vouch for the restructure.",
      "artObj": "secret_chat",
      "next": "c4",
      "label": "Lặng lẽ nhờ Elyssa bảo chứng cho việc tái cơ cấu.",
-     "tradeoff": "Lặng lẽ nhờ Elyssa bảo chứng cho việc tái cơ cấu.",
+     "tradeoff": "Mượn uy tín của Elyssa dập nghi ngờ, vô tình mang thêm món nợ ân tình.",
      "deltas": {},
      "outcomes": [
       {
@@ -2962,8 +3091,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Elyssa lên tiếng ủng hộ giúp cổ phiếu ổn định nhưng mang nợ ân tình",
+       "text": "Nhờ Elyssa xác nhận ủng hộ tái cấu trúc giúp trấn an giới phân tích, nhưng bạn lại mang thêm món nợ cá nhân với cô."
       },
       {
        "id": "o3_2",
@@ -2984,8 +3113,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Nhờ cậy riêng tư có nguy cơ làm hỏng tư cách tự rút lui",
+       "text": "Liên hệ riêng để Elyssa bảo chứng giải quyết xong truyền thông, nhưng luật sư cảnh báo điều đó làm suy yếu tính độc lập."
       }
      ]
     }
@@ -3020,7 +3149,7 @@
     }
    ],
    "scene": {
-    "caption": "c2a"
+    "caption": "Tin đồn trên báo ngành"
    },
    "why": {
     "text": "",
@@ -3032,7 +3161,11 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "c2a"
+   "title": "Tin đồn trên báo ngành",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "c2b": {
    "id": "c2b",
@@ -3046,11 +3179,10 @@
    "choices": [
     {
      "id": "c1",
-     "text": "Keep both partners and split the channel cleanly.",
      "artObj": "handshake_split",
      "next": "c3a",
      "label": "Giữ cả hai đối tác và phân chia kênh rạch ròi.",
-     "tradeoff": "Giữ cả hai đối tác và phân chia kênh rạch ròi.",
+     "tradeoff": "Phân tán rủi ro phụ thuộc một đối tác, giảm đặc quyền của MegaVelocity.",
      "deltas": {},
      "outcomes": [
       {
@@ -3072,8 +3204,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Chia tách kênh châu Á giúp cân bằng rủi ro phụ thuộc",
+       "text": "Giữ cả MegaVelocity lẫn các đối tác đám mây mới tạo nên mạng lưới phân phối đa cực an toàn hơn."
       },
       {
        "id": "o1_2",
@@ -3094,18 +3226,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Mất độc quyền khiến MegaVelocity giảm nhiệt hợp tác",
+       "text": "Đa dạng hóa đối tác giúp an toàn dài hạn, nhưng Elyssa thu hẹp các chiến dịch ra mắt chung với Nuvidia."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Offer MegaVelocity a non-voting advisory seat to stay close.",
      "artObj": "term_sheet",
      "next": "c4",
      "label": "Đề nghị MegaVelocity một ghế cố vấn không có quyền biểu quyết để giữ quan hệ.",
-     "tradeoff": "Đề nghị MegaVelocity một ghế cố vấn không có quyền biểu quyết để giữ quan hệ.",
+     "tradeoff": "Giữ quan hệ lịch thiệp nhưng ghế cố vấn vẫn dễ bị soi xét xung đột.",
      "deltas": {},
      "outcomes": [
       {
@@ -3127,8 +3258,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Ghế cố vấn không biểu quyết giữ hòa khí nhưng gây dị nghị",
+       "text": "Trao ghế cố vấn không có quyền bỏ phiếu giữ quan hệ êm đẹp với Elyssa, dù vài giám đốc vẫn nhíu mày nghi ngại."
       },
       {
        "id": "o2_2",
@@ -3149,18 +3280,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Đề nghị ghế cố vấn lập tức bị thanh tra Thượng viện soi xét",
+       "text": "Việc giữ Elyssa ở gần bằng ghế cố vấn khiến kiểm toán Thượng viện đặt câu hỏi về ảnh hưởng ngầm."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Let Elyssa keep the channel and step back personally.",
      "artObj": "split_heart_glass",
      "next": "c4",
      "label": "Để Elyssa giữ kênh và cá nhân lùi lại.",
-     "tradeoff": "Để Elyssa giữ kênh và cá nhân lùi lại.",
+     "tradeoff": "Khép lại hoàn toàn chương riêng tư, chọn ranh giới dứt khoát.",
      "deltas": {},
      "outcomes": [
       {
@@ -3182,8 +3312,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Rút lui hoàn toàn về cá nhân giúp giữ trọn hôn nhân và nguyên tắc",
+       "text": "Để Elyssa giữ kênh làm việc thuần túy với cấp phó giúp cắt đứt dứt khoát. Vợ bạn thở phào nhẹ nhõm ngay tại bàn ăn."
       },
       {
        "id": "o3_2",
@@ -3204,8 +3334,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Khép lại chương riêng tư khiến tăng trưởng kênh đi vào quỹ đạo phẳng",
+       "text": "Đóng cánh cửa cá nhân giúp bảo toàn quản trị và hôn nhân, còn MegaVelocity chỉ duy trì giao dịch thuần túy."
       }
      ]
     }
@@ -3240,7 +3370,7 @@
     }
    ],
    "scene": {
-    "caption": "c2b"
+    "caption": "Thử nghiệm song song"
    },
    "why": {
     "text": "",
@@ -3252,7 +3382,11 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "c2b"
+   "title": "Thử nghiệm song song",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "c3a": {
    "id": "c3a",
@@ -3266,11 +3400,10 @@
    "choices": [
     {
      "id": "c1",
-     "text": "Publish the clean governance report and close the loop.",
      "artObj": "gavel_subpoena",
      "next": "c4",
      "label": "Công bố báo cáo quản trị trong sạch và khép lại vòng việc.",
-     "tradeoff": "Công bố báo cáo quản trị trong sạch và khép lại vòng việc.",
+     "tradeoff": "Khẳng định uy tín quản trị sạch, khóa chặt quyết định bàn giao không thể đảo ngược.",
      "deltas": {},
      "outcomes": [
       {
@@ -3292,8 +3425,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Công bố báo cáo quản trị sạch sẽ khép lại sóng gió",
+       "text": "Báo cáo kiểm toán không sai phạm nhận được sự tán thưởng tuyệt đối từ hội đồng và khép lại mọi nghi kỵ."
       },
       {
        "id": "o1_2",
@@ -3314,18 +3447,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Khép lại hồ sơ hoàn hảo nhưng để lại khoảng lặng riêng tư",
+       "text": "Báo cáo công khai chứng minh Nuvidia trong sạch, nhưng những dòng chữ lạnh lẽo nhắc bạn về những gì đã khép lại."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Keep the alternative cloud pilots running as insurance.",
      "artObj": "compass_node",
      "next": "c4",
      "label": "Tiếp tục chạy các thử nghiệm đám mây thay thế như một biện pháp bảo hiểm.",
-     "tradeoff": "Tiếp tục chạy các thử nghiệm đám mây thay thế như một biện pháp bảo hiểm.",
+     "tradeoff": "Giữ lưới an toàn đa đối tác, nhân đôi chi phí vận hành và điều phối.",
      "deltas": {},
      "outcomes": [
       {
@@ -3347,8 +3479,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Duy trì các đối tác đám mây dự phòng bảo hiểm cho chuỗi cung ứng",
+       "text": "Giữ các dự án thử nghiệm khu vực chạy song song giúp giảm phụ thuộc và giữ thế chủ động cho Nuvidia."
       },
       {
        "id": "o2_2",
@@ -3369,18 +3501,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Chạy song song nhiều đối tác bảo hiểm làm tăng gánh nặng vận hành",
+       "text": "Duy trì dự phòng giúp an toàn nhưng tiêu tốn gấp đôi nguồn lực hỗ trợ kỹ thuật của đội ngũ."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Call Elyssa once, as a colleague, to thank her.",
      "artObj": "secret_chat",
      "next": "c4",
      "label": "Gọi cho Elyssa một lần, với tư cách đồng nghiệp, để cảm ơn cô ấy.",
-     "tradeoff": "Gọi cho Elyssa một lần, với tư cách đồng nghiệp, để cảm ơn cô ấy.",
+     "tradeoff": "Lời cảm ơn đúng mực như đồng nghiệp, để lại chút dư âm kín đáo.",
      "deltas": {},
      "outcomes": [
       {
@@ -3402,8 +3533,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Cuộc gọi cảm ơn ngắn với tư cách đồng nghiệp khép lại nhẹ nhàng",
+       "text": "Một cuộc gọi ban ngày ngắn gọn để cảm ơn Elyssa như hai người đồng nghiệp giữ trọn sự tôn trọng cho cả hai phía."
       },
       {
        "id": "o3_2",
@@ -3424,8 +3555,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Nghe giọng Elyssa nhẹ nhõm khi chia tay gợi chút bâng khuâng",
+       "text": "Thấy Elyssa thanh thản thay vì trách móc giúp bạn yên lòng, dù sau khi cúp máy vẫn lặng người nhìn ra cửa sổ."
       }
      ]
     }
@@ -3460,7 +3591,7 @@
     }
    ],
    "scene": {
-    "caption": "c3a"
+    "caption": "Kiểm toán sạch bóng"
    },
    "why": {
     "text": "",
@@ -3472,7 +3603,11 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "c3a"
+   "title": "Kiểm toán sạch bóng",
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ]
   },
   "c4": {
    "id": "c4",
@@ -3486,11 +3621,10 @@
    "choices": [
     {
      "id": "c1",
-     "text": "Board the flight and close the quarter clean.",
      "artObj": "stock_candle",
      "next": "@end",
      "label": "Lên máy bay và khép lại quý gọn gàng.",
-     "tradeoff": "Lên máy bay và khép lại quý gọn gàng.",
+     "tradeoff": "Khép lại quý kinh doanh gọn ghẽ, bỏ lại mọi giả định dang dở ở Singapore.",
      "deltas": {},
      "outcomes": [
       {
@@ -3512,8 +3646,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Chuyến bay cất cánh đúng giờ, khép lại một quý sạch sẽ",
+       "text": "Bạn thắt dây an toàn bay về nhà với hồ sơ kiểm toán sạch, doanh thu châu Á phục hồi và hội đồng tin tưởng."
       },
       {
        "id": "o1_2",
@@ -3534,18 +3668,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Khép lại quý làm việc vững vàng, bỏ lại câu hỏi ngỏ sau lưng",
+       "text": "Lên chuyến bay hoàn tất màn xử lý khủng hoảng mẫu mực, dù đường chân trời Singapore vẫn gợi chút nuối tiếc."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Send your wife a message before takeoff.",
      "artObj": "wedding_rings",
      "next": "@end",
      "label": "Gửi vợ một tin nhắn trước giờ cất cánh.",
-     "tradeoff": "Gửi vợ một tin nhắn trước giờ cất cánh.",
+     "tradeoff": "Đặt gia đình lên trước giờ cất cánh, chấp nhận cái giá thầm lặng đã trả.",
      "deltas": {},
      "outcomes": [
       {
@@ -3567,8 +3700,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Tin nhắn trước giờ bay đặt cuộc hôn nhân 30 năm lên hàng đầu",
+       "text": "Nhắn tin cho Linda trước khi đóng cửa khoang máy bay khẳng định điểm tựa thật sự sau tất cả cái giá đã trả."
       },
       {
        "id": "o2_2",
@@ -3589,18 +3722,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Lời hồi âm ngắn của Linda nhắc rằng xây lại niềm tin cần thời gian",
+       "text": "Linda nhắn lại vài chữ giản dị trước giờ cất cánh, nhắc bạn rằng hàn gắn đời thường dài hơn một kỳ kiểm toán."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Forward Elyssa's successor the final term sheet.",
      "artObj": "offer_letter",
      "next": "@end",
      "label": "Chuyển tiếp bản điều khoản cuối cùng cho người kế nhiệm của Elyssa.",
-     "tradeoff": "Chuyển tiếp bản điều khoản cuối cùng cho người kế nhiệm của Elyssa.",
+     "tradeoff": "Hoàn tất chuyển giao thể chế suôn sẻ, trao người đồng hành thân nhất cho người khác.",
      "deltas": {},
      "outcomes": [
       {
@@ -3622,8 +3754,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Chuyển bản điều khoản cuối cho người kế nhiệm của Elyssa",
+       "text": "Gửi văn bản cuối cùng cho người phụ trách mới ở MegaVelocity hoàn tất quá trình chuyển giao thể chế hoàn chỉnh."
       },
       {
        "id": "o3_2",
@@ -3644,8 +3776,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Chuyển giao suôn sẻ đánh dấu chấm hết cho liên minh cá nhân",
+       "text": "Gửi tài liệu cuối cùng củng cố cầu nối thương mại bền vững, đồng thời chính thức khép lại mối liên hệ riêng tư."
       }
      ]
     }
@@ -3680,7 +3812,7 @@
     }
    ],
    "scene": {
-    "caption": "c4"
+    "caption": "Giờ khởi hành ở cổng bay"
    },
    "why": {
     "text": "",
@@ -3692,7 +3824,106 @@
     "career",
     "jaycent_elyssa"
    ],
-   "title": "c4"
+   "title": "Giờ khởi hành ở cổng bay",
+   "mechanic": [
+    "risk_management"
+   ]
+  },
+  "je_sh_press": {
+   "id": "je_sh_press",
+   "chapter": "Biến cố thế giới · Báo ngành",
+   "title": "Báo ngành rò rỉ lịch trình Singapore",
+   "narrative": "Một bản tin công nghệ tung ra đoạn lịch trình rò rỉ nối các chuyến đi Singapore của bạn với lô GPU chưa kiểm toán của MegaVelocity. Chỉ trong hai mươi phút, hai thành viên hội đồng đòi họp khẩn giữa lúc điện thoại từ nhà đổ chuông.",
+   "prompt": "Bạn phản ứng thế nào trước giờ mở cửa thị trường?",
+   "scene": {
+    "caption": "Ánh nắng sớm xuyên qua phòng họp kính khi tin nóng hiện lên trên điện thoại."
+   },
+   "why": {
+    "text": "Tin rò rỉ thu hẹp thời gian xử lý quản trị; hồ sơ minh bạch luôn bền hơn ứng biến miệng.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "boardroom",
+   "action": "talk_table",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Công bố hiến chương kênh và rút khỏi khâu định giá",
+     "tradeoff": "Làm dịu cơ quan quản lý nhanh chóng, đánh đổi sự nồng ấm với đối tác.",
+     "deltas": {
+      "board_confidence": 6,
+      "export_compliance": 8,
+      "asian_revenue": -5
+     },
+     "flags": [
+      "press_disclosed"
+     ],
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "Hiến chương giúp hội đồng giữ bình tĩnh",
+       "text": "Kiểm toán viên chấp nhận bản ghi nhớ, dù phía Elyssa nhận ra khoảng cách đột ngột.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "Thị trường vẫn bàn tán tin đồn",
+       "text": "Cổ phiếu ổn định, nhưng giới phân tích tiếp tục soi lịch trình Singapore.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "Bác bỏ như chuyến công tác thường lệ và tiếp tục thúc đẩy",
+     "tradeoff": "Giữ tốc độ doanh thu ngắn hạn, làm tăng nghi ngờ kiểm toán.",
+     "deltas": {
+      "asian_revenue": 5,
+      "export_compliance": -7,
+      "personal_leverage": 6
+     },
+     "flags": [
+      "press_deflected"
+     ],
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "Đội ngũ bán hàng tiếp tục giao chip",
+       "text": "MegaVelocity tạm thời hài lòng, trong khi luật sư tuân thủ soạn thư cảnh báo.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "Phóng viên đào sâu nhật ký lịch hẹn",
+       "text": "Đến trưa, câu hỏi tiếp theo đã rơi vào hộp thư trợ lý của Linda.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -4113,5 +4344,94 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "je_sh_press",
+   "before": "a3a"
+  },
+  {
+   "event": "je_sh_press",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_je_sh_press",
+   "eventId": "je_sh_press",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ],
+ "profileEffects": [
+  {
+   "if": {
+    "profile": {
+     "disclosure_stance": "full"
+    }
+   },
+   "deltas": {
+    "board_confidence": 8,
+    "personal_leverage": -6
+   },
+   "flags": [
+    "board_prebriefed"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "disclosure_stance": "none"
+    }
+   },
+   "deltas": {
+    "board_confidence": -6,
+    "personal_leverage": 8
+   },
+   "flags": [
+    "secret_exposure_high"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "elyssa_read": "leverage"
+    }
+   },
+   "deltas": {
+    "personal_leverage": 6,
+    "export_compliance": -4
+   }
+  },
+  {
+   "if": {
+    "flag": "p_network_strong"
+   },
+   "deltas": {
+    "board_confidence": 5,
+    "asian_revenue": 4
+   }
+  },
+  {
+   "if": {
+    "flag": "p_runway_tight"
+   },
+   "deltas": {
+    "personal_leverage": 6
+   }
+  }
+ ]
 }

@@ -12,9 +12,54 @@ const fail = (m) => { bad++; console.log("FAIL", m); };
 
 const MIN_NODES = { career: 30, startup: 32, masters: 36 };
 const BANNED = ["recommended", "best choice", "% of people"];
+const RAW_SNAKE_RE = /\b[a-z]+_[a-z0-9_]+\b/g;
 const normText = (s) => String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
 const seenNarratives = new Map();
 const seenChoiceSets = new Map();
+
+function checkProseNoRawTokens(caseId, k) {
+  const checkStr = (fieldPath, val) => {
+    if (typeof val !== "string" || !val) return;
+    const cleaned = val.replace(/\{[a-zA-Z0-9_]+\}/g, "");
+    const matches = cleaned.match(RAW_SNAKE_RE);
+    if (matches && matches.length) {
+      fail(`${caseId} (${fieldPath}): raw internal token(s) in prose: ${matches.join(", ")}`);
+    }
+  };
+  checkStr("title", k.title);
+  checkStr("question", k.question);
+  checkStr("blurb", k.blurb);
+  (k.indicators || []).forEach((ind, i) => {
+    checkStr(`indicators[${i}].label`, ind.label);
+    checkStr(`indicators[${i}].hint`, ind.hint);
+  });
+  (k.paths || []).forEach((p, i) => {
+    ["title", "label", "subtitle", "prologue", "summary", "desc"].forEach((f) => checkStr(`paths[${i}].${f}`, p[f]));
+    ["best", "costs", "assumptions"].forEach((f) => (p[f] || []).forEach((s, j) => checkStr(`paths[${i}].${f}[${j}]`, s)));
+  });
+  for (const [eid, ev] of Object.entries(k.events || {})) {
+    ["title", "chapter", "narrative", "prompt", "deadline", "subtitle"].forEach((f) => checkStr(`events.${eid}.${f}`, ev[f]));
+    if (ev.scene) checkStr(`events.${eid}.scene.caption`, ev.scene.caption);
+    if (ev.why) checkStr(`events.${eid}.why.text`, ev.why.text);
+    (ev.variants || []).forEach((v, vi) => {
+      checkStr(`events.${eid}.variants[${vi}].title`, v.title);
+      checkStr(`events.${eid}.variants[${vi}].narrative`, v.narrative);
+    });
+    (ev.choices || []).forEach((c, ci) => {
+      ["label", "text", "tradeoff"].forEach((f) => checkStr(`events.${eid}.choices[${ci}].${f}`, c[f]));
+      (c.outcomes || []).forEach((o, oi) => {
+        ["title", "text", "summary"].forEach((f) => checkStr(`events.${eid}.choices[${ci}].outcomes[${oi}].${f}`, o[f]));
+      });
+      (c.delayedEffects || []).forEach((d, di) => {
+        ["title", "text"].forEach((f) => checkStr(`events.${eid}.choices[${ci}].delayedEffects[${di}].${f}`, d[f]));
+      });
+    });
+  }
+  (k.endings || []).forEach((e, i) => {
+    ["title", "subtitle", "summary", "body", "fitWhen", "watchOut"].forEach((f) => checkStr(`endings[${i}].${f}`, e[f]));
+    (e.takeaways || []).forEach((tk, j) => checkStr(`endings[${i}].takeaways[${j}]`, tk));
+  });
+}
 
 const caseFiles = fs.readdirSync(dir).filter((x) => x.endsWith(".json") && x !== "index.json" && x !== "catalog.json").sort();
 const catPath = path.join(dir, "catalog.json");
@@ -63,6 +108,7 @@ for (const f of caseFiles) {
     fail(`${k.id}: contains forbidden 'probability of success'`);
   }
   for (const b of BANNED) if (lower.includes(b)) fail(`${k.id}: contains banned phrase '${b}'`);
+  checkProseNoRawTokens(k.id, k);
 
   for (const e of E.validateCase(k)) fail(`${k.id}: ${e}`);
 

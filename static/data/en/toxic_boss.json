@@ -277,6 +277,17 @@
        ],
        "next": "a2a"
       }
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "energy_reserve": -7,
+        "boundary_strength": -4
+       },
+       "title": "Late-night ping pattern triggers burnout echo",
+       "text": "Two weeks later, unchallenged scope creep drains your evening recovery and interview prep."
+      }
      ]
     },
     {
@@ -339,6 +350,9 @@
        ],
        "next": "a2a"
       }
+     ],
+     "flags": [
+      "documented_scope"
      ]
     },
     {
@@ -414,7 +428,12 @@
    "tags": [
     "career",
     "toxic_boss"
-   ]
+   ],
+   "mechanic": [
+    "conflict_resolution",
+    "multi_stage"
+   ],
+   "deadline": "Monday Check-In"
   },
   "a2a": {
    "id": "a2a",
@@ -622,6 +641,44 @@
        "next": "a4"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "label": "Use written log & market offers to reset scope formally",
+     "tradeoff": "Enforces realistic hours with calm documentation instead of emotion.",
+     "if": {
+      "any": [
+       {
+        "flag": "documented_scope"
+       },
+       {
+        "min": {
+         "market_leverage": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "boundary_strength": 7,
+      "market_leverage": 5
+     },
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Written record shifts power quietly",
+       "text": "Your timestamped delivery log leaves your manager zero room to dispute boundaries.",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
+     "next": "a3a"
     }
    ],
    "anim": [
@@ -634,6 +691,10 @@
    "tags": [
     "career",
     "toxic_boss"
+   ],
+   "mechanic": [
+    "info_discovery",
+    "negotiation"
    ]
   },
   "a2b": {
@@ -1075,6 +1136,18 @@
    "tags": [
     "career",
     "toxic_boss"
+   ],
+   "mechanic": [
+    "time_pressure"
+   ],
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "documented_scope"
+     },
+     "title": "The Offer Letter (Prepared)"
+    }
    ]
   },
   "a4": {
@@ -3536,6 +3609,94 @@
     "career",
     "toxic_boss"
    ]
+  },
+  "tb_sh_reorg": {
+   "id": "tb_sh_reorg",
+   "chapter": "World Event · Reorg Notice",
+   "title": "Sudden Department Reorganization Leak",
+   "narrative": "HR circulates an unexpected org-chart draft that merges two stressed teams, doubling your manager's reporting pressure overnight.",
+   "prompt": "How do you position yourself before the reorg locks?",
+   "scene": {
+    "caption": "Fluorescent office corridor as an org-chart memo glows on a monitor."
+   },
+   "why": {
+    "text": "Management pressure often cascades downward during restructures.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "cafe_table",
+   "action": "look_horizon",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Send a crisp written summary of your deliverables to skip-level",
+     "tradeoff": "Protects your visibility above a reactive boss, risking short-term friction.",
+     "deltas": {
+      "market_leverage": 5,
+      "boundary_strength": 4
+     },
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "Skip-level notices your independent ownership",
+       "text": "Clear metrics insulate your reputation from team chaos.",
+       "baseWeight": 65,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "Skip-level notices your independent ownership.",
+       "text": "Clear metrics insulate your reputation from team chaos.",
+       "baseWeight": 35,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "Quietly accelerate external interviews this week",
+     "tradeoff": "Preserves optionality cleanly, spending evening energy.",
+     "deltas": {
+      "market_leverage": 6,
+      "energy_reserve": -4
+     },
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "Two recruiter screens book before Friday",
+       "text": "Having external momentum immediately lowers workplace anxiety.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "Two recruiter screens book before Friday.",
+       "text": "Having external momentum immediately lowers workplace anxiety.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -3759,5 +3920,36 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "tb_sh_reorg",
+   "before": "a3a"
+  },
+  {
+   "event": "tb_sh_reorg",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_tb_sh_reorg",
+   "eventId": "tb_sh_reorg",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ]
 }

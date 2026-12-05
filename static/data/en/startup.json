@@ -40,7 +40,8 @@
     ]
    ],
    "default": "medium",
-   "why": "Sets your starting cash cushion before living costs bite."
+   "why": "Sets your starting cash cushion before living costs bite.",
+   "pillar": "have"
   },
   {
    "id": "stage",
@@ -61,7 +62,8 @@
     ]
    ],
    "default": "idea",
-   "why": "Sets how much customer evidence you begin with."
+   "why": "Sets how much customer evidence you begin with.",
+   "pillar": "have"
   },
   {
    "id": "cofounder",
@@ -82,7 +84,8 @@
     ]
    ],
    "default": "solo",
-   "why": "Shapes early network trust, capacity, and team outcomes."
+   "why": "Shapes early network trust, capacity, and team outcomes.",
+   "pillar": "have"
   },
   {
    "id": "constraints",
@@ -104,7 +107,8 @@
    ],
    "default": [],
    "optional": true,
-   "why": "Adds realistic cash, time, and compliance friction."
+   "why": "Adds realistic cash, time, and compliance friction.",
+   "pillar": "protect"
   },
   {
    "id": "risk",
@@ -125,7 +129,8 @@
     ]
    ],
    "default": "medium",
-   "why": "Reflects how you weigh uncertain leaps against steady income."
+   "why": "Reflects how you weigh uncertain leaps against steady income.",
+   "pillar": "trade"
   }
  ],
  "profileEffects": [
@@ -600,6 +605,9 @@
        ],
        "next": "st_a2"
       }
+     ],
+     "threatens": [
+      "financial_floor"
      ]
     },
     {
@@ -679,11 +687,98 @@
        "next": "st_a2"
       }
      ]
+    },
+    {
+     "id": "warm_angel_note",
+     "if": {
+      "any": [
+       {
+        "flag": "p_network_strong"
+       },
+       {
+        "flag": "has_cofounder"
+       }
+      ]
+     },
+     "label": "Take a small trusted-angel check to extend runway",
+     "tradeoff": "Adds cash breathing room immediately, while adding early reporting expectations.",
+     "lockReason": "Requires strong ally network or aligned co-founder.",
+     "deltas": {
+      "cash_runway": 10,
+      "network_trust": 4,
+      "time_capacity": -2
+     },
+     "artObj": "term_sheet",
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Angel check clears smoothly",
+       "text": "An aligned former operator wires a friendly note, adding four months of runway without heavy strings.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "wellbeing": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "st_a2"
+      },
+      {
+       "id": "o4_2",
+       "title": "Investor nudges pivot early",
+       "text": "The cash lands safely, though your angel immediately pushes for enterprise pilots over your initial niche.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 6,
+        "time_capacity": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "st_a2"
+      }
+     ]
     }
    ],
    "zone": "transit_bridge",
    "action": "look_horizon",
-   "mood": "dawn"
+   "mood": "dawn",
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "Monday Morning With a Short Fuse",
+     "narrative": "With under four months of personal runway, Monday arrives with no paycheck and a spreadsheet that turns red fast. Every early expense or client delay compresses your choices."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "title": "Breathing Room on Day One",
+     "narrative": "With ten-plus months of runway behind you, Monday morning feels calm rather than frantic. The real danger shifts from running out of rent to drifting without sharp validation deadlines."
+    }
+   ]
   },
   "st_a2": {
    "id": "st_a2",
@@ -3340,6 +3435,10 @@
        },
        "next": "st_b2"
       }
+     ],
+     "threatens": [
+      "health_sleep",
+      "family_time"
      ]
     },
     {
@@ -3416,11 +3515,91 @@
        "next": "st_b2"
       }
      ]
+    },
+    {
+     "id": "trusted_beta_circle",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "label": "Run a closed weekend test with five warm industry contacts",
+     "tradeoff": "Gets honest product feedback fast, while spending precious weekend hours.",
+     "lockReason": "Requires strong industry network.",
+     "deltas": {
+      "validation": 8,
+      "network_trust": 4,
+      "time_capacity": -3
+     },
+     "artObj": "handshake_split",
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Three contacts request pilot access",
+       "text": "Warm peers cut straight to real workflow gaps and volunteer to test paid onboarding next month.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "validation": 8,
+        "network_trust": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "st_b2"
+      },
+      {
+       "id": "o4_2",
+       "title": "Scope feels too narrow for their teams",
+       "text": "You learn in two days what would have taken two months cold, even if the feature set needs rework.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "validation": 5,
+        "skill_readiness": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "st_b2"
+      }
+     ]
     }
    ],
    "zone": "transit_bridge",
    "action": "look_horizon",
-   "mood": "night"
+   "mood": "night",
+   "variants": [
+    {
+     "id": "v_dep",
+     "if": {
+      "flag": "p_has_dependents"
+     },
+     "title": "Nights Split Between Family and Build",
+     "narrative": "Keeping your day job protects household dependents, yet evenings now belong to two competing worlds: compliance boundaries at work and family promises at home."
+    },
+    {
+     "id": "v_cof",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "title": "Allies Waiting After Hours",
+     "narrative": "You have an aligned partner or warm early advisors ready to test after 7 p.m. Keeping employer IP walls spotless becomes the main gate before scaling."
+    }
+   ]
   },
   "st_b2": {
    "id": "st_b2",
@@ -5412,7 +5591,25 @@
    ],
    "zone": "home_desk",
    "action": "work_laptop",
-   "mood": "day"
+   "mood": "day",
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "Validating Before You Can Afford to Jump",
+     "narrative": "Because your cash cushion is thin, validating a customer anchor and co-founder split while still salaried is not hesitation, it is survival math."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "title": "Structured Validation With Real Leverage",
+     "narrative": "Your strong network makes early discovery calls easy to book before resigning. Defining clear exit criteria stops the validation track from turning into endless delay."
+    }
+   ]
   },
   "st_c2": {
    "id": "st_c2",

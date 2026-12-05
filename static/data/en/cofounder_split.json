@@ -277,6 +277,17 @@
        ],
        "next": "a2b"
       }
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "equity_clarity": -7,
+        "trust_index": -4
+       },
+       "title": "Unresolved vesting ambiguity surfaces in diligence",
+       "text": "Two sprints later, a prospective seed investor flags the informal handshake from day one."
+      }
      ]
     },
     {
@@ -339,6 +350,9 @@
        ],
        "next": "a2b"
       }
+     ],
+     "flags": [
+      "audited_vesting"
      ]
     },
     {
@@ -414,7 +428,12 @@
    "tags": [
     "startup",
     "cofounder_split"
-   ]
+   ],
+   "mechanic": [
+    "negotiation",
+    "info_discovery"
+   ],
+   "deadline": "48h Vesting Review"
   },
   "a2a": {
    "id": "a2a",
@@ -622,6 +641,44 @@
        "next": "a4"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "label": "Propose objective milestone-triggered vesting schedule",
+     "tradeoff": "Uses clear delivery metrics to align both founders fairly.",
+     "if": {
+      "any": [
+       {
+        "flag": "audited_vesting"
+       },
+       {
+        "min": {
+         "equity_clarity": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "equity_clarity": 7,
+      "trust_index": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Milestone vesting unlocks calm focus",
+       "text": "Clear deliverable gates remove personal guesswork from equity splits.",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
+     "next": "a3a"
     }
    ],
    "anim": [
@@ -634,6 +691,10 @@
    "tags": [
     "startup",
     "cofounder_split"
+   ],
+   "mechanic": [
+    "negotiation",
+    "conflict_resolution"
    ]
   },
   "a2b": {
@@ -1074,6 +1135,18 @@
    "tags": [
     "startup",
     "cofounder_split"
+   ],
+   "mechanic": [
+    "multi_stage"
+   ],
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "audited_vesting"
+     },
+     "title": "The Reset Holds, Mostly (Prepared)"
+    }
    ]
   },
   "a4": {
@@ -3501,6 +3574,94 @@
     "startup",
     "cofounder_split"
    ]
+  },
+  "cs_sh_diligence": {
+   "id": "cs_sh_diligence",
+   "chapter": "World Event · Term Sheet",
+   "title": "Lead Investor Requests Founder Cap-Table Audit",
+   "narrative": "A prospective angel lead asks for signed IP assignment and vesting schedules from both founders within 72 hours before wiring the bridge check.",
+   "prompt": "How do you respond to the diligence request?",
+   "scene": {
+    "caption": "Two laptops open across a cafe table with cap-table sheets side by side."
+   },
+   "why": {
+    "text": "Investor diligence exposes any ambiguity left between co-founders.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "office_tower",
+   "action": "look_horizon",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Sit down together tonight and sign clean vesting",
+     "tradeoff": "Removes investor doubt fast, forcing awkward fairness talks.",
+     "deltas": {
+      "equity_clarity": 8,
+      "team_morale": 3
+     },
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "Signed cap table clears angel diligence",
+       "text": "Facing the paperwork together actually strengthens team alignment.",
+       "baseWeight": 65,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "Signed cap table clears angel diligence.",
+       "text": "Facing the paperwork together actually strengthens team alignment.",
+       "baseWeight": 35,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "Ask investor for extra time while stalling the talk",
+     "tradeoff": "Avoids immediate conflict, signaling governance risk.",
+     "deltas": {
+      "runway_health": -5,
+      "trust_index": -4
+     },
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "Investor cools on slow governance",
+       "text": "The angel pauses the check until founder alignment is documented.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "Investor cools on slow governance.",
+       "text": "The angel pauses the check until founder alignment is documented.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -3725,5 +3886,36 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "cs_sh_diligence",
+   "before": "a3a"
+  },
+  {
+   "event": "cs_sh_diligence",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_cs_sh_diligence",
+   "eventId": "cs_sh_diligence",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ]
 }

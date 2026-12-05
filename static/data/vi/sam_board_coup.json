@@ -78,7 +78,8 @@
      "cofounder",
      "Niềm tin cá nhân của Tiến sĩ Suts"
     ]
-   ]
+   ],
+   "pillar": "have"
   },
   {
    "id": "risk_tolerance",
@@ -98,7 +99,8 @@
      "acceptable",
      "Chấp nhận được, tiếng nói an toàn có thể xây dựng lại"
     ]
-   ]
+   ],
+   "pillar": "trade"
   }
  ],
  "paths": [
@@ -119,10 +121,10 @@
     "Nhân viên sẽ thực sự bỏ đi",
     "Các nhà đầu tư siêu quy mô sẽ ủng hộ bạn thay vì hội đồng"
    ],
-   "zone": "High-stakes confrontation",
-   "mood": "Defiant, electric, exhausting",
-   "actorMode": "Public rally and private arm-twisting",
-   "prop": "A draft employee letter and a phone that will not stop ringing",
+   "zone": "boardroom",
+   "mood": "storm",
+   "actorMode": "duo_tension",
+   "prop": "contract",
    "start_event": "a1",
    "anim": [
     "boardroom",
@@ -150,10 +152,10 @@
     "Tiến sĩ Suts vẫn tin lời bạn",
     "Hội đồng sẽ tôn trọng một thỏa thuận ngừng bắn mà họ không làm trung gian"
    ],
-   "zone": "Quiet negotiation under deadline",
-   "mood": "Tense, intimate, fragile",
-   "actorMode": "One-on-one persuasion",
-   "prop": "A whiteboard covered in launch dates and red lines",
+   "zone": "office_tower",
+   "mood": "dusk",
+   "actorMode": "duo_close",
+   "prop": "laptop",
    "start_event": "b1",
    "anim": [
     "office",
@@ -181,10 +183,10 @@
     "Đối tác đám mây sẽ tài trợ cho một liên doanh mới",
     "Các nhà nghiên cứu chủ chốt sẽ theo bạn"
    ],
-   "zone": "Strategic exit",
-   "mood": "Liberating and lonely",
-   "actorMode": "Deal-making behind closed doors",
-   "prop": "A resignation letter and a term sheet",
+   "zone": "senate",
+   "mood": "overcast",
+   "actorMode": "duo_split",
+   "prop": "suitcase",
    "start_event": "c1",
    "anim": [
     "senate",
@@ -200,7 +202,7 @@
   "a1": {
    "id": "a1",
    "title": "Lá thư buổi trưa",
-   "narrative": "Samual Altman đứng bên cửa sổ office_tower khi 600 chữ ký nhân viên tràn vào hộp thư của ông. Tiến sĩ Ilia Suts chặn ông bên thang máy, cảnh báo hội đồng an toàn sẽ triệu tập cuộc bỏ phiếu tối nay. Chủ tịch hội đồng Helen Marsh muốn nói chuyện riêng trước khi thị trường mở cửa.",
+   "narrative": "Samual Altman đứng bên cửa sổ văn phòng cao tầng khi 600 chữ ký nhân viên tràn vào hộp thư của ông. Tiến sĩ Ilia Suts chặn ông bên thang máy, cảnh báo hội đồng an toàn sẽ triệu tập cuộc bỏ phiếu tối nay. Chủ tịch hội đồng Helen Marsh muốn nói chuyện riêng trước khi thị trường mở cửa.",
    "zone": "office_tower",
    "action": "read_contract",
    "mood": "storm",
@@ -218,11 +220,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicators": {
-        "public_standing": 12,
-        "employee_loyalty": 10,
-        "board_control": -8
-       },
        "band": "high",
        "deltas": {
         "public_standing": 12,
@@ -240,17 +237,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: Cuộc đình công",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Rò rỉ báo chí thổi bùng làn sóng đoàn kết nhân viên",
+       "text": "Chỉ sau hai giờ, phóng viên vây kín trụ sở và 600 kỹ sư công khai ủng hộ bạn, đẩy hội đồng vào thế bị động."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicators": {
-        "public_standing": -6,
-        "employee_loyalty": 4,
-        "investor_confidence": -5
-       },
        "band": "moderate",
        "deltas": {
         "public_standing": -6,
@@ -268,13 +260,31 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: Cuộc gọi nhà đầu tư",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Công khai đối đầu khiến chủ tịch đẩy nhanh bỏ phiếu",
+       "text": "Đưa tin ra báo chí làm nhân viên sôi sục, nhưng Helen Marsh lập tức khóa cửa phòng họp và đẩy sớm lịch bỏ phiếu phế truất."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Kéo áp lực báo chí và nhân viên rất nhanh, nhưng cắt đứt đường lùi với hội đồng.",
      "deltas": {},
-     "next": "a2a"
+     "next": "a2a",
+     "flags": [
+      "leaked_letter"
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "safety_trust": -6,
+        "public_standing": -4
+       },
+       "title": "Phản ứng ngược từ vụ rò rỉ báo chí",
+       "text": "Việc rò rỉ thư nội bộ khiến các giám đốc trung lập cứng rắn hơn ở chặng sau."
+      }
+     ],
+     "threatens": [
+      "integrity_ethics",
+      "relationship_trust"
+     ]
     },
     {
      "id": "c2",
@@ -285,11 +295,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicators": {
-        "investor_confidence": 14,
-        "board_control": -6,
-        "safety_trust": -5
-       },
        "band": "high",
        "deltas": {
         "investor_confidence": 12,
@@ -307,16 +312,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: Cuộc đình công",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Đối tác đám mây cam kết hậu thuẫn gói chào mua 90 tỷ USD",
+       "text": "Cuộc gọi sớm giúp bạn khóa chặt hậu thuẫn tài chính từ đối tác đám mây, khiến các giám đốc phải chùn tay."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicators": {
-        "investor_confidence": -8,
-        "public_standing": -4
-       },
        "band": "moderate",
        "deltas": {
         "investor_confidence": -8,
@@ -333,13 +334,19 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: Cuộc gọi nhà đầu tư",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Ưu tiên gọi nhà đầu tư khiến Tiến sĩ Suts báo động phe an toàn",
+       "text": "Việc gọi cho đối tác đám mây trước khi gặp Ilia xác nhận nỗi lo của ông rằng thương mại đang lấn át an toàn."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Khóa thế lực vốn đám mây trước, nhưng có nguy cơ Tiến sĩ Suts gọi bỏ phiếu ngay tối nay.",
      "deltas": {},
-     "next": "a2b"
+     "next": "a2b",
+     "flags": [
+      "discovered_board_vote"
+     ],
+     "threatens": [
+      "autonomy"
+     ]
     },
     {
      "id": "c3",
@@ -350,11 +357,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicators": {
-        "safety_trust": 10,
-        "employee_loyalty": 5,
-        "investor_confidence": -6
-       },
        "band": "high",
        "deltas": {
         "safety_trust": 10,
@@ -372,16 +374,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: Cuộc đình công",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Cam kết rà soát an toàn giúp hoãn bỏ phiếu 24 giờ",
+       "text": "Lời hứa kiểm tra an toàn thực chất giúp xoa dịu Ilia và tạm gác cuộc bỏ phiếu phế truất trong đêm nay."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicators": {
-        "safety_trust": -9,
-        "board_control": 5
-       },
        "band": "moderate",
        "deltas": {
         "safety_trust": -9,
@@ -398,13 +396,83 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: Cuộc gọi nhà đầu tư",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Lời hứa trì hoãn 24 giờ bị nghi ngờ thiếu thành ý",
+       "text": "Giành thêm một ngày tạm lắng, nhưng Helen Marsh cảnh báo hội đồng rằng bạn chỉ đang câu giờ chờ chốt chào mua."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Mua thêm 24 giờ xoay xở, nhưng đặt kỳ vọng lớn dễ phản tác dụng nếu không giữ lời.",
      "deltas": {},
      "next": "a2a"
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "investor_lever_active"
+       },
+       {
+        "flag": "p_network_strong"
+       }
+      ]
+     },
+     "label": "Triệu tập hòa giải khẩn có đối tác đám mây và nhà đầu tư lớn bảo trợ.",
+     "tradeoff": "Buộc hội đồng ngồi lại bàn đàm phán nhanh, đổi lại bạn phải nhượng bộ cải tổ ghế độc lập.",
+     "lockReason": "Cần hậu thuẫn nhà đầu tư hoặc mạng lưới đồng minh mạnh.",
+     "deltas": {
+      "investor_confidence": 8,
+      "board_control": 6
+     },
+     "artObj": "term_sheet",
+     "zone": "boardroom",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Hòa giải viên đóng băng cuộc bỏ phiếu thứ Hai",
+       "text": "Với sự có mặt của bên mua cổ phần, Helen Marsh tạm dừng bỏ phiếu để tái cấu trúc 48 giờ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "board_control": 8,
+        "investor_confidence": 8,
+        "safety_trust": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Hội đồng đòi thêm hàng rào giám sát CEO",
+       "text": "Cuộc bỏ phiếu hoãn lại, nhưng hội đồng yêu cầu bổ sung hai ghế giám sát an toàn độc lập.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "board_control": 4,
+        "safety_trust": 6,
+        "public_standing": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
     }
    ],
    "chapter": "Giai đoạn 1",
@@ -428,12 +496,39 @@
    "tags": [
     "startup",
     "sam_board_coup"
+   ],
+   "mechanic": [
+    "negotiation",
+    "time_pressure"
+   ],
+   "deadline": "48 giờ",
+   "variants": [
+    {
+     "id": "v_emp",
+     "if": {
+      "profile": {
+       "leverage": "employees"
+      }
+     },
+     "title": "Sáu trăm chữ ký sẵn sàng",
+     "narrative": "Với lá thư đồng loạt rời đi của đội ngũ kỹ sư, đòn bẩy mạnh nhất nằm ngay ngoài cửa kính. Tiến sĩ Suts nhìn số chữ ký tăng từng phút trong khi chủ tịch Helen Marsh gọi khẩn."
+    },
+    {
+     "id": "v_inv",
+     "if": {
+      "profile": {
+       "leverage": "investors"
+      }
+     },
+     "title": "Mỏ neo 90 tỷ đô",
+     "narrative": "Các nhà đầu tư đã phát tín hiệu sẽ rút vốn nếu hội đồng phế truất bạn. Điều đó trao cho bạn sức nặng lớn, dù Tiến sĩ Suts cảnh báo niềm tin an toàn đang rạn nứt."
+    }
    ]
   },
   "a2a": {
    "id": "a2a",
-   "title": "Cuộc đình công",
-   "narrative": "Tại cafe_table, 700 nhân viên ký cam kết đình công nếu hội đồng sa thải Samual. Helen Marsh gọi đó là chiêu bài con tin. Tiến sĩ Ilia Suts nói với Samual rằng đội an toàn sẽ từ chức thay vì chấp thuận lịch trình ra mắt. Các nhà đầu tư chờ đợi trên loa ngoài.",
+   "title": "Cam kết đình công",
+   "narrative": "Tại quán cà phê góc phố, 700 nhân viên ký cam kết đình công nếu hội đồng sa thải Samual. Helen Marsh gọi đó là chiêu bài con tin. Tiến sĩ Ilia Suts nói với Samual rằng đội an toàn sẽ từ chức thay vì chấp thuận lịch trình ra mắt. Các nhà đầu tư chờ đợi trên loa ngoài.",
    "zone": "cafe_table",
    "action": "talk_table",
    "mood": "day",
@@ -451,11 +546,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicators": {
-        "employee_loyalty": 14,
-        "public_standing": 8,
-        "board_control": -10
-       },
        "band": "high",
        "deltas": {
         "employee_loyalty": 12,
@@ -473,16 +563,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: Cuộc đối đầu thứ Sáu",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "700 cam kết nghỉ việc dồn hội đồng vào chân tường",
+       "text": "Khuếch đại làn sóng nhân viên phát đi thông điệp rõ ràng: sa thải Samual đồng nghĩa với việc mất sạch đội ngũ kỹ sư."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicators": {
-        "employee_loyalty": -7,
-        "safety_trust": -6
-       },
        "band": "moderate",
        "deltas": {
         "employee_loyalty": -7,
@@ -499,11 +585,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: Phán quyết lúc bình minh",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Đe dọa đình công khiến phe phi lợi nhuận mất hết niềm tin",
+       "text": "Dùng sức ép 700 chữ ký giúp giữ ghế tạm thời nhưng làm phe an toàn tin rằng sứ mệnh ban đầu đã bị gạt bỏ."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Biến lòng trung thành nhân viên thành vũ khí công khai, khiến hội đồng cứng rắn hơn.",
      "deltas": {},
      "next": "a3a"
     },
@@ -516,11 +602,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicators": {
-        "safety_trust": 9,
-        "investor_confidence": -7,
-        "employee_loyalty": 4
-       },
        "band": "high",
        "deltas": {
         "safety_trust": 9,
@@ -538,16 +619,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: Phán quyết lúc bình minh",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Hoãn ra mắt đổi lấy sự im lặng của Tiến sĩ Suts",
+       "text": "Chấp nhận lùi lịch phát hành giúp giữ Ilia không lên tiếng phản đối bạn ngay trước giờ quyết định."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicators": {
-        "safety_trust": -8,
-        "board_control": 6
-       },
        "band": "moderate",
        "deltas": {
         "safety_trust": -8,
@@ -564,11 +641,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: Cuộc đối đầu thứ Sáu",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Trì hoãn ra mắt làm các nhà đầu tư trên loa ngoài lo lắng",
+       "text": "Việc lùi lịch làm dịu Ilia nhưng khiến đại diện đối tác đám mây đặt câu hỏi về tiến độ thương mại."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Giữ Tiến sĩ Suts im lặng trước hội đồng, đánh đổi bằng trì hoãn ngày ra mắt.",
      "deltas": {},
      "next": "a4"
     },
@@ -581,11 +658,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicators": {
-        "investor_confidence": 12,
-        "board_control": -7,
-        "safety_trust": -4
-       },
        "band": "high",
        "deltas": {
         "investor_confidence": 12,
@@ -603,16 +675,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: Cuộc đối đầu thứ Sáu",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Tuyên bố ủng hộ công khai của đối tác làm lung lay hội đồng",
+       "text": "Khi giám đốc đám mây khẳng định hạ tầng đi theo đội ngũ của bạn, hai thành viên hội đồng bắt đầu đổi hướng."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicators": {
-        "investor_confidence": -9,
-        "public_standing": -5
-       },
        "band": "moderate",
        "deltas": {
         "investor_confidence": -9,
@@ -629,12 +697,52 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: Phán quyết lúc bình minh",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Dùng áp lực vốn 90 tỷ USD khiến hai đồng sáng lập xa cách",
+       "text": "Sức ép tài chính giữ được ghế của bạn nhưng cắt đứt sợi dây tin cậy cuối cùng với Tiến sĩ Suts."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Buộc hội đồng đối diện nguy cơ mất 90 tỷ USD, làm sâu sắc thêm sự ngờ vực.",
      "deltas": {},
+     "next": "a3a"
+    },
+    {
+     "id": "c4",
+     "label": "Thuyết phục giám đốc dao động bằng hiến chương an toàn ràng buộc",
+     "tradeoff": "Tận dụng thông tin hậu trường về phiếu bầu để phá thế bế tắc mà không cần đe dọa công khai.",
+     "if": {
+      "any": [
+       {
+        "flag": "discovered_board_vote"
+       },
+       {
+        "min": {
+         "investor_confidence": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "board_control": 8,
+      "safety_trust": 4,
+      "public_standing": 3
+     },
+     "zone": "boardroom",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "artObj": "shield_boundary",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Lá phiếu dao động đổi chiều trước giờ điểm danh",
+       "text": "Cam kết an toàn đúng trọng tâm giúp lật ngược lá phiếu then chốt, biến cuộc phế truất thành đàm phán.",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
      "next": "a3a"
     }
    ],
@@ -659,12 +767,16 @@
    "tags": [
     "startup",
     "sam_board_coup"
+   ],
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
    ]
   },
   "a2b": {
    "id": "a2b",
-   "title": "Cuộc gọi nhà đầu tư",
-   "narrative": "Trên transit_bridge, Samual gọi cho giám đốc hyperscaler trong khi Tiến sĩ Ilia Suts quan sát. Hội đồng đã lên lịch bỏ phiếu phế truất vào tối thứ Sáu. Helen Marsh cảnh báo rằng rò rỉ bất cứ điều gì sẽ đốt cháy đề nghị mua lại. Hai ghế hội đồng đang bị treo lơ lửng.",
+   "title": "Cuộc gọi từ đối tác đám mây",
+   "narrative": "Trên cầu vượt cảng, Samual gọi cho giám đốc hyperscaler trong khi Tiến sĩ Ilia Suts quan sát. Hội đồng đã lên lịch bỏ phiếu phế truất vào tối thứ Sáu. Helen Marsh cảnh báo rằng rò rỉ bất cứ điều gì sẽ đốt cháy đề nghị mua lại. Hai ghế hội đồng đang bị treo lơ lửng.",
    "zone": "transit_bridge",
    "action": "headwind",
    "mood": "dusk",
@@ -682,11 +794,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicators": {
-        "investor_confidence": 15,
-        "board_control": -9,
-        "employee_loyalty": 3
-       },
        "band": "high",
        "deltas": {
         "investor_confidence": 12,
@@ -704,16 +811,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: Cuộc đối đầu thứ Sáu",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Tối hậu thư bằng văn bản của nhà đầu tư buộc hoãn bỏ phiếu",
+       "text": "Văn bản cảnh báo từ đối tác lớn khiến Helen Marsh phải tạm dừng cuộc họp tối thứ Sáu để rà soát rủi ro pháp lý."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicators": {
-        "investor_confidence": -10,
-        "public_standing": -4
-       },
        "band": "moderate",
        "deltas": {
         "investor_confidence": -10,
@@ -730,11 +833,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: Phán quyết lúc bình minh",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Đe dọa tài chính gay gắt đốt cháy mọi cầu nối ngoại giao",
+       "text": "Đưa tối hậu thư bảo vệ được gói chào mua nhưng khiến hội đồng quyết tâm không nhượng bộ trước áp lực bên ngoài."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Đưa tối hậu thư tài chính thẳng thừng, đốt sạch cầu nối ngoại giao.",
      "deltas": {},
      "next": "a3a"
     },
@@ -747,11 +850,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicators": {
-        "safety_trust": 11,
-        "employee_loyalty": 7,
-        "board_control": -5
-       },
        "band": "high",
        "deltas": {
         "safety_trust": 11,
@@ -769,16 +867,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: Phán quyết lúc bình minh",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Đề nghị đồng CEO kéo Tiến sĩ Suts lùi khỏi bờ vực đối đầu",
+       "text": "Lời mời chia sẻ vị trí cao nhất khiến Ilia bất ngờ hạ giọng và đồng ý đối thoại trước tối thứ Sáu."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicators": {
-        "safety_trust": -9,
-        "investor_confidence": -5
-       },
        "band": "moderate",
        "deltas": {
         "safety_trust": -9,
@@ -795,11 +889,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: Cuộc đối đầu thứ Sáu",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Cơ cấu đồng CEO gây bối rối về quyền quyết định cuối cùng",
+       "text": "Chia sẻ ghế CEO làm dịu Ilia nhưng lập tức khiến nhà đầu tư thắc mắc ai là người chốt lịch phát hành."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Chia sẻ ghế điều hành để giữ đồng sáng lập, làm loãng quyền lực CEO duy nhất.",
      "deltas": {},
      "next": "a4"
     },
@@ -812,11 +906,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicators": {
-        "board_control": -12,
-        "public_standing": 7,
-        "safety_trust": -6
-       },
        "band": "high",
        "deltas": {
         "board_control": -12,
@@ -834,16 +923,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: Cuộc đối đầu thứ Sáu",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Dọa công bố hồ sơ mật làm thay đổi cán cân quyền lực",
+       "text": "Ám chỉ sẽ tung biên bản nội bộ khiến hai thành viên hội đồng chùn bước vì sợ bê bối công khai."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicators": {
-        "board_control": 8,
-        "public_standing": -8
-       },
        "band": "moderate",
        "deltas": {
         "board_control": 8,
@@ -860,11 +945,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: Phán quyết lúc bình minh",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Đe dọa rò rỉ kéo theo phản ứng ngược từ cơ quan quản lý",
+       "text": "Dùng tài liệu an toàn làm vũ khí gây báo động cho nhà chức trách và làm uy tín cả hai phía sứt mẻ."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Dùng hồ sơ mật phản công, dễ kích hoạt thanh tra pháp lý và phản ứng truyền thông.",
      "deltas": {},
      "next": "a3a"
     }
@@ -890,12 +975,16 @@
    "tags": [
     "startup",
     "sam_board_coup"
+   ],
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
    ]
   },
   "a3a": {
    "id": "a3a",
-   "title": "Cuộc đối đầu thứ Sáu",
-   "narrative": "Tối thứ Sáu tại office_tower, hội đồng họp. Helen Marsh đọc động nghị phế truất. Tiến sĩ Ilia Suts ngồi im lặng, báo cáo an toàn trong tay. Bên ngoài, 700 nhân viên chờ đợi với thẻ đình công đã ký. Tối hậu thư của đối tác đám mây nằm trên bàn.",
+   "title": "Cuộc đối đầu tối thứ Sáu",
+   "narrative": "Tối thứ Sáu tại tòa tháp văn phòng, hội đồng họp. Helen Marsh đọc động nghị phế truất. Tiến sĩ Ilia Suts ngồi im lặng, báo cáo an toàn trong tay. Bên ngoài, 700 nhân viên chờ đợi với thẻ đình công đã ký. Tối hậu thư của đối tác đám mây nằm trên bàn.",
    "zone": "office_tower",
    "action": "read_contract",
    "mood": "night",
@@ -913,11 +1002,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicators": {
-        "employee_loyalty": 13,
-        "public_standing": 10,
-        "board_control": -12
-       },
        "band": "high",
        "deltas": {
         "employee_loyalty": 12,
@@ -935,16 +1019,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: Phán quyết lúc bình minh",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Thế đối đầu công khai buộc hội đồng phải chùn bước trước",
+       "text": "Thách thức hội đồng ra quyết định trước 700 nhân viên khiến hai giám đốc bỏ phiếu trắng và kế hoạch phế truất thất bại."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicators": {
-        "board_control": 9,
-        "investor_confidence": -8
-       },
        "band": "moderate",
        "deltas": {
         "board_control": 9,
@@ -961,11 +1041,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: Phán quyết lúc bình minh",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Thế đối đầu căng thẳng đẩy cuộc họp vào bế tắc kéo dài",
+       "text": "Giữ thế cứng rắn giúp ghi điểm với nhân viên nhưng cuộc họp rơi vào thế giằng co làm đóng băng gói chào mua."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Biến việc bị sa thải thành màn đối đầu công khai, nhưng có rủi ro mất ghế ngay lập tức.",
      "deltas": {},
      "next": "a4"
     },
@@ -978,11 +1058,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicators": {
-        "investor_confidence": 13,
-        "board_control": -8,
-        "safety_trust": -4
-       },
        "band": "high",
        "deltas": {
         "investor_confidence": 12,
@@ -1000,16 +1075,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: Phán quyết lúc bình minh",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Tối hậu thư nhà đầu tư buộc hoãn vô thời hạn cuộc bỏ phiếu",
+       "text": "Đặt văn bản cảnh báo của đối tác đám mây lên bàn buộc hội đồng phải tạm dừng vô thời hạn kế hoạch phế truất."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicators": {
-        "investor_confidence": -9,
-        "public_standing": -5
-       },
        "band": "moderate",
        "deltas": {
         "investor_confidence": -9,
@@ -1026,11 +1097,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: Phán quyết lúc bình minh",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Sức ép tài chính cứu ghế CEO nhưng làm rời rạc nhóm nghiên cứu",
+       "text": "Dùng đòn bẩy vốn chặn cuộc bỏ phiếu khiến hai mươi nhà nghiên cứu an toàn chủ chốt lặng lẽ thu dọn bàn làm việc."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Đặt sức nặng nhà đầu tư lên bàn cân, làm rạn nứt lòng tin nhóm nghiên cứu an toàn.",
      "deltas": {},
      "next": "a4"
     },
@@ -1043,11 +1114,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicators": {
-        "safety_trust": 12,
-        "board_control": -6,
-        "employee_loyalty": 5
-       },
        "band": "high",
        "deltas": {
         "safety_trust": 12,
@@ -1065,16 +1131,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: Phán quyết lúc bình minh",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Trao quyền phủ quyết an toàn cho Ilia làm tan rã phe phế truất",
+       "text": "Nhượng quyền phủ quyết lịch phát hành cho Tiến sĩ Suts thuyết phục được nhóm trung lập, làm liên minh của Helen tan vỡ."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicators": {
-        "safety_trust": -7,
-        "board_control": 7
-       },
        "band": "moderate",
        "deltas": {
         "safety_trust": -7,
@@ -1091,11 +1153,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: Phán quyết lúc bình minh",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Quyền phủ quyết giữ yên hội đồng nhưng trói chặt tốc độ ra mắt",
+       "text": "Nhường quyền kiểm soát cho Ilia dập tắt cuộc đảo chính, đổi lại mọi bản phát hành lớn sau này đều bị siết chặt."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Chia rẽ liên minh hội đồng nhưng phải trao quyền phủ quyết thực chất cho Ilia.",
      "deltas": {},
      "next": "a4"
     }
@@ -1121,12 +1183,26 @@
    "tags": [
     "startup",
     "sam_board_coup"
+   ],
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ],
+   "deadline": "12 giờ",
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "discovered_board_vote"
+     },
+     "title": "Cuộc đối đầu tối thứ Sáu (Áp lực cao)"
+    }
    ]
   },
   "a4": {
    "id": "a4",
    "title": "Phán quyết lúc bình minh",
-   "narrative": "Bình minh tại horizon_overlook. Hội đồng lùi bước, nhưng Tiến sĩ Ilia Suts đã không nói chuyện với Samual trong nhiều giờ. Helen Marsh từ chức. Đề nghị mua lại khép lại vào thứ Hai, và niềm tin của đội an toàn là một hố sâu. Samual nắm giữ công ty, một mình trên đỉnh cao.",
+   "narrative": "Bình minh tại đài ngắm đường chân trời. Hội đồng lùi bước, nhưng Tiến sĩ Ilia Suts đã không nói chuyện với Samual trong nhiều giờ. Helen Marsh từ chức. Đề nghị mua lại khép lại vào thứ Hai, và niềm tin của đội an toàn là một hố sâu. Samual nắm giữ công ty, một mình trên đỉnh cao.",
    "zone": "horizon_overlook",
    "action": "look_horizon",
    "mood": "dawn",
@@ -1144,11 +1220,6 @@
       {
        "id": "o1_1",
        "baseWeight": 60,
-       "indicators": {
-        "investor_confidence": 12,
-        "public_standing": 8,
-        "safety_trust": -6
-       },
        "band": "high",
        "deltas": {
         "investor_confidence": 12,
@@ -1166,16 +1237,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: Phán quyết lúc bình minh",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Khôi phục lộ trình tăng tốc cùng điều lệ an toàn mới",
+       "text": "Công bố tốc độ phát hành mới kèm bộ quy tắc an toàn giúp trấn an thị trường và hoàn tất gói chào mua vào thứ Hai."
       },
       {
        "id": "o1_2",
        "baseWeight": 40,
-       "indicators": {
-        "safety_trust": -10,
-        "employee_loyalty": -5
-       },
        "band": "moderate",
        "deltas": {
         "safety_trust": -10,
@@ -1192,11 +1259,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: Phán quyết lúc bình minh",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Cam kết tăng tốc bị giới quan sát nghi ngờ chỉ là bình phong",
+       "text": "Thị trường hưởng ứng tốc độ mới, nhưng giới chuyên môn coi điều lệ an toàn khi thiếu Helen chỉ là hình thức."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Giành lại tốc độ thương mại tối đa, nhưng hiến chương mới dễ bị xem là hình thức.",
      "deltas": {},
      "next": "@end"
     },
@@ -1209,11 +1276,6 @@
       {
        "id": "o2_1",
        "baseWeight": 60,
-       "indicators": {
-        "safety_trust": 11,
-        "employee_loyalty": 6,
-        "board_control": -4
-       },
        "band": "high",
        "deltas": {
         "safety_trust": 11,
@@ -1231,16 +1293,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: Phán quyết lúc bình minh",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Viện an toàn độc lập hàn gắn rạn nứt với người đồng sáng lập",
+       "text": "Cấp ngân sách cho viện nghiên cứu độc lập dưới quyền Tiến sĩ Suts giúp giữ chân ông ở lại FrontierAI."
       },
       {
        "id": "o2_2",
        "baseWeight": 40,
-       "indicators": {
-        "safety_trust": -8,
-        "investor_confidence": -6
-       },
        "band": "moderate",
        "deltas": {
         "safety_trust": -8,
@@ -1257,11 +1315,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: Phán quyết lúc bình minh",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Viện riêng chia rẽ văn hóa nội bộ thành hai phe đối lập",
+       "text": "Tách riêng viện an toàn tránh được đơn từ chức ồn ào, nhưng chia FrontierAI thành hai nửa nghi kỵ lẫn nhau."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Trao viện an toàn độc lập cho Ilia, làm phân mảnh văn hóa nội bộ công ty.",
      "deltas": {},
      "next": "@end"
     },
@@ -1274,11 +1332,6 @@
       {
        "id": "o3_1",
        "baseWeight": 60,
-       "indicators": {
-        "investor_confidence": 14,
-        "board_control": -10,
-        "public_standing": -5
-       },
        "band": "high",
        "deltas": {
         "investor_confidence": 12,
@@ -1296,16 +1349,12 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: Phán quyết lúc bình minh",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Chốt gói chào mua và mua lại quyền kiểm soát phi lợi nhuận",
+       "text": "Hoàn tất thương vụ giúp chấm dứt tranh chấp quản trị kép, trao cho bạn toàn quyền điều hành và nguồn vốn khổng lồ."
       },
       {
        "id": "o3_2",
        "baseWeight": 40,
-       "indicators": {
-        "investor_confidence": -7,
-        "public_standing": -9
-       },
        "band": "moderate",
        "deltas": {
         "investor_confidence": -7,
@@ -1322,11 +1371,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: Phán quyết lúc bình minh",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Chiến thắng tuyệt đối đánh đổi bằng tính chính danh sứ mệnh",
+       "text": "Nắm trọn quyền lực và định giá kỷ lục, nhưng giới công nghệ gọi đây là ngày FrontierAI từ bỏ lý tưởng ban đầu."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Chấm dứt giám sát phi lợi nhuận vĩnh viễn, giao phần lớn quyền kiểm soát cho nhà đầu tư.",
      "deltas": {},
      "next": "@end"
     }
@@ -1352,6 +1401,9 @@
    "tags": [
     "startup",
     "sam_board_coup"
+   ],
+   "mechanic": [
+    "risk_management"
    ]
   },
   "b1": {
@@ -1392,8 +1444,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Ký lệnh tạm dừng giúp hàn gắn thật sự với đồng sáng lập",
+       "text": "Ký thẳng điều lệ giám sát bên bàn bếp giúp khôi phục niềm tin sâu sắc với Ilia trước giờ chót."
       },
       {
        "id": "o1_2",
@@ -1420,11 +1472,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Chấp nhận đóng băng phát hành khiến nhà đầu tư phản ứng",
+       "text": "Ký lệnh tạm dừng giúp thuyết phục Ilia đêm nay, nhưng nhà đầu tư Priya lập tức gọi hỏi lý do chậm tiến độ."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy trước mắt với rủi ro dài hạn.",
+     "tradeoff": "Khôi phục niềm tin đồng sáng lập tức thì, đóng băng ra mắt sản phẩm ở giờ nhạy cảm.",
      "deltas": {},
      "next": "b2a"
     },
@@ -1458,8 +1510,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Phát hành từng bước kèm quyền phủ quyết chung được chấp thuận",
+       "text": "Đề xuất lộ trình chia giai đoạn với quyền phủ quyết chung dung hòa được yêu cầu an toàn lẫn mục tiêu kinh doanh."
       },
       {
        "id": "o2_2",
@@ -1486,11 +1538,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Thỏa hiệp quyền phủ quyết chung khiến đôi bên đều dè dặt",
+       "text": "Chia sẻ quyền kiểm soát giữ hòa khí tạm thời, dù Ilia lo lộ trình bị lách còn nhà đầu tư ngại cơ chế kìm hãm."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy trước mắt với rủi ro dài hạn.",
+     "tradeoff": "Giữ nhịp phát hành theo lộ trình, nhưng thử thách sự kiên nhẫn thỏa hiệp của Ilia.",
      "deltas": {},
      "next": "b2b"
     },
@@ -1524,8 +1576,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Cái bắt tay tin tưởng giúp tránh giấy tờ cứng nhắc",
+       "text": "Đề nghị Ilia tin vào lời hứa miệng giúp bỏ qua thủ tục rườm rà, đặt toàn bộ thỏa thuận lên uy tín cá nhân."
       },
       {
        "id": "o3_2",
@@ -1552,13 +1604,81 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Từ chối ký văn bản đẩy Ilia về phía hội đồng quản trị",
+       "text": "Không chịu ký cam kết làm Ilia nhớ lại những lời hứa suông trước đây và rời bàn tìm đồng minh trong hội đồng."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy trước mắt với rủi ro dài hạn.",
+     "tradeoff": "Bỏ qua thủ tục giấy tờ để đi nhanh, dễ đổ vỡ nếu Ilia không tin lời hứa miệng.",
      "deltas": {},
      "next": "b2a"
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "cofounder_lever_active"
+       },
+       {
+        "flag": "p_runway_strong"
+       }
+      ]
+     },
+     "label": "Đề xuất cơ chế đồng chủ trì quyền phủ quyết an toàn theo cột mốc rõ ràng.",
+     "tradeoff": "Khôi phục trực tiếp niềm tin của Tiến sĩ Suts, đổi lại giới hạn quyền tự quyết tốc độ ra mắt.",
+     "lockReason": "Cần đòn bẩy niềm tin đồng sáng lập hoặc đệm dự phòng vững.",
+     "deltas": {
+      "safety_trust": 8,
+      "employee_loyalty": 4
+     },
+     "artObj": "handshake_split",
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Tiến sĩ Suts ký bản dự thảo đồng phủ quyết",
+       "text": "Các ngưỡng phát hành minh bạch thuyết phục ông rằng sứ mệnh vẫn an toàn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "safety_trust": 10,
+        "board_control": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Nhà đầu tư chất vấn điều khoản phủ quyết",
+       "text": "Tiến sĩ Suts đồng ý đình chiến, nhưng nhà đầu tư lớn gọi hỏi về nguy cơ chậm tiến độ.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "safety_trust": 8,
+        "investor_confidence": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
     }
    ],
    "evidence": [
@@ -1575,7 +1695,7 @@
     }
    ],
    "scene": {
-    "caption": "b1"
+    "caption": "Bản hiến chương trên bàn bếp"
    },
    "why": {
     "text": "",
@@ -1587,7 +1707,34 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "b1"
+   "title": "Bản hiến chương trên bàn bếp",
+   "mechanic": [
+    "negotiation",
+    "time_pressure"
+   ],
+   "deadline": "48 giờ",
+   "variants": [
+    {
+     "id": "v_unacc",
+     "if": {
+      "profile": {
+       "risk_tolerance": "unacceptable"
+      }
+     },
+     "title": "Không chấp nhận chia rẽ",
+     "narrative": "Bạn không thể để đội ngũ sáng lập tan vỡ vĩnh viễn. Ngồi đối diện Tiến sĩ Suts lúc nửa đêm, bạn hiểu giảm tốc ra mắt là cái giá để giữ ông ở lại."
+    },
+    {
+     "id": "v_acc",
+     "if": {
+      "profile": {
+       "risk_tolerance": "acceptable"
+      }
+     },
+     "title": "Thử một thỏa thuận tạm thời",
+     "narrative": "Dù có thể chịu được chia rẽ, bạn vẫn tới bàn bếp để xem một hiến chương an toàn có giúp hội đồng hạ nhiệt mà không đánh mất tốc độ thương mại."
+    }
+   ]
   },
   "b2a": {
    "narrative": "Hiến chương đã được ký. Ilia Suts báo cáo hội đồng an toàn trong khi Samual Altman đối mặt với nhà đầu tư chính Priya Raman, người muốn giữ nguyên ngày phóng. Nhân viên nhìn hai nhà sáng lập cùng đi qua sân trường, không chắc thỏa thuận ngừng bắn có thật.",
@@ -1627,8 +1774,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Hai nhà sáng lập đồng lòng thuyết phục được nhà đầu tư Priya",
+       "text": "Cùng nhau giải trình với Priya chứng minh hòa bình thật sự. Bà giữ nguyên gói vốn và chỉ yêu cầu báo cáo hàng tuần."
       },
       {
        "id": "o1_2",
@@ -1655,11 +1802,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Giữ lệnh tạm dừng làm thử thách sự kiên nhẫn của nhà đầu tư",
+       "text": "Đứng về phía Ilia giữ ổn định nội bộ, nhưng Priya cảnh báo các phòng lab đối thủ đang vượt lên."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy trước mắt với rủi ro dài hạn.",
+     "tradeoff": "Thể hiện mặt trận thống nhất với nhà đầu tư, chấp nhận doanh thu ngắn hạn chậm lại.",
      "deltas": {},
      "next": "b3a"
     },
@@ -1693,8 +1840,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Công khai quy tắc giám sát nâng cao uy tín toàn ngành",
+       "text": "Cho phép Ilia công bố điều lệ giúp FrontierAI ghi điểm lớn với giới nghiên cứu và cơ quan quản lý."
       },
       {
        "id": "o2_2",
@@ -1721,11 +1868,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Quy định công khai trói chặt lộ trình phát hành sản phẩm",
+       "text": "Được khen ngợi về minh bạch, nhưng quy trình cứng nhắc vô tình để lộ nhịp độ chậm lại trước đối thủ."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy trước mắt với rủi ro dài hạn.",
+     "tradeoff": "Giành uy tín an toàn công khai, tự trói mình vào các cửa ải kiểm duyệt cứng.",
      "deltas": {},
      "next": "b4"
     },
@@ -1759,8 +1906,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Lời hứa ngầm với nhà đầu tư tạm giữ dòng vốn ổn định",
+       "text": "Nói nhỏ với Priya về lịch ra mắt sớm hơn giúp giữ tiền đầu tư, nhưng đặt một quả bom nổ chậm dưới thỏa thuận."
       },
       {
        "id": "o3_2",
@@ -1787,12 +1934,52 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b3a",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Lời hứa hai mặt bị lộ khiến đội an toàn nổi giận",
+       "text": "Việc hứa ngầm lịch sớm hơn với Priya nhanh chóng lọt tới tai nhóm an toàn, thổi bùng sự phẫn nộ."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy trước mắt với rủi ro dài hạn.",
+     "tradeoff": "Làm dịu Priya riêng tư, đặt bom nổ chậm nếu Ilia phát hiện hai lời hứa trái nhau.",
      "deltas": {},
+     "next": "b3a"
+    },
+    {
+     "id": "c4",
+     "label": "Thuyết phục giám đốc dao động bằng hiến chương an toàn ràng buộc",
+     "tradeoff": "Tận dụng thông tin hậu trường về phiếu bầu để phá thế bế tắc mà không cần đe dọa công khai.",
+     "if": {
+      "any": [
+       {
+        "flag": "discovered_board_vote"
+       },
+       {
+        "min": {
+         "investor_confidence": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "board_control": 8,
+      "safety_trust": 4,
+      "public_standing": 3
+     },
+     "zone": "boardroom",
+     "action": "talk_table",
+     "mood": "dusk",
+     "actorMode": "duo_tension",
+     "prop": "contract",
+     "artObj": "shield_boundary",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Lá phiếu dao động đổi chiều trước giờ điểm danh",
+       "text": "Cam kết an toàn đúng trọng tâm giúp lật ngược lá phiếu then chốt, biến cuộc phế truất thành đàm phán.",
+       "deltas": {},
+       "next": "b3a"
+      }
+     ],
      "next": "b3a"
     }
    ],
@@ -1810,7 +1997,7 @@
     }
    ],
    "scene": {
-    "caption": "b2a"
+    "caption": "Sức ép từ nhà đầu tư"
    },
    "why": {
     "text": "",
@@ -1822,7 +2009,11 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "b2a"
+   "title": "Sức ép từ nhà đầu tư",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "b2b": {
    "narrative": "Ilia Suts từ chối bắt tay và yêu cầu giám sát bằng văn bản. Tin đồn lọt đến hội đồng rằng các nhà sáng lập đang chia rẽ. Samual Altman đứng ở cổng sân bay, điện thoại nóng với Priya Raman và nhân viên lo lắng, đề nghị thâu tóm vẫn còn hiệu lực.",
@@ -1862,8 +2053,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Quay lại ký toàn bộ điều lệ cứu vãn liên minh phút chót",
+       "text": "Quay xe tại cổng sân bay để ký văn bản đầy đủ của Ilia giúp dập tắt tin đồn chia rẽ trong hội đồng."
       },
       {
        "id": "o1_2",
@@ -1890,11 +2081,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Ký muộn làm mất thế đàm phán với ngân hàng bảo lãnh",
+       "text": "Quay lại ký giữ được Ilia, nhưng phía ngân hàng hạ nhẹ định giá sau khi thấy nội bộ suýt đổ vỡ."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy trước mắt với rủi ro dài hạn.",
+     "tradeoff": "Cứu thỏa thuận hòa giải vào phút chót, từ bỏ quyền tăng tốc đơn phương.",
      "deltas": {},
      "next": "b3a"
     },
@@ -1928,8 +2119,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Làn sóng nhân viên buộc hội đồng phải lùi bước",
+       "text": "Vận động nhân viên từ sân bay cho thấy hội đồng không thể phế truất bạn mà không gây sụp đổ vận hành."
       },
       {
        "id": "o2_2",
@@ -1956,11 +2147,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b3a",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Huy động nhân viên đẩy rạn nứt với Tiến sĩ Suts lên đỉnh điểm",
+       "text": "Dùng sức ép số đông bảo vệ ghế CEO khiến Ilia tin rằng bạn coi trọng đám đông hơn quy tắc."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy trước mắt với rủi ro dài hạn.",
+     "tradeoff": "Dùng sức ép nhân viên lên giám đốc, đẩy quan hệ với Ilia tới bờ vực.",
      "deltas": {},
      "next": "b4"
     },
@@ -1994,8 +2185,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Chấp nhận lộ trình chậm hơn đổi lấy sự im lặng của Ilia",
+       "text": "Nhượng bộ lùi tiến độ sản phẩm giúp Ilia giữ im lặng trước hội đồng, giữ sống gói chào mua."
       },
       {
        "id": "o3_2",
@@ -2022,11 +2213,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Thỏa hiệp giảm tốc khiến cả kỹ sư lẫn nhà đầu tư đều bất mãn",
+       "text": "Đánh đổi tốc độ lấy im lặng làm đội ngũ nản lòng còn Priya nghi ngờ sức chiến đấu của FrontierAI."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy trước mắt với rủi ro dài hạn.",
+     "tradeoff": "Đổi lộ trình chậm hơn lấy sự im lặng, khiến cả hai phía đều không thực sự hài lòng.",
      "deltas": {},
      "next": "b3a"
     }
@@ -2045,7 +2236,7 @@
     }
    ],
    "scene": {
-    "caption": "b2b"
+    "caption": "Cái bắt tay bị từ chối"
    },
    "why": {
     "text": "",
@@ -2057,7 +2248,11 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "b2b"
+   "title": "Cái bắt tay bị từ chối",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "b3a": {
    "narrative": "Cuộc họp hội đồng thứ Sáu bắt đầu. Ilia Suts trình bày kế hoạch giám sát ràng buộc trong khi Samual Altman vận động trong phòng. Chủ tịch hội đồng Margaret Voss giữ búa và lá phiếu bãi nhiệm, theo dõi xem các nhà sáng lập có giữ một lập trường không.",
@@ -2097,8 +2292,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Ủng hộ toàn diện kế hoạch của Ilia đánh bại kiến nghị phế truất",
+       "text": "Đứng hẳn về phía kế hoạch giám sát của Ilia khiến chủ tịch Voss không còn kẽ hở chia rẽ, buộc rút bỏ phiếu."
       },
       {
        "id": "o1_2",
@@ -2125,11 +2320,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Kế hoạch ràng buộc dập tắt đảo chính nhưng thu hẹp quyền CEO",
+       "text": "Đoàn kết giúp sống sót qua biến cố, đổi lại mọi quyết định ra mắt lớn đều phải qua phê duyệt chung."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy trước mắt với rủi ro dài hạn.",
+     "tradeoff": "Gỡ bỏ cuộc bỏ phiếu phế truất bằng đoàn kết, ràng buộc lộ trình vào chữ ký của Ilia.",
      "deltas": {},
      "next": "b4"
     },
@@ -2163,8 +2358,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Lịch trình ra mắt cố định giúp các giám đốc yên tâm",
+       "text": "Đưa ra các cột mốc quý rõ ràng đáp ứng nhu cầu ổn định của bà Voss mà không phá vỡ rào chắn an toàn."
       },
       {
        "id": "o2_2",
@@ -2191,11 +2386,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Lịch trình cứng nhắc bóp nghẹt sự linh hoạt của nhóm nghiên cứu",
+       "text": "Đổi sự linh hoạt lấy sự đồng thuận khiến đội ngũ AI phải chạy nước rút gò bó theo lịch cố định."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy trước mắt với rủi ro dài hạn.",
+     "tradeoff": "Đưa lịch trình cố định để trấn an hội đồng, thu hẹp dư địa xoay chuyển nhanh.",
      "deltas": {},
      "next": "b4"
     },
@@ -2229,8 +2424,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Khán phòng chật kín nhân viên nhắc hội đồng ai mới là người tạo giá trị",
+       "text": "Hình ảnh đội ngũ kỹ sư lặng lẽ ngồi kín phòng họp khiến bà Voss phải cân nhắc lại và hoãn bỏ phiếu."
       },
       {
        "id": "o3_2",
@@ -2257,11 +2452,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Dùng số đông nhân viên gây phản cảm là ép buộc giữa lúc hòa giải",
+       "text": "Lấp đầy phòng họp chặn được lá phiếu nhưng khiến nhiều giám đốc độc lập khó chịu vì cảm giác bị uy hiếp."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy trước mắt với rủi ro dài hạn.",
+     "tradeoff": "Phô diễn hậu thuẫn áp đảo từ nhân viên, dễ bị nhìn nhận là gây sức ép cưỡng bức.",
      "deltas": {},
      "next": "b4"
     }
@@ -2280,7 +2475,7 @@
     }
    ],
    "scene": {
-    "caption": "b3a"
+    "caption": "Giờ bỏ phiếu của hội đồng"
    },
    "why": {
     "text": "",
@@ -2292,7 +2487,21 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "b3a"
+   "title": "Giờ bỏ phiếu của hội đồng",
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ],
+   "deadline": "12 giờ",
+   "variants": [
+    {
+     "id": "b3a_v1",
+     "if": {
+      "flag": "discovered_board_vote"
+     },
+     "title": "Giờ bỏ phiếu của hội đồng (Áp lực cao)"
+    }
+   ]
   },
   "b4": {
    "narrative": "Hoàng hôn trên điểm ngắm chân trời. Lá phiếu bãi nhiệm được rút, đề nghị thâu tóm được đàm phán lại. Ilia Suts đứng cạnh Samual Altman, cả hai đều không cười. Thỏa thuận ngừng bắn vẫn giữ, nhưng Priya Raman cảnh báo sự kiên nhẫn có giá của nó và một phòng thí nghiệm đối thủ đang bám sát.",
@@ -2332,8 +2541,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Cam kết lâu dài với điều lệ tạo hòa bình quản trị bền vững",
+       "text": "Gắn bó dài hạn với bộ quy tắc biến thỏa thuận ngừng bắn mong manh thành nền tảng cho thập kỷ tới."
       },
       {
        "id": "o1_2",
@@ -2360,11 +2569,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Kỷ luật quản trị vững chắc nhưng đối thủ nhanh chân đang áp sát",
+       "text": "Ưu tiên ổn định lâu dài mang lại bình yên nội bộ trong khi đối thủ linh hoạt hơn thu hẹp khoảng cách thị phần."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy trước mắt với rủi ro dài hạn.",
+     "tradeoff": "Khóa chặt hòa bình quản trị dài hạn, chấp nhận nhịp tăng trưởng thương mại thận trọng.",
      "deltas": {},
      "next": "@end"
     },
@@ -2398,8 +2607,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Lời hứa tăng tốc nửa cuối năm giữ trọn dòng vốn của Priya",
+       "text": "Cam kết bứt phá trong nửa sau năm giúp giữ ổn định tài chính mà vẫn duy trì được trật tự tạm thời."
       },
       {
        "id": "o2_2",
@@ -2426,11 +2635,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Áp lực tăng tốc đè nặng lên nền hòa bình vừa chắp vá",
+       "text": "Mua được sáu tháng yên ổn với nhà đầu tư nhưng dồn áp lực giao hàng khổng lồ lên đội ngũ vừa hòa giải."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy trước mắt với rủi ro dài hạn.",
+     "tradeoff": "Mua thêm sáu tháng kiên nhẫn từ nhà đầu tư, dồn áp lực khổng lồ vào nửa cuối năm.",
      "deltas": {},
      "next": "@end"
     },
@@ -2464,8 +2673,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Công khai cam kết hòa giải tạo trách nhiệm giải trình minh bạch",
+       "text": "Đưa thỏa thuận ra công chúng khôi phục niềm tin ngành và khiến cả hai nhà sáng lập khó lòng phá vỡ lời hứa."
       },
       {
        "id": "o3_2",
@@ -2492,11 +2701,11 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Lời thề công khai đẩy cái giá cho mọi rạn nứt sau này lên cao",
+       "text": "Công bố rộng rãi làm dịu dư luận hôm nay, nhưng mọi bất đồng tương lai giữa bạn và Ilia sẽ bị soi kỹ."
       }
      ],
-     "tradeoff": "Cân nhắc đòn bẩy trước mắt với rủi ro dài hạn.",
+     "tradeoff": "Biến thỏa thuận kín thành cam kết công khai, mọi sai sót nhỏ đều bị soi kỹ.",
      "deltas": {},
      "next": "@end"
     }
@@ -2516,7 +2725,7 @@
     }
    ],
    "scene": {
-    "caption": "b4"
+    "caption": "Thỏa thuận ngừng bắn lúc hoàng hôn"
    },
    "why": {
     "text": "",
@@ -2528,7 +2737,10 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "b4"
+   "title": "Thỏa thuận ngừng bắn lúc hoàng hôn",
+   "mechanic": [
+    "risk_management"
+   ]
   },
   "c1": {
    "narrative": "Vào lúc bình minh trong căn hộ ban đêm, Samual Altman đọc bản thảo đơn từ chức trong khi Tiến sĩ Ilia Suts nhắn tin cảnh báo rằng hội đồng quản trị đã dời cuộc bỏ phiếu sang trưa thứ Sáu. CEO đối tác đám mây Mara Quinn gọi lại, đề nghị một bản điều khoản và một lá chắn pháp lý nếu anh ký trước khi tiếng búa gõ xuống.",
@@ -2544,7 +2756,7 @@
      "artObj": "term_sheet",
      "outcome": "o1",
      "evidence": "e1",
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Chốt vốn cho pháp nhân mới rất nhanh, đốt cháy đường quay lại FrontierAI.",
      "deltas": {},
      "next": "c2a",
      "outcomes": [
@@ -2567,8 +2779,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Ký bản điều khoản của Mara Quinn, khai sinh phòng lab độc lập mới",
+       "text": "Ký thỏa thuận trước giờ trưa giúp bạn có lá chắn pháp lý và nguồn lực tính toán khổng lồ cho dự án mới."
       },
       {
        "id": "o1_2",
@@ -2589,9 +2801,12 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Ký sớm làm rò rỉ thông tin và đóng sập cửa về FrontierAI",
+       "text": "Chốt thỏa thuận với Mara đảm bảo bến đỗ mới nhưng cắt đứt vĩnh viễn đường quay lại công ty cũ."
       }
+     ],
+     "threatens": [
+      "autonomy"
      ]
     },
     {
@@ -2600,7 +2815,7 @@
      "artObj": "secret_chat",
      "outcome": "o2",
      "evidence": "e2",
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Giữ trọn nghĩa tình đồng sáng lập, nhưng cho Ilia thời gian chặn đường rút lui.",
      "deltas": {},
      "next": "c2b",
      "outcomes": [
@@ -2623,8 +2838,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Báo trước cho Tiến sĩ Suts giữ trọn nghĩa tình mười năm",
+       "text": "Gọi báo cho Ilia trước khi ký thể hiện sự tôn trọng tình bạn lâu năm; ông buồn nhưng không ra tay cản đường."
       },
       {
        "id": "o2_2",
@@ -2645,8 +2860,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Cuộc gọi báo trước khiến hội đồng kịp phong tỏa cổ phần và thiết bị",
+       "text": "Lời cảnh báo trung thực cho Ilia vô tình giúp hội đồng kịp ra lệnh đóng băng quyền lợi và tài khoản của bạn."
       }
      ]
     },
@@ -2656,7 +2871,7 @@
      "artObj": "stage_mic",
      "outcome": "o1",
      "evidence": "e3",
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Nắm quyền chủ động dư luận trước, kéo theo phản đòn tức thì từ hội đồng.",
      "deltas": {},
      "next": "c2a",
      "outcomes": [
@@ -2679,8 +2894,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Đơn từ chức công khai chiếm ưu thế truyền thông ngay lập tức",
+       "text": "Tự công bố rời đi trước khi bị phế truất giúp bạn giữ thế chủ động và nhận được nhiều sự cảm thông."
       },
       {
        "id": "o3_2",
@@ -2701,8 +2916,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Công bố đơn từ chức đơn phương kích hoạt phản đòn từ hội đồng",
+       "text": "Ra thông báo bất ngờ khiến hội đồng lập tức phát thông cáo phản bác gay gắt về động cơ rời đi của bạn."
       }
      ]
     }
@@ -2748,7 +2963,7 @@
     }
    ],
    "scene": {
-    "caption": "c1"
+    "caption": "Bản nháp đơn từ chức"
    },
    "why": {
     "text": "",
@@ -2760,7 +2975,30 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "c1"
+   "title": "Bản nháp đơn từ chức",
+   "mechanic": [
+    "negotiation",
+    "time_pressure"
+   ],
+   "deadline": "48 giờ",
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "Rời đi không lưới đỡ",
+     "narrative": "Từ chức trước cuộc bỏ phiếu thứ Hai đồng nghĩa bước ra ngoài mà không có đệm tài chính dài cho kiện tụng. Đối tác đám mây hứa hậu thuẫn, nhưng mọi điều khoản phụ thuộc vào chữ ký của họ."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "title": "Đồng minh sẵn sàng trước bình minh",
+     "narrative": "Nhiều nhà đầu tư thân cận đã sẵn sàng đứng sau pháp nhân mới trước lúc trời sáng. Rời đi tối nay làm tổn thương thương hiệu cũ, nhưng sức hút nhân tài của bạn vẫn rất lớn."
+    }
+   ]
   },
   "c2a": {
    "narrative": "Tại bàn cà phê, Mara Quinn đẩy bản điều khoản qua trong khi luật sư của cô cảnh báo rằng việc chiêu mộ các kỹ sư FrontierAI sẽ dẫn đến một vụ kiện về nhân tài. Samual Altman cân nhắc sổ cái quỹ hoạt động với thư đề nghị, biết rằng mỗi chữ ký đốt cháy một cây cầu với Tiến sĩ Ilia Suts và hội đồng quản trị cũ.",
@@ -2776,7 +3014,7 @@
      "artObj": "offer_letter",
      "outcome": "o1",
      "evidence": "e1",
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Chuyển đội ngũ chủ chốt nhanh chóng, gần như chắc chắn đối mặt kiện tụng lôi kéo.",
      "deltas": {},
      "next": "c3a",
      "outcomes": [
@@ -2799,8 +3037,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Chấp nhận điều khoản và chiêu mộ nhân tài dựng đội ngũ thần tốc",
+       "text": "Ký với Mara và kéo được các kỹ sư hàng đầu giúp phòng lab mới hình thành nhanh chóng, tạo niềm tin lớn."
       },
       {
        "id": "o1_2",
@@ -2821,8 +3059,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Lôi kéo nhân sự ồ ạt lập tức kéo theo đơn kiện bí mật thương mại",
+       "text": "Chiêu mộ quá gắt giúp có người giỏi ngay nhưng lập tức nhận trát kiện vi phạm cạnh tranh từ FrontierAI."
       }
      ]
     },
@@ -2832,7 +3070,7 @@
      "artObj": "handshake_split",
      "outcome": "o2",
      "evidence": "e2",
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Tránh cuộc chiến pháp lý hủy diệt, nhưng doanh nghiệp mới thiếu hụt nhân tài đầu tàu.",
      "deltas": {},
      "next": "c4",
      "outcomes": [
@@ -2855,8 +3093,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Điều khoản không lôi kéo giúp tránh sạch chiến tranh pháp lý",
+       "text": "Chấp nhận cam kết không chiêu mộ người cũ giúp chặn đứng kiện tụng, tạo khởi đầu sạch sẽ cho công ty mới."
       },
       {
        "id": "o2_2",
@@ -2877,8 +3115,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Cam kết không lôi kéo làm chậm tiến độ tuyển dụng ban đầu",
+       "text": "Tránh được rắc rối pháp lý nhưng việc xây dựng đội ngũ nghiên cứu từ con số 0 kéo dài thêm sáu tháng."
       }
      ]
     },
@@ -2888,7 +3126,7 @@
      "artObj": "stock_candle",
      "outcome": "o1",
      "evidence": "e3",
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Thử giới hạn cam kết của Mara, chấp nhận rủi ro đàm phán đổ vỡ trắng tay.",
      "deltas": {},
      "next": "c3a",
      "outcomes": [
@@ -2911,8 +3149,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Mara đồng ý gói đầu tư quy mô lớn ngang tầm đối thủ",
+       "text": "Thử thách Mara khớp mức định giá khổng lồ khiến bà quyết định chi mạnh tay cho hạ tầng phòng lab mới."
       },
       {
        "id": "o3_2",
@@ -2933,8 +3171,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Đòi mức định giá 90 tỷ USD khiến Mara chùn tay rút bút",
+       "text": "Đòi hỏi ngang bằng với đế chế cũ làm Mara thu hồi đề nghị và nhắc bạn đang khởi nghiệp lại từ đầu."
       }
      ]
     }
@@ -2980,7 +3218,7 @@
     }
    ],
    "scene": {
-    "caption": "c2a"
+    "caption": "Điều khoản chống lôi kéo"
    },
    "why": {
     "text": "",
@@ -2992,7 +3230,11 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "c2a"
+   "title": "Điều khoản chống lôi kéo",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "c2b": {
    "narrative": "Tiến sĩ Ilia Suts gặp Samual Altman trên cầu chuyển tuyến, mưa vệt trên kính. Cô nói rằng hội đồng quản trị sẽ trát đòi các cuộc trò chuyện riêng tư của anh và thư đề nghị của Mara Quinn đã được lan truyền. Samual phải chọn giữa sự minh bạch với người đồng sáng lập và lối thoát sạch sẽ mà anh đã hứa.",
@@ -3008,7 +3250,7 @@
      "artObj": "secret_chat",
      "outcome": "o1",
      "evidence": "e2",
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Thẳng thắn với người đồng hành cũ, đồng nghĩa phơi bày toàn bộ kế hoạch rời đi.",
      "deltas": {},
      "next": "c3a",
      "outcomes": [
@@ -3031,8 +3273,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Cho Ilia xem toàn bộ bản điều khoản giữ trọn sự tôn trọng dưới mưa",
+       "text": "Đưa nguyên văn bản thỏa thuận cho Ilia xem chứng tỏ bạn không giấu giếm; ông trả lại giấy và để bạn đi."
       },
       {
        "id": "o1_2",
@@ -3053,8 +3295,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Minh bạch toàn bộ thỏa thuận vô tình lộ bài cho bên phát trát",
+       "text": "Thẳng thắn cho xem toàn bộ hợp đồng giúp nhẹ lòng nhưng lại cung cấp chi tiết cho hồ sơ kiện ngày mai."
       }
      ]
     },
@@ -3064,7 +3306,7 @@
      "artObj": "handshake_split",
      "outcome": "o2",
      "evidence": "e1",
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Mời cùng làm lại từ đầu, đối diện nguy cơ bị từ chối lạnh lùng ngay trên cầu.",
      "deltas": {},
      "next": "c4",
      "outcomes": [
@@ -3087,8 +3329,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Lời mời đồng sáng lập mới làm dịu cơn giận trên cầu vượt",
+       "text": "Rủ Ilia cùng gây dựng lại từ đầu khiến ông khựng lại, biến căng thẳng đối đầu thành nỗi bùi ngùi."
       },
       {
        "id": "o2_2",
@@ -3109,8 +3351,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Lời mời sang công ty mới bị từ chối thẳng thừng trong mưa",
+       "text": "Đề nghị ghế đồng sáng lập chạm tự ái của Ilia; ông từ chối dứt khoát để ở lại bảo vệ sứ mệnh cũ."
       }
      ]
     },
@@ -3120,7 +3362,7 @@
      "artObj": "split_heart_glass",
      "outcome": "o1",
      "evidence": "e4",
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Bảo vệ kế hoạch rút lui đêm nay, nhưng xóa sạch sợi dây gắn bó cá nhân cuối cùng.",
      "deltas": {},
      "next": "c3a",
      "outcomes": [
@@ -3143,8 +3385,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Phủ nhận và bước đi giúp bảo mật kế hoạch rời đi thêm 24 giờ",
+       "text": "Giữ im lặng phủ nhận mọi chuyện giúp che giấu chi tiết hợp đồng với Mara qua đêm nay."
       },
       {
        "id": "o3_2",
@@ -3165,8 +3407,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Lời nói dối lạnh lùng cắt đứt sợi dây cuối cùng với đồng sáng lập",
+       "text": "Bước đi với lời phủ nhận dập tắt mọi cơ hội hàn gắn; Ilia quay về tòa tháp chuẩn bị cho cuộc chiến pháp lý."
       }
      ]
     }
@@ -3212,7 +3454,7 @@
     }
    ],
    "scene": {
-    "caption": "c2b"
+    "caption": "Mưa trên cầu nối"
    },
    "why": {
     "text": "",
@@ -3224,7 +3466,11 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "c2b"
+   "title": "Mưa trên cầu nối",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "c3a": {
    "narrative": "Trong tòa tháp văn phòng, trát đòi của hội đồng quản trị đến khi Samual Altman dọn bàn làm việc. Tiến sĩ Ilia Suts quan sát từ ngưỡng cửa, cầm báo cáo an toàn mà anh chưa bao giờ ký. Luật sư của Mara Quinn gọi: thư đề nghị có hiệu lực, nhưng đồng hồ điều khoản không cạnh tranh bắt đầu ngay bây giờ.",
@@ -3240,7 +3486,7 @@
      "artObj": "gavel_subpoena",
      "outcome": "o1",
      "evidence": "e1",
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Rời đi đàng hoàng không phá hoại, khép lại vĩnh viễn chương FrontierAI.",
      "deltas": {},
      "next": "c4",
      "outcomes": [
@@ -3263,8 +3509,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Trả thẻ nhân viên sạch sẽ, khép lại chặng đường đầy tôn trọng",
+       "text": "Ký đơn và bàn giao thẻ ra vào đàng hoàng không gây rối giúp bạn nhận được sự nể trọng từ đồng nghiệp."
       },
       {
        "id": "o1_2",
@@ -3285,8 +3531,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Bàn giao sạch sẽ nhưng kích hoạt ngay thời hạn cấm cạnh tranh",
+       "text": "Ra đi êm đẹp giúp giữ uy tín, đổi lại luật sư FrontierAI lập tức áp dụng điều khoản hạn chế cạnh tranh nghiêm ngặt."
       }
      ]
     },
@@ -3296,7 +3542,7 @@
      "artObj": "split_heart_glass",
      "outcome": "o2",
      "evidence": "e4",
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Giữ báo cáo an toàn làm đòn bẩy, dễ kích hoạt trả đũa pháp lý gay gắt.",
      "deltas": {},
      "next": "c4",
      "outcomes": [
@@ -3319,8 +3565,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Giữ lại báo cáo chưa ký tạo đòn bẩy thương lượng lối thoát",
+       "text": "Không chịu ký hợp thức hóa báo cáo an toàn giúp luật sư của bạn ép giảm bớt ràng buộc khi rời đi."
       },
       {
        "id": "o2_2",
@@ -3341,8 +3587,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Từ chối ký kích hoạt đòn trả đũa pháp lý tức thì từ hội đồng",
+       "text": "Giữ lại văn bản khiến các giám đốc nổi giận và tung trát đòi tài liệu ngay trước khi bạn dọn đồ ra sảnh."
       }
      ]
     },
@@ -3352,7 +3598,7 @@
      "artObj": "stage_mic",
      "outcome": "o1",
      "evidence": "e3",
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Châm ngòi làn sóng rời bỏ tập thể, biến cuộc chia tay thành nội chiến công khai.",
      "deltas": {},
      "next": "c4",
      "outcomes": [
@@ -3375,8 +3621,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Công bố dự án mới trước 700 nhân viên châm ngòi làn sóng rời đi",
+       "text": "Tuyên bố trước toàn thể nhân viên kéo theo cuộc di cư nhân tài quy mô lớn làm rung chuyển FrontierAI."
       },
       {
        "id": "o3_2",
@@ -3397,8 +3643,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Kêu gọi rời đi hàng loạt biến cuộc chia tay thành nội chiến",
+       "text": "Lôi kéo công khai toàn bộ 700 nhân viên khiến công ty cũ khóa hệ thống khẩn cấp và khởi kiện kéo dài nhiều năm."
       }
      ]
     }
@@ -3444,7 +3690,7 @@
     }
    ],
    "scene": {
-    "caption": "c3a"
+    "caption": "Thu dọn bàn làm việc"
    },
    "why": {
     "text": "",
@@ -3456,7 +3702,12 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "c3a"
+   "title": "Thu dọn bàn làm việc",
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ],
+   "deadline": "12 giờ"
   },
   "c4": {
    "narrative": "Tại điểm ngắm chân trời, Samual Altman đứng cùng Mara Quinn khi logo FrontierAI mờ dần khỏi máy tính xách tay của anh. Tiến sĩ Ilia Suts gửi một tin nhắn cuối cùng: vụ kiện đã được nộp, nhưng hiến chương an toàn vẫn tồn tại. Nút la bàn chỉ về một đường băng mới, và tấm kính trái tim nứt bắt lấy ánh sáng hoàng hôn.",
@@ -3472,7 +3723,7 @@
      "artObj": "stage_mic",
      "outcome": "o1",
      "evidence": "e3",
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Khởi đầu rầm rộ thu hút thị trường, đi kèm kiện tụng và soi xét gắt gao.",
      "deltas": {},
      "next": "@end",
      "outcomes": [
@@ -3495,8 +3746,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Phòng lab độc lập ra mắt rầm rộ với sức hút truyền thông lớn",
+       "text": "Công bố dự án mới thu hút sự chú ý toàn cầu, các quỹ đầu tư xếp hàng và hàng trăm kỹ sư nộp đơn."
       },
       {
        "id": "o1_2",
@@ -3517,8 +3768,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Màn ra mắt ồn ào thu hút ánh nhìn lẫn lệnh kiện tụng quyết liệt",
+       "text": "Khởi đầu hoành tráng giúp định vị thương hiệu nhanh nhưng lại tiếp thêm chứng cứ cho đội luật sư FrontierAI."
       }
      ]
     },
@@ -3528,7 +3779,7 @@
      "artObj": "handshake_split",
      "outcome": "o2",
      "evidence": "e2",
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Mua sự bình yên pháp lý và ranh giới IP sạch, giảm sức nóng màn ra mắt.",
      "deltas": {},
      "next": "@end",
      "outcomes": [
@@ -3551,8 +3802,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Thỏa thuận dàn xếp êm thấm dọn sạch rào cản sở hữu trí tuệ",
+       "text": "Chấp nhận dàn xếp lặng lẽ với hội đồng và Ilia giúp công ty mới vận hành thuận lợi mà không vướng kiện tụng."
       },
       {
        "id": "o2_2",
@@ -3573,8 +3824,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Dàn xếp lặng lẽ làm giảm sức nóng ra mắt nhưng đổi lấy bình yên",
+       "text": "Hy sinh sự ồn ào truyền thông giúp bạn toàn tâm toàn ý tập trung vào nghiên cứu kỹ thuật dài hạn."
       }
      ]
     },
@@ -3584,7 +3835,7 @@
      "artObj": "shield_boundary",
      "outcome": "o1",
      "evidence": "e4",
-     "tradeoff": "Cân nhắc đòn bẩy tức thời với rủi ro dài hạn.",
+     "tradeoff": "Khẳng định ưu tiên an toàn không đổi, chấp nhận nhịp bứt tốc thương mại chậm hơn.",
      "deltas": {},
      "next": "@end",
      "outcomes": [
@@ -3607,8 +3858,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Đặt điều lệ an toàn làm cốt lõi chứng minh lý tưởng vẫn còn",
+       "text": "Đưa bộ quy tắc an toàn vào trọng tâm công ty mới giúp lấy lại niềm tin của giới nghiên cứu và khiến Ilia bất ngờ."
       },
       {
        "id": "o3_2",
@@ -3629,8 +3880,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Ưu tiên an toàn tạo sự nể trọng nhưng làm chậm đường đua thương mại",
+       "text": "Giữ vững nguyên tắc an toàn được đồng nghiệp tôn trọng, dù nhà đầu tư nhắc rằng tốc độ mới quyết định tồn vong."
       }
      ]
     }
@@ -3676,7 +3927,7 @@
     }
    ],
    "scene": {
-    "caption": "c4"
+    "caption": "Chân trời doanh nghiệp mới"
    },
    "why": {
     "text": "",
@@ -3688,7 +3939,106 @@
     "startup",
     "sam_board_coup"
    ],
-   "title": "c4"
+   "title": "Chân trời doanh nghiệp mới",
+   "mechanic": [
+    "risk_management"
+   ]
+  },
+  "sb_sh_tender": {
+   "id": "sb_sh_tender",
+   "chapter": "Biến cố thế giới · Cửa sổ vốn",
+   "title": "Cửa sổ chào mua 90 tỷ USD thu hẹp",
+   "narrative": "Luật sư trưởng thương vụ gọi báo hạn chót cứng: nếu bất ổn quản trị kéo dài quá nửa đêm Chủ nhật, các quỹ mua lại sẽ rút một nửa cam kết 90 tỷ USD, ảnh hưởng trực tiếp thanh khoản cổ phần nhân viên.",
+   "prompt": "Bạn xử lý đồng hồ đếm ngược này ra sao?",
+   "scene": {
+    "caption": "Màn hình tài chính rực sáng trong tòa văn phòng lúc hoàng hôn khi đồng hồ đếm ngược."
+   },
+   "why": {
+    "text": "Cam kết vốn rút lui nhanh hơn lá phiếu hội đồng; thời điểm thanh khoản quyết định ai chớp mắt trước.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "boardroom",
+   "action": "talk_table",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Chia sẻ minh bạch hạn chót với hội đồng và nhân viên",
+     "tradeoff": "Tạo áp lực hòa giải ngay cuối tuần, dễ gây lo âu cho nhóm nghiên cứu trẻ.",
+     "deltas": {
+      "investor_confidence": 5,
+      "board_control": 4,
+      "safety_trust": 2
+     },
+     "flags": [
+      "tender_disclosed"
+     ],
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "Hạn chót buộc hội đồng tập trung dàn xếp",
+       "text": "Cả hai phía nhận ra trì hoãn chỉ làm tổn hại giá trị chung.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "Nỗi lo lan nhanh trên kênh nội bộ",
+       "text": "Tin đồn đóng băng khiến vài trưởng nhóm bắt đầu nghe máy săn đầu người.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "Đề nghị nhà đầu tư chính gia hạn 72 giờ",
+     "tradeoff": "Mua thêm thời gian đàm phán kín, đánh đổi bằng nhượng bộ định giá.",
+     "deltas": {
+      "investor_confidence": -4,
+      "employee_loyalty": 4,
+      "public_standing": 3
+     },
+     "flags": [
+      "tender_extended"
+     ],
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "Nhà đầu tư đồng ý gia hạn có điều kiện 72 giờ",
+       "text": "Bạn có thêm khoảng thở, dù các điều khoản kèm theo siết chặt hơn.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "Phố Wall nghi ngờ hiệu lực gia hạn",
+       "text": "Báo chí mô tả cuối tuần này là thế bế tắc quyền lực.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -4113,5 +4463,97 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "sb_sh_tender",
+   "before": "a3a"
+  },
+  {
+   "event": "sb_sh_tender",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_sb_sh_tender",
+   "eventId": "sb_sh_tender",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ],
+ "profileEffects": [
+  {
+   "if": {
+    "profile": {
+     "leverage": "employees"
+    }
+   },
+   "deltas": {
+    "employee_loyalty": 10
+   },
+   "flags": [
+    "staff_lever_active"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "leverage": "investors"
+    }
+   },
+   "deltas": {
+    "investor_confidence": 10
+   },
+   "flags": [
+    "investor_lever_active"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "leverage": "cofounder"
+    }
+   },
+   "deltas": {
+    "safety_trust": 10
+   },
+   "flags": [
+    "cofounder_lever_active"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "risk_tolerance": "unacceptable"
+    }
+   },
+   "deltas": {
+    "safety_trust": 4,
+    "board_control": -4
+   }
+  },
+  {
+   "if": {
+    "flag": "p_network_strong"
+   },
+   "deltas": {
+    "investor_confidence": 6,
+    "board_control": 4
+   }
+  }
+ ]
 }

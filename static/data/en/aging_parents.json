@@ -77,7 +77,8 @@
      "critical",
      "Critical, needs daily support soon"
     ]
-   ]
+   ],
+   "pillar": "have"
   },
   {
    "id": "partner_stance",
@@ -97,7 +98,8 @@
      "undecided",
      "Undecided, wants more information"
     ]
-   ]
+   ],
+   "pillar": "protect"
   }
  ],
  "paths": [
@@ -279,6 +281,17 @@
        ],
        "next": "a2b"
       }
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "partner_alignment": -6,
+        "time_pressure": -5
+       },
+       "title": "Unspoken partner resentment surfaces",
+       "text": "Two months in, carrying unpaid care logistics alone strains evenings and career focus."
+      }
      ]
     },
     {
@@ -343,6 +356,13 @@
        ],
        "next": "a2b"
       }
+     ],
+     "flags": [
+      "care_audit_done"
+     ],
+     "threatens": [
+      "relationship_trust",
+      "family_time"
      ]
     },
     {
@@ -408,6 +428,75 @@
        "next": "a2b"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "p_runway_strong"
+       },
+       {
+        "flag": "p_network_strong"
+       }
+      ]
+     },
+     "label": "Hire temporary move coordinators so you and your partner get an evening off.",
+     "tradeoff": "Spends cash from your reserve to protect partner energy and parent calm.",
+     "lockReason": "Requires strong financial cushion or reliable local support.",
+     "deltas": {
+      "partner_alignment": 6,
+      "care_access": 4,
+      "career_momentum": 2
+     },
+     "artObj": "family_bridge",
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Breathing room turns tension into teamwork",
+       "text": "Outsourcing the heavy lifting lets you and your partner walk the neighborhood and align calmly.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_alignment": 8,
+        "financial_buffer": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Costs run slightly above quote",
+       "text": "The evening saves your mood, though unpacking bills nibble at your buffer.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_alignment": 5,
+        "financial_buffer": -7
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
     }
    ],
    "anim": [
@@ -420,6 +509,33 @@
    "tags": [
     "life",
     "aging_parents"
+   ],
+   "mechanic": [
+    "resource_allocation",
+    "conflict_resolution"
+   ],
+   "deadline": "Care Plan",
+   "variants": [
+    {
+     "id": "v_crit",
+     "if": {
+      "profile": {
+       "parent_condition": "critical"
+      }
+     },
+     "title": "Moving Under Medical Clock",
+     "narrative": "Because your parent needs daily help soon, every box taped today feels raced against a hospital calendar. Your partner asks gently whether you both chose this town or merely reacted to fear."
+    },
+    {
+     "id": "v_root",
+     "if": {
+      "profile": {
+       "partner_stance": "rooted"
+      }
+     },
+     "title": "Uprooting a Reluctant Partner",
+     "narrative": "Your partner left their city network behind only out of loyalty to you. Standing among half-packed kitchen boxes, the unspoken resentment sits right beneath every practical question."
+    }
    ]
   },
   "a2a": {
@@ -634,6 +750,44 @@
        "next": "a3a"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "label": "Blend part-time respite aide with scheduled family rotation",
+     "tradeoff": "Uses buffer smartly to protect both parent care and partner peace.",
+     "if": {
+      "any": [
+       {
+        "flag": "care_audit_done"
+       },
+       {
+        "min": {
+         "financial_buffer": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "care_access": 7,
+      "partner_alignment": 5
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "compass",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Shared care rotation lowers daily strain",
+       "text": "Professional respite hours restore breathing room for both your career and marriage.",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
+     "next": "a3a"
     }
    ],
    "anim": [
@@ -646,6 +800,10 @@
    "tags": [
     "life",
     "aging_parents"
+   ],
+   "mechanic": [
+    "negotiation",
+    "multi_stage"
    ]
   },
   "a2b": {
@@ -1100,6 +1258,18 @@
    "tags": [
     "life",
     "aging_parents"
+   ],
+   "mechanic": [
+    "delayed_consequence"
+   ],
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "care_audit_done"
+     },
+     "title": "The Caregiver's Calendar (Prepared)"
+    }
    ]
   },
   "a4": {
@@ -1414,6 +1584,10 @@
        ],
        "next": "b2a"
       }
+     ],
+     "threatens": [
+      "family_time",
+      "financial_floor"
      ]
     },
     {
@@ -1478,6 +1652,9 @@
        ],
        "next": "b2b"
       }
+     ],
+     "threatens": [
+      "family_time"
      ]
     },
     {
@@ -1543,6 +1720,67 @@
        "next": "b2a"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "label": "Pre-fund a six-month care coordinator retainer with local clinic check-ins.",
+     "tradeoff": "Locks reliable weekly oversight for your parents while committing cash up front.",
+     "lockReason": "Requires strong financial runway (10+ months).",
+     "deltas": {
+      "care_access": 6,
+      "financial_buffer": -6
+     },
+     "artObj": "boarding_pass",
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Coordinator catches early med mix-up",
+       "text": "Weekly clinic check-ins stabilize your parent's routine and ease your partner's nightly worry.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "care_access": 10,
+        "partner_alignment": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Parents resist outside routine at first",
+       "text": "The clinical layer works, though it takes three weeks of patient calls for your parents to warm up.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "care_access": 6,
+        "time_pressure": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
     }
    ],
    "anim": [
@@ -1555,6 +1793,24 @@
    "tags": [
     "life",
     "aging_parents"
+   ],
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "Care Costs vs Thin Savings",
+     "narrative": "Private nurses and frequent flights look clean on a spreadsheet until you compare them against your limited savings buffer. One unexpected hospitalization could wipe out months of margin."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "title": "Buying Time With Liquidity",
+     "narrative": "Your strong savings buffer absorbs agency retainers without breaking monthly rent. Still, your partner watches how much emotional bandwidth stays glued to your phone."
+    }
    ]
   },
   "b2a": {
@@ -2679,6 +2935,26 @@
    "tags": [
     "life",
     "aging_parents"
+   ],
+   "variants": [
+    {
+     "id": "v_open",
+     "if": {
+      "profile": {
+       "partner_stance": "open"
+      }
+     },
+     "title": "A Shared Experiment on the Fridge",
+     "narrative": "Because your partner is open to trying a hybrid rotation, the calendar sketch feels hopeful rather than imposed. Still, nobody has tested how four adults actually share one kitchen."
+    },
+    {
+     "id": "v_dep",
+     "if": {
+      "flag": "p_has_dependents"
+     },
+     "title": "Sandwich Generation Squeeze",
+     "narrative": "With dependents already relying on your household, adding rotating elder care stretches both rooms and evening hours. Every detail on the fridge calendar carries real weight."
+    }
    ]
   },
   "c2a": {
@@ -3550,6 +3826,96 @@
     "life",
     "aging_parents"
    ]
+  },
+  "ap_sh_hosp": {
+   "id": "ap_sh_hosp",
+   "chapter": "World Event · Clinic Call",
+   "title": "Parent's Follow-Up Clinic Moves Schedule",
+   "narrative": "The specialist clinic phones to move next month's diagnostic review onto the exact week of your biggest work deadline.",
+   "prompt": "How do you coordinate the collision?",
+   "scene": {
+    "caption": "Warm kitchen table with a wall calendar marked in two colors."
+   },
+   "why": {
+    "text": "Caregiving crises collide with career peaks when schedules have zero slack.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "transit_bridge",
+   "action": "look_horizon",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Book professional escort care and brief your partner openly",
+     "tradeoff": "Protects work deadline while spending cash buffer cleanly.",
+     "deltas": {
+      "financial_buffer": -5,
+      "care_access": 5,
+      "partner_alignment": 4
+     },
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "Specialist visit completes smoothly",
+       "text": "Coordinating openly prevents silent blame between home and office.",
+       "baseWeight": 65,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "Specialist visit completes smoothly.",
+       "text": "Coordinating openly prevents silent blame between home and office.",
+       "baseWeight": 35,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "Reschedule work deliverables and drive your parent personally",
+     "tradeoff": "Shows deep filial presence, slowing career momentum.",
+     "deltas": {
+      "career_momentum": -6,
+      "care_access": 6,
+      "time_pressure": -4
+     },
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "Your parent feels deeply supported",
+       "text": "Doctor notes stay clear in your own hands, though work piles up.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "Your parent feels deeply supported.",
+       "text": "Doctor notes stay clear in your own hands, though work piles up.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -3773,5 +4139,92 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "ap_sh_hosp",
+   "before": "a3a"
+  },
+  {
+   "event": "ap_sh_hosp",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_ap_sh_hosp",
+   "eventId": "ap_sh_hosp",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ],
+ "profileEffects": [
+  {
+   "if": {
+    "profile": {
+     "parent_condition": "critical"
+    }
+   },
+   "deltas": {
+    "time_pressure": 10,
+    "care_access": -8
+   },
+   "flags": [
+    "urgent_care_needed"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "partner_stance": "rooted"
+    }
+   },
+   "deltas": {
+    "partner_alignment": -10
+   },
+   "flags": [
+    "partner_city_rooted"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "partner_stance": "open"
+    }
+   },
+   "deltas": {
+    "partner_alignment": 10
+   }
+  },
+  {
+   "if": {
+    "flag": "p_runway_tight"
+   },
+   "deltas": {
+    "financial_buffer": -10,
+    "time_pressure": 5
+   }
+  },
+  {
+   "if": {
+    "flag": "p_runway_strong"
+   },
+   "deltas": {
+    "financial_buffer": 10
+   }
+  }
+ ]
 }

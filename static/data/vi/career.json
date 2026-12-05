@@ -71,7 +71,8 @@
    "type": "text",
    "default": "",
    "placeholder": "ví dụ: Việt Nam",
-   "why": "Dùng để diễn đạt các tình huống tự nhiên hơn. Quốc gia nào cũng được."
+   "why": "Dùng để diễn đạt các tình huống tự nhiên hơn. Quốc gia nào cũng được.",
+   "pillar": "have"
   },
   {
    "id": "dest",
@@ -79,7 +80,8 @@
    "type": "text",
    "default": "",
    "placeholder": "ví dụ: Singapore",
-   "why": "Dùng để diễn đạt các tình huống tự nhiên hơn. Quốc gia nào cũng được."
+   "why": "Dùng để diễn đạt các tình huống tự nhiên hơn. Quốc gia nào cũng được.",
+   "pillar": "have"
   },
   {
    "id": "savings",
@@ -100,7 +102,8 @@
     ]
    ],
    "default": "medium",
-   "why": "Điều chỉnh mức dự phòng tài chính ban đầu cho tiền cọc chuyển chỗ ở và giai đoạn tìm việc."
+   "why": "Điều chỉnh mức dự phòng tài chính ban đầu cho tiền cọc chuyển chỗ ở và giai đoạn tìm việc.",
+   "pillar": "have"
   },
   {
    "id": "language",
@@ -121,7 +124,8 @@
     ]
    ],
    "default": "working",
-   "why": "Điều chỉnh mức độ sẵn sàng ban đầu và rào cản giao tiếp trong các cuộc họp trực tiếp ở nước ngoài."
+   "why": "Điều chỉnh mức độ sẵn sàng ban đầu và rào cản giao tiếp trong các cuộc họp trực tiếp ở nước ngoài.",
+   "pillar": "have"
   },
   {
    "id": "constraints",
@@ -143,7 +147,8 @@
    ],
    "default": [],
    "optional": true,
-   "why": "Tùy chọn. Ảnh hưởng đến các yếu tố về giấy phép, quỹ thời gian và biến cố gia đình. Không phải tư vấn pháp lý."
+   "why": "Tùy chọn. Ảnh hưởng đến các yếu tố về giấy phép, quỹ thời gian và biến cố gia đình. Không phải tư vấn pháp lý.",
+   "pillar": "protect"
   },
   {
    "id": "risk",
@@ -164,7 +169,8 @@
     ]
    ],
    "default": "medium",
-   "why": "Điều chỉnh trạng thái ban đầu giữa sự ổn định thận trọng và đà bứt phá táo bạo."
+   "why": "Điều chỉnh trạng thái ban đầu giữa sự ổn định thận trọng và đà bứt phá táo bạo.",
+   "pillar": "trade"
   }
  ],
  "profileEffects": [
@@ -742,12 +748,102 @@
        ],
        "next": "ca_a4"
       }
+     ],
+     "threatens": [
+      "health_sleep"
+     ]
+    },
+    {
+     "id": "relocation_cushion_direct",
+     "if": {
+      "any": [
+       {
+        "flag": "p_runway_strong"
+       },
+       {
+        "flag": "strong_savings"
+       }
+      ]
+     },
+     "label": "Bay sang {dest} một tuần để gặp trực tiếp các quản lý tuyển dụng",
+     "tradeoff": "Biến hồ sơ lạnh thành niềm tin trực diện, đổi lại chi sớm một khoản tiền mặt.",
+     "lockReason": "Cần quỹ dự phòng vững (9+ tháng).",
+     "deltas": {
+      "career_momentum": 6,
+      "cash_runway": -4,
+      "skill_readiness": 4
+     },
+     "artObj": "boarding_pass",
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Hai quản lý đẩy nhanh vòng phỏng vấn cho bạn",
+       "text": "Việc có mặt trực tiếp chứng tỏ quyết tâm và giúp vượt qua hai vòng lọc sơ bộ.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 8,
+        "network_trust": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "ca_a2"
+      },
+      {
+       "id": "o4_2",
+       "title": "Tuần công tác tiêu tốn hơn dự kiến",
+       "text": "Bạn nắm rõ mặt bằng lương ở {dest}, nhưng vé máy bay và khách sạn làm hụt nhẹ quỹ tiết kiệm.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "skill_readiness": 5,
+        "cash_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "ca_a2"
+      }
      ]
     }
    ],
    "zone": "transit_bridge",
    "action": "look_horizon",
-   "mood": "dawn"
+   "mood": "dawn",
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "Tín hiệu khó theo đuổi mù quáng",
+     "narrative": "Nhà tuyển dụng nhắn về cơ hội tại {dest} trong khi quỹ dự phòng của bạn dưới ba tháng. Tiền đặt cọc và thời gian chờ thị thực không cho phép phỏng vấn dàn trải."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "title": "Chín tháng dự phòng sau lưng",
+     "narrative": "Với quỹ tiết kiệm vững tại {home}, lời mời từ {dest} trở thành một lựa chọn để bạn cân nhắc kỹ chất lượng thay vì vội vàng."
+    }
+   ]
   },
   "ca_a2": {
    "id": "ca_a2",
@@ -3825,11 +3921,90 @@
        "next": "ca_b2"
       }
      ]
+    },
+    {
+     "id": "sponsor_council_check",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "label": "Nhờ cố vấn cấp cao tại {home} cùng thiết kế phạm vi thăng tiến tiếp theo",
+     "tradeoff": "Nhanh chóng có người bảo trợ nội bộ, đổi lại ràng buộc kỳ vọng với ban lãnh đạo hiện tại.",
+     "lockReason": "Cần mạng lưới đồng minh nghề nghiệp vững vàng.",
+     "deltas": {
+      "network_trust": 6,
+      "career_momentum": 5
+     },
+     "artObj": "offer_letter",
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Cố vấn đề cử bạn dẫn dắt dự án liên phòng ban",
+       "text": "Người bảo trợ đưa tên bạn vào vị trí dẫn dắt khu vực có độ hiện diện cao tại {home}.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 8,
+        "network_trust": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "ca_b2"
+      },
+      {
+       "id": "o4_2",
+       "title": "Trách nhiệm tăng nhưng lương chưa tăng ngay",
+       "text": "Bạn có thêm thực quyền dẫn dắt, nhưng bậc lương vẫn giữ tới kỳ xét duyệt sau.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 4,
+        "time_capacity": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "ca_b2"
+      }
+     ]
     }
    ],
    "zone": "office_tower",
    "action": "work_laptop",
-   "mood": "day"
+   "mood": "day",
+   "variants": [
+    {
+     "id": "v_dep",
+     "if": {
+      "flag": "p_has_dependents"
+     },
+     "title": "Giữ điểm tựa gần người thân",
+     "narrative": "Ở lại {home} mang nặng trách nhiệm khi gia đình dựa vào thu nhập ổn định của bạn. Đánh giá trần phát triển tại chỗ giúp bạn tìm bước tiến mà không xáo trộn cả nhà."
+    },
+    {
+     "id": "v_net",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "title": "Đòn bẩy quan hệ tại chỗ",
+     "narrative": "Khi đã có đồng minh vững tại {home}, việc đối chiếu lộ trình nội bộ với lời mời bên ngoài mang lại sức nặng thương lượng thực sự."
+    }
+   ]
   },
   "ca_b2": {
    "id": "ca_b2",
@@ -6005,6 +6180,10 @@
        ],
        "next": "ca_c2"
       }
+     ],
+     "threatens": [
+      "health_sleep",
+      "family_time"
      ]
     },
     {
@@ -6066,7 +6245,25 @@
    ],
    "zone": "home_desk",
    "action": "work_laptop",
-   "mood": "dusk"
+   "mood": "dusk",
+   "variants": [
+    {
+     "id": "v_lowrisk",
+     "if": {
+      "flag": "p_risk_low"
+     },
+     "title": "Giữ an toàn khi thử cả hai thị trường",
+     "narrative": "Vì bạn ưu tiên giới hạn rủi ro, kế hoạch tìm việc song song 12 tuần giữa {home} và {dest} giúp đo phản hồi thị trường mà chưa đánh cược vị trí hiện tại."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "title": "So sánh hai thị trường với quỹ vững",
+     "narrative": "Nhờ quỹ dự phòng dày, việc chạy song song cơ hội tại {home} và {dest} trở thành phép so sánh có kỷ luật bằng thư mời thật."
+    }
+   ]
   },
   "ca_c2": {
    "id": "ca_c2",

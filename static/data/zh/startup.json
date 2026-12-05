@@ -40,7 +40,8 @@
     ]
    ],
    "default": "medium",
-   "why": "决定在生活成本开始施压前，你拥有多厚的起始现金缓冲。"
+   "why": "决定在生活成本开始施压前，你拥有多厚的起始现金缓冲。",
+   "pillar": "have"
   },
   {
    "id": "stage",
@@ -61,7 +62,8 @@
     ]
    ],
    "default": "idea",
-   "why": "决定你在起步阶段已掌握多少真实客户证据。"
+   "why": "决定你在起步阶段已掌握多少真实客户证据。",
+   "pillar": "have"
   },
   {
    "id": "cofounder",
@@ -82,7 +84,8 @@
     ]
    ],
    "default": "solo",
-   "why": "影响早期的关系信任、执行精力以及团队协作走向。"
+   "why": "影响早期的关系信任、执行精力以及团队协作走向。",
+   "pillar": "have"
   },
   {
    "id": "constraints",
@@ -104,7 +107,8 @@
    ],
    "default": [],
    "optional": true,
-   "why": "为你叠加贴近现实的资金、时间与合规摩擦。"
+   "why": "为你叠加贴近现实的资金、时间与合规摩擦。",
+   "pillar": "protect"
   },
   {
    "id": "risk",
@@ -125,7 +129,8 @@
     ]
    ],
    "default": "medium",
-   "why": "反映你如何在不确定跃迁与稳定收入之间权衡取舍。"
+   "why": "反映你如何在不确定跃迁与稳定收入之间权衡取舍。",
+   "pillar": "trade"
   }
  ],
  "profileEffects": [
@@ -600,6 +605,9 @@
        ],
        "next": "st_a2"
       }
+     ],
+     "threatens": [
+      "financial_floor"
      ]
     },
     {
@@ -679,11 +687,98 @@
        "next": "st_a2"
       }
      ]
+    },
+    {
+     "id": "warm_angel_note",
+     "if": {
+      "any": [
+       {
+        "flag": "p_network_strong"
+       },
+       {
+        "flag": "has_cofounder"
+       }
+      ]
+     },
+     "label": "接受一笔信任天使的小额支票以拉长现金跑道",
+     "tradeoff": "立刻增加资金安全垫，代价是提前背上投资人沟通与汇报预期。",
+     "lockReason": "需要具备强力人脉背书或已对齐的联合创始人。",
+     "deltas": {
+      "cash_runway": 10,
+      "network_trust": 4,
+      "time_capacity": -2
+     },
+     "artObj": "term_sheet",
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "天使支票顺利到账",
+       "text": "一位熟悉的行业前辈快速出资，没有附带苛刻条款，直接为你多买下四个月跑道。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "wellbeing": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "st_a2"
+      },
+      {
+       "id": "o4_2",
+       "title": "天使投资人催促提前转向大客户",
+       "text": "资金安全到账，但投资人很快开始建议你放弃小切口，提前追逐企业大单。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 6,
+        "time_capacity": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "st_a2"
+      }
+     ]
     }
    ],
    "zone": "transit_bridge",
    "action": "look_horizon",
-   "mood": "dawn"
+   "mood": "dawn",
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "短跑道上的第一个周一",
+     "narrative": "个人资金缓冲不足四个月，没有工资进账的第一个周一显得格外紧迫。每一笔早期支出或客户延迟，都会直接压缩你的试错窗口。"
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "title": "充裕缓冲下的开局",
+     "narrative": "带着十个月以上的现金缓冲离开职场，创业第一天的清晨少了几分慌张。此刻真正的风险不再是下个月房租，而是缺乏逼自己快速验证的紧迫感。"
+    }
+   ]
   },
   "st_a2": {
    "id": "st_a2",
@@ -3340,6 +3435,10 @@
        },
        "next": "st_b2"
       }
+     ],
+     "threatens": [
+      "health_sleep",
+      "family_time"
      ]
     },
     {
@@ -3416,11 +3515,91 @@
        "next": "st_b2"
       }
      ]
+    },
+    {
+     "id": "trusted_beta_circle",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "label": "利用周末邀请五位行业熟人做闭门真实工作流测试",
+     "tradeoff": "极快拿到坦诚反馈，代价是压缩周末休息与陪伴时间。",
+     "lockReason": "需要具备强力的行业熟人网络。",
+     "deltas": {
+      "validation": 8,
+      "network_trust": 4,
+      "time_capacity": -3
+     },
+     "artObj": "handshake_split",
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "三位测试者当场预约下月付费试用",
+       "text": "熟人直言不讳地指出真实痛点，并主动愿意成为首批试点客户。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "validation": 8,
+        "network_trust": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "st_b2"
+      },
+      {
+       "id": "o4_2",
+       "title": "现有功能范围偏窄需要重构",
+       "text": "你用两天就看清了原本冷启动两个月才能暴露的问题，省下大量无效开发。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "validation": 5,
+        "skill_readiness": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "st_b2"
+      }
+     ]
     }
    ],
    "zone": "transit_bridge",
    "action": "look_horizon",
-   "mood": "night"
+   "mood": "night",
+   "variants": [
+    {
+     "id": "v_dep",
+     "if": {
+      "flag": "p_has_dependents"
+     },
+     "title": "在家庭责任与业余开发之间切分夜晚",
+     "narrative": "保留本职工作守住了家人的收入安全感，但也让每一个夜晚被切成两半：白天的雇主合规边界，以及夜晚对家人的陪伴承诺。"
+    },
+    {
+     "id": "v_cof",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "title": "下班后并肩测试的伙伴",
+     "narrative": "晚上七点以后，你已有志同道合的伙伴或早期支持者一起推进原型。此刻最关键的前提，是把雇主公司的知识产权边界彻底理清。"
+    }
+   ]
   },
   "st_b2": {
    "id": "st_b2",
@@ -5412,7 +5591,25 @@
    ],
    "zone": "home_desk",
    "action": "work_laptop",
-   "mood": "day"
+   "mood": "day",
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "先验证再跳的生存算术",
+     "narrative": "在个人现金偏紧的前提下，留在岗位上先敲定付费客户与合伙人分工，不是犹豫拖延，而是最现实的生存算术。"
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "title": "高起点网络下的有序验证",
+     "narrative": "扎实的人脉让你不离职也能约到真实客户深聊。此刻只需设定清晰的辞职触发门槛，避免把稳健验证拖成无限期观望。"
+    }
+   ]
   },
   "st_c2": {
    "id": "st_c2",

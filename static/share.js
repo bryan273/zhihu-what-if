@@ -1,6 +1,107 @@
-/* WHAT IF? v11 Watermarked Share Card PNG Generator & Zhihu Share Composer (zero external deps) */
+/* WHAT IF v13 Watermarked Share Card PNG Generator & Zhihu Share Composer (zero external deps) */
 (function () {
   "use strict";
+
+  const SHARE_I18N = {
+    en: {
+      slogan: "Every Choice Has a Price.",
+      path: "Path",
+      gain: "WHAT YOU GAIN",
+      pay: "WHAT YOU PAY (EST.)",
+      unexp: "THE UNEXPECTED PRICE",
+      remains: "WHAT REMAINS",
+      snap: "FINAL STATE SNAPSHOT",
+      cta: "Explore this choice on WHAT IF",
+      powered: "POWERED BY UNFOLDIA STUDIO",
+      estShort: "est.",
+    },
+    zh: {
+      slogan: "每一次选择，都有它的代价。",
+      path: "所选路径",
+      gain: "获得回报",
+      pay: "付出代价（估算）",
+      unexp: "意料之外的代价",
+      remains: "依然保留",
+      snap: "终点筹码快照",
+      cta: "来 WHAT IF 体验你的版本",
+      powered: "由 UNFOLDIA STUDIO 打造",
+      estShort: "估算",
+    },
+    vi: {
+      slogan: "Mỗi lựa chọn đều có cái giá của nó.",
+      path: "Hướng đi",
+      gain: "NHẬN ĐƯỢC",
+      pay: "TRẢ GIÁ (ƯỚC TÍNH)",
+      unexp: "CÁI GIÁ NGOÀI DỰ TÍNH",
+      remains: "CÒN LẠI",
+      snap: "TRẠNG THÁI CUỐI",
+      cta: "Tự trải nghiệm trên WHAT IF",
+      powered: "PHÁT TRIỂN BỞI UNFOLDIA STUDIO",
+      estShort: "ước tính",
+    },
+  };
+
+  function cleanShareStr(v) {
+    return String(v == null ? "" : v)
+      .replace(/\s*\u2014\s*/g, ", ")
+      .replace(/\s*\u2013\s*/g, " - ")
+      .replace(/\b([a-z]+_[a-z0-9_]+)\b/g, (m) => m.replace(/_/g, " "))
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function compactShareEst(est, estShort) {
+    let s = cleanShareStr(est);
+    if (!s) return "";
+    s = s
+      .replace(/\s*\((?:estimated|simulated|推演估算|估算|ước tính)\)\s*/gi, " ")
+      .replace(/\s*（(?:推演估算|估算)）\s*/g, " ")
+      .replace(/^(?:est\.?|estimated|估算|ước tính)\s*[:：]?\s*/i, "")
+      .replace(/\s*[（(]([^()（）]+)[)）]\s*$/g, ", $1")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!s) return "";
+    s = s
+      .replace(/Moderate commitment across timeline/i, "Moderate commitment")
+      .replace(/Mức tiêu hao vừa trong khung thời gian/i, "Mức tiêu hao vừa");
+    if (s.length > 30) {
+      const cut = s.slice(0, 29);
+      const sp = cut.lastIndexOf(" ");
+      s = (sp > 14 ? cut.slice(0, sp) : cut).replace(/[,:;.\s-]+$/, "") + "...";
+    }
+    return `(${estShort}: ${s})`;
+  }
+
+  function normalizeListItems(raw, isPay, estShort) {
+    if (!raw) return [];
+    const out = [];
+    if (Array.isArray(raw)) {
+      for (const x of raw) {
+        if (typeof x === "string") {
+          const text = cleanShareStr(x);
+          if (text) out.push({ text, estTag: isPay ? `(${estShort})` : "" });
+        } else if (x && typeof x === "object") {
+          const text = cleanShareStr(x.label || x.name || x.item || x.title || "");
+          if (!text) continue;
+          const estTag = isPay
+            ? (compactShareEst(x.est || x.estimate || x.estimateText || x.severityLabel || "", estShort) || `(${estShort})`)
+            : "";
+          out.push({ text, estTag });
+        }
+      }
+      return out;
+    }
+    if (typeof raw === "object") {
+      for (const k of ["immediate", "longTerm", "hidden"]) {
+        if (raw[k]) {
+          const text = cleanShareStr(raw[k]);
+          if (text) out.push({ text, estTag: isPay ? `(${estShort})` : "" });
+        }
+      }
+      return out;
+    }
+    return out;
+  }
 
   function wrapLines(ctx, text, maxWidth, maxLines) {
     const raw = String(text || "").trim();
@@ -9,20 +110,46 @@
     const units = hasSpace ? raw.split(/\s+/) : [...raw];
     const lines = [];
     let cur = "";
-    for (const u of units) {
+    let overflowed = false;
+    for (let i = 0; i < units.length; i++) {
+      const u = units[i];
       const next = cur ? (hasSpace ? cur + " " + u : cur + u) : u;
       if (ctx.measureText(next).width <= maxWidth) {
         cur = next;
+      } else if (!cur) {
+        let fit = u;
+        while (fit.length > 1 && ctx.measureText(fit + "...").width > maxWidth) {
+          fit = fit.slice(0, -1);
+        }
+        if (maxLines && lines.length >= maxLines - 1) {
+          lines.push(fit + (fit.length < u.length || i < units.length - 1 ? "..." : ""));
+          cur = "";
+          overflowed = false;
+          break;
+        }
+        lines.push(fit);
+        cur = "";
       } else {
-        if (cur) lines.push(cur);
+        lines.push(cur);
+        if (maxLines && lines.length >= maxLines) {
+          overflowed = true;
+          cur = "";
+          break;
+        }
         cur = u;
-        if (maxLines && lines.length >= maxLines - 1) break;
       }
     }
     if (cur) lines.push(cur);
     if (maxLines && lines.length > maxLines) {
       lines.length = maxLines;
-      lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + "…";
+      overflowed = true;
+    }
+    if (overflowed && lines.length) {
+      let last = lines[lines.length - 1].replace(/[,\s;:]+$/, "");
+      while (last.length > 1 && ctx.measureText(last + "...").width > maxWidth) {
+        last = last.slice(0, -1).replace(/[,\s;:]+$/, "");
+      }
+      lines[lines.length - 1] = last + "...";
     }
     return lines;
   }
@@ -84,23 +211,28 @@
   }
 
   function renderCard(opts) {
+    opts = opts || {};
     const W = 1200, H = 1600;
     const canvas = document.createElement("canvas");
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext("2d");
 
-    // Soft warm studio backdrop
+    const lang = opts.lang || "en";
+    const baseL = SHARE_I18N[lang] || SHARE_I18N.en;
+    const L = Object.assign({}, baseL, opts.labels || {});
+    const slogan = cleanShareStr(opts.slogan || L.slogan || baseL.slogan);
+
+    // Expressive Indigo / Violet / Coral studio backdrop
     const bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, "#f8fafc");
-    bg.addColorStop(0.5, "#eff6ff");
-    bg.addColorStop(1, "#fef3c7");
+    bg.addColorStop(0, "#eef2ff");
+    bg.addColorStop(0.5, "#f5f3ff");
+    bg.addColorStop(1, "#fff1f2");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle decorative geometric glows
-    ctx.fillStyle = "rgba(37, 99, 235, 0.08)";
+    ctx.fillStyle = "rgba(79, 70, 229, 0.10)";
     ctx.beginPath(); ctx.arc(1050, 180, 260, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "rgba(245, 158, 11, 0.10)";
+    ctx.fillStyle = "rgba(224, 90, 71, 0.10)";
     ctx.beginPath(); ctx.arc(140, 1420, 280, 0, Math.PI * 2); ctx.fill();
 
     // Main elevated card
@@ -119,136 +251,192 @@
     ctx.stroke();
 
     const fontStack = '"Be Vietnam Pro", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
-    let y = 132;
+    const fy = H - 236;
+    let y = 128;
 
-    // Header brand badge
-    ctx.fillStyle = "#2563eb";
-    roundRect(ctx, 116, y - 34, 52, 52, 14);
+    // Header brand badge ("WHAT IF" + "Every Choice Has a Price.")
+    ctx.fillStyle = "#4f46e5";
+    roundRect(ctx, 116, y - 34, 54, 54, 14);
     ctx.fill();
     ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(130, y + 2); ctx.lineTo(154, y - 18); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(130, y + 2); ctx.lineTo(156, y - 2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(130, y + 2); ctx.lineTo(152, y + 10); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(130, y + 2); ctx.lineTo(155, y - 18); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(130, y + 2); ctx.lineTo(157, y - 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(130, y + 2); ctx.lineTo(153, y + 10); ctx.stroke();
 
     ctx.fillStyle = "#0f172a";
-    ctx.font = "800 32px " + fontStack;
-    ctx.fillText("WHAT IF?", 184, y + 2);
+    ctx.font = "800 30px " + fontStack;
+    ctx.fillText("WHAT IF", 184, y - 4);
+    ctx.fillStyle = "#64748b";
+    ctx.font = "600 18px " + fontStack;
+    ctx.fillText(slogan.slice(0, 56), 184, y + 22);
 
     // Outcome badge pill on right
-    const badge = String(opts.badge || "SIMULATION OUTCOME").toUpperCase().slice(0, 28);
-    ctx.font = "700 20px " + fontStack;
-    const bw = ctx.measureText(badge).width + 40;
-    ctx.fillStyle = "#eff6ff";
-    roundRect(ctx, W - 116 - bw, y - 28, bw, 44, 22);
+    const badge = cleanShareStr(opts.badge || "THE PRICE OF CHOICE").toUpperCase().slice(0, 26);
+    ctx.font = "700 18px " + fontStack;
+    const bw = ctx.measureText(badge).width + 36;
+    ctx.fillStyle = "#eef2ff";
+    roundRect(ctx, W - 116 - bw, y - 28, bw, 42, 21);
     ctx.fill();
-    ctx.fillStyle = "#1d4ed8";
-    ctx.fillText(badge, W - 116 - bw + 20, y + 1);
+    ctx.fillStyle = "#4338ca";
+    ctx.fillText(badge, W - 116 - bw + 18, y);
 
-    y += 74;
+    y += 66;
     // Scenario title + road subtitle
-    ctx.fillStyle = "#2563eb";
+    ctx.fillStyle = "#4338ca";
     ctx.font = "700 24px " + fontStack;
-    const scLines = wrapLines(ctx, opts.caseTitle || "Life Decision Simulation", W - 232, 2);
-    for (const ln of scLines) { ctx.fillText(ln, 116, y); y += 34; }
+    const scLines = wrapLines(ctx, cleanShareStr(opts.caseTitle || "WHAT IF"), W - 232, 2);
+    for (const ln of scLines) { ctx.fillText(ln, 116, y); y += 32; }
     if (opts.roadTitle) {
       ctx.fillStyle = "#64748b";
-      ctx.font = "600 22px " + fontStack;
-      ctx.fillText("Path: " + String(opts.roadTitle).slice(0, 60), 116, y + 4);
-      y += 42;
+      ctx.font = "600 21px " + fontStack;
+      ctx.fillText(`${L.path}: ${cleanShareStr(opts.roadTitle).slice(0, 56)}`, 116, y + 2);
+      y += 34;
     }
 
     // Divider
     ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(116, y); ctx.lineTo(W - 116, y); ctx.stroke();
-    y += 58;
+    y += 48;
 
     // Fate Headline
     ctx.fillStyle = "#0f172a";
-    ctx.font = "800 48px " + fontStack;
-    const headLines = wrapLines(ctx, opts.headline || opts.endTitle || "Every choice carries a quiet price.", W - 232, 3);
-    for (const ln of headLines) { ctx.fillText(ln, 116, y); y += 62; }
-    y += 14;
+    ctx.font = "800 42px " + fontStack;
+    const headLines = wrapLines(ctx, cleanShareStr(opts.headline || opts.endTitle || slogan), W - 232, 2);
+    for (const ln of headLines) { ctx.fillText(ln, 116, y); y += 54; }
+    y += 8;
 
-    // Core insight callout box
-    const insight = String(opts.insight || opts.summary || "").trim();
+    // Core insight callout box (keep compact so receipt + snapshot fit cleanly above fy)
+    const pr = opts.priceReceipt && typeof opts.priceReceipt === "object" ? opts.priceReceipt : null;
+    const insight = cleanShareStr(opts.insight || opts.summary || (pr && pr.totalSummary) || "");
     if (insight) {
-      ctx.font = "600 26px " + fontStack;
-      const iLines = wrapLines(ctx, insight, W - 292, 4);
-      const boxH = iLines.length * 38 + 44;
-      ctx.fillStyle = "#eff6ff";
-      roundRect(ctx, 116, y, W - 232, boxH, 20);
+      ctx.font = "600 23px " + fontStack;
+      const iLines = wrapLines(ctx, insight, W - 292, 3);
+      const boxH = iLines.length * 32 + 34;
+      ctx.fillStyle = "#eef2ff";
+      roundRect(ctx, 116, y, W - 232, boxH, 18);
       ctx.fill();
-      ctx.fillStyle = "#2563eb";
+      ctx.fillStyle = "#4f46e5";
       roundRect(ctx, 116, y, 8, boxH, 4);
       ctx.fill();
-      ctx.fillStyle = "#1e3a8a";
-      let iy = y + 44;
-      for (const ln of iLines) { ctx.fillText(ln, 148, iy); iy += 38; }
-      y += boxH + 34;
+      ctx.fillStyle = "#1e1b4b";
+      let iy = y + 36;
+      for (const ln of iLines) { ctx.fillText(ln, 146, iy); iy += 32; }
+      y += boxH + 22;
     }
 
-    // Gained vs Sacrificed compact ledger
-    const gained = (opts.gained || []).slice(0, 2);
-    const lost = (opts.sacrificed || []).slice(0, 2);
+    // Price Receipt Gain vs Pay 2-column block
+    const rawGain = (pr && Array.isArray(pr.gain) && pr.gain.length) ? pr.gain : opts.gained;
+    const rawPay = (pr && Array.isArray(pr.pay) && pr.pay.length) ? pr.pay : opts.sacrificed;
+    const gained = normalizeListItems(rawGain, false, L.estShort).slice(0, 2);
+    const lost = normalizeListItems(rawPay, true, L.estShort).slice(0, 2);
+
     if (gained.length || lost.length) {
       const colW = (W - 256) / 2;
-      const boxH = 196;
-      // Gained
+      const boxH = 240;
+      const lineMaxW = colW - 44;
       ctx.fillStyle = "#f0fdf4";
       roundRect(ctx, 116, y, colW, boxH, 18); ctx.fill();
       ctx.strokeStyle = "#bbf7d0"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = "#15803d"; ctx.font = "800 18px " + fontStack;
-      ctx.fillText("GAINED", 140, y + 36);
-      ctx.fillStyle = "#14532d"; ctx.font = "500 21px " + fontStack;
-      let gy = y + 72;
+      ctx.fillStyle = "#15803d"; ctx.font = "800 17px " + fontStack;
+      ctx.fillText(String(L.gain).toUpperCase(), 140, y + 34);
+      ctx.fillStyle = "#14532d"; ctx.font = "500 20px " + fontStack;
+      let gy = y + 68;
       for (const g of gained) {
-        const gl = wrapLines(ctx, "+ " + (g.item || g), colW - 44, 2);
-        for (const ln of gl) { ctx.fillText(ln, 140, gy); gy += 28; }
-        gy += 6;
+        const gl = wrapLines(ctx, "+ " + g.text, lineMaxW, 3);
+        for (const ln of gl) { ctx.fillText(ln, 140, gy); gy += 25; }
+        gy += 8;
       }
 
-      // Sacrificed
       const rx = 116 + colW + 24;
       ctx.fillStyle = "#fef2f2";
       roundRect(ctx, rx, y, colW, boxH, 18); ctx.fill();
       ctx.strokeStyle = "#fecaca"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = "#b91c1c"; ctx.font = "800 18px " + fontStack;
-      ctx.fillText("SACRIFICED", rx + 24, y + 36);
-      ctx.fillStyle = "#7f1d1d"; ctx.font = "500 21px " + fontStack;
-      let ly = y + 72;
+      ctx.fillStyle = "#b91c1c"; ctx.font = "800 17px " + fontStack;
+      ctx.fillText(String(L.pay).toUpperCase(), rx + 24, y + 34);
+      let ly = y + 68;
       for (const l of lost) {
-        const ll = wrapLines(ctx, "- " + (l.item || l), colW - 44, 2);
-        for (const ln of ll) { ctx.fillText(ln, rx + 24, ly); ly += 28; }
-        ly += 6;
+        ctx.fillStyle = "#7f1d1d"; ctx.font = "500 20px " + fontStack;
+        const combined = l.estTag ? (`- ${l.text} ${l.estTag}`) : (`- ${l.text}`);
+        const unclipped = wrapLines(ctx, combined, lineMaxW, 0);
+        if (unclipped.length <= 2) {
+          for (const ln of unclipped) { ctx.fillText(ln, rx + 24, ly); ly += 25; }
+        } else {
+          const ll = wrapLines(ctx, "- " + l.text, lineMaxW, 2);
+          for (const ln of ll) { ctx.fillText(ln, rx + 24, ly); ly += 25; }
+          if (l.estTag) {
+            ctx.fillStyle = "#b91c1c"; ctx.font = "700 17px " + fontStack;
+            const el = wrapLines(ctx, "  " + l.estTag, lineMaxW, 1);
+            for (const eln of el) { ctx.fillText(eln, rx + 24, ly); ly += 22; }
+          }
+        }
+        ly += 8;
       }
-      y += boxH + 34;
+      y += boxH + 20;
     }
 
-    // 5-Metric Final State Bars
+    // Unexpected Price / What Remains banner
+    const unexpText = cleanShareStr(opts.unexpectedPrice || (pr && pr.unexpectedPrice && pr.unexpectedPrice.description) || "");
+    const rawRem = opts.remainsSummary
+      || (pr && Array.isArray(pr.remains) && pr.remains[0] && ((pr.remains[0].id === "rm_buf" && pr.remains[0].detail) ? pr.remains[0].detail : (pr.remains[0].label || pr.remains[0].detail)))
+      || "";
+    const remText = cleanShareStr(rawRem)
+      .replace(/:\s*(\d+\/100)\b/g, " ($1)")
+      .replace(/:\s+/g, " - ");
+    if ((unexpText || remText) && y + 120 < fy) {
+      const bannerLines = [];
+      if (unexpText) {
+        ctx.font = "600 19px " + fontStack;
+        const ul = wrapLines(ctx, `${L.unexp}: ${unexpText}`, W - 280, 2);
+        for (const l of ul) bannerLines.push({ text: l, color: "#991b1b" });
+      }
+      if (remText) {
+        ctx.font = "600 19px " + fontStack;
+        const rl = wrapLines(ctx, `${L.remains}: ${remText}`, W - 280, 1);
+        for (const l of rl) bannerLines.push({ text: l, color: "#1e3a8a" });
+      }
+      if (bannerLines.length) {
+        const bH = bannerLines.length * 28 + 30;
+        if (y + bH + 18 < fy) {
+          ctx.fillStyle = "#fff7ed";
+          roundRect(ctx, 116, y, W - 232, bH, 16); ctx.fill();
+          ctx.strokeStyle = "#fed7aa"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.font = "600 19px " + fontStack;
+          let by = y + 32;
+          for (const bl of bannerLines) {
+            ctx.fillStyle = bl.color;
+            ctx.fillText(bl.text, 140, by);
+            by += 28;
+          }
+          y += bH + 18;
+        }
+      }
+    }
+
+    // Compact Final State Snapshot Bars (strictly bounded above fy)
     const metrics = (opts.metrics || []).slice(0, 5);
-    if (metrics.length) {
+    const maxBars = Math.max(0, Math.floor((fy - y - 48) / 48));
+    if (metrics.length && maxBars > 0) {
       ctx.fillStyle = "#475569";
-      ctx.font = "800 19px " + fontStack;
-      ctx.fillText("FINAL STATE SNAPSHOT", 116, y + 10);
-      y += 32;
+      ctx.font = "800 17px " + fontStack;
+      ctx.fillText(String(L.snap).toUpperCase(), 116, y + 10);
+      y += 28;
       const barW = W - 232;
-      for (const m of metrics) {
+      for (const m of metrics.slice(0, maxBars)) {
         const v = Math.max(0, Math.min(100, Number(m.value || 0)));
-        ctx.fillStyle = "#0f172a"; ctx.font = "600 21px " + fontStack;
-        ctx.fillText(String(m.label || m.id).slice(0, 32), 116, y + 22);
-        ctx.fillStyle = "#2563eb"; ctx.font = "800 21px " + fontStack;
+        ctx.fillStyle = "#0f172a"; ctx.font = "600 19px " + fontStack;
+        ctx.fillText(cleanShareStr(m.label || m.id).slice(0, 34), 116, y + 18);
+        ctx.fillStyle = "#4f46e5"; ctx.font = "800 19px " + fontStack;
         const vs = String(Math.round(v));
-        ctx.fillText(vs, W - 116 - ctx.measureText(vs).width, y + 22);
+        ctx.fillText(vs, W - 116 - ctx.measureText(vs).width, y + 18);
         ctx.fillStyle = "#e2e8f0";
-        roundRect(ctx, 116, y + 32, barW, 12, 6); ctx.fill();
-        ctx.fillStyle = v >= 65 ? "#10b981" : v >= 40 ? "#2563eb" : "#f59e0b";
-        roundRect(ctx, 116, y + 32, Math.max(12, barW * (v / 100)), 12, 6); ctx.fill();
-        y += 58;
+        roundRect(ctx, 116, y + 26, barW, 10, 5); ctx.fill();
+        ctx.fillStyle = v >= 65 ? "#10b981" : v >= 40 ? "#4f46e5" : "#f59e0b";
+        roundRect(ctx, 116, y + 26, Math.max(10, barW * (v / 100)), 10, 5); ctx.fill();
+        y += 48;
       }
     }
 
     // Watermark Footer Bar
-    const fy = H - 236;
     ctx.fillStyle = "#0f172a";
     roundRect(ctx, 116, fy, W - 232, 134, 22);
     ctx.fill();
@@ -257,14 +445,14 @@
     drawQrBadge(ctx, W - 116 - 116, fy + 21, 92, shareUrl);
 
     ctx.fillStyle = "#93c5fd";
-    ctx.font = "700 18px " + fontStack;
-    ctx.fillText("POWERED BY UNFOLDIA STUDIO", 148, fy + 44);
+    ctx.font = "700 17px " + fontStack;
+    ctx.fillText(String(L.powered).toUpperCase(), 148, fy + 42);
     ctx.fillStyle = "#ffffff";
-    ctx.font = "800 26px " + fontStack;
-    ctx.fillText("Try this decision yourself on WHAT IF?", 148, fy + 80);
+    ctx.font = "800 25px " + fontStack;
+    ctx.fillText(cleanShareStr(L.cta), 148, fy + 78);
     ctx.fillStyle = "#cbd5e1";
-    ctx.font = "500 20px " + fontStack;
-    ctx.fillText(shareUrl.replace(/^https?:\/\//, "").slice(0, 52), 148, fy + 112);
+    ctx.font = "500 19px " + fontStack;
+    ctx.fillText(shareUrl.replace(/^https?:\/\//, "").slice(0, 52), 148, fy + 110);
 
     return { canvas, dataUrl: canvas.toDataURL("image/png") };
   }
@@ -295,28 +483,30 @@
   }
 
   function buildZhihuPost(opts, mode) {
+    opts = opts || {};
     const url = opts.shareUrl || "https://getunfoldia.com/whatif/";
     const lang = opts.lang || "zh";
-    const title = opts.caseTitle || "";
-    const head = opts.headline || opts.endTitle || "";
-    const insight = opts.insight || opts.summary || "";
+    const title = cleanShareStr(opts.caseTitle || "");
+    const head = cleanShareStr(opts.headline || opts.endTitle || "");
+    const insight = cleanShareStr(opts.insight || opts.summary || "");
+    const unexp = cleanShareStr(opts.unexpectedPrice || (opts.priceReceipt && opts.priceReceipt.unexpectedPrice && opts.priceReceipt.unexpectedPrice.description) || "");
     if (mode === "ask") {
       if (lang === "zh") {
-        return `【真实抉择求助】${title}\n\n我的纠结背景：${opts.question || title}\n我在 WHAT IF? 概率决策模拟器里演练了不同路线，想听听知乎上有亲身经历的过来人怎么看？\n\n👉 点击体验同一个抉择场景（支持自定义推演）：${url}\n\n#WhatIf决策模拟器 #人生选择 #知乎AI黑客松 #UnfoldiaStudio`;
+        return cleanShareStr(`【真实抉择求助】${title}\n\n我的纠结背景：${opts.question || title}\n我在 WHAT IF 互动抉择游戏里体验了不同路线，想听听知乎上有亲身经历的过来人怎么看？\n\n👉 点击体验同一个抉择场景（支持自定义分支）：${url}\n\n#WhatIf如果人生 #人生选择 #UnfoldiaStudio`);
       }
       if (lang === "vi") {
-        return `[Hỏi ý kiến cộng đồng Zhihu] ${title}\n\nTình huống của mình: ${opts.question || title}\nMình vừa chạy mô phỏng đa nhánh trên WHAT IF? và muốn nghe thêm góc nhìn từ người đã trải qua thực tế.\n\n👉 Thử tự mô phỏng tình huống này tại: ${url}\n\n#WhatIf决策模拟器 #UnfoldiaStudio`;
+        return cleanShareStr(`[Hỏi ý kiến cộng đồng Zhihu] ${title}\n\nTình huống của mình: ${opts.question || title}\nMình vừa trải nghiệm các nhánh tương lai trên WHAT IF và muốn nghe thêm góc nhìn từ người đã trải qua thực tế.\n\n👉 Thử tự trải nghiệm tình huống này tại: ${url}\n\n#WhatIfNếuNhư #UnfoldiaStudio`);
       }
-      return `[Asking Real People on Zhihu] ${title}\n\nMy dilemma: ${opts.question || title}\nI rehearsed multiple branching futures in WHAT IF? and would love real-world perspectives from people who lived through this.\n\n👉 Play this exact scenario yourself: ${url}\n\n#WhatIf决策模拟器 #UnfoldiaStudio`;
+      return cleanShareStr(`[Asking Real People on Zhihu] ${title}\n\nMy dilemma: ${opts.question || title}\nI explored multiple branching futures in WHAT IF and would love real-world perspectives from people who lived through this.\n\n👉 Play this exact scenario yourself: ${url}\n\n#WhatIfEveryChoice #UnfoldiaStudio`);
     }
     if (lang === "zh") {
-      return `刚在 WHAT IF? 演练完《${title}》\n\n我选的路径：${opts.roadTitle || "自定义推演"}\n最终结局定格：「${head}」\n核心洞察：${insight}\n\n不做算命，只演练选择背后的连锁代价与概率分支。你也来试试你的版本：\n👉 ${url}\n\n#WhatIf决策模拟器 #知乎AI黑客松 #UnfoldiaStudio`;
+      return cleanShareStr(`刚在 WHAT IF 体验完《${title}》\n\n我选的路径：${opts.roadTitle || "自定义分支"}\n最终结局定格：「${head}」\n${unexp ? `意料之外的代价：${unexp}\n` : ""}核心洞察：${insight}\n\n每一次选择，都有它的代价。你也来试试你的版本：\n👉 ${url}\n\n#WhatIf如果人生 #UnfoldiaStudio`);
     }
     if (lang === "vi") {
-      return `Mình vừa hoàn thành mô phỏng "${title}" trên WHAT IF?\n\nHướng đã chọn: ${opts.roadTitle || "Custom"}\nKết cục: "${head}"\nGóc nhìn cốt lõi: ${insight}\n\nThử tự diễn tập lựa chọn của bạn tại:\n👉 ${url}\n\n#WhatIf决策模拟器 #UnfoldiaStudio`;
+      return cleanShareStr(`Mình vừa hoàn thành trải nghiệm "${title}" trên WHAT IF\n\nHướng đã chọn: ${opts.roadTitle || "Nhánh riêng"}\nKết cục: "${head}"\n${unexp ? `Cái giá ngoài dự tính: ${unexp}\n` : ""}Góc nhìn cốt lõi: ${insight}\n\nMỗi lựa chọn đều có cái giá của nó. Thử tự khám phá lựa chọn của bạn tại:\n👉 ${url}\n\n#WhatIfNếuNhư #UnfoldiaStudio`);
     }
-    return `I just rehearsed "${title}" on WHAT IF?\n\nPath taken: ${opts.roadTitle || "Custom"}\nOutcome: "${head}"\nCore insight: ${insight}\n\nTry your own version and compare futures:\n👉 ${url}\n\n#WhatIf决策模拟器 #UnfoldiaStudio`;
+    return cleanShareStr(`I just explored "${title}" on WHAT IF\n\nPath taken: ${opts.roadTitle || "Custom"}\nOutcome: "${head}"\n${unexp ? `Unexpected price: ${unexp}\n` : ""}Core insight: ${insight}\n\nEvery Choice Has a Price. Try your own version and compare futures:\n👉 ${url}\n\n#WhatIfEveryChoice #UnfoldiaStudio`);
   }
 
-  window.WhatIfShare = { renderCard, downloadPng, copyPng, buildZhihuPost };
+  window.WhatIfShare = { renderCard, downloadPng, copyPng, buildZhihuPost, _wrapLines: wrapLines, _compactShareEst: compactShareEst };
 })();

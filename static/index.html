@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#0D0B21">
 <title>WHAT IF | Every Choice Has a Price.</title>
 <meta name="description" content="Experience the possibilities. Understand the trade-offs. Discover what you're willing to lose.">
 <meta property="og:title" content="WHAT IF | Every Choice Has a Price.">
@@ -519,6 +519,9 @@
             <span class="ed-detail-pill cat" x-text="(catalogItem(kase.id) && catalogItem(kase.id).category) || kase.category"></span>
             <span class="ed-detail-pill" x-text="(kase.minutes || 6) + ' ' + t('min')"></span>
             <span class="ed-detail-pill" x-text="t('detail_paths_meta', {p: (kase.paths||[]).length || 3, e: (kase.endings||[]).length || 5})"></span>
+            <template x-if="scenarioUpdates[kase.id] && scenarioUpdates[kase.id].communityInformed">
+              <span class="ed-detail-pill scen-comm-pill" x-text="t('scen_community_informed') + ' · ' + t('scen_version_badge', {v: scenarioUpdates[kase.id].version || 'v1.1'})"></span>
+            </template>
           </div>
           <h1 x-text="(catalogItem(kase.id) && catalogItem(kase.id).title) || f(kase.title)"></h1>
           <p class="ed-detail-premise" x-text="(catalogItem(kase.id) && catalogItem(kase.id).blurb) || f(kase.blurb)"></p>
@@ -562,33 +565,52 @@
               </button>
             </template>
           </div>
-          <template x-if="runsOf(kase.id).filter(r=>r.history.length).length >= 2">
+          <template x-if="runsOf(kase.id).filter(r=>r.history.length).length >= 1">
             <div class="row" style="margin-top:14px">
               <a class="btn sm" :href="'#/compare/'+kase.id" x-text="t('compare')"></a>
             </div>
           </template>
         </div>
       </div>
+
+      <!-- Slice 3: Causal Structure & Counterfactual Preview -->
+      <div class="ed-stakes-card scen-causal-card" style="margin-top:20px" x-show="(kase.paths||[]).length">
+        <div class="row between" style="margin-top:0;align-items:center;flex-wrap:wrap;gap:10px">
+          <div>
+            <h2 style="margin:0 0 4px" x-text="t('scen_causal_h')"></h2>
+            <p class="muted small" style="margin:0" x-text="t('scen_causal_sub')"></p>
+          </div>
+          <div class="chips" style="margin:0">
+            <template x-for="p in (kase.paths || [])" :key="'scp-'+p.id">
+              <button type="button" class="chip" :class="{on: causal.previewPathId===p.id}" @click="causal.previewPathId=p.id" x-text="p.id + ' · ' + p.title"></button>
+            </template>
+          </div>
+        </div>
+        <div class="cm-container" style="margin-top:12px" @click="onCausalMapClick($event)" x-html="causalMapHtml(kase, null, { previewPathId: causal.previewPathId })"></div>
+      </div>
     </div>
   </section>
 </div>
 </template>
 
-<!-- ================= SETUP: AI Dilemma Breakdown + 1-Question-Per-Screen ================= -->
+<!-- ================= SETUP: Single-Screen 4-Pillar Adaptive Personalization & Decision Profile ================= -->
 <template x-if="route.name==='setup' && hasCase">
-<section class="wrap pad setup-wrap">
-  <div class="setup-card">
+<section class="wrap pad setup-wrap setup-board-wrap">
+  <div class="setup-card setup-board-card">
     <div class="setup-top">
-      <span class="kicker" style="margin:0">
-        <span x-text="f(kase.title)"></span>
-        <template x-if="kase.custom"><span class="lang-pill" x-text="langBadge(kase.lang)"></span></template>
-      </span>
-      <span class="setup-count" x-text="t('step_of', {a: setup.step + 1, b: Math.max(1, setupFields().length)})"></span>
+      <div>
+        <span class="kicker" style="margin:0">
+          <span x-text="f(kase.title)"></span>
+          <template x-if="kase.custom"><span class="lang-pill" x-text="langBadge(kase.lang)"></span></template>
+        </span>
+        <h1 class="h2" style="margin:4px 0 4px" x-text="t('setup_title')"></h1>
+        <p class="muted small" style="margin:0" x-text="t('setup_sub')"></p>
+      </div>
+      <button type="button" class="btn ghost sm" @click="skipSetup()" x-text="t('skip_setup_all')"></button>
     </div>
-    <div class="setup-prog" aria-hidden="true"><span :style="'width:'+setupPct()"></span></div>
 
-    <!-- v10 Contextual Stakes Recognition Card (Step 1 for Custom Scenarios) -->
-    <template x-if="setup.step===0 && kase.stakesProfile">
+    <!-- v10 Contextual Stakes Recognition Card (Custom Scenarios) -->
+    <template x-if="kase.stakesProfile">
       <div class="stakes-card">
         <p class="kicker" style="margin:0 0 4px" x-text="t('stakes_h')"></p>
         <p class="stakes-q" x-show="kase.stakesProfile.personalizedQuestion" x-text="kase.stakesProfile.personalizedQuestion"></p>
@@ -613,8 +635,7 @@
       </div>
     </template>
 
-    <!-- AI-inferred Pros/Cons breakdown on Step 1 for Custom Scenarios -->
-    <template x-if="setup.step===0 && !kase.stakesProfile && kase.pros && kase.pros.length">
+    <template x-if="!kase.stakesProfile && kase.pros && kase.pros.length">
       <div class="intake-box">
         <p class="small" style="margin:0 0 8px;font-weight:600" x-show="kase.contextNote" x-text="kase.contextNote"></p>
         <div class="intake-cols">
@@ -630,48 +651,380 @@
       </div>
     </template>
 
-    <template x-if="curField()">
-      <div class="setup-body" :key="curField().id">
-        <h1 class="h2 setup-q" x-text="curField().label"></h1>
-        <p class="why" x-show="curField().why" x-text="curField().why"></p>
+    <div class="setup-board">
+      <!-- Left: 4-Pillar Adaptive Personalization -->
+      <div class="setup-pillars">
 
-        <template x-if="curField().type==='select'">
-          <div class="tiles setup-tiles">
-            <template x-for="o in curField().options" :key="o[0]">
-              <button type="button" class="tile" :class="{on: setup.draft[curField().id]===o[0]}" @click="setOpt(curField(), o[0])" x-text="o[1]"></button>
-            </template>
+        <!-- PILLAR 1: WHAT DO YOU HAVE? -->
+        <section class="pillar-card">
+          <div class="pillar-head">
+            <h2 class="h3" x-text="t('p4_have_h')"></h2>
+            <p class="muted small" x-text="t('p4_have_sub')"></p>
+            <p class="pillar-context" x-show="kase.adaptivePillars?.have?.summary" x-text="kase.adaptivePillars?.have?.summary"></p>
           </div>
-        </template>
+          <template x-for="fl in pillarFields('have')" :key="'have-'+fl.id">
+            <div class="p-field">
+              <label class="p-label" x-text="fl.label"></label>
+              <p class="p-why" x-show="fl.why" x-text="fl.why"></p>
+              <template x-if="fl.type==='select'">
+                <div class="chips">
+                  <template x-for="o in fl.options" :key="o[0]">
+                    <button type="button" class="chip" :class="{on: setup.draft[fl.id]===o[0]}" @click="setOpt(fl, o[0])" x-text="o[1]"></button>
+                  </template>
+                  <button type="button" class="chip chip-muted" :class="{on: setup.draft[fl.id]==='prefer_not'}" @click="setOpt(fl, 'prefer_not')" x-text="fl.preferNotToSayLabel || t('prefer_not')"></button>
+                </div>
+              </template>
+              <template x-if="fl.type==='multi'">
+                <div class="chips">
+                  <template x-for="o in fl.options" :key="o[0]">
+                    <button type="button" class="chip" :class="{on: (setup.draft[fl.id]||[]).includes(o[0])}" @click="toggleMulti(fl, o[0])" x-text="o[1]"></button>
+                  </template>
+                </div>
+              </template>
+              <template x-if="fl.type==='country' || fl.type==='text'">
+                <div>
+                  <input class="input" x-model="setup.draft[fl.id]" :placeholder="fl.placeholder || t('any_country')" maxlength="30">
+                  <div class="chips" x-show="fl.type==='country' || fl.id==='home' || fl.id==='dest'">
+                    <template x-for="c in countries()" :key="c">
+                      <button type="button" class="chip" :class="{on: setup.draft[fl.id]===c}" @click="setup.draft[fl.id]=c" x-text="c"></button>
+                    </template>
+                  </div>
+                </div>
+              </template>
+              <template x-for="fu in fieldFollowups(fl)" :key="fu.id">
+                <div class="setup-followup">
+                  <label class="p-label" x-text="fu.label"></label>
+                  <div class="chips">
+                    <template x-for="fo in (fu.options||[])" :key="fo[0]">
+                      <button type="button" class="chip" :class="{on: setup.draft[fu.id]===fo[0]}" @click="setup.draft[fu.id]=fo[0]" x-text="fo[1]"></button>
+                    </template>
+                    <button type="button" class="chip chip-muted" :class="{on: setup.draft[fu.id]==='prefer_not'}" @click="setup.draft[fu.id]='prefer_not'" x-text="t('prefer_not')"></button>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </template>
 
-        <template x-if="curField().type==='multi'">
-          <div class="chips setup-chips">
-            <template x-for="o in curField().options" :key="o[0]">
-              <button type="button" class="chip" :class="{on: (setup.draft[curField().id]||[]).includes(o[0])}" @click="toggleMulti(curField(), o[0])" x-text="o[1]"></button>
-            </template>
+          <div class="p-field" x-show="setupConfigFor(kase).showRunway">
+            <label class="p-label" x-text="t('runway_lbl')"></label>
+            <div class="chips">
+              <button type="button" class="chip" :class="{on: setup.draft.have?.runwayBand==='short'}" @click="setPillarOpt('have','runwayBand','short')" x-text="t('runway_short')"></button>
+              <button type="button" class="chip" :class="{on: setup.draft.have?.runwayBand==='medium'}" @click="setPillarOpt('have','runwayBand','medium')" x-text="t('runway_med')"></button>
+              <button type="button" class="chip" :class="{on: setup.draft.have?.runwayBand==='long'}" @click="setPillarOpt('have','runwayBand','long')" x-text="t('runway_long')"></button>
+              <button type="button" class="chip chip-muted" :class="{on: setup.draft.have?.runwayBand==='prefer_not'}" @click="setPillarOpt('have','runwayBand','prefer_not')" x-text="t('prefer_not')"></button>
+            </div>
           </div>
-        </template>
 
-        <template x-if="curField().type==='country' || curField().type==='text'">
-          <div>
-            <input class="input" x-model="setup.draft[curField().id]" :placeholder="curField().placeholder || t('any_country')" maxlength="30">
-            <div class="chips setup-chips" x-show="curField().type==='country' || curField().id==='home' || curField().id==='dest'">
-              <template x-for="c in countries()" :key="c">
-                <button type="button" class="chip" :class="{on: setup.draft[curField().id]===c}" @click="setup.draft[curField().id]=c" x-text="c"></button>
+          <template x-for="fu in adaptiveFollowups().filter(x => x.pillar==='have')" :key="fu.key">
+            <div class="setup-followup">
+              <label class="p-label" x-text="fu.label"></label>
+              <div class="chips">
+                <template x-for="fo in fu.options" :key="fo[0]">
+                  <button type="button" class="chip" :class="{on: setup.draft[fu.group]?.[fu.key]===fo[0]}" @click="setPillarOpt(fu.group, fu.key, fo[0])" x-text="fo[1]"></button>
+                </template>
+              </div>
+            </div>
+          </template>
+
+          <div class="p-field" x-show="setupConfigFor(kase).showNetwork">
+            <label class="p-label" x-text="t('net_lbl')"></label>
+            <div class="chips">
+              <button type="button" class="chip" :class="{on: setup.draft.have?.networkStrength==='strong'}" @click="setPillarOpt('have','networkStrength','strong')" x-text="t('net_strong')"></button>
+              <button type="button" class="chip" :class="{on: setup.draft.have?.networkStrength==='moderate'}" @click="setPillarOpt('have','networkStrength','moderate')" x-text="t('net_mod')"></button>
+              <button type="button" class="chip" :class="{on: setup.draft.have?.networkStrength==='limited'}" @click="setPillarOpt('have','networkStrength','limited')" x-text="t('net_thin')"></button>
+              <button type="button" class="chip chip-muted" :class="{on: setup.draft.have?.networkStrength==='prefer_not'}" @click="setPillarOpt('have','networkStrength','prefer_not')" x-text="t('prefer_not')"></button>
+            </div>
+          </div>
+
+          <div class="p-field" x-show="setupConfigFor(kase).showObligations">
+            <label class="p-label" x-text="t('obl_lbl')"></label>
+            <div class="chips">
+              <button type="button" class="chip" :class="{on: (setup.draft.have?.obligations||[]).includes('dependents')}" @click="togglePillarMulti('have','obligations','dependents')" x-text="t('obl_dependents')"></button>
+              <button type="button" class="chip" :class="{on: (setup.draft.have?.obligations||[]).includes('debt')}" @click="togglePillarMulti('have','obligations','debt')" x-text="t('obl_debt')"></button>
+              <button type="button" class="chip" :class="{on: (setup.draft.have?.obligations||[]).includes('caregiving')}" @click="togglePillarMulti('have','obligations','caregiving')" x-text="t('obl_caregiving')"></button>
+              <button type="button" class="chip" :class="{on: (setup.draft.have?.obligations||[]).includes('contract_lock')}" @click="togglePillarMulti('have','obligations','contract_lock')" x-text="t('obl_contract')"></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PILLAR 2: WHAT MUST YOU PROTECT? -->
+        <section class="pillar-card">
+          <div class="pillar-head">
+            <h2 class="h3" x-text="t('p4_protect_h')"></h2>
+            <p class="muted small" x-text="t('p4_protect_sub')"></p>
+            <p class="pillar-context" x-show="kase.adaptivePillars?.protect?.summary" x-text="kase.adaptivePillars?.protect?.summary"></p>
+          </div>
+          <template x-for="fl in pillarFields('protect')" :key="'prot-'+fl.id">
+            <div class="p-field">
+              <label class="p-label" x-text="fl.label"></label>
+              <p class="p-why" x-show="fl.why" x-text="fl.why"></p>
+              <template x-if="fl.type==='select'">
+                <div class="chips">
+                  <template x-for="o in fl.options" :key="o[0]">
+                    <button type="button" class="chip" :class="{on: setup.draft[fl.id]===o[0]}" @click="setOpt(fl, o[0])" x-text="o[1]"></button>
+                  </template>
+                  <button type="button" class="chip chip-muted" :class="{on: setup.draft[fl.id]==='prefer_not'}" @click="setOpt(fl, 'prefer_not')" x-text="fl.preferNotToSayLabel || t('prefer_not')"></button>
+                </div>
+              </template>
+              <template x-if="fl.type==='multi'">
+                <div class="chips">
+                  <template x-for="o in fl.options" :key="o[0]">
+                    <button type="button" class="chip" :class="{on: (setup.draft[fl.id]||[]).includes(o[0])}" @click="toggleMulti(fl, o[0])" x-text="o[1]"></button>
+                  </template>
+                </div>
+              </template>
+              <template x-for="fu in fieldFollowups(fl)" :key="fu.id">
+                <div class="setup-followup">
+                  <label class="p-label" x-text="fu.label"></label>
+                  <div class="chips">
+                    <template x-for="fo in (fu.options||[])" :key="fo[0]">
+                      <button type="button" class="chip" :class="{on: setup.draft[fu.id]===fo[0]}" @click="setup.draft[fu.id]=fo[0]" x-text="fo[1]"></button>
+                    </template>
+                    <button type="button" class="chip chip-muted" :class="{on: setup.draft[fu.id]==='prefer_not'}" @click="setup.draft[fu.id]='prefer_not'" x-text="t('prefer_not')"></button>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </template>
+
+          <div class="p-field">
+            <label class="p-label" x-text="t('prot_lbl')"></label>
+            <div class="chips">
+              <template x-for="sp in [['financial_security','prot_fin'],['family_duty','prot_fam'],['key_relationships','prot_rel'],['health_peace','prot_health'],['career_stability','prot_career'],['reputation','prot_rep'],['personal_freedom','prot_free']]" :key="sp[0]">
+                <button type="button" class="chip" :class="{on: (setup.draft.protect?.stakes||[]).includes(sp[0])}" @click="togglePillarMulti('protect','stakes',sp[0])" x-text="t(sp[1])"></button>
               </template>
             </div>
           </div>
-        </template>
+
+          <template x-for="fu in adaptiveFollowups().filter(x => x.pillar==='protect')" :key="fu.key">
+            <div class="setup-followup">
+              <label class="p-label" x-text="fu.label"></label>
+              <div class="chips">
+                <template x-for="fo in fu.options" :key="fo[0]">
+                  <button type="button" class="chip" :class="{on: setup.draft[fu.group]?.[fu.key]===fo[0]}" @click="setPillarOpt(fu.group, fu.key, fo[0])" x-text="fo[1]"></button>
+                </template>
+              </div>
+            </div>
+          </template>
+
+          <div class="p-field">
+            <label class="p-label" x-text="t('nn_lbl')"></label>
+            <div class="chips">
+              <template x-for="nn in ['family_time','health_sleep','integrity_ethics','financial_floor','autonomy','relationship_trust']" :key="nn">
+                <button type="button" class="chip chip-nn" :class="{on: (setup.draft.protect?.nonNegotiables||[]).includes(nn)}" @click="togglePillarMulti('protect','nonNegotiables',nn)" x-text="nnLabel(nn)"></button>
+              </template>
+            </div>
+          </div>
+        </section>
+
+        <!-- PILLAR 3: WHAT ARE YOU WILLING TO TRADE? -->
+        <section class="pillar-card">
+          <div class="pillar-head">
+            <h2 class="h3" x-text="t('p4_trade_h')"></h2>
+            <p class="muted small" x-text="t('p4_trade_sub')"></p>
+            <p class="pillar-context" x-show="kase.adaptivePillars?.trade?.summary" x-text="kase.adaptivePillars?.trade?.summary"></p>
+          </div>
+          <template x-for="fl in pillarFields('trade')" :key="'trd-'+fl.id">
+            <div class="p-field">
+              <label class="p-label" x-text="fl.label"></label>
+              <p class="p-why" x-show="fl.why" x-text="fl.why"></p>
+              <template x-if="fl.type==='select'">
+                <div class="chips">
+                  <template x-for="o in fl.options" :key="o[0]">
+                    <button type="button" class="chip" :class="{on: setup.draft[fl.id]===o[0]}" @click="setOpt(fl, o[0])" x-text="o[1]"></button>
+                  </template>
+                  <button type="button" class="chip chip-muted" :class="{on: setup.draft[fl.id]==='prefer_not'}" @click="setOpt(fl, 'prefer_not')" x-text="fl.preferNotToSayLabel || t('prefer_not')"></button>
+                </div>
+              </template>
+              <template x-if="fl.type==='multi'">
+                <div class="chips">
+                  <template x-for="o in fl.options" :key="o[0]">
+                    <button type="button" class="chip" :class="{on: (setup.draft[fl.id]||[]).includes(o[0])}" @click="toggleMulti(fl, o[0])" x-text="o[1]"></button>
+                  </template>
+                </div>
+              </template>
+            </div>
+          </template>
+
+          <div class="p-field">
+            <label class="p-label" x-text="t('tr_prompt')"></label>
+            <div class="chips">
+              <template x-for="tr in [['money','tr_money'],['time','tr_time'],['comfort','tr_comfort'],['career_security','tr_career_sec'],['short_term_upside','tr_short_up'],['social_ease','tr_social']]" :key="tr[0]">
+                <button type="button" class="chip" :class="{on: (setup.draft.trade?.acceptableSacrifices||[]).includes(tr[0])}" @click="togglePillarMulti('trade','acceptableSacrifices',tr[0])">
+                  <span class="rank-badge" x-show="rankBadge(setup.draft.trade?.acceptableSacrifices, tr[0]) > 0" x-text="rankBadge(setup.draft.trade?.acceptableSacrifices, tr[0])"></span>
+                  <span x-text="t(tr[1])"></span>
+                </button>
+              </template>
+            </div>
+          </div>
+
+          <div class="p-field">
+            <label class="p-label" x-text="t('tr_bound_lbl')"></label>
+            <div class="chips">
+              <button type="button" class="chip" :class="{on: setup.draft.trade?.lossBoundary==='minimal'}" @click="setPillarOpt('trade','lossBoundary','minimal')" x-text="t('tr_bound_min')"></button>
+              <button type="button" class="chip" :class="{on: setup.draft.trade?.lossBoundary==='moderate'}" @click="setPillarOpt('trade','lossBoundary','moderate')" x-text="t('tr_bound_mod')"></button>
+              <button type="button" class="chip" :class="{on: setup.draft.trade?.lossBoundary==='major'}" @click="setPillarOpt('trade','lossBoundary','major')" x-text="t('tr_bound_maj')"></button>
+              <button type="button" class="chip chip-muted" :class="{on: setup.draft.trade?.lossBoundary==='prefer_not'}" @click="setPillarOpt('trade','lossBoundary','prefer_not')" x-text="t('prefer_not')"></button>
+            </div>
+          </div>
+
+          <div class="p-field" x-show="setupConfigFor(kase).showRisk">
+            <label class="p-label" x-text="t('tr_risk_lbl')"></label>
+            <div class="chips">
+              <button type="button" class="chip" :class="{on: setup.draft.trade?.riskTolerance==='low'}" @click="setPillarOpt('trade','riskTolerance','low')" x-text="t('tr_risk_low')"></button>
+              <button type="button" class="chip" :class="{on: setup.draft.trade?.riskTolerance==='medium'}" @click="setPillarOpt('trade','riskTolerance','medium')" x-text="t('tr_risk_med')"></button>
+              <button type="button" class="chip" :class="{on: setup.draft.trade?.riskTolerance==='high'}" @click="setPillarOpt('trade','riskTolerance','high')" x-text="t('tr_risk_high')"></button>
+              <button type="button" class="chip chip-muted" :class="{on: setup.draft.trade?.riskTolerance==='prefer_not'}" @click="setPillarOpt('trade','riskTolerance','prefer_not')" x-text="t('prefer_not')"></button>
+            </div>
+          </div>
+
+          <template x-for="fu in adaptiveFollowups().filter(x => x.pillar==='trade')" :key="fu.key">
+            <div class="setup-followup">
+              <label class="p-label" x-text="fu.label"></label>
+              <div class="chips">
+                <template x-for="fo in fu.options" :key="fo[0]">
+                  <button type="button" class="chip" :class="{on: setup.draft[fu.group]?.[fu.key]===fo[0]}" @click="setPillarOpt(fu.group, fu.key, fo[0])" x-text="fo[1]"></button>
+                </template>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <!-- PILLAR 4: WHAT DO YOU WANT TO GAIN? -->
+        <section class="pillar-card">
+          <div class="pillar-head">
+            <h2 class="h3" x-text="t('p4_gain_h')"></h2>
+            <p class="muted small" x-text="t('p4_gain_sub')"></p>
+            <p class="pillar-context" x-show="kase.adaptivePillars?.gain?.summary" x-text="kase.adaptivePillars?.gain?.summary"></p>
+          </div>
+          <template x-for="fl in pillarFields('gain')" :key="'gain-'+fl.id">
+            <div class="p-field">
+              <label class="p-label" x-text="fl.label"></label>
+              <p class="p-why" x-show="fl.why" x-text="fl.why"></p>
+              <template x-if="fl.type==='select'">
+                <div class="chips">
+                  <template x-for="o in fl.options" :key="o[0]">
+                    <button type="button" class="chip" :class="{on: setup.draft[fl.id]===o[0]}" @click="setOpt(fl, o[0])" x-text="o[1]"></button>
+                  </template>
+                  <button type="button" class="chip chip-muted" :class="{on: setup.draft[fl.id]==='prefer_not'}" @click="setOpt(fl, 'prefer_not')" x-text="fl.preferNotToSayLabel || t('prefer_not')"></button>
+                </div>
+              </template>
+            </div>
+          </template>
+
+          <div class="p-field">
+            <label class="p-label" x-text="t('gn_out_lbl')"></label>
+            <div class="chips">
+              <template x-for="gn in [['growth','gn_growth'],['stability','gn_stability'],['autonomy','gn_autonomy'],['repair','gn_repair'],['breakthrough','gn_breakthrough']]" :key="gn[0]">
+                <button type="button" class="chip" :class="{on: setup.draft.gain?.desiredOutcome===gn[0]}" @click="setPillarOpt('gain','desiredOutcome',gn[0])" x-text="t(gn[1])"></button>
+              </template>
+              <button type="button" class="chip chip-muted" :class="{on: setup.draft.gain?.desiredOutcome==='prefer_not'}" @click="setPillarOpt('gain','desiredOutcome','prefer_not')" x-text="t('prefer_not')"></button>
+            </div>
+          </div>
+
+          <div class="p-field">
+            <label class="p-label" x-text="t('gn_hor_lbl')"></label>
+            <div class="chips">
+              <button type="button" class="chip" :class="{on: setup.draft.gain?.horizon==='immediate'}" @click="setPillarOpt('gain','horizon','immediate')" x-text="t('gn_hor_imm')"></button>
+              <button type="button" class="chip" :class="{on: setup.draft.gain?.horizon==='long_term'}" @click="setPillarOpt('gain','horizon','long_term')" x-text="t('gn_hor_long')"></button>
+              <button type="button" class="chip" :class="{on: setup.draft.gain?.horizon==='balanced'}" @click="setPillarOpt('gain','horizon','balanced')" x-text="t('gn_hor_bal')"></button>
+            </div>
+          </div>
+
+          <div class="p-field">
+            <label class="p-label" x-text="t('gn_reg_lbl')"></label>
+            <div class="chips">
+              <button type="button" class="chip" :class="{on: setup.draft.gain?.regretAvoidance==='not_trying'}" @click="setPillarOpt('gain','regretAvoidance','not_trying')" x-text="t('gn_reg_try')"></button>
+              <button type="button" class="chip" :class="{on: setup.draft.gain?.regretAvoidance==='losing_loved_ones'}" @click="setPillarOpt('gain','regretAvoidance','losing_loved_ones')" x-text="t('gn_reg_love')"></button>
+              <button type="button" class="chip" :class="{on: setup.draft.gain?.regretAvoidance==='burning_bridge'}" @click="setPillarOpt('gain','regretAvoidance','burning_bridge')" x-text="t('gn_reg_bridge')"></button>
+              <button type="button" class="chip" :class="{on: setup.draft.gain?.regretAvoidance==='going_broke'}" @click="setPillarOpt('gain','regretAvoidance','going_broke')" x-text="t('gn_reg_broke')"></button>
+            </div>
+          </div>
+
+          <div class="p-field">
+            <label class="p-label" x-text="t('gn_def_lbl')"></label>
+            <input class="input" x-model="setup.draft.gain.successDefinition" :placeholder="t('gn_def_ph')" maxlength="140">
+          </div>
+        </section>
       </div>
-    </template>
+
+      <!-- Right: Live Editable Personal Decision Profile -->
+      <aside class="profile-card" :class="{'mob-open': setup.mobileProfileOpen}">
+        <div class="profile-card-head" @click="setup.mobileProfileOpen = !setup.mobileProfileOpen">
+          <div>
+            <p class="kicker" style="margin:0" x-text="t('pdp_title')"></p>
+            <p class="muted small" style="margin:2px 0 0" x-text="t('pdp_sub')"></p>
+          </div>
+          <span class="profile-mob-toggle" x-text="setup.mobileProfileOpen ? '▲' : '▼'"></span>
+        </div>
+
+        <div class="profile-blocks">
+          <!-- Block 1: YOUR CURRENT POSITION -->
+          <div class="pdp-block">
+            <div class="pdp-block-head">
+              <strong x-text="t('pdp_pos')"></strong>
+              <button type="button" class="link-btn" @click="setup.editingBlock = setup.editingBlock==='position' ? '' : 'position'" x-text="setup.editingBlock==='position' ? t('pdp_save_edit') : t('pdp_edit')"></button>
+            </div>
+            <div class="pdp-items" x-show="decisionProfileView().position.length">
+              <template x-for="(it, ii) in decisionProfileView().position" :key="'pos'+ii"><span class="pdp-chip" x-text="it"></span></template>
+            </div>
+            <p class="pdp-empty" x-show="!decisionProfileView().position.length" x-text="t('pdp_empty_pos')"></p>
+            <input class="input pdp-input" x-show="setup.editingBlock==='position'" x-model="setup.draft.profileNotes.position" :placeholder="t('pdp_note_ph')" maxlength="140">
+          </div>
+
+          <!-- Block 2: WHAT MATTERS TO YOU -->
+          <div class="pdp-block">
+            <div class="pdp-block-head">
+              <strong x-text="t('pdp_mat')"></strong>
+              <button type="button" class="link-btn" @click="setup.editingBlock = setup.editingBlock==='matters' ? '' : 'matters'" x-text="setup.editingBlock==='matters' ? t('pdp_save_edit') : t('pdp_edit')"></button>
+            </div>
+            <div class="pdp-items" x-show="decisionProfileView().matters.length">
+              <template x-for="(it, ii) in decisionProfileView().matters" :key="'mat'+ii"><span class="pdp-chip" x-text="it"></span></template>
+            </div>
+            <p class="pdp-empty" x-show="!decisionProfileView().matters.length" x-text="t('pdp_empty_mat')"></p>
+            <input class="input pdp-input" x-show="setup.editingBlock==='matters'" x-model="setup.draft.profileNotes.matters" :placeholder="t('pdp_note_ph')" maxlength="140">
+          </div>
+
+          <!-- Block 3: WHAT YOU ARE WILLING TO TRADE -->
+          <div class="pdp-block">
+            <div class="pdp-block-head">
+              <strong x-text="t('pdp_trd')"></strong>
+              <button type="button" class="link-btn" @click="setup.editingBlock = setup.editingBlock==='trade' ? '' : 'trade'" x-text="setup.editingBlock==='trade' ? t('pdp_save_edit') : t('pdp_edit')"></button>
+            </div>
+            <div class="pdp-items" x-show="decisionProfileView().trade.length">
+              <template x-for="(it, ii) in decisionProfileView().trade" :key="'trd'+ii"><span class="pdp-chip" x-text="it"></span></template>
+            </div>
+            <p class="pdp-empty" x-show="!decisionProfileView().trade.length" x-text="t('pdp_empty_trd')"></p>
+            <input class="input pdp-input" x-show="setup.editingBlock==='trade'" x-model="setup.draft.profileNotes.trade" :placeholder="t('pdp_note_ph')" maxlength="140">
+          </div>
+
+          <!-- Block 4: WHAT YOU REFUSE TO SACRIFICE -->
+          <div class="pdp-block pdp-refuse">
+            <div class="pdp-block-head">
+              <strong x-text="t('pdp_ref')"></strong>
+              <button type="button" class="link-btn" @click="setup.editingBlock = setup.editingBlock==='refuse' ? '' : 'refuse'" x-text="setup.editingBlock==='refuse' ? t('pdp_save_edit') : t('pdp_edit')"></button>
+            </div>
+            <div class="pdp-items" x-show="decisionProfileView().refuse.length">
+              <template x-for="(it, ii) in decisionProfileView().refuse" :key="'ref'+ii"><span class="pdp-chip nn" x-text="it"></span></template>
+            </div>
+            <p class="pdp-empty" x-show="!decisionProfileView().refuse.length" x-text="t('pdp_empty_ref')"></p>
+            <input class="input pdp-input" x-show="setup.editingBlock==='refuse'" x-model="setup.draft.profileNotes.refuse" :placeholder="t('pdp_note_ph')" maxlength="140">
+          </div>
+        </div>
+      </aside>
+    </div>
 
     <div class="setup-foot">
       <button type="button" class="btn ghost" @click="setupBack()" x-text="t('back')"></button>
       <div class="row" style="margin-top:0">
-        <button type="button" class="btn ghost" @click="setupNext()" x-text="t('skip')"></button>
-        <button type="button" class="btn primary" @click="setupNext()" x-text="setup.step + 1 >= setupFields().length ? t('done') : t('next')"></button>
+        <button type="button" class="btn ghost" @click="skipSetup()" x-text="t('skip')"></button>
+        <button type="button" class="btn primary" @click="finishSetup()" x-text="t('done')"></button>
       </div>
     </div>
-    <p class="fine center" style="margin-top:12px" x-text="t('private')"></p>
+    <div class="row between" style="margin-top:12px;align-items:center">
+      <p class="fine" style="margin:0" x-text="t('private')"></p>
+      <a class="link-btn" :href="'#/voices/'+kase.id" x-text="t('voices_link')"></a>
+    </div>
   </div>
 </section>
 </template>
@@ -690,6 +1043,53 @@
     </div>
     <span class="pill" x-text="t('not_consensus')"></span>
   </div>
+
+  <!-- Slice 3: 4-Level Provenance Taxonomy Bar -->
+  <div class="prov-bar">
+    <button type="button" class="prov-pill" :class="{on: provFilter==='all'}" @click="provFilter='all'" x-text="t('prov_all')"></button>
+    <template x-for="lv in [1,2,3,4]" :key="'pv-'+lv">
+      <button type="button" class="prov-pill" :class="['l'+lv, {on: Number(provFilter)===lv}]" @click="provFilter = (Number(provFilter)===lv ? 'all' : lv)" :title="t('prov_l'+lv+'_desc')">
+        <span class="prov-code" x-text="t('prov_l'+lv+'_code')"></span>
+        <span x-text="t('prov_l'+lv+'_lbl')"></span>
+      </button>
+    </template>
+  </div>
+
+  <!-- Slice 3: Multi-Case Intelligence Synthesis (6 Facets) -->
+  <template x-if="buildMultiCaseSynthesis()">
+    <section class="mcs-panel">
+      <div class="mcs-head">
+        <div>
+          <h2 class="h3" style="margin:0 0 2px" x-text="t('mcs_h')"></h2>
+          <p class="muted small" style="margin:0" x-text="t('mcs_sub')"></p>
+        </div>
+        <button type="button" class="btn ghost xs" @click="mcsOpen=!mcsOpen" x-text="mcsOpen ? t('mcs_toggle_hide') : t('mcs_toggle_show')"></button>
+      </div>
+      <div class="mcs-grid" x-show="mcsOpen">
+        <template x-for="sec in [
+          {k:'commonPatterns', t:'mcs_common'},
+          {k:'differingCircumstances', t:'mcs_diff'},
+          {k:'turningPoints', t:'mcs_turn'},
+          {k:'unexpectedConsequences', t:'mcs_unexp'},
+          {k:'competingInterpretations', t:'mcs_comp'},
+          {k:'missingInformation', t:'mcs_miss'}
+        ]" :key="sec.k">
+          <div class="mcs-card" x-show="(buildMultiCaseSynthesis()[sec.k]||[]).length">
+            <h3 class="mcs-card-h" x-text="t(sec.t)"></h3>
+            <ul class="mcs-list">
+              <template x-for="(it, ii) in (buildMultiCaseSynthesis()[sec.k]||[])" :key="sec.k+ii">
+                <li>
+                  <span class="cm-prov" :class="'l'+(it.level||2)" x-text="provenanceShort(it.level||2)"></span>
+                  <span class="mcs-txt" x-text="it.text"></span>
+                  <span class="mcs-sub" x-show="it.sub" x-text="it.sub"></span>
+                </li>
+              </template>
+            </ul>
+          </div>
+        </template>
+      </div>
+    </section>
+  </template>
 
   <!-- Live Multi-Keyword Zhihu Posts -->
   <template x-if="ai.zhihu || src().items.length">
@@ -715,7 +1115,10 @@
       <div class="zh-grid" x-show="filteredSources().length">
         <template x-for="(x, xi) in filteredSources()" :key="x.id||x.url">
           <article class="zh-card" :style="'--vc:'+voiceTypeColor(x.type)">
-            <span class="vtype" x-text="t('t_'+(x.type||'experience'))"></span>
+            <div class="row between" style="margin-top:0;gap:6px">
+              <span class="vtype" x-text="t('t_'+(x.type||'experience'))"></span>
+              <span class="cm-prov" :class="'l'+provenanceLevelOf(x)" x-text="provenanceLabel(provenanceLevelOf(x))"></span>
+            </div>
             <p class="vclaim" x-text="x.claim || x.excerpt"></p>
             <template x-if="x.detail && x.detail !== x.claim">
               <div>
@@ -749,11 +1152,11 @@
       <h2 class="h3" x-text="kase.custom ? t('angles_ai') : t('angles_demo')"></h2>
       <p class="muted small" x-text="t('angles_p')"></p>
       <div class="voices">
-        <template x-for="(e, ei) in kase.evidence" :key="e.id">
+        <template x-for="(e, ei) in filteredEvidence()" :key="e.id">
           <article class="vcard" :style="'--vc:'+voiceTypeColor(e.insight_type)">
-            <div class="row between" style="margin-top:0">
+            <div class="row between" style="margin-top:0;gap:6px">
               <span class="vtype" x-text="t('t_'+e.insight_type)"></span>
-              <span class="pill" x-text="t('prov_'+(e.provenance||'ai_generated'))"></span>
+              <span class="cm-prov" :class="'l'+provenanceLevelOf(e)" x-text="provenanceLabel(provenanceLevelOf(e))"></span>
             </div>
             <p class="vclaim" x-text="e.claim"></p>
             <template x-if="e.detail && e.detail !== e.claim">
@@ -814,6 +1217,20 @@
 <section class="wrap pad">
   <p class="stress-banner" x-show="stress" x-text="t('hard_p')"></p>
 
+  <template x-if="activeProfileView()">
+    <div class="roads-profile-bar">
+      <div class="roads-profile-head">
+        <span class="kicker" style="margin:0" x-text="t('roads_profile_h')"></span>
+        <a class="link-btn" :href="'#/setup/'+kase.id" x-text="t('roads_profile_edit')"></a>
+      </div>
+      <div class="roads-profile-chips">
+        <template x-for="(it, ii) in activeProfileView().position.slice(0,3)" :key="'rp'+ii"><span class="pdp-chip" x-text="it"></span></template>
+        <template x-for="(it, ii) in activeProfileView().matters.slice(0,2)" :key="'rm'+ii"><span class="pdp-chip" x-text="it"></span></template>
+        <template x-for="(it, ii) in activeProfileView().refuse" :key="'rr'+ii"><span class="pdp-chip nn" x-text="it"></span></template>
+      </div>
+    </div>
+  </template>
+
   <template x-if="kase.stakesProfile && kase.stakesProfile.personalizedQuestion">
     <div class="stakes-card" style="margin-bottom:14px">
       <p class="kicker" style="margin:0 0 4px" x-text="t('stakes_h')"></p>
@@ -837,6 +1254,7 @@
         <div class="road-art" x-html="sceneFor(kase,'path',p.id)"></div>
         <div class="road-body">
           <h3 x-text="p.title"></h3>
+          <p class="road-fit-note" x-show="roadFitNote(p)" :class="roadFitNote(p)?.kind" x-text="roadFitNote(p)?.text"></p>
           <p class="muted small" x-text="p.summary"></p>
           <ul class="road-facts">
             <li class="good"><span class="rf-i">+</span><span><span class="rf-k" x-text="t('best')"></span><span x-text="(p.best||[])[0]"></span></span></li>
@@ -853,8 +1271,122 @@
     </template>
   </div>
 
-  <div class="row between" style="margin-top:16px">
+  <template x-if="customPathsFor(kase.id).length">
+    <div class="cp-saved-roads">
+      <div class="cp-saved-head">
+        <p class="kicker" style="margin:0" x-text="t('cp_saved_h')"></p>
+        <span class="privacy-pill" x-text="'🔒 ' + t('local_only_badge')"></span>
+      </div>
+      <div class="cp-saved-grid">
+        <template x-for="cp in customPathsFor(kase.id)" :key="'rcp-'+cp.id">
+          <div class="cp-saved-item">
+            <div>
+              <strong x-text="cp.pathObj.title"></strong>
+              <p class="muted small" style="margin:2px 0 0" x-text="cp.proposal"></p>
+            </div>
+            <div class="row" style="margin:0;gap:6px">
+              <button type="button" class="btn primary xs" @click="startRoad(cp.pathObj.id)" x-text="t('play')"></button>
+              <a class="btn ghost xs" :href="'#/compare/'+kase.id" x-text="t('compare')"></a>
+              <button type="button" class="btn ghost xs" @click="deleteCustomPath(cp.id)" x-text="t('del')"></button>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </template>
+
+  <div class="cp-trigger-card">
+    <div class="cp-trigger-head">
+      <div>
+        <span class="cp-tag" x-text="t('cp_play_tag')"></span>
+        <h2 class="h3" style="margin:4px 0 4px" x-text="t('cp_road_prompt')"></h2>
+        <p class="muted small" style="margin:0" x-text="t('cp_road_sub')"></p>
+      </div>
+      <button type="button" class="btn primary cp-open-btn" x-show="!customPath.open || customPath.origin!=='road'" @click="openCustomPath('road')" x-text="t('cp_open_btn')"></button>
+    </div>
+
+    <template x-if="customPath.open && customPath.origin==='road'">
+      <div class="cp-composer">
+        <template x-if="customPath.stage==='compose'">
+          <div>
+            <textarea id="cp-input" class="input area cp-textarea" x-model="customPath.input" maxlength="400" :placeholder="t('cp_input_ph')"></textarea>
+            <div class="cp-constraints-row" x-show="activeProfileView()">
+              <template x-for="(rf, rfi) in (activeProfileView()?.refuse || [])" :key="'cprf'+rfi">
+                <span class="pdp-chip nn" x-text="rf"></span>
+              </template>
+            </div>
+            <div class="row between" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn ghost sm" @click="closeCustomPath()" x-text="t('cancel') || t('back')"></button>
+              <button type="button" class="btn primary" :disabled="customPath.busy || customPath.input.trim().length < 4" @click="submitCustomPath(false)" x-text="t('cp_submit_btn')"></button>
+            </div>
+          </div>
+        </template>
+
+        <template x-if="customPath.stage==='clarify'">
+          <div class="cp-clarify-box">
+            <p class="kicker" style="margin:0 0 4px" x-text="t('cp_clarify_h')"></p>
+            <template x-for="(w, wi) in (customPath.eligibility?.warnings || [])" :key="'cpw'+wi">
+              <p class="banner" style="margin:4px 0" x-text="w"></p>
+            </template>
+            <p class="small" style="font-weight:600;margin:6px 0" x-text="customPath.followUpQuestion"></p>
+            <input class="input" x-model="customPath.followUpAnswer" :placeholder="t('cp_clarify_ph')" maxlength="260">
+            <div class="row between" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn ghost sm" @click="customPath.stage='compose'" x-text="t('back')"></button>
+              <div class="row" style="margin:0;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn ghost sm" @click="submitCustomPath(true)" x-text="t('cp_proceed_assumed')"></button>
+                <button type="button" class="btn primary sm" :disabled="!customPath.followUpAnswer.trim()" @click="submitCustomPath(false)" x-text="t('cp_clarify_submit')"></button>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <template x-if="customPath.stage==='blocked' || customPath.stage==='unrealistic'">
+          <div class="cp-guard-box">
+            <strong x-text="t('cp_guard_title')"></strong>
+            <p class="small" style="margin:6px 0" x-text="customPath.err"></p>
+            <div class="row" style="margin:6px 0;gap:8px;flex-wrap:wrap">
+              <template x-if="customPath.suggestedPivot">
+                <button type="button" class="chip" @click="applyCustomPivot()" x-text="customPath.suggestedPivot"></button>
+              </template>
+              <button type="button" class="btn ghost sm" @click="customPath.stage='compose'" x-text="t('back')"></button>
+            </div>
+          </div>
+        </template>
+
+        <template x-if="customPath.stage==='transition'">
+          <div class="cp-emerges-card">
+            <p class="kicker" style="margin:0 0 4px;color:#6D28D9" x-text="t('cp_emerges')"></p>
+            <template x-if="customPath.busy">
+              <div class="ai-prog" style="margin:8px 0">
+                <div class="ai-prog-head"><span x-text="t('prog_cp_h')"></span><span class="mono" x-text="Math.round(prog.pct)+'%'"></span></div>
+                <div class="ai-prog-track"><div class="ai-prog-fill" :style="'width:'+prog.pct+'%'"></div></div>
+              </div>
+            </template>
+            <template x-if="!customPath.busy && customPath.generated">
+              <div>
+                <h3 class="h4" style="margin:4px 0" x-text="customPath.generated.pathObj.title"></h3>
+                <p class="small" style="margin:0 0 8px" x-text="customPath.generated.pathObj.summary"></p>
+                <div class="cp-assump-box" x-show="(customPath.generated.eligibility?.assumptions || []).length">
+                  <strong class="small" x-text="t('cp_assumptions_h') + ':'"></strong>
+                  <ul class="small" style="margin:4px 0 0;padding-left:18px">
+                    <template x-for="(as, asi) in (customPath.generated.eligibility?.assumptions || [])" :key="'cas'+asi"><li x-text="as"></li></template>
+                  </ul>
+                </div>
+                <div class="row between" style="margin-top:10px">
+                  <button type="button" class="btn ghost sm" @click="closeCustomPath()" x-text="t('back')"></button>
+                  <button type="button" class="btn primary cp-enter-btn" @click="launchGeneratedCustomPath()" x-text="t('cp_enter_branch') + ' →'"></button>
+                </div>
+              </div>
+            </template>
+          </div>
+        </template>
+      </div>
+    </template>
+  </div>
+
+  <div class="row between" style="margin-top:16px;flex-wrap:wrap;gap:8px">
     <a class="btn ghost sm" :href="'#/voices/'+kase.id" x-text="t('voices_link')+(src().items.length ? ' ('+t('zh_n',{n:src().items.length})+')' : '')"></a>
+    <button type="button" class="btn ghost sm" @click="openCausalPreview()" x-text="t('causal_map_btn')"></button>
   </div>
 </section>
 </div>
@@ -900,9 +1432,12 @@
         </template>
       </ol>
       <div class="strip-tools">
-        <span class="chapter-pill" x-text="chapter()"></span>
+        <span class="cp-active-pill" x-show="run.customPathId || (pathOf(run) && pathOf(run).isCustomPath)" x-text="t('cp_active_badge')"></span>
+        <span class="chapter-pill" x-show="run.status==='active' && chapterPill()" x-text="chapterPill()"></span>
         <span class="pill hard-pill" x-show="run.stress" x-text="t('stress_badge')"></span>
         <button type="button" class="btn glass xs" @click="askOpen()" x-text="t('ask')"></button>
+        <button type="button" class="btn glass xs strip-map-btn" @click="openCausalDrawer()" x-text="t('causal_map_btn')"></button>
+        <button type="button" class="btn glass xs strip-ev-btn" @click="openEvidenceDrawer()" x-text="t('prov_drawer_btn')"></button>
         <a class="btn glass xs" href="#/explore" x-text="t('exit')"></a>
       </div>
     </div>
@@ -917,20 +1452,158 @@
           <p class="gd-prologue" x-show="run.history.length===0 && pathOf(run) && pathOf(run).prologue">
             <strong x-text="t('prologue_lbl')+': '"></strong><span x-text="pathOf(run).prologue"></span>
           </p>
+          <template x-if="run.history.length===0 && activeProfileView()">
+            <div class="gd-profile-note">
+              <strong x-text="t('gd_cal_lbl') + ': '"></strong>
+              <span x-text="[...activeProfileView().position.slice(0,2), ...activeProfileView().refuse.slice(0,2)].join(' · ')"></span>
+            </div>
+          </template>
+          <div class="gd-meta-row" x-show="mechanicLabels(ev()).length || (!has3d && castMembers()) || (castMembers() && castMembers().showCompanion)">
+            <div class="gd-cast-chips" x-show="castMembers() && (!has3d || castMembers().showCompanion)">
+              <span class="cast-chip" x-show="castMembers()">
+                <span class="cast-ava" x-html="castMembers() ? castPortraitHtml(castMembers().protagonist, 30) : ''"></span>
+                <span x-text="castMembers()?.protagonist?.name"></span>
+              </span>
+              <span class="cast-chip" x-show="castMembers()?.showCompanion">
+                <span class="cast-ava" x-html="castMembers()?.companion ? castPortraitHtml(castMembers().companion, 30) : ''"></span>
+                <span x-text="castMembers()?.companion?.name"></span>
+              </span>
+            </div>
+            <div class="mech-bar" x-show="mechanicLabels(ev()).length">
+              <template x-for="(ml, mi) in mechanicLabels(ev())" :key="mi">
+                <span :class="ml.kind==='deadline' ? 'mech-deadline' : 'mech-chip'" x-text="ml.text"></span>
+              </template>
+            </div>
+          </div>
+          <template x-if="turnPerspective(ev())">
+            <div class="gd-perspective">
+              <div class="persp-top">
+                <strong x-text="turnPerspective(ev()).speaker + (turnPerspective(ev()).role ? ' (' + turnPerspective(ev()).role + ')' : '')"></strong>
+                <span class="persp-inc" x-show="turnPerspective(ev()).incentive" x-text="t('persp_incentive') + ': ' + turnPerspective(ev()).incentive"></span>
+                <span class="persp-rec" x-show="turnPerspective(ev()).remembersPrior && turnPerspective(ev()).reactionToPrior" x-text="t('persp_recalls') + ': ' + turnPerspective(ev()).reactionToPrior"></span>
+              </div>
+              <p class="persp-quote" x-text="turnPerspective(ev()).quote || turnPerspective(ev()).stance"></p>
+            </div>
+          </template>
+          <template x-if="turnBlindSpot(ev())">
+            <div class="gd-blindspot">
+              <span class="bs-tag" x-text="t('bs_kicker')"></span>
+              <strong x-text="turnBlindSpot(ev()).title"></strong>
+              <span x-text="turnBlindSpot(ev()).insight"></span>
+            </div>
+          </template>
           <h2 class="m-title" x-text="f(ev().title)"></h2>
           <p class="m-text" x-text="more ? f(ev().narrative) : shortNarrative(f(ev().narrative))"></p>
           <button type="button" class="link-btn" x-show="hasLongNarrative(f(ev().narrative))" @click="more=!more" x-text="more ? t('less') : t('more')"></button>
           <p class="m-prompt" x-text="f(ev().prompt)"></p>
         </div>
         <div class="choices">
-          <template x-for="(c,j) in choices()" :key="run.eventId+c.id">
-            <button class="choice" @click="choose(c.id)" @mouseenter="onHoverChoice(c, j)" @mouseleave="onHoverChoice(null, 1)" @focus="onHoverChoice(c, j)" @blur="onHoverChoice(null, 1)" :disabled="waitNext">
-              <span class="c-thumb" x-html="choiceThumb(c, j)"></span>
+          <template x-for="(item,j) in availableChoiceRows()" :key="run.eventId+item.choice.id">
+            <button class="choice" @click="choose(item.choice.id)" @mouseenter="onHoverChoice(item.choice, j)" @mouseleave="onHoverChoice(null, 1)" @focus="onHoverChoice(item.choice, j)" @blur="onHoverChoice(null, 1)" :disabled="waitNext">
+              <span class="c-thumb" x-html="choiceThumb(item.choice, j)"></span>
               <span class="c-main">
-                <strong x-text="(j+1)+'. '+f(c.label)"></strong>
-                <span class="c-trade" x-show="c.tradeoff && f(c.tradeoff).trim() !== f(c.label).trim()" x-text="f(c.tradeoff)"></span>
+                <strong x-text="(j+1)+'. '+f(item.choice.label)"></strong>
+                <span class="c-trade" x-show="item.choice.tradeoff && f(item.choice.tradeoff).trim() !== f(item.choice.label).trim()" x-text="f(item.choice.tradeoff)"></span>
+                <span class="c-req-pill" x-show="formatChoiceRequires(item.choice.requires)" x-text="formatChoiceRequires(item.choice.requires)"></span>
+                <span class="c-unlock-pill" x-show="item.unlockedByProfile || item.choice.if" x-text="'★ ' + (item.unlockedByProfile ? t('unlocked_by_profile') : t('unlocked_choice'))"></span>
+                <span class="c-nn-warn" x-show="choiceNnWarns(item.choice).length" x-text="'⚠ ' + t('nn_warn_prefix') + ' ' + choiceNnWarns(item.choice).join(', ')"></span>
               </span>
             </button>
+          </template>
+        </div>
+        <template x-if="lockedChoiceRows().length">
+          <div class="choices-locked">
+            <template x-for="item in lockedChoiceRows()" :key="'lk-'+run.eventId+item.choice.id">
+              <div class="choice-locked" aria-disabled="true">
+                <span class="c-lock-ico" aria-hidden="true">🔒</span>
+                <span class="c-main">
+                  <strong x-text="f(item.choice.label)"></strong>
+                  <span class="c-lock-reason" x-text="formatLockReason(item.lockReason)"></span>
+                </span>
+              </div>
+            </template>
+          </div>
+        </template>
+
+        <!-- Slice 5: In-Scene Custom Path Proposal -->
+        <div class="cp-play-wrap">
+          <template x-if="!customPath.open || customPath.origin!=='decision'">
+            <button type="button" class="cp-play-trigger" @click="openCustomPath('decision')">
+              <span class="cp-tag" x-text="t('cp_play_tag')"></span>
+              <span x-text="t('cp_play_prompt')"></span>
+            </button>
+          </template>
+          <template x-if="customPath.open && customPath.origin==='decision'">
+            <div class="cp-inline-panel">
+              <div class="row between" style="margin:0 0 8px;align-items:center">
+                <strong class="small" x-text="t('cp_play_prompt')"></strong>
+                <button type="button" class="link-btn" @click="closeCustomPath()" x-text="'← ' + t('cp_back_choices')"></button>
+              </div>
+              <template x-if="customPath.stage==='compose'">
+                <div>
+                  <textarea id="cp-input" class="input area cp-textarea" x-model="customPath.input" maxlength="400" :placeholder="t('cp_input_ph')"></textarea>
+                  <div class="cp-constraints-row" x-show="activeProfileView()">
+                    <template x-for="(rf, rfi) in (activeProfileView()?.refuse || [])" :key="'dprf'+rfi">
+                      <span class="pdp-chip nn" x-text="rf"></span>
+                    </template>
+                  </div>
+                  <div class="row between" style="margin-top:8px">
+                    <span class="muted small" x-text="t('cp_play_tag')"></span>
+                    <button type="button" class="btn primary sm" :disabled="customPath.busy || customPath.input.trim().length < 4" @click="submitCustomPath(false)" x-text="t('cp_submit_btn')"></button>
+                  </div>
+                </div>
+              </template>
+              <template x-if="customPath.stage==='clarify'">
+                <div class="cp-clarify-box">
+                  <p class="kicker" style="margin:0 0 4px" x-text="t('cp_clarify_h')"></p>
+                  <template x-for="(w, wi) in (customPath.eligibility?.warnings || [])" :key="'dpw'+wi">
+                    <p class="banner" style="margin:4px 0" x-text="w"></p>
+                  </template>
+                  <p class="small" style="font-weight:600;margin:6px 0" x-text="customPath.followUpQuestion"></p>
+                  <input class="input" x-model="customPath.followUpAnswer" :placeholder="t('cp_clarify_ph')" maxlength="260">
+                  <div class="row between" style="margin-top:8px;gap:6px;flex-wrap:wrap">
+                    <button type="button" class="btn ghost xs" @click="submitCustomPath(true)" x-text="t('cp_proceed_assumed')"></button>
+                    <button type="button" class="btn primary xs" :disabled="!customPath.followUpAnswer.trim()" @click="submitCustomPath(false)" x-text="t('cp_clarify_submit')"></button>
+                  </div>
+                </div>
+              </template>
+              <template x-if="customPath.stage==='blocked' || customPath.stage==='unrealistic'">
+                <div class="cp-guard-box">
+                  <strong x-text="t('cp_guard_title')"></strong>
+                  <p class="small" style="margin:6px 0" x-text="customPath.err"></p>
+                  <div class="row" style="margin:4px 0;gap:6px;flex-wrap:wrap">
+                    <template x-if="customPath.suggestedPivot">
+                      <button type="button" class="chip" @click="applyCustomPivot()" x-text="customPath.suggestedPivot"></button>
+                    </template>
+                    <button type="button" class="btn ghost xs" @click="customPath.stage='compose'" x-text="t('back')"></button>
+                  </div>
+                </div>
+              </template>
+              <template x-if="customPath.stage==='transition'">
+                <div class="cp-emerges-card">
+                  <p class="kicker" style="margin:0 0 4px;color:#6D28D9" x-text="t('cp_emerges')"></p>
+                  <template x-if="customPath.busy">
+                    <div class="ai-prog" style="margin:6px 0">
+                      <div class="ai-prog-head"><span x-text="t('prog_cp_h')"></span><span class="mono" x-text="Math.round(prog.pct)+'%'"></span></div>
+                      <div class="ai-prog-track"><div class="ai-prog-fill" :style="'width:'+prog.pct+'%'"></div></div>
+                    </div>
+                  </template>
+                  <template x-if="!customPath.busy && customPath.generated">
+                    <div>
+                      <strong x-text="customPath.generated.pathObj.title"></strong>
+                      <p class="small" style="margin:4px 0 6px" x-text="customPath.generated.pathObj.summary"></p>
+                      <div class="cp-assump-box" x-show="(customPath.generated.eligibility?.assumptions || []).length">
+                        <span class="muted small" x-text="t('cp_assumptions_h') + ': ' + (customPath.generated.eligibility?.assumptions || []).join('; ')"></span>
+                      </div>
+                      <div class="row between" style="margin-top:8px">
+                        <button type="button" class="btn ghost xs" @click="closeCustomPath()" x-text="t('cp_back_choices')"></button>
+                        <button type="button" class="btn primary sm cp-enter-btn" @click="launchGeneratedCustomPath()" x-text="t('cp_enter_branch') + ' →'"></button>
+                      </div>
+                    </div>
+                  </template>
+                </div>
+              </template>
+            </div>
           </template>
         </div>
       </div>
@@ -951,6 +1624,18 @@
           </div>
         </template>
 
+        <template x-if="(beat?.delayedNotes||[]).length">
+          <div class="beat-echoes">
+            <p class="kicker" style="margin:0 0 4px;color:#6D28D9" x-text="t('echoes_h')"></p>
+            <template x-for="(dn, di) in (beat?.delayedNotes||[])" :key="di">
+              <div class="echo-item">
+                <strong x-text="f(dn.title)"></strong>
+                <span x-show="dn.text" x-text="f(dn.text)"></span>
+              </div>
+            </template>
+          </div>
+        </template>
+
         <div class="b-deltas" x-show="(beat?.deltas||[]).length">
           <template x-for="(d,j) in (beat?.deltas||[])" :key="j">
             <span class="dchip" :class="d.v>0?'up':'down'">
@@ -960,6 +1645,38 @@
             </span>
           </template>
         </div>
+
+        <template x-if="(beat?.scaleNotes||[]).length">
+          <div class="beat-scale-notes">
+            <template x-for="(sn, si) in (beat?.scaleNotes||[])" :key="'sn'+si">
+              <span class="scale-note-chip" x-text="sn"></span>
+            </template>
+          </div>
+        </template>
+
+        <template x-if="(beat?.nnConflicts||[]).length">
+          <div class="beat-nn-conflict">
+            <p class="kicker" style="margin:0 0 4px;color:#B91C1C" x-text="'⚠ ' + t('nn_beat_h')"></p>
+            <template x-for="(nc, ni) in (beat?.nnConflicts||[])" :key="'nc'+ni">
+              <p class="small" style="margin:2px 0;color:#7F1D1D" x-text="nc.note || (nc.severity==='crossed' ? t('nn_beat_crossed', {nn: nc.label || nnLabel(nc.nnId)}) : t('nn_beat_strained', {nn: nc.label || nnLabel(nc.nnId)}))"></p>
+            </template>
+          </div>
+        </template>
+
+        <template x-if="beat?.characterPerspective">
+          <div class="beat-perspective">
+            <strong x-text="beat.characterPerspective.speaker + (beat.characterPerspective.role ? ' (' + beat.characterPerspective.role + ')' : '')"></strong>
+            <span x-text="beat.characterPerspective.quote || beat.characterPerspective.stance"></span>
+          </div>
+        </template>
+
+        <template x-if="beat?.blindSpotRevealed">
+          <div class="beat-blindspot">
+            <span class="bs-tag" x-text="t('bs_kicker')"></span>
+            <strong x-text="beat.blindSpotRevealed.title"></strong>
+            <span x-text="beat.blindSpotRevealed.insight"></span>
+          </div>
+        </template>
 
         <div class="wi-says" x-show="beat?.wi || beat?.fallback || beat?.wiBusy">
           <p>
@@ -975,6 +1692,9 @@
             <div class="zh-rel-grid">
               <template x-for="(zp, zi) in (beat?.zhPosts||[])" :key="zp.url||zi">
                 <div class="zh-peek">
+                  <div class="row between" style="margin:0 0 4px;align-items:center">
+                    <span class="cm-prov l1" x-text="t('prov_l1_code') + ' · Zhihu'"></span>
+                  </div>
                   <p class="zp-claim" x-text="zp.claim"></p>
                   <p class="zp-detail" x-show="expPost['b'+zi]" x-text="zp.detail"></p>
                   <div class="zp-foot">
@@ -1027,13 +1747,150 @@
           </div>
         </template>
 
+        <template x-if="activePriceReceipt()">
+          <section class="receipt-shell" :class="{'is-revealed': receiptReveal}" aria-labelledby="receipt-title-h">
+            <header class="receipt-masthead">
+              <div class="receipt-stamp-row">
+                <span class="receipt-brand-pill">WHAT IF · RECEIPT</span>
+                <span class="mono small muted" x-text="(activePriceReceipt().pathTitle ? activePriceReceipt().pathTitle + ' · ' : '') + t('rc_steps_lbl', {n: activePriceReceipt().summaryStats.stepsTaken})"></span>
+              </div>
+              <p class="receipt-hook" x-text="activePriceReceipt().billTagline || t('rc_bill_hook')"></p>
+              <h3 id="receipt-title-h" class="receipt-title" x-text="t('rc_title')"></h3>
+              <p class="receipt-question" x-text="activePriceReceipt().questionHeader || t('rc_question')"></p>
+            </header>
+
+            <div class="receipt-grid">
+              <!-- 1. What You Gain -->
+              <article class="rc-sec rc-gain">
+                <div class="rc-sec-head">
+                  <h4 x-text="t('rc_gain_h')"></h4>
+                  <span class="rc-count-pill" x-text="activePriceReceipt().gain.length"></span>
+                </div>
+                <ul class="rc-list">
+                  <template x-for="(g, gi) in activePriceReceipt().gain" :key="'rcg'+gi">
+                    <li class="rc-item">
+                      <div class="rc-item-top">
+                        <strong x-text="'+ ' + g.label"></strong>
+                        <span class="rc-tag gain" x-text="g.estimateTag"></span>
+                      </div>
+                      <p class="rc-item-desc" x-show="g.explanation" x-text="g.explanation"></p>
+                      <span class="rc-item-mag" x-show="g.magnitude" x-text="g.magnitude"></span>
+                    </li>
+                  </template>
+                </ul>
+              </article>
+
+              <!-- 2. What You Pay (explicitly labeled estimates) -->
+              <article class="rc-sec rc-pay">
+                <div class="rc-sec-head">
+                  <h4 x-text="t('rc_pay_h')"></h4>
+                  <span class="rc-est-pill" x-text="t('rc_est_badge')"></span>
+                </div>
+                <ul class="rc-list">
+                  <template x-for="(p, pi) in activePriceReceipt().pay" :key="'rcp'+pi">
+                    <li class="rc-item">
+                      <div class="rc-item-top">
+                        <strong x-text="'- ' + p.label"></strong>
+                        <span class="rc-est-pill" x-text="p.estimateTag"></span>
+                      </div>
+                      <p class="rc-item-desc" x-show="p.explanation" x-text="p.explanation"></p>
+                      <div class="rc-meta-row">
+                        <span class="rc-est-val" x-text="p.estimate"></span>
+                        <span class="rc-sev-pill" :class="'sev-' + p.severity" x-text="p.severityLabel"></span>
+                        <span class="rc-hor-pill" x-text="p.horizonLabel"></span>
+                      </div>
+                    </li>
+                  </template>
+                </ul>
+              </article>
+            </div>
+
+            <!-- 3. Risks You Accepted (Materialized vs Remaining) -->
+            <article class="rc-sec rc-risks">
+              <div class="rc-sec-head">
+                <h4 x-text="t('rc_risks_h')"></h4>
+              </div>
+              <div class="rc-risks-split">
+                <div class="rc-risk-col occ">
+                  <p class="rc-subh" x-text="t('rc_risks_occ')"></p>
+                  <ul class="rc-list">
+                    <template x-for="(rk, rki) in activePriceReceipt().risksOccurred" :key="'rcro'+rki">
+                      <li class="rc-item">
+                        <div class="rc-item-top">
+                          <strong x-text="rk.label"></strong>
+                          <span class="rc-tag occ" x-text="rk.controlLabel"></span>
+                        </div>
+                        <p class="rc-item-desc" x-show="rk.detail" x-text="rk.detail"></p>
+                      </li>
+                    </template>
+                  </ul>
+                </div>
+                <div class="rc-risk-col rem">
+                  <p class="rc-subh" x-text="t('rc_risks_rem')"></p>
+                  <ul class="rc-list">
+                    <template x-for="(rk, rki) in activePriceReceipt().risksRemaining" :key="'rcrr'+rki">
+                      <li class="rc-item">
+                        <div class="rc-item-top">
+                          <strong x-text="rk.label"></strong>
+                          <span class="rc-tag rem" x-text="rk.controlLabel"></span>
+                        </div>
+                        <p class="rc-item-desc" x-show="rk.detail" x-text="rk.detail"></p>
+                      </li>
+                    </template>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. What Remains -->
+            <article class="rc-sec rc-remains">
+              <div class="rc-sec-head">
+                <h4 x-text="t('rc_remains_h')"></h4>
+                <span class="rc-tag" :class="activePriceReceipt().summaryStats.reversible ? 'gain' : 'occ'" x-text="activePriceReceipt().summaryStats.reversible ? t('rc_rev_open') : t('rc_rev_hard')"></span>
+              </div>
+              <ul class="rc-remains-grid">
+                <template x-for="(rm, rmi) in activePriceReceipt().remains" :key="'rcrm'+rmi">
+                  <li class="rc-remains-item">
+                    <strong x-text="rm.label"></strong>
+                    <p class="rc-item-desc" x-show="rm.detail" x-text="rm.detail"></p>
+                  </li>
+                </template>
+              </ul>
+            </article>
+
+            <!-- 5. The Unexpected Price (tied to Non-Negotiables & Personal Stakes) -->
+            <template x-if="activePriceReceipt().unexpectedPrice">
+              <article class="rc-sec rc-unexpected" :class="'sev-' + activePriceReceipt().unexpectedPrice.severity">
+                <div class="rc-sec-head">
+                  <h4 x-text="t('rc_unexpected_h')"></h4>
+                  <template x-if="activePriceReceipt().unexpectedPrice.nonNegotiableLabel">
+                    <span class="pdp-chip nn" x-text="activePriceReceipt().unexpectedPrice.nonNegotiableLabel"></span>
+                  </template>
+                </div>
+                <strong class="rc-unexp-title" x-text="activePriceReceipt().unexpectedPrice.title"></strong>
+                <p class="rc-unexp-desc" x-text="activePriceReceipt().unexpectedPrice.description"></p>
+              </article>
+            </template>
+
+            <!-- Total Summary & Epistemic Disclaimer Footer -->
+            <footer class="rc-total">
+              <div>
+                <strong class="rc-total-h" x-text="t('rc_total_h')"></strong>
+                <p class="rc-total-sum" x-text="activePriceReceipt().totalSummary"></p>
+                <p class="rc-total-note" x-text="activePriceReceipt().estimateDisclaimer || t('rc_est_note')"></p>
+              </div>
+              <a class="btn primary rc-compare-cta" :href="'#/compare/'+kase.id" x-text="t('rc_compare_paths')"></a>
+            </footer>
+          </section>
+        </template>
+
         <template x-if="activeConclusion()">
           <div class="conc-box">
             <p class="conc-head" x-show="activeConclusion().headline" x-text="activeConclusion().headline"></p>
             <p x-text="activeConclusion().whatHappened || (run.conclusion && run.conclusion.summary) || (ending() && ending().summary)"></p>
 
-            <!-- v10 Structured Gain vs Immediate/Long-Term/Hidden Sacrifice Ledger -->
-            <template x-if="(activeConclusion().gained||[]).length || activeConclusion().sacrificed">
+            <!-- Legacy Gain vs Sacrifice fallback only if receipt is unavailable -->
+            <template x-if="!activePriceReceipt() && ((activeConclusion().gained||[]).length || activeConclusion().sacrificed)">
               <div class="fc-ledger">
                 <div class="fc-box gain" x-show="(activeConclusion().gained||[]).length">
                   <h4 x-text="t('fc_gained')"></h4>
@@ -1108,7 +1965,41 @@
           <p x-text="ending().summary"></p>
         </template>
 
+        <template x-if="(run.nonNegotiableConflicts||[]).length || (run.profile?.protect?.nonNegotiables||[]).length">
+          <div class="end-values-check" :class="{warn: (run.nonNegotiableConflicts||[]).length > 0}">
+            <strong x-text="(run.nonNegotiableConflicts||[]).length ? t('nn_end_tested', {n: run.nonNegotiableConflicts.length}) : t('nn_end_held')"></strong>
+            <div class="pdp-items" x-show="(run.nonNegotiableConflicts||[]).length" style="margin-top:6px">
+              <template x-for="(nc, nci) in (run.nonNegotiableConflicts||[])" :key="'evc'+nci">
+                <span class="pdp-chip nn" x-text="(nc.label || nnLabel(nc.nnId)) + ' (' + nc.choiceLabel + ')'"></span>
+              </template>
+            </div>
+          </div>
+        </template>
+
         <div class="traj-box" x-html="trajectorySvg()"></div>
+
+        <!-- Slice 3: Collapsible Causal Chain & Provenance Summary on Ending Screen -->
+        <details class="end-causal-details" x-show="endingCausalSummary()">
+          <summary>
+            <span x-text="t('end_causal_summary')"></span>
+            <span class="muted small" x-show="endingProvenanceSummary()" x-text="'L1:' + endingProvenanceSummary().l1Count + ' · L2:' + endingProvenanceSummary().l2Count + ' · L3:' + endingProvenanceSummary().l3Count + ' · L4:' + endingProvenanceSummary().l4Count"></span>
+          </summary>
+          <div class="end-causal-body">
+            <template x-if="activeConclusion()?.causalTakeaway">
+              <p class="small" style="margin:0 0 6px"><strong x-text="t('end_causal_summary') + ': '"></strong><span x-text="activeConclusion().causalTakeaway"></span></p>
+            </template>
+            <template x-if="activeConclusion()?.counterfactualReflection">
+              <p class="small muted" style="margin:0 0 8px" x-text="activeConclusion().counterfactualReflection"></p>
+            </template>
+            <template x-if="endingCausalSummary()?.cf && !activeConclusion()?.counterfactualReflection">
+              <p class="small muted" style="margin:0 0 8px" x-text="endingCausalSummary().cf.whatIf + (endingCausalSummary().cf.plausibleOutcome ? ' -> ' + endingCausalSummary().cf.plausibleOutcome : '')"></p>
+            </template>
+            <div class="row" style="margin-top:4px;gap:8px">
+              <button type="button" class="btn ghost xs" @click="openCausalDrawer()" x-text="t('end_causal_open')"></button>
+              <button type="button" class="btn ghost xs" @click="openEvidenceDrawer()" x-text="t('prov_drawer_btn')"></button>
+            </div>
+          </div>
+        </details>
 
         <div class="end-stats">
           <template x-for="ind in kase.indicators" :key="ind.id">
@@ -1149,6 +2040,114 @@
           </div>
         </template>
 
+        <!-- Slice 5: Post-Ending Reality Check & Experience Contribution -->
+        <template x-if="contrib.step !== 'dismissed'">
+          <section class="contrib-card">
+            <template x-if="contrib.step === 'rating' || contrib.step === 'thanks'">
+              <div>
+                <p class="kicker" style="margin:0 0 4px;color:#5B21B6" x-text="t('contrib_real_q')"></p>
+                <p class="small" style="margin:0 0 10px;font-weight:600" x-text="t('contrib_exp_q')"></p>
+                <div class="contrib-opts">
+                  <button type="button" class="contrib-opt" :class="{on: contrib.realityMatch==='accurate'}" @click="startContribution('accurate')" x-text="t('contrib_opt_accurate')"></button>
+                  <button type="button" class="contrib-opt" :class="{on: contrib.realityMatch==='partial'}" @click="startContribution('partial')" x-text="t('contrib_opt_partial')"></button>
+                  <button type="button" class="contrib-opt" :class="{on: contrib.realityMatch==='different'}" @click="startContribution('different')" x-text="t('contrib_opt_different')"></button>
+                  <button type="button" class="contrib-opt" :class="{on: contrib.realityMatch==='domain_knowledge'}" @click="startContribution('domain_knowledge')" x-text="t('contrib_opt_knowledge')"></button>
+                  <button type="button" class="contrib-opt" :class="{on: contrib.realityMatch==='unsure'}" @click="startContribution('unsure')" x-text="t('contrib_opt_unsure')"></button>
+                </div>
+                <div class="row between" style="margin-top:8px" x-show="contrib.step==='thanks'">
+                  <span class="muted small" x-text="t('contrib_thanks_short')"></span>
+                  <button type="button" class="link-btn" @click="contrib.step='form'; contrib.expanded=true" x-text="t('contrib_add_detail')"></button>
+                </div>
+              </div>
+            </template>
+
+            <template x-if="contrib.step === 'form'">
+              <form class="contrib-form" @submit.prevent="submitContribution()">
+                <div class="row between" style="margin:0 0 6px;align-items:flex-start">
+                  <div>
+                    <h3 class="h4" style="margin:0 0 2px" x-text="t('contrib_invite_h')"></h3>
+                    <p class="muted small" style="margin:0" x-text="t('contrib_invite_p')"></p>
+                  </div>
+                  <button type="button" class="link-btn" @click="dismissContribution()" x-text="t('skip')"></button>
+                </div>
+
+                <div class="contrib-field">
+                  <strong class="small" x-text="t('contrib_diff_h')"></strong>
+                  <div class="chips" style="margin-top:4px">
+                    <template x-for="df in [['financial','contrib_diff_fin'],['choices','contrib_diff_choices'],['consequences','contrib_diff_cons'],['missing_person','contrib_diff_person'],['sequence','contrib_diff_seq']]" :key="'cdf'+df[0]">
+                      <button type="button" class="chip" :class="{on: (contrib.diffTags||[]).includes(df[0])}" @click="toggleContribTag('diffTags', df[0])" x-text="t(df[1])"></button>
+                    </template>
+                  </div>
+                </div>
+
+                <div class="contrib-field">
+                  <label class="small" style="font-weight:700" for="contrib-actual-ta" x-text="t('contrib_actual_h')"></label>
+                  <textarea id="contrib-actual-ta" class="input area" style="min-height:82px;margin-top:4px" x-model="contrib.actual" maxlength="1200" :placeholder="t('contrib_actual_ph')"></textarea>
+                </div>
+
+                <div class="contrib-field" x-show="contrib.needsFollowUp">
+                  <label class="small" style="font-weight:600" x-text="t('contrib_followup_q')"></label>
+                  <input class="input" style="margin-top:4px" x-model="contrib.followUpAnswer" maxlength="240">
+                </div>
+
+                <div class="contrib-field">
+                  <strong class="small" x-text="t('contrib_inc_h')"></strong>
+                  <div class="chips" style="margin-top:4px">
+                    <template x-for="inc in [['missing_decision','contrib_inc_dec'],['alt_path','contrib_inc_path'],['overlooked_risk','contrib_inc_risk'],['realistic_cost','contrib_inc_cost'],['intermediate_event','contrib_inc_event'],['other_perspective','contrib_inc_persp']]" :key="'cic'+inc[0]">
+                      <button type="button" class="chip" :class="{on: (contrib.includeTags||[]).includes(inc[0])}" @click="toggleContribTag('includeTags', inc[0])" x-text="t(inc[1])"></button>
+                    </template>
+                  </div>
+                </div>
+
+                <details class="contrib-ctx-details">
+                  <summary class="small" style="cursor:pointer;font-weight:600" x-text="t('contrib_ctx_toggle')"></summary>
+                  <p class="fine" style="margin:6px 0" x-text="t('contrib_pii_note')"></p>
+                  <div class="contrib-ctx-grid">
+                    <input class="input" x-model="contrib.optionalContext.timePeriod" :placeholder="t('contrib_ctx_time')" maxlength="60">
+                    <input class="input" x-model="contrib.optionalContext.financialRange" :placeholder="t('contrib_ctx_fin')" maxlength="60">
+                    <input class="input" x-model="contrib.optionalContext.roleIndustry" :placeholder="t('contrib_ctx_role')" maxlength="60">
+                    <input class="input" x-model="contrib.optionalContext.responsibilities" :placeholder="t('contrib_ctx_resp')" maxlength="60">
+                  </div>
+                  <div class="chips" style="margin-top:8px">
+                    <button type="button" class="chip" :class="{on: contrib.attributionMode==='anonymous'}" @click="contrib.attributionMode='anonymous'" x-text="t('contrib_attr_anon')"></button>
+                    <button type="button" class="chip" :class="{on: contrib.attributionMode==='pseudonym'}" @click="contrib.attributionMode='pseudonym'" x-text="t('contrib_attr_pseudo')"></button>
+                    <template x-if="auth.user">
+                      <button type="button" class="chip" :class="{on: contrib.attributionMode==='account'}" @click="contrib.attributionMode='account'" x-text="t('contrib_attr_acct')"></button>
+                    </template>
+                  </div>
+                  <input class="input" style="margin-top:6px" x-show="contrib.attributionMode==='pseudonym'" x-model="contrib.pseudonym" :placeholder="t('contrib_pseudo_ph')" maxlength="40">
+                </details>
+
+                <p class="fine" style="margin:6px 0" x-text="t('contrib_consent_note')"></p>
+                <p class="banner" x-show="contrib.err" x-text="contrib.err"></p>
+                <div class="row between" style="margin-top:8px">
+                  <button type="button" class="btn ghost sm" @click="contrib.step='rating'" x-text="t('back')"></button>
+                  <button type="submit" class="btn primary sm" :disabled="contrib.busy" x-text="contrib.busy ? '...' : t('contrib_submit_btn')"></button>
+                </div>
+              </form>
+            </template>
+
+            <template x-if="contrib.step === 'submitted' && contrib.result">
+              <div class="contrib-analysis">
+                <div class="row between" style="margin:0 0 6px;gap:8px;flex-wrap:wrap">
+                  <span class="pill" style="background:#EEF2FF;color:#4338CA" x-text="contribStatusLabel(contrib.result.moderationStatus)"></span>
+                  <span class="privacy-pill" x-text="'🔒 ' + t('local_only_badge')"></span>
+                </div>
+                <strong class="small" x-text="t('contrib_analysis_h')"></strong>
+                <ol class="contrib-analysis-steps">
+                  <template x-for="(st, sti) in (contrib.result.analysis?.steps10 || [])" :key="'cas'+sti">
+                    <li x-text="st"></li>
+                  </template>
+                </ol>
+                <div class="row between" style="margin-top:8px">
+                  <span class="muted small" x-text="contribEpistemicLabel(contrib.result.analysis?.epistemicType)"></span>
+                  <a class="link-btn" href="#/saves" @click="myTab='contrib'" x-text="t('my_tab_contrib') + ' →'"></a>
+                </div>
+              </div>
+            </template>
+          </section>
+        </template>
+
         <div class="end-actions">
           <button type="button" class="btn primary" @click="openShare()" x-text="'📤 ' + t('share_zhihu')"></button>
           <a class="btn" :href="'#/roads/'+kase.id" x-text="t('try_road')"></a>
@@ -1178,7 +2177,18 @@
         </div>
         <div class="msgs">
           <template x-for="(m,i) in ask.msgs" :key="i">
-            <p class="msg" :class="{me:m.me}"><span x-text="m.text"></span><template x-if="m.ai"><span class="ai-pill sm">AI</span></template></p>
+            <div class="msg" :class="{me:m.me}">
+              <span x-text="m.text"></span>
+              <template x-if="m.ai"><span class="ai-pill sm" x-text="'AI · ' + provenanceShort(m.provenanceLevel || 3)"></span></template>
+              <template x-if="(m.citedSources||[]).length">
+                <div class="ask-cites">
+                  <span class="muted small" x-text="t('ask_cited_h') + ':'"></span>
+                  <template x-for="(cs, csi) in m.citedSources" :key="'acs'+csi">
+                    <a class="ask-cite-link" :href="cs.url" target="_blank" rel="noopener noreferrer" x-text="(cs.author || 'Zhihu') + ': ' + cs.title + ' ↗'"></a>
+                  </template>
+                </div>
+              </template>
+            </div>
           </template>
           <p class="msg" x-show="ask.busy"><span class="muted" x-text="t('wi_thinking')"></span></p>
         </div>
@@ -1245,6 +2255,16 @@
         <button type="button" class="chip" @click="own.q=t('own_ex_viral')" x-text="'Should I risk a 30-year marriage and board trust for a $4B partner?'"></button>
       </div>
 
+      <details class="own-nn-opt" x-show="!own.busy">
+        <summary x-text="t('own_nn_opt')"></summary>
+        <p class="muted small" style="margin:6px 0 8px" x-text="t('own_nn_hint')"></p>
+        <div class="chips" style="margin-top:0">
+          <template x-for="nn in ['family_time','health_sleep','integrity_ethics','financial_floor','autonomy','relationship_trust']" :key="'ownnn-'+nn">
+            <button type="button" class="chip chip-nn" :class="{on: (own.nonNegotiables||[]).includes(nn)}" @click="toggleOwnNn(nn)" x-text="nnLabel(nn)"></button>
+          </template>
+        </div>
+      </details>
+
       <p class="banner" x-show="own.err" x-text="own.err"></p>
       <p class="banner" x-show="ai.checked && !ai.ok" x-text="t('ai_off')"></p>
 
@@ -1277,16 +2297,92 @@
 <!-- ================= COMPARE ================= -->
 <template x-if="route.name==='compare' && hasCase">
 <section class="wrap pad">
-  <p class="kicker" x-text="f(kase.title)"></p>
-  <h1 class="h2" x-text="t('cmp_h')"></h1>
-  <p class="muted" x-text="t('cmp_p')"></p>
+  <div class="row between" style="margin-top:0;align-items:flex-end;gap:12px">
+    <div>
+      <p class="kicker" x-text="displayTitle(kase)"></p>
+      <h1 class="h2" style="margin:0 0 4px" x-text="t('cmp_h')"></h1>
+      <p class="muted" style="margin:0" x-text="t('cmp_p')"></p>
+    </div>
+    <a class="btn ghost sm" :href="'#/roads/'+kase.id" x-text="t('try_road')"></a>
+  </div>
 
-  <template x-if="runsOf(kase.id).filter(r=>r.history.length).length < 2">
-    <div class="card"><p x-text="t('cmp_none')"></p><a class="btn primary" :href="'#/roads/'+kase.id" x-text="t('try_road')"></a></div>
+  <!-- Section 1: Side-by-Side Scenario Path Comparison (always visible, even after 0 or 1 run) -->
+  <template x-if="(kase.paths||[]).length >= 2">
+    <div class="cmp-paths-wrap">
+      <div class="cmp-paths-head">
+        <h2 class="h3" style="margin:0" x-text="t('cmp_paths_h')"></h2>
+        <p class="cmp-neutral-note" x-text="pathComparisonRows().comparisonNote"></p>
+      </div>
+      <div class="cmp-paths-grid">
+        <template x-for="row in pathComparisonRows().allPaths" :key="'cpr-'+row.pathId">
+          <article class="cmp-path-card" :class="{'is-played': !!row.playedRun, 'is-custom': !!row.isCustomPath}">
+            <div class="cmp-path-top">
+              <div class="row" style="margin:0;gap:6px;align-items:center">
+                <span class="cmp-path-id" x-text="row.pathId"></span>
+                <span class="cmp-custom-badge" x-show="row.isCustomPath" x-text="t('cmp_custom_badge')"></span>
+              </div>
+              <span class="cmp-path-status" :class="row.playedRun ? (row.playedRun.status==='ended' ? 'done' : 'live') : 'alt'" x-text="row.playedRun ? (row.playedRun.status==='ended' ? t('cmp_played_badge') : t('cmp_active_badge')) : t('cmp_unplayed_badge')"></span>
+            </div>
+            <h3 class="h4" style="margin:4px 0 6px" x-text="row.pathTitle"></h3>
+            <div class="cmp-bal-wrap" x-html="pathBalanceSvg(row)"></div>
+            <p class="muted small" style="margin:6px 0 10px" x-text="row.playedRun && row.playedRun.endTitle ? row.playedRun.endTitle : row.summary"></p>
+
+            <div class="cmp-dim">
+              <strong x-text="t('cmp_offers')"></strong>
+              <ul>
+                <template x-for="(ofItem, oi) in (row.offers||[])" :key="'co-'+oi"><li x-text="ofItem"></li></template>
+              </ul>
+            </div>
+            <div class="cmp-dim">
+              <strong x-text="t('cmp_costs')"></strong>
+              <ul>
+                <template x-for="(csItem, ci) in (row.costs||[])" :key="'cc-'+ci"><li x-text="csItem"></li></template>
+              </ul>
+            </div>
+            <div class="cmp-dim" x-show="(row.resourcesUsed||[]).length">
+              <strong x-text="t('cmp_resources')"></strong>
+              <div class="pdp-items" style="margin-top:4px">
+                <template x-for="(ru, rui) in (row.resourcesUsed||[])" :key="'cru-'+rui">
+                  <span class="pdp-chip" x-text="ru.label + (ru.delta !== null && ru.delta !== undefined ? ' (' + sign(ru.delta) + ')' : '')"></span>
+                </template>
+              </div>
+            </div>
+            <div class="cmp-dim">
+              <strong x-text="t('cmp_priorities')"></strong>
+              <div class="pdp-items" style="margin-top:4px" x-show="(row.priorityAlignment.aligned||[]).length || (row.priorityAlignment.conflicts||[]).length">
+                <template x-for="(al, ali) in (row.priorityAlignment.aligned||[])" :key="'cal-'+ali">
+                  <span class="pdp-chip" x-text="t('cmp_aligned_lbl') + ': ' + al"></span>
+                </template>
+                <template x-for="(cf, cfi) in (row.priorityAlignment.conflicts||[])" :key="'ccf-'+cfi">
+                  <span class="pdp-chip nn" x-text="t('cmp_conflict_lbl') + ': ' + cf"></span>
+                </template>
+              </div>
+              <p class="muted small" style="margin:4px 0 0" x-show="row.priorityAlignment.note" x-text="row.priorityAlignment.note"></p>
+              <p class="muted small" style="margin:4px 0 0" x-show="!(row.priorityAlignment.aligned||[]).length && !(row.priorityAlignment.conflicts||[]).length && !row.priorityAlignment.note" x-text="t('cmp_no_priorities')"></p>
+            </div>
+            <div class="cmp-dim" x-show="(row.risksRemaining||[]).length">
+              <strong x-text="t('cmp_risks')"></strong>
+              <ul>
+                <template x-for="(rr, rri) in (row.risksRemaining||[])" :key="'crr-'+rri"><li x-text="rr"></li></template>
+              </ul>
+            </div>
+
+            <div class="cmp-path-actions">
+              <template x-if="row.playedRun">
+                <a class="btn sm" :href="'#/play/'+kase.id+'/'+row.playedRun.runId" x-text="t('cmp_review_run')"></a>
+              </template>
+              <button type="button" class="btn sm" :class="row.playedRun ? 'ghost' : 'primary'" @click="launchPathFromCompare(row.pathId)" x-text="row.playedRun ? t('cmp_play_again') : t('cmp_play_path')"></button>
+            </div>
+          </article>
+        </template>
+      </div>
+    </div>
   </template>
 
+  <!-- Section 2: Multi-Run Indicator Trajectories & Divergence (when >= 2 played runs exist) -->
   <template x-if="runsOf(kase.id).filter(r=>r.history.length).length >= 2">
-    <div>
+    <div style="margin-top:26px">
+      <h2 class="h3" style="margin:0 0 10px" x-text="t('cmp_runs_h')"></h2>
       <div class="chips">
         <template x-for="(r,i) in runsOf(kase.id).filter(r=>r.history.length)" :key="r.id">
           <button class="chip" :class="{on: cmpPick.includes(r.id)}" @click="toggleCmp(r.id)" x-text="'#'+(i+1)+' · '+(pathOf(r)?pathOf(r).title:r.pathId)"></button>
@@ -1310,6 +2406,28 @@
             <div x-html="cmpSpark(ind.id)"></div>
           </div>
         </template>
+      </div>
+
+      <div class="cmp-turn-bar" x-show="compareTurningSummary().length >= 2">
+        <div class="row between" style="margin:0 0 6px;align-items:center">
+          <strong class="small" x-text="t('cmp_turn_h')"></strong>
+          <span class="muted small" x-text="t('cmp_cf_note')"></span>
+        </div>
+        <div class="cmp-turn-grid">
+          <template x-for="ct in compareTurningSummary()" :key="'ct-'+ct.runId">
+            <div class="cmp-turn-card">
+              <strong x-text="ct.roadTitle"></strong>
+              <template x-if="(ct.turningPoints||[]).length">
+                <ul>
+                  <template x-for="(tp, tpi) in ct.turningPoints" :key="'ctp'+tpi">
+                    <li x-text="tp.title + (tp.choiceLabel ? ' (' + tp.choiceLabel + ')' : '')"></li>
+                  </template>
+                </ul>
+              </template>
+              <span class="muted small" x-show="!(ct.turningPoints||[]).length" x-text="t('mem_empty')"></span>
+            </div>
+          </template>
+        </div>
       </div>
 
       <div class="cmp-grid">
@@ -1343,7 +2461,7 @@
         </div>
         <div class="row" style="margin-top:0">
           <a class="btn ed-coral" href="#/own" x-text="'+ ' + t('own_h')"></a>
-          <button class="btn ed-outline-light sm" x-show="allRuns().length || savedCatalogItems().length || customCases().length" @click="resetAll()" x-text="t('reset')"></button>
+          <button class="btn ed-outline-light sm" x-show="allRuns().length || savedCatalogItems().length || customCases().length || customPathList().length || myContributions().length" @click="resetAll()" x-text="t('reset')"></button>
         </div>
       </div>
     </div>
@@ -1354,7 +2472,8 @@
     <button type="button" class="ed-my-tab" :class="{on: myTab==='all'}" @click="myTab='all'" x-text="t('my_tab_all')"></button>
     <button type="button" class="ed-my-tab" :class="{on: myTab==='active'}" @click="myTab='active'" x-text="t('my_tab_active') + ' (' + activeRuns().length + ')'"></button>
     <button type="button" class="ed-my-tab" :class="{on: myTab==='saved'}" @click="myTab='saved'" x-text="t('my_tab_saved') + ' (' + savedCatalogItems().length + ')'"></button>
-    <button type="button" class="ed-my-tab" :class="{on: myTab==='custom'}" @click="myTab='custom'" x-text="t('my_tab_custom') + ' (' + customCases().length + ')'"></button>
+    <button type="button" class="ed-my-tab" :class="{on: myTab==='custom'}" @click="myTab='custom'" x-text="t('my_tab_custom') + ' (' + (customCases().length + customPathList().length) + ')'"></button>
+    <button type="button" class="ed-my-tab" :class="{on: myTab==='contrib'}" @click="myTab='contrib'" x-text="t('my_tab_contrib') + ' (' + myContributions().length + ')'"></button>
     <button type="button" class="ed-my-tab" :class="{on: myTab==='done'}" @click="myTab='done'" x-text="t('my_tab_done') + ' (' + doneRuns().length + ')'"></button>
   </div>
 
@@ -1443,6 +2562,71 @@
     </div>
   </template>
 
+  <!-- My In-Game Custom Paths -->
+  <template x-if="(myTab==='all' || myTab==='custom') && (customPathList().length || myTab==='custom')">
+    <div style="margin-bottom:28px">
+      <div class="head-row" style="align-items:center">
+        <h2 class="h3" style="margin:0" x-text="t('my_cp_h')"></h2>
+        <span class="privacy-pill" x-text="'🔒 ' + t('local_only_badge')"></span>
+      </div>
+      <p class="muted" x-show="!customPathList().length" x-text="t('my_cp_empty')"></p>
+      <div class="custom-grid" x-show="customPathList().length">
+        <template x-for="cp in customPathList()" :key="'mycp-'+cp.id">
+          <article class="card custom-card">
+            <div class="row between" style="margin-top:0">
+              <div class="row" style="margin:0;gap:6px">
+                <span class="lang-pill" x-text="langBadge(cp.lang)"></span>
+                <span class="vis-pill" x-text="cp.reviewStatus==='pending_review' ? ('⏳ ' + t('contrib_status_pending')) : ('🔒 ' + t('vis_private'))"></span>
+              </div>
+              <button type="button" class="btn ghost xs" @click="deleteCustomPath(cp.id)" x-text="t('del')"></button>
+            </div>
+            <p class="kicker" style="margin:4px 0 2px" x-text="cp.caseTitle || cp.caseId"></p>
+            <strong class="level-title" x-text="cp.pathObj.title"></strong>
+            <p class="muted small" style="margin:2px 0 8px" x-text="cp.proposal"></p>
+            <div class="row" style="margin-top:auto;flex-wrap:wrap;gap:6px">
+              <a class="btn primary sm" :href="'#/roads/'+cp.caseId" x-text="t('play')"></a>
+              <a class="btn ghost sm" :href="'#/compare/'+cp.caseId" x-text="t('compare')"></a>
+              <button type="button" class="btn ghost sm" x-show="cp.reviewStatus==='private'" @click="submitCustomPathForReview(cp.id)" x-text="t('cp_submit_review')"></button>
+            </div>
+          </article>
+        </template>
+      </div>
+    </div>
+  </template>
+
+  <!-- My Contributions -->
+  <template x-if="(myTab==='all' || myTab==='contrib') && (myContributions().length || myTab==='contrib')">
+    <div style="margin-bottom:28px">
+      <div class="head-row" style="align-items:center">
+        <h2 class="h3" style="margin:0" x-text="t('my_contrib_h')"></h2>
+        <span class="privacy-pill" x-text="'🔒 ' + t('local_only_badge')"></span>
+      </div>
+      <p class="muted" x-show="!myContributions().length" x-text="t('my_contrib_empty')"></p>
+      <div class="setup-grid" x-show="myContributions().length">
+        <template x-for="ct in myContributions()" :key="'ct-'+ct.id">
+          <article class="card">
+            <div class="row between" style="margin-top:0;gap:8px;flex-wrap:wrap">
+              <div class="row" style="margin:0;gap:6px;flex-wrap:wrap">
+                <span class="pill" style="background:#EEF2FF;color:#4338CA" x-text="contribStatusLabel(ct.moderationStatus)"></span>
+                <span class="pill" x-text="contribEpistemicLabel(ct.analysis?.epistemicType)"></span>
+                <span class="muted small" x-text="ct.attribution?.displayName || t('contrib_attr_anon')"></span>
+              </div>
+              <button type="button" class="btn danger-ghost xs" @click="deleteContribution(ct.id)" x-text="t('remove')"></button>
+            </div>
+            <p class="kicker" style="margin:6px 0 2px" x-text="(ct.caseTitle || ct.caseId) + (ct.pathTitle ? ' · ' + ct.pathTitle : '')"></p>
+            <p class="small" style="margin:4px 0" x-text="ct.whatActuallyHappened || ct.analysis?.summary"></p>
+            <details style="margin-top:6px">
+              <summary class="link-btn small" x-text="t('contrib_analysis_h')"></summary>
+              <ol class="contrib-analysis-steps" style="margin-top:6px">
+                <template x-for="(st, si) in (ct.analysis?.steps10 || [])" :key="'mys'+si"><li x-text="st"></li></template>
+              </ol>
+            </details>
+          </article>
+        </template>
+      </div>
+    </div>
+  </template>
+
   <!-- Completed Runs -->
   <template x-if="(myTab==='all' || myTab==='done') && doneRuns().length">
     <div>
@@ -1471,7 +2655,7 @@
     </div>
   </template>
 
-  <template x-if="myTab==='all' && !allRuns().length && !savedCatalogItems().length && !customCases().length">
+  <template x-if="myTab==='all' && !allRuns().length && !savedCatalogItems().length && !customCases().length && !customPathList().length && !myContributions().length">
     <div class="card center" style="padding:36px">
       <p class="muted" x-text="t('saves_none')"></p>
       <a class="btn primary" href="#/explore" x-text="t('hero_cta')"></a>
@@ -1568,7 +2752,34 @@
           <div class="adm-tabs">
             <button type="button" class="zh-fbtn" :class="{on: adm.tab==='cases'}" @click="adm.tab='cases'" x-text="t('adm_tab_cases') + ' (' + filteredAdminCases().length + ')'"></button>
             <button type="button" class="zh-fbtn" :class="{on: adm.tab==='users'}" @click="adm.tab='users'" x-text="t('adm_tab_users') + ' (' + ((adm.data.users||[]).length) + ')'"></button>
+            <button type="button" class="zh-fbtn" :class="{on: adm.tab==='contributions'}" @click="adm.tab='contributions'" x-text="t('adm_tab_contrib') + ' (' + ((adm.data.contributions||[]).length) + ')'"></button>
           </div>
+
+          <template x-if="adm.tab==='contributions'">
+            <div class="adm-cases">
+              <p class="muted" x-show="!(adm.data.contributions||[]).length">No player contributions submitted for moderation yet.</p>
+              <template x-for="cb in (adm.data.contributions||[])" :key="cb.contributionId">
+                <article class="adm-case">
+                  <div class="adm-case-head">
+                    <div style="flex:1;min-width:220px">
+                      <div class="row" style="margin:0 0 4px;gap:6px">
+                        <span class="lang-pill" x-text="(cb.lang||'en').toUpperCase()"></span>
+                        <span class="pill" x-text="cb.moderationStatus"></span>
+                        <span class="muted small" x-text="cb.attributionLabel || 'Anonymous'"></span>
+                      </div>
+                      <strong x-text="(cb.scenarioTitle || cb.scenarioId) + (cb.title ? ' · ' + cb.title : '')"></strong>
+                      <p class="muted small" style="margin:4px 0 0" x-text="cb.summary"></p>
+                    </div>
+                    <div class="row" style="margin:0;gap:6px">
+                      <button type="button" class="btn primary xs" @click="moderateSubmission(cb.contributionId, cb.scenarioId, 'approved')">Approve</button>
+                      <button type="button" class="btn ghost xs" @click="moderateSubmission(cb.contributionId, cb.scenarioId, 'needs_revision')">Needs Revision</button>
+                      <button type="button" class="btn danger-ghost xs" @click="moderateSubmission(cb.contributionId, cb.scenarioId, 'rejected')">Reject</button>
+                    </div>
+                  </div>
+                </article>
+              </template>
+            </div>
+          </template>
 
           <template x-if="adm.tab==='users'">
             <div class="adm-cases">
@@ -1738,6 +2949,169 @@
             <button type="button" class="btn primary" style="width:100%" @click="copyAndOpenZhihu()" x-text="t('share_open_zhihu')"></button>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- ================= SLICE 3: CAUSAL DECISION MAP & MEMORY DRAWER/MODAL ================= -->
+<template x-if="causal.open && hasCase">
+  <div class="modal-bg" @click.self="causal.open=false" @keydown.escape.window="causal.open=false">
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" :aria-label="t('causal_map_h')">
+      <div class="row between" style="margin-top:0;align-items:flex-start;gap:12px">
+        <div>
+          <h2 class="h3" style="margin:0 0 2px" x-text="t('causal_map_h')"></h2>
+          <p class="muted small" style="margin:0" x-text="t('causal_map_sub')"></p>
+        </div>
+        <button type="button" class="x" @click="causal.open=false" aria-label="Close">×</button>
+      </div>
+      <div class="row between" style="margin:10px 0 8px;flex-wrap:wrap;gap:8px" x-show="hasRun || (kase.paths||[]).length">
+        <div class="lang-seg" style="margin:0" x-show="hasRun">
+          <button type="button" :class="{on: causal.tab==='map'}" @click="causal.tab='map'" x-text="t('causal_map_btn')"></button>
+          <button type="button" :class="{on: causal.tab==='memory'}" @click="causal.tab='memory'" x-text="t('mem_h')"></button>
+        </div>
+        <div class="chips" style="margin:0" x-show="!hasRun && (kase.paths||[]).length">
+          <template x-for="p in (kase.paths||[])" :key="'cmp-'+p.id">
+            <button type="button" class="chip" :class="{on: causal.previewPathId===p.id}" @click="causal.previewPathId=p.id" x-text="p.id + ' · ' + p.title"></button>
+          </template>
+        </div>
+      </div>
+
+      <div x-show="causal.tab==='map' || !hasRun" class="cm-container" @click="onCausalMapClick($event)" x-html="causalMapHtml()"></div>
+
+      <template x-if="hasRun && causal.tab==='memory' && memoryLedgerView()">
+        <div class="mem-grid">
+          <div class="mem-card">
+            <h3 class="mcs-card-h" x-text="t('mem_buffer')"></h3>
+            <p class="small" style="margin:0" x-text="memoryLedgerView().remainingBuffer || t('mem_empty')"></p>
+          </div>
+          <div class="mem-card">
+            <h3 class="mcs-card-h" x-text="t('mem_commit')"></h3>
+            <ul class="mcs-list" x-show="memoryLedgerView().commitments.length">
+              <template x-for="(cm, cmi) in memoryLedgerView().commitments" :key="'mc'+cmi">
+                <li x-text="cm.label || cm"></li>
+              </template>
+            </ul>
+            <p class="muted small" style="margin:0" x-show="!memoryLedgerView().commitments.length" x-text="t('mem_empty')"></p>
+          </div>
+          <div class="mem-card">
+            <h3 class="mcs-card-h" x-text="t('mem_facts')"></h3>
+            <ul class="mcs-list" x-show="memoryLedgerView().revealedFacts.length">
+              <template x-for="(rf, rfi) in memoryLedgerView().revealedFacts.slice(-8)" :key="'mrf'+rfi">
+                <li>
+                  <span class="cm-prov" :class="'l'+(rf.level||4)" x-text="provenanceShort(rf.level||4)"></span>
+                  <span x-text="rf.text || rf"></span>
+                </li>
+              </template>
+            </ul>
+            <p class="muted small" style="margin:0" x-show="!memoryLedgerView().revealedFacts.length" x-text="t('mem_empty')"></p>
+          </div>
+          <div class="mem-card">
+            <h3 class="mcs-card-h" x-text="t('mem_chars')"></h3>
+            <ul class="mcs-list" x-show="memoryLedgerView().characterStances.length">
+              <template x-for="(cs, csi) in memoryLedgerView().characterStances" :key="'mcs'+csi">
+                <li>
+                  <strong x-text="cs.name + (cs.role ? ' (' + cs.role + ')' : '') + ': '"></strong>
+                  <span x-text="cs.stance"></span>
+                </li>
+              </template>
+            </ul>
+            <p class="muted small" style="margin:0" x-show="!memoryLedgerView().characterStances.length" x-text="t('mem_empty')"></p>
+          </div>
+          <div class="mem-card">
+            <h3 class="mcs-card-h" x-text="t('mem_blind')"></h3>
+            <ul class="mcs-list" x-show="memoryLedgerView().blindSpots.length">
+              <template x-for="(bs, bsi) in memoryLedgerView().blindSpots" :key="'mbs'+bsi">
+                <li x-text="bs.text || bs"></li>
+              </template>
+            </ul>
+            <p class="muted small" style="margin:0" x-show="!memoryLedgerView().blindSpots.length" x-text="t('mem_empty')"></p>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</template>
+
+<!-- ================= SLICE 3: EVIDENCE & 4-LEVEL PROVENANCE DRAWER ================= -->
+<template x-if="evidenceDrawer.open && hasCase">
+  <div class="modal-bg" @click.self="evidenceDrawer.open=false" @keydown.escape.window="evidenceDrawer.open=false">
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" :aria-label="t('prov_drawer_h')">
+      <div class="row between" style="margin-top:0;align-items:flex-start;gap:12px">
+        <div>
+          <h2 class="h3" style="margin:0 0 2px" x-text="t('prov_drawer_h')"></h2>
+          <p class="muted small" style="margin:0" x-text="t('prov_drawer_sub')"></p>
+        </div>
+        <button type="button" class="x" @click="evidenceDrawer.open=false" aria-label="Close">×</button>
+      </div>
+      <div class="prov-bar" style="margin-top:12px">
+        <button type="button" class="prov-pill" :class="{on: evidenceDrawer.levelFilter==='all'}" @click="evidenceDrawer.levelFilter='all'" x-text="t('prov_all')"></button>
+        <template x-for="lv in [1,2,3,4]" :key="'edp-'+lv">
+          <button type="button" class="prov-pill" :class="['l'+lv, {on: Number(evidenceDrawer.levelFilter)===lv}]" @click="evidenceDrawer.levelFilter = (Number(evidenceDrawer.levelFilter)===lv ? 'all' : lv)">
+            <span class="prov-code" x-text="t('prov_l'+lv+'_code')"></span>
+            <span x-text="t('prov_l'+lv+'_lbl')"></span>
+          </button>
+        </template>
+      </div>
+      <div class="ev-drawer-list">
+        <!-- L1: Real Zhihu Sources -->
+        <template x-if="evidenceDrawer.levelFilter==='all' || Number(evidenceDrawer.levelFilter)===1">
+          <div class="ev-sec" x-show="(src().items||[]).length || cardPosts(kase).length">
+            <h3 class="mcs-card-h" x-text="provenanceLabel(1)"></h3>
+            <template x-for="(zp, zpi) in ((src().items||[]).length ? src().items : cardPosts(kase)).slice(0,5)" :key="'edl1-'+zpi">
+              <div class="ev-row">
+                <span class="cm-prov l1" x-text="t('prov_l1_code')"></span>
+                <div>
+                  <strong x-text="zp.claim"></strong>
+                  <div class="small muted" x-show="zp.context" x-text="zp.context"></div>
+                  <a class="ask-cite-link" x-show="zp.url" :href="zp.url" target="_blank" rel="noopener noreferrer" x-text="(zp.author || 'Zhihu') + ' · ' + t('view_original') + ' ↗'"></a>
+                </div>
+              </div>
+            </template>
+          </div>
+        </template>
+        <!-- L2: Supported Inferences (Multi-Case Patterns) -->
+        <template x-if="(evidenceDrawer.levelFilter==='all' || Number(evidenceDrawer.levelFilter)===2) && buildMultiCaseSynthesis()">
+          <div class="ev-sec">
+            <h3 class="mcs-card-h" x-text="provenanceLabel(2)"></h3>
+            <template x-for="(cp, cpi) in [...(buildMultiCaseSynthesis().commonPatterns||[]), ...(buildMultiCaseSynthesis().differingCircumstances||[])].slice(0,4)" :key="'edl2-'+cpi">
+              <div class="ev-row">
+                <span class="cm-prov l2" x-text="t('prov_l2_code')"></span>
+                <div><span x-text="cp.text"></span><span class="muted small" x-show="cp.sub" x-text="' (' + cp.sub + ')'"></span></div>
+              </div>
+            </template>
+          </div>
+        </template>
+        <!-- L3: Plausible Hypotheses (Missing Info / Blind Spots / Counterfactuals) -->
+        <template x-if="evidenceDrawer.levelFilter==='all' || Number(evidenceDrawer.levelFilter)===3">
+          <div class="ev-sec">
+            <h3 class="mcs-card-h" x-text="provenanceLabel(3)"></h3>
+            <template x-for="(mi, mii) in ((buildMultiCaseSynthesis()&&buildMultiCaseSynthesis().missingInformation)||[]).slice(0,3)" :key="'edl3-'+mii">
+              <div class="ev-row">
+                <span class="cm-prov l3" x-text="t('prov_l3_code')"></span>
+                <div><span x-text="mi.text"></span><div class="small muted" x-show="mi.sub" x-text="mi.sub"></div></div>
+              </div>
+            </template>
+            <template x-for="(bs, bsi) in ((hasRun && memoryLedgerView() ? memoryLedgerView().blindSpots : [])||[])" :key="'edl3b-'+bsi">
+              <div class="ev-row">
+                <span class="cm-prov l3" x-text="t('prov_l3_code')"></span>
+                <span x-text="bs.text"></span>
+              </div>
+            </template>
+          </div>
+        </template>
+        <!-- L4: Simulated Gameplay Events -->
+        <template x-if="(evidenceDrawer.levelFilter==='all' || Number(evidenceDrawer.levelFilter)===4) && hasRun">
+          <div class="ev-sec">
+            <h3 class="mcs-card-h" x-text="provenanceLabel(4)"></h3>
+            <template x-for="(h, hi) in (run.history||[]).slice(-5)" :key="'edl4-'+hi">
+              <div class="ev-row">
+                <span class="cm-prov l4" x-text="t('prov_l4_code')"></span>
+                <span x-text="f(h.label) + (h.outcomeTitle ? ' -> ' + h.outcomeTitle : '')"></span>
+              </div>
+            </template>
+          </div>
+        </template>
       </div>
     </div>
   </div>

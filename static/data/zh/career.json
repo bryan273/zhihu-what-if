@@ -71,7 +71,8 @@
    "type": "text",
    "default": "",
    "placeholder": "例如：中国",
-   "why": "用于让情境措辞更自然。填写任何国家均可。"
+   "why": "用于让情境措辞更自然。填写任何国家均可。",
+   "pillar": "have"
   },
   {
    "id": "dest",
@@ -79,7 +80,8 @@
    "type": "text",
    "default": "",
    "placeholder": "例如：新加坡",
-   "why": "用于让情境措辞更自然。填写任何国家均可。"
+   "why": "用于让情境措辞更自然。填写任何国家均可。",
+   "pillar": "have"
   },
   {
    "id": "savings",
@@ -100,7 +102,8 @@
     ]
    ],
    "default": "medium",
-   "why": "用于校准你在搬迁押金与求职过渡期内的初始现金缓冲。"
+   "why": "用于校准你在搬迁押金与求职过渡期内的初始现金缓冲。",
+   "pillar": "have"
   },
   {
    "id": "language",
@@ -121,7 +124,8 @@
     ]
    ],
    "default": "working",
-   "why": "用于调整初始能力准备度以及海外实时会议中的沟通摩擦。"
+   "why": "用于调整初始能力准备度以及海外实时会议中的沟通摩擦。",
+   "pillar": "have"
   },
   {
    "id": "constraints",
@@ -143,7 +147,8 @@
    ],
    "default": [],
    "optional": true,
-   "why": "可选项。会影响签证、精力容量及家庭事件的概率修正。不构成法律建议。"
+   "why": "可选项。会影响签证、精力容量及家庭事件的概率修正。不构成法律建议。",
+   "pillar": "protect"
   },
   {
    "id": "risk",
@@ -164,7 +169,8 @@
     ]
    ],
    "default": "medium",
-   "why": "用于校准初始状态在稳健求安与积极进取之间的倾向。"
+   "why": "用于校准初始状态在稳健求安与积极进取之间的倾向。",
+   "pillar": "trade"
   }
  ],
  "profileEffects": [
@@ -742,12 +748,102 @@
        ],
        "next": "ca_a4"
       }
+     ],
+     "threatens": [
+      "health_sleep"
+     ]
+    },
+    {
+     "id": "relocation_cushion_direct",
+     "if": {
+      "any": [
+       {
+        "flag": "p_runway_strong"
+       },
+       {
+        "flag": "strong_savings"
+       }
+      ]
+     },
+     "label": "自费飞往{dest}一周约见关键用人经理面对面交流",
+     "tradeoff": "用面对面建立真实信任并跳过初筛，代价是提前支出一笔跨国差旅费。",
+     "lockReason": "需要充裕储蓄缓冲（9个月以上）。",
+     "deltas": {
+      "career_momentum": 6,
+      "cash_runway": -4,
+      "skill_readiness": 4
+     },
+     "artObj": "boarding_pass",
+     "zone": "airport_gate",
+     "action": "wait_luggage",
+     "mood": "day",
+     "actorMode": "solo",
+     "prop": "suitcase",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "两位用人经理当场为你开通快速面试通道",
+       "text": "亲自到场展现了极强诚意，直接帮你省去两轮漫长的远程初筛。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 8,
+        "network_trust": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "ca_a2"
+      },
+      {
+       "id": "o4_2",
+       "title": "差旅开销比预算更高",
+       "text": "你摸清了{dest}真实的薪资带与团队文化，但机酒花销明显拉低了现金余量。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "skill_readiness": 5,
+        "cash_runway": -5
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "ca_a2"
+      }
      ]
     }
    ],
    "zone": "transit_bridge",
    "action": "look_horizon",
-   "mood": "dawn"
+   "mood": "dawn",
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "经不起盲目消耗的海外信号",
+     "narrative": "猎头向你抛来{dest}的机会，但你的储蓄不足三个月。跨国搬家押金与签证空窗期，容不下没有内推保底的漫长试错。"
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "title": "充裕储备托底的海外机会",
+     "narrative": "在{home}拥有九个月以上储蓄垫底，面对{dest}猎头的邀约，你可以从容评估岗位含金量与生活代价，而不必被焦虑推着走。"
+    }
+   ]
   },
   "ca_a2": {
    "id": "ca_a2",
@@ -3825,11 +3921,90 @@
        "next": "ca_b2"
       }
      ]
+    },
+    {
+     "id": "sponsor_council_check",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "label": "请{home}的资深导师协助共同设计下一阶段晋升项目范围",
+     "tradeoff": "快速获得高层背书，代价是把未来半年的承诺绑定在当前团队。",
+     "lockReason": "需要具备可靠的本地职场盟友或导师网络。",
+     "deltas": {
+      "network_trust": 6,
+      "career_momentum": 5
+     },
+     "artObj": "offer_letter",
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "contract",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "导师为你争取到跨团队牵头机会",
+       "text": "在导师力挺下，你在{home}拿到了一个高曝光度的核心项目牵头席位。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "career_momentum": 8,
+        "network_trust": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "ca_b2"
+      },
+      {
+       "id": "o4_2",
+       "title": "职责扩大但加薪需等下一周期",
+       "text": "你拿到了实质带队范围，但薪资调整仍要等到下一轮绩效考核。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "career_momentum": 4,
+        "time_capacity": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "ca_b2"
+      }
+     ]
     }
    ],
    "zone": "office_tower",
    "action": "work_laptop",
-   "mood": "day"
+   "mood": "day",
+   "variants": [
+    {
+     "id": "v_dep",
+     "if": {
+      "flag": "p_has_dependents"
+     },
+     "title": "守住本地亲人依靠的底盘",
+     "narrative": "当家人依赖你在{home}的稳定收入时，留下来盘点本地晋升天花板，是在不惊动全家生活的前提下争取突破的关键。"
+    },
+    {
+     "id": "v_net",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "title": "本地强人脉的议价底气",
+     "narrative": "在{home}已经积累了可靠的业内盟友，拿外部同城机会对标内部晋升空间，能让你握有实打实的谈判筹码。"
+    }
+   ]
   },
   "ca_b2": {
    "id": "ca_b2",
@@ -6005,6 +6180,10 @@
        ],
        "next": "ca_c2"
       }
+     ],
+     "threatens": [
+      "health_sleep",
+      "family_time"
      ]
     },
     {
@@ -6066,7 +6245,25 @@
    ],
    "zone": "home_desk",
    "action": "work_laptop",
-   "mood": "dusk"
+   "mood": "dusk",
+   "variants": [
+    {
+     "id": "v_lowrisk",
+     "if": {
+      "flag": "p_risk_low"
+     },
+     "title": "控制下行风险的双线试水",
+     "narrative": "鉴于你偏好把下行风险锁在可控范围内，在{home}和{dest}设定严格的十二周双线探索，能让你在保住现有岗位的同时试出真实水温。"
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "title": "有储备支撑的双城比较",
+     "narrative": "有充裕资金垫底，同步推进{home}与{dest}的机会不再是盲目奔波，而是一场用真实录用条件说话的冷静对比。"
+    }
+   ]
   },
   "ca_c2": {
    "id": "ca_c2",

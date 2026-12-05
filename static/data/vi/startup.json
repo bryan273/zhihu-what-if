@@ -40,7 +40,8 @@
     ]
    ],
    "default": "medium",
-   "why": "Quyết định lớp đệm tài chính ban đầu trước khi chi phí sinh hoạt tạo áp lực."
+   "why": "Quyết định lớp đệm tài chính ban đầu trước khi chi phí sinh hoạt tạo áp lực.",
+   "pillar": "have"
   },
   {
    "id": "stage",
@@ -61,7 +62,8 @@
     ]
    ],
    "default": "idea",
-   "why": "Quyết định mức độ bằng chứng từ khách hàng mà bạn có lúc bắt đầu."
+   "why": "Quyết định mức độ bằng chứng từ khách hàng mà bạn có lúc bắt đầu.",
+   "pillar": "have"
   },
   {
    "id": "cofounder",
@@ -82,7 +84,8 @@
     ]
    ],
    "default": "solo",
-   "why": "Ảnh hưởng đến độ tin cậy mạng lưới, năng lực triển khai và kết quả đội ngũ giai đoạn đầu."
+   "why": "Ảnh hưởng đến độ tin cậy mạng lưới, năng lực triển khai và kết quả đội ngũ giai đoạn đầu.",
+   "pillar": "have"
   },
   {
    "id": "constraints",
@@ -104,7 +107,8 @@
    ],
    "default": [],
    "optional": true,
-   "why": "Thêm các áp lực thực tế về tiền bạc, thời gian và tuân thủ hợp đồng."
+   "why": "Thêm các áp lực thực tế về tiền bạc, thời gian và tuân thủ hợp đồng.",
+   "pillar": "protect"
   },
   {
    "id": "risk",
@@ -125,7 +129,8 @@
     ]
    ],
    "default": "medium",
-   "why": "Phản ánh cách bạn cân nhắc giữa bước nhảy nhiều bất định và thu nhập ổn định."
+   "why": "Phản ánh cách bạn cân nhắc giữa bước nhảy nhiều bất định và thu nhập ổn định.",
+   "pillar": "trade"
   }
  ],
  "profileEffects": [
@@ -600,6 +605,9 @@
        ],
        "next": "st_a2"
       }
+     ],
+     "threatens": [
+      "financial_floor"
      ]
     },
     {
@@ -679,11 +687,98 @@
        "next": "st_a2"
       }
      ]
+    },
+    {
+     "id": "warm_angel_note",
+     "if": {
+      "any": [
+       {
+        "flag": "p_network_strong"
+       },
+       {
+        "flag": "has_cofounder"
+       }
+      ]
+     },
+     "label": "Nhận khoản séc nhỏ từ thiên thần tin cậy để kéo dài đường băng",
+     "tradeoff": "Thêm ngay đệm tiền mặt, đổi lại sớm có kỳ vọng báo cáo từ nhà đầu tư.",
+     "lockReason": "Cần mạng lưới đồng minh mạnh hoặc đồng sáng lập đã đồng thuận.",
+     "deltas": {
+      "cash_runway": 10,
+      "network_trust": 4,
+      "time_capacity": -2
+     },
+     "artObj": "term_sheet",
+     "zone": "cafe_table",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Khoản đầu tư thiên thần giải ngân gọn",
+       "text": "Một người quen cũ trong ngành chuyển vốn thân thiện, giúp bạn có thêm bốn tháng thử nghiệm.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 8,
+        "wellbeing": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "st_a2"
+      },
+      {
+       "id": "o4_2",
+       "title": "Nhà đầu tư thúc đẩy xoay hướng sớm",
+       "text": "Tiền về an toàn nhưng nhà đầu tư nhanh chóng thúc bạn chuyển sang khách hàng doanh nghiệp.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 6,
+        "time_capacity": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "st_a2"
+      }
+     ]
     }
    ],
    "zone": "transit_bridge",
    "action": "look_horizon",
-   "mood": "dawn"
+   "mood": "dawn",
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "Sáng thứ Hai với đường băng ngắn",
+     "narrative": "Với quỹ dự phòng dưới bốn tháng, sáng thứ Hai không lương khiến bảng tính nhanh chóng chuyển đỏ. Mọi khoản chi sớm hay khách hàng chậm trả đều thu hẹp lựa chọn."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "title": "Khoảng thở ngày đầu khởi nghiệp",
+     "narrative": "Với hơn mười tháng dự phòng, sáng thứ Hai đầu tiên khá bình tĩnh. Rủi ro thật lúc này không phải tiền thuê nhà tháng tới mà là trôi dạt thiếu mốc kiểm chứng."
+    }
+   ]
   },
   "st_a2": {
    "id": "st_a2",
@@ -3340,6 +3435,10 @@
        },
        "next": "st_b2"
       }
+     ],
+     "threatens": [
+      "health_sleep",
+      "family_time"
      ]
     },
     {
@@ -3416,11 +3515,91 @@
        "next": "st_b2"
       }
      ]
+    },
+    {
+     "id": "trusted_beta_circle",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "label": "Tổ chức thử nghiệm kín cuối tuần với 5 mối quan hệ tin cậy trong ngành",
+     "tradeoff": "Nhận phản hồi sản phẩm thẳng thắn rất nhanh, đổi lại tốn giờ nghỉ cuối tuần.",
+     "lockReason": "Cần mạng lưới quan hệ ngành mạnh.",
+     "deltas": {
+      "validation": 8,
+      "network_trust": 4,
+      "time_capacity": -3
+     },
+     "artObj": "handshake_split",
+     "zone": "home_desk",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "solo",
+     "prop": "laptop",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Ba người đề nghị dùng thử trả phí tháng tới",
+       "text": "Người quen chỉ thẳng lỗ hổng quy trình thật và xung phong thử triển khai.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "validation": 8,
+        "network_trust": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "st_b2"
+      },
+      {
+       "id": "o4_2",
+       "title": "Phạm vi tính năng còn hẹp so với đội ngũ họ",
+       "text": "Bạn học được trong hai ngày điều mà tiếp cận lạnh phải mất hai tháng mới thấy.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "validation": 5,
+        "skill_readiness": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "st_b2"
+      }
+     ]
     }
    ],
    "zone": "transit_bridge",
    "action": "look_horizon",
-   "mood": "night"
+   "mood": "night",
+   "variants": [
+    {
+     "id": "v_dep",
+     "if": {
+      "flag": "p_has_dependents"
+     },
+     "title": "Chia đêm giữa gia đình và dự án",
+     "narrative": "Giữ việc chính bảo vệ người phụ thuộc, nhưng buổi tối bị xé giữa hai thế giới: ranh giới sở hữu trí tuệ ở công ty và lời hứa dành thời gian cho gia đình."
+    },
+    {
+     "id": "v_cof",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "title": "Đồng minh sẵn sàng sau giờ làm",
+     "narrative": "Sau 7 giờ tối bạn đã có cộng sự hoặc cố vấn sẵn sàng thử nghiệm. Lúc này rào cản chính là giữ ranh giới sở hữu trí tuệ thật sạch với công ty hiện tại."
+    }
+   ]
   },
   "st_b2": {
    "id": "st_b2",
@@ -5412,7 +5591,25 @@
    ],
    "zone": "home_desk",
    "action": "work_laptop",
-   "mood": "day"
+   "mood": "day",
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "Kiểm chứng trước khi đủ sức nhảy",
+     "narrative": "Vì đệm tiền mặt mỏng, việc kiểm chứng khách hàng trả tiền và chia vai đồng sáng lập trước khi nghỉ việc là bài toán sinh tồn."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "title": "Kiểm chứng bài bản với đòn bẩy mạnh",
+     "narrative": "Mạng lưới tốt giúp bạn dễ đặt lịch phỏng vấn khách hàng ngay khi còn đi làm. Chỉ cần chốt tiêu chí rời việc rõ ràng để không trì hoãn vô tận."
+    }
+   ]
   },
   "st_c2": {
    "id": "st_c2",

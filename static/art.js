@@ -1,5 +1,5 @@
-/* WHAT IF? v10 Expressive Daylight Story Visual Engine (25 Distinct Objects + 17 Environments + Choice Thumbnails).
- * Strict visual rule: ZERO real human photography, ZERO cartoon people/avatars, ZERO blob mascots. */
+/* WHAT IF? v13 Dimensional Narrative SVG Engine (25 Objects + 17+ Architectural Stages + Isometric Hero/Steps + Character Portraits).
+ * Zero em dashes. Syncs with WhatIfCharRegistry CharacterSpec for 2D/3D continuity. */
 (function () {
   "use strict";
   let uid = 0;
@@ -14,14 +14,14 @@
     overcast: { sky1: "#D5DFEC", sky2: "#EEF2F7", desk: "#DFE6EF", deskLine: "#C3CEDD", sun: "#94A3B8", accent: "#475569", warm: "#DC2626", ink: "#1E293B" },
     love:     { sky1: "#FFE4E6", sky2: "#FFF7ED", desk: "#F9ECEC", deskLine: "#EBD3D6", sun: "#F43F5E", accent: "#E11D48", warm: "#F59E0B", ink: "#1E293B" },
     storm:    { sky1: "#CBD5E1", sky2: "#E2E8F0", desk: "#D6DEE9", deskLine: "#B8C4D4", sun: "#64748B", accent: "#334155", warm: "#DC2626", ink: "#1E293B" },
-    // v12 Category-Directed Editorial Cinematic Palettes
-    career_power:          { dark: true, sky1: "#0B1220", sky2: "#1B2E4B", desk: "#111A2B", deskLine: "#243757", sun: "#3B82F6", accent: "#3B82F6", warm: "#F59E0B", ink: "#F8FAFC" },
-    love_relationships:    { dark: true, sky1: "#181326", sky2: "#3E2233", desk: "#1E1729", deskLine: "#472C3D", sun: "#E05A47", accent: "#E05A47", warm: "#F59E0B", ink: "#F8FAFC" },
-    marriage_family:       { dark: true, sky1: "#141A29", sky2: "#332B29", desk: "#1B202E", deskLine: "#3D383A", sun: "#E8A85A", accent: "#E05A47", warm: "#E8A85A", ink: "#F8FAFC" },
-    money_survival:        { dark: true, sky1: "#0B141D", sky2: "#16303B", desk: "#101B25", deskLine: "#213E4A", sun: "#10B981", accent: "#10B981", warm: "#F59E0B", ink: "#F8FAFC" },
-    ethics_dilemmas:       { dark: true, sky1: "#10131C", sky2: "#262D40", desk: "#161A26", deskLine: "#343D54", sun: "#E05A47", accent: "#E05A47", warm: "#60A5FA", ink: "#F8FAFC" },
-    identity_life:         { dark: true, sky1: "#111830", sky2: "#293B6B", desk: "#171F3A", deskLine: "#35497A", sun: "#FDBA74", accent: "#60A5FA", warm: "#FDBA74", ink: "#F8FAFC" },
-    unexpected_situations: { dark: true, sky1: "#0C1522", sky2: "#21354C", desk: "#121D2D", deskLine: "#2C4561", sun: "#38BDF8", accent: "#38BDF8", warm: "#E05A47", ink: "#F8FAFC" },
+    // v13 Expressive Deep Indigo / Vivid Violet / Electric Blue / Coral Game Palettes
+    career_power:          { dark: true, sky1: "#0D0B21", sky2: "#1D1846", desk: "#131032", deskLine: "#312E81", sun: "#3B82F6", accent: "#7C3AED", warm: "#FF6B5B", ink: "#F8FAFC" },
+    love_relationships:    { dark: true, sky1: "#140D26", sky2: "#3B1A3E", desk: "#1C1330", deskLine: "#5B2168", sun: "#FF6B5B", accent: "#EC4899", warm: "#F59E0B", ink: "#F8FAFC" },
+    marriage_family:       { dark: true, sky1: "#11102A", sky2: "#2E2547", desk: "#181636", deskLine: "#4338CA", sun: "#F59E0B", accent: "#FF6B5B", warm: "#FBBF24", ink: "#F8FAFC" },
+    money_survival:        { dark: true, sky1: "#0B1124", sky2: "#162C46", desk: "#101830", deskLine: "#1E40AF", sun: "#10B981", accent: "#38BDF8", warm: "#F59E0B", ink: "#F8FAFC" },
+    ethics_dilemmas:       { dark: true, sky1: "#0D0B21", sky2: "#241B4B", desk: "#151236", deskLine: "#4C1D95", sun: "#FF6B5B", accent: "#7C3AED", warm: "#38BDF8", ink: "#F8FAFC" },
+    identity_life:         { dark: true, sky1: "#0E102B", sky2: "#252968", desk: "#161940", deskLine: "#4338CA", sun: "#C4B5FD", accent: "#38BDF8", warm: "#FF6B5B", ink: "#F8FAFC" },
+    unexpected_situations: { dark: true, sky1: "#0C1226", sky2: "#1F2A54", desk: "#121A36", deskLine: "#3730A3", sun: "#38BDF8", accent: "#7C3AED", warm: "#FF6B5B", ink: "#F8FAFC" },
   };
 
   const ALIAS = {
@@ -76,28 +76,42 @@
     const colFill = isDark ? "rgba(255,255,255,.09)" : "#D6E2F3";
     const sunEl = `<circle cx="670" cy="88" r="${isDark ? 68 : 34}" fill="${p.sun}" opacity="${isDark ? ".24" : ".55"}"/>${isDark ? `<circle cx="670" cy="88" r="22" fill="${p.sun}" opacity=".55"/>` : ""}`;
     let bg = "";
-    if (envName === "terminal" || envName === "viaduct" || envName === "horizon" || envName === "harbor") {
+    if (envName === "terminal" || envName === "viaduct" || envName === "horizon") {
       bg = `
-        <path d="M0,305 Q200,270 400,295 T800,280 L800,340 L0,340 Z" fill="${colFill}" opacity=".75"/>
-        <path d="M120,340 Q320,278 680,190" fill="none" stroke="${p.accent}" stroke-width="2.5" stroke-dasharray="6 7" opacity=".55"/>
-        <rect x="70" y="215" width="46" height="125" rx="4" fill="${colFill}" opacity=".7"/>
-        <rect x="690" y="195" width="54" height="145" rx="4" fill="${colFill}" opacity=".7"/>`;
+        <path d="M0,305 Q200,262 400,290 T800,275 L800,340 L0,340 Z" fill="${colFill}" opacity=".75"/>
+        <path d="M120,340 Q320,272 680,185" fill="none" stroke="${p.accent}" stroke-width="2.5" stroke-dasharray="6 7" opacity=".62"/>
+        <rect x="64" y="205" width="52" height="135" rx="4" fill="${colFill}" opacity=".7"/>
+        <rect x="688" y="190" width="58" height="150" rx="4" fill="${colFill}" opacity=".7"/>
+        ${envName === "terminal" ? `<rect x="250" y="76" width="300" height="44" rx="8" fill="${archFill}" stroke="${p.accent}" stroke-opacity=".45"/><rect x="276" y="92" width="160" height="10" rx="4" fill="${p.warm}" opacity=".75"/>` : ""}`;
+    } else if (envName === "harbor") {
+      bg = `
+        <path d="M0,300 Q160,288 320,300 T640,300 T800,300 L800,340 L0,340 Z" fill="${p.accent}" opacity=".24"/>
+        ${[130, 220, 580, 670].map((x) => `<rect x="${x}" y="220" width="18" height="120" rx="3" fill="${colFill}" opacity=".85"/>`).join("")}
+        <line x1="120" y1="248" x2="680" y2="248" stroke="${p.warm}" stroke-width="3" opacity=".55"/>`;
     } else if (envName === "campus" || envName === "consulate" || envName === "archive" || envName === "senate") {
       bg = `
         <rect x="115" y="110" width="570" height="230" rx="8" fill="${archFill}" fill-opacity="${archOp}" stroke="${p.deskLine}"/>
         ${[160, 260, 540, 640].map((x) => `<rect x="${x}" y="120" width="24" height="220" rx="3" fill="${colFill}" opacity=".78"/>`).join("")}
-        <polygon points="100,112 400,52 700,112" fill="${colFill}" opacity=".68"/>`;
+        <polygon points="100,112 400,52 700,112" fill="${colFill}" opacity=".68"/>
+        ${envName === "archive" ? `<rect x="310" y="145" width="180" height="165" rx="4" fill="none" stroke="${p.warm}" stroke-opacity=".35" stroke-dasharray="10 12"/>` : ""}`;
     } else if (envName === "hearth" || envName === "cafe") {
       bg = `
         <rect x="110" y="74" width="580" height="256" rx="22" fill="${archFill}" fill-opacity="${archOp}" stroke="${p.deskLine}" stroke-width="2"/>
-        <path d="M150,110 Q400,62 650,110" fill="none" stroke="${p.warm}" stroke-width="3" opacity=".42"/>
-        <circle cx="220" cy="148" r="28" fill="${p.warm}" opacity=".2"/>
-        <circle cx="580" cy="148" r="28" fill="${p.accent}" opacity=".18"/>`;
-    } else if (envName === "penthouse") {
+        <path d="M150,110 Q400,62 650,110" fill="none" stroke="${p.warm}" stroke-width="3" opacity=".48"/>
+        <circle cx="220" cy="148" r="28" fill="${p.warm}" opacity=".24"/>
+        <circle cx="580" cy="148" r="28" fill="${p.accent}" opacity=".22"/>
+        ${envName === "hearth" ? `<rect x="330" y="102" width="140" height="92" rx="8" fill="none" stroke="${p.warm}" stroke-opacity=".42" stroke-width="2"/>` : ""}`;
+    } else if (envName === "penthouse" || envName === "boardroom") {
       bg = `
         <rect x="70" y="54" width="660" height="260" rx="16" fill="${archFill}" fill-opacity="${archOp}" stroke="${p.deskLine}" stroke-width="2"/>
         ${[110, 175, 240, 520, 585, 650].map((x, i) => `<rect x="${x}" y="${150 - (i % 3) * 26}" width="40" height="${164 + (i % 3) * 26}" rx="4" fill="${colFill}" opacity=".72"/>`).join("")}
-        <line x1="70" y1="242" x2="730" y2="242" stroke="${p.accent}" stroke-width="2" opacity=".32"/>`;
+        <line x1="70" y1="242" x2="730" y2="242" stroke="${p.accent}" stroke-width="2" opacity=".36"/>`;
+    } else if (envName === "lab" || envName === "ledger") {
+      bg = `
+        <rect x="82" y="64" width="636" height="248" rx="14" fill="${archFill}" fill-opacity="${archOp}" stroke="${p.deskLine}" stroke-width="2"/>
+        <rect x="122" y="96" width="90" height="196" rx="6" fill="${colFill}" opacity=".75"/>
+        <rect x="588" y="96" width="90" height="196" rx="6" fill="${colFill}" opacity=".75"/>
+        ${[122, 160, 198].map((y) => `<line x1="138" y1="${y}" x2="196" y2="${y}" stroke="${p.accent}" stroke-width="4" opacity=".65"/>`).join("")}`;
     } else {
       bg = `
         <rect x="88" y="62" width="624" height="238" rx="14" fill="${archFill}" fill-opacity="${archOp}" stroke="${p.deskLine}" stroke-width="2"/>
@@ -231,9 +245,12 @@
     laptop: "laptop_build", compass: "compass_node",
   };
   const ZONE_TO_ENV = {
-    home_desk: "studio", transit_bridge: "viaduct", office_tower: "boardroom",
-    cafe_table: "cafe", campus_quad: "campus", airport_gate: "terminal",
-    night_apartment: "apartment", horizon_overlook: "horizon",
+    home_desk: "studio", studio: "studio", transit_bridge: "viaduct", office_tower: "office",
+    boardroom: "boardroom", penthouse: "penthouse", senate: "senate",
+    cafe_table: "cafe", hearth: "hearth", campus_quad: "campus", lab: "lab",
+    archive: "archive", ledger: "ledger", harbor: "harbor",
+    airport_gate: "terminal", night_apartment: "apartment", startup_apartment: "apartment",
+    horizon_overlook: "horizon",
   };
   const FALLBACK_CHOICE_TRIO = [
     ["boardroom", "day", "offer_letter"],
@@ -311,64 +328,155 @@
   }
 
   function heroVisual() {
-    const g1 = gid("hv1"), g2 = gid("hv2");
+    const g1 = gid("hv1"), g2 = gid("hv2"), g3 = gid("hv3");
     return `<svg class="hero-branch-svg" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="${g1}" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#0B1220"/><stop offset="55%" stop-color="#131F36"/><stop offset="100%" stop-color="#1D1B2A"/>
+          <stop offset="0%" stop-color="#0D0B21"/><stop offset="55%" stop-color="#151236"/><stop offset="100%" stop-color="#271647"/>
         </linearGradient>
-        <radialGradient id="${g2}" cx="72%" cy="46%" r="44%">
-          <stop offset="0%" stop-color="#3B82F6" stop-opacity=".28"/><stop offset="55%" stop-color="#E05A47" stop-opacity=".12"/><stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+        <radialGradient id="${g2}" cx="70%" cy="46%" r="48%">
+          <stop offset="0%" stop-color="#7C3AED" stop-opacity=".34"/><stop offset="52%" stop-color="#38BDF8" stop-opacity=".16"/><stop offset="100%" stop-color="#0D0B21" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="${g3}" cx="86%" cy="76%" r="32%">
+          <stop offset="0%" stop-color="#FF6B5B" stop-opacity=".22"/><stop offset="100%" stop-color="#0D0B21" stop-opacity="0"/>
         </radialGradient>
       </defs>
       <rect width="1200" height="620" fill="url(#${g1})"/>
       <rect width="1200" height="620" fill="url(#${g2})"/>
-      <g stroke="rgba(255,255,255,.06)" stroke-width="1">
+      <rect width="1200" height="620" fill="url(#${g3})"/>
+      <g stroke="rgba(196,181,253,.08)" stroke-width="1">
         <line x1="0" y1="155" x2="1200" y2="155"/><line x1="0" y1="310" x2="1200" y2="310"/><line x1="0" y1="465" x2="1200" y2="465"/>
         <line x1="620" y1="0" x2="620" y2="620"/><line x1="860" y1="0" x2="860" y2="620"/><line x1="1080" y1="0" x2="1080" y2="620"/>
       </g>
-      <path d="M560,340 C690,340 760,170 1120,120" fill="none" stroke="#3B82F6" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
-      <path d="M560,340 C720,340 830,315 1140,305" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-dasharray="7 8" stroke-linecap="round" opacity=".7"/>
-      <path d="M560,340 C695,340 770,485 1110,515" fill="none" stroke="#E05A47" stroke-width="3.2" stroke-linecap="round" opacity=".88"/>
-      <circle cx="560" cy="340" r="16" fill="#0B1220" stroke="#F8FAFC" stroke-width="3"/>
-      <circle cx="560" cy="340" r="6" fill="#3B82F6"/>
-      <circle cx="810" cy="212" r="7" fill="#3B82F6"/>
-      <circle cx="965" cy="148" r="9" fill="#0B1220" stroke="#60A5FA" stroke-width="2.5"/>
-      <circle cx="835" cy="442" r="7" fill="#E05A47"/>
-      <circle cx="980" cy="492" r="9" fill="#0B1220" stroke="#F07167" stroke-width="2.5"/>
+      <!-- Isometric floating crossroads platform -->
+      <polygon points="550,332 660,276 770,332 660,388" fill="#1D1846" stroke="#7C3AED" stroke-width="2.5"/>
+      <polygon points="550,332 660,388 660,418 550,362" fill="#131032" stroke="#4C1D95" stroke-width="1.5"/>
+      <polygon points="770,332 660,388 660,418 770,362" fill="#0D0B21" stroke="#4C1D95" stroke-width="1.5"/>
+      <!-- Diverging luminous path ribbons -->
+      <path d="M660,332 C760,295 850,185 1120,126" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" opacity=".92"/>
+      <path d="M660,332 C790,332 900,316 1140,308" fill="none" stroke="#C4B5FD" stroke-width="2.8" stroke-dasharray="8 8" stroke-linecap="round" opacity=".78"/>
+      <path d="M660,332 C765,375 845,480 1110,518" fill="none" stroke="#FF6B5B" stroke-width="4" stroke-linecap="round" opacity=".92"/>
+      <!-- Beveled milestone pillars & symbolic nodes -->
+      <g transform="translate(880,192)">
+        <polygon points="-24,18 0,6 24,18 0,30" fill="#1E3A8A" stroke="#38BDF8" stroke-width="2"/>
+        <circle cx="0" cy="-10" r="14" fill="#0D0B21" stroke="#38BDF8" stroke-width="3"/>
+        <circle cx="0" cy="-10" r="5" fill="#38BDF8"/>
+      </g>
+      <g transform="translate(990,308)">
+        <polygon points="-22,16 0,5 22,16 0,27" fill="#312E81" stroke="#C4B5FD" stroke-width="2"/>
+        <polygon points="0,-24 12,-6 0,8 -12,-6" fill="#7C3AED" stroke="#C4B5FD" stroke-width="2"/>
+      </g>
+      <g transform="translate(915,442)">
+        <polygon points="-24,18 0,6 24,18 0,30" fill="#4C1D3D" stroke="#FF6B5B" stroke-width="2"/>
+        <circle cx="0" cy="-10" r="14" fill="#0D0B21" stroke="#FF6B5B" stroke-width="3"/>
+        <path d="M-5,-10 L5,-10 M0,-15 L0,-5" stroke="#FF6B5B" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <!-- Central decision prism -->
+      <polygon points="660,292 678,324 660,348 642,324" fill="#7C3AED" stroke="#F8FAFC" stroke-width="2"/>
+      <circle cx="660" cy="322" r="5" fill="#FFFFFF"/>
     </svg>`;
   }
 
   function stepVisual(step) {
+    const g = gid("st");
     if (step === 1) {
       return `<svg class="step-svg" viewBox="0 0 280 140" aria-hidden="true">
-        <rect width="280" height="140" rx="12" fill="#0F172A"/>
-        <rect x="34" y="24" width="60" height="92" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
-        <rect x="110" y="18" width="60" height="104" rx="6" fill="#1D4ED8" fill-opacity=".26" stroke="#3B82F6" stroke-width="2"/>
-        <rect x="186" y="24" width="60" height="92" rx="6" fill="#1E293B" stroke="#E05A47" stroke-opacity=".55" stroke-width="1.5"/>
-        <circle cx="140" cy="70" r="12" fill="#3B82F6"/>
-        <path d="M135 70h10M141 66l4 4-4 4" stroke="#FFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0D0B21"/><stop offset="100%" stop-color="#1D1846"/></linearGradient>
+        </defs>
+        <rect width="280" height="140" rx="12" fill="url(#${g})"/>
+        <polygon points="56,112 140,86 224,112 140,130" fill="#151236" stroke="#4C1D95" stroke-width="1.4"/>
+        <rect x="96" y="20" width="88" height="84" rx="10" fill="#1E1B4B" stroke="#38BDF8" stroke-width="2.2"/>
+        <rect x="108" y="32" width="64" height="60" rx="6" fill="#312E81" stroke="#C4B5FD" stroke-opacity=".5"/>
+        <rect x="44" y="38" width="44" height="58" rx="6" fill="#151236" stroke="#7C3AED" stroke-width="1.5" transform="rotate(-8 66 67)"/>
+        <rect x="192" y="38" width="44" height="58" rx="6" fill="#151236" stroke="#FF6B5B" stroke-width="1.5" transform="rotate(8 214 67)"/>
+        <circle cx="140" cy="62" r="13" fill="#38BDF8" fill-opacity=".22" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M134 62h12M142 57l5 5-5 5" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>`;
     }
     if (step === 2) {
       return `<svg class="step-svg" viewBox="0 0 280 140" aria-hidden="true">
-        <rect width="280" height="140" rx="12" fill="#0F172A"/>
-        <path d="M36 72 H112" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M112 72 Q158 72 228 34" fill="none" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
-        <path d="M112 72 Q158 72 228 108" fill="none" stroke="#E05A47" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="112" cy="72" r="9" fill="#F8FAFC"/>
-        <circle cx="228" cy="34" r="7" fill="#3B82F6"/>
-        <circle cx="228" cy="108" r="7" fill="#E05A47"/>
+        <defs>
+          <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0D0B21"/><stop offset="100%" stop-color="#271647"/></linearGradient>
+        </defs>
+        <rect width="280" height="140" rx="12" fill="url(#${g})"/>
+        <polygon points="52,114 140,94 228,114 140,128" fill="#151236" stroke="#4C1D95" stroke-width="1.4"/>
+        <line x1="140" y1="28" x2="140" y2="108" stroke="#C4B5FD" stroke-width="3" stroke-linecap="round"/>
+        <line x1="68" y1="54" x2="212" y2="40" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>
+        <path d="M68,54 L54,84 H82 Z" fill="none" stroke="#38BDF8" stroke-width="2"/>
+        <ellipse cx="68" cy="86" rx="18" ry="6" fill="#38BDF8" fill-opacity=".35" stroke="#38BDF8" stroke-width="1.8"/>
+        <path d="M212,40 L198,70 H226 Z" fill="none" stroke="#FF6B5B" stroke-width="2"/>
+        <ellipse cx="212" cy="72" rx="18" ry="6" fill="#FF6B5B" fill-opacity=".35" stroke="#FF6B5B" stroke-width="1.8"/>
+        <circle cx="140" cy="46" r="8" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2"/>
       </svg>`;
     }
     return `<svg class="step-svg" viewBox="0 0 280 140" aria-hidden="true">
-      <rect width="280" height="140" rx="12" fill="#0F172A"/>
-      <rect x="44" y="34" width="84" height="72" rx="8" fill="#10B981" fill-opacity=".16" stroke="#10B981" stroke-width="1.8"/>
-      <rect x="152" y="34" width="84" height="72" rx="8" fill="#E05A47" fill-opacity=".16" stroke="#E05A47" stroke-width="1.8"/>
-      <path d="M68 70l12 12 24-24" fill="none" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M178 58l32 24M210 58l-32 24" fill="none" stroke="#F07167" stroke-width="2.8" stroke-linecap="round"/>
+      <defs>
+        <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0D0B21"/><stop offset="100%" stop-color="#1D1846"/></linearGradient>
+      </defs>
+      <rect width="280" height="140" rx="12" fill="url(#${g})"/>
+      <path d="M32 72 Q94 72 140 50 Q190 28 248 34" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 72 Q94 72 140 94 Q190 116 248 106" fill="none" stroke="#FF6B5B" stroke-width="3" stroke-linecap="round"/>
+      <rect x="46" y="28" width="84" height="84" rx="10" fill="#064E3B" fill-opacity=".45" stroke="#10B981" stroke-width="2"/>
+      <rect x="150" y="28" width="84" height="84" rx="10" fill="#4C1D3D" fill-opacity=".45" stroke="#FF6B5B" stroke-width="2"/>
+      <polygon points="88,48 104,70 88,92 72,70" fill="#34D399" stroke="#ECFDF5" stroke-width="1.5"/>
+      <path d="M176 54l32 32M208 54l-32 32" fill="none" stroke="#FF6B5B" stroke-width="3.2" stroke-linecap="round"/>
     </svg>`;
   }
 
-  window.WhatIfArt = { NAMES, COLOR, scene, choiceThumb, icon, kindOf, wiIcon, heroVisual, stepVisual };
+  function charPortrait(spec, opts) {
+    opts = opts || {};
+    spec = spec || {};
+    const size = opts.size || 52;
+    const face = spec.face || {};
+    const hair = spec.hair || {};
+    const outfit = spec.outfit || {};
+    const skin = face.skinTone || "#ECC7AA";
+    const hairCol = spec.ageGroup === "elder" ? "#CBD5E1" : (hair.color || "#18181B");
+    const coatHex = typeof outfit.primary === "number" ? ("#" + outfit.primary.toString(16).padStart(6, "0")) : (outfit.primary || "#312E81");
+    const secHex = typeof outfit.secondary === "number" ? ("#" + outfit.secondary.toString(16).padStart(6, "0")) : (outfit.secondary || "#7C3AED");
+    const accHex = typeof outfit.accent === "number" ? ("#" + outfit.accent.toString(16).padStart(6, "0")) : (outfit.accent || "#FF6B5B");
+    const acc = new Set(spec.accessories || []);
+    const rx = face.shape === "angular" ? 13 : face.shape === "round" ? 16 : 14.5;
+    const ry = face.shape === "round" ? 15 : 17;
+
+    let hairPath = `<path d="M17 30 C17 15, 47 15, 47 30 C45 21, 19 21, 17 30 Z" fill="${hairCol}"/>`;
+    if (hair.style === "bob_cut" || hair.style === "long_waves") {
+      hairPath = `<path d="M15 32 C15 13, 49 13, 49 32 L50 47 L42 44 L42 29 C38 22, 26 22, 22 29 L22 44 L14 47 Z" fill="${hairCol}"/>`;
+    } else if (hair.style === "high_bun") {
+      hairPath = `<circle cx="32" cy="11" r="7" fill="${hairCol}"/><path d="M17 30 C17 16, 47 16, 47 30 C44 21, 20 21, 17 30 Z" fill="${hairCol}"/>`;
+    } else if (hair.style === "receding_silver") {
+      hairPath = `<path d="M16 32 C16 22, 21 20, 22 26 L18 35 Z M48 32 C48 22, 43 20, 42 26 L46 35 Z" fill="${hairCol}"/>`;
+    }
+
+    const glasses = (acc.has("glasses_round") || acc.has("glasses_rect"))
+      ? `<g fill="none" stroke="#1E293B" stroke-width="1.6"><rect x="21" y="27" width="9" height="6" rx="${acc.has("glasses_round") ? 3 : 1}"/><rect x="34" y="27" width="9" height="6" rx="${acc.has("glasses_round") ? 3 : 1}"/><line x1="30" y1="30" x2="34" y2="30"/></g>`
+      : "";
+    const scarf = acc.has("scarf_knit")
+      ? `<path d="M21 44 Q32 51 43 44 L45 50 Q32 56 19 50 Z" fill="${accHex}"/>`
+      : "";
+    const brows = face.brows === "furrowed"
+      ? `<path d="M23 26 L29 28 M41 26 L35 28" stroke="${hairCol}" stroke-width="1.6" stroke-linecap="round"/>`
+      : `<path d="M23 27 Q26 25 29 27 M35 27 Q38 25 41 27" stroke="${hairCol}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+
+    return `<svg class="char-portrait" width="${size}" height="${size}" viewBox="0 0 64 64" role="img" aria-label="${esc(spec.name || "Character")}">
+      <defs>
+        <linearGradient id="${gid("cp")}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#151236"/><stop offset="100%" stop-color="${secHex}" stop-opacity=".55"/></linearGradient>
+      </defs>
+      <circle cx="32" cy="32" r="30" fill="url(#${gid("cp")})" stroke="${secHex}" stroke-width="2"/>
+      <path d="M11 61 C12 48, 22 44, 32 44 C42 44, 52 48, 53 61 Z" fill="${coatHex}"/>
+      <path d="M27 45 L32 54 L37 45" fill="#F8FAFC" opacity=".88"/>
+      ${scarf}
+      <rect x="28" y="39" width="8" height="8" rx="3" fill="${skin}"/>
+      <ellipse cx="32" cy="31" rx="${rx}" ry="${ry}" fill="${skin}"/>
+      ${hairPath}
+      <circle cx="26" cy="30" r="1.6" fill="#0F172A"/>
+      <circle cx="38" cy="30" r="1.6" fill="#0F172A"/>
+      ${brows}
+      <path d="M28 38 Q32 ${face.mouth === "confident_smile" ? 41 : face.mouth === "worried_arc" ? 36 : 38.5} 36 38" stroke="#7C2D12" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      ${glasses}
+    </svg>`;
+  }
+
+  window.WhatIfArt = { NAMES, COLOR, scene, choiceThumb, icon, kindOf, wiIcon, heroVisual, stepVisual, charPortrait };
 })();

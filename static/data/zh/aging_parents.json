@@ -77,7 +77,8 @@
      "critical",
      "危急，很快需要日常支持"
     ]
-   ]
+   ],
+   "pillar": "have"
   },
   {
    "id": "partner_stance",
@@ -97,7 +98,8 @@
      "undecided",
      "未决定，想要更多信息"
     ]
-   ]
+   ],
+   "pillar": "protect"
   }
  ],
  "paths": [
@@ -279,6 +281,17 @@
        ],
        "next": "a2b"
       }
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "partner_alignment": -6,
+        "time_pressure": -5
+       },
+       "title": "伴侣积压情绪在两个月后浮现",
+       "text": "两个月后，独自承担高频照护奔波开始消耗夫妻耐心与职业专注度。"
+      }
      ]
     },
     {
@@ -343,6 +356,13 @@
        ],
        "next": "a2b"
       }
+     ],
+     "flags": [
+      "care_audit_done"
+     ],
+     "threatens": [
+      "relationship_trust",
+      "family_time"
      ]
     },
     {
@@ -408,6 +428,75 @@
        "next": "a2b"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "p_runway_strong"
+       },
+       {
+        "flag": "p_network_strong"
+       }
+      ]
+     },
+     "label": "请专业搬家统筹团队接手体力活，留出今晚和伴侣单独喘口气。",
+     "tradeoff": "花出一笔储备金，换取伴侣情绪缓冲与安静对齐计划的空间。",
+     "lockReason": "需要较充裕的资金缓冲或可靠的本地支援。",
+     "deltas": {
+      "partner_alignment": 6,
+      "care_access": 4,
+      "career_momentum": 2
+     },
+     "artObj": "family_bridge",
+     "zone": "night_apartment",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "duo_close",
+     "prop": "heart_whole",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "留白让紧绷化为并肩同行",
+       "text": "把繁重打包交给专业团队后，你们晚上出门散步，终于心平气和地聊开了彼此的担忧。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "partner_alignment": 8,
+        "financial_buffer": -4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "费用略高于最初报价",
+       "text": "你们稳住了情绪和关系，但额外搬运账单稍微消耗了一些储蓄。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "partner_alignment": 5,
+        "financial_buffer": -7
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
     }
    ],
    "anim": [
@@ -420,6 +509,33 @@
    "tags": [
     "life",
     "aging_parents"
+   ],
+   "mechanic": [
+    "resource_allocation",
+    "conflict_resolution"
+   ],
+   "deadline": "照护方案截止",
+   "variants": [
+    {
+     "id": "v_crit",
+     "if": {
+      "profile": {
+       "parent_condition": "critical"
+      }
+     },
+     "title": "被病情追赶的搬家日",
+     "narrative": "父母很快就需要日常照护，走廊里封上的每一个纸箱都像在和医院日程赛跑。伴侣轻声问你，我们究竟是主动选择了这里，还是被焦虑推着走。"
+    },
+    {
+     "id": "v_root",
+     "if": {
+      "profile": {
+       "partner_stance": "rooted"
+      }
+     },
+     "title": "带着不舍离开城市的伴侣",
+     "narrative": "伴侣原本深耕在大城市，只是出于对你的支持才点头搬家。站在装了一半的厨房纸箱旁，没说出口的委屈正藏在每一句琐碎对话里。"
+    }
    ]
   },
   "a2a": {
@@ -634,6 +750,44 @@
        "next": "a3a"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "label": "结合专业喘息照护与轮值排班",
+     "tradeoff": "巧用储蓄缓冲，同时守住长辈照护质量与伴侣空间。",
+     "if": {
+      "any": [
+       {
+        "flag": "care_audit_done"
+       },
+       {
+        "min": {
+         "financial_buffer": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "care_access": 7,
+      "partner_alignment": 5
+     },
+     "zone": "transit_bridge",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "compass",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "分工与专业照护明显减轻压力",
+       "text": "引入专业喘息服务让事业与亲密关系都找回喘息余地。",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
+     "next": "a3a"
     }
    ],
    "anim": [
@@ -646,6 +800,10 @@
    "tags": [
     "life",
     "aging_parents"
+   ],
+   "mechanic": [
+    "negotiation",
+    "multi_stage"
    ]
   },
   "a2b": {
@@ -1100,6 +1258,18 @@
    "tags": [
     "life",
     "aging_parents"
+   ],
+   "mechanic": [
+    "delayed_consequence"
+   ],
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "care_audit_done"
+     },
+     "title": "照顾者的日历（有备而来）"
+    }
    ]
   },
   "a4": {
@@ -1414,6 +1584,10 @@
        ],
        "next": "b2a"
       }
+     ],
+     "threatens": [
+      "family_time",
+      "financial_floor"
      ]
     },
     {
@@ -1478,6 +1652,9 @@
        ],
        "next": "b2b"
       }
+     ],
+     "threatens": [
+      "family_time"
      ]
     },
     {
@@ -1543,6 +1720,67 @@
        "next": "b2a"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "label": "预付半年本地照护协调员费用并绑定社区门诊定期随访。",
+     "tradeoff": "提前锁定可靠的每周照护盯盘，代价是先支出一笔较大现金。",
+     "lockReason": "需要较充裕的资金储备以承担预付费用。",
+     "deltas": {
+      "care_access": 6,
+      "financial_buffer": -6
+     },
+     "artObj": "boarding_pass",
+     "zone": "office_tower",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "协调员及时发现了用药冲突",
+       "text": "每周门诊跟进让父母作息稳定下来，也让伴侣紧绷的神经松了不少。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "care_access": 10,
+        "partner_alignment": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "父母起初对外人介入有些抗拒",
+       "text": "医疗协调有效运转，但你花了好几周耐心通话才让父母真正接受。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "care_access": 6,
+        "time_pressure": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      }
+     ]
     }
    ],
    "anim": [
@@ -1555,6 +1793,24 @@
    "tags": [
     "life",
     "aging_parents"
+   ],
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "护工账单撞上偏紧储蓄",
+     "narrative": "护工费与往返机票在表格里看起来条理清晰，直到你把它们放进偏紧的储蓄缓冲里核对。哪怕一次突发住院，也可能击穿好几个月的现金余量。"
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "title": "用充裕储蓄换取缓冲",
+     "narrative": "相对充足的储蓄让你暂时负担得起专业照护，不至于立刻挤垮日常开销。但伴侣依然敏锐地察觉到，你的精力正被手机里的远程照护不断抽走。"
+    }
    ]
   },
   "b2a": {
@@ -1597,7 +1853,7 @@
       {
        "id": "o1_1",
        "title": "节奏变成常规",
-       "text": "你按时完成任务，护理更新像钟表一样准时到达。你的伴侣说：“这感觉 manageable。”你几乎相信了。",
+       "text": "你按时完成任务，护理更新像钟表一样准时到达。你的伴侣说：“这感觉尚能应付。”你几乎相信了。",
        "baseWeight": 60,
        "band": "high",
        "deltas": {
@@ -2679,6 +2935,26 @@
    "tags": [
     "life",
     "aging_parents"
+   ],
+   "variants": [
+    {
+     "id": "v_open",
+     "if": {
+      "profile": {
+       "partner_stance": "open"
+      }
+     },
+     "title": "冰箱门上的共同实验",
+     "narrative": "由于伴侣愿意尝试分季轮换同住，冰箱上的日程表至少带着共同商量的温度。只是四位成年人共用一间厨房的真实摩擦，还没人真正试过。"
+    },
+    {
+     "id": "v_dep",
+     "if": {
+      "flag": "p_has_dependents"
+     },
+     "title": "夹心层的双重照护压力",
+     "narrative": "家里本就有需要照顾的成员，再把父母接来轮换同住，房间与晚间时间立刻变得寸土寸金。日历上的每一格都连着现实体力账。"
+    }
    ]
   },
   "c2a": {
@@ -3550,6 +3826,96 @@
     "life",
     "aging_parents"
    ]
+  },
+  "ap_sh_hosp": {
+   "id": "ap_sh_hosp",
+   "chapter": "突发变局 · 复诊撞期",
+   "title": "医院突然调整下月专科复诊时间",
+   "narrative": "专科门诊来电通知将下月复查调至你全年最关键工作节点的那一周，两边行程正面相撞。",
+   "prompt": "你如何协调这次时间冲突？",
+   "scene": {
+    "caption": "温暖的餐桌上摊开一本用双色笔标注的日历。"
+   },
+   "why": {
+    "text": "照护需求常常在日程毫无余量时与事业高峰正面相撞。",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "transit_bridge",
+   "action": "look_horizon",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "预约专业陪诊服务并与伴侣坦诚沟通安排",
+     "tradeoff": "守住关键工作交付，合理动用一笔照护预算。",
+     "deltas": {
+      "financial_buffer": -5,
+      "care_access": 5,
+      "partner_alignment": 4
+     },
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "专业陪诊顺利完成复查对接",
+       "text": "坦诚协作避免了家庭与职场之间的互相埋怨。",
+       "baseWeight": 65,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "专业陪诊顺利完成复查对接.",
+       "text": "坦诚协作避免了家庭与职场之间的互相埋怨。",
+       "baseWeight": 35,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "向团队申请工作改期并亲自开车陪诊",
+     "tradeoff": "给予父母最踏实的陪伴，代价是事业推进放缓。",
+     "deltas": {
+      "career_momentum": -6,
+      "care_access": 6,
+      "time_pressure": -4
+     },
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "父母感到安心与被托举",
+       "text": "你亲手记下了医嘱细节，但工作待办堆得更高了。",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "父母感到安心与被托举.",
+       "text": "你亲手记下了医嘱细节，但工作待办堆得更高了。",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -3773,5 +4139,92 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "ap_sh_hosp",
+   "before": "a3a"
+  },
+  {
+   "event": "ap_sh_hosp",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_ap_sh_hosp",
+   "eventId": "ap_sh_hosp",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ],
+ "profileEffects": [
+  {
+   "if": {
+    "profile": {
+     "parent_condition": "critical"
+    }
+   },
+   "deltas": {
+    "time_pressure": 10,
+    "care_access": -8
+   },
+   "flags": [
+    "urgent_care_needed"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "partner_stance": "rooted"
+    }
+   },
+   "deltas": {
+    "partner_alignment": -10
+   },
+   "flags": [
+    "partner_city_rooted"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "partner_stance": "open"
+    }
+   },
+   "deltas": {
+    "partner_alignment": 10
+   }
+  },
+  {
+   "if": {
+    "flag": "p_runway_tight"
+   },
+   "deltas": {
+    "financial_buffer": -10,
+    "time_pressure": 5
+   }
+  },
+  {
+   "if": {
+    "flag": "p_runway_strong"
+   },
+   "deltas": {
+    "financial_buffer": 10
+   }
+  }
+ ]
 }

@@ -277,6 +277,17 @@
        ],
        "next": "a2b"
       }
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "equity_clarity": -7,
+        "trust_index": -4
+       },
+       "title": "Lỗ hổng thỏa thuận cổ phần lộ ra khi thẩm định",
+       "text": "Hai chặng sau, nhà đầu tư hạt giống chỉ ra sự mơ hồ của cái bắt tay ban đầu."
+      }
      ]
     },
     {
@@ -339,6 +350,9 @@
        ],
        "next": "a2b"
       }
+     ],
+     "flags": [
+      "audited_vesting"
      ]
     },
     {
@@ -414,13 +428,18 @@
    "tags": [
     "startup",
     "cofounder_split"
-   ]
+   ],
+   "mechanic": [
+    "negotiation",
+    "info_discovery"
+   ],
+   "deadline": "Rà soát cổ phần 48 giờ"
   },
   "a2a": {
    "id": "a2a",
    "chapter": "Tháng 4",
    "title": "Thang mốc bắt đầu đứng vững",
-   "narrative": "Priya giao bản refactor API sớm hai ngày và tự đăng lên kênh. Tờ vesting giờ nằm trên tường, được đánh dấu xanh bằng bút lông. Lần đầu sau nhiều tháng, văn phòng nghe như những người có thể làm được.",
+   "narrative": "Priya giao bản tái cấu trúc API sớm hai ngày và tự đăng lên kênh. Bản lịch trình phân bổ cổ phần giờ dán trên tường, được đánh dấu xanh bằng bút lông. Lần đầu sau nhiều tháng, văn phòng nghe như những người có thể làm được.",
    "prompt": "Đà tiến là thật. Bạn làm gì với nó?",
    "scene": {
     "caption": "Tường văn phòng, thang mốc in ra, dấu tích xanh bằng bút lông"
@@ -622,6 +641,44 @@
        "next": "a4"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "label": "Đề xuất lịch trao cổ phần theo cột mốc bàn giao khách quan",
+     "tradeoff": "Dùng chỉ số công việc rõ ràng để gắn kết công bằng hai nhà đồng sáng lập.",
+     "if": {
+      "any": [
+       {
+        "flag": "audited_vesting"
+       },
+       {
+        "min": {
+         "equity_clarity": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "equity_clarity": 7,
+      "trust_index": 5
+     },
+     "zone": "office_tower",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "compass",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Cơ chế theo cột mốc hóa giải nghi ngờ",
+       "text": "Các mốc bàn giao minh bạch giúp cả hai tập trung vào sản phẩm.",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
+     "next": "a3a"
     }
    ],
    "anim": [
@@ -634,6 +691,10 @@
    "tags": [
     "startup",
     "cofounder_split"
+   ],
+   "mechanic": [
+    "negotiation",
+    "conflict_resolution"
    ]
   },
   "a2b": {
@@ -1074,6 +1135,18 @@
    "tags": [
     "startup",
     "cofounder_split"
+   ],
+   "mechanic": [
+    "multi_stage"
+   ],
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "audited_vesting"
+     },
+     "title": "Cuộc đặt lại đứng vững, phần lớn (Đã chuẩn bị)"
+    }
    ]
   },
   "a4": {
@@ -3501,13 +3574,101 @@
     "startup",
     "cofounder_split"
    ]
+  },
+  "cs_sh_diligence": {
+   "id": "cs_sh_diligence",
+   "chapter": "Biến cố thế giới · Thẩm định",
+   "title": "Nhà đầu tư thiên thần đòi kiểm tra bảng cổ phần",
+   "narrative": "Một nhà đầu tư thiên thần yêu cầu bản ký chuyển giao IP và lịch trao cổ phần của cả hai đồng sáng lập trong 72 giờ trước khi chuyển tiền.",
+   "prompt": "Bạn phản hồi yêu cầu thẩm định thế nào?",
+   "scene": {
+    "caption": "Hai laptop mở song song trên bàn cà phê với bảng phân chia cổ phần."
+   },
+   "why": {
+    "text": "Thẩm định từ nhà đầu tư luôn phơi bày mọi khoảng mờ giữa các đồng sáng lập.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "office_tower",
+   "action": "look_horizon",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ngồi lại tối nay và ký sạch lịch trao cổ phần",
+     "tradeoff": "Xóa nghi ngại nhà đầu tư nhanh, buộc phải trao đổi thẳng thắn về công bằng.",
+     "deltas": {
+      "equity_clarity": 8,
+      "team_morale": 3
+     },
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "Bảng cổ phần sạch vượt qua thẩm định",
+       "text": "Cùng giải quyết giấy tờ giúp sự đồng thuận đội ngũ vững hơn.",
+       "baseWeight": 65,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "Bảng cổ phần sạch vượt qua thẩm định.",
+       "text": "Cùng giải quyết giấy tờ giúp sự đồng thuận đội ngũ vững hơn.",
+       "baseWeight": 35,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "Xin nhà đầu tư gia hạn và trì hoãn nói chuyện",
+     "tradeoff": "Tránh va chạm tức thì nhưng phát tín hiệu rủi ro quản trị.",
+     "deltas": {
+      "runway_health": -5,
+      "trust_index": -4
+     },
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "Nhà đầu tư dè chừng vì chậm minh bạch",
+       "text": "Thiên thần tạm dừng chuyển tiền cho tới khi thấy văn bản rõ ràng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "Nhà đầu tư dè chừng vì chậm minh bạch.",
+       "text": "Thiên thần tạm dừng chuyển tiền cho tới khi thấy văn bản rõ ràng.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
   {
    "id": "E1",
    "title": "Tái Lập Có Chữ Ký",
-   "summary": "Vesting và ranh giới vai trò được đưa lên giấy, và chuỗi trễ hẹn giao việc chấm dứt trong vòng một quý.",
+   "summary": "Lịch trình cổ phần và ranh giới vai trò được chốt thành văn bản, và chuỗi trễ hẹn giao việc chấm dứt trong vòng một quý.",
    "if": {
     "min": {
      "equity_clarity": 65,
@@ -3725,5 +3886,36 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "cs_sh_diligence",
+   "before": "a3a"
+  },
+  {
+   "event": "cs_sh_diligence",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_cs_sh_diligence",
+   "eventId": "cs_sh_diligence",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ]
 }

@@ -78,7 +78,8 @@
      "control",
      "Mất quyền quyết định hướng đi của chính mình"
     ]
-   ]
+   ],
+   "pillar": "gain"
   },
   {
    "id": "risk_floor",
@@ -98,7 +99,8 @@
      "name",
      "Tôi sẽ bảo vệ tên tuổi và uy tín của mình trên hết"
     ]
-   ]
+   ],
+   "pillar": "protect"
   }
  ],
  "paths": [
@@ -119,10 +121,10 @@
     "Lần phóng cuối có thể thành công với đội ngũ hiện có",
     "Vòng gọi vốn xe có thể chốt trước khi cầu nối cháy hết"
    ],
-   "zone": "Sleepless high-wire",
-   "mood": "Defiant, stretched thin",
-   "actorMode": "Operator juggling two fires",
-   "prop": "Whiteboard split into two columns",
+   "zone": "lab",
+   "mood": "night",
+   "actorMode": "duo_tension",
+   "prop": "coin_stack",
    "start_event": "a1",
    "anim": [
     "lab",
@@ -150,10 +152,10 @@
     "Vòng gọi vốn xe chốt nếu bạn thể hiện cam kết toàn phần",
     "IP và tài sản OrbitalX thu về tiền mặt đáng kể"
    ],
-   "zone": "Cold triage",
-   "mood": "Resolute, grieving",
-   "actorMode": "Founder making a hard cut",
-   "prop": "Wind-down order on the hangar desk",
+   "zone": "harbor",
+   "mood": "dawn",
+   "actorMode": "solo",
+   "prop": "compass",
    "start_event": "b1",
    "anim": [
     "harbor",
@@ -181,10 +183,10 @@
     "Nhà đầu tư bên ngoài có thể điều hành hai công ty tốt hơn bạn lúc này",
     "Phần cổ phần còn lại của bạn đáng giá hơn quyền lực của bạn"
    ],
-   "zone": "Controlled retreat",
-   "mood": "Sober, relieved, diminished",
-   "actorMode": "Founder becoming shareholder",
-   "prop": "Four-page term sheet with a title clause",
+   "zone": "night_apartment",
+   "mood": "overcast",
+   "actorMode": "duo_split",
+   "prop": "heart_cracked",
    "start_event": "c1",
    "anim": [
     "apartment",
@@ -202,7 +204,6 @@
    "choices": [
     {
      "id": "c1",
-     "text": "Sign the split allocation tonight.",
      "artObj": "handshake_split",
      "outcomes": [
       {
@@ -225,8 +226,8 @@
         "time_pressure": -5
        },
        "next": "a2a",
-       "title": "Thế chủ động tạm giữ vững: a2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Ký chia đôi lúc 3 giờ sáng, giữ nhịp sống 30 ngày cho cả hai",
+       "text": "Chốt ngay phương án chia đôi giúp dây chuyền xe tiếp tục sáng đèn và bệ phóng hoạt động, nhưng quỹ dự phòng về 0."
       },
       {
        "id": "o1_2",
@@ -248,18 +249,35 @@
         "reputation": 6
        },
        "next": "a2b",
-       "title": "Lực cản bất ngờ xuất hiện: a2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Chia đôi dòng tiền khiến cả hai bên đều mong manh trước biến cố",
+       "text": "Ký chia tiền tránh được đóng cửa tức thì, nhưng Dana cảnh báo chỉ cần một hóa đơn trễ là cả hai sổ sách cùng cạn."
       }
      ],
      "label": "Ký phân bổ chia tách tối nay.",
-     "tradeoff": "Ký phân bổ chia tách tối nay.",
+     "tradeoff": "Giữ cả hai công ty sống thêm 30 ngày, không còn bất kỳ khoảng đệm sai sót nào.",
      "deltas": {},
-     "next": "a2a"
+     "next": "a2a",
+     "flags": [
+      "split_allocated"
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "cash_runway": -6,
+        "time_pressure": -5
+       },
+       "title": "Hệ quả hụt thanh khoản do chia đôi tiền",
+       "text": "Chia mỏng 40 triệu USD khiến cả hai phía cùng hụt hơi khi hóa đơn dồn về."
+      }
+     ],
+     "threatens": [
+      "financial_floor",
+      "health_sleep"
+     ]
     },
     {
      "id": "c2",
-     "text": "Call Dana and the board first.",
      "artObj": "secret_chat",
      "outcomes": [
       {
@@ -282,8 +300,8 @@
         "time_pressure": -5
        },
        "next": "a2a",
-       "title": "Thế chủ động tạm giữ vững: a2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Gọi cho hội đồng trước giúp hợp thức hóa lệnh chuyển tiền",
+       "text": "Đánh thức Dana và hội đồng trước khi ký giúp có lá chắn quản trị sạch sẽ trước giờ thị trường mở cửa."
       },
       {
        "id": "o2_2",
@@ -305,18 +323,17 @@
         "reputation": 6
        },
        "next": "a2b",
-       "title": "Lực cản bất ngờ xuất hiện: a2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Họp hội đồng ngốn nhiều giờ khi đồng hồ trả lương đếm ngược",
+       "text": "Chờ hội đồng gật đầu giúp đúng quy trình nhưng đốt mất sáu giờ quý giá sát hạn chót lương công nhân."
       }
      ],
      "label": "Gọi Dana và hội đồng trước.",
-     "tradeoff": "Gọi Dana và hội đồng trước.",
+     "tradeoff": "Thống nhất quy trình trước khi chuyển tiền, đánh mất vài giờ quý giá trước kỳ lương.",
      "deltas": {},
      "next": "a2b"
     },
     {
      "id": "c3",
-     "text": "Quietly move half into a personal fortress account.",
      "artObj": "split_heart_glass",
      "outcomes": [
       {
@@ -339,8 +356,8 @@
         "time_pressure": -5
        },
        "next": "a2a",
-       "title": "Thế chủ động tạm giữ vững: a2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Tài khoản dự phòng cá nhân bảo vệ an toàn cho gia đình",
+       "text": "Chuyển một nửa vào quỹ riêng giúp gia đình an toàn trước bão, dù hai công ty phải xoay xở với số vốn bị cắt nửa."
       },
       {
        "id": "o3_2",
@@ -362,14 +379,83 @@
         "reputation": 6
        },
        "next": "a2b",
-       "title": "Lực cản bất ngờ xuất hiện: a2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Rút một nửa vào quỹ riêng khiến Dana đóng băng lệnh chi",
+       "text": "Thấy số dư hụt nửa, Dana lập tức giữ lại toàn bộ lệnh chuyển tiền cho đến khi bạn ký cam kết trực tiếp."
       }
      ],
      "label": "Lặng lẽ chuyển một nửa vào tài khoản pháo đài cá nhân.",
-     "tradeoff": "Lặng lẽ chuyển một nửa vào tài khoản pháo đài cá nhân.",
+     "tradeoff": "Khóa an toàn cho gia đình trước, khiến cả hai doanh nghiệp thiếu hụt dòng tiền.",
      "deltas": {},
      "next": "a2a"
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "p_runway_strong"
+       },
+       {
+        "flag": "p_network_strong"
+       }
+      ]
+     },
+     "label": "Gọi nhanh khoản vay bắc cầu 45 ngày từ hai cổ đông trung thành.",
+     "tradeoff": "Mua thêm thời gian trả lương mà không cạn sạch dự trữ, đổi lại pha loãng cổ phần tương lai.",
+     "lockReason": "Cần đệm tài chính vững hoặc mạng lưới nhà đầu tư thân cận.",
+     "deltas": {
+      "cash_runway": 6,
+      "team_loyalty": 4
+     },
+     "artObj": "runway_ledger",
+     "zone": "lab",
+     "action": "work_laptop",
+     "mood": "night",
+     "actorMode": "duo_tension",
+     "prop": "coin_stack",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Hai cổ đông chuyển 8 triệu đô ngay trong đêm",
+       "text": "Uy tín của bạn kéo được khoản bắc cầu khẩn cấp giúp cả hai công ty qua năm mới.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 10,
+        "time_pressure": -6,
+        "personal_fortress": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Khoản vay kèm điều khoản chứng quyền gắt",
+       "text": "Bảng lương được thanh toán đúng hạn nhưng tỷ lệ sở hữu sáng lập bị pha loãng mạnh.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 8,
+        "reputation": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2b"
+      }
+     ]
     }
    ],
    "actorMode": "duo_tension",
@@ -392,7 +478,7 @@
     }
    ],
    "scene": {
-    "caption": "a1"
+    "caption": "Bảng trắng lúc 3 giờ sáng"
    },
    "why": {
     "text": "",
@@ -404,14 +490,38 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "a1"
+   "title": "Bảng trắng lúc 3 giờ sáng",
+   "mechanic": [
+    "resource_allocation",
+    "time_pressure"
+   ],
+   "deadline": "72 giờ",
+   "variants": [
+    {
+     "id": "v_fam",
+     "if": {
+      "profile": {
+       "risk_floor": "family"
+      }
+     },
+     "title": "Mức sàn gia đình khoanh đỏ",
+     "narrative": "Trước khi chia 40 triệu đô cuối cùng, bạn khoanh đỏ khoản tối thiểu bảo vệ con cái và gia đình. Nếu không chạm vào khoản này, cả hai công ty đều căng đến nghẹt thở."
+    },
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "Không còn đệm dự phòng",
+     "narrative": "Khoản dự phòng cá nhân của bạn gần như cạn sạch. Từng đồng chuyển cho bệ phóng tên lửa hay nhà máy xe đêm nay đều không có lưới an toàn nếu một bên trễ hạn."
+    }
+   ]
   },
   "a2a": {
    "narrative": "Dana Reyes chuyển 20 triệu đô la cho kỳ lương của VoltaMotors và 20 triệu đô la cho OrbitalX. Tại quán cà phê, giám đốc phóng tên lửa Priya Nandakumar nói rằng tên lửa cuối cùng cần một van nhiên liệu mà chưa ai trả tiền. Vợ cũ của Elan gọi điện về đơn ly hôn.",
    "choices": [
     {
      "id": "c1",
-     "text": "Approve the valve purchase on the spot.",
      "artObj": "term_sheet",
      "outcomes": [
       {
@@ -434,8 +544,8 @@
         "time_pressure": -5
        },
        "next": "a3a",
-       "title": "Thế chủ động tạm giữ vững: a3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Duyệt mua van nhiên liệu tại chỗ giữ nguyên lịch phóng",
+       "text": "Chi tiền mua van ngay lập tức giúp OrbitalX giữ được khung giờ phóng cuối cùng lên quỹ đạo."
       },
       {
        "id": "o1_2",
@@ -457,18 +567,17 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Hóa đơn van rút cạn quỹ dự phòng lương của nhà máy xe",
+       "text": "Cứu được lịch phóng tên lửa nhưng buộc VoltaMotors phải vét sạch quỹ dự phòng cho công nhân."
       }
      ],
      "label": "Phê duyệt mua van ngay tại chỗ.",
-     "tradeoff": "Phê duyệt mua van ngay tại chỗ.",
+     "tradeoff": "Giữ đúng cửa sổ phóng tên lửa, rút cạn tiền khẩn cấp cho bảng lương xe điện.",
      "deltas": {},
      "next": "a3a"
     },
     {
      "id": "c2",
-     "text": "Ask Priya to cannibalize the spare rocket.",
      "artObj": "silicon_wafer",
      "outcomes": [
       {
@@ -491,8 +600,8 @@
         "time_pressure": -5
        },
        "next": "a3a",
-       "title": "Thế chủ động tạm giữ vững: a4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Tháo linh kiện từ tên lửa dự phòng giúp tiết kiệm tiền mặt",
+       "text": "Tận dụng van từ thân tên lửa dự phòng giữ được tiền trả lương mà vẫn đưa tên lửa ra bệ phóng đúng hẹn."
       },
       {
        "id": "o2_2",
@@ -514,18 +623,17 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Lực cản bất ngờ xuất hiện: a3a",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Dùng linh kiện tháo rời làm tăng nỗi lo an toàn trên bệ phóng",
+       "text": "Tiết kiệm được chi phí trước mắt, nhưng đội ngũ kỹ sư phải thức trắng hai đêm kiểm tra độ kín áp suất."
       }
      ],
      "label": "Nhờ Priya tháo tên lửa dự phòng.",
-     "tradeoff": "Nhờ Priya tháo tên lửa dự phòng.",
+     "tradeoff": "Tiết kiệm tiền mặt tại quỹ, chấp nhận rủi ro độ tin cậy phần cứng trên bệ phóng.",
      "deltas": {},
      "next": "a4"
     },
     {
      "id": "c3",
-     "text": "Tell Dana to delay VoltaMotors payroll by a week.",
      "artObj": "runway_ledger",
      "outcomes": [
       {
@@ -548,8 +656,8 @@
         "time_pressure": -5
        },
        "next": "a3a",
-       "title": "Thế chủ động tạm giữ vững: a3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Hoãn lương nhà máy xe một tuần để dồn lực cho vụ phóng",
+       "text": "Giữ lại quỹ lương VoltaMotors giúp nạp đủ nhiên liệu cho tên lửa, đặt cược vào sự kiên nhẫn của công nhân."
       },
       {
        "id": "o3_2",
@@ -571,13 +679,46 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Chậm lương châm ngòi nguy cơ đình công tại dây chuyền xe",
+       "text": "Hoãn trả lương để cứu tên lửa khiến công nhân xưởng xe bức xúc và dọa ngừng dây chuyền lắp ráp."
       }
      ],
      "label": "Bảo Dana hoãn lương VoltaMotors một tuần.",
-     "tradeoff": "Bảo Dana hoãn lương VoltaMotors một tuần.",
+     "tradeoff": "Giữ dòng nhiên liệu tên lửa, đẩy công nhân nhà máy tới giới hạn chịu đựng.",
      "deltas": {},
+     "next": "a3a"
+    },
+    {
+     "id": "c4",
+     "label": "Rút hạn mức tín dụng cầu nối nhờ đường băng tiền mặt còn đủ",
+     "tradeoff": "Tận dụng lượng tiền mặt còn lại để mở cầu nối ngắn hạn mà không phải bán rẻ sáng chế.",
+     "if": {
+      "min": {
+       "cash_runway": 52
+      }
+     },
+     "deltas": {
+      "cash_runway": 8,
+      "time_pressure": 5,
+      "team_loyalty": 3
+     },
+     "zone": "ledger",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "artObj": "shield_boundary",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Khoản cầu nối đủ trả lương thứ Sáu",
+       "text": "Lượng tiền mặt còn lại thuyết phục được bên tín dụng, kéo thêm thời gian sống cho cả hai nhà máy.",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
      "next": "a3a"
     }
    ],
@@ -601,7 +742,7 @@
     }
    ],
    "scene": {
-    "caption": "a2a"
+    "caption": "Khủng hoảng van ở quán cà phê"
    },
    "why": {
     "text": "",
@@ -613,14 +754,17 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "a2a"
+   "title": "Khủng hoảng van ở quán cà phê",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "a2b": {
    "narrative": "Dana Reyes giữ lệnh chuyển tiền cho đến khi Elan ký. Tại cổng sân bay, Priya Nandakumar cầu xin khoản tiền của OrbitalX trong khi chủ ngân hàng của VoltaMotors, Marcus Vale, đe dọa rút khỏi vòng gọi vốn. Cả hai đồng hồ đều đang chạy.",
    "choices": [
     {
      "id": "c1",
-     "text": "Sign both wires before boarding.",
      "artObj": "dual_clock",
      "outcomes": [
       {
@@ -643,8 +787,8 @@
         "time_pressure": -5
        },
        "next": "a3a",
-       "title": "Thế chủ động tạm giữ vững: a3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Ký cả hai lệnh chuyển tiền tại cổng bay, gỡ nguy cơ kép",
+       "text": "Ký duyệt cả hai khoản ngay trước khi lên máy bay giúp giải tỏa cùng lúc áp lực lương và lịch phóng."
       },
       {
        "id": "o1_2",
@@ -666,18 +810,17 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Chi cùng lúc hai khoản đẩy ngân quỹ công ty về mức báo động",
+       "text": "Giải quyết xong bế tắc trước mắt nhưng ảnh chụp tài khoản do Dana gửi cho thấy tiền mặt gần như cạn kiệt."
       }
      ],
      "label": "Ký cả hai lệnh chuyển trước khi lên máy bay.",
-     "tradeoff": "Ký cả hai lệnh chuyển trước khi lên máy bay.",
+     "tradeoff": "Mở khóa đồng thời lương và lệnh phóng, đưa số dư tiền mặt về sát 0.",
      "deltas": {},
      "next": "a3a"
     },
     {
      "id": "c2",
-     "text": "Promise Marcus a bigger VoltaMotors stake.",
      "artObj": "stock_candle",
      "outcomes": [
       {
@@ -700,8 +843,8 @@
         "time_pressure": -5
        },
        "next": "a3a",
-       "title": "Thế chủ động tạm giữ vững: a4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Nhượng thêm cổ phần giữ chân ngân hàng Marcus ở vòng gọi vốn",
+       "text": "Chấp nhận pha loãng thêm cổ phần VoltaMotors giúp Marcus giữ cam kết vốn mà không cắt tiền của OrbitalX."
       },
       {
        "id": "o2_2",
@@ -723,18 +866,17 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Lực cản bất ngờ xuất hiện: a3a",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Nhượng cổ phần giải cứu dòng tiền nhưng làm giảm mạnh quyền kiểm soát",
+       "text": "Lấy thêm cổ phần để giữ vòng gọi vốn khiến tỷ lệ sở hữu và tiếng nói của bạn sụt giảm đáng kể."
       }
      ],
      "label": "Hứa cho Marcus cổ phần VoltaMotors lớn hơn.",
-     "tradeoff": "Hứa cho Marcus cổ phần VoltaMotors lớn hơn.",
+     "tradeoff": "Mua thanh khoản bằng pha loãng cổ phần, thu hẹp tỷ lệ sở hữu dài hạn.",
      "deltas": {},
      "next": "a4"
     },
     {
      "id": "c3",
-     "text": "Ask Priya to sell OrbitalX IP as backup.",
      "artObj": "gavel_subpoena",
      "outcomes": [
       {
@@ -757,8 +899,8 @@
         "time_pressure": -5
        },
        "next": "a3a",
-       "title": "Thế chủ động tạm giữ vững: a3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Cầm cố sáng chế OrbitalX mang về thanh khoản khẩn cấp",
+       "text": "Cho phép Priya dùng tài sản trí tuệ làm tài sản đảm bảo giúp có ngay tiền mặt nuôi sống cả hai đội ngũ."
       },
       {
        "id": "o3_2",
@@ -780,12 +922,12 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Thế chấp công nghệ cốt lõi khiến các kỹ sư kỳ cựu chạnh lòng",
+       "text": "Lấy bằng sáng chế ra cầm cố giúp làm dịu chủ nợ nhưng khiến đội ngũ động cơ tên lửa thấy tâm huyết bị bán rẻ."
       }
      ],
      "label": "Nhờ Priya bán IP OrbitalX làm dự phòng.",
-     "tradeoff": "Nhờ Priya bán IP OrbitalX làm dự phòng.",
+     "tradeoff": "Bảo vệ quỹ lương trước mắt, thế chấp tài sản trí tuệ cốt lõi của OrbitalX.",
      "deltas": {},
      "next": "a3a"
     }
@@ -810,7 +952,7 @@
     }
    ],
    "scene": {
-    "caption": "a2b"
+    "caption": "Lệnh chuyển tiền ở cổng bay"
    },
    "why": {
     "text": "",
@@ -822,14 +964,17 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "a2b"
+   "title": "Lệnh chuyển tiền ở cổng bay",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "a3a": {
    "narrative": "Đêm phóng. Priya Nandakumar đếm ngược trong khi Dana Reyes theo dõi sổ cái của VoltaMotors trên màn hình thứ hai. Tên lửa vượt qua tháp phóng. Điện thoại của Elan rung lên: Marcus Vale muốn dời thời điểm chốt gọi vốn lên lúc bình minh.",
    "choices": [
     {
      "id": "c1",
-     "text": "Fly straight to Marcus and close.",
      "artObj": "offer_letter",
      "outcomes": [
       {
@@ -852,8 +997,8 @@
         "time_pressure": -5
        },
        "next": "a4",
-       "title": "Thế chủ động tạm giữ vững: a4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Bay thẳng tới gặp Marcus chốt xong gói tài trợ lúc bình minh",
+       "text": "Có mặt trực tiếp trước bình minh giúp hoàn tất vòng vốn cho VoltaMotors trong khi Priya điều hành quỹ đạo từ xa."
       },
       {
        "id": "o1_2",
@@ -875,18 +1020,17 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Cứu được công ty xe nhưng lỡ khoảnh khắc phóng tên lửa lịch sử",
+       "text": "Chốt vốn thành công ở đất liền, nhưng việc vắng mặt trong đêm phóng quyết định để lại nỗi tiếc nuối lớn."
       }
      ],
      "label": "Bay thẳng đến Marcus và chốt.",
-     "tradeoff": "Bay thẳng đến Marcus và chốt.",
+     "tradeoff": "Trực tiếp chốt vòng gọi vốn xe, bỏ lỡ khoảnh khắc phóng quyết định của OrbitalX.",
      "deltas": {},
      "next": "a4"
     },
     {
      "id": "c2",
-     "text": "Stay with Priya through payload deploy.",
      "artObj": "stage_mic",
      "outcomes": [
       {
@@ -909,8 +1053,8 @@
         "time_pressure": -5
        },
        "next": "a4",
-       "title": "Thế chủ động tạm giữ vững: a4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Ở lại cùng Priya chứng kiến tên lửa tách tải trọng thành công",
+       "text": "Sát cánh tại trung tâm điều khiển đến phút cuối giúp đội ngũ vỡ òa và chứng minh năng lực OrbitalX."
       },
       {
        "id": "o2_2",
@@ -932,18 +1076,17 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Phóng thành công nhưng Marcus nổi giận vì bạn vắng mặt lúc chốt sổ",
+       "text": "Thành công trên quỹ đạo nâng tầm OrbitalX, nhưng Marcus bực bội hoãn ký giấy tờ tài trợ sáng sớm."
       }
      ],
      "label": "Ở lại với Priya đến khi triển khai tải trọng.",
-     "tradeoff": "Ở lại với Priya đến khi triển khai tải trọng.",
+     "tradeoff": "Ở lại bên đội tên lửa tới khi tách tải, đối mặt nguy cơ Marcus rút điều khoản.",
      "deltas": {},
      "next": "a4"
     },
     {
      "id": "c3",
-     "text": "Send Dana to close while Elan sleeps.",
      "artObj": "shield_boundary",
      "outcomes": [
       {
@@ -966,8 +1109,8 @@
         "time_pressure": -5
        },
        "next": "a4",
-       "title": "Thế chủ động tạm giữ vững: a4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Dana một mình chốt xong thương vụ trong lúc Elan nghỉ ngơi",
+       "text": "Tin tưởng giao Dana đi đàm phán lúc bình minh giúp bạn chợp mắt được vài giờ và chứng tỏ đội ngũ đã trưởng thành."
       },
       {
        "id": "o3_2",
@@ -989,12 +1132,12 @@
         "reputation": 6
        },
        "next": "a4",
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Ủy quyền hoàn toàn khiến phía ngân hàng phàn nàn thiếu tôn trọng",
+       "text": "Để Dana đi thay giữ sức cho bạn, nhưng Marcus than phiền rằng người sáng lập không thèm xuất hiện giờ chót."
       }
      ],
      "label": "Cử Dana đi chốt trong khi Elan ngủ.",
-     "tradeoff": "Cử Dana đi chốt trong khi Elan ngủ.",
+     "tradeoff": "Giữ sức và tin tưởng ủy quyền, đặt cược toàn bộ thương vụ vào Dana.",
      "deltas": {},
      "next": "a4"
     }
@@ -1019,7 +1162,7 @@
     }
    ],
    "scene": {
-    "caption": "a3a"
+    "caption": "Đêm phóng chia đôi màn hình"
    },
    "why": {
     "text": "",
@@ -1031,14 +1174,29 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "a3a"
+   "title": "Đêm phóng chia đôi màn hình",
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ],
+   "deadline": "24 giờ",
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "max": {
+       "cash_runway": 48
+      }
+     },
+     "title": "Đêm phóng chia đôi màn hình (Áp lực cao)"
+    }
+   ]
   },
   "a4": {
    "narrative": "Tháng Giêng. Elan Marsk đứng trên điểm ngắm cảnh khi Dana Reyes báo cáo rằng cả hai công ty vẫn sống nhưng tài khoản cá nhân của anh gần như bằng không. Priya Nandakumar nâng ly chúc mừng vụ phóng. Marcus Vale ký. Giấy ly hôn vẫn chờ chưa ký trên bàn.",
    "choices": [
     {
      "id": "c1",
-     "text": "Sign the divorce papers and start fresh.",
      "artObj": "wedding_rings",
      "outcomes": [
       {
@@ -1061,8 +1219,8 @@
         "time_pressure": -5
        },
        "next": "@end",
-       "title": "Thế chủ động tạm giữ vững: a4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Ký đơn ly hôn khép lại bế tắc kéo dài nhiều tháng",
+       "text": "Đặt bút ký thỏa thuận chấm dứt cuộc giằng co pháp lý mệt mỏi, giải phóng tâm trí cho chặng đường mới."
       },
       {
        "id": "o1_2",
@@ -1084,18 +1242,17 @@
         "reputation": 6
        },
        "next": "@end",
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Kết thúc hôn nhân trả giá bằng cạn kiệt tài khoản cá nhân",
+       "text": "Dứt điểm chuyện gia đình giúp tập trung công việc nhưng lấy đi phần tiền tiết kiệm ít ỏi cuối cùng."
       }
      ],
      "label": "Ký đơn ly hôn và bắt đầu lại.",
-     "tradeoff": "Ký đơn ly hôn và bắt đầu lại.",
+     "tradeoff": "Chấm dứt bế tắc hôn nhân kéo dài, giải phóng tâm trí với cái giá cá nhân lớn.",
      "deltas": {},
      "next": "@end"
     },
     {
      "id": "c2",
-     "text": "Raise a new round to rebuild the runway.",
      "artObj": "stock_candle",
      "outcomes": [
       {
@@ -1118,8 +1275,8 @@
         "time_pressure": -5
        },
        "next": "@end",
-       "title": "Thế chủ động tạm giữ vững: a4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Vòng gọi vốn mới bơm lại nguồn lực cho cả hai công ty",
+       "text": "Tận dụng cú hích phóng tên lửa thành công để huy động thêm vốn mới giải cứu dài hạn cho cả hai bên."
       },
       {
        "id": "o2_2",
@@ -1141,18 +1298,17 @@
         "reputation": 6
        },
        "next": "@end",
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Có tiền mới nhưng đi kèm hàng rào kiểm soát chi tiêu chặt chẽ",
+       "text": "Huy động được vốn nuôi quân hai năm nhưng hội đồng áp đặt giới hạn chi tiêu nghiêm ngặt lên bạn."
       }
      ],
      "label": "Gọi vòng mới để xây lại đường băng.",
-     "tradeoff": "Gọi vòng mới để xây lại đường băng.",
+     "tradeoff": "Nối lại đường băng vốn nhanh chóng, chấp nhận sự giám sát chặt hơn từ nhà đầu tư.",
      "deltas": {},
      "next": "@end"
     },
     {
      "id": "c3",
-     "text": "Hand Priya the CEO title at OrbitalX.",
      "artObj": "compass_node",
      "outcomes": [
       {
@@ -1175,8 +1331,8 @@
         "time_pressure": -5
        },
        "next": "@end",
-       "title": "Thế chủ động tạm giữ vững: a4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Trao ghế CEO OrbitalX cho Priya giúp di sản tên lửa vươn xa",
+       "text": "Bổ nhiệm Priya ghi nhận công lao giữ vững bệ phóng và đưa công ty vũ trụ vào quỹ đạo chuyên nghiệp."
       },
       {
        "id": "o3_2",
@@ -1198,12 +1354,12 @@
         "reputation": 6
        },
        "next": "@end",
-       "title": "Lực cản bất ngờ xuất hiện: a4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Trao quyền cho Priya mang lại cảm giác nhẹ nhõm lẫn bùi ngùi",
+       "text": "Bớt được một nửa gánh nặng điều hành, dù nhìn người khác cầm lái đứa con tinh thần vẫn thấy chạnh lòng."
       }
      ],
      "label": "Trao chức CEO OrbitalX cho Priya.",
-     "tradeoff": "Trao chức CEO OrbitalX cho Priya.",
+     "tradeoff": "Ghi nhận công lao thực thi và san sẻ gánh nặng, nhường quyền chỉ huy OrbitalX.",
      "deltas": {},
      "next": "@end"
     }
@@ -1228,7 +1384,7 @@
     }
    ],
    "scene": {
-    "caption": "a4"
+    "caption": "Điểm ngắm tháng Giêng"
    },
    "why": {
     "text": "",
@@ -1240,18 +1396,20 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "a4"
+   "title": "Điểm ngắm tháng Giêng",
+   "mechanic": [
+    "risk_management"
+   ]
   },
   "b1": {
    "narrative": "Elan Marsk đứng trên sàn nhà máy lạnh lẽo khi quỹ lương của VoltaMotors chỉ còn 72 giờ. Priya, giám đốc tài chính của anh, đẩy bản điều khoản tài trợ qua nắp ca-pô của một chiếc sedan đang lắp dở. Những kỹ sư cuối cùng của OrbitalX đứng nhìn từ ngưỡng cửa, chờ anh chọn chiếc xe thay vì tên lửa.",
    "choices": [
     {
      "id": "c1",
-     "text": "Sign the full $40M into VoltaMotors tonight.",
      "artObj": "term_sheet",
      "outcome": "o1",
      "label": "Ký toàn bộ 40 triệu đô vào VoltaMotors tối nay.",
-     "tradeoff": "Ký toàn bộ 40 triệu đô vào VoltaMotors tối nay.",
+     "tradeoff": "Cứu bảng lương VoltaMotors tức thì, đồng thời khép lại số phận của OrbitalX.",
      "deltas": {},
      "next": "b2a",
      "outcomes": [
@@ -1274,8 +1432,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Rót toàn bộ 40 triệu USD vào xe điện, dây chuyền reo hò",
+       "text": "Ký chi toàn bộ cho VoltaMotors cứu nguy kịp thời cho nhà máy xe, trong khi xưởng tên lửa chìm vào im lặng."
       },
       {
        "id": "o1_2",
@@ -1296,18 +1454,21 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Dồn toàn lực cứu hãng xe đồng nghĩa với đặt dấu chấm hết cho tên lửa",
+       "text": "Giữ được việc làm cho hàng trăm công nhân xe nhưng những kỹ sư tên lửa cuối cùng lặng lẽ gấp bản vẽ rời đi."
       }
+     ],
+     "threatens": [
+      "autonomy",
+      "relationship_trust"
      ]
     },
     {
      "id": "c2",
-     "text": "Call the round lead and demand better terms before signing.",
      "artObj": "handshake_split",
      "outcome": "o2",
      "label": "Gọi người dẫn vòng và đòi điều khoản tốt hơn trước khi ký.",
-     "tradeoff": "Gọi người dẫn vòng và đòi điều khoản tốt hơn trước khi ký.",
+     "tradeoff": "Đấu tranh giành định giá công bằng hơn giữa cơn nguy khốn, dễ làm nhà đầu tư bỏ đi.",
      "deltas": {},
      "next": "b2b",
      "outcomes": [
@@ -1330,8 +1491,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Phản công phút chót giúp loại bỏ điều khoản định giá bất lợi",
+       "text": "Cứng rắn gọi thẳng cho quỹ đầu tư giúp gỡ được hai điều khoản bất lợi mà không làm mất dòng tiền."
       },
       {
        "id": "o2_2",
@@ -1352,18 +1513,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Đòi điều khoản tốt hơn làm lệnh chuyển tiền chậm qua nửa đêm",
+       "text": "Thương lượng lại định giá khiến nhà đầu tư khựng lại, buộc bộ phận tài chính chạy đôn đáo mới kịp trả lương."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Tell Priya to wire payroll first and negotiate after.",
      "artObj": "runway_ledger",
      "outcome": "o1",
      "label": "Bảo Priya chuyển lương trước rồi đàm phán sau.",
-     "tradeoff": "Bảo Priya chuyển lương trước rồi đàm phán sau.",
+     "tradeoff": "Giữ được lòng tin công nhân nhà máy, nhưng yếu thế hơn khi ngồi bàn đàm phán.",
      "deltas": {},
      "next": "b2a",
      "outcomes": [
@@ -1386,8 +1546,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Trả lương trước đàm phán sau chiếm trọn lòng tin công nhân",
+       "text": "Ưu tiên trả lương cho xưởng trước giúp đội ngũ gắn bó hết mình và tự nguyện tăng ca đẩy tiến độ xe."
       },
       {
        "id": "o3_2",
@@ -1408,8 +1568,69 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Chi tiền trước khiến bạn mất thế đàm phán vào sáng hôm sau",
+       "text": "Khi tiền đã chuyển đi, Halden Voss nhìn thấu thế yếu của bạn và ép điều kiện kiểm soát gắt hơn."
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "if": {
+      "flag": "p_network_strong"
+     },
+     "label": "Cấp phép công nghệ phóng OrbitalX cho đối tác chiến lược lấy tiền mặt.",
+     "tradeoff": "Cứu được lương nhà máy xe và giữ đội kỹ sư tên lửa, đổi lại mất độc quyền sở hữu trí tuệ.",
+     "lockReason": "Cần mạng lưới đối tác chiến lược mạnh.",
+     "deltas": {
+      "cash_runway": 5,
+      "reputation": 4
+     },
+     "artObj": "compass_node",
+     "zone": "harbor",
+     "action": "talk_table",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Hợp đồng cấp phép chốt trước giờ trả lương",
+       "text": "Khoản phí 12 triệu đô giữ được đội tên lửa và giúp vòng gọi vốn xe hơi khép lại.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "cash_runway": 10,
+        "team_loyalty": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Đối tác đòi độc quyền theo cột mốc",
+       "text": "Tiền về kịp lương thứ Sáu nhưng quyền công nghệ đẩy cốt lõi bị khóa chung.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "cash_runway": 6,
+        "personal_fortress": 2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
       }
      ]
     }
@@ -1451,7 +1672,7 @@
     }
    ],
    "scene": {
-    "caption": "b1"
+    "caption": "Vách đá trả lương 72 giờ"
    },
    "why": {
     "text": "",
@@ -1463,18 +1684,44 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "b1"
+   "title": "Vách đá trả lương 72 giờ",
+   "mechanic": [
+    "resource_allocation",
+    "time_pressure"
+   ],
+   "deadline": "72 giờ",
+   "variants": [
+    {
+     "id": "v_rocket",
+     "if": {
+      "profile": {
+       "identity_anchor": "rocket"
+      }
+     },
+     "title": "Rời bỏ bệ phóng trong tiếc nuối",
+     "narrative": "Vì giấc mơ vũ trụ là lý do bạn bắt đầu tất cả, việc dừng OrbitalX để cứu bảng lương nhà máy xe giống như tự cắt đi hoài bão của chính mình."
+    },
+    {
+     "id": "v_car",
+     "if": {
+      "profile": {
+       "identity_anchor": "car"
+      }
+     },
+     "title": "Bảo vệ dây chuyền xe hơi",
+     "narrative": "Bạn tin hãng xe điện đại chúng mới là tài sản có đường sống rõ nhất. Dồn toàn bộ 40 triệu vào đây khớp với ưu tiên của bạn, dù sa thải kỹ sư tên lửa vào tháng 12 rất nặng nề."
+    }
+   ]
   },
   "b2a": {
    "narrative": "Tiền về và dây chuyền khởi động lại, nhưng Priya cảnh báo tốc độ đốt tiền vẫn vượt xa dòng tiền. Thành viên hội đồng quản trị Halden Voss thúc giục bán tài sản trí tuệ của OrbitalX trước thứ Sáu. Trong nhà chứa máy bay, kỹ sư Mara van xin Elan cứu tên lửa cuối cùng. Hai đám cháy, một chiếc ví.",
    "choices": [
     {
      "id": "c1",
-     "text": "Sell OrbitalX patents to Halden's buyer and fund the car.",
      "artObj": "gavel_subpoena",
      "outcome": "o1",
      "label": "Bán bằng sáng chế OrbitalX cho người mua của Halden và tài trợ xe.",
-     "tradeoff": "Bán bằng sáng chế OrbitalX cho người mua của Halden và tài trợ xe.",
+     "tradeoff": "Kéo dài đường băng xe điện rõ rệt, chôn vùi giấc mơ vũ trụ suốt đời.",
      "deltas": {},
      "next": "b3a",
      "outcomes": [
@@ -1497,8 +1744,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Bán bằng sáng chế OrbitalX đủ tiền đưa xe vào sản xuất hàng loạt",
+       "text": "Nhượng lại sáng chế đẩy tên lửa giúp xóa sạch nguy cơ phá sản và đảm bảo vốn ra mắt mẫu xe mới."
       },
       {
        "id": "o1_2",
@@ -1519,18 +1766,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Bán tài sản trí tuệ cứu hãng xe nhưng chôn vùi giấc mơ vũ trụ",
+       "text": "Tài khoản xe điện đầy lại trong khi Mara ôm thùng đồ cá nhân bước khỏi nhà chứa máy bay tối đèn."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Promise Mara one final launch, funded from the car's marketing budget.",
      "artObj": "stage_mic",
      "outcome": "o2",
      "label": "Hứa với Mara một lần phóng cuối, tài trợ từ ngân sách marketing của xe.",
-     "tradeoff": "Hứa với Mara một lần phóng cuối, tài trợ từ ngân sách marketing của xe.",
+     "tradeoff": "Tặng đội tên lửa một cơ hội cuối cùng, làm căng ngân sách tung sản phẩm xe.",
      "deltas": {},
      "next": "b4",
      "outcomes": [
@@ -1553,8 +1799,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Dùng ngân sách tiếp thị xe tài trợ cho lần phóng cuối đầy vinh quang",
+       "text": "Chuyển tiền quảng cáo xe sang cứu vụ phóng cuối vừa tri ân đội ngũ tên lửa vừa tạo tiếng vang toàn cầu cho xe điện."
       },
       {
        "id": "o2_2",
@@ -1575,18 +1821,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Rút tiền tiếp thị làm hụt chiến dịch đặt trước xe điện",
+       "text": "Cứu được chuyến bay cuối cho Mara nhưng trưởng phòng kinh doanh cảnh báo đơn đặt hàng xe quý 1 sụt giảm."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Ask Priya to reforecast and buy a week before deciding.",
      "artObj": "dual_clock",
      "outcome": "o1",
      "label": "Nhờ Priya dự báo lại và mua thêm một tuần trước khi quyết.",
-     "tradeoff": "Nhờ Priya dự báo lại và mua thêm một tuần trước khi quyết.",
+     "tradeoff": "Tính lại sổ sách rõ ràng trước khi cắt giảm sâu, đốt thêm một tuần tiền mặt.",
      "deltas": {},
      "next": "b3a",
      "outcomes": [
@@ -1609,8 +1854,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Rà soát dự báo tài chính phát hiện khoản tiết kiệm bất ngờ",
+       "text": "Dành một tuần tính toán lại giúp Priya tìm ra 4 triệu USD tiền cọc thiết bị có thể giãn tiến độ thanh toán."
       },
       {
        "id": "o3_2",
@@ -1631,10 +1876,43 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Trì hoãn một tuần đốt thêm tiền mà không làm hài lòng bên nào",
+       "text": "Chờ báo cáo mới làm mất thêm một tuần chi phí cố định trong khi cả Halden lẫn Mara đều mất kiên nhẫn."
       }
      ]
+    },
+    {
+     "id": "c4",
+     "label": "Rút hạn mức tín dụng cầu nối nhờ đường băng tiền mặt còn đủ",
+     "tradeoff": "Tận dụng lượng tiền mặt còn lại để mở cầu nối ngắn hạn mà không phải bán rẻ sáng chế.",
+     "if": {
+      "min": {
+       "cash_runway": 52
+      }
+     },
+     "deltas": {
+      "cash_runway": 8,
+      "time_pressure": 5,
+      "team_loyalty": 3
+     },
+     "zone": "ledger",
+     "action": "work_laptop",
+     "mood": "dawn",
+     "actorMode": "solo",
+     "prop": "coin_stack",
+     "artObj": "shield_boundary",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Khoản cầu nối đủ trả lương thứ Sáu",
+       "text": "Lượng tiền mặt còn lại thuyết phục được bên tín dụng, kéo thêm thời gian sống cho cả hai nhà máy.",
+       "deltas": {},
+       "next": "b3a"
+      }
+     ],
+     "next": "b3a"
     }
    ],
    "outcomes": {
@@ -1674,7 +1952,7 @@
     }
    ],
    "scene": {
-    "caption": "b2a"
+    "caption": "Cuộc thanh lọc ở nhà chứa"
    },
    "why": {
     "text": "",
@@ -1686,18 +1964,21 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "b2a"
+   "title": "Cuộc thanh lọc ở nhà chứa",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "b2b": {
    "narrative": "Halden Voss trì hoãn vòng gọi vốn, đòi một ghế trong hội đồng quản trị và định giá thấp hơn. Priya giữ quỹ lương bằng một sợi chỉ trong khi vợ cũ của Elan để lại tin nhắn thoại về khoản dàn xếp. Ở cổng sân bay, Mara chặn anh: đội tên lửa cuối cùng sẽ từ chức nếu anh không trả lời.",
    "choices": [
     {
      "id": "c1",
-     "text": "Accept Halden's terms to close the round now.",
      "artObj": "offer_letter",
      "outcome": "o1",
      "label": "Chấp nhận điều khoản của Halden để chốt vòng ngay.",
-     "tradeoff": "Chấp nhận điều khoản của Halden để chốt vòng ngay.",
+     "tradeoff": "Bảo đảm tiền sống sót tối nay, trao cho Halden quyền kiểm soát và pha loãng sâu.",
      "deltas": {},
      "next": "b3a",
      "outcomes": [
@@ -1720,8 +2001,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Chấp nhận điều khoản khắt khe của Halden để giữ sáng đèn nhà máy",
+       "text": "Nhượng bộ ghế hội đồng và định giá thấp giúp vòng vốn khép lại ngay đêm nay, bảo toàn việc làm cho xưởng xe."
       },
       {
        "id": "o1_2",
@@ -1742,18 +2023,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Gói cứu trợ trao quyền điều phối hội đồng vào tay Halden Voss",
+       "text": "Cứu được VoltaMotors khỏi phá sản nhưng biến Halden thành người nắm quyền lực thực sự phía sau ghế CEO."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Walk from Halden and pitch a rival fund tonight.",
      "artObj": "compass_node",
      "outcome": "o2",
      "label": "Rời Halden và chào quỹ đối thủ tối nay.",
-     "tradeoff": "Rời Halden và chào quỹ đối thủ tối nay.",
+     "tradeoff": "Từ chối điều khoản chèn ép vì nguyên tắc, đặt cược vào buổi chào quỹ xuyên đêm.",
      "deltas": {},
      "next": "b4",
      "outcomes": [
@@ -1776,8 +2056,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Bỏ Halden đi thuyết trình xuyên đêm mang về gói vốn công bằng hơn",
+       "text": "Đứng dậy rời bàn đàm phán và gọi vốn quỹ đối thủ tới 4 giờ sáng giúp bạn giữ nguyên quyền biểu quyết."
       },
       {
        "id": "o2_2",
@@ -1798,18 +2078,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Thuyết trình xuyên đêm thất bại buộc quay lại với điều kiện tệ hơn",
+       "text": "Rời bàn đàm phán mà không chốt được quỹ mới khiến bạn phải chấp nhận điều khoản khắt khe hơn vào chiều hôm sau."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Ask Priya to bridge payroll with personal cash.",
      "artObj": "runway_ledger",
      "outcome": "o1",
      "label": "Nhờ Priya bắc cầu lương bằng tiền cá nhân.",
-     "tradeoff": "Nhờ Priya bắc cầu lương bằng tiền cá nhân.",
+     "tradeoff": "Bảo vệ cấu trúc cổ phần, dồn gánh nặng tài chính cá nhân lên vai Priya.",
      "deltas": {},
      "next": "b3a",
      "outcomes": [
@@ -1832,8 +2111,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Priya dùng tiền cá nhân ứng lương giúp giữ nguyên cấu trúc cổ phần",
+       "text": "Sự hy sinh tài chính của Priya giúp tránh pha loãng cổ phần, đặt món nợ ân tình nặng trĩu lên vai bạn."
       },
       {
        "id": "o3_2",
@@ -1854,8 +2133,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Đẩy gánh nặng tiền lương lên vai CFO tạo áp lực tinh thần nặng nề",
+       "text": "Bảo vệ được cổ phần nhưng nhìn Priya mạo hiểm tài sản riêng cho công ty khiến không khí ban điều hành ngột ngạt."
       }
      ]
     }
@@ -1897,7 +2176,7 @@
     }
    ],
    "scene": {
-    "caption": "b2b"
+    "caption": "Ép định giá từ Halden"
    },
    "why": {
     "text": "",
@@ -1909,18 +2188,21 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "b2b"
+   "title": "Ép định giá từ Halden",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "b3a": {
    "narrative": "Vòng gọi vốn khép lại, nhưng Halden Voss giờ kiểm soát hội đồng quản trị và Priya báo cáo tốc độ đốt tiền vẫn vượt dòng tiền. Mara gửi bức ảnh cuối cùng từ nhà chứa máy bay đã đóng cửa, tên lửa cuối cùng bị bán làm phế liệu. Elan phải quyết định công ty xe sẽ trở thành gì, và anh trở thành ai bên trong nó.",
    "choices": [
     {
      "id": "c1",
-     "text": "Announce a public launch date and stake his name on it.",
      "artObj": "stage_mic",
      "outcome": "o1",
      "label": "Công bố ngày ra mắt công khai và đặt tên mình vào đó.",
-     "tradeoff": "Công bố ngày ra mắt công khai và đặt tên mình vào đó.",
+     "tradeoff": "Thúc đẩy niềm tin thị trường bằng mốc cứng, không còn chỗ cho chậm trễ.",
      "deltas": {},
      "next": "b4",
      "outcomes": [
@@ -1943,8 +2225,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Công bố ngày ra mắt cứng thu hút hàng chục nghìn đơn đặt cọc",
+       "text": "Đặt uy tín cá nhân vào mốc giao xe cụ thể giúp thu về lượng lớn tiền đặt cọc trong 48 giờ, tiếp thêm dòng tiền."
       },
       {
        "id": "o1_2",
@@ -1965,18 +2247,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Mốc ra mắt công khai đẩy nhà máy vào guồng tăng ca kiệt sức",
+       "text": "Hứa ngày giao xe giúp tăng đặt cọc nhưng ép kỹ sư làm việc 100 giờ mỗi tuần không có chỗ cho sai sót."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Quietly sell personal shares to extend runway.",
      "artObj": "stock_candle",
      "outcome": "o2",
      "label": "Lặng lẽ bán cổ phần cá nhân để kéo dài đường băng.",
-     "tradeoff": "Lặng lẽ bán cổ phần cá nhân để kéo dài đường băng.",
+     "tradeoff": "Kéo dài đường băng không qua hội đồng, nhưng bán cổ phần dễ gây nghi ngờ.",
      "deltas": {},
      "next": "b4",
      "outcomes": [
@@ -1999,8 +2280,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Bán bớt cổ phần cá nhân giúp kéo dài dòng tiền thêm sáu tháng",
+       "text": "Chuyển nhượng kín cổ phần riêng giúp nhà máy đủ tiền vận hành nửa năm mà không phải nhượng quyền cho Halden."
       },
       {
        "id": "o2_2",
@@ -2021,18 +2302,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Tin bán cổ phiếu sáng lập rò rỉ kích hoạt làn sóng bán khống",
+       "text": "Thu được tiền mặt nhưng hồ sơ công bố việc bán cổ phần khiến phe bán khống lập tức đánh sập giá cổ phiếu."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Hand the CEO title to Halden's pick and stay as founder.",
      "artObj": "handshake_split",
      "outcome": "o1",
      "label": "Trao chức CEO cho người Halden chọn và ở lại làm nhà sáng lập.",
-     "tradeoff": "Trao chức CEO cho người Halden chọn và ở lại làm nhà sáng lập.",
+     "tradeoff": "Giành được hậu thuẫn vận hành điềm tĩnh, lùi xuống vị trí thứ yếu tại công ty mình.",
      "deltas": {},
      "next": "b4",
      "outcomes": [
@@ -2055,8 +2335,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Chuyển ghế CEO cho người của Halden giúp ổn định chuỗi cung ứng",
+       "text": "Lùi về vai trò kiến trúc sư trưởng giúp xoa dịu hội đồng và khôi phục hạn mức tín dụng từ nhà cung cấp."
       },
       {
        "id": "o3_2",
@@ -2077,8 +2357,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Nhường ghế điều hành cứu công ty nhưng mang lại nỗi cay đắng",
+       "text": "VoltaMotors đi vào quỹ đạo ổn định dưới tay CEO mới, còn bạn trở thành người ngoài ngay tại nơi mình lập nghiệp."
       }
      ]
     }
@@ -2120,7 +2400,7 @@
     }
    ],
    "scene": {
-    "caption": "b3a"
+    "caption": "Nguy cơ mất quyền hội đồng"
    },
    "why": {
     "text": "",
@@ -2132,18 +2412,33 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "b3a"
+   "title": "Nguy cơ mất quyền hội đồng",
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ],
+   "deadline": "24 giờ",
+   "variants": [
+    {
+     "id": "b3a_v1",
+     "if": {
+      "max": {
+       "cash_runway": 48
+      }
+     },
+     "title": "Nguy cơ mất quyền hội đồng (Áp lực cao)"
+    }
+   ]
   },
   "b4": {
    "narrative": "Bình minh ló rạng trên nhà máy khi chiếc sedan VoltaMotors đầu tiên lăn bánh khỏi dây chuyền. Priya đọc to con số quỹ đệm. Halden Voss mỉm cười từ bàn hội đồng quản trị. Lá thư từ chức của Mara nằm chưa mở trên bàn Elan, và nhà chứa máy bay tên lửa tối om phía sau anh.",
    "choices": [
     {
      "id": "c1",
-     "text": "Drive the first car to Mara's house and apologize.",
      "artObj": "wedding_rings",
      "outcome": "o1",
      "label": "Lái chiếc xe đầu tiên đến nhà Mara và xin lỗi.",
-     "tradeoff": "Lái chiếc xe đầu tiên đến nhà Mara và xin lỗi.",
+     "tradeoff": "Thể hiện sự khiêm nhường và thành quả thực tế, nhưng khó xóa hết tháng ngày vắng mặt.",
      "deltas": {},
      "next": "@end",
      "outcomes": [
@@ -2166,8 +2461,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Lái chiếc xe đầu tiên tới nhà Mara xin lỗi làm dịu nỗi đau cũ",
+       "text": "Đỗ chiếc xe số 001 trước cửa không mở lại được xưởng tên lửa, nhưng Mara khẽ chạm tay lên nắp capo và chúc mừng bạn."
       },
       {
        "id": "o1_2",
@@ -2188,18 +2483,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Lời xin lỗi bên chiếc xe mới nhận lại cái gật đầu lạnh nhạt",
+       "text": "Mara nhìn chiếc xe mới đầy nỗ lực của bạn, nhưng vẫn lặng lẽ trả lại chìa khóa nhà chứa tên lửa và khép cửa."
       }
      ]
     },
     {
      "id": "c2",
-     "text": "Call an all-hands and promise the car will fund the next rocket.",
      "artObj": "stage_mic",
      "outcome": "o2",
      "label": "Gọi họp toàn công ty và hứa xe sẽ tài trợ tên lửa tiếp theo.",
-     "tradeoff": "Gọi họp toàn công ty và hứa xe sẽ tài trợ tên lửa tiếp theo.",
+     "tradeoff": "Giữ lửa ước mơ cho kỹ sư, đối mặt rủi ro hứa quá tầm khi dòng tiền còn mỏng.",
      "deltas": {},
      "next": "@end",
      "outcomes": [
@@ -2222,8 +2516,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Lời hứa dùng lợi nhuận xe nuôi lại tên lửa thổi bùng tinh thần",
+       "text": "Cam kết trước toàn thể nhân viên rằng thành công của VoltaMotors sẽ hồi sinh dự án vũ trụ nhận tràng pháo tay vang dội."
       },
       {
        "id": "o2_2",
@@ -2244,18 +2538,17 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Lời hứa lớn khiến Halden nhíu mày nhắc nhở khoản nợ khổng lồ",
+       "text": "Khích lệ tinh thần nhân viên thành công nhưng Halden lạnh lùng nhắc rằng hãng xe vẫn đang gánh nợ hàng tỷ USD."
       }
      ]
     },
     {
      "id": "c3",
-     "text": "Stand alone on the overlook and let the past go.",
      "artObj": "split_heart_glass",
      "outcome": "o1",
      "label": "Đứng một mình trên điểm ngắm và buông bỏ quá khứ.",
-     "tradeoff": "Đứng một mình trên điểm ngắm và buông bỏ quá khứ.",
+     "tradeoff": "Tìm thấy bình yên sau bão tố, chấp nhận khép lại một chương đời.",
      "deltas": {},
      "next": "@end",
      "outcomes": [
@@ -2278,8 +2571,8 @@
          "add": 15
         }
        ],
-       "title": "Thế chủ động tạm giữ vững: b4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Đứng một mình trên đài ngắm bình minh tìm thấy sự thanh thản",
+       "text": "Nhìn chiếc xe đầu tiên lăn bánh dưới thung lũng, bạn cuối cùng cũng tha thứ cho mình vì đã chọn sinh tồn thay vì hoàn hảo."
       },
       {
        "id": "o3_2",
@@ -2300,8 +2593,8 @@
          "add": -10
         }
        ],
-       "title": "Lực cản bất ngờ xuất hiện: b4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Chiến thắng cô độc lúc bình minh nặng nề hơn cả thất bại",
+       "text": "Bạn cứu được VoltaMotors khỏi bờ vực, nhưng đứng một mình với lá đơn từ chức chưa mở của Mara cho thấy cái giá của tồn tại."
       }
      ]
     }
@@ -2343,7 +2636,7 @@
     }
    ],
    "scene": {
-    "caption": "b4"
+    "caption": "Chiếc sedan đầu tiên xuất xưởng"
    },
    "why": {
     "text": "",
@@ -2355,7 +2648,10 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "b4"
+   "title": "Chiếc sedan đầu tiên xuất xưởng",
+   "mechanic": [
+    "risk_management"
+   ]
   },
   "c1": {
    "id": "c1",
@@ -2393,8 +2689,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Thế chủ động tạm giữ vững: c2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Khóa an toàn quỹ 10 triệu USD cho gia đình trước cơn bão",
+       "text": "Ký tách biệt 10 triệu USD ngay tại bàn làm việc giúp bảo vệ vững chắc tương lai gia đình trước mọi biến động."
       },
       {
        "id": "o1_2",
@@ -2415,11 +2711,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: c2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Quỹ bảo vệ gia đình làm đội ngũ Victor Hale đòi ghế CEO",
+       "text": "Giữ được 10 triệu USD cho người thân nhưng phía Victor Hale lấy đó làm cớ ép bạn giao lại chức tổng giám đốc."
       }
      ],
-     "tradeoff": "Ký quỹ phong tỏa 10 triệu đô trước",
+     "tradeoff": "Bảo vệ an toàn gia đình trước bão, thu hẹp dư địa xoay xở cho hai công ty.",
      "deltas": {},
      "next": "c2a"
     },
@@ -2447,8 +2743,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Thế chủ động tạm giữ vững: c2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Dana đàm phán gỡ bỏ các điều khoản truy đòi cá nhân khắc nghiệt",
+       "text": "Gọi Dana thương lượng trước giúp loại bỏ những điều khoản trói buộc tài sản cá nhân trước hạn chót Giáng sinh."
       },
       {
        "id": "o2_2",
@@ -2469,11 +2765,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: c2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Kéo dài thương lượng khiến nhà cung cấp dọa cắt hàng dịp Giáng sinh",
+       "text": "Kỳ kèo từng câu chữ pháp lý làm mất thời gian khi các nhà cung cấp dọa ngừng giao linh kiện ngay trước lễ."
       }
      ],
-     "tradeoff": "Gọi Dana để đàm phán lại điều khoản",
+     "tradeoff": "Thử nắn lại điều khoản với nhà đầu tư, làm chậm dòng tiền giải cứu khẩn cấp.",
      "deltas": {},
      "next": "c2b"
     },
@@ -2501,8 +2797,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Thế chủ động tạm giữ vững: c2a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Lời khuyên điềm tĩnh của mẹ giúp xác định lại điều quan trọng nhất",
+       "text": "Dừng lại nghe mẹ nói giữa cơn bão giúp bạn nhớ ra công ty có thể dựng lại, còn gia đình đổ vỡ thì không."
       },
       {
        "id": "o3_2",
@@ -2523,11 +2819,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: c2b",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Chần chừ hỏi ý kiến gia đình mất 12 giờ, Hale tăng thêm yêu sách",
+       "text": "Dành thời gian bàn bạc với mẹ giúp vững tâm nhưng khiến Victor Hale nhân cơ hội đòi thêm một ghế hội đồng."
       }
      ],
-     "tradeoff": "Trì hoãn và hỏi ý mẹ",
+     "tradeoff": "Lắng nghe người thân trước tiên, mất đà trong khi đồng hồ trả lương vẫn chạy.",
      "deltas": {},
      "next": "c2a"
     }
@@ -2542,7 +2838,7 @@
     }
    ],
    "scene": {
-    "caption": "c1"
+    "caption": "Hàng rào 10 triệu đô"
    },
    "why": {
     "text": "",
@@ -2554,7 +2850,32 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "c1"
+   "title": "Hàng rào 10 triệu đô",
+   "mechanic": [
+    "resource_allocation",
+    "time_pressure"
+   ],
+   "deadline": "72 giờ",
+   "variants": [
+    {
+     "id": "v_ctrl",
+     "if": {
+      "profile": {
+       "identity_anchor": "control"
+      }
+     },
+     "title": "Quyền kiểm soát trên dòng ký",
+     "narrative": "Điều bạn sợ nhất luôn là mất quyền tự quyết hướng đi. Giờ đây bản điều khoản cứu trợ đòi chiếc ghế CEO để đổi lấy bảng lương cho cả hai công ty và hàng rào 10 triệu đô."
+    },
+    {
+     "id": "v_dep",
+     "if": {
+      "flag": "p_has_dependents"
+     },
+     "title": "Trách nhiệm gia đình trên vai",
+     "narrative": "Khi có người thân dựa vào bạn, hàng rào 10 triệu đô giống một mái che cần thiết hơn là rút lui, dù việc nhường ghế CEO vẫn làm bạn chạnh lòng."
+    }
+   ]
   },
   "c2a": {
    "id": "c2a",
@@ -2592,8 +2913,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Thế chủ động tạm giữ vững: c3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Nhượng ghế CEO cứu sống cả hai công ty và giữ trọn việc làm",
+       "text": "Chấp nhận điều khoản của Hale cứu được cả hai doanh nghiệp cùng hàng nghìn nhân viên mà quỹ 10 triệu USD vẫn nguyên vẹn."
       },
       {
        "id": "o1_2",
@@ -2614,11 +2935,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Gói giải cứu hoàn tất nhanh nhưng quyền lực sáng lập khép lại",
+       "text": "Tránh được phá sản tức thì, nhưng nhìn đội ngũ của Hale tiếp quản trụ sở mang lại cảm giác hụt hẫng sâu sắc."
       }
      ],
-     "tradeoff": "Chấp nhận điều khoản của Hale và trao chức",
+     "tradeoff": "Cứu sống cả hai doanh nghiệp và việc làm tối nay, đổi bằng chức danh CEO.",
      "deltas": {},
      "next": "c3a"
     },
@@ -2646,8 +2967,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Thế chủ động tạm giữ vững: c3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Đề xuất đồng CEO được chấp thuận giúp bạn giữ mảng sản phẩm",
+       "text": "Thuyết phục thành công cơ chế đồng điều hành giúp bạn tiếp tục phụ trách kỹ thuật và tên lửa trong khi phía Hale lo tài chính."
       },
       {
        "id": "o2_2",
@@ -2668,11 +2989,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Đòi đồng CEO khiến Hale nổi giận đóng cặp đứng dậy bỏ về",
+       "text": "Không chịu giao toàn quyền làm Hale sập cặp tài liệu bước ra cửa, khiến Dana phải vội vã chạy theo níu kéo."
       }
      ],
-     "tradeoff": "Đề xuất sắp xếp đồng CEO",
+     "tradeoff": "Giữ lại một phần tiếng nói điều hành, dễ khiến Hale rút lui vì chia quyền.",
      "deltas": {},
      "next": "c4"
     },
@@ -2700,8 +3021,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Thế chủ động tạm giữ vững: c3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Bỏ bàn đàm phán gọi cho Mira khơi dậy nỗ lực phóng tên lửa độc lập",
+       "text": "Từ chối cúi đầu trước Hale và gọi cho Mira giúp thổi bùng quyết tâm của đội ngũ OrbitalX cho lần phóng cuối."
       },
       {
        "id": "o3_2",
@@ -2722,11 +3043,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Rời cuộc họp giữ cái tôi khiến VoltaMotors đối mặt vỡ nợ",
+       "text": "Chọn sát cánh với Mira giữ được chức danh CEO nhưng làm hãng xe lập tức trễ hạn thanh toán nợ ngân hàng."
       }
      ],
-     "tradeoff": "Bỏ đi và gọi Mira ở OrbitalX",
+     "tradeoff": "Từ chối nhường quyền kiểm soát, đặt hết hy vọng vào phép màu ở OrbitalX.",
      "deltas": {},
      "next": "c3a"
     }
@@ -2741,7 +3062,7 @@
     }
    ],
    "scene": {
-    "caption": "c2a"
+    "caption": "Đổi chức danh lấy thanh khoản"
    },
    "why": {
     "text": "",
@@ -2753,7 +3074,11 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "c2a"
+   "title": "Đổi chức danh lấy thanh khoản",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "c2b": {
    "id": "c2b",
@@ -2791,8 +3116,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Thế chủ động tạm giữ vững: c3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Ký chuyển giao chức danh cứu sống lương công nhân lẫn bệ phóng",
+       "text": "Chấp nhận lùi bước giúp giữ dòng tiền cho cả hai công ty và bật đèn xanh cho chuyến bay thứ Sáu của Mira."
       },
       {
        "id": "o1_2",
@@ -2813,11 +3138,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Cứu được cả hai đứa con tinh thần nhưng bạn thành khách trong nhà mình",
+       "text": "Các đội ngũ đều an toàn nhưng bạn phải nhìn người khác ngồi vào chiếc ghế điều hành mình từng gây dựng."
       }
      ],
-     "tradeoff": "Ký trao chức để cứu cả hai công ty",
+     "tradeoff": "Giữ nguyên đội ngũ lương và đội phóng, lùi thành cổ đông trong chính ngôi nhà mình.",
      "deltas": {},
      "next": "c3a"
     },
@@ -2845,8 +3170,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Thế chủ động tạm giữ vững: c3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Khoảng thời gian hai tuần giúp kéo thêm nhà đầu tư cạnh tranh",
+       "text": "Giành được gói cầu nối hai tuần cho phép Dana mời thêm đối tác khác vào cuộc, giảm hẳn áp lực từ Hale."
       },
       {
        "id": "o2_2",
@@ -2867,11 +3192,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Trì hoãn hai tuần đẩy dòng tiền đến sát mép vực thanh khoản",
+       "text": "Kéo dài thời gian khiến tiền mặt cạn kiệt và các nhà cung cấp đồng loạt yêu cầu trả tiền mặt ngay khi giao hàng."
       }
      ],
-     "tradeoff": "Đòi cầu nối hai tuần trước khi ký",
+     "tradeoff": "Mua thêm hai tuần tìm quỹ thay thế, đẩy kỳ lương tới sát mép vỡ nợ.",
      "deltas": {},
      "next": "c4"
     },
@@ -2899,8 +3224,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Thế chủ động tạm giữ vững: c3a",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Mira giữ vững kỷ luật bệ phóng mà không làm nản lòng đội ngũ",
+       "text": "Đề nghị Mira tạm hoãn lịch phóng giúp tránh đốt tiền vội vàng trong lúc đội của Hale hoàn tất kiểm toán."
       },
       {
        "id": "o3_2",
@@ -2921,11 +3246,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Trì hoãn ngày phóng làm đội ngũ ngủ tại xưởng mất kiên nhẫn",
+       "text": "Hoãn bay tiết kiệm chi phí trên giấy nhưng thử thách giới hạn chịu đựng của các kỹ sư trực chiến nhiều tuần."
       }
      ],
-     "tradeoff": "Nhờ Mira trì hoãn quyết định phóng",
+     "tradeoff": "Giữ cơ hội phóng thêm ít lâu, thử thách tinh thần đội ngũ khi cạn tiền.",
      "deltas": {},
      "next": "c3a"
     }
@@ -2940,7 +3265,7 @@
     }
    ],
    "scene": {
-    "caption": "c2b"
+    "caption": "Kiểm toán giữa cuộc gọi ly hôn"
    },
    "why": {
     "text": "",
@@ -2952,7 +3277,11 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "c2b"
+   "title": "Kiểm toán giữa cuộc gọi ly hôn",
+   "mechanic": [
+    "info_discovery",
+    "multi_stage"
+   ]
   },
   "c3a": {
    "id": "c3a",
@@ -2990,8 +3319,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Ký hồ sơ cuối trước giờ bay, khóa chặt gói giải cứu an toàn",
+       "text": "Hoàn tất thủ tục ngay tại sân bay giúp đảm bảo tương lai cho cả hai doanh nghiệp và quỹ dự phòng gia đình."
       },
       {
        "id": "o1_2",
@@ -3012,11 +3341,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Chuyến bay sau bàn giao khép lại lặng lẽ kỷ nguyên sáng lập",
+       "text": "Mọi chủ nợ đều yên tâm và lịch trình trống trải trở lại, nhưng bước lên máy bay mang cảm giác cô đơn lạ thường."
       }
      ],
-     "tradeoff": "Lên chuyến bay và ký giấy tờ cuối",
+     "tradeoff": "Hoàn tất cuộc giải cứu gọn gàng, khóa chặt việc rời khỏi ghế chỉ huy.",
      "deltas": {},
      "next": "c4"
     },
@@ -3044,8 +3373,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Phê duyệt phóng lần cuối từ sân bay đưa OrbitalX lên quỹ đạo",
+       "text": "Gọi cho Mira bật lệnh khai hỏa ngay tại cổng bay mang lại chuyến bay chia tay rực rỡ nhất cho đội tên lửa."
       },
       {
        "id": "o2_2",
@@ -3066,11 +3395,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Tự ý lệnh phóng trước giờ bỏ phiếu khiến phe Hale nổi giận",
+       "text": "Cho phép khai hỏa trước khi hội đồng thông qua chọc giận các giám đốc mới và gây ra cuộc tranh cãi nảy lửa."
       }
      ],
-     "tradeoff": "Gọi Mira để cho phép lần phóng cuối",
+     "tradeoff": "Cho OrbitalX lần phóng cuối trước bàn giao, dễ chọc giận nhóm đầu tư mới.",
      "deltas": {},
      "next": "c4"
     },
@@ -3098,8 +3427,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Nỗ lực phút chót của Dana giữ lại được ghế chủ tịch sáng lập",
+       "text": "Nhờ Dana thương lượng lại điều khoản danh xưng giúp bạn giữ được vai trò chủ tịch danh dự thay vì ra đi tay trắng."
       },
       {
        "id": "o3_2",
@@ -3120,11 +3449,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Đòi sửa điều khoản tại sân bay suýt làm đổ vỡ toàn bộ thương vụ",
+       "text": "Yêu cầu mở lại đàm phán phút cuối khiến luật sư của Hale dọa rút toàn bộ tiền giải cứu ngay trên đường băng."
       }
      ],
-     "tradeoff": "Nhờ Dana đàm phán lại điều khoản chức danh",
+     "tradeoff": "Đấu tranh cho danh dự nhà sáng lập đến phút chót, đe dọa thỏa thuận mong manh.",
      "deltas": {},
      "next": "c4"
     }
@@ -3139,7 +3468,7 @@
     }
    ],
    "scene": {
-    "caption": "c3a"
+    "caption": "Lên máy bay với giấy bàn giao"
    },
    "why": {
     "text": "",
@@ -3151,7 +3480,12 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "c3a"
+   "title": "Lên máy bay với giấy bàn giao",
+   "mechanic": [
+    "conflict_resolution",
+    "delayed_consequence"
+   ],
+   "deadline": "24 giờ"
   },
   "c4": {
    "id": "c4",
@@ -3189,8 +3523,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Bàn giao đàng hoàng giữ trọn danh dự và quỹ 10 triệu USD",
+       "text": "Rời vị trí trong tư thế ngẩng cao đầu giúp bạn giữ được sự tôn trọng của nhân viên, uy tín cá nhân và an toàn tài chính."
       },
       {
        "id": "o1_2",
@@ -3211,11 +3545,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Lối ra êm đẹp nhường tay lái đứa con tinh thần cho người khác",
+       "text": "Mọi công việc và dự án đều sống sót, nhưng bạn phải học cách quen với sự tĩnh lặng khi không còn quyền điều hành."
       }
      ],
-     "tradeoff": "Chấp nhận bàn giao với phẩm giá",
+     "tradeoff": "Rời đi trong tư thế ngẩng cao đầu với 10 triệu USD an toàn, để người khác lái con tàu.",
      "deltas": {},
      "next": "@end"
     },
@@ -3243,8 +3577,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Bản phác thảo cùng Mira gieo mầm cho dự án trở lại tiếp theo",
+       "text": "Cùng Mira vẽ ý tưởng thế hệ mới bên tách cà phê sáng biến điểm kết thúc hôm nay thành khởi đầu cho màn tái xuất."
       },
       {
        "id": "o2_2",
@@ -3265,11 +3599,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Kế hoạch tái xuất sớm gây va chạm mới với hội đồng của Hale",
+       "text": "Vừa bàn ý tưởng mới với Mira đã khiến đội pháp lý của Hale gửi thư nhắc nhở về các ràng buộc hậu bàn giao."
       }
      ],
-     "tradeoff": "Soạn kế hoạch trở lại với Mira",
+     "tradeoff": "Gieo mầm kế hoạch trở lại cùng Mira, dễ va chạm với hội đồng của Hale.",
      "deltas": {},
      "next": "@end"
     },
@@ -3297,8 +3631,8 @@
         "cash_runway": 8,
         "time_pressure": -5
        },
-       "title": "Thế chủ động tạm giữ vững: c4",
-       "text": "Nước đi này giúp bạn giữ lợi thế trước mắt, nhưng các bên liên quan đã bắt đầu tính toán nước cờ tiếp theo."
+       "title": "Gọi cho mẹ và khép lại thủ tục ly hôn giúp chữa lành vết thương cũ",
+       "text": "Gọi điện về cho mẹ và hoàn tất giấy tờ giúp bạn bước ra khỏi áp lực con số để kết nối lại với cuộc sống thật."
       },
       {
        "id": "o3_2",
@@ -3319,11 +3653,11 @@
         "time_pressure": -7,
         "reputation": 6
        },
-       "title": "Lực cản bất ngờ xuất hiện: c4",
-       "text": "Phản ứng ngược ập đến sớm hơn dự tính, làm lộ rõ điểm yếu buộc bạn phải xử lý ngay."
+       "title": "Gia đình bình yên nhưng phía trước là đường chân trời đơn độc",
+       "text": "Khép lại trọn vẹn mọi ràng buộc gia đình và pháp lý, bạn đứng trước bình minh yên ả với câu hỏi về chặng đường mới."
       }
      ],
-     "tradeoff": "Gọi mẹ và hoàn tất ly hôn",
+     "tradeoff": "Khép lại vết thương hôn nhân sòng phẳng, bước vào chân trời mới đầy ẩn số.",
      "deltas": {},
      "next": "@end"
     }
@@ -3338,7 +3672,7 @@
     }
    ],
    "scene": {
-    "caption": "c4"
+    "caption": "Từ nhà sáng lập thành cổ đông"
    },
    "why": {
     "text": "",
@@ -3350,7 +3684,106 @@
     "money",
     "elan_split_bet"
    ],
-   "title": "c4"
+   "title": "Từ nhà sáng lập thành cổ đông",
+   "mechanic": [
+    "risk_management"
+   ]
+  },
+  "es_sh_margin": {
+   "id": "es_sh_margin",
+   "chapter": "Biến cố thế giới · Sức ép chủ nợ",
+   "title": "Nhà cung cấp đòi bảo lãnh tài sản cá nhân",
+   "narrative": "Nhà cung cấp pin lớn nhất của VoltaMotors đóng băng giao hàng trừ khi Elan ký bảo lãnh cá nhân 12 triệu USD trước 5 giờ chiều. Dana cảnh báo đặt bút ký sẽ phơi bày pháo đài tài sản riêng còn lại.",
+   "prompt": "Bạn có thế chấp tài sản cá nhân để giữ dây chuyền chạy không?",
+   "scene": {
+    "caption": "Màn hình sổ cái phát sáng trong xưởng thử nghiệm khi yêu cầu từ nhà cung cấp tới."
+   },
+   "why": {
+    "text": "Khi tín dụng doanh nghiệp cạn kiệt, đối tác thường thử giới hạn cam kết cá nhân của nhà sáng lập.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "ledger",
+   "action": "talk_table",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Ký bảo lãnh cá nhân để giải phóng lô pin ngay",
+     "tradeoff": "Giữ dây chuyền lắp ráp chạy tuần này, phơi bày trực tiếp tài sản riêng.",
+     "deltas": {
+      "team_loyalty": 6,
+      "cash_runway": 4,
+      "personal_fortress": -9
+     },
+     "flags": [
+      "collateral_pledged"
+     ],
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "Xe chở pin vào xưởng VoltaMotors lúc chạng vạng",
+       "text": "Công nhân reo mừng khi hàng về, dù luật sư nhắc bạn không còn lá chắn riêng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "Nhà cung cấp vẫn giới hạn tín dụng hai tuần",
+       "text": "Dây chuyền chạy tiếp, nhưng mọi con ốc giờ gắn liền trách nhiệm cá nhân.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "Từ chối bảo lãnh riêng và đề nghị chứng quyền cổ phần",
+     "tradeoff": "Bảo vệ sàn an toàn gia đình, chấp nhận pha loãng và chậm giao hàng.",
+     "deltas": {
+      "personal_fortress": 6,
+      "reputation": -4,
+      "time_pressure": -5
+     },
+     "flags": [
+      "warrants_offered"
+     ],
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "Nhà cung cấp chấp nhận chứng quyền sau cuộc gọi căng thẳng",
+       "text": "Tiền tiết kiệm gia đình vẫn nguyên vẹn, đổi lại thêm tỷ lệ pha loãng.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "Lô pin trễ 48 giờ",
+       "text": "Dây chuyền tạm dừng ngắn để kỹ sư sắp xếp lại lịch lắp ráp.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -3775,5 +4208,90 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "es_sh_margin",
+   "before": "a3a"
+  },
+  {
+   "event": "es_sh_margin",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_es_sh_margin",
+   "eventId": "es_sh_margin",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ],
+ "profileEffects": [
+  {
+   "if": {
+    "profile": {
+     "risk_floor": "family"
+    }
+   },
+   "deltas": {
+    "personal_fortress": 10,
+    "cash_runway": -4
+   },
+   "flags": [
+    "family_floor_locked"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "risk_floor": "nothing"
+    }
+   },
+   "deltas": {
+    "personal_fortress": -8,
+    "cash_runway": 6
+   }
+  },
+  {
+   "if": {
+    "flag": "p_runway_tight"
+   },
+   "deltas": {
+    "cash_runway": -10,
+    "time_pressure": 8
+   }
+  },
+  {
+   "if": {
+    "flag": "p_runway_strong"
+   },
+   "deltas": {
+    "cash_runway": 10,
+    "personal_fortress": 5
+   }
+  },
+  {
+   "if": {
+    "flag": "p_has_dependents"
+   },
+   "deltas": {
+    "personal_fortress": -6,
+    "time_pressure": 6
+   }
+  }
+ ]
 }

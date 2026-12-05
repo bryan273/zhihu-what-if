@@ -77,7 +77,8 @@
      "uncertain",
      "Uncertain or volatile"
     ]
-   ]
+   ],
+   "pillar": "have"
   },
   {
    "id": "family_support",
@@ -97,7 +98,8 @@
      "none",
      "No family support available"
     ]
-   ]
+   ],
+   "pillar": "have"
   }
  ],
  "paths": [
@@ -276,6 +278,17 @@
        ],
        "next": "a2a"
       }
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "monthly_cashflow": -6,
+        "savings_buffer": -4
+       },
+       "title": "Mortgage rate & HOA assessment shock",
+       "text": "Two months after closing, an unexpected building assessment raises monthly carrying costs."
+      }
      ]
     },
     {
@@ -337,6 +350,12 @@
        ],
        "next": "a2a"
       }
+     ],
+     "flags": [
+      "inspected_building"
+     ],
+     "threatens": [
+      "financial_floor"
      ]
     },
     {
@@ -399,6 +418,81 @@
        ],
        "next": "a2b"
       }
+     ],
+     "threatens": [
+      "relationship_trust",
+      "financial_floor"
+     ]
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "p_runway_strong"
+       },
+       {
+        "profile": {
+         "family_support": "generous"
+        }
+       }
+      ]
+     },
+     "label": "Ring-fence a 12-month mortgage emergency reserve before buying furniture.",
+     "tradeoff": "Delays cozy upgrades for six months while locking downside protection for both of you.",
+     "lockReason": "Requires strong cash cushion or generous family backing.",
+     "deltas": {
+      "savings_buffer": 4,
+      "monthly_cashflow": 4,
+      "relationship_harmony": 4
+     },
+     "artObj": "mortgage_house",
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Reserve account calms mortgage jitters",
+       "text": "Seeing twelve months of payments locked in a separate account turns balcony nerves into steady relief.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 6,
+        "relationship_harmony": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Bare living room tests patience",
+       "text": "Your finances stay armored, though living with folding chairs sparks minor weekend grumbles.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": 8,
+        "relationship_harmony": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      }
      ]
     }
    ],
@@ -412,6 +506,33 @@
    "tags": [
     "money",
     "buy_rent"
+   ],
+   "mechanic": [
+    "resource_allocation",
+    "delayed_consequence"
+   ],
+   "deadline": "30d Closing",
+   "variants": [
+    {
+     "id": "v_unc",
+     "if": {
+      "profile": {
+       "income_trajectory": "uncertain"
+      }
+     },
+     "title": "Thirty Years on Shaky Ground",
+     "narrative": "Holding the new apartment key feels warm, yet your uncertain two-year income forecast turns every monthly mortgage note into a louder clock ticking in the background."
+    },
+    {
+     "id": "v_solo",
+     "if": {
+      "profile": {
+       "family_support": "none"
+      }
+     },
+     "title": "Every Coin Earned Alone",
+     "narrative": "Without family money behind the down payment, signing the loan stripped almost your entire cash cushion. Looking out from the balcony, pride and fragility sit side by side."
+    }
    ]
   },
   "a2a": {
@@ -620,6 +741,44 @@
        "next": "a4"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "label": "Refinance early using inspection & reserve leverage",
+     "tradeoff": "Locks lower monthly drag using verified savings cushion.",
+     "if": {
+      "any": [
+       {
+        "flag": "inspected_building"
+       },
+       {
+        "min": {
+         "savings_buffer": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "savings_buffer": 6,
+      "monthly_cashflow": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "compass",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Refinance trims monthly mortgage drag",
+       "text": "Your reserve buffer secures a cleaner rate reset before rates climb.",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
+     "next": "a3a"
     }
    ],
    "anim": [
@@ -632,6 +791,10 @@
    "tags": [
     "money",
     "buy_rent"
+   ],
+   "mechanic": [
+    "info_discovery",
+    "resource_allocation"
    ]
   },
   "a2b": {
@@ -1067,6 +1230,18 @@
    "tags": [
     "money",
     "buy_rent"
+   ],
+   "mechanic": [
+    "multi_stage"
+   ],
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "inspected_building"
+     },
+     "title": "The Long Middle (Prepared)"
+    }
    ]
   },
   "a4": {
@@ -1494,6 +1669,67 @@
        "next": "b2b"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "label": "Automate index transfers the exact morning rent clears.",
+     "tradeoff": "Turns renting into disciplined wealth building, leaving less discretionary travel cash.",
+     "lockReason": "Requires strong starting cash cushion.",
+     "deltas": {
+      "savings_buffer": 6,
+      "time_freedom": 4
+     },
+     "artObj": "stock_candle",
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Automated ledger removes monthly debate",
+       "text": "Both of you watch liquid investments compound automatically without arguing over every purchase.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 8,
+        "relationship_harmony": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Tighter monthly budget feels austere",
+       "text": "Portfolio balances climb steadily, though skipping two holiday trips prompts a candid check-in.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": 6,
+        "time_freedom": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
     }
    ],
    "anim": [
@@ -1506,6 +1742,24 @@
    "tags": [
     "money",
     "buy_rent"
+   ],
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "Keeping Cash Alive",
+     "narrative": "Signing a flexible lease protects your thin cash cushion from vanishing into illiquid concrete. Still, watching property headlines over coffee makes it harder not to second-guess."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "title": "Liquidity With Leverage",
+     "narrative": "With a strong cash reserve ready to deploy into liquid assets, renting feels deliberate rather than forced. Your partner wonders aloud how long both of you want to stay mobile."
+    }
    ]
   },
   "b2a": {
@@ -2494,6 +2748,9 @@
        ],
        "next": "c2a"
       }
+     ],
+     "threatens": [
+      "autonomy"
      ]
     },
     {
@@ -2632,6 +2889,26 @@
    "tags": [
     "money",
     "buy_rent"
+   ],
+   "variants": [
+    {
+     "id": "v_grow",
+     "if": {
+      "profile": {
+       "income_trajectory": "growing"
+      }
+     },
+     "title": "Betting on Two Rising Curves",
+     "narrative": "With promotions on your two-year horizon, pausing house shopping feels backed by math. Yet waiting 24 months still tests whether your partner shares the same patience."
+    },
+    {
+     "id": "v_dep",
+     "if": {
+      "flag": "p_has_dependents"
+     },
+     "title": "Two Years Under Family Expectations",
+     "narrative": "When dependents rely on your household stability, a 24-month wait invites constant questions from relatives about school zones and settled roots."
+    }
    ]
   },
   "c2a": {
@@ -3520,6 +3797,94 @@
     "money",
     "buy_rent"
    ]
+  },
+  "br_sh_rate": {
+   "id": "br_sh_rate",
+   "chapter": "World Event · Rate Shift",
+   "title": "Unexpected Local Property Tax Reassessment",
+   "narrative": "Local authorities announce a neighborhood reassessment that nudges annual ownership taxes upward while rental listings in the district tighten.",
+   "prompt": "How do you adjust your housing budget?",
+   "scene": {
+    "caption": "Home desk lit by lamp as property tax notice sits beside a calculator."
+   },
+   "why": {
+    "text": "Housing commitments interact with policy shifts beyond your control.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "home_desk",
+   "action": "look_horizon",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Build a dedicated maintenance reserve immediately",
+     "tradeoff": "Protects cash stability, trimming weekend leisure.",
+     "deltas": {
+      "savings_buffer": 5,
+      "time_freedom": -3
+     },
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "Reserve absorbs the tax bump smoothly",
+       "text": "Setting cash aside early keeps your monthly budget predictable.",
+       "baseWeight": 65,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "Reserve absorbs the tax bump smoothly.",
+       "text": "Setting cash aside early keeps your monthly budget predictable.",
+       "baseWeight": 35,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "Take extra consulting hours to offset the tax",
+     "tradeoff": "Offsets cash drag fast, testing relationship energy.",
+     "deltas": {
+      "monthly_cashflow": 6,
+      "relationship_harmony": -4
+     },
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "Extra income covers the reassessment",
+       "text": "Cash stays green, though shared evenings shrink.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "Extra income covers the reassessment.",
+       "text": "Cash stays green, though shared evenings shrink.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -3744,5 +4109,95 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "br_sh_rate",
+   "before": "a3a"
+  },
+  {
+   "event": "br_sh_rate",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_br_sh_rate",
+   "eventId": "br_sh_rate",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ],
+ "profileEffects": [
+  {
+   "if": {
+    "profile": {
+     "income_trajectory": "growing"
+    }
+   },
+   "deltas": {
+    "monthly_cashflow": 8,
+    "career_growth": 6
+   }
+  },
+  {
+   "if": {
+    "profile": {
+     "income_trajectory": "uncertain"
+    }
+   },
+   "deltas": {
+    "monthly_cashflow": -8,
+    "savings_buffer": -6
+   },
+   "flags": [
+    "fragile_income"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "family_support": "generous"
+    }
+   },
+   "deltas": {
+    "savings_buffer": 12
+   }
+  },
+  {
+   "if": {
+    "profile": {
+     "family_support": "none"
+    }
+   },
+   "deltas": {
+    "savings_buffer": -10
+   },
+   "flags": [
+    "solo_downpayment"
+   ]
+  },
+  {
+   "if": {
+    "flag": "p_has_dependents"
+   },
+   "deltas": {
+    "monthly_cashflow": -6,
+    "time_freedom": -6
+   }
+  }
+ ]
 }

@@ -77,7 +77,8 @@
      "uncertain",
      "Không chắc chắn hoặc biến động"
     ]
-   ]
+   ],
+   "pillar": "have"
   },
   {
    "id": "family_support",
@@ -97,7 +98,8 @@
      "none",
      "Không có hỗ trợ từ gia đình"
     ]
-   ]
+   ],
+   "pillar": "have"
   }
  ],
  "paths": [
@@ -276,6 +278,17 @@
        ],
        "next": "a2a"
       }
+     ],
+     "delayedEffects": [
+      {
+       "afterSteps": 2,
+       "deltas": {
+        "monthly_cashflow": -6,
+        "savings_buffer": -4
+       },
+       "title": "Biến động phí bảo trì & lãi vay",
+       "text": "Hai tháng sau nhận nhà, khoản phí bảo trì phát sinh đẩy chi phí hằng tháng lên cao."
+      }
      ]
     },
     {
@@ -337,6 +350,12 @@
        ],
        "next": "a2a"
       }
+     ],
+     "flags": [
+      "inspected_building"
+     ],
+     "threatens": [
+      "financial_floor"
      ]
     },
     {
@@ -399,6 +418,81 @@
        ],
        "next": "a2b"
       }
+     ],
+     "threatens": [
+      "relationship_trust",
+      "financial_floor"
+     ]
+    },
+    {
+     "id": "c4",
+     "if": {
+      "any": [
+       {
+        "flag": "p_runway_strong"
+       },
+       {
+        "profile": {
+         "family_support": "generous"
+        }
+       }
+      ]
+     },
+     "label": "Khóa riêng quỹ dự phòng 12 tháng trả góp trước khi mua nội thất.",
+     "tradeoff": "Hoãn nâng cấp nhà cửa nửa năm để đổi lấy lớp bảo vệ vững chắc cho cả hai.",
+     "lockReason": "Cần quỹ tiền mặt vững hoặc hỗ trợ gia đình rộng rãi.",
+     "deltas": {
+      "savings_buffer": 4,
+      "monthly_cashflow": 4,
+      "relationship_harmony": 4
+     },
+     "artObj": "mortgage_house",
+     "zone": "night_apartment",
+     "action": "work_laptop",
+     "mood": "dusk",
+     "actorMode": "duo_close",
+     "prop": "coin_stack",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Tài khoản dự phòng làm dịu nỗi lo trả góp",
+       "text": "Nhìn 12 tháng tiền nhà nằm riêng giúp hai bạn yên tâm thực sự ngay từ đêm đầu tiên.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 6,
+        "relationship_harmony": 6
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Phòng khách trống thử thách sự kiên nhẫn",
+       "text": "Tài chính rất an toàn, dù việc dùng tạm bàn ghế gấp gây vài phàn nàn nhỏ cuối tuần.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": 8,
+        "relationship_harmony": -2
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "a2a"
+      }
      ]
     }
    ],
@@ -412,6 +506,33 @@
    "tags": [
     "money",
     "buy_rent"
+   ],
+   "mechanic": [
+    "resource_allocation",
+    "delayed_consequence"
+   ],
+   "deadline": "Chốt giao dịch 30 ngày",
+   "variants": [
+    {
+     "id": "v_unc",
+     "if": {
+      "profile": {
+       "income_trajectory": "uncertain"
+      }
+     },
+     "title": "Cầm chìa khóa trên nền thu nhập bấp bênh",
+     "narrative": "Cầm chìa khóa căn hộ mang lại cảm giác ấm áp, nhưng dự báo thu nhập hai năm tới chưa chắc chắn khiến mỗi kỳ trả góp trở thành tiếng đồng hồ đếm ngược."
+    },
+    {
+     "id": "v_solo",
+     "if": {
+      "profile": {
+       "family_support": "none"
+      }
+     },
+     "title": "Tự lực từng đồng đặt cọc",
+     "narrative": "Không có hỗ trợ tài chính từ gia đình, khoản đặt cọc vừa vét gần sạch quỹ dự phòng của hai người. Nhìn ra ban công đêm nay, niềm tự hào đi cùng nỗi mong manh."
+    }
    ]
   },
   "a2a": {
@@ -620,6 +741,44 @@
        "next": "a4"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "label": "Tái cấp vốn sớm nhờ hồ sơ thẩm định và dự phòng",
+     "tradeoff": "Dùng đệm tiết kiệm để khóa mức trả góp nhẹ hơn.",
+     "if": {
+      "any": [
+       {
+        "flag": "inspected_building"
+       },
+       {
+        "min": {
+         "savings_buffer": 54
+        }
+       }
+      ]
+     },
+     "deltas": {
+      "savings_buffer": 6,
+      "monthly_cashflow": 5
+     },
+     "zone": "home_desk",
+     "action": "talk_table",
+     "mood": "day",
+     "actorMode": "duo_tension",
+     "prop": "compass",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "baseWeight": 100,
+       "band": "high",
+       "title": "Tái cấp vốn giúp giảm áp lực dòng tiền",
+       "text": "Khoản dự phòng giúp bạn chốt mức lãi suất tốt hơn trước khi lãi tăng.",
+       "deltas": {},
+       "next": "a3a"
+      }
+     ],
+     "next": "a3a"
     }
    ],
    "anim": [
@@ -632,6 +791,10 @@
    "tags": [
     "money",
     "buy_rent"
+   ],
+   "mechanic": [
+    "info_discovery",
+    "resource_allocation"
    ]
   },
   "a2b": {
@@ -1067,6 +1230,18 @@
    "tags": [
     "money",
     "buy_rent"
+   ],
+   "mechanic": [
+    "multi_stage"
+   ],
+   "variants": [
+    {
+     "id": "a3a_v1",
+     "if": {
+      "flag": "inspected_building"
+     },
+     "title": "Chặng giữa dài (Đã chuẩn bị)"
+    }
    ]
   },
   "a4": {
@@ -1494,6 +1669,67 @@
        "next": "b2b"
       }
      ]
+    },
+    {
+     "id": "c4",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "label": "Tự động chuyển tiền đầu tư chỉ số ngay sáng trả tiền thuê nhà.",
+     "tradeoff": "Biến việc thuê nhà thành kỷ luật tích lũy, đổi lại giảm ngân sách chi tiêu du lịch.",
+     "lockReason": "Cần quỹ dự phòng ban đầu vững vàng.",
+     "deltas": {
+      "savings_buffer": 6,
+      "time_freedom": 4
+     },
+     "artObj": "stock_candle",
+     "zone": "cafe_table",
+     "action": "work_laptop",
+     "mood": "day",
+     "actorMode": "duo_close",
+     "prop": "laptop",
+     "outcomes": [
+      {
+       "id": "o4_1",
+       "title": "Lịch đầu tư tự động xóa bỏ tranh cãi hằng tháng",
+       "text": "Cả hai thấy tài sản thanh khoản tăng đều mà không phải bàn cãi từng khoản chi.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {
+        "savings_buffer": 8,
+        "relationship_harmony": 4
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_network_strong"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2a"
+      },
+      {
+       "id": "o4_2",
+       "title": "Ngân sách siết chặt hơi thiếu thoải mái",
+       "text": "Danh mục tăng tốt, nhưng việc cắt hai chuyến nghỉ dưỡng khiến hai người phải bàn lại.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {
+        "savings_buffer": 6,
+        "time_freedom": -3
+       },
+       "modifiers": [
+        {
+         "if": {
+          "flag": "p_runway_tight"
+         },
+         "add": 10
+        }
+       ],
+       "next": "b2b"
+      }
+     ]
     }
    ],
    "anim": [
@@ -1506,6 +1742,24 @@
    "tags": [
     "money",
     "buy_rent"
+   ],
+   "variants": [
+    {
+     "id": "v_tight",
+     "if": {
+      "flag": "p_runway_tight"
+     },
+     "title": "Giữ dòng tiền sống",
+     "narrative": "Ký hợp đồng thuê linh hoạt giúp khoản dự phòng mỏng không bị chôn chặt vào bê tông. Dù vậy, đọc tin bất động sản mỗi sáng vẫn dễ khiến lòng chùng xuống."
+    },
+    {
+     "id": "v_strong",
+     "if": {
+      "flag": "p_runway_strong"
+     },
+     "title": "Lợi thế thanh khoản chủ động",
+     "narrative": "Với khoản dự trữ vững vàng để đầu tư thanh khoản, việc thuê nhà giống một chiến lược chủ động hơn là bị động. Bạn đời hỏi khẽ hai người định giữ sự linh hoạt này bao lâu."
+    }
    ]
   },
   "b2a": {
@@ -2494,6 +2748,9 @@
        ],
        "next": "c2a"
       }
+     ],
+     "threatens": [
+      "autonomy"
      ]
     },
     {
@@ -2632,6 +2889,26 @@
    "tags": [
     "money",
     "buy_rent"
+   ],
+   "variants": [
+    {
+     "id": "v_grow",
+     "if": {
+      "profile": {
+       "income_trajectory": "growing"
+      }
+     },
+     "title": "Đặt cược vào đà tăng thu nhập",
+     "narrative": "Với triển vọng thăng tiến rõ trong hai năm tới, việc tạm hoãn mua nhà có cơ sở tính toán. Tuy nhiên, chờ 24 tháng vẫn thử thách sự kiên nhẫn của bạn đời."
+    },
+    {
+     "id": "v_dep",
+     "if": {
+      "flag": "p_has_dependents"
+     },
+     "title": "Hai năm chờ đợi dưới áp lực gia đình",
+     "narrative": "Khi có người phụ thuộc cần sự ổn định, việc chờ 24 tháng kéo theo nhiều câu hỏi từ họ hàng về trường học và chỗ ở lâu dài."
+    }
    ]
   },
   "c2a": {
@@ -3520,6 +3797,94 @@
     "money",
     "buy_rent"
    ]
+  },
+  "br_sh_rate": {
+   "id": "br_sh_rate",
+   "chapter": "Biến cố thế giới · Chính sách",
+   "title": "Thông báo định giá lại thuế nhà đất khu vực",
+   "narrative": "Chính quyền địa phương công bố định giá lại thuế sở hữu khu vực làm chi phí năm tăng nhẹ, trong khi nguồn nhà cho thuê cũng thắt chặt.",
+   "prompt": "Bạn điều chỉnh ngân sách nhà ở thế nào?",
+   "scene": {
+    "caption": "Bàn làm việc dưới ánh đèn cùng máy tính và thông báo thuế."
+   },
+   "why": {
+    "text": "Cam kết nhà ở luôn chịu tác động từ thay đổi chính sách ngoài tầm kiểm soát.",
+    "evidence": [
+     "e1",
+     "e2"
+    ]
+   },
+   "mechanic": [
+    "time_pressure",
+    "risk_management"
+   ],
+   "shock": true,
+   "stress": true,
+   "zone": "home_desk",
+   "action": "look_horizon",
+   "mood": "storm",
+   "choices": [
+    {
+     "id": "c1",
+     "label": "Lập ngay quỹ dự phòng bảo trì riêng",
+     "tradeoff": "Bảo vệ sự ổn định tiền mặt, giảm chi tiêu cuối tuần.",
+     "deltas": {
+      "savings_buffer": 5,
+      "time_freedom": -3
+     },
+     "outcomes": [
+      {
+       "id": "c1_1",
+       "title": "Quỹ dự phòng hấp thụ êm mức tăng thuế",
+       "text": "Để riêng tiền sớm giúp ngân sách hằng tháng luôn dễ đoán.",
+       "baseWeight": 65,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c1_2",
+       "title": "Quỹ dự phòng hấp thụ êm mức tăng thuế.",
+       "text": "Để riêng tiền sớm giúp ngân sách hằng tháng luôn dễ đoán.",
+       "baseWeight": 35,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    },
+    {
+     "id": "c2",
+     "label": "Nhận thêm việc tư vấn để bù khoản thuế",
+     "tradeoff": "Bù dòng tiền nhanh, thử thách thời gian cho quan hệ.",
+     "deltas": {
+      "monthly_cashflow": 6,
+      "relationship_harmony": -4
+     },
+     "outcomes": [
+      {
+       "id": "c2_1",
+       "title": "Thu nhập phụ bù trọn phần thuế tăng",
+       "text": "Dòng tiền giữ mức xanh, nhưng buổi tối bên nhau ít đi.",
+       "baseWeight": 60,
+       "band": "high",
+       "deltas": {},
+       "next": "@return"
+      },
+      {
+       "id": "c2_2",
+       "title": "Thu nhập phụ bù trọn phần thuế tăng.",
+       "text": "Dòng tiền giữ mức xanh, nhưng buổi tối bên nhau ít đi.",
+       "baseWeight": 40,
+       "band": "moderate",
+       "deltas": {},
+       "next": "@return"
+      }
+     ],
+     "next": "@return"
+    }
+   ]
   }
  },
  "endings": [
@@ -3744,5 +4109,95 @@
    ]
   }
  ],
- "stress": []
+ "stress": [
+  {
+   "event": "br_sh_rate",
+   "before": "a3a"
+  },
+  {
+   "event": "br_sh_rate",
+   "before": "b3a"
+  }
+ ],
+ "sharedEvents": [
+  {
+   "id": "se_br_sh_rate",
+   "eventId": "br_sh_rate",
+   "shock": true,
+   "before": [
+    "a3a",
+    "b3a"
+   ],
+   "baseChance": 0.22,
+   "modifiers": [
+    {
+     "if": {
+      "world": {
+       "market_climate": "tight"
+      }
+     },
+     "add": 0.14
+    }
+   ]
+  }
+ ],
+ "profileEffects": [
+  {
+   "if": {
+    "profile": {
+     "income_trajectory": "growing"
+    }
+   },
+   "deltas": {
+    "monthly_cashflow": 8,
+    "career_growth": 6
+   }
+  },
+  {
+   "if": {
+    "profile": {
+     "income_trajectory": "uncertain"
+    }
+   },
+   "deltas": {
+    "monthly_cashflow": -8,
+    "savings_buffer": -6
+   },
+   "flags": [
+    "fragile_income"
+   ]
+  },
+  {
+   "if": {
+    "profile": {
+     "family_support": "generous"
+    }
+   },
+   "deltas": {
+    "savings_buffer": 12
+   }
+  },
+  {
+   "if": {
+    "profile": {
+     "family_support": "none"
+    }
+   },
+   "deltas": {
+    "savings_buffer": -10
+   },
+   "flags": [
+    "solo_downpayment"
+   ]
+  },
+  {
+   "if": {
+    "flag": "p_has_dependents"
+   },
+   "deltas": {
+    "monthly_cashflow": -6,
+    "time_freedom": -6
+   }
+  }
+ ]
 }
