@@ -53,6 +53,7 @@ function app() {
     ai: { ok: false, zhihu: false, checked: false, v7: false }, srcs: {}, hots: {}, zd: { key: "", state: "idle", text: "" },
     setup: { step: 0, draft: {}, editingBlock: "", mobileProfileOpen: false }, stress: false, starting: null, roadErr: null, pend: {},
     beat: null, waitNext: false, hoverChoice: null, more: false, expPost: {},
+    timelineOpen: false, cardDrawer: "",
     concluding: false, receiptReveal: false, has3d: false, walking: false,
     ask: { open: false, msgs: [], q: "", busy: false },
     causal: { open: false, showCf: true, previewPathId: "A", tab: "map" },
@@ -345,6 +346,7 @@ function app() {
       this.menu = false; this.catMenu = false; this.ask.open = false; this.causal.open = false; this.evidenceDrawer.open = false;
       this.provFilter = "all"; this.beat = null; this.waitNext = false;
       this.hoverChoice = null; this.more = false; this.expPost = {}; this.receiptReveal = false;
+      this.timelineOpen = false; this.cardDrawer = "";
       this.customPath = Object.assign({}, this.customPath, { open: false, stage: "compose", err: "", suggestedPivot: "", busy: false, generated: null });
       if (name === "scenario" && this.hasCase) this.loadPublicUpdates(this.route.id);
       if ((name === "scenario" || name === "roads") && this.hasCase) {
@@ -361,6 +363,7 @@ function app() {
         if (E.ensureMemoryState) E.ensureMemoryState(this.kase, this.run);
         this.ask.msgs = [];
         this.syncContribForRun(this.run.id);
+        this.resetPlayCardScroll();
         if (this.run.status === "ended") {
           this.triggerReceiptReveal();
           if (this.kase.custom && !this.run.conclusion) this.loadConclusion();
@@ -486,6 +489,33 @@ function app() {
       return this.shortNarrative(text).length + 12 < String(text).trim().length;
     },
     icon(ind, size) { const kind = ART.kindOf(ind); return `<span class="si" style="color:${ART.COLOR[kind] || "#2563EB"}">${ART.icon(kind, size)}</span>`; },
+    statColor(ind, idx) {
+      const kind = ART && ART.kindOf ? ART.kindOf(ind) : "rise";
+      const map = {
+        coin: "#F59E0B",
+        clock: "#3B82F6",
+        check: "#10B981",
+        target: "#10B981",
+        book: "#818CF8",
+        door: "#A78BFA",
+        users: "#38BDF8",
+        heart: "#FB7185",
+        star: "#FBBF24",
+        rise: "#60A5FA",
+      };
+      const palette = ["#F59E0B", "#3B82F6", "#10B981", "#818CF8", "#38BDF8", "#FB7185"];
+      const inds = (this.kase && this.kase.indicators) || [];
+      const used = new Set();
+      for (let i = 0; i < inds.length; i++) {
+        const cur = inds[i];
+        const k = ART && ART.kindOf ? ART.kindOf(cur) : "rise";
+        let c = map[k] || palette[i % palette.length];
+        if (used.has(c)) c = palette.find((p) => !used.has(p)) || palette[i % palette.length];
+        used.add(c);
+        if (cur === ind || i === idx) return c;
+      }
+      return map[kind] || palette[(idx || 0) % palette.length];
+    },
     choiceThumb(c, idx) { return ART && ART.choiceThumb ? ART.choiceThumb(c, idx, this.choices()) : ""; },
     wiIcon() { return ART.wiIcon(); },
 
@@ -1780,7 +1810,7 @@ function app() {
       if (this.beat || this.waitNext) return;
       const k = this.kase, run = this.run, ev = this.ev(); if (!ev) return;
       const c = this.choices().find((x) => x.id === cid); if (!c) return;
-      this.hoverChoice = null; this.more = false; this.expPost = {};
+      this.hoverChoice = null; this.more = false; this.expPost = {}; this.cardDrawer = ""; this.timelineOpen = false;
 
       const curK = this.caseById(k.id);
       const defer = k.custom && c.next !== "@end";
@@ -1857,6 +1887,7 @@ function app() {
       }
 
       this.beat = beatObj;
+      this.resetPlayCardScroll();
       if (this.beat.wiBusy) {
         const myBeat = this.beat;
         const memSum = E.summarizeMemoryForAI ? E.summarizeMemoryForAI(curK, postRun) : null;
@@ -1887,7 +1918,8 @@ function app() {
         this.store.runs[next.id] = next; this.save();
       }
       this.beat = null;
-      this.hoverChoice = null; this.more = false;
+      this.hoverChoice = null; this.more = false; this.cardDrawer = ""; this.timelineOpen = false;
+      this.resetPlayCardScroll();
       if (this.run.status === "ended") {
         this.triggerReceiptReveal();
         if (_worldPlay) _worldPlay.walkTo("horizon_overlook", "look_horizon", "dawn");
@@ -1908,7 +1940,8 @@ function app() {
       }
       const ended = E.finishAtMilestone(this.kase, curRun);
       this.store.runs = Object.assign({}, this.store.runs, { [ended.id]: ended }); this.save();
-      this.beat = null; this.hoverChoice = null; this.more = false; this.walking = false;
+      this.beat = null; this.hoverChoice = null; this.more = false; this.walking = false; this.cardDrawer = ""; this.timelineOpen = false;
+      this.resetPlayCardScroll();
       this.triggerReceiptReveal();
       if (_worldPlay) _worldPlay.walkTo("horizon_overlook", "look_horizon", "dawn", this.kase.duo ? "duo_close" : "solo", "compass");
       if (this.kase.custom && this.ai.v7 && !ended.conclusion) this.loadConclusion();
@@ -2089,6 +2122,36 @@ function app() {
         done.push({ i: done.length, title: this.t("ending"), state: "end" });
       }
       return done;
+    },
+    timelineView() {
+      const allRaw = this.journey();
+      const real = allRaw.filter((n) => n.state !== "future").map((n, idx) => Object.assign({}, n, { stepNum: idx + 1 }));
+      const inline = real.length <= 3 ? real : [real[0], real[1], real[real.length - 1]];
+      const hiddenCount = Math.max(0, real.length - inline.length);
+      const showMore = hiddenCount > 0 || (this.hasRun && this.run.status === "active");
+      return { inline, all: real, hiddenCount, showMore };
+    },
+    hasCardContext() {
+      const ev = this.ev();
+      if (!ev) return false;
+      const p = this.pathOf(this.run);
+      const hasPrologue = this.run.history.length === 0 && p && p.prologue;
+      const hasProf = this.run.history.length === 0 && !!this.activeProfileView();
+      const hasMech = this.mechanicLabels(ev).length > 0;
+      const hasCast = !!this.castMembers();
+      const hasPersp = !!this.turnPerspective(ev);
+      return !!(hasPrologue || hasProf || hasMech || hasCast || hasPersp);
+    },
+    toggleCardDrawer(kind) {
+      this.cardDrawer = this.cardDrawer === kind ? "" : kind;
+    },
+    resetPlayCardScroll() {
+      if (this.$nextTick) {
+        this.$nextTick(() => {
+          const ov = document.querySelector(".play3d-overlay");
+          if (ov) ov.scrollTop = 0;
+        });
+      }
     },
     eventTitle(run, eid, vid) {
       const k = this.caseById(run.caseId); const ev = k && k.events[eid]; if (!ev) return eid;

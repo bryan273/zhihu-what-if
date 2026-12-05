@@ -1771,8 +1771,25 @@
     scene.background = new THREE.Color(m0.fog);
     scene.fog = new THREE.FogExp2(m0.fog, 0.015);
 
-    const w = el.clientWidth || 1280, h = el.clientHeight || 720;
+    const w = el.clientWidth || window.innerWidth || 1280, h = el.clientHeight || Math.max(480, (window.innerHeight || 720) - 56);
     const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 200);
+    let viewW = w;
+    const applyCameraFraming = (nw, nh) => {
+      viewW = nw;
+      camera.aspect = nw / nh;
+      if (nw >= 1024) {
+        // Reserve space for the right floating glass card (~400-460px + 16px margin)
+        // so the 3D protagonist, platform, and landmark stay centered in the left open area.
+        const cardW = Math.min(460, Math.max(400, Math.round(nw * 0.345)));
+        const cardReserve = cardW + 16;
+        camera.setViewOffset(nw, nh, Math.round(cardReserve * 0.5), -Math.round(nh * 0.02), nw, nh);
+      } else {
+        // Mobile/tablet bottom dock leaves top ~38% open: shift 3D stage upward so character stays visible
+        camera.setViewOffset(nw, nh, 0, Math.round(nh * 0.16), nw, nh);
+      }
+      camera.updateProjectionMatrix();
+    };
+    applyCameraFraming(w, h);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setClearColor(m0.fog, 1);
@@ -1877,7 +1894,8 @@
       pts.position.set(midX, 0, protagonist.position.z);
 
       const framing = cast.protagonist.framingBias || "two_shot_wide";
-      const baseZ = curActor === "duo_close" ? 7.5 : curActor === "duo_tension" ? 9.5 : curActor === "duo_split" ? 11.0 : 8.8;
+      const deskZoom = viewW >= 1024 ? 1.8 : 0;
+      const baseZ = (curActor === "duo_close" ? 7.5 : curActor === "duo_tension" ? 9.5 : curActor === "duo_split" ? 11.0 : 8.8) + deskZoom;
       const biasZ = framing === "closeup_tense" ? -0.9 : framing === "two_shot_wide" ? 0.6 : 0;
       const biasY = framing === "low_angle_power" ? -0.4 : framing === "high_angle_pressure" ? 0.65 : 0;
       const biasX = framing === "over_shoulder" ? 0.9 : 0;
@@ -1906,7 +1924,8 @@
       if (disposed || !el) return;
       const nw = el.clientWidth || 1280, nh = el.clientHeight || 720;
       if (nw < 10 || nh < 10) return;
-      camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh);
+      applyCameraFraming(nw, nh);
+      renderer.setSize(nw, nh);
       renderer.render(scene, camera);
     };
     window.addEventListener("resize", onResize);
@@ -2006,9 +2025,10 @@
       pts.position.set(midX, 0, protagonist.position.z);
       if (!reduced) pts.rotation.y = t * 0.025;
 
-      // Viewport-safe framing: characters stay in upper ~56% above bottom .game-dock
+      // Viewport-safe framing: desktop centers 3D stage in open left area; mobile keeps characters above bottom dock
       const framing = cast.protagonist.framingBias || "two_shot_wide";
-      const baseZ = curActor === "duo_close" ? 7.5 : curActor === "duo_tension" ? 9.5 : curActor === "duo_split" ? 11.0 : 8.8;
+      const deskZoom = viewW >= 1024 ? 1.8 : 0;
+      const baseZ = (curActor === "duo_close" ? 7.5 : curActor === "duo_tension" ? 9.5 : curActor === "duo_split" ? 11.0 : 8.8) + deskZoom;
       const biasZ = framing === "closeup_tense" ? -0.9 : framing === "two_shot_wide" ? 0.6 : 0;
       const biasY = framing === "low_angle_power" ? -0.4 : framing === "high_angle_pressure" ? 0.65 : 0;
       const biasX = framing === "over_shoulder" ? 0.9 : 0;

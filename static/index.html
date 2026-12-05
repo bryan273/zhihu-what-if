@@ -1400,98 +1400,169 @@
   <div class="play3d-fallback" x-show="!has3d" x-html="stage()"></div>
   <div class="play3d-vignette"></div>
 
-  <!-- Floating Top Glass HUD (Always Visible, Zero Cryptic Jargon) -->
+  <!-- Floating Top-Left Micro-Metrics & Compact Timeline HUD -->
   <div class="play3d-top">
     <div class="hud">
-      <template x-for="ind in kase.indicators" :key="ind.id">
-        <div class="stat" :class="{'preview-up': hoverPreview(ind.id) > 0, 'preview-down': hoverPreview(ind.id) < 0}" :title="ind.hint||ind.label">
+      <template x-for="(ind, indIdx) in kase.indicators" :key="ind.id">
+        <div class="stat" tabindex="0"
+          :style="'--stat-c:' + statColor(ind, indIdx)"
+          :class="{'preview-up': hoverPreview(ind.id) > 0, 'preview-down': hoverPreview(ind.id) < 0}"
+          :aria-label="ind.label + ': ' + run.vars[ind.id] + (hoverPreview(ind.id) ? ' (' + sign(hoverPreview(ind.id)) + ')' : '')">
           <div class="stat-top">
             <span x-html="icon(ind, 14)"></span>
             <span class="stat-l" x-text="ind.label"></span>
-            <span class="stat-arrow up" x-show="hoverPreview(ind.id) > 0">▲</span>
-            <span class="stat-arrow down" x-show="hoverPreview(ind.id) < 0">▼</span>
+            <span class="stat-arrow up" aria-hidden="true">▲</span>
+            <span class="stat-arrow down" aria-hidden="true">▼</span>
             <b class="stat-v" x-text="run.vars[ind.id]"></b>
+            <span class="stat-bar stat-bar-inline"><span :style="'width:'+bar(run.vars[ind.id])"></span></span>
           </div>
-          <span class="stat-bar"><span :style="'width:'+bar(run.vars[ind.id])"></span></span>
+          <span class="stat-bar stat-bar-mob"><span :style="'width:'+bar(run.vars[ind.id])"></span></span>
           <template x-if="beat && (beat.deltas||[]).some(d=>d.ind.id===ind.id)">
             <span class="stat-pop" :class="(beat.deltas||[]).find(d=>d.ind.id===ind.id).v>0?'up':'down'" x-text="sign((beat.deltas||[]).find(d=>d.ind.id===ind.id).v)"></span>
           </template>
+          <div class="stat-tip" role="tooltip">
+            <div class="stat-tip-head">
+              <strong x-text="ind.label"></strong>
+              <span class="mono" x-text="run.vars[ind.id] + '/100'"></span>
+              <span class="stat-tip-delta up" x-show="hoverPreview(ind.id) > 0" x-text="sign(hoverPreview(ind.id))"></span>
+              <span class="stat-tip-delta down" x-show="hoverPreview(ind.id) < 0" x-text="sign(hoverPreview(ind.id))"></span>
+              <template x-if="!hoverPreview(ind.id) && beat && (beat.deltas||[]).some(d=>d.ind.id===ind.id)">
+                <span class="stat-tip-delta" :class="(beat.deltas||[]).find(d=>d.ind.id===ind.id).v>0?'up':'down'" x-text="sign((beat.deltas||[]).find(d=>d.ind.id===ind.id).v)"></span>
+              </template>
+            </div>
+            <p class="stat-tip-hint" x-show="ind.hint" x-text="ind.hint"></p>
+          </div>
         </div>
       </template>
     </div>
 
-    <div class="play-strip">
-      <ol class="journey" :aria-label="t('replay_hint')">
-        <template x-for="n in journey()" :key="n.state+n.i">
-          <li :class="'j-'+n.state+(n.stress?' j-stress':'')">
-            <button :disabled="n.state!=='done'" @click="rewind(n.i)" :title="n.state==='done' ? n.title+' · '+t('rewind') : (n.title||'')">
+    <div class="play-strip" @click.outside="timelineOpen=false" @keydown.escape.window="timelineOpen=false">
+      <div class="journey-wrap">
+        <ol class="journey" :aria-label="t('replay_hint')">
+          <template x-for="n in timelineView().inline" :key="n.state+n.i">
+            <li :class="'j-'+n.state+(n.stress?' j-stress':'')">
+              <button :disabled="n.state!=='done'" @click="rewind(n.i)" :title="n.state==='done' ? n.title+' · '+t('rewind') : (n.title||'')">
+                <span class="j-dot"></span>
+                <span class="j-lbl" x-text="n.title"></span>
+              </button>
+            </li>
+          </template>
+          <template x-if="timelineView().showMore">
+            <li class="j-more-li">
+              <button type="button" class="j-more-btn" @click="timelineOpen=!timelineOpen" :aria-expanded="timelineOpen" :aria-label="t('timeline_more')" :title="t('timeline_more')">
+                <span>•••</span>
+                <span class="j-more-cnt" x-show="timelineView().hiddenCount > 0" x-text="'+' + timelineView().hiddenCount"></span>
+              </button>
+            </li>
+          </template>
+        </ol>
+
+        <div class="journey-popover" x-show="timelineOpen" x-cloak role="dialog" :aria-label="t('timeline_steps_h')">
+          <div class="jp-head">
+            <strong x-text="t('timeline_steps_h')"></strong>
+            <button type="button" class="link-btn" @click="timelineOpen=false" aria-label="Close">×</button>
+          </div>
+          <ol class="jp-list">
+            <template x-for="n in timelineView().all" :key="'pop-'+n.state+n.i">
+              <li :class="'j-'+n.state+(n.stress?' j-stress':'')">
+                <button type="button" :disabled="n.state!=='done'" @click="timelineOpen=false; rewind(n.i)">
+                  <span class="j-dot"></span>
+                  <span class="jp-num" x-text="n.stepNum"></span>
+                  <span class="jp-txt" x-text="n.title"></span>
+                  <span class="jp-act" x-show="n.state==='done'" x-text="t('rewind')"></span>
+                </button>
+              </li>
+            </template>
+            <li class="jp-future" x-show="run.status==='active'">
               <span class="j-dot"></span>
-              <span class="j-lbl" x-text="n.state==='future' ? '···' : n.title"></span>
-            </button>
-          </li>
-        </template>
-      </ol>
+              <span x-text="t('timeline_upcoming')"></span>
+            </li>
+          </ol>
+        </div>
+      </div>
+
       <div class="strip-tools">
-        <span class="cp-active-pill" x-show="run.customPathId || (pathOf(run) && pathOf(run).isCustomPath)" x-text="t('cp_active_badge')"></span>
-        <span class="chapter-pill" x-show="run.status==='active' && chapterPill()" x-text="chapterPill()"></span>
-        <span class="pill hard-pill" x-show="run.stress" x-text="t('stress_badge')"></span>
-        <button type="button" class="btn glass xs" @click="askOpen()" x-text="t('ask')"></button>
+        <button type="button" class="btn glass xs" @click="askOpen()" :title="t('ask')" x-text="t('ask_pill')"></button>
         <button type="button" class="btn glass xs strip-map-btn" @click="openCausalDrawer()" x-text="t('causal_map_btn')"></button>
-        <button type="button" class="btn glass xs strip-ev-btn" @click="openEvidenceDrawer()" x-text="t('prov_drawer_btn')"></button>
+        <button type="button" class="btn glass xs strip-ev-btn" @click="openEvidenceDrawer()" :title="t('prov_drawer_btn')" x-text="t('sources_short')"></button>
         <a class="btn glass xs" href="#/explore" x-text="t('exit')"></a>
       </div>
     </div>
   </div>
 
-  <!-- Floating Glass Narrative / Choice / Outcome / Ending Overlay -->
+  <!-- Floating Glass Card Right (Active Turn, Consequence Beat, and Outcome Summary) -->
   <div class="play3d-overlay" :class="{'is-end': run.status==='ended' && !beat, 'is-walking': walking}">
     <!-- Active Decision -->
     <template x-if="run.status==='active' && ev() && !beat">
       <div class="game-dock">
+        <div class="gd-card-head">
+          <div class="gd-card-badges">
+            <span class="gd-step-badge" x-text="chapterPill()"></span>
+            <span class="cp-active-pill" x-show="run.customPathId || (pathOf(run) && pathOf(run).isCustomPath)" x-text="t('cp_active_badge')"></span>
+            <span class="pill hard-pill" x-show="run.stress" x-text="t('stress_badge')"></span>
+          </div>
+          <div class="gd-card-toggles">
+            <button type="button" class="gd-pill-btn ctx" :class="{on: cardDrawer==='context'}" x-show="hasCardContext()" @click="toggleCardDrawer('context')" :aria-expanded="cardDrawer==='context'">
+              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6" fill="currentColor"/></svg>
+              <span x-text="t('context_pill')"></span>
+            </button>
+            <button type="button" class="gd-pill-btn bs" :class="{on: cardDrawer==='blindspot'}" x-show="turnBlindSpot(ev())" @click="toggleCardDrawer('blindspot')" :aria-expanded="cardDrawer==='blindspot'">
+              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3z" fill="currentColor" opacity=".2" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5M12 17h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <span x-text="t('blindspot_pill')"></span>
+            </button>
+          </div>
+        </div>
+
         <div class="gd-story">
-          <p class="gd-prologue" x-show="run.history.length===0 && pathOf(run) && pathOf(run).prologue">
-            <strong x-text="t('prologue_lbl')+': '"></strong><span x-text="pathOf(run).prologue"></span>
-          </p>
-          <template x-if="run.history.length===0 && activeProfileView()">
-            <div class="gd-profile-note">
-              <strong x-text="t('gd_cal_lbl') + ': '"></strong>
-              <span x-text="[...activeProfileView().position.slice(0,2), ...activeProfileView().refuse.slice(0,2)].join(' · ')"></span>
-            </div>
-          </template>
-          <div class="gd-meta-row" x-show="mechanicLabels(ev()).length || (!has3d && castMembers()) || (castMembers() && castMembers().showCompanion)">
-            <div class="gd-cast-chips" x-show="castMembers() && (!has3d || castMembers().showCompanion)">
-              <span class="cast-chip" x-show="castMembers()">
-                <span class="cast-ava" x-html="castMembers() ? castPortraitHtml(castMembers().protagonist, 30) : ''"></span>
-                <span x-text="castMembers()?.protagonist?.name"></span>
-              </span>
-              <span class="cast-chip" x-show="castMembers()?.showCompanion">
-                <span class="cast-ava" x-html="castMembers()?.companion ? castPortraitHtml(castMembers().companion, 30) : ''"></span>
-                <span x-text="castMembers()?.companion?.name"></span>
-              </span>
-            </div>
-            <div class="mech-bar" x-show="mechanicLabels(ev()).length">
-              <template x-for="(ml, mi) in mechanicLabels(ev())" :key="mi">
-                <span :class="ml.kind==='deadline' ? 'mech-deadline' : 'mech-chip'" x-text="ml.text"></span>
+          <template x-if="cardDrawer==='context'">
+            <div class="gd-context-panel">
+              <p class="gd-prologue" x-show="run.history.length===0 && pathOf(run) && pathOf(run).prologue">
+                <strong x-text="t('prologue_lbl')+': '"></strong><span x-text="pathOf(run).prologue"></span>
+              </p>
+              <template x-if="run.history.length===0 && activeProfileView()">
+                <div class="gd-profile-note">
+                  <strong x-text="t('gd_cal_lbl') + ': '"></strong>
+                  <span x-text="[...activeProfileView().position.slice(0,2), ...activeProfileView().refuse.slice(0,2)].join(' · ')"></span>
+                </div>
+              </template>
+              <div class="gd-meta-row" x-show="mechanicLabels(ev()).length || castMembers()">
+                <div class="gd-cast-chips" x-show="castMembers()">
+                  <span class="cast-chip" x-show="castMembers()">
+                    <span class="cast-ava" x-html="castMembers() ? castPortraitHtml(castMembers().protagonist, 30) : ''"></span>
+                    <span x-text="castMembers()?.protagonist?.name"></span>
+                  </span>
+                  <span class="cast-chip" x-show="castMembers()?.showCompanion">
+                    <span class="cast-ava" x-html="castMembers()?.companion ? castPortraitHtml(castMembers().companion, 30) : ''"></span>
+                    <span x-text="castMembers()?.companion?.name"></span>
+                  </span>
+                </div>
+                <div class="mech-bar" x-show="mechanicLabels(ev()).length">
+                  <template x-for="(ml, mi) in mechanicLabels(ev())" :key="mi">
+                    <span :class="ml.kind==='deadline' ? 'mech-deadline' : 'mech-chip'" x-text="ml.text"></span>
+                  </template>
+                </div>
+              </div>
+              <template x-if="turnPerspective(ev())">
+                <div class="gd-perspective">
+                  <div class="persp-top">
+                    <strong x-text="turnPerspective(ev()).speaker + (turnPerspective(ev()).role ? ' (' + turnPerspective(ev()).role + ')' : '')"></strong>
+                    <span class="persp-inc" x-show="turnPerspective(ev()).incentive" x-text="t('persp_incentive') + ': ' + turnPerspective(ev()).incentive"></span>
+                    <span class="persp-rec" x-show="turnPerspective(ev()).remembersPrior && turnPerspective(ev()).reactionToPrior" x-text="t('persp_recalls') + ': ' + turnPerspective(ev()).reactionToPrior"></span>
+                  </div>
+                  <p class="persp-quote" x-text="turnPerspective(ev()).quote || turnPerspective(ev()).stance"></p>
+                </div>
               </template>
             </div>
-          </div>
-          <template x-if="turnPerspective(ev())">
-            <div class="gd-perspective">
-              <div class="persp-top">
-                <strong x-text="turnPerspective(ev()).speaker + (turnPerspective(ev()).role ? ' (' + turnPerspective(ev()).role + ')' : '')"></strong>
-                <span class="persp-inc" x-show="turnPerspective(ev()).incentive" x-text="t('persp_incentive') + ': ' + turnPerspective(ev()).incentive"></span>
-                <span class="persp-rec" x-show="turnPerspective(ev()).remembersPrior && turnPerspective(ev()).reactionToPrior" x-text="t('persp_recalls') + ': ' + turnPerspective(ev()).reactionToPrior"></span>
-              </div>
-              <p class="persp-quote" x-text="turnPerspective(ev()).quote || turnPerspective(ev()).stance"></p>
-            </div>
           </template>
-          <template x-if="turnBlindSpot(ev())">
+
+          <template x-if="cardDrawer==='blindspot' && turnBlindSpot(ev())">
             <div class="gd-blindspot">
               <span class="bs-tag" x-text="t('bs_kicker')"></span>
               <strong x-text="turnBlindSpot(ev()).title"></strong>
               <span x-text="turnBlindSpot(ev()).insight"></span>
             </div>
           </template>
+
           <h2 class="m-title" x-text="f(ev().title)"></h2>
           <p class="m-text" x-text="more ? f(ev().narrative) : shortNarrative(f(ev().narrative))"></p>
           <button type="button" class="link-btn" x-show="hasLongNarrative(f(ev().narrative))" @click="more=!more" x-text="more ? t('less') : t('more')"></button>
