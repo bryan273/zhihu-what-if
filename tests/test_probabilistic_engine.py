@@ -2637,6 +2637,139 @@ def test_wave3_spotlight_oauth_ui_and_zero_em_legacy_hex():
     assert out["zhAttrText"] == "Unfoldia Studio 出品"
 
 
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_unfoldia_nine_language_parity_and_fallbacks():
+    out = _run_node("""
+    const fs = require('fs');
+    const vm = require('vm');
+    const enCatalog = JSON.parse(fs.readFileSync('./static/data/en/catalog.json', 'utf8'));
+    const enCareer = JSON.parse(fs.readFileSync('./static/data/en/career.json', 'utf8'));
+    const enStartup = JSON.parse(fs.readFileSync('./static/data/en/startup.json', 'utf8'));
+    const enMasters = JSON.parse(fs.readFileSync('./static/data/en/masters.json', 'utf8'));
+    const enMap = { 'catalog.json': enCatalog, 'career.json': enCareer, 'startup.json': enStartup, 'masters.json': enMasters };
+    const LANGS = ['en', 'zh', 'vi', 'id', 'ja', 'ko', 'es', 'fr', 'de'];
+
+    const ctx = {
+      console, setTimeout, clearTimeout, URLSearchParams,
+      navigator: { language: 'id-ID' },
+      location: { search: '?lang=ja', hash: '#/', pathname: '/whatif/' },
+      localStorage: { _d: {}, getItem(k) { return this._d[k] ?? null; }, setItem(k, v) { this._d[k] = String(v); } },
+      document: {
+        documentElement: { lang: 'en' },
+        getElementById: () => null,
+        createElement: () => ({
+          width: 1200, height: 1500,
+          getContext: () => ({
+            fillRect() {}, strokeRect() {}, beginPath() {}, moveTo() {}, lineTo() {}, closePath() {},
+            arc() {}, fill() {}, stroke() {}, save() {}, restore() {}, translate() {}, scale() {},
+            clip() {}, quadraticCurveTo() {}, roundRect() {},
+            createLinearGradient: () => ({ addColorStop() {} }),
+            measureText: (t) => ({ width: String(t || '').length * 8 }),
+            fillText() {},
+          }),
+          toDataURL: () => 'data:image/png;base64,test',
+        }),
+      },
+      fetch: async (url) => {
+        const m = String(url).match(/static\\/data\\/([^/]+)\\/([^?]+)/);
+        if (m) {
+          const [, lg, file] = m;
+          if (lg === 'en' && enMap[file]) {
+            return { ok: true, json: async () => enMap[file] };
+          }
+          const localPath = `./static/data/${lg}/${file}`;
+          if (fs.existsSync(localPath)) {
+            return { ok: true, json: async () => JSON.parse(fs.readFileSync(localPath, 'utf8')) };
+          }
+        }
+        return { ok: false, json: async () => ({}) };
+      },
+    };
+    ctx.window = ctx;
+    vm.createContext(ctx);
+    for (const rel of ['static/engine.js', 'static/art.js', 'static/world3d.js', 'static/viz.js', 'static/story.js', 'static/i18n4.js', 'static/share.js', 'static/game.js']) {
+      vm.runInContext(fs.readFileSync(rel, 'utf8'), ctx);
+    }
+
+    const WI4 = ctx.window.WI4;
+    const enKeys = Object.keys(WI4.en);
+    const getPh = (s) => (String(s).match(/\\{[a-zA-Z0-9_]+\\}/g) || []).sort();
+
+    const parityErrors = [];
+    for (const lg of LANGS) {
+      const dict = WI4[lg];
+      if (!dict) { parityErrors.push('missing:' + lg); continue; }
+      for (const k of enKeys) {
+        const val = dict[k];
+        if (!val || !String(val).trim()) parityErrors.push('empty:' + lg + ':' + k);
+        if (String(val).includes('\\u2014')) parityErrors.push('emdash:' + lg + ':' + k);
+        if (JSON.stringify(getPh(WI4.en[k])) !== JSON.stringify(getPh(val))) {
+          parityErrors.push('placeholder:' + lg + ':' + k);
+        }
+      }
+      for (const k of Object.keys(dict)) {
+        if (!(k in WI4.en)) parityErrors.push('extra:' + lg + ':' + k);
+      }
+    }
+
+    const E = ctx.window.WhatIfEngine;
+    const S = ctx.window.WhatIfShare;
+    const V = ctx.window.WhatIfViz;
+    const C = ctx.window.WhatIfCharRegistry;
+
+    (async () => {
+      const a = ctx.window.app();
+      await a.init();
+      const initLang = a.lang;
+      const initDocLang = ctx.document.documentElement.lang;
+
+      const results = {};
+      for (const lg of LANGS) {
+        a.setLang(lg);
+        await new Promise((r) => setTimeout(r, 15));
+        const run = E.startRun(enCareer, 'A', { have: { runwayBand: 'medium' }, protect: { nonNegotiables: ['health_sleep'] } });
+        const runDone = Object.assign({}, run, { status: 'ended', endingId: enCareer.endings[0].id });
+        const rc = E.buildPriceReceipt(enCareer, runDone, { lang: lg });
+        const cmHtml = V.causalMap(enCareer, run, { lang: lg });
+        const cast = C.castForScenario(enCareer, run, lg);
+        const post = S.buildZhihuPost({ lang: lg, caseTitle: a.displayTitle(enCareer), headline: rc.headline, priceReceipt: rc }, 'result');
+        results[lg] = {
+          docLang: ctx.document.documentElement.lang,
+          badge: a.langBadge(lg),
+          heroH: a.t('hero_h'),
+          catalogLen: a.catalog.length,
+          title: a.displayTitle(enCareer),
+          summary: a.displaySummary(enCareer),
+          receiptTagline: rc.billTagline,
+          causalLabel: cmHtml.includes('cm-col-h') && !cmHtml.includes('undefined'),
+          castProt: cast.protagonist.name,
+          hasPost: post.length > 20,
+          hasUndef: [a.t('hero_h'), a.displayTitle(enCareer), a.displaySummary(enCareer), rc.billTagline, post, cmHtml].some((x) => !x || String(x).includes('undefined')),
+        };
+      }
+      console.log(JSON.stringify({ parityErrors, enCount: enKeys.length, initLang, initDocLang, results }));
+    })();
+    """)
+    assert out["parityErrors"] == [], out["parityErrors"]
+    assert out["enCount"] >= 890
+    assert out["initLang"] == "ja"
+    assert out["initDocLang"] == "ja"
+    for lg in ("en", "zh", "vi", "id", "ja", "ko", "es", "fr", "de"):
+        r = out["results"][lg]
+        assert r["catalogLen"] >= 30
+        assert r["title"] and r["summary"] and r["receiptTagline"] and r["causalLabel"] and r["castProt"]
+        assert r["hasPost"] is True
+        assert r["hasUndef"] is False, (lg, r)
+    assert out["results"]["zh"]["docLang"] == "zh-CN"
+    assert out["results"]["id"]["heroH"] == "Setiap Pilihan Ada Harganya."
+    assert out["results"]["ja"]["heroH"] == "すべての選択に代償がある。"
+    assert out["results"]["ko"]["heroH"] == "모든 선택에는 대가가 따른다."
+    assert out["results"]["es"]["heroH"] == "Cada elección tiene un precio."
+    assert out["results"]["fr"]["heroH"] == "Chaque choix a un prix."
+    assert out["results"]["de"]["heroH"] == "Jede Entscheidung hat ihren Preis."
+
+
+
 
 
 

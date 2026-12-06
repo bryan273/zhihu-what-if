@@ -164,9 +164,11 @@
   }
 
   function normLangCode(lang) {
-    const s = String(lang || "").toLowerCase();
-    if (s.startsWith("zh")) return "zh";
-    if (s.startsWith("vi")) return "vi";
+    const s = String(lang || "").trim().toLowerCase().replace(/_/g, "-");
+    if (!s) return "en";
+    const base = s.split("-")[0];
+    if (base === "in") return "id";
+    if (["en", "zh", "vi", "id", "ja", "ko", "es", "fr", "de"].includes(base)) return base;
     return "en";
   }
 
@@ -213,7 +215,7 @@
   const BUILTIN_CASTS = {
     accounting_to_dev: {
       protagonist: {
-        id: "textile_intern", name: "You", names: { en: "You", zh: "你", vi: "Bạn" },
+        id: "textile_intern", name: "You", names: { en: "You", zh: "你", vi: "Bạn", id: "Anda", ja: "あなた", ko: "당신", es: "Tú", fr: "Vous", de: "Du" },
         role: "analyst", ageGroup: "young_adult",
         silhouette: "compact_energetic", personality: "ambitious",
         face: { shape: "oval", skinTone: "#ECC7AA", brows: "expressive", mouth: "tense_line", beard: "none" },
@@ -223,7 +225,7 @@
         framingBias: "over_shoulder",
       },
       companion: {
-        id: "tech_mentor", name: "Tech Lead Chen", names: { en: "Tech Lead Chen", zh: "陈工", vi: "Kỹ sư trưởng Trần" },
+        id: "tech_mentor", name: "Tech Lead Chen", names: { en: "Tech Lead Chen", zh: "陈工", vi: "Kỹ sư trưởng Trần", id: "Tech Lead Chen", ja: "陳リード", ko: "천 테크리드", es: "Tech Lead Chen", fr: "Tech Lead Chen", de: "Tech Lead Chen" },
         role: "manager", ageGroup: "mid_career",
         silhouette: "tall_lean", personality: "reserved",
         face: { shape: "angular", skinTone: "#DFB38D", brows: "furrowed", mouth: "neutral", beard: "trimmed" },
@@ -267,7 +269,7 @@
         framingBias: "closeup_tense",
       },
       companion: {
-        id: "board_chair", name: "Board Chair", names: { en: "Board Chair", zh: "董事会主席", vi: "Chủ tịch HĐQT" },
+        id: "board_chair", name: "Board Chair", names: { en: "Board Chair", zh: "董事会主席", vi: "Chủ tịch HĐQT", id: "Ketua Dewan", ja: "取締役会議長", ko: "이사회 의장", es: "Presidente del Consejo", fr: "Président du conseil", de: "Aufsichtsratsvorsitzender" },
         role: "regulator", ageGroup: "elder",
         silhouette: "broad_exec", personality: "authoritative",
         face: { shape: "square", skinTone: "#DFB38D", brows: "furrowed", mouth: "neutral", beard: "gray_goatee" },
@@ -301,7 +303,7 @@
     },
     aging_parents: {
       protagonist: {
-        id: "caregiver", name: "You", names: { en: "You", zh: "你", vi: "Bạn" },
+        id: "caregiver", name: "You", names: { en: "You", zh: "你", vi: "Bạn", id: "Anda", ja: "あなた", ko: "당신", es: "Tú", fr: "Vous", de: "Du" },
         role: "family", ageGroup: "mid_career",
         silhouette: "relaxed_soft", personality: "anxious",
         face: { shape: "oval", skinTone: "#ECC7AA", brows: "expressive", mouth: "worried_arc", beard: "none" },
@@ -311,7 +313,7 @@
         framingBias: "two_shot_wide",
       },
       companion: {
-        id: "elder_parent", name: "Parent", names: { en: "Parent", zh: "父母", vi: "Cha mẹ" },
+        id: "elder_parent", name: "Parent", names: { en: "Parent", zh: "父母", vi: "Cha mẹ", id: "Orang Tua", ja: "親", ko: "부모님", es: "Padres", fr: "Parent", de: "Elternteil" },
         role: "parent", ageGroup: "elder",
         silhouette: "relaxed_soft", personality: "reserved",
         face: { shape: "round", skinTone: "#DFB38D", brows: "flat", mouth: "neutral", beard: "none" },
@@ -323,7 +325,7 @@
     },
     brick_cafe: {
       protagonist: {
-        id: "cafe_owner", name: "Founder", names: { en: "Founder", zh: "店主", vi: "Chủ quán" },
+        id: "cafe_owner", name: "Founder", names: { en: "Founder", zh: "店主", vi: "Chủ quán", id: "Pendiri", ja: "店主", ko: "창업자", es: "Fundador", fr: "Fondateur", de: "Gründer" },
         role: "freelancer", ageGroup: "young_adult",
         silhouette: "compact_energetic", personality: "friendly",
         face: { shape: "round", skinTone: "#C8936C", brows: "expressive", mouth: "confident_smile", beard: "none" },
@@ -333,7 +335,7 @@
         framingBias: "two_shot_wide",
       },
       companion: {
-        id: "landlord_partner", name: "Partner", names: { en: "Partner", zh: "合伙人", vi: "Đối tác" },
+        id: "landlord_partner", name: "Partner", names: { en: "Partner", zh: "合伙人", vi: "Đối tác", id: "Rekan", ja: "パートナー", ko: "파트너", es: "Socio", fr: "Partenaire", de: "Partner" },
         role: "partner", ageGroup: "mid_career",
         silhouette: "tall_lean", personality: "defensive",
         face: { shape: "angular", skinTone: "#ECC7AA", brows: "furrowed", mouth: "tense_line", beard: "trimmed" },
@@ -345,7 +347,7 @@
     },
     phd_work: {
       protagonist: {
-        id: "researcher", name: "Researcher", names: { en: "Researcher", zh: "研究员", vi: "Nghiên cứu sinh" },
+        id: "researcher", name: "Researcher", names: { en: "Researcher", zh: "研究员", vi: "Nghiên cứu sinh", id: "Peneliti", ja: "研究者", ko: "연구원", es: "Investigador", fr: "Chercheur", de: "Forschende" },
         role: "student", ageGroup: "young_adult",
         silhouette: "tall_lean", personality: "reserved",
         face: { shape: "oval", skinTone: "#DFB38D", brows: "flat", mouth: "neutral", beard: "none" },
@@ -355,7 +357,7 @@
         framingBias: "over_shoulder",
       },
       companion: {
-        id: "pi_advisor", name: "Advisor", names: { en: "Advisor", zh: "导师", vi: "Cố vấn" },
+        id: "pi_advisor", name: "Advisor", names: { en: "Advisor", zh: "导师", vi: "Cố vấn", id: "Pembimbing", ja: "指導教員", ko: "지도교수", es: "Asesor", fr: "Directeur", de: "Betreuer" },
         role: "manager", ageGroup: "senior_exec",
         silhouette: "broad_exec", personality: "authoritative",
         face: { shape: "square", skinTone: "#A6734E", brows: "arched", mouth: "neutral", beard: "trimmed" },
@@ -367,7 +369,7 @@
     },
     toxic_boss: {
       protagonist: {
-        id: "employee_lead", name: "Lead", names: { en: "Lead", zh: "负责人", vi: "Trưởng nhóm" },
+        id: "employee_lead", name: "Lead", names: { en: "Lead", zh: "负责人", vi: "Trưởng nhóm", id: "Pemimpin Tim", ja: "リーダー", ko: "팀장", es: "Líder", fr: "Responsable", de: "Teamleitung" },
         role: "employee", ageGroup: "mid_career",
         silhouette: "compact_energetic", personality: "defensive",
         face: { shape: "oval", skinTone: "#ECC7AA", brows: "furrowed", mouth: "tense_line", beard: "none" },
@@ -377,7 +379,7 @@
         framingBias: "high_angle_pressure",
       },
       companion: {
-        id: "micromanager", name: "Director", names: { en: "Director", zh: "总监", vi: "Giám đốc" },
+        id: "micromanager", name: "Director", names: { en: "Director", zh: "总监", vi: "Giám đốc", id: "Direktur", ja: "部長", ko: "이사", es: "Director", fr: "Directeur", de: "Direktor" },
         role: "manager", ageGroup: "senior_exec",
         silhouette: "broad_exec", personality: "authoritative",
         face: { shape: "square", skinTone: "#F7DFCE", brows: "furrowed", mouth: "tense_line", beard: "trimmed" },
@@ -417,27 +419,27 @@
   }
 
   function companionRoleAndNames(blob, role1) {
-    if (/父亲|爸爸|father|dad|\bcha\b|\bbố\b/.test(blob)) return { role: "parent", age: "elder", names: { en: "Father", zh: "父亲", vi: "Cha" } };
-    if (/母亲|妈妈|mother|mom|\bmẹ\b|\bmá\b/.test(blob)) return { role: "parent", age: "elder", names: { en: "Mother", zh: "母亲", vi: "Mẹ" } };
-    if (/父母|爸妈|parents|cha mẹ|bố mẹ/.test(blob)) return { role: "parent", age: "elder", names: { en: "Parents", zh: "父母", vi: "Cha mẹ" } };
-    if (/未婚妻|fiancée|fiance|hôn thê/.test(blob)) return { role: "partner", age: "young_adult", names: { en: "Fiancée", zh: "未婚妻", vi: "Hôn thê" } };
-    if (/未婚夫|hôn phu/.test(blob)) return { role: "partner", age: "young_adult", names: { en: "Fiancé", zh: "未婚夫", vi: "Hôn phu" } };
-    if (/妻子|太太|wife|\bvợ\b/.test(blob)) return { role: "partner", age: "mid_career", names: { en: "Spouse", zh: "妻子", vi: "Vợ" } };
-    if (/丈夫|老公|husband|chồng/.test(blob)) return { role: "partner", age: "mid_career", names: { en: "Spouse", zh: "丈夫", vi: "Chồng" } };
-    if (/伴侣|partner|girlfriend|boyfriend|女友|男友|người yêu|bạn đời/.test(blob)) return { role: "partner", age: "mid_career", names: { en: "Partner", zh: "伴侣", vi: "Bạn đời" } };
-    if (/合伙人|联合创始人|cofounder|co-founder|đồng sáng lập/.test(blob)) return { role: "entrepreneur", age: "mid_career", names: { en: "Co-founder", zh: "合伙人", vi: "Đồng sáng lập" } };
-    if (/导师|教授|advisor|mentor|professor|giảng viên|cố vấn/.test(blob)) return { role: "manager", age: "senior_exec", names: { en: "Advisor", zh: "导师", vi: "Cố vấn" } };
-    if (/投资人|风投|investor|nhà đầu tư/.test(blob)) return { role: "investor", age: "senior_exec", names: { en: "Investor", zh: "投资人", vi: "Nhà đầu tư" } };
-    if (/老板|领导|总监|经理|boss|director|manager|sếp|giám đốc/.test(blob)) return { role: "manager", age: "senior_exec", names: { en: "Manager", zh: "上司", vi: "Quản lý" } };
-    if (/招聘|猎头|HR|recruiter|tuyển dụng/i.test(blob)) return { role: "manager", age: "mid_career", names: { en: "Recruiter", zh: "招聘官", vi: "Nhà tuyển dụng" } };
-    if (/家人|家庭|family|gia đình/.test(blob)) return { role: "parent", age: "elder", names: { en: "Family", zh: "家人", vi: "Gia đình" } };
-    if (role1 === "student") return { role: "manager", age: "senior_exec", names: { en: "Advisor", zh: "导师", vi: "Cố vấn" } };
-    if (role1 === "entrepreneur") return { role: "entrepreneur", age: "mid_career", names: { en: "Co-founder", zh: "合伙人", vi: "Đồng sáng lập" } };
-    if (role1 === "family") return { role: "parent", age: "elder", names: { en: "Family", zh: "家人", vi: "Gia đình" } };
-    if (role1 === "partner") return { role: "partner", age: "mid_career", names: { en: "Partner", zh: "伴侣", vi: "Bạn đời" } };
-    if (role1 === "investor") return { role: "investor", age: "senior_exec", names: { en: "Investor", zh: "投资人", vi: "Nhà đầu tư" } };
-    if (role1 === "engineer" || role1 === "manager") return { role: "manager", age: "senior_exec", names: { en: "Lead", zh: "主管", vi: "Trưởng nhóm" } };
-    return { role: "partner", age: "mid_career", names: { en: "Counterpart", zh: "同行者", vi: "Đối tác" } };
+    if (/父亲|爸爸|father|dad|\bcha\b|\bbố\b/.test(blob)) return { role: "parent", age: "elder", names: { en: "Father", zh: "父亲", vi: "Cha", id: "Ayah", ja: "父", ko: "아버지", es: "Padre", fr: "Père", de: "Vater" } };
+    if (/母亲|妈妈|mother|mom|\bmẹ\b|\bmá\b/.test(blob)) return { role: "parent", age: "elder", names: { en: "Mother", zh: "母亲", vi: "Mẹ", id: "Ibu", ja: "母", ko: "어머니", es: "Madre", fr: "Mère", de: "Mutter" } };
+    if (/父母|爸妈|parents|cha mẹ|bố mẹ/.test(blob)) return { role: "parent", age: "elder", names: { en: "Parents", zh: "父母", vi: "Cha mẹ", id: "Orang Tua", ja: "両親", ko: "부모님", es: "Padres", fr: "Parents", de: "Eltern" } };
+    if (/未婚妻|fiancée|fiance|hôn thê/.test(blob)) return { role: "partner", age: "young_adult", names: { en: "Fiancée", zh: "未婚妻", vi: "Hôn thê", id: "Tunangan", ja: "婚約者", ko: "약혼녀", es: "Prometida", fr: "Fiancée", de: "Verlobte" } };
+    if (/未婚夫|hôn phu/.test(blob)) return { role: "partner", age: "young_adult", names: { en: "Fiancé", zh: "未婚夫", vi: "Hôn phu", id: "Tunangan", ja: "婚約者", ko: "약혼남", es: "Prometido", fr: "Fiancé", de: "Verlobter" } };
+    if (/妻子|太太|wife|\bvợ\b/.test(blob)) return { role: "partner", age: "mid_career", names: { en: "Spouse", zh: "妻子", vi: "Vợ", id: "Pasangan", ja: "配偶者", ko: "배우자", es: "Esposa", fr: "Épouse", de: "Partnerin" } };
+    if (/丈夫|老公|husband|chồng/.test(blob)) return { role: "partner", age: "mid_career", names: { en: "Spouse", zh: "丈夫", vi: "Chồng", id: "Pasangan", ja: "配偶者", ko: "배우자", es: "Esposo", fr: "Époux", de: "Partner" } };
+    if (/伴侣|partner|girlfriend|boyfriend|女友|男友|người yêu|bạn đời/.test(blob)) return { role: "partner", age: "mid_career", names: { en: "Partner", zh: "伴侣", vi: "Bạn đời", id: "Pasangan", ja: "パートナー", ko: "파트너", es: "Pareja", fr: "Partenaire", de: "Partner" } };
+    if (/合伙人|联合创始人|cofounder|co-founder|đồng sáng lập/.test(blob)) return { role: "entrepreneur", age: "mid_career", names: { en: "Co-founder", zh: "合伙人", vi: "Đồng sáng lập", id: "Rekan Pendiri", ja: "共同創業者", ko: "공동창업자", es: "Cofundador", fr: "Cofondateur", de: "Mitgründer" } };
+    if (/导师|教授|advisor|mentor|professor|giảng viên|cố vấn/.test(blob)) return { role: "manager", age: "senior_exec", names: { en: "Advisor", zh: "导师", vi: "Cố vấn", id: "Pembimbing", ja: "メンター", ko: "멘토", es: "Asesor", fr: "Conseiller", de: "Mentor" } };
+    if (/投资人|风投|investor|nhà đầu tư/.test(blob)) return { role: "investor", age: "senior_exec", names: { en: "Investor", zh: "投资人", vi: "Nhà đầu tư", id: "Investor", ja: "投資家", ko: "투자자", es: "Inversor", fr: "Investisseur", de: "Investor" } };
+    if (/老板|领导|总监|经理|boss|director|manager|sếp|giám đốc/.test(blob)) return { role: "manager", age: "senior_exec", names: { en: "Manager", zh: "上司", vi: "Quản lý", id: "Manajer", ja: "上司", ko: "매니저", es: "Gerente", fr: "Responsable", de: "Leitung" } };
+    if (/招聘|猎头|HR|recruiter|tuyển dụng/i.test(blob)) return { role: "manager", age: "mid_career", names: { en: "Recruiter", zh: "招聘官", vi: "Nhà tuyển dụng", id: "Perekrut", ja: "採用担当", ko: "채용 담당자", es: "Reclutador", fr: "Recruteur", de: "Recruiter" } };
+    if (/家人|家庭|family|gia đình/.test(blob)) return { role: "parent", age: "elder", names: { en: "Family", zh: "家人", vi: "Gia đình", id: "Keluarga", ja: "家族", ko: "가족", es: "Familia", fr: "Famille", de: "Familie" } };
+    if (role1 === "student") return { role: "manager", age: "senior_exec", names: { en: "Advisor", zh: "导师", vi: "Cố vấn", id: "Pembimbing", ja: "メンター", ko: "멘토", es: "Asesor", fr: "Conseiller", de: "Mentor" } };
+    if (role1 === "entrepreneur") return { role: "entrepreneur", age: "mid_career", names: { en: "Co-founder", zh: "合伙人", vi: "Đồng sáng lập", id: "Rekan Pendiri", ja: "共同創業者", ko: "공동창업자", es: "Cofundador", fr: "Cofondateur", de: "Mitgründer" } };
+    if (role1 === "family") return { role: "parent", age: "elder", names: { en: "Family", zh: "家人", vi: "Gia đình", id: "Keluarga", ja: "家族", ko: "가족", es: "Familia", fr: "Famille", de: "Familie" } };
+    if (role1 === "partner") return { role: "partner", age: "mid_career", names: { en: "Partner", zh: "伴侣", vi: "Bạn đời", id: "Pasangan", ja: "パートナー", ko: "파트너", es: "Pareja", fr: "Partenaire", de: "Partner" } };
+    if (role1 === "investor") return { role: "investor", age: "senior_exec", names: { en: "Investor", zh: "投资人", vi: "Nhà đầu tư", id: "Investor", ja: "投資家", ko: "투자자", es: "Inversor", fr: "Investisseur", de: "Investor" } };
+    if (role1 === "engineer" || role1 === "manager") return { role: "manager", age: "senior_exec", names: { en: "Lead", zh: "主管", vi: "Trưởng nhóm", id: "Pemimpin Tim", ja: "リーダー", ko: "팀장", es: "Líder", fr: "Responsable", de: "Leitung" } };
+    return { role: "partner", age: "mid_career", names: { en: "Counterpart", zh: "同行者", vi: "Đối tác", id: "Rekan", ja: "相手", ko: "상대방", es: "Contraparte", fr: "Interlocuteur", de: "Gegenüber" } };
   }
 
   function outfitPoolForRole(role) {
@@ -470,7 +472,7 @@
 
     const prot = makeSpec({
       id: `${(kase && kase.id) || "case"}_protagonist`,
-      names: { en: "You", zh: "你", vi: "Bạn" },
+      names: { en: "You", zh: "你", vi: "Bạn", id: "Anda", ja: "あなた", ko: "당신", es: "Tú", fr: "Vous", de: "Du" },
       role: role1,
       ageGroup: age1,
       silhouette: pick1.silhouette,
@@ -549,8 +551,11 @@
       const names = (fallbackSpec && fallbackSpec.names) || spec.names || null;
       let nextName = (names && (names[L] || names.en)) || spec.name;
       if (!names) {
-        if (spec.name === "You") nextName = { en: "You", zh: "你", vi: "Bạn" }[L];
-        else if (spec.name === "Counterpart") nextName = companionRoleAndNames(scenarioTextBlob(kase), roleFromScenario(kase)).names[L];
+        if (spec.name === "You") nextName = { en: "You", zh: "你", vi: "Bạn", id: "Anda", ja: "あなた", ko: "당신", es: "Tú", fr: "Vous", de: "Du" }[L] || "You";
+        else if (spec.name === "Counterpart") {
+          const cn = companionRoleAndNames(scenarioTextBlob(kase), roleFromScenario(kase)).names;
+          nextName = cn[L] || cn.en;
+        }
       }
       return Object.assign({}, spec, { name: nextName, names: names || spec.names });
     };

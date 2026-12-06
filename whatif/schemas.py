@@ -9,7 +9,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-Lang = Literal["en", "zh", "vi"]
+Lang = Literal["en", "zh", "vi", "id", "ja", "ko", "es", "fr", "de"]
 Provenance = Literal["evidence_based", "hypothetical"]
 
 

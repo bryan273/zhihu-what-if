@@ -289,3 +289,20 @@ def test_research_falls_back_to_labelled_demo_when_zhihu_fails(fake, client, mon
     d["topic_hint"] = "stay_in_china"
     ev = post(client, "/api/research", {"decision": d, "answers": {}})["evidence"]
     assert ev["is_demo_data"] is True and ev["note"] == "ZHIHU_UNAVAILABLE" and ev["items"]
+
+
+def test_nine_languages_accepted_by_backend(fake, client):
+    from whatif import agents
+    import app as appmod
+    expected = ("en", "zh", "vi", "id", "ja", "ko", "es", "fr", "de")
+    assert set(expected).issubset(set(agents.LANG_NAME.keys()))
+    for code in expected:
+        assert appmod._Req(lang=code).norm_lang() == code
+        assert appmod._Req(lang=f"{code}-XX").norm_lang() == code
+    assert appmod._Req(lang="in-ID").norm_lang() == "id"
+    assert appmod._Req(lang="zz").norm_lang() == "en"
+    for code in ("id", "ja", "ko", "es", "fr", "de"):
+        d = post(client, "/api/analyze", {"question": "Switch jobs?", "category": "career", "lang": code})["decision"]
+        assert d["decision_statement"]
+        assert any(agents.LANG_NAME[code] in call or "Decision Analyst" in call for call in fake.calls)
+

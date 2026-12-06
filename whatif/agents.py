@@ -24,7 +24,17 @@ from .schemas import (
 
 T = TypeVar("T", bound=BaseModel)
 
-LANG_NAME = {"en": "English", "zh": "Simplified Chinese (简体中文)", "vi": "Vietnamese (Tiếng Việt)"}
+LANG_NAME = {
+    "en": "English",
+    "zh": "Simplified Chinese (简体中文)",
+    "vi": "Vietnamese (Tiếng Việt)",
+    "id": "Bahasa Indonesia",
+    "ja": "Japanese (日本語)",
+    "ko": "Korean (한국어)",
+    "es": "Spanish (Español)",
+    "fr": "French (Français)",
+    "de": "German (Deutsch)",
+}
 MAX_STAGES = 4
 
 GUARDRAILS = """Rules you must follow:
@@ -443,5 +453,11 @@ Return JSON:
             "en": "This is an exploration, not a prediction or professional advice. Verify legal, financial and immigration points with official sources.",
             "zh": "这只是探索，不是预测，也不是专业建议。法律、财务和移民相关事项请向官方渠道核实。",
             "vi": "Đây là công cụ khám phá, không phải dự đoán hay tư vấn chuyên môn. Hãy kiểm tra thông tin pháp lý, tài chính, nhập cư với nguồn chính thức.",
+            "id": "Ini adalah eksplorasi, bukan ramalan atau nasihat profesional. Verifikasi hal hukum, keuangan, dan imigrasi melalui sumber resmi.",
+            "ja": "これは探索ツールであり、予測や専門的助言ではありません。法律・財務・ビザ関連の事項は公式情報をご確認ください。",
+            "ko": "이것은 탐색 도구일 뿐 예측이나 전문 자문이 아닙니다. 법률, 재무, 이민 관련 사항은 공식 출처에서 확인하세요.",
+            "es": "Esto es una exploración, no una predicción ni asesoramiento profesional. Verifica los aspectos legales, financieros y migratorios en fuentes oficiales.",
+            "fr": "Il s'agit d'une exploration, pas d'une prédiction ni d'un conseil professionnel. Vérifiez les points juridiques, financiers et migratoires auprès de sources officielles.",
+            "de": "Dies ist eine Erkundung, keine Prognose oder professionelle Beratung. Prüfe rechtliche, finanzielle und aufenthaltsrechtliche Punkte bei offiziellen Stellen.",
         }.get(lang, "")
     return res

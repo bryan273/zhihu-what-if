@@ -15,10 +15,40 @@ const OAUTH_REGION = "forceFunctionRegion=ap-northeast-1";
 const E = window.WhatIfEngine, ART = window.WhatIfArt, VIZ = window.WhatIfViz, STORY = window.WI_STORY || {};
 const NULL_CASE = { id: "", title: "", question: "", blurb: "", category: "", minutes: 0, profile: [], indicators: [], paths: [], events: {}, endings: [], evidence: [], queries: [], stress: [] };
 const NULL_RUN = { id: "", caseId: "", pathId: "", mode: "standard", seed: 0, worldSeed: 0, worldContext: null, statusMap: {}, profile: {}, stress: false, status: "none", vars: {}, startVars: {}, flags: [], history: [], branch: null, endingId: null, eventId: null, createdAt: 0, updatedAt: 0 };
+const SUPPORTED_LANGS = ["en", "zh", "vi", "id", "ja", "ko", "es", "fr", "de"];
+const DATA_LANGS = ["en", "zh", "vi"];
+function normalizeLang(raw) {
+  const s = String(raw || "").trim().toLowerCase().replace(/_/g, "-");
+  if (!s) return "";
+  const base = s.split("-")[0];
+  if (base === "in") return "id";
+  return SUPPORTED_LANGS.includes(base) ? base : "";
+}
+function queryLangParam() {
+  try {
+    const q = new URLSearchParams(location.search || "").get("lang");
+    const nq = normalizeLang(q);
+    if (nq) return nq;
+    const h = String(location.hash || "");
+    const qi = h.indexOf("?");
+    if (qi >= 0) {
+      const hq = new URLSearchParams(h.slice(qi + 1)).get("lang");
+      const nhq = normalizeLang(hq);
+      if (nhq) return nhq;
+    }
+  } catch (e) { /* ignore */ }
+  return "";
+}
 const COUNTRIES = {
   en: ["China", "Indonesia", "Vietnam", "Singapore", "Malaysia", "Japan", "Germany", "Australia", "Canada", "UK"],
   zh: ["中国", "印度尼西亚", "越南", "新加坡", "马来西亚", "日本", "德国", "澳大利亚", "加拿大", "英国"],
   vi: ["Trung Quốc", "Indonesia", "Việt Nam", "Singapore", "Malaysia", "Nhật Bản", "Đức", "Úc", "Canada", "Anh"],
+  id: ["Tiongkok", "Indonesia", "Vietnam", "Singapura", "Malaysia", "Jepang", "Jerman", "Australia", "Kanada", "Inggris"],
+  ja: ["中国", "インドネシア", "ベトナム", "シンガポール", "マレーシア", "日本", "ドイツ", "オーストラリア", "カナダ", "イギリス"],
+  ko: ["중국", "인도네시아", "베트남", "싱가포르", "말레이시아", "일본", "독일", "호주", "캐나다", "영국"],
+  es: ["China", "Indonesia", "Vietnam", "Singapur", "Malasia", "Japón", "Alemania", "Australia", "Canadá", "Reino Unido"],
+  fr: ["Chine", "Indonésie", "Vietnam", "Singapour", "Malaisie", "Japon", "Allemagne", "Australie", "Canada", "Royaume-Uni"],
+  de: ["China", "Indonesien", "Vietnam", "Singapur", "Malaysia", "Japan", "Deutschland", "Australien", "Kanada", "Vereinigtes Königreich"],
 };
 
 async function zhCall(path, body) {
@@ -81,8 +111,11 @@ function app() {
       this.load();
       this.loadAuthSession();
       this.loadZhihuOAuthSession();
-      const nav = (navigator.language || "en").toLowerCase();
-      this.lang = this.store.lang || (nav.startsWith("zh") ? "zh" : nav.startsWith("vi") ? "vi" : "en");
+      const qLang = queryLangParam();
+      const storedLang = normalizeLang(this.store.lang);
+      const navLang = normalizeLang(navigator.language || "en");
+      this.lang = qLang || storedLang || navLang || "en";
+      if (qLang && qLang !== storedLang) { this.store.lang = qLang; this.save(); }
       this.own.lang = this.lang;
       document.documentElement.lang = this.lang === "zh" ? "zh-CN" : this.lang;
       if (typeof window.addEventListener === "function") {
@@ -99,15 +132,18 @@ function app() {
       if (this.auth.token) this.syncFromCloud();
     },
     t(k, v) {
-      let s = (window.WI4[this.lang] || {})[k] ?? window.WI4.en[k] ?? k;
+      let s = (window.WI4[this.lang] && window.WI4[this.lang][k]) ?? window.WI4.en[k] ?? k;
       if (v) for (const x in v) s = s.replace("{" + x + "}", v[x]);
       return s;
     },
-    langBadge(l) { return { en: "EN", zh: "中文", vi: "VI" }[l] || "EN"; },
+    langBadge(l) {
+      return { en: "EN", zh: "中文", vi: "VI", id: "ID", ja: "日本語", ko: "한국어", es: "ES", fr: "FR", de: "DE" }[normalizeLang(l) || l] || "EN";
+    },
     setLang(l) {
-      this.lang = l; this.store.lang = l; this.save();
-      if (!this.own.busy && !this.own.q.trim()) this.own.lang = l;
-      document.documentElement.lang = l === "zh" ? "zh-CN" : l;
+      const next = normalizeLang(l) || "en";
+      this.lang = next; this.store.lang = next; this.save();
+      if (!this.own.busy && !this.own.q.trim()) this.own.lang = next;
+      document.documentElement.lang = next === "zh" ? "zh-CN" : next;
       this.loadCases().then(() => this.parse());
     },
     load() {
@@ -137,11 +173,20 @@ function app() {
       this.ready = false; this.loadErr = false;
       try {
         const out = {}; const v = window.WHATIF_V ? "?v=" + window.WHATIF_V : "";
-        const catR = await fetch(`static/data/${this.lang}/catalog.json${v}`);
-        if (catR.ok) this.catalog = await catR.json();
+        const dataLang = DATA_LANGS.includes(this.lang) ? this.lang : "en";
+        let catR = await fetch(`static/data/${dataLang}/catalog.json${v}`);
+        if (!catR.ok && dataLang !== "en") catR = await fetch(`static/data/en/catalog.json${v}`);
+        if (catR.ok) {
+          const rawCat = await catR.json();
+          this.catalog = Array.isArray(rawCat) ? rawCat.map((item) => {
+            if (!item || !item.cat) return item;
+            const localizedCat = this.t("cat_" + item.cat);
+            return (localizedCat && localizedCat !== "cat_" + item.cat) ? Object.assign({}, item, { category: localizedCat }) : item;
+          }) : [];
+        }
         await Promise.all(CASE_IDS.map(async (id) => {
-          let r = await fetch(`static/data/${this.lang}/${id}.json${v}`);
-          if (!r.ok && this.lang !== "en") r = await fetch(`static/data/en/${id}.json${v}`);
+          let r = await fetch(`static/data/${dataLang}/${id}.json${v}`);
+          if (!r.ok && dataLang !== "en") r = await fetch(`static/data/en/${id}.json${v}`);
           if (!r.ok) throw new Error(id);
           out[id] = await r.json();
         }));
@@ -151,9 +196,10 @@ function app() {
     async ensureCase(id) {
       if (!id || this.caseById(id)) return true;
       const v = window.WHATIF_V ? "?v=" + window.WHATIF_V : "";
+      const dataLang = DATA_LANGS.includes(this.lang) ? this.lang : "en";
       try {
-        let r = await fetch(`static/data/${this.lang}/${id}.json${v}`);
-        if (!r.ok && this.lang !== "en") r = await fetch(`static/data/en/${id}.json${v}`);
+        let r = await fetch(`static/data/${dataLang}/${id}.json${v}`);
+        if (!r.ok && dataLang !== "en") r = await fetch(`static/data/en/${id}.json${v}`);
         if (!r.ok) return false;
         const data = await r.json();
         this.cases = Object.assign({}, this.cases, { [id]: data });
@@ -190,7 +236,12 @@ function app() {
     displayTitle(k) {
       if (!k) return "";
       const item = this.catalogItem(k.id);
-      return (item && item.title) || this.f(k.title, k.id);
+      return (item && item.title) || this.f(k.title || k.question || "", k.id) || "";
+    },
+    displaySummary(k) {
+      if (!k) return "";
+      const item = this.catalogItem(k.id);
+      return (item && item.blurb) || this.f(k.blurb || k.summary || k.question || "", k.id) || "";
     },
     searchResults() {
       const q = (this.searchQ || "").trim().toLowerCase();
@@ -451,7 +502,17 @@ function app() {
       if (!s) return "";
       const p = this.prof(cid || this.route.id);
       const L = this.caseById(cid || this.route.id)?.lang || this.lang;
-      const blank = { zh: ["本国", "目的国"], vi: ["quê nhà", "nước đến"], en: ["your home country", "the destination country"] }[L] || ["your home country", "the destination country"];
+      const blank = {
+        en: ["your home country", "the destination country"],
+        zh: ["本国", "目的国"],
+        vi: ["quê nhà", "nước đến"],
+        id: ["negara asal Anda", "negara tujuan"],
+        ja: ["母国", "渡航先の国"],
+        ko: ["모국", "목적지 국가"],
+        es: ["tu país de origen", "el país de destino"],
+        fr: ["votre pays d'origine", "le pays de destination"],
+        de: ["dein Heimatland", "das Zielland"],
+      }[L] || ["your home country", "the destination country"];
       const clean = (v) => (v && v.trim()) || "";
       const fill = (v, d) => (m, at, str) => { const x = clean(v) || d; return at === 0 || /[.!?]\s$/.test(str.slice(0, at)) ? x.charAt(0).toUpperCase() + x.slice(1) : x; };
       return s.replace(/\{home\}/g, fill(p.home, blank[0])).replace(/\{dest\}/g, fill(p.dest, blank[1]));

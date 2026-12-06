@@ -110,7 +110,10 @@ class _Req(BaseModel):
     lang: str = "en"
 
     def norm_lang(self) -> str:
-        return self.lang if self.lang in ("en", "zh", "vi") else "en"
+        raw = (self.lang or "").strip().lower().replace("_", "-").split("-")[0]
+        if raw == "in":
+            raw = "id"
+        return raw if raw in agents.LANG_NAME else "en"
 
 
 class AnalyzeReq(_Req):
@@ -209,7 +212,10 @@ def ask():
     question = str(d.get("question") or "").strip()[:300]
     if not question:
         return err("BAD_REQUEST", "question is required", 400)
-    lang = {"zh": "Simplified Chinese", "vi": "Vietnamese"}.get(d.get("lang"), "English")
+    raw_lang = str(d.get("lang") or "").strip().lower().replace("_", "-").split("-")[0]
+    if raw_lang == "in":
+        raw_lang = "id"
+    lang = agents.LANG_NAME.get(raw_lang, "English")
     ev = [e for e in (d.get("evidence") or [])[:8] if isinstance(e, dict) and e.get("id")]
     ctx = {"language": lang, "scene": d.get("event"), "profile": d.get("profile"), "history": (d.get("history") or [])[:20],
            "evidence": [{k: e.get(k) for k in ("id", "claim", "excerpt", "limitations", "provenance")} for e in ev]}

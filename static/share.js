@@ -39,6 +39,78 @@
       powered: "Phát triển bởi Unfoldia Studio",
       estShort: "ước tính",
     },
+    id: {
+      slogan: "Setiap Pilihan Ada Harganya.",
+      path: "Jalur",
+      gain: "APA YANG ANDA RAIH",
+      pay: "APA YANG ANDA BAYAR (PERK.)",
+      unexp: "HARGA TAK TERDUGA",
+      remains: "APA YANG TERSISA",
+      snap: "POTRET KONDISI AKHIR",
+      cta: "Jelajahi pilihan ini di WHAT IF",
+      powered: "Didukung oleh Unfoldia Studio",
+      estShort: "perk.",
+    },
+    ja: {
+      slogan: "すべての選択に代償がある。",
+      path: "ルート",
+      gain: "得たもの",
+      pay: "支払う代償（推定）",
+      unexp: "予想外の代償",
+      remains: "残るもの",
+      snap: "最終状態スナップショット",
+      cta: "WHAT IF でこの選択を体験",
+      powered: "Powered by Unfoldia Studio",
+      estShort: "推定",
+    },
+    ko: {
+      slogan: "모든 선택에는 대가가 따른다.",
+      path: "경로",
+      gain: "얻은 것",
+      pay: "지불한 대가 (추정)",
+      unexp: "예상 밖의 대가",
+      remains: "남는 것",
+      snap: "최종 상태 스냅샷",
+      cta: "WHAT IF 에서 이 선택 체험하기",
+      powered: "Powered by Unfoldia Studio",
+      estShort: "추정",
+    },
+    es: {
+      slogan: "Cada elección tiene un precio.",
+      path: "Ruta",
+      gain: "LO QUE GANAS",
+      pay: "LO QUE PAGAS (EST.)",
+      unexp: "EL PRECIO INESPERADO",
+      remains: "LO QUE PERMANECE",
+      snap: "ESTADO FINAL",
+      cta: "Explora esta elección en WHAT IF",
+      powered: "Impulsado por Unfoldia Studio",
+      estShort: "est.",
+    },
+    fr: {
+      slogan: "Chaque choix a un prix.",
+      path: "Voie",
+      gain: "CE QUE VOUS GAGNEZ",
+      pay: "CE QUE VOUS PAYEZ (EST.)",
+      unexp: "LE PRIX INATTENDU",
+      remains: "CE QUI RESTE",
+      snap: "INSTANTANÉ FINAL",
+      cta: "Explorez ce choix sur WHAT IF",
+      powered: "Propulsé par Unfoldia Studio",
+      estShort: "est.",
+    },
+    de: {
+      slogan: "Jede Entscheidung hat ihren Preis.",
+      path: "Pfad",
+      gain: "WAS DU GEWINNST",
+      pay: "WAS DU ZAHLST (GESCH.)",
+      unexp: "DER UNERWARTETE PREIS",
+      remains: "WAS BLEIBT",
+      snap: "ENDSTAND-MOMENTAUFNAHME",
+      cta: "Erkunde diese Wahl auf WHAT IF",
+      powered: "Bereitgestellt von Unfoldia Studio",
+      estShort: "gesch.",
+    },
   };
 
   function cleanShareStr(v) {
@@ -510,6 +582,15 @@
       if (lang === "vi") {
         return cleanShareStr(`[Hỏi ý kiến cộng đồng Zhihu] ${title}\n\nTình huống của mình: ${opts.question || title}\nMình vừa trải nghiệm các nhánh tương lai trên WHAT IF và muốn nghe thêm góc nhìn từ người đã trải qua thực tế.\n\n👉 Thử tự trải nghiệm tình huống này tại: ${url}\n\n#WhatIfNếuNhư #UnfoldiaStudio`);
       }
+      const askTpl = {
+        id: `[Bertanya pada Pengalaman Nyata di Zhihu] ${title}\n\nDilema saya: ${opts.question || title}\nSaya baru mencoba beberapa masa depan bercabang di WHAT IF dan ingin mendengar sudut pandang nyata dari orang-orang yang pernah mengalaminya.\n\n👉 Mainkan skenario yang sama: ${url}\n\n#WhatIfEveryChoice #UnfoldiaStudio`,
+        ja: `[Zhihu で実体験者に聞く] ${title}\n\n自分のジレンマ：${opts.question || title}\nWHAT IF で複数の分岐を体験しました。実際に経験した方のリアルな視点を伺いたいです。\n\n👉 同じシナリオを自分で体験する：${url}\n\n#WhatIfEveryChoice #UnfoldiaStudio`,
+        ko: `[Zhihu 실제 경험자에게 묻기] ${title}\n\n나의 고민: ${opts.question || title}\nWHAT IF 에서 여러 분기를 체험해 보았고, 실제로 겪어 본 분들의 현실적인 시각을 듣고 싶습니다.\n\n👉 같은 시나리오 직접 플레이하기: ${url}\n\n#WhatIfEveryChoice #UnfoldiaStudio`,
+        es: `[Pregunta a personas reales en Zhihu] ${title}\n\nMi dilema: ${opts.question || title}\nExploré varios futuros ramificados en WHAT IF y me gustaría escuchar perspectivas reales de quienes lo vivieron.\n\n👉 Juega este mismo escenario: ${url}\n\n#WhatIfEveryChoice #UnfoldiaStudio`,
+        fr: `[Demander à des personnes réelles sur Zhihu] ${title}\n\nMon dilemme : ${opts.question || title}\nJ'ai exploré plusieurs futurs ramifiés sur WHAT IF et j'aimerais recueillir des retours vécus.\n\n👉 Jouez ce même scénario : ${url}\n\n#WhatIfEveryChoice #UnfoldiaStudio`,
+        de: `[Echte Erfahrungen auf Zhihu fragen] ${title}\n\nMein Dilemma: ${opts.question || title}\nIch habe verschiedene Zukünfte in WHAT IF durchgespielt und möchte reale Perspektiven von Menschen hören, die das erlebt haben.\n\n👉 Dasselbe Szenario selbst spielen: ${url}\n\n#WhatIfEveryChoice #UnfoldiaStudio`,
+      };
+      if (askTpl[lang]) return cleanShareStr(askTpl[lang]);
       return cleanShareStr(`[Asking Real People on Zhihu] ${title}\n\nMy dilemma: ${opts.question || title}\nI explored multiple branching futures in WHAT IF and would love real-world perspectives from people who lived through this.\n\n👉 Play this exact scenario yourself: ${url}\n\n#WhatIfEveryChoice #UnfoldiaStudio`);
     }
     if (lang === "zh") {
@@ -518,6 +599,15 @@
     if (lang === "vi") {
       return cleanShareStr(`Mình vừa hoàn thành trải nghiệm "${title}" trên WHAT IF\n\nHướng đã chọn: ${opts.roadTitle || "Nhánh riêng"}\nKết cục: "${head}"\n${unexp ? `Cái giá ngoài dự tính: ${unexp}\n` : ""}Góc nhìn cốt lõi: ${insight}\n\nMỗi lựa chọn đều có cái giá của nó. Thử tự khám phá lựa chọn của bạn tại:\n👉 ${url}\n\n#WhatIfNếuNhư #UnfoldiaStudio`);
     }
+    const resTpl = {
+      id: `Saya baru saja menjelajahi "${title}" di WHAT IF\n\nJalur dipilih: ${opts.roadTitle || "Khusus"}\nHasil: "${head}"\n${unexp ? `Harga tak terduga: ${unexp}\n` : ""}Wawasan inti: ${insight}\n\nSetiap Pilihan Ada Harganya. Coba versi Anda dan bandingkan masa depan:\n👉 ${url}\n\n#WhatIfEveryChoice #UnfoldiaStudio`,
+      ja: `WHAT IF で「${title}」を体験しました\n\n選んだルート：${opts.roadTitle || "カスタム"}\n結末：「${head}」\n${unexp ? `予想外の代償：${unexp}\n` : ""}核心の洞察：${insight}\n\nすべての選択に代償がある。あなたの選択も試してみてください：\n👉 ${url}\n\n#WhatIfEveryChoice #UnfoldiaStudio`,
+      ko: `WHAT IF 에서 "${title}" 시나리오를 체험했습니다\n\n선택한 경로: ${opts.roadTitle || "맞춤 경로"}\n결과: "${head}"\n${unexp ? `예상 밖의 대가: ${unexp}\n` : ""}핵심 통찰: ${insight}\n\n모든 선택에는 대가가 따른다. 나만의 선택을 시험해 보세요:\n👉 ${url}\n\n#WhatIfEveryChoice #UnfoldiaStudio`,
+      es: `Acabo de explorar "${title}" en WHAT IF\n\nRuta elegida: ${opts.roadTitle || "Personalizada"}\nDesenlace: "${head}"\n${unexp ? `Precio inesperado: ${unexp}\n` : ""}Conclusión clave: ${insight}\n\nCada elección tiene un precio. Prueba tu propia versión y compara futuros:\n👉 ${url}\n\n#WhatIfEveryChoice #UnfoldiaStudio`,
+      fr: `Je viens d'explorer « ${title} » sur WHAT IF\n\nVoie choisie : ${opts.roadTitle || "Personnalisée"}\nIssue : « ${head} »\n${unexp ? `Prix inattendu : ${unexp}\n` : ""}Enseignement clé : ${insight}\n\nChaque choix a un prix. Testez votre propre version et comparez les futurs :\n👉 ${url}\n\n#WhatIfEveryChoice #UnfoldiaStudio`,
+      de: `Ich habe gerade „${title}“ in WHAT IF durchgespielt\n\nGewählter Pfad: ${opts.roadTitle || "Eigener Pfad"}\nErgebnis: „${head}“\n${unexp ? `Unerwarteter Preis: ${unexp}\n` : ""}Zentrale Einsicht: ${insight}\n\nJede Entscheidung hat ihren Preis. Teste deine eigene Version und vergleiche Zukünfte:\n👉 ${url}\n\n#WhatIfEveryChoice #UnfoldiaStudio`,
+    };
+    if (resTpl[lang]) return cleanShareStr(resTpl[lang]);
     return cleanShareStr(`I just explored "${title}" on WHAT IF\n\nPath taken: ${opts.roadTitle || "Custom"}\nOutcome: "${head}"\n${unexp ? `Unexpected price: ${unexp}\n` : ""}Core insight: ${insight}\n\nEvery Choice Has a Price. Try your own version and compare futures:\n👉 ${url}\n\n#WhatIfEveryChoice #UnfoldiaStudio`);
   }
 
