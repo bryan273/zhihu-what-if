@@ -2634,7 +2634,7 @@ def test_wave3_spotlight_oauth_ui_and_zero_em_legacy_hex():
     assert out["afterRemove"] == ["会计转码真实经历", "Python数据分析"]
     assert out["signedAfterOut"] is False
     assert out["zhSigninText"] == "知乎登录"
-    assert out["zhAttrText"] == "Unfoldia Studio · 知乎 联合驱动"
+    assert out["zhAttrText"] == "Unfoldia Studio 出品"
 
 
 

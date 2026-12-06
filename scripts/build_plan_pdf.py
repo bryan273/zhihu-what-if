@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "submission"
 SHOTS = [
-    ("home.png", "图1：V15 五色渐变流光（Multicolor Ombre）首页、6 大贴近生活焦点场景与 Unfoldia Studio · 知乎 联合驱动标识"),
+    ("home.png", "图1：V15 五色渐变流光（Multicolor Ombre）首页、6 大贴近生活焦点场景与 Unfoldia Studio 出品标识"),
     ("voices.png", "图2：置顶 Spotlight #1 旗舰反幸存者偏差案例《辞掉纺织厂会计去转码吗？》（4 条现实路径与 26 篇真实知乎信源）"),
     ("cards.png", "图3：领域纯净角色档案（Character Dossier）与一键“同步知乎收藏与关注”（聚合 5 项知乎用户数据接口）"),
     ("beat.png", "图4：全屏 3D 微缩剧场（无遮挡构图）、右侧悬浮毛玻璃面板与非提问式“场景观察呼吸节拍（Breather Beat）”"),

@@ -12,7 +12,7 @@
       remains: "WHAT REMAINS",
       snap: "FINAL STATE SNAPSHOT",
       cta: "Explore this choice on WHAT IF",
-      powered: "Unfoldia Studio · Zhihu",
+      powered: "Powered by Unfoldia Studio",
       estShort: "est.",
     },
     zh: {
@@ -24,7 +24,7 @@
       remains: "依然保留",
       snap: "终点筹码快照",
       cta: "来 WHAT IF 体验你的版本",
-      powered: "Unfoldia Studio · 知乎 联合驱动",
+      powered: "Unfoldia Studio 出品",
       estShort: "估算",
     },
     vi: {
@@ -36,7 +36,7 @@
       remains: "CÒN LẠI",
       snap: "TRẠNG THÁI CUỐI",
       cta: "Tự trải nghiệm trên WHAT IF",
-      powered: "Unfoldia Studio · Zhihu",
+      powered: "Phát triển bởi Unfoldia Studio",
       estShort: "ước tính",
     },
   };
