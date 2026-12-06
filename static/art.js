@@ -7,21 +7,21 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   const MOODS = {
-    day:      { sky1: "#CFE4FF", sky2: "#EEF3FC", desk: "#E4ECF7", deskLine: "#C8D6EA", sun: "#FBBF24", accent: "#1F6AD6", warm: "#D9A24F", ink: "#303342" },
-    dawn:     { sky1: "#FDE3C8", sky2: "#FBF1E6", desk: "#EFE9E2", deskLine: "#DDD1C3", sun: "#D9A24F", accent: "#1F6AD6", warm: "#EA580C", ink: "#303342" },
-    dusk:     { sky1: "#D9E2FA", sky2: "#FBE8D6", desk: "#E7E5F0", deskLine: "#CFCBDF", sun: "#E07B55", accent: "#2878E8", warm: "#B9863A", ink: "#303342" },
-    night:    { sky1: "#D9E4FF", sky2: "#F1F5FF", desk: "#E5EAF5", deskLine: "#C9D4E8", sun: "#D9A24F", accent: "#1F6AD6", warm: "#EA580C", ink: "#303342" },
-    overcast: { sky1: "#D5DFEC", sky2: "#EEF2F7", desk: "#DFE6EF", deskLine: "#C3CEDD", sun: "#A49A93", accent: "#4A4D5E", warm: "#C2583F", ink: "#303342" },
-    love:     { sky1: "#F6E1E5", sky2: "#FBF1E6", desk: "#F9ECEC", deskLine: "#EBD3D6", sun: "#F43F5E", accent: "#C25670", warm: "#D9A24F", ink: "#303342" },
-    storm:    { sky1: "#D6CABD", sky2: "#E8DFD5", desk: "#D6DEE9", deskLine: "#B8C4D4", sun: "#6B6E7E", accent: "#3B3E4F", warm: "#C2583F", ink: "#303342" },
-    // v14 Sunroom After Hours category palettes (bright, warm, per-category atmosphere)
-    career_power:          { sky1: "#CFE0F7", sky2: "#F3E9DC", desk: "#E9E1D6", deskLine: "#C9BCAE", sun: "#D9B96F", accent: "#2878E8", warm: "#E98770", ink: "#303342" },
-    love_relationships:    { sky1: "#EBC9D3", sky2: "#F8EDE6", desk: "#F2E3E2", deskLine: "#DDBFC5", sun: "#E98770", accent: "#C25670", warm: "#D9B96F", ink: "#303342" },
-    marriage_family:       { sky1: "#F3D6C3", sky2: "#F8F1E7", desk: "#EFE4D8", deskLine: "#D8C4B0", sun: "#E8B28B", accent: "#E98770", warm: "#D9B96F", ink: "#303342" },
-    money_survival:        { sky1: "#CFE3DE", sky2: "#F1F0E6", desk: "#E2E7E0", deskLine: "#BFCFC6", sun: "#D9B96F", accent: "#2878E8", warm: "#E98770", ink: "#303342" },
-    ethics_dilemmas:       { sky1: "#D7D3EC", sky2: "#F1EAF0", desk: "#E6E1EC", deskLine: "#C7BFD8", sun: "#E98770", accent: "#7775B9", warm: "#D9B96F", ink: "#303342" },
-    identity_life:         { sky1: "#DCD2EA", sky2: "#F8EBDF", desk: "#EAE2E6", deskLine: "#CDBFD0", sun: "#E8B28B", accent: "#A58BBE", warm: "#E98770", ink: "#303342" },
-    unexpected_situations: { sky1: "#CADCE6", sky2: "#EEF1EE", desk: "#DFE6E8", deskLine: "#BCCBD2", sun: "#7BA9BD", accent: "#2878E8", warm: "#E98770", ink: "#303342" },
+    day:      { sky1: "#E4E5F7", sky2: "#FAF7F1", desk: "#F3E9DC", deskLine: "#D9CFC3", sun: "#E8C69B", accent: "#7C83D8", warm: "#E8A78F", ink: "#231E29" },
+    dawn:     { sky1: "#E8C69B", sky2: "#FAF7F1", desk: "#F3E9DC", deskLine: "#DDD1C3", sun: "#E8A78F", accent: "#A58BC4", warm: "#D9A6B8", ink: "#231E29" },
+    dusk:     { sky1: "#A58BC4", sky2: "#E8C69B", desk: "#EDE4EA", deskLine: "#D2C5D0", sun: "#E8A78F", accent: "#7C83D8", warm: "#D9A6B8", ink: "#231E29" },
+    night:    { sky1: "#7C83D8", sky2: "#D9A6B8", desk: "#EAE5F2", deskLine: "#CCC4DC", sun: "#E8C69B", accent: "#5B5EA6", warm: "#E8A78F", ink: "#231E29" },
+    overcast: { sky1: "#D8D6E8", sky2: "#FAF7F1", desk: "#EAE6E3", deskLine: "#CDC6C0", sun: "#A58BC4", accent: "#5B5EA6", warm: "#7D5472", ink: "#231E29" },
+    love:     { sky1: "#D9A6B8", sky2: "#FAF7F1", desk: "#F7ECEE", deskLine: "#E4CBD2", sun: "#E8A78F", accent: "#7D5472", warm: "#E8C69B", ink: "#231E29" },
+    storm:    { sky1: "#A58BC4", sky2: "#E8C69B", desk: "#E5DFDF", deskLine: "#C7BEC4", sun: "#7D5472", accent: "#231E29", warm: "#E8A78F", ink: "#231E29" },
+    // v15 Multicolor Ombre category palettes
+    career_power:          { sky1: "#7C83D8", sky2: "#FAF7F1", desk: "#F3E9DC", deskLine: "#D4C9BC", sun: "#E8C69B", accent: "#5B5EA6", warm: "#E8A78F", ink: "#231E29" },
+    love_relationships:    { sky1: "#D9A6B8", sky2: "#FAF7F1", desk: "#F5EAEB", deskLine: "#DFC4CC", sun: "#E8A78F", accent: "#7D5472", warm: "#E8C69B", ink: "#231E29" },
+    marriage_family:       { sky1: "#E8A78F", sky2: "#FAF7F1", desk: "#F3E9DC", deskLine: "#DBC8B8", sun: "#E8C69B", accent: "#7D5472", warm: "#D9A6B8", ink: "#231E29" },
+    money_survival:        { sky1: "#A58BC4", sky2: "#FAF7F1", desk: "#EFE9E2", deskLine: "#CFC6BE", sun: "#E8C69B", accent: "#5B5EA6", warm: "#E8A78F", ink: "#231E29" },
+    ethics_dilemmas:       { sky1: "#7C83D8", sky2: "#D9A6B8", desk: "#ECE7F0", deskLine: "#CDC4D8", sun: "#E8A78F", accent: "#494C8E", warm: "#E8C69B", ink: "#231E29" },
+    identity_life:         { sky1: "#A58BC4", sky2: "#E8C69B", desk: "#EFE8EC", deskLine: "#D1C4CD", sun: "#D9A6B8", accent: "#7D5472", warm: "#7C83D8", ink: "#231E29" },
+    unexpected_situations: { sky1: "#7C83D8", sky2: "#E8A78F", desk: "#EDEAE8", deskLine: "#CDC6C2", sun: "#E8C69B", accent: "#5B5EA6", warm: "#D9A6B8", ink: "#231E29" },
   };
 
   const ALIAS = {
@@ -138,89 +138,89 @@
   }
 
   function centerpiece(obj, p, react) {
-    const auraColor = react === "up" || react === "high" ? "#3F7D58" : react === "down" || react === "low" ? "#D9B96F" : "#E8592C";
-    const aura = react ? `<circle cx="0" cy="-6" r="158" fill="${auraColor}" opacity=".13" class="hero-aura"/>` : "";
-    const shadow = `<ellipse cx="0" cy="118" rx="165" ry="22" fill="rgba(30,25,21,.14)"/>`;
+    const auraColor = react === "up" || react === "high" ? "#7C83D8" : react === "down" || react === "low" ? "#E8A78F" : "#A58BC4";
+    const aura = react ? `<circle cx="0" cy="-6" r="158" fill="${auraColor}" opacity=".15" class="hero-aura"/>` : "";
+    const shadow = `<ellipse cx="0" cy="118" rx="165" ry="22" fill="rgba(35,30,41,.14)"/>`;
     let art = "";
 
     switch (obj) {
       case "boarding_pass":
-        art = `<g transform="rotate(-3)"><rect x="-175" y="-82" width="350" height="168" rx="18" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><rect x="-175" y="-82" width="350" height="40" rx="18" fill="#1E1915"/><rect x="-175" y="-56" width="350" height="14" fill="#1E1915"/><text x="-148" y="-55" fill="#FAF7F1" font-family="Be Vietnam Pro,sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">BOARDING PASS · INTL</text><line x1="76" y1="-42" x2="76" y2="86" stroke="#D2C6BA" stroke-width="2.5" stroke-dasharray="6 6"/><rect x="-148" y="-14" width="76" height="32" rx="6" fill="#FDE6D4"/><text x="-110" y="7" text-anchor="middle" fill="#1E1915" font-family="Be Vietnam Pro,sans-serif" font-size="17" font-weight="700">HOME</text><path d="M-56,2 L-4,2 M-14,-6 L-4,2 L-14,10" stroke="#E8592C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="-14" width="56" height="32" rx="6" fill="#EDF3F0"/><text x="36" y="7" text-anchor="middle" fill="#3F7D58" font-family="Be Vietnam Pro,sans-serif" font-size="16" font-weight="700">DEST</text><rect x="-148" y="34" width="142" height="10" rx="5" fill="#E4DAD0"/><rect x="-148" y="54" width="96" height="8" rx="4" fill="#D2C6BA"/><g fill="#1E1915">${[96,104,110,118,124,132,140,146,154].map((x,i)=>`<rect x="${x}" y="-14" width="${i%2?3:5}" height="76" rx="1"/>`).join("")}</g></g>`;
+        art = `<g transform="rotate(-3)"><rect x="-175" y="-82" width="350" height="168" rx="18" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><rect x="-175" y="-82" width="350" height="40" rx="18" fill="#231E29"/><rect x="-175" y="-56" width="350" height="14" fill="#231E29"/><text x="-148" y="-55" fill="#FAF7F1" font-family="Be Vietnam Pro,sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">BOARDING PASS · INTL</text><line x1="76" y1="-42" x2="76" y2="86" stroke="#D2C6BA" stroke-width="2.5" stroke-dasharray="6 6"/><rect x="-148" y="-14" width="76" height="32" rx="6" fill="#F3E9DC"/><text x="-110" y="7" text-anchor="middle" fill="#231E29" font-family="Be Vietnam Pro,sans-serif" font-size="17" font-weight="700">HOME</text><path d="M-56,2 L-4,2 M-14,-6 L-4,2 L-14,10" stroke="#5B5EA6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="-14" width="56" height="32" rx="6" fill="#EDF3F0"/><text x="36" y="7" text-anchor="middle" fill="#3F7D58" font-family="Be Vietnam Pro,sans-serif" font-size="16" font-weight="700">DEST</text><rect x="-148" y="34" width="142" height="10" rx="5" fill="#E4DAD0"/><rect x="-148" y="54" width="96" height="8" rx="4" fill="#D2C6BA"/><g fill="#231E29">${[96,104,110,118,124,132,140,146,154].map((x,i)=>`<rect x="${x}" y="-14" width="${i%2?3:5}" height="76" rx="1"/>`).join("")}</g></g>`;
         break;
       case "visa_dossier":
-        art = `<rect x="-148" y="-96" width="210" height="186" rx="14" fill="#1E1915" stroke="#4A4D5E" stroke-width="2.5"/><circle cx="-43" cy="-12" r="34" fill="none" stroke="#D9B96F" stroke-width="2.5"/><ellipse cx="-43" cy="-12" rx="16" ry="34" fill="none" stroke="#D9B96F" stroke-width="1.8"/><line x1="-77" y1="-12" x2="-9" y2="-12" stroke="#D9B96F" stroke-width="1.8"/><text x="-43" y="54" text-anchor="middle" fill="#FDE6D4" font-family="Be Vietnam Pro,sans-serif" font-size="14" font-weight="700" letter-spacing="2">PASSPORT</text><g transform="translate(56, 16) rotate(4)"><rect x="-92" y="-78" width="184" height="156" rx="12" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><rect x="-70" y="-54" width="76" height="12" rx="4" fill="#E8592C"/><rect x="-70" y="-32" width="140" height="8" rx="4" fill="#E4DAD0"/><rect x="-70" y="-16" width="114" height="8" rx="4" fill="#E4DAD0"/><circle cx="34" cy="30" r="32" fill="#FAF4E4" stroke="#D9B96F" stroke-width="3"/><text x="34" y="35" text-anchor="middle" fill="#8A6A1F" font-family="Be Vietnam Pro,sans-serif" font-size="12" font-weight="700">VISA</text></g>`;
+        art = `<rect x="-148" y="-96" width="210" height="186" rx="14" fill="#231E29" stroke="#5B5EA6" stroke-width="2.5"/><circle cx="-43" cy="-12" r="34" fill="none" stroke="#E8C69B" stroke-width="2.5"/><ellipse cx="-43" cy="-12" rx="16" ry="34" fill="none" stroke="#E8C69B" stroke-width="1.8"/><line x1="-77" y1="-12" x2="-9" y2="-12" stroke="#E8C69B" stroke-width="1.8"/><text x="-43" y="54" text-anchor="middle" fill="#FAF7F1" font-family="Be Vietnam Pro,sans-serif" font-size="14" font-weight="700" letter-spacing="2">PASSPORT</text><g transform="translate(56, 16) rotate(4)"><rect x="-92" y="-78" width="184" height="156" rx="12" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><rect x="-70" y="-54" width="76" height="12" rx="4" fill="#7C83D8"/><rect x="-70" y="-32" width="140" height="8" rx="4" fill="#E4DAD0"/><rect x="-70" y="-16" width="114" height="8" rx="4" fill="#E4DAD0"/><circle cx="34" cy="30" r="32" fill="#F3E9DC" stroke="#E8A78F" stroke-width="3"/><text x="34" y="35" text-anchor="middle" fill="#7D5472" font-family="Be Vietnam Pro,sans-serif" font-size="12" font-weight="700">VISA</text></g>`;
         break;
       case "offer_letter":
-        art = `<rect x="-140" y="-108" width="280" height="214" rx="16" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><rect x="-112" y="-82" width="108" height="14" rx="5" fill="#1E1915"/><rect x="-112" y="-56" width="224" height="9" rx="4" fill="#E4DAD0"/><rect x="-112" y="-38" width="186" height="9" rx="4" fill="#E4DAD0"/><rect x="-112" y="-12" width="224" height="58" rx="10" fill="#FDE6D4" stroke="#E8B28B" stroke-width="2"/><rect x="-94" y="6" width="84" height="10" rx="5" fill="#E8592C"/><rect x="-94" y="24" width="128" height="8" rx="4" fill="#E8B28B"/><circle cx="82" cy="17" r="16" fill="#3F7D58"/><path d="M74,17 L80,23 L91,11" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-104,76 Q-68,58 -40,76 T24,70" fill="none" stroke="#E8592C" stroke-width="3" stroke-linecap="round"/><line x1="-112" y1="86" x2="112" y2="86" stroke="#D2C6BA" stroke-width="2"/>`;
+        art = `<rect x="-140" y="-108" width="280" height="214" rx="16" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><rect x="-112" y="-82" width="108" height="14" rx="5" fill="#231E29"/><rect x="-112" y="-56" width="224" height="9" rx="4" fill="#E4DAD0"/><rect x="-112" y="-38" width="186" height="9" rx="4" fill="#E4DAD0"/><rect x="-112" y="-12" width="224" height="58" rx="10" fill="#F3E9DC" stroke="#D9A6B8" stroke-width="2"/><rect x="-94" y="6" width="84" height="10" rx="5" fill="#5B5EA6"/><rect x="-94" y="24" width="128" height="8" rx="4" fill="#A58BC4"/><circle cx="82" cy="17" r="16" fill="#3F7D58"/><path d="M74,17 L80,23 L91,11" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-104,76 Q-68,58 -40,76 T24,70" fill="none" stroke="#7D5472" stroke-width="3" stroke-linecap="round"/><line x1="-112" y1="86" x2="112" y2="86" stroke="#D2C6BA" stroke-width="2"/>`;
         break;
       case "runway_ledger":
-        art = `<rect x="-175" y="-96" width="350" height="196" rx="18" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><text x="-148" y="-60" fill="#6B6E7E" font-family="Be Vietnam Pro,sans-serif" font-size="13" font-weight="700">CASH RUNWAY &amp; TRACTION</text><rect x="-148" y="-42" width="296" height="22" rx="11" fill="#F3E9DC"/><rect x="-148" y="-42" width="178" height="22" rx="11" fill="#D9B96F"/><rect x="-140" y="38" width="34" height="34" rx="6" fill="#FDE6D4"/><rect x="-92" y="24" width="34" height="48" rx="6" fill="#E8B28B"/><rect x="-44" y="10" width="34" height="62" rx="6" fill="#E8592C"/><rect x="4" y="2" width="34" height="70" rx="6" fill="#3F7D58"/><path d="M62,62 L94,48 L122,52 L148,16" fill="none" stroke="#3F7D58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="148" cy="16" r="6" fill="#3F7D58"/>`;
+        art = `<rect x="-175" y="-96" width="350" height="196" rx="18" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><text x="-148" y="-60" fill="#6C6375" font-family="Be Vietnam Pro,sans-serif" font-size="13" font-weight="700">CASH RUNWAY &amp; TRACTION</text><rect x="-148" y="-42" width="296" height="22" rx="11" fill="#F3E9DC"/><rect x="-148" y="-42" width="178" height="22" rx="11" fill="#A58BC4"/><rect x="-140" y="38" width="34" height="34" rx="6" fill="#E8C69B"/><rect x="-92" y="24" width="34" height="48" rx="6" fill="#E8A78F"/><rect x="-44" y="10" width="34" height="62" rx="6" fill="#D9A6B8"/><rect x="4" y="2" width="34" height="70" rx="6" fill="#7C83D8"/><path d="M62,62 L94,48 L122,52 L148,16" fill="none" stroke="#3F7D58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="148" cy="16" r="6" fill="#3F7D58"/>`;
         break;
       case "laptop_build":
-        art = `<rect x="-156" y="-98" width="312" height="186" rx="14" fill="#1E1915" stroke="#4A4D5E" stroke-width="3"/><rect x="-142" y="-84" width="284" height="158" rx="8" fill="#FAF7F1"/><rect x="-126" y="-68" width="96" height="14" rx="5" fill="#E8592C"/><rect x="-126" y="-44" width="184" height="9" rx="4" fill="#D2C6BA"/><rect x="-126" y="-26" width="142" height="9" rx="4" fill="#E4DAD0"/><rect x="-126" y="0" width="82" height="58" rx="8" fill="#EDF3F0" stroke="#A6B8B0" stroke-width="2"/><rect x="-32" y="0" width="82" height="58" rx="8" fill="#FDE6D4" stroke="#E8B28B" stroke-width="2"/><rect x="62" y="0" width="64" height="58" rx="8" fill="#FAF4E4" stroke="#D9B96F" stroke-width="2"/><polygon points="-188,88 188,88 168,108 -168,108" fill="#E4DAD0" stroke="#D2C6BA" stroke-width="2"/>`;
+        art = `<rect x="-156" y="-98" width="312" height="186" rx="14" fill="#231E29" stroke="#5B5EA6" stroke-width="3"/><rect x="-142" y="-84" width="284" height="158" rx="8" fill="#FAF7F1"/><rect x="-126" y="-68" width="96" height="14" rx="5" fill="#7C83D8"/><rect x="-126" y="-44" width="184" height="9" rx="4" fill="#D2C6BA"/><rect x="-126" y="-26" width="142" height="9" rx="4" fill="#E4DAD0"/><rect x="-126" y="0" width="82" height="58" rx="8" fill="#F3E9DC" stroke="#A58BC4" stroke-width="2"/><rect x="-32" y="0" width="82" height="58" rx="8" fill="#FAF7F1" stroke="#D9A6B8" stroke-width="2"/><rect x="62" y="0" width="64" height="58" rx="8" fill="#F3E9DC" stroke="#E8C69B" stroke-width="2"/><polygon points="-188,88 188,88 168,108 -168,108" fill="#E4DAD0" stroke="#D2C6BA" stroke-width="2"/>`;
         break;
       case "admission_letter":
-        art = `<rect x="-148" y="-102" width="296" height="204" rx="16" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><polygon points="0,-78 46,-58 0,-38 -46,-58" fill="#E8592C"/><path d="M-26,-48 L-26,-30 Q0,-18 26,-30 L26,-48" fill="#B5523C"/><rect x="-98" y="-4" width="196" height="12" rx="5" fill="#1E1915"/><rect x="-78" y="20" width="156" height="8" rx="4" fill="#D2C6BA"/><rect x="-58" y="38" width="116" height="8" rx="4" fill="#E4DAD0"/><circle cx="88" cy="54" r="28" fill="#FAF4E4" stroke="#D9B96F" stroke-width="3"/><polygon points="88,38 93,49 105,50 96,58 98,70 88,64 78,70 80,58 71,50 83,49" fill="#D9B96F"/>`;
+        art = `<rect x="-148" y="-102" width="296" height="204" rx="16" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><polygon points="0,-78 46,-58 0,-38 -46,-58" fill="#5B5EA6"/><path d="M-26,-48 L-26,-30 Q0,-18 26,-30 L26,-48" fill="#7D5472"/><rect x="-98" y="-4" width="196" height="12" rx="5" fill="#231E29"/><rect x="-78" y="20" width="156" height="8" rx="4" fill="#D2C6BA"/><rect x="-58" y="38" width="116" height="8" rx="4" fill="#E4DAD0"/><circle cx="88" cy="54" r="28" fill="#F3E9DC" stroke="#E8C69B" stroke-width="3"/><polygon points="88,38 93,49 105,50 96,58 98,70 88,64 78,70 80,58 71,50 83,49" fill="#E8A78F"/>`;
         break;
       case "thesis_volume":
-        art = `<path d="M-164,-78 Q-82,-96 0,-70 Q82,-96 164,-78 L164,86 Q82,68 0,94 Q-82,68 -164,86 Z" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><line x1="0" y1="-70" x2="0" y2="94" stroke="#E4DAD0" stroke-width="2.5"/><rect x="-136" y="-46" width="106" height="12" rx="4" fill="#E8592C"/><rect x="-136" y="-22" width="96" height="8" rx="4" fill="#D2C6BA"/><rect x="-136" y="-6" width="104" height="8" rx="4" fill="#E4DAD0"/><rect x="-136" y="10" width="84" height="8" rx="4" fill="#E4DAD0"/><rect x="28" y="-46" width="106" height="58" rx="8" fill="#FDE6D4" stroke="#E8B28B" stroke-width="2"/><path d="M44,-6 L68,-26 L94,-16 L118,-34" fill="none" stroke="#E8592C" stroke-width="3" stroke-linecap="round"/><rect x="28" y="26" width="96" height="8" rx="4" fill="#D2C6BA"/><rect x="28" y="42" width="76" height="8" rx="4" fill="#E4DAD0"/>`;
+        art = `<path d="M-164,-78 Q-82,-96 0,-70 Q82,-96 164,-78 L164,86 Q82,68 0,94 Q-82,68 -164,86 Z" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><line x1="0" y1="-70" x2="0" y2="94" stroke="#E4DAD0" stroke-width="2.5"/><rect x="-136" y="-46" width="106" height="12" rx="4" fill="#5B5EA6"/><rect x="-136" y="-22" width="96" height="8" rx="4" fill="#D2C6BA"/><rect x="-136" y="-6" width="104" height="8" rx="4" fill="#E4DAD0"/><rect x="-136" y="10" width="84" height="8" rx="4" fill="#E4DAD0"/><rect x="28" y="-46" width="106" height="58" rx="8" fill="#F3E9DC" stroke="#D9A6B8" stroke-width="2"/><path d="M44,-6 L68,-26 L94,-16 L118,-34" fill="none" stroke="#7D5472" stroke-width="3" stroke-linecap="round"/><rect x="28" y="26" width="96" height="8" rx="4" fill="#D2C6BA"/><rect x="28" y="42" width="76" height="8" rx="4" fill="#E4DAD0"/>`;
         break;
       case "term_sheet":
       case "contract_scroll":
-        art = `<rect x="-158" y="-102" width="316" height="204" rx="16" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><rect x="-158" y="-102" width="316" height="32" rx="16" fill="#1E1915"/><text x="-132" y="-81" fill="#FAF7F1" font-family="Be Vietnam Pro,sans-serif" font-size="13" font-weight="700">AGREEMENT &amp; EQUITY</text><circle cx="-72" cy="18" r="52" fill="#FDE6D4" stroke="#E8592C" stroke-width="14" stroke-dasharray="196 130"/><circle cx="-72" cy="18" r="52" fill="none" stroke="#3F7D58" stroke-width="14" stroke-dasharray="90 236" stroke-dashoffset="-196"/><rect x="12" y="-34" width="122" height="24" rx="6" fill="#FAF4E4" stroke="#D9B96F" stroke-width="1.5"/><rect x="24" y="-26" width="76" height="8" rx="4" fill="#8A6A1F"/><rect x="12" y="4" width="118" height="10" rx="5" fill="#D2C6BA"/><rect x="12" y="24" width="98" height="10" rx="5" fill="#E4DAD0"/><rect x="12" y="44" width="110" height="10" rx="5" fill="#E4DAD0"/>`;
+        art = `<rect x="-158" y="-102" width="316" height="204" rx="16" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><rect x="-158" y="-102" width="316" height="32" rx="16" fill="#231E29"/><text x="-132" y="-81" fill="#FAF7F1" font-family="Be Vietnam Pro,sans-serif" font-size="13" font-weight="700">AGREEMENT &amp; EQUITY</text><circle cx="-72" cy="18" r="52" fill="#F3E9DC" stroke="#7C83D8" stroke-width="14" stroke-dasharray="196 130"/><circle cx="-72" cy="18" r="52" fill="none" stroke="#E8A78F" stroke-width="14" stroke-dasharray="90 236" stroke-dashoffset="-196"/><rect x="12" y="-34" width="122" height="24" rx="6" fill="#F3E9DC" stroke="#E8C69B" stroke-width="1.5"/><rect x="24" y="-26" width="76" height="8" rx="4" fill="#7D5472"/><rect x="12" y="4" width="118" height="10" rx="5" fill="#D2C6BA"/><rect x="12" y="24" width="98" height="10" rx="5" fill="#E4DAD0"/><rect x="12" y="44" width="110" height="10" rx="5" fill="#E4DAD0"/>`;
         break;
       case "dual_clock":
-        art = `<circle cx="-84" cy="0" r="78" fill="#FAF7F1" stroke="#E8592C" stroke-width="5"/><line x1="-84" y1="0" x2="-84" y2="-44" stroke="#1E1915" stroke-width="5" stroke-linecap="round"/><line x1="-84" y1="0" x2="-48" y2="16" stroke="#E8592C" stroke-width="4" stroke-linecap="round"/><circle cx="-84" cy="0" r="6" fill="#E8592C"/><circle cx="84" cy="0" r="78" fill="#FAF7F1" stroke="#D9B96F" stroke-width="5"/><line x1="84" y1="0" x2="112" y2="-34" stroke="#1E1915" stroke-width="5" stroke-linecap="round"/><line x1="84" y1="0" x2="62" y2="38" stroke="#D9B96F" stroke-width="4" stroke-linecap="round"/><circle cx="84" cy="0" r="6" fill="#D9B96F"/>`;
+        art = `<circle cx="-84" cy="0" r="78" fill="#FAF7F1" stroke="#7C83D8" stroke-width="5"/><line x1="-84" y1="0" x2="-84" y2="-44" stroke="#231E29" stroke-width="5" stroke-linecap="round"/><line x1="-84" y1="0" x2="-48" y2="16" stroke="#5B5EA6" stroke-width="4" stroke-linecap="round"/><circle cx="-84" cy="0" r="6" fill="#5B5EA6"/><circle cx="84" cy="0" r="78" fill="#FAF7F1" stroke="#E8A78F" stroke-width="5"/><line x1="84" y1="0" x2="112" y2="-34" stroke="#231E29" stroke-width="5" stroke-linecap="round"/><line x1="84" y1="0" x2="62" y2="38" stroke="#7D5472" stroke-width="4" stroke-linecap="round"/><circle cx="84" cy="0" r="6" fill="#7D5472"/>`;
         break;
       case "keycard_lease":
-        art = `<rect x="-164" y="-86" width="328" height="178" rx="18" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><rect x="-136" y="-56" width="60" height="44" rx="8" fill="#D9B96F"/><rect x="-56" y="-52" width="164" height="14" rx="5" fill="#1E1915"/><rect x="-56" y="-28" width="112" height="9" rx="4" fill="#6B6E7E"/><path d="M-136,48 L-40,48 L-40,12 L52,12 L52,48 L136,48" fill="none" stroke="#E8592C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="12" r="7" fill="#3F7D58"/>`;
+        art = `<rect x="-164" y="-86" width="328" height="178" rx="18" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><rect x="-136" y="-56" width="60" height="44" rx="8" fill="#E8C69B"/><rect x="-56" y="-52" width="164" height="14" rx="5" fill="#231E29"/><rect x="-56" y="-28" width="112" height="9" rx="4" fill="#6C6375"/><path d="M-136,48 L-40,48 L-40,12 L52,12 L52,48 L136,48" fill="none" stroke="#7C83D8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="12" r="7" fill="#3F7D58"/>`;
         break;
 
-      // ---------- 14 NEW v10 DISTINCT STORY CENTERPIECES ----------
+      // ---------- 14 DISTINCT STORY CENTERPIECES ----------
       case "silicon_wafer":
-        art = `<circle cx="0" cy="0" r="102" fill="#1E1915" stroke="#6E9887" stroke-width="4"/><circle cx="0" cy="0" r="84" fill="#303342" stroke="#A6B8B0" stroke-width="1.5" stroke-dasharray="6 4"/><rect x="-52" y="-52" width="104" height="104" rx="12" fill="#A6B8B0" opacity=".22" stroke="#6E9887" stroke-width="2.5"/><rect x="-26" y="-26" width="52" height="52" rx="6" fill="#3F7D58"/><path d="M-92,0 L-52,0 M52,0 L92,0 M0,-92 L0,-52 M0,52 L0,92" stroke="#D9B96F" stroke-width="3"/><circle cx="62" cy="-54" r="18" fill="#E8592C" opacity=".95"/><path d="M55,-54 L62,-48 L69,-54" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>`;
+        art = `<circle cx="0" cy="0" r="102" fill="#231E29" stroke="#A58BC4" stroke-width="4"/><circle cx="0" cy="0" r="84" fill="#1E1924" stroke="#7C83D8" stroke-width="1.5" stroke-dasharray="6 4"/><rect x="-52" y="-52" width="104" height="104" rx="12" fill="#7C83D8" opacity=".22" stroke="#D9A6B8" stroke-width="2.5"/><rect x="-26" y="-26" width="52" height="52" rx="6" fill="#5B5EA6"/><path d="M-92,0 L-52,0 M52,0 L92,0 M0,-92 L0,-52 M0,52 L0,92" stroke="#E8C69B" stroke-width="3"/><circle cx="62" cy="-54" r="18" fill="#E8A78F" opacity=".95"/><path d="M55,-54 L62,-48 L69,-54" fill="none" stroke="#231E29" stroke-width="2.5" stroke-linecap="round"/>`;
         break;
       case "wedding_rings":
-        art = `<circle cx="-44" cy="4" r="64" fill="none" stroke="#D9B96F" stroke-width="14"/><circle cx="-44" cy="4" r="64" fill="none" stroke="#FAF4E4" stroke-width="3"/><circle cx="44" cy="4" r="64" fill="none" stroke="#E8592C" stroke-width="14"/><circle cx="44" cy="4" r="64" fill="none" stroke="#FDE6D4" stroke-width="3"/><polygon points="44,-76 58,-58 44,-44 30,-58" fill="#D9A6B8" stroke="#FFFFFF" stroke-width="2"/>`;
+        art = `<circle cx="-44" cy="4" r="64" fill="none" stroke="#E8C69B" stroke-width="14"/><circle cx="-44" cy="4" r="64" fill="none" stroke="#FAF7F1" stroke-width="3"/><circle cx="44" cy="4" r="64" fill="none" stroke="#D9A6B8" stroke-width="14"/><circle cx="44" cy="4" r="64" fill="none" stroke="#F3E9DC" stroke-width="3"/><polygon points="44,-76 58,-58 44,-44 30,-58" fill="#A58BC4" stroke="#FFFFFF" stroke-width="2"/>`;
         break;
       case "split_heart_glass":
-        art = `<path d="M-12,-42 C-34,-86 -98,-80 -106,-28 C-112,20 -58,64 -16,92 L-22,42 L-6,12 L-24,-14 Z" fill="#E8592C" stroke="#B5523C" stroke-width="3"/><path d="M16,-36 C38,-82 102,-74 108,-22 C114,24 62,68 20,94 L24,46 L8,16 L26,-10 Z" fill="#D9A6B8" stroke="#8E5670" stroke-width="3"/><path d="M-2,-56 L4,-18 L-6,16 L6,52 L-2,84" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="6 6"/>`;
+        art = `<path d="M-12,-42 C-34,-86 -98,-80 -106,-28 C-112,20 -58,64 -16,92 L-22,42 L-6,12 L-24,-14 Z" fill="#E8A78F" stroke="#7D5472" stroke-width="3"/><path d="M16,-36 C38,-82 102,-74 108,-22 C114,24 62,68 20,94 L24,46 L8,16 L26,-10 Z" fill="#D9A6B8" stroke="#7D5472" stroke-width="3"/><path d="M-2,-56 L4,-18 L-6,16 L6,52 L-2,84" fill="none" stroke="#FAF7F1" stroke-width="4" stroke-dasharray="6 6"/>`;
         break;
       case "gavel_subpoena":
-        art = `<rect x="-152" y="-92" width="220" height="184" rx="14" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><rect x="-126" y="-66" width="128" height="14" rx="5" fill="#B5523C"/><rect x="-126" y="-40" width="166" height="9" rx="4" fill="#D2C6BA"/><rect x="-126" y="-22" width="144" height="9" rx="4" fill="#E4DAD0"/><g transform="translate(62,18) rotate(-32)"><rect x="-44" y="-24" width="88" height="36" rx="8" fill="#1E1915"/><rect x="-8" y="12" width="16" height="82" rx="6" fill="#8A6A1F"/></g><rect x="26" y="76" width="106" height="16" rx="6" fill="#4A4D5E"/>`;
+        art = `<rect x="-152" y="-92" width="220" height="184" rx="14" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><rect x="-126" y="-66" width="128" height="14" rx="5" fill="#7D5472"/><rect x="-126" y="-40" width="166" height="9" rx="4" fill="#D2C6BA"/><rect x="-126" y="-22" width="144" height="9" rx="4" fill="#E4DAD0"/><g transform="translate(62,18) rotate(-32)"><rect x="-44" y="-24" width="88" height="36" rx="8" fill="#231E29"/><rect x="-8" y="12" width="16" height="82" rx="6" fill="#E8A78F"/></g><rect x="26" y="76" width="106" height="16" rx="6" fill="#494C8E"/>`;
         break;
       case "shield_boundary":
-        art = `<path d="M0,-104 L92,-68 L92,8 C92,66 48,96 0,112 C-48,96 -92,66 -92,8 L-92,-68 Z" fill="#FAF7F1" stroke="#3F7D58" stroke-width="6"/><path d="M0,-82 L68,-54 L68,6 C68,50 34,74 0,88 C-34,74 -68,50 -68,6 L-68,-54 Z" fill="#EDF3F0"/><path d="M-28,6 L-6,28 L34,-20" fill="none" stroke="#3F7D58" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+        art = `<path d="M0,-104 L92,-68 L92,8 C92,66 48,96 0,112 C-48,96 -92,66 -92,8 L-92,-68 Z" fill="#FAF7F1" stroke="#5B5EA6" stroke-width="6"/><path d="M0,-82 L68,-54 L68,6 C68,50 34,74 0,88 C-34,74 -68,50 -68,6 L-68,-54 Z" fill="#F3E9DC"/><path d="M-28,6 L-6,28 L34,-20" fill="none" stroke="#5B5EA6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
         break;
       case "secret_chat":
-        art = `<rect x="-112" y="-104" width="148" height="210" rx="22" fill="#1E1915" stroke="#4A4D5E" stroke-width="3"/><rect x="-98" y="-82" width="120" height="166" rx="10" fill="#FAF7F1"/><rect x="-84" y="-62" width="84" height="26" rx="10" fill="#FDE6D4"/><rect x="-56" y="-24" width="66" height="26" rx="10" fill="#EDF3F0"/><rect x="-84" y="14" width="90" height="26" rx="10" fill="#FAF4E4"/><circle cx="72" cy="-34" r="44" fill="#E8592C"/><text x="72" y="-22" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro,sans-serif" font-size="30" font-weight="700">1</text>`;
+        art = `<rect x="-112" y="-104" width="148" height="210" rx="22" fill="#231E29" stroke="#5B5EA6" stroke-width="3"/><rect x="-98" y="-82" width="120" height="166" rx="10" fill="#FAF7F1"/><rect x="-84" y="-62" width="84" height="26" rx="10" fill="#E8C69B"/><rect x="-56" y="-24" width="66" height="26" rx="10" fill="#D9A6B8"/><rect x="-84" y="14" width="90" height="26" rx="10" fill="#F3E9DC"/><circle cx="72" cy="-34" r="44" fill="#5B5EA6"/><text x="72" y="-22" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro,sans-serif" font-size="30" font-weight="700">1</text>`;
         break;
       case "cafe_espresso":
-        art = `<ellipse cx="0" cy="72" rx="126" ry="26" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="3"/><path d="M-74,-34 L74,-34 L58,64 Q0,84 -58,64 Z" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="3"/><path d="M72,-18 C108,-18 108,32 64,36" fill="none" stroke="#D2C6BA" stroke-width="10" stroke-linecap="round"/><ellipse cx="0" cy="-34" rx="74" ry="16" fill="#5C3D2E"/><path d="M-24,-62 Q-14,-86 -24,-104 M4,-64 Q14,-88 4,-108 M30,-60 Q40,-84 30,-100" fill="none" stroke="#D9B96F" stroke-width="4" stroke-linecap="round"/>`;
+        art = `<ellipse cx="0" cy="72" rx="126" ry="26" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="3"/><path d="M-74,-34 L74,-34 L58,64 Q0,84 -58,64 Z" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="3"/><path d="M72,-18 C108,-18 108,32 64,36" fill="none" stroke="#D2C6BA" stroke-width="10" stroke-linecap="round"/><ellipse cx="0" cy="-34" rx="74" ry="16" fill="#5C3D2E"/><path d="M-24,-62 Q-14,-86 -24,-104 M4,-64 Q14,-88 4,-108 M30,-60 Q40,-84 30,-100" fill="none" stroke="#E8C69B" stroke-width="4" stroke-linecap="round"/>`;
         break;
       case "mortgage_house":
-        art = `<polygon points="0,-104 128,-12 -128,-12" fill="#E8592C"/><rect x="-98" y="-12" width="196" height="114" rx="8" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="3"/><rect x="-26" y="34" width="52" height="68" rx="6" fill="#D9B96F"/><rect x="-74" y="14" width="34" height="34" rx="5" fill="#FDE6D4" stroke="#E8B28B" stroke-width="2"/><rect x="40" y="14" width="34" height="34" rx="5" fill="#FDE6D4" stroke="#E8B28B" stroke-width="2"/>`;
+        art = `<polygon points="0,-104 128,-12 -128,-12" fill="#7D5472"/><rect x="-98" y="-12" width="196" height="114" rx="8" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="3"/><rect x="-26" y="34" width="52" height="68" rx="6" fill="#E8C69B"/><rect x="-74" y="14" width="34" height="34" rx="5" fill="#F3E9DC" stroke="#D9A6B8" stroke-width="2"/><rect x="40" y="14" width="34" height="34" rx="5" fill="#F3E9DC" stroke="#D9A6B8" stroke-width="2"/>`;
         break;
       case "baby_crib":
-        art = `<rect x="-132" y="-42" width="264" height="122" rx="16" fill="#FAF4E4" stroke="#D9B96F" stroke-width="5"/><line x1="-132" y1="36" x2="132" y2="36" stroke="#D9B96F" stroke-width="5"/>${[-96,-64,-32,0,32,64,96].map((x)=>`<line x1="${x}" y1="-42" x2="${x}" y2="36" stroke="#E9D4A5" stroke-width="5"/>`).join("")}<circle cx="0" cy="-82" r="24" fill="#E8592C" opacity=".88"/><circle cx="-46" cy="-70" r="14" fill="#D9A6B8"/><circle cx="46" cy="-70" r="14" fill="#3F7D58"/>`;
+        art = `<rect x="-132" y="-42" width="264" height="122" rx="16" fill="#FAF7F1" stroke="#E8C69B" stroke-width="5"/><line x1="-132" y1="36" x2="132" y2="36" stroke="#E8C69B" stroke-width="5"/>${[-96,-64,-32,0,32,64,96].map((x)=>`<line x1="${x}" y1="-42" x2="${x}" y2="36" stroke="#E8A78F" stroke-width="5"/>`).join("")}<circle cx="0" cy="-82" r="24" fill="#D9A6B8" opacity=".92"/><circle cx="-46" cy="-70" r="14" fill="#A58BC4"/><circle cx="46" cy="-70" r="14" fill="#7C83D8"/>`;
         break;
       case "family_bridge":
-        art = `<path d="M-168,64 Q-84,-64 0,64 Q84,-64 168,64" fill="none" stroke="#E8592C" stroke-width="10" stroke-linecap="round"/><line x1="-176" y1="64" x2="176" y2="64" stroke="#1E1915" stroke-width="8" stroke-linecap="round"/><circle cx="-118" cy="-16" r="28" fill="#FAF4E4" stroke="#D9B96F" stroke-width="4"/><circle cx="118" cy="-16" r="28" fill="#FDE6D4" stroke="#E8592C" stroke-width="4"/>`;
+        art = `<path d="M-168,64 Q-84,-64 0,64 Q84,-64 168,64" fill="none" stroke="#7C83D8" stroke-width="10" stroke-linecap="round"/><line x1="-176" y1="64" x2="176" y2="64" stroke="#231E29" stroke-width="8" stroke-linecap="round"/><circle cx="-118" cy="-16" r="28" fill="#F3E9DC" stroke="#E8C69B" stroke-width="4"/><circle cx="118" cy="-16" r="28" fill="#F3E9DC" stroke="#D9A6B8" stroke-width="4"/>`;
         break;
       case "stock_candle":
-        art = `<rect x="-170" y="-96" width="340" height="196" rx="16" fill="#FAF7F1" stroke="#D6C7B2" stroke-width="2.5"/><g stroke-width="4"><line x1="-112" y1="-56" x2="-112" y2="54" stroke="#3F7D58"/><rect x="-126" y="-26" width="28" height="58" rx="4" fill="#3F7D58"/><line x1="-54" y1="-64" x2="-54" y2="42" stroke="#8E5670"/><rect x="-68" y="-44" width="28" height="54" rx="4" fill="#8E5670"/><line x1="6" y1="-48" x2="6" y2="72" stroke="#E8592C"/><rect x="-8" y="-22" width="28" height="68" rx="4" fill="#E8592C"/><line x1="66" y1="-16" x2="66" y2="80" stroke="#D9B96F"/><rect x="52" y="4" width="28" height="54" rx="4" fill="#D9B96F"/><line x1="122" y1="-72" x2="122" y2="34" stroke="#3F7D58"/><rect x="108" y="-48" width="28" height="56" rx="4" fill="#3F7D58"/></g>`;
+        art = `<rect x="-170" y="-96" width="340" height="196" rx="16" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="2.5"/><g stroke-width="4"><line x1="-112" y1="-56" x2="-112" y2="54" stroke="#5B5EA6"/><rect x="-126" y="-26" width="28" height="58" rx="4" fill="#5B5EA6"/><line x1="-54" y1="-64" x2="-54" y2="42" stroke="#7D5472"/><rect x="-68" y="-44" width="28" height="54" rx="4" fill="#7D5472"/><line x1="6" y1="-48" x2="6" y2="72" stroke="#D9A6B8"/><rect x="-8" y="-22" width="28" height="68" rx="4" fill="#D9A6B8"/><line x1="66" y1="-16" x2="66" y2="80" stroke="#E8A78F"/><rect x="52" y="4" width="28" height="54" rx="4" fill="#E8A78F"/><line x1="122" y1="-72" x2="122" y2="34" stroke="#3F7D58"/><rect x="108" y="-48" width="28" height="56" rx="4" fill="#3F7D58"/></g>`;
         break;
       case "backpack_nomad":
-        art = `<rect x="-82" y="-76" width="164" height="178" rx="42" fill="#E8592C" stroke="#B5523C" stroke-width="4"/><path d="M-36,-76 C-36,-112 36,-112 36,-76" fill="none" stroke="#1E1915" stroke-width="10"/><rect x="-56" y="10" width="112" height="66" rx="16" fill="#FDE6D4" stroke="#E8B28B" stroke-width="3"/><circle cx="0" cy="-26" r="22" fill="#D9B96F"/><path d="M-12,-26 L12,-26 M0,-38 L0,-14" stroke="#FFFFFF" stroke-width="3"/>`;
+        art = `<rect x="-82" y="-76" width="164" height="178" rx="42" fill="#5B5EA6" stroke="#494C8E" stroke-width="4"/><path d="M-36,-76 C-36,-112 36,-112 36,-76" fill="none" stroke="#231E29" stroke-width="10"/><rect x="-56" y="10" width="112" height="66" rx="16" fill="#F3E9DC" stroke="#D9A6B8" stroke-width="3"/><circle cx="0" cy="-26" r="22" fill="#E8C69B"/><path d="M-12,-26 L12,-26 M0,-38 L0,-14" stroke="#231E29" stroke-width="3"/>`;
         break;
       case "stage_mic":
-        art = `<rect x="-34" y="-102" width="68" height="106" rx="34" fill="#1E1915" stroke="#4A4D5E" stroke-width="4"/><line x1="-26" y1="-68" x2="26" y2="-68" stroke="#A6B8B0" stroke-width="3"/><line x1="-26" y1="-48" x2="26" y2="-48" stroke="#A6B8B0" stroke-width="3"/><path d="M-58,-28 C-58,34 58,34 58,-28" fill="none" stroke="#E8592C" stroke-width="8" stroke-linecap="round"/><line x1="0" y1="22" x2="0" y2="92" stroke="#E8592C" stroke-width="8"/><line x1="-48" y1="92" x2="48" y2="92" stroke="#1E1915" stroke-width="8" stroke-linecap="round"/>`;
+        art = `<rect x="-34" y="-102" width="68" height="106" rx="34" fill="#231E29" stroke="#5B5EA6" stroke-width="4"/><line x1="-26" y1="-68" x2="26" y2="-68" stroke="#D9A6B8" stroke-width="3"/><line x1="-26" y1="-48" x2="26" y2="-48" stroke="#D9A6B8" stroke-width="3"/><path d="M-58,-28 C-58,34 58,34 58,-28" fill="none" stroke="#7D5472" stroke-width="8" stroke-linecap="round"/><line x1="0" y1="22" x2="0" y2="92" stroke="#7D5472" stroke-width="8"/><line x1="-48" y1="92" x2="48" y2="92" stroke="#231E29" stroke-width="8" stroke-linecap="round"/>`;
         break;
       case "handshake_split":
-        art = `<rect x="-158" y="-74" width="136" height="156" rx="14" fill="#EDF3F0" stroke="#3F7D58" stroke-width="4"/><rect x="22" y="-74" width="136" height="156" rx="14" fill="#FDE6D4" stroke="#E8592C" stroke-width="4"/><path d="M-12,-96 L14,-34 L-10,18 L16,96" fill="none" stroke="#D9B96F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="-132" y="-36" width="84" height="12" rx="4" fill="#3F7D58"/><rect x="48" y="-36" width="84" height="12" rx="4" fill="#E8592C"/>`;
+        art = `<rect x="-158" y="-74" width="136" height="156" rx="14" fill="#EDF3F0" stroke="#3F7D58" stroke-width="4"/><rect x="22" y="-74" width="136" height="156" rx="14" fill="#F3E9DC" stroke="#7D5472" stroke-width="4"/><path d="M-12,-96 L14,-34 L-10,18 L16,96" fill="none" stroke="#7C83D8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="-132" y="-36" width="84" height="12" rx="4" fill="#3F7D58"/><rect x="48" y="-36" width="84" height="12" rx="4" fill="#7D5472"/>`;
         break;
       default: // compass_node
-        art = `<circle cx="0" cy="0" r="96" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="3"/><circle cx="0" cy="0" r="74" fill="#F3E9DC" stroke="#E4DAD0" stroke-width="2" stroke-dasharray="6 6"/><path d="M-64,28 Q-8,8 56,-42" fill="none" stroke="#E8592C" stroke-width="5.5" stroke-linecap="round"/><path d="M-64,28 Q0,20 66,14" fill="none" stroke="#3F7D58" stroke-width="5" stroke-linecap="round"/><path d="M-64,28 Q-4,44 50,56" fill="none" stroke="#D9B96F" stroke-width="4.5" stroke-dasharray="7 6" stroke-linecap="round"/><circle cx="-64" cy="28" r="8" fill="#1E1915"/><circle cx="56" cy="-42" r="7" fill="#E8592C"/><circle cx="66" cy="14" r="7" fill="#3F7D58"/><circle cx="50" cy="56" r="7" fill="#D9B96F"/>`;
+        art = `<circle cx="0" cy="0" r="96" fill="#FAF7F1" stroke="#D2C6BA" stroke-width="3"/><circle cx="0" cy="0" r="74" fill="#F3E9DC" stroke="#E4DAD0" stroke-width="2" stroke-dasharray="6 6"/><path d="M-64,28 Q-8,8 56,-42" fill="none" stroke="#7C83D8" stroke-width="5.5" stroke-linecap="round"/><path d="M-64,28 Q0,20 66,14" fill="none" stroke="#D9A6B8" stroke-width="5" stroke-linecap="round"/><path d="M-64,28 Q-4,44 50,56" fill="none" stroke="#E8A78F" stroke-width="4.5" stroke-dasharray="7 6" stroke-linecap="round"/><circle cx="-64" cy="28" r="8" fill="#231E29"/><circle cx="56" cy="-42" r="7" fill="#7C83D8"/><circle cx="66" cy="14" r="7" fill="#D9A6B8"/><circle cx="50" cy="56" r="7" fill="#E8A78F"/>`;
     }
 
     const cls = react ? `hero-prop react-${react}` : "hero-prop";
@@ -281,9 +281,9 @@
   }
 
   const COLOR = {
-    rise: "#E8592C", coin: "#D9B96F", check: "#3F7D58", heart: "#E8592C",
-    door: "#8E5670", target: "#3F7D58", star: "#D9B96F", book: "#8A6A1F",
-    users: "#4F6A60", clock: "#1E1915",
+    rise: "#5B5EA6", coin: "#E8C69B", check: "#3F7D58", heart: "#D9A6B8",
+    door: "#7D5472", target: "#3F7D58", star: "#E8A78F", book: "#7C83D8",
+    users: "#A58BC4", clock: "#231E29",
   };
   const ICON = {
     rise: `<path d="M4 18L10 12L14 15L20 7M20 7H15M20 7V12" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
@@ -326,47 +326,47 @@
     return `<svg class="hero-branch-svg" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="${g1}" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#303342"/><stop offset="55%" stop-color="#3B3E4F"/><stop offset="100%" stop-color="#3B3E5F"/>
+          <stop offset="0%" stop-color="#1E1924"/><stop offset="55%" stop-color="#231E29"/><stop offset="100%" stop-color="#3C3F78"/>
         </linearGradient>
         <radialGradient id="${g2}" cx="70%" cy="46%" r="48%">
-          <stop offset="0%" stop-color="#2878E8" stop-opacity=".34"/><stop offset="52%" stop-color="#7BA9BD" stop-opacity=".16"/><stop offset="100%" stop-color="#303342" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#7C83D8" stop-opacity=".34"/><stop offset="52%" stop-color="#A58BC4" stop-opacity=".18"/><stop offset="100%" stop-color="#231E29" stop-opacity="0"/>
         </radialGradient>
         <radialGradient id="${g3}" cx="86%" cy="76%" r="32%">
-          <stop offset="0%" stop-color="#E98770" stop-opacity=".22"/><stop offset="100%" stop-color="#303342" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#E8A78F" stop-opacity=".26"/><stop offset="100%" stop-color="#231E29" stop-opacity="0"/>
         </radialGradient>
       </defs>
       <rect width="1200" height="620" fill="url(#${g1})"/>
       <rect width="1200" height="620" fill="url(#${g2})"/>
       <rect width="1200" height="620" fill="url(#${g3})"/>
-      <g stroke="rgba(217, 166, 184,.08)" stroke-width="1">
+      <g stroke="rgba(217, 166, 184,.09)" stroke-width="1">
         <line x1="0" y1="155" x2="1200" y2="155"/><line x1="0" y1="310" x2="1200" y2="310"/><line x1="0" y1="465" x2="1200" y2="465"/>
         <line x1="620" y1="0" x2="620" y2="620"/><line x1="860" y1="0" x2="860" y2="620"/><line x1="1080" y1="0" x2="1080" y2="620"/>
       </g>
       <!-- Isometric floating crossroads platform -->
-      <polygon points="550,332 660,276 770,332 660,388" fill="#F3E9DC" fill-opacity=".22" stroke="#D9B96F" stroke-width="2.5"/>
-      <polygon points="550,332 660,388 660,418 550,362" fill="#303342" stroke="#7775B9" stroke-width="1.5"/>
-      <polygon points="770,332 660,388 660,418 770,362" fill="#3B3E5F" stroke="#7775B9" stroke-width="1.5"/>
+      <polygon points="550,332 660,276 770,332 660,388" fill="#F3E9DC" fill-opacity=".22" stroke="#E8C69B" stroke-width="2.5"/>
+      <polygon points="550,332 660,388 660,418 550,362" fill="#231E29" stroke="#7C83D8" stroke-width="1.5"/>
+      <polygon points="770,332 660,388 660,418 770,362" fill="#3C3F78" stroke="#A58BC4" stroke-width="1.5"/>
       <!-- Diverging luminous path ribbons -->
-      <path d="M660,332 C760,295 850,185 1120,126" fill="none" stroke="#7BA9BD" stroke-width="4" stroke-linecap="round" opacity=".92"/>
-      <path d="M660,332 C790,332 900,316 1140,308" fill="none" stroke="#D9A6B8" stroke-width="2.8" stroke-dasharray="8 8" stroke-linecap="round" opacity=".78"/>
-      <path d="M660,332 C765,375 845,480 1110,518" fill="none" stroke="#E98770" stroke-width="4" stroke-linecap="round" opacity=".92"/>
+      <path d="M660,332 C760,295 850,185 1120,126" fill="none" stroke="#7C83D8" stroke-width="4" stroke-linecap="round" opacity=".92"/>
+      <path d="M660,332 C790,332 900,316 1140,308" fill="none" stroke="#D9A6B8" stroke-width="2.8" stroke-dasharray="8 8" stroke-linecap="round" opacity=".82"/>
+      <path d="M660,332 C765,375 845,480 1110,518" fill="none" stroke="#E8A78F" stroke-width="4" stroke-linecap="round" opacity=".92"/>
       <!-- Beveled milestone pillars & symbolic nodes -->
       <g transform="translate(880,192)">
-        <polygon points="-24,18 0,6 24,18 0,30" fill="#1E4F9E" stroke="#7BA9BD" stroke-width="2"/>
-        <circle cx="0" cy="-10" r="14" fill="#303342" stroke="#7BA9BD" stroke-width="3"/>
-        <circle cx="0" cy="-10" r="5" fill="#7BA9BD"/>
+        <polygon points="-24,18 0,6 24,18 0,30" fill="#494C8E" stroke="#7C83D8" stroke-width="2"/>
+        <circle cx="0" cy="-10" r="14" fill="#231E29" stroke="#7C83D8" stroke-width="3"/>
+        <circle cx="0" cy="-10" r="5" fill="#7C83D8"/>
       </g>
       <g transform="translate(990,308)">
-        <polygon points="-22,16 0,5 22,16 0,27" fill="#3B3E5F" stroke="#D9A6B8" stroke-width="2"/>
-        <polygon points="0,-24 12,-6 0,8 -12,-6" fill="#2878E8" stroke="#D9A6B8" stroke-width="2"/>
+        <polygon points="-22,16 0,5 22,16 0,27" fill="#3C3F78" stroke="#D9A6B8" stroke-width="2"/>
+        <polygon points="0,-24 12,-6 0,8 -12,-6" fill="#A58BC4" stroke="#D9A6B8" stroke-width="2"/>
       </g>
       <g transform="translate(915,442)">
-        <polygon points="-24,18 0,6 24,18 0,30" fill="#6E3A4C" stroke="#E98770" stroke-width="2"/>
-        <circle cx="0" cy="-10" r="14" fill="#303342" stroke="#E98770" stroke-width="3"/>
-        <path d="M-5,-10 L5,-10 M0,-15 L0,-5" stroke="#E98770" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="-24,18 0,6 24,18 0,30" fill="#7D5472" stroke="#E8A78F" stroke-width="2"/>
+        <circle cx="0" cy="-10" r="14" fill="#231E29" stroke="#E8A78F" stroke-width="3"/>
+        <path d="M-5,-10 L5,-10 M0,-15 L0,-5" stroke="#E8C69B" stroke-width="2.5" stroke-linecap="round"/>
       </g>
       <!-- Central decision prism -->
-      <polygon points="660,292 678,324 660,348 642,324" fill="#2878E8" stroke="#F8F4EE" stroke-width="2"/>
+      <polygon points="660,292 678,324 660,348 642,324" fill="#7C83D8" stroke="#FAF7F1" stroke-width="2"/>
       <circle cx="660" cy="322" r="5" fill="#FFFFFF"/>
     </svg>`;
   }
@@ -376,45 +376,45 @@
     if (step === 1) {
       return `<svg class="step-svg" viewBox="0 0 280 140" aria-hidden="true">
         <defs>
-          <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#303342"/><stop offset="100%" stop-color="#3B3E4F"/></linearGradient>
+          <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E1924"/><stop offset="100%" stop-color="#231E29"/></linearGradient>
         </defs>
         <rect width="280" height="140" rx="12" fill="url(#${g})"/>
-        <polygon points="56,112 140,86 224,112 140,130" fill="#3B3E4F" stroke="#4F4B8C" stroke-width="1.4"/>
-        <rect x="96" y="20" width="88" height="84" rx="10" fill="#303342" stroke="#7BA9BD" stroke-width="2.2"/>
-        <rect x="108" y="32" width="64" height="60" rx="6" fill="#3B3E5F" stroke="#D9A6B8" stroke-opacity=".5"/>
-        <rect x="44" y="38" width="44" height="58" rx="6" fill="#3B3E4F" stroke="#2878E8" stroke-width="1.5" transform="rotate(-8 66 67)"/>
-        <rect x="192" y="38" width="44" height="58" rx="6" fill="#3B3E4F" stroke="#E98770" stroke-width="1.5" transform="rotate(8 214 67)"/>
-        <circle cx="140" cy="62" r="13" fill="#7BA9BD" fill-opacity=".22" stroke="#7BA9BD" stroke-width="2"/>
-        <path d="M134 62h12M142 57l5 5-5 5" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="56,112 140,86 224,112 140,130" fill="#231E29" stroke="#5B5EA6" stroke-width="1.4"/>
+        <rect x="96" y="20" width="88" height="84" rx="10" fill="#1E1924" stroke="#7C83D8" stroke-width="2.2"/>
+        <rect x="108" y="32" width="64" height="60" rx="6" fill="#3C3F78" stroke="#D9A6B8" stroke-opacity=".5"/>
+        <rect x="44" y="38" width="44" height="58" rx="6" fill="#231E29" stroke="#A58BC4" stroke-width="1.5" transform="rotate(-8 66 67)"/>
+        <rect x="192" y="38" width="44" height="58" rx="6" fill="#231E29" stroke="#E8A78F" stroke-width="1.5" transform="rotate(8 214 67)"/>
+        <circle cx="140" cy="62" r="13" fill="#7C83D8" fill-opacity=".22" stroke="#7C83D8" stroke-width="2"/>
+        <path d="M134 62h12M142 57l5 5-5 5" stroke="#FAF7F1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>`;
     }
     if (step === 2) {
       return `<svg class="step-svg" viewBox="0 0 280 140" aria-hidden="true">
         <defs>
-          <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#303342"/><stop offset="100%" stop-color="#3B3E5F"/></linearGradient>
+          <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E1924"/><stop offset="100%" stop-color="#3C3F78"/></linearGradient>
         </defs>
         <rect width="280" height="140" rx="12" fill="url(#${g})"/>
-        <polygon points="52,114 140,94 228,114 140,128" fill="#3B3E4F" stroke="#4F4B8C" stroke-width="1.4"/>
+        <polygon points="52,114 140,94 228,114 140,128" fill="#231E29" stroke="#5B5EA6" stroke-width="1.4"/>
         <line x1="140" y1="28" x2="140" y2="108" stroke="#D9A6B8" stroke-width="3" stroke-linecap="round"/>
-        <line x1="68" y1="54" x2="212" y2="40" stroke="#F8F4EE" stroke-width="3" stroke-linecap="round"/>
-        <path d="M68,54 L54,84 H82 Z" fill="none" stroke="#7BA9BD" stroke-width="2"/>
-        <ellipse cx="68" cy="86" rx="18" ry="6" fill="#7BA9BD" fill-opacity=".35" stroke="#7BA9BD" stroke-width="1.8"/>
-        <path d="M212,40 L198,70 H226 Z" fill="none" stroke="#E98770" stroke-width="2"/>
-        <ellipse cx="212" cy="72" rx="18" ry="6" fill="#E98770" fill-opacity=".35" stroke="#E98770" stroke-width="1.8"/>
-        <circle cx="140" cy="46" r="8" fill="#2878E8" stroke="#FFFFFF" stroke-width="2"/>
+        <line x1="68" y1="54" x2="212" y2="40" stroke="#FAF7F1" stroke-width="3" stroke-linecap="round"/>
+        <path d="M68,54 L54,84 H82 Z" fill="none" stroke="#7C83D8" stroke-width="2"/>
+        <ellipse cx="68" cy="86" rx="18" ry="6" fill="#7C83D8" fill-opacity=".35" stroke="#7C83D8" stroke-width="1.8"/>
+        <path d="M212,40 L198,70 H226 Z" fill="none" stroke="#E8A78F" stroke-width="2"/>
+        <ellipse cx="212" cy="72" rx="18" ry="6" fill="#E8A78F" fill-opacity=".35" stroke="#E8A78F" stroke-width="1.8"/>
+        <circle cx="140" cy="46" r="8" fill="#A58BC4" stroke="#FAF7F1" stroke-width="2"/>
       </svg>`;
     }
     return `<svg class="step-svg" viewBox="0 0 280 140" aria-hidden="true">
       <defs>
-        <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#303342"/><stop offset="100%" stop-color="#3B3E4F"/></linearGradient>
+        <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E1924"/><stop offset="100%" stop-color="#3C3F78"/></linearGradient>
       </defs>
       <rect width="280" height="140" rx="12" fill="url(#${g})"/>
-      <path d="M32 72 Q94 72 140 50 Q190 28 248 34" fill="none" stroke="#5E8C76" stroke-width="3" stroke-linecap="round"/>
-      <path d="M32 72 Q94 72 140 94 Q190 116 248 106" fill="none" stroke="#E98770" stroke-width="3" stroke-linecap="round"/>
-      <rect x="46" y="28" width="84" height="84" rx="10" fill="#2F5E4A" fill-opacity=".45" stroke="#5E8C76" stroke-width="2"/>
-      <rect x="150" y="28" width="84" height="84" rx="10" fill="#6E3A4C" fill-opacity=".45" stroke="#E98770" stroke-width="2"/>
-      <polygon points="88,48 104,70 88,92 72,70" fill="#7FA894" stroke="#EDF3F0" stroke-width="1.5"/>
-      <path d="M176 54l32 32M208 54l-32 32" fill="none" stroke="#E98770" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M32 72 Q94 72 140 50 Q190 28 248 34" fill="none" stroke="#7C83D8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 72 Q94 72 140 94 Q190 116 248 106" fill="none" stroke="#E8A78F" stroke-width="3" stroke-linecap="round"/>
+      <rect x="46" y="28" width="84" height="84" rx="10" fill="#494C8E" fill-opacity=".45" stroke="#7C83D8" stroke-width="2"/>
+      <rect x="150" y="28" width="84" height="84" rx="10" fill="#7D5472" fill-opacity=".45" stroke="#E8A78F" stroke-width="2"/>
+      <polygon points="88,48 104,70 88,92 72,70" fill="#A58BC4" stroke="#FAF7F1" stroke-width="1.5"/>
+      <path d="M176 54l32 32M208 54l-32 32" fill="none" stroke="#E8C69B" stroke-width="3.2" stroke-linecap="round"/>
     </svg>`;
   }
 
@@ -426,11 +426,11 @@
     const hair = spec.hair || {};
     const outfit = spec.outfit || {};
     const skin = face.skinTone || "#ECC7AA";
-    const hairCol = spec.ageGroup === "elder" ? "#D6CABD" : (hair.color || "#2A2A33");
-    const coatHex = typeof outfit.primary === "number" ? ("#" + outfit.primary.toString(16).padStart(6, "0")) : (outfit.primary || "#2878E8");
-    const secHex = typeof outfit.secondary === "number" ? ("#" + outfit.secondary.toString(16).padStart(6, "0")) : (outfit.secondary || "#F8F4EE");
-    const accHex = typeof outfit.accent === "number" ? ("#" + outfit.accent.toString(16).padStart(6, "0")) : (outfit.accent || "#E98770");
-    const irisHex = face.eyeColor || "#3B281E";
+    const hairCol = spec.ageGroup === "elder" ? "#D6CABD" : (hair.color || "#231E29");
+    const coatHex = typeof outfit.primary === "number" ? ("#" + outfit.primary.toString(16).padStart(6, "0")) : (outfit.primary || "#5B5EA6");
+    const secHex = typeof outfit.secondary === "number" ? ("#" + outfit.secondary.toString(16).padStart(6, "0")) : (outfit.secondary || "#FAF7F1");
+    const accHex = typeof outfit.accent === "number" ? ("#" + outfit.accent.toString(16).padStart(6, "0")) : (outfit.accent || "#E8A78F");
+    const irisHex = face.eyeColor || "#231E29";
     const acc = new Set(spec.accessories || []);
     const rx = face.shape === "angular" ? 13 : face.shape === "round" ? 16 : 14.5;
     const ry = face.shape === "round" ? 15 : 17;
@@ -489,60 +489,60 @@
     </svg>`;
   }
 
-  /* v14 Sunroom After Hours landing story-beat illustrations (1 Enter, 2 People, 4 Consequences) */
+  /* v15 Multicolor Ombre landing story-beat illustrations (1 Enter, 2 People, 4 Consequences) */
   function beatVisual(n) {
     const a = gid("bv"), b = gid("bv"), c = gid("bv");
     if (n === 1) {
       return `<svg class="sb-svg" viewBox="0 0 480 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <linearGradient id="${a}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A6B8B0"/><stop offset="55%" stop-color="#7BA9BD"/><stop offset="100%" stop-color="#2878E8"/></linearGradient>
-          <linearGradient id="${b}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF6E6" stop-opacity=".95"/><stop offset="100%" stop-color="#F3E9DC" stop-opacity=".2"/></linearGradient>
+          <linearGradient id="${a}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7C83D8"/><stop offset="48%" stop-color="#A58BC4"/><stop offset="100%" stop-color="#D9A6B8"/></linearGradient>
+          <linearGradient id="${b}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FAF7F1" stop-opacity=".95"/><stop offset="100%" stop-color="#F3E9DC" stop-opacity=".28"/></linearGradient>
           <radialGradient id="${c}" cx=".5" cy=".45" r=".6"><stop offset="0%" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
         </defs>
         <rect width="480" height="300" fill="url(#${a})"/>
         <path d="M0 236 L480 210 L480 300 L0 300 Z" fill="#F3E9DC" opacity=".9"/>
-        <path d="M0 252 L480 232 L480 300 L0 300 Z" fill="#E9DDE4"/>
-        <rect x="40" y="70" width="70" height="150" rx="4" fill="#F8F4EE" opacity=".22"/>
-        <rect x="370" y="52" width="80" height="170" rx="4" fill="#F8F4EE" opacity=".18"/>
-        <rect x="190" y="40" width="100" height="190" rx="50" fill="#303342" opacity=".9"/>
+        <path d="M0 252 L480 232 L480 300 L0 300 Z" fill="#FAF7F1"/>
+        <rect x="40" y="70" width="70" height="150" rx="4" fill="#FAF7F1" opacity=".22"/>
+        <rect x="370" y="52" width="80" height="170" rx="4" fill="#FAF7F1" opacity=".18"/>
+        <rect x="190" y="40" width="100" height="190" rx="50" fill="#231E29" opacity=".92"/>
         <rect x="198" y="48" width="84" height="182" rx="42" fill="url(#${b})"/>
         <circle cx="240" cy="120" r="90" fill="url(#${c})"/>
-        <path d="M198 230 L150 300 L330 300 L282 230 Z" fill="#FFF6E6" opacity=".55"/>
+        <path d="M198 230 L150 300 L330 300 L282 230 Z" fill="#FAF7F1" opacity=".55"/>
         <g transform="translate(240 196)">
-          <ellipse cx="0" cy="34" rx="22" ry="5" fill="#303342" opacity=".25"/>
-          <path d="M-11 32 L-8 6 L8 6 L11 32 Z" fill="#303342"/>
-          <path d="M-13 8 Q0 -8 13 8 L11 -12 Q0 -20 -11 -12 Z" fill="#E98770"/>
-          <circle cx="0" cy="-22" r="9" fill="#303342"/>
-          <rect x="9" y="-8" width="10" height="14" rx="2" fill="#D9B96F"/>
+          <ellipse cx="0" cy="34" rx="22" ry="5" fill="#231E29" opacity=".25"/>
+          <path d="M-11 32 L-8 6 L8 6 L11 32 Z" fill="#231E29"/>
+          <path d="M-13 8 Q0 -8 13 8 L11 -12 Q0 -20 -11 -12 Z" fill="#E8A78F"/>
+          <circle cx="0" cy="-22" r="9" fill="#231E29"/>
+          <rect x="9" y="-8" width="10" height="14" rx="2" fill="#E8C69B"/>
         </g>
         <g fill="#FFFFFF" opacity=".8"><circle cx="120" cy="60" r="2"/><circle cx="330" cy="90" r="1.6"/><circle cx="410" cy="34" r="2.2"/><circle cx="70" cy="130" r="1.4"/></g>
       </svg>`;
     }
     if (n === 2) {
       const bust = (x, y, s, coat, hair, skin, hairD, extra) => `<g transform="translate(${x} ${y}) scale(${s})">
-          <ellipse cx="0" cy="96" rx="46" ry="8" fill="#303342" opacity=".18"/>
+          <ellipse cx="0" cy="96" rx="46" ry="8" fill="#231E29" opacity=".18"/>
           <path d="M-44 96 C-42 58 -24 46 0 46 C24 46 42 58 44 96 Z" fill="${coat}"/>
           <rect x="-8" y="30" width="16" height="20" rx="6" fill="${skin}"/>
           <ellipse cx="0" cy="12" rx="22" ry="26" fill="${skin}"/>
           <path d="${hairD}" fill="${hair}"/>
-          <circle cx="-8" cy="12" r="2.2" fill="#303342"/><circle cx="8" cy="12" r="2.2" fill="#303342"/>
+          <circle cx="-8" cy="12" r="2.2" fill="#231E29"/><circle cx="8" cy="12" r="2.2" fill="#231E29"/>
           ${extra || ""}
         </g>`;
       return `<svg class="sb-svg" viewBox="0 0 480 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <linearGradient id="${a}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F3E9DC"/><stop offset="60%" stop-color="#E9DDE4"/><stop offset="100%" stop-color="#D9A6B8"/></linearGradient>
-          <linearGradient id="${b}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E98770" stop-opacity=".0"/><stop offset="50%" stop-color="#E98770" stop-opacity=".35"/><stop offset="100%" stop-color="#E98770" stop-opacity="0"/></linearGradient>
+          <linearGradient id="${a}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F3E9DC"/><stop offset="55%" stop-color="#D9A6B8"/><stop offset="100%" stop-color="#A58BC4"/></linearGradient>
+          <linearGradient id="${b}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7C83D8" stop-opacity="0"/><stop offset="50%" stop-color="#E8A78F" stop-opacity=".4"/><stop offset="100%" stop-color="#E8C69B" stop-opacity="0"/></linearGradient>
         </defs>
         <rect width="480" height="300" fill="url(#${a})"/>
-        <rect x="30" y="36" width="150" height="110" rx="6" fill="#FFFDF9" opacity=".7"/>
-        <rect x="40" y="46" width="130" height="90" rx="4" fill="#E8B28B" opacity=".45"/>
-        <rect x="330" y="30" width="110" height="150" rx="6" fill="#FFFDF9" opacity=".55"/>
-        <rect x="0" y="200" width="480" height="100" fill="#F8F4EE"/>
+        <rect x="30" y="36" width="150" height="110" rx="6" fill="#FAF7F1" opacity=".75"/>
+        <rect x="40" y="46" width="130" height="90" rx="4" fill="#E8C69B" opacity=".5"/>
+        <rect x="330" y="30" width="110" height="150" rx="6" fill="#FAF7F1" opacity=".55"/>
+        <rect x="0" y="200" width="480" height="100" fill="#FAF7F1"/>
         <rect x="0" y="196" width="480" height="10" fill="url(#${b})"/>
-        ${bust(118, 120, 1.05, "#2878E8", "#2A2A33", "#E8C3A4", "M-23 8 C-24 -18 24 -18 23 8 C20 -6 -20 -6 -23 8 Z", '<rect x="-15" y="8" width="12" height="8" rx="3" fill="none" stroke="#303342" stroke-width="1.6"/><rect x="3" y="8" width="12" height="8" rx="3" fill="none" stroke="#303342" stroke-width="1.6"/>')}
-        ${bust(244, 96, 1.25, "#E98770", "#5A3A2E", "#D9A889", "M-25 20 C-28 -22 28 -22 25 20 L26 44 L18 40 L18 10 C12 0 -12 0 -18 10 L-18 40 L-26 44 Z", '<path d="M-14 34 Q0 40 14 34" stroke="#8E5670" stroke-width="1.8" fill="none"/>')}
-        ${bust(368, 128, 0.95, "#7775B9", "#C9C2BA", "#C69273", "M-22 6 C-22 -4 -17 -8 -16 0 L-20 10 Z M22 6 C22 -4 17 -8 16 0 L20 10 Z", '<path d="M-30 60 Q0 74 30 60 L32 70 Q0 84 -32 70 Z" fill="#D9B96F"/>')}
-        <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#303342" opacity=".75">
+        ${bust(118, 120, 1.05, "#5B5EA6", "#231E29", "#E8C3A4", "M-23 8 C-24 -18 24 -18 23 8 C20 -6 -20 -6 -23 8 Z", '<rect x="-15" y="8" width="12" height="8" rx="3" fill="none" stroke="#231E29" stroke-width="1.6"/><rect x="3" y="8" width="12" height="8" rx="3" fill="none" stroke="#231E29" stroke-width="1.6"/>')}
+        ${bust(244, 96, 1.25, "#E8A78F", "#5A3A2E", "#D9A889", "M-25 20 C-28 -22 28 -22 25 20 L26 44 L18 40 L18 10 C12 0 -12 0 -18 10 L-18 40 L-26 44 Z", '<path d="M-14 34 Q0 40 14 34" stroke="#7D5472" stroke-width="1.8" fill="none"/>')}
+        ${bust(368, 128, 0.95, "#7C83D8", "#C9C2BA", "#C69273", "M-22 6 C-22 -4 -17 -8 -16 0 L-20 10 Z M22 6 C22 -4 17 -8 16 0 L20 10 Z", '<path d="M-30 60 Q0 74 30 60 L32 70 Q0 84 -32 70 Z" fill="#E8C69B"/>')}
+        <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#231E29" opacity=".8">
           <rect x="70" y="236" width="96" height="22" rx="4" fill="#FFFFFF"/><text x="80" y="251">MENTOR</text>
           <rect x="196" y="236" width="96" height="22" rx="4" fill="#FFFFFF"/><text x="206" y="251">PARTNER</text>
           <rect x="322" y="236" width="96" height="22" rx="4" fill="#FFFFFF"/><text x="332" y="251">PARENT</text>
@@ -551,20 +551,20 @@
     }
     return `<svg class="sb-svg" viewBox="0 0 480 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id="${a}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E98770"/><stop offset="55%" stop-color="#E8B28B"/><stop offset="100%" stop-color="#E9D4A5"/></linearGradient>
-        <radialGradient id="${b}" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#FFF6E6"/><stop offset="100%" stop-color="#FFF6E6" stop-opacity="0"/></radialGradient>
+        <linearGradient id="${a}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D9A6B8"/><stop offset="50%" stop-color="#E8A78F"/><stop offset="100%" stop-color="#E8C69B"/></linearGradient>
+        <radialGradient id="${b}" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#FAF7F1"/><stop offset="100%" stop-color="#FAF7F1" stop-opacity="0"/></radialGradient>
       </defs>
       <rect width="480" height="300" fill="url(#${a})"/>
       <circle cx="240" cy="150" r="110" fill="url(#${b})"/>
-      <circle cx="240" cy="150" r="34" fill="#FFF6E6"/>
-      <path d="M0 178 Q120 150 240 168 T480 160 L480 300 L0 300 Z" fill="#A6B8B0" opacity=".85"/>
-      <path d="M0 206 Q140 186 260 200 T480 196 L480 300 L0 300 Z" fill="#7BA9BD" opacity=".55"/>
-      <path d="M240 300 C240 260 236 236 240 214" stroke="#F8F4EE" stroke-width="16" fill="none" stroke-linecap="round"/>
-      <path d="M240 214 C220 196 170 190 110 186" stroke="#F8F4EE" stroke-width="10" fill="none" stroke-linecap="round"/>
-      <path d="M240 214 C262 196 320 188 384 182" stroke="#F8F4EE" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="2 14"/>
-      <g transform="translate(110 150)"><rect x="-38" y="-26" width="76" height="30" rx="5" fill="#FFFDF9"/><rect x="-30" y="-17" width="40" height="5" rx="2" fill="#3F7D62"/><rect x="-30" y="-8" width="24" height="5" rx="2" fill="#B5523C"/></g>
-      <g transform="translate(384 146)"><rect x="-38" y="-26" width="76" height="30" rx="5" fill="#FFFDF9" opacity=".75"/><rect x="-30" y="-17" width="20" height="5" rx="2" fill="#3F7D62"/><rect x="-30" y="-8" width="46" height="5" rx="2" fill="#B5523C"/></g>
-      <g transform="translate(240 236)"><ellipse cx="0" cy="24" rx="16" ry="4" fill="#303342" opacity=".25"/><path d="M-8 22 L-6 2 L6 2 L8 22 Z" fill="#303342"/><path d="M-10 4 Q0 -8 10 4 L8 -10 Q0 -16 -8 -10 Z" fill="#2878E8"/><circle cx="0" cy="-18" r="7" fill="#303342"/></g>
+      <circle cx="240" cy="150" r="34" fill="#FAF7F1"/>
+      <path d="M0 178 Q120 150 240 168 T480 160 L480 300 L0 300 Z" fill="#A58BC4" opacity=".65"/>
+      <path d="M0 206 Q140 186 260 200 T480 196 L480 300 L0 300 Z" fill="#7C83D8" opacity=".48"/>
+      <path d="M240 300 C240 260 236 236 240 214" stroke="#FAF7F1" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M240 214 C220 196 170 190 110 186" stroke="#FAF7F1" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M240 214 C262 196 320 188 384 182" stroke="#FAF7F1" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="2 14"/>
+      <g transform="translate(110 150)"><rect x="-38" y="-26" width="76" height="30" rx="5" fill="#FAF7F1"/><rect x="-30" y="-17" width="40" height="5" rx="2" fill="#3F7D58"/><rect x="-30" y="-8" width="24" height="5" rx="2" fill="#7D5472"/></g>
+      <g transform="translate(384 146)"><rect x="-38" y="-26" width="76" height="30" rx="5" fill="#FAF7F1" opacity=".82"/><rect x="-30" y="-17" width="20" height="5" rx="2" fill="#3F7D58"/><rect x="-30" y="-8" width="46" height="5" rx="2" fill="#7D5472"/></g>
+      <g transform="translate(240 236)"><ellipse cx="0" cy="24" rx="16" ry="4" fill="#231E29" opacity=".25"/><path d="M-8 22 L-6 2 L6 2 L8 22 Z" fill="#231E29"/><path d="M-10 4 Q0 -8 10 4 L8 -10 Q0 -16 -8 -10 Z" fill="#5B5EA6"/><circle cx="0" cy="-18" r="7" fill="#231E29"/></g>
     </svg>`;
   }
 

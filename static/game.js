@@ -30,7 +30,7 @@ async function zhCall(path, body) {
 }
 
 async function aiCall(kind, body, timeout) {
-  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), timeout || 60000);
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), timeout || 65000);
   try {
     const r = await fetch(`${AI_URL}/${kind}?${REGION}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctrl.signal });
     const j = await r.json().catch(() => ({}));
@@ -61,10 +61,12 @@ function app() {
     provFilter: "all",
     mcsOpen: true,
     own: { q: "", lang: "en", busy: false, step: 0, err: "", caseId: null, stop: null, nonNegotiables: [] },
-    prog: { kind: "", pct: 0, idx: 0, label: "", steps: [], _tm: null },
+    prog: { kind: "", stageNum: 1, pct: 0, idx: 0, label: "", steps: [], elapsed: "0.0s", _startedAt: 0, _tm: null },
     adm: { loading: false, err: "", days: 30, cur: "USD", q: "", data: null, openCid: "", tab: "cases", token: "", email: "", pass: "", authed: false, loginErr: "", loginBusy: false },
     auth: { open: false, mode: "login", username: "", password: "", busy: false, err: "", user: null, token: "", syncing: false, syncedAt: "", _tm: null },
-    zhAuth: { signedIn: false, isAdmin: false, busy: false, syncing: false, sessionToken: "", expiresAt: 0, profile: null, signals: null, topicDraft: "", notice: "", err: "" },
+    zhAuth: { signedIn: false, isAdmin: false, oauthUnavailable: false, busy: false, syncing: false, sessionToken: "", expiresAt: 0, profile: null, signals: null, topicDraft: "", notice: "", err: "" },
+    zhGate: { open: false, mode: "" },
+    _pendingResume: null,
     share: { open: false, mode: "result", dataUrl: "", text: "", copied: false, opts: null, caseId: "" },
     pubList: [], zhFilter: "all", showOrigZh: {},
     cmpPick: [], copied: false,
@@ -82,13 +84,16 @@ function app() {
       this.lang = this.store.lang || (nav.startsWith("zh") ? "zh" : nav.startsWith("vi") ? "vi" : "en");
       this.own.lang = this.lang;
       document.documentElement.lang = this.lang === "zh" ? "zh-CN" : this.lang;
-      window.addEventListener("hashchange", () => this.parse());
-      window.addEventListener("keydown", (e) => this.key(e));
+      if (typeof window.addEventListener === "function") {
+        window.addEventListener("hashchange", () => this.parse());
+        window.addEventListener("keydown", (e) => this.key(e));
+      }
       this.recover();
       await this.handleZhihuOAuthCallback();
       await this.loadCases();
-      this.parse();
-      this.health();
+      await this.parse();
+      await this.health();
+      await this.resumePendingOwnAction();
       this.loadPublic();
       if (this.auth.token) this.syncFromCloud();
     },
@@ -165,9 +170,7 @@ function app() {
     catCount(slug) { return this.catItems(slug).length; },
     catalogItem(id) { return this.catalog.find((x) => x.id === id) || null; },
     featuredItems() {
-      const f = this.catalog.filter((x) => x.featured);
-      const extra = this.catalog.find((x) => x.id === "aging_parents" && !x.featured);
-      return extra ? [...f, extra] : f;
+      return this.catalog.filter((x) => x.featured);
     },
     popularItems() {
       const featIds = new Set(this.featuredItems().map((x) => x.id));
@@ -222,6 +225,7 @@ function app() {
         const r = await fetch(AI_URL + "/health?" + REGION, { cache: "no-store" });
         const j = await r.json();
         this.ai = { ok: !!j.llm, zhihu: !!j.zhihu, checked: true, v7: Number(j.v || 0) >= 7 };
+        if (j && j.zhihu_oauth === false) this.zhAuth.oauthUnavailable = true;
       } catch (e) {
         this.ai = { ok: false, zhihu: false, checked: true, v7: false };
       }
@@ -337,8 +341,9 @@ function app() {
     },
 
     // ---------- Routing ----------
-    async parse() {
-      const parts = (location.hash || "#/").replace(/^#\/?/, "").split("?")[0].split("/").filter(Boolean);
+    async parse(hashOverride) {
+      const rawHash = typeof hashOverride === "string" ? hashOverride : (location.hash || "#/");
+      const parts = rawHash.replace(/^#\/?/, "").split("?")[0].split("/").filter(Boolean);
       const name = parts[0] || "home";
       const id = parts[1] || null;
       if (name === "public" && id) {
@@ -353,7 +358,9 @@ function app() {
       this.provFilter = "all"; this.beat = null; this.breather = null; this.profileClearedToast = false; this.waitNext = false;
       this.hoverChoice = null; this.more = false; this.expPost = {}; this.receiptReveal = false;
       this.timelineOpen = false; this.cardDrawer = "";
-      this.customPath = Object.assign({}, this.customPath, { open: false, stage: "compose", err: "", suggestedPivot: "", busy: false, generated: null });
+      if (!this.customPath?.busy) {
+        this.customPath = Object.assign({}, this.customPath, { open: false, stage: "compose", err: "", suggestedPivot: "", busy: false, generated: null });
+      }
       if (name === "scenario" && this.hasCase) this.loadPublicUpdates(this.route.id);
       if ((name === "scenario" || name === "roads") && this.hasCase) {
         this.causal.previewPathId = (this.kase.paths && this.kase.paths[0] && this.kase.paths[0].id) || "A";
@@ -376,7 +383,7 @@ function app() {
         }
       }
       this.mount3dFor(name);
-      window.scrollTo(0, 0);
+      if (typeof window.scrollTo === "function") window.scrollTo(0, 0);
       this.$nextTick && this.$nextTick(() => { const m = document.getElementById("main"); if (m) m.focus({ preventScroll: true }); });
     },
     go(p) { location.hash = p; },
@@ -525,24 +532,72 @@ function app() {
     choiceThumb(c, idx) { return ART && ART.choiceThumb ? ART.choiceThumb(c, idx, this.choices()) : ""; },
     wiIcon() { return ART.wiIcon(); },
 
-    // ---------- v10 Animated AI Progress Bar Controller ----------
-    startProg(kind, label, steps) {
-      if (this.prog._tm) clearInterval(this.prog._tm);
-      this.prog = { kind, pct: 8, idx: 0, label: label || "", steps: steps || [], _tm: null };
-      this.prog._tm = setInterval(() => {
-        if (this.prog.kind !== kind) return;
-        const rem = 93 - this.prog.pct;
-        const inc = Math.max(0.8, rem * 0.085);
-        this.prog.pct = Math.min(93, Math.round((this.prog.pct + inc) * 10) / 10);
-        if (this.prog.steps.length) {
-          this.prog.idx = Math.min(this.prog.steps.length - 1, Math.floor((this.prog.pct / 95) * this.prog.steps.length));
-        }
-      }, 220);
+    // ---------- v15 4-Stage Animated AI Progress Bar Controller ----------
+    _ensureProgClock(kind, stageNum) {
+      const ceilings = { 1: 26, 2: 56, 3: 84, 4: 98 };
+      if (!this.prog._startedAt) this.prog._startedAt = Date.now();
+      this.prog.elapsed = ((Date.now() - this.prog._startedAt) / 1000).toFixed(1) + "s";
+      if (this.prog._tm && typeof clearInterval === "function") {
+        clearInterval(this.prog._tm);
+        this.prog._tm = null;
+      }
+      if (typeof setInterval === "function") {
+        this.prog._tm = setInterval(() => {
+          if (kind && this.prog.kind !== kind) return;
+          const st = Math.max(1, Math.min(4, Number(this.prog.stageNum) || stageNum || 1));
+          const ceil = ceilings[st] || 98;
+          this.prog.elapsed = ((Date.now() - (this.prog._startedAt || Date.now())) / 1000).toFixed(1) + "s";
+          if (this.prog.pct < ceil) {
+            const rem = ceil - this.prog.pct;
+            const inc = Math.max(0.2, rem * 0.06);
+            this.prog.pct = Math.min(ceil, Math.round((this.prog.pct + inc) * 10) / 10);
+          }
+        }, 100);
+      }
+    },
+    setProgStage(stage, pct, label) {
+      const stageNum = Math.max(1, Math.min(4, Number(stage) || 1));
+      const steps = [this.t("prog_s1"), this.t("prog_s2"), this.t("prog_s3"), this.t("prog_s4")];
+      const kind = this.prog.kind || (this.route && this.route.name === "own" ? "intake" : (this.route && this.route.name === "roads" ? "roads" : "moment"));
+      const startedAt = this.prog._startedAt || Date.now();
+      const nextPct = Math.max(0, Math.min(100, Number(pct) || 0));
+      const nextLabel = label || steps[stageNum - 1] || this.prog.label || "";
+      this.prog = {
+        kind,
+        stageNum,
+        pct: nextPct,
+        idx: stageNum - 1,
+        label: nextLabel,
+        steps,
+        elapsed: ((Date.now() - startedAt) / 1000).toFixed(1) + "s",
+        _startedAt: startedAt,
+        _tm: this.prog._tm || null,
+      };
+      this._ensureProgClock(kind, stageNum);
+    },
+    startProg(kind, label, steps, stageNum, pct) {
+      if (this.prog._tm && typeof clearInterval === "function") clearInterval(this.prog._tm);
+      const st = Math.max(1, Math.min(4, Number(stageNum) || 1));
+      const defaultSteps = [this.t("prog_s1"), this.t("prog_s2"), this.t("prog_s3"), this.t("prog_s4")];
+      const usedSteps = (Array.isArray(steps) && steps.length === 4) ? steps : defaultSteps;
+      const startedAt = Date.now();
+      this.prog = {
+        kind,
+        stageNum: st,
+        pct: pct !== undefined ? pct : ({ 1: 6, 2: 28, 3: 58, 4: 86 }[st] || 6),
+        idx: st - 1,
+        label: label || usedSteps[st - 1] || "",
+        steps: usedSteps,
+        elapsed: "0.0s",
+        _startedAt: startedAt,
+        _tm: null,
+      };
+      this._ensureProgClock(kind, st);
     },
     stopProg(kind) {
       if (kind && this.prog.kind !== kind) return;
-      if (this.prog._tm) clearInterval(this.prog._tm);
-      this.prog = { kind: "", pct: 0, idx: 0, label: "", steps: [], _tm: null };
+      if (this.prog._tm && typeof clearInterval === "function") clearInterval(this.prog._tm);
+      this.prog = { kind: "", stageNum: 1, pct: 0, idx: 0, label: "", steps: [], elapsed: "0.0s", _startedAt: 0, _tm: null };
     },
     clampOwnQ() {
       if (this.own.q && this.own.q.length > 2000) this.own.q = this.own.q.slice(0, 2000);
@@ -572,6 +627,7 @@ function app() {
         if (!r.ok || !j.ok || !j.token) throw new Error(j.error || "Invalid admin credentials");
         this.adm.token = j.token; this.adm.authed = true; this.adm.pass = "";
         try { localStorage.setItem("wi_adm_tok", j.token); } catch (e) { /* blocked */ }
+        try { sessionStorage.setItem("wi_adm_tok", j.token); } catch (e) { /* blocked */ }
         await this.loadAdmin();
       } catch (e) { this.adm.loginErr = String(e.message || e); }
       this.adm.loginBusy = false;
@@ -579,10 +635,11 @@ function app() {
     adminLogout() {
       this.adm.token = ""; this.adm.authed = false; this.adm.data = null;
       try { localStorage.removeItem("wi_adm_tok"); } catch (e) { /* blocked */ }
+      try { sessionStorage.removeItem("wi_adm_tok"); } catch (e) { /* blocked */ }
     },
     async loadAdmin() {
       if (!this.adm.token) {
-        try { this.adm.token = localStorage.getItem("wi_adm_tok") || ""; } catch (e) { /* blocked */ }
+        try { this.adm.token = localStorage.getItem("wi_adm_tok") || sessionStorage.getItem("wi_adm_tok") || ""; } catch (e) { /* blocked */ }
       }
       if (!this.adm.token) { this.adm.authed = false; this.adm.loading = false; return; }
       this.adm.loading = true; this.adm.err = "";
@@ -672,6 +729,9 @@ function app() {
         this.zhAuth.profile = parsed.profile || {};
         this.zhAuth.signals = parsed.signals || null;
         this.zhAuth.isAdmin = Boolean(parsed.isAdmin);
+        if (!this.adm.token) {
+          this.adm.token = String(parsed.adminToken || localStorage.getItem("wi_adm_tok") || sessionStorage.getItem("wi_adm_tok") || "");
+        }
       } catch (e) { /* storage blocked */ }
     },
     persistZhihuOAuthSession() {
@@ -681,6 +741,7 @@ function app() {
         profile: this.zhAuth.profile || {},
         signals: this.zhAuth.signals || null,
         isAdmin: Boolean(this.zhAuth.isAdmin),
+        adminToken: this.adm.token || "",
       });
       try { sessionStorage.setItem("wi_zh_oauth", payload); } catch (e) { /* blocked */ }
       try { localStorage.setItem("wi_zh_oauth", payload); } catch (e) { /* blocked */ }
@@ -700,6 +761,69 @@ function app() {
       if (wasZhAdmin) this.adminLogout();
       try { sessionStorage.removeItem("wi_zh_oauth"); sessionStorage.removeItem("wi_zh_oauth_pending"); } catch (e) { /* blocked */ }
       try { localStorage.removeItem("wi_zh_oauth"); } catch (e) { /* blocked */ }
+    },
+    isZhihuGateBypassed() {
+      try {
+        const host = String(location.hostname || "").toLowerCase();
+        if (host === "127.0.0.1" || host === "localhost") return true;
+      } catch (e) { /* sandbox */ }
+      if (this.zhAuth && (this.zhAuth.signedIn === true || this.zhAuth.oauthUnavailable === true)) return true;
+      if (this.auth && Boolean(this.auth.token)) return true;
+      return false;
+    },
+    savePendingOwnAction(payload) {
+      try {
+        sessionStorage.setItem("wi_pending_own_q", JSON.stringify(Object.assign({ ts: Date.now() }, payload)));
+      } catch (e) { /* blocked */ }
+    },
+    async resumePendingOwnAction() {
+      let pending = this._pendingResume || null;
+      this._pendingResume = null;
+      if (!pending) {
+        try {
+          const raw = sessionStorage.getItem("wi_pending_own_q") || "";
+          if (raw) pending = JSON.parse(raw);
+        } catch (e) { pending = null; }
+      }
+      if (!pending || !this.zhAuth.signedIn) return;
+      try { sessionStorage.removeItem("wi_pending_own_q"); } catch (e) { /* blocked */ }
+      if (pending.ts && Date.now() - Number(pending.ts) > 30 * 60 * 1000) return;
+      this.zhGate = { open: false, mode: "" };
+      if (pending.mode === "own" && pending.question) {
+        this.own.q = String(pending.question).slice(0, 2000);
+        if (pending.lang) this.own.lang = pending.lang;
+        if (Array.isArray(pending.nonNegotiables)) this.own.nonNegotiables = pending.nonNegotiables.slice();
+        if (this.route.name !== "own") {
+          if (window.history && typeof window.history.replaceState === "function") {
+            try { window.history.replaceState(null, "", (location.pathname || "/") + (location.search || "") + "#/own"); } catch (e) { this.go("#/own"); }
+          } else {
+            this.go("#/own");
+          }
+          await this.parse("#/own");
+        }
+        await this.buildOwn();
+      } else if (pending.mode === "custom_path" && pending.caseId && pending.customText) {
+        await this.ensureCase(pending.caseId);
+        const targetHash = (pending.origin === "decision" && pending.runId)
+          ? `#/play/${pending.caseId}/${pending.runId}`
+          : `#/roads/${pending.caseId}`;
+        if (this.route.id !== pending.caseId || (pending.origin === "decision" && pending.runId && this.route.run !== pending.runId)) {
+          if (window.history && typeof window.history.replaceState === "function") {
+            try { window.history.replaceState(null, "", (location.pathname || "/") + (location.search || "") + targetHash); } catch (e) { this.go(targetHash); }
+          } else {
+            this.go(targetHash);
+          }
+          await this.parse(targetHash);
+        }
+        this.customPath = Object.assign({}, this.customPath, {
+          open: true,
+          origin: pending.origin === "decision" ? "decision" : "road",
+          stage: "compose",
+          input: String(pending.customText).slice(0, 400),
+          followUpAnswer: String(pending.followUpAnswer || "").slice(0, 260),
+        });
+        await this.submitCustomPath(Boolean(pending.allowAssumptions));
+      }
     },
     async startZhihuOAuth() {
       if (this.zhAuth.busy) return;
@@ -732,6 +856,13 @@ function app() {
             }));
           } catch (e) { /* blocked */ }
           window.location.assign(j.authorize_url);
+          return;
+        }
+        if ((r && r.status === 503) || (j && j.error === "ZHIHU_OAUTH_NOT_CONFIGURED")) {
+          this.zhAuth.oauthUnavailable = true;
+          this.zhGate = { open: false, mode: "" };
+          this.zhAuth.notice = this.t("zh_oauth_offline_hint");
+          this.zhAuth.busy = false;
           return;
         }
         this.zhAuth.notice = this.t("zh_oauth_offline_hint");
@@ -794,9 +925,14 @@ function app() {
           this.zhAuth.isAdmin = Boolean(j.is_admin && j.admin_token);
           if (this.zhAuth.isAdmin) {
             this.adm.token = String(j.admin_token);
+            try { localStorage.setItem("wi_adm_tok", this.adm.token); } catch (e) { /* blocked */ }
             try { sessionStorage.setItem("wi_adm_tok", this.adm.token); } catch (e) { /* blocked */ }
           }
           this.persistZhihuOAuthSession();
+          try {
+            const rawPend = sessionStorage.getItem("wi_pending_own_q") || "";
+            if (rawPend) this._pendingResume = JSON.parse(rawPend);
+          } catch (e) { /* blocked */ }
         } else {
           this.zhAuth.notice = this.t("zh_oauth_offline_hint");
         }
@@ -1549,6 +1685,7 @@ function app() {
           runwayMonthsExact: sv.have?.runwayMonthsExact || "",
           networkStrength: sv.have?.networkStrength ?? base.have?.networkStrength ?? "",
           obligations: Array.isArray(sv.have?.obligations) ? sv.have.obligations.slice() : (Array.isArray(base.have?.obligations) ? base.have.obligations.slice() : []),
+          relationshipBoundaries: Array.isArray(sv.have?.relationshipBoundaries) ? sv.have.relationshipBoundaries.slice() : (Array.isArray(base.have?.relationshipBoundaries) ? base.have.relationshipBoundaries.slice() : []),
         },
         protect: {
           stakes: Array.isArray(sv.protect?.stakes) ? sv.protect.stakes.slice() : (Array.isArray(base.protect?.stakes) ? base.protect.stakes.slice() : []),
@@ -1661,14 +1798,19 @@ function app() {
     },
     setupConfigFor(k) {
       const cat = String((k && (k.cat || k.category)) || "").toLowerCase();
-      const isRel = /love|marriage|relationship|family/.test(cat) && !/money|startup|career/.test(cat);
+      const id = String((k && k.id) || "").toLowerCase();
+      const relIdMatch = /^(ex_return|inlaw_boundary|love_money|aging_parents|ldr_move|childfree_kids)$/.test(id);
+      const relCatMatch = /love|marriage|relationship|family|dating|breakup|divorce|partner|tình cảm|tình yêu|chia tay|gia đình|hôn nhân|người yêu|mối quan hệ|恋爱|情感|感情|婚姻|家庭|亲密|分手|复合|前任/i.test(cat);
+      const nonRelOnly = /startup|career|study|masters|创业|职场|留学|考研|khởi nghiệp|sự nghiệp|du học/i.test(cat + " " + id);
+      const isRel = relIdMatch || (relCatMatch && !nonRelOnly);
       const fields = (k && k.profile) || [];
       const ids = new Set(fields.map((f) => f.id));
       const hasRunwayQ = fields.some((f) => this.isRunwayField(f));
       return {
-        showRunway: !hasRunwayQ,
+        showRunway: !isRel && !k.custom && !hasRunwayQ,
         showNetwork: !isRel && !ids.has("cofounder") && !ids.has("leverage"),
-        showObligations: !ids.has("constraints"),
+        showObligations: !isRel && !ids.has("constraints") && !ids.has("boundary"),
+        showRelationshipBoundaries: isRel && !ids.has("boundary"),
         showRisk: !ids.has("risk") && !ids.has("risk_tolerance"),
         isRelationship: isRel,
       };
@@ -1763,6 +1905,7 @@ function app() {
       const rwxMap = { lt1: this.t("fu_m_lt1"), "1_3": this.t("fu_m_1_3"), "3_6": this.t("fu_m_3_6"), "6_12": this.t("fu_m_6_12"), "12_plus": this.t("fu_m_12p") };
       const netMap = { strong: this.t("net_strong"), moderate: this.t("net_mod"), limited: this.t("net_thin") };
       const oblMap = { dependents: this.t("obl_dependents"), debt: this.t("obl_debt"), caregiving: this.t("obl_caregiving"), contract_lock: this.t("obl_contract") };
+      const relBoundMap = { partner: this.t("rel_bound_partner"), family: this.t("rel_bound_family"), living: this.t("rel_bound_living"), time: this.t("rel_bound_time") };
       const depMap = { primary: this.t("fu_dep_primary"), shared: this.t("fu_dep_shared"), flexible: this.t("fu_dep_flex") };
       const stMap = { financial_security: this.t("prot_fin"), family_duty: this.t("prot_fam"), key_relationships: this.t("prot_rel"), health_peace: this.t("prot_health"), career_stability: this.t("prot_career"), reputation: this.t("prot_rep"), personal_freedom: this.t("prot_free") };
       const trMap = { money: this.t("tr_money"), time: this.t("tr_time"), comfort: this.t("tr_comfort"), career_security: this.t("tr_career_sec"), short_term_upside: this.t("tr_short_up"), social_ease: this.t("tr_social") };
@@ -1786,6 +1929,7 @@ function app() {
       if (d.have.runwayMonthsExact && d.have.runwayMonthsExact !== "prefer_not") pushUniq(pos, rwxMap[d.have.runwayMonthsExact] || d.have.runwayMonthsExact);
       if (d.have.networkStrength && d.have.networkStrength !== "prefer_not") pushUniq(pos, netMap[d.have.networkStrength] || d.have.networkStrength);
       for (const o of d.have.obligations || []) if (o !== "prefer_not") pushUniq(pos, oblMap[o] || o);
+      for (const rb of d.have.relationshipBoundaries || []) if (rb !== "prefer_not") pushUniq(pos, relBoundMap[rb] || rb);
       if (d.protect?.dependentsLoad && d.protect.dependentsLoad !== "prefer_not") pushUniq(pos, depMap[d.protect.dependentsLoad] || d.protect.dependentsLoad);
       for (const fl of (k && k.profile) || []) {
         if (this.fieldPillar(fl) !== "have" || this.isRunwayField(fl)) continue;
@@ -1865,7 +2009,7 @@ function app() {
       this.save();
       if (this.route.name === "setup" && this.hasCase) {
         const blank = {
-          have: { runwayBand: "", runwayMonthsExact: "", networkStrength: "", obligations: [] },
+          have: { runwayBand: "", runwayMonthsExact: "", networkStrength: "", obligations: [], relationshipBoundaries: [] },
           protect: { stakes: [], dependentsLoad: "", nonNegotiables: [] },
           trade: { acceptableSacrifices: [], lossBoundary: "", riskTolerance: "", acceptablePayCut: "" },
           gain: { desiredOutcome: "", horizon: "", regretAvoidance: "", successDefinition: "" },
@@ -1901,7 +2045,7 @@ function app() {
       const snap = JSON.parse(JSON.stringify(this.setup.draft));
       this.store.profiles[k.id] = snap;
       this.store.baseProfile = {
-        have: { runwayBand: snap.have?.runwayBand || "", networkStrength: snap.have?.networkStrength || "", obligations: (snap.have?.obligations || []).slice() },
+        have: { runwayBand: snap.have?.runwayBand || "", networkStrength: snap.have?.networkStrength || "", obligations: (snap.have?.obligations || []).slice(), relationshipBoundaries: (snap.have?.relationshipBoundaries || []).slice() },
         protect: { stakes: (snap.protect?.stakes || []).slice(), nonNegotiables: (snap.protect?.nonNegotiables || []).slice() },
         zhihuTopics: (snap.zhihuTopics || []).slice(),
       };
@@ -1940,6 +2084,7 @@ function app() {
       const key = this.srcKey(cid), cur = this.srcs[key];
       if (cur && (cur.state === "loading" || cur.state === "ok" || !retry)) return;
       this.putSrc(key, { state: "loading", items: [], multiCaseSynthesis: null });
+      if (this.prog.kind === "intake") this.setProgStage(2, 38, this.t("prog_s2"));
       try {
         const d = await zhCall("sources", { cid: k.id, lang: k.custom ? k.lang : this.lang, question: k.question || k.title, queries: k.custom ? [] : (k.queries || []).slice(0, 6) });
         const items = (d.items || []).filter((x) => /^https:\/\//.test(x.url)).slice(0, 15).map((x) => ({ ...x, provenanceLevel: Number(x.provenanceLevel) || 1 }));
@@ -1951,6 +2096,7 @@ function app() {
             if (mcs) c.multiCaseSynthesis = mcs;
           });
         }
+        if (this.prog.kind === "intake") this.setProgStage(2, 56, this.t("prog_s2"));
       } catch (e) { this.putSrc(key, { state: e.limit ? "limit" : "err", items: [], multiCaseSynthesis: null }); }
     },
     srcRefs(k) {
@@ -2067,8 +2213,8 @@ function app() {
       let k = this.kase; const p = k.paths.find((x) => x.id === pid); if (!p || this.starting) return;
       if (k.custom && !k.events[p.start_event]) {
         this.starting = pid; this.roadErr = null;
-        this.startProg("start", this.t("prog_start_h"), [this.t("prog_intake_1"), this.t("prog_start_h"), this.t("prog_intake_4")]);
-        try { await this.genMoment(k.id, p.start_event); } catch (e) { /* retry */ }
+        this.startProg("start", this.t("prog_start_h"), null, 4, 86);
+        try { await this.genMoment(k.id, p.start_event); this.setProgStage(4, 100, this.t("prog_s4")); } catch (e) { /* retry */ }
         this.stopProg("start");
         this.starting = null; k = this.caseById(k.id);
         if (!k.events[p.start_event]) { this.roadErr = pid; return; }
@@ -2305,8 +2451,8 @@ function app() {
         const k = this.kase, c = this.choices().find((x) => x.id === b.cid);
         if (c && !this.caseById(k.id).events[c.next]) {
           b.wait = true; b.failed = false;
-          this.startProg("moment", this.t("prog_next_h"), []);
-          try { await this.genMoment(k.id, c.next, b.postRun); } catch (e) { /* handled */ }
+          this.startProg("moment", this.t("prog_next_h"), null, 4, 86);
+          try { await this.genMoment(k.id, c.next, b.postRun); this.setProgStage(4, 100, this.t("prog_s4")); } catch (e) { /* handled */ }
           this.stopProg("moment");
           b.wait = false;
           if (!this.caseById(k.id).events[c.next]) { b.failed = true; return; }
@@ -2386,7 +2532,7 @@ function app() {
       if (this.concluding || !this.hasRun || !this.ai.ok) return;
       const k = this.kase, r = this.run;
       this.concluding = true;
-      this.startProg("conclude", this.t("prog_end_h"), [this.t("fc_gained"), this.t("fc_sacrificed"), this.t("fc_insight")]);
+      this.startProg("conclude", this.t("prog_end_h"), null, 4, 86);
       try {
         const meters = (k.indicators || []).map((i) => `${i.label}: ${r.vars[i.id]}`).join(", ");
         const hist = (r.history || []).map((h) => `${this.eventTitle(r, h.eventId)}: ${this.f(h.label)} -> ${h.outcomeTitle || ""}`).join(" | ");
@@ -2408,12 +2554,13 @@ function app() {
           memoryState: E.summarizeMemoryForAI ? E.summarizeMemoryForAI(k, r) : null,
           causalMap: k.causalMap || null,
           sources: this.srcRefs(k),
-        }, 45000);
+        }, 65000);
         if (this.store.runs[r.id]) {
           this.store.runs[r.id].conclusion = d;
           this.save();
           this.triggerReceiptReveal();
         }
+        this.setProgStage(4, 100, this.t("prog_s4"));
       } catch (e) { /* fallback to built-in ending */ }
       this.stopProg("conclude");
       this.concluding = false;
@@ -2697,7 +2844,7 @@ function app() {
             decisionProfile: this.structuredProfile(this.kase),
             memoryState: E.summarizeMemoryForAI ? E.summarizeMemoryForAI(this.kase, this.run) : null,
             sources: this.srcRefs(this.kase),
-          }, 20000);
+          }, 30000);
           this.ask.msgs.push({ text: d.answer, ai: true, provenanceLevel: d.provenanceLevel || 3, citedSources: Array.isArray(d.citedSources) ? d.citedSources : [] });
         } catch (e) { this.ask.msgs.push({ text: this.t("ask_none") }); }
         this.ask.busy = false; return;
@@ -2751,7 +2898,7 @@ function app() {
               priorTitles,
               priorChoices,
               sources: this.srcRefs(curCase),
-            }, 45000);
+            }, 65000);
           } catch (e) { if (tries) throw e; }
           if (d && (!Array.isArray(d.choices) || d.choices.length < 2)) d = null;
         }
@@ -2834,7 +2981,8 @@ function app() {
       const k0 = this.caseById(id); if (!k0) return;
       const L = k0.lang || "en";
       this.putCase(id, (cur) => { cur.streaming = true; });
-      this.startProg("roads", this.t("prog_roads_h"), [this.t("gen_2"), "1 / 3", "2 / 3", "3 / 3"]);
+      if (this.prog.kind === "intake") this.setProgStage(3, 58, this.t("prog_s3"));
+      else this.startProg("roads", this.t("prog_s3"), null, 3, 58);
       const ROAD_FALLBACKS = [
         ["boardroom", "day", "offer_letter"],
         ["cafe", "dawn", "shield_boundary"],
@@ -2843,16 +2991,22 @@ function app() {
       const usedObjs = new Set();
       let buf = "", n = 0, stop = null;
       const take = (line) => {
-        let o; try { o = JSON.parse(line.trim().replace(/^```(json)?|```$/g, "")); } catch (e) { return; }
+        const cleaned = String(line || "").trim().replace(/^```(?:json|ndjson)?\s*/i, "").replace(/\s*```$/i, "").trim();
+        if (!cleaned || cleaned === "```") return;
+        let o; try { o = JSON.parse(cleaned); } catch (e) { return; }
         if (o.t === "stop" && !n) stop = { reason: ["crisis", "harm", "medical", "unclear"].includes(o.reason) ? o.reason : "unclear", try: String(o.try || "").slice(0, 120) };
         if (stop) return;
-        if (o.t === "meta") this.putCase(id, (cur) => { cur.title = String(o.title || cur.title).slice(0, 100); cur.category = String(o.category || cur.category).slice(0, 24); });
+        if (o.t === "meta") {
+          this.putCase(id, (cur) => { cur.title = String(o.title || cur.title).slice(0, 100); cur.category = String(o.category || cur.category).slice(0, 24); });
+          this.setProgStage(3, 62, this.t("prog_s3"));
+        }
         if (o.t === "model") {
           this.putCase(id, (cur) => {
             if (o.causalMap && Array.isArray(o.causalMap.nodes)) cur.causalMap = o.causalMap;
             if (Array.isArray(o.counterfactuals) && o.counterfactuals.length) cur.counterfactuals = o.counterfactuals;
             if (o.multiCaseSynthesis && !cur.multiCaseSynthesis) cur.multiCaseSynthesis = o.multiCaseSynthesis;
           });
+          this.setProgStage(3, 85, this.t("prog_s3"));
         }
         if (o.t === "road" && n < 3) {
           const idx = n;
@@ -2876,6 +3030,7 @@ function app() {
               start_event: P + "1", anim: [env, { time: o.mood || fb[1], obj }], start: {},
             }];
           });
+          this.setProgStage(3, Math.min(84, 58 + n * 8), this.t("prog_s3"));
         }
       };
       try {
@@ -2900,29 +3055,41 @@ function app() {
         }
         if (buf.trim()) take(buf);
       } catch (e) { /* handled */ }
-      this.stopProg("roads");
+      if (this.prog.kind === "roads") this.stopProg("roads");
       this.putCase(id, (cur) => { cur.streaming = false; });
       return { n, stop };
     },
     async buildOwn() {
       const q = this.own.q.trim().slice(0, 2000); if (q.length < 6 || this.own.busy) return;
+      if (!this.isZhihuGateBypassed()) {
+        this.savePendingOwnAction({
+          question: q,
+          category: (this.own && this.own.category) || "custom",
+          mode: "own",
+          lang: this.own.lang || this.lang,
+          nonNegotiables: Array.isArray(this.own.nonNegotiables) ? this.own.nonNegotiables.slice() : [],
+        });
+        this.zhGate = { open: true, mode: "own" };
+        return;
+      }
+      this.zhGate = { open: false, mode: "" };
       const L = this.own.lang || this.lang;
       const dict = window.WI4[L] || window.WI4.en;
       const preNn = Array.isArray(this.own.nonNegotiables) ? this.own.nonNegotiables.slice() : [];
       this.own = { q, lang: L, busy: true, step: 1, err: "", caseId: null, stop: null, nonNegotiables: preNn };
-      this.startProg("intake", this.t("prog_intake_4"), [this.t("prog_intake_1"), this.t("prog_intake_2"), this.t("prog_intake_3"), this.t("prog_intake_4")]);
+      this.startProg("intake", this.t("prog_s1"), null, 1, 6);
       const id = "u" + Date.now().toString(36);
       const k = {
         id, custom: true, lang: L, createdAt: Date.now(), title: q.slice(0, 90), question: q,
         category: dict.own_h, minutes: 6, blurb: q, profile: [], indicators: this.customInds(L),
-        pros: [], cons: [], contextNote: "", stakesProfile: null, adaptivePillars: null, decisionProfileDraft: null, stress: [], queries: [],
+        pros: [], cons: [], contextNote: "", stakesProfile: null, adaptivePillars: null, decisionProfileDraft: null, hiddenTensions: [], coreTradeoffMatrix: [], stress: [], queries: [],
         anim: ["viaduct", {}], paths: [], events: {}, evidence: [], streaming: false,
         endings: [{ id: "mixed", title: dict.mixed_t, summary: dict.mixed_s, uncertain: [], anim: ["horizon", { time: "dawn" }] }],
       };
       this.store.custom = Object.assign({}, this.store.custom, { [id]: k }); this.save(); this.own.caseId = id;
 
       // Kick off multi-keyword Zhihu search & voices in parallel
-      this.loadSources(id);
+      const srcPromise = this.loadSources(id);
       aiCall("voices", { cid: id, lang: L, question: q }, 45000).then((v) => this.putCase(id, (cur) => {
         cur.evidence = (v.voices || []).slice(0, 6).map((x, i) => ({
           id: "v" + i, provenance: "ai_generated", provenanceLevel: Number(x.provenanceLevel) || 3,
@@ -2935,7 +3102,7 @@ function app() {
 
       if (this.ai.v7) {
       try {
-        const intake = await aiCall("intake", { cid: id, lang: L, question: q, nonNegotiables: preNn.map((x) => this.nnLabel(x)) }, 45000);
+        const intake = await aiCall("intake", { cid: id, lang: L, question: q, nonNegotiables: preNn.map((x) => this.nnLabel(x)) }, 65000);
         if (intake && intake.stop) {
           delete this.store.custom[id]; this.save();
           this.stopProg("intake");
@@ -2944,11 +3111,12 @@ function app() {
           if (this.own.stop.reason === "crisis") this.own.q = "";
           return;
         }
-        if (intake && Array.isArray(intake.profile) && intake.profile.length) {
+        if (intake) {
+          this.setProgStage(1, 28, this.t("prog_s1"));
           const inds = Array.isArray(intake.indicators) && intake.indicators.length >= 4
             ? intake.indicators.slice(0, 5).map((x) => ({ id: String(x.id || "m" + Math.random()).replace(/[^a-z0-9_]/gi, "_").slice(0, 20), label: String(x.label || "").slice(0, 28), icon: x.icon || "rise", hint: String(x.hint || ""), start: 50 }))
             : this.customInds(L);
-          const prof = intake.profile.slice(0, 4).map((f, i) => ({
+          const prof = Array.isArray(intake.profile) ? intake.profile.slice(0, 4).map((f, i) => ({
             id: String(f.id || "q" + i).replace(/[^a-z0-9_]/gi, "_"),
             pillar: ["have", "protect", "trade", "gain"].includes(f.pillar) ? f.pillar : undefined,
             label: String(f.label || ""), why: String(f.why || ""),
@@ -2958,7 +3126,7 @@ function app() {
             options: Array.isArray(f.options) ? f.options.slice(0, 4).map((o, j) => Array.isArray(o) ? [String(o[0] || "o" + j), String(o[1] || o[0] || "")] : ["o" + j, String(o)]) : [],
             default: f.type === "multi" ? [] : (f.default || (Array.isArray(f.options) && f.options[0] ? f.options[0][0] : "o0")),
             followUps: Array.isArray(f.followUps) ? f.followUps.slice(0, 2) : [],
-          })).filter((f) => f.label && f.options.length >= 2);
+          })).filter((f) => f.label && f.options.length >= 2) : [];
 
           this.putCase(id, (cur) => {
             cur.title = String(intake.reframedTitle || q).slice(0, 100);
@@ -2967,20 +3135,28 @@ function app() {
             cur.stakesProfile = intake.stakesProfile || null;
             cur.adaptivePillars = intake.adaptivePillars || null;
             cur.decisionProfileDraft = intake.decisionProfileDraft || null;
+            cur.hiddenTensions = Array.isArray(intake.hiddenTensions) ? intake.hiddenTensions.slice(0, 5) : [];
+            cur.coreTradeoffMatrix = Array.isArray(intake.coreTradeoffMatrix) ? intake.coreTradeoffMatrix.slice(0, 4) : [];
             cur.pros = Array.isArray(intake.pros) ? intake.pros.slice(0, 2) : [];
             cur.cons = Array.isArray(intake.cons) ? intake.cons.slice(0, 2) : [];
             cur.indicators = inds;
             cur.profile = prof;
           });
-          this.stopProg("intake");
-          this.own.busy = false;
-          this.go("#/setup/" + id);
-          return;
+          if (prof.length) {
+            this.stopProg("intake");
+            this.own.busy = false;
+            this.go("#/setup/" + id);
+            return;
+          }
         }
       } catch (e) { /* fallback directly to roads below */ }
       }
 
-      // Fallback if /intake unavailable: stream roads directly
+      // If /intake unavailable or returned empty profile: wait briefly for sources then stream roads
+      if (this.ai.zhihu) {
+        this.setProgStage(2, 42, this.t("prog_s2"));
+        await Promise.race([srcPromise, new Promise((r) => setTimeout(r, 4000))]);
+      }
       const res = await this.streamCustomRoads(id);
       this.stopProg("intake");
       this.own.busy = false;
@@ -3222,10 +3398,26 @@ function app() {
         return;
       }
 
+      if (!this.isZhihuGateBypassed()) {
+        this.savePendingOwnAction({
+          question: k.question || k.title,
+          category: k.cat || k.category || "",
+          mode: "custom_path",
+          caseId: k.id,
+          runId: runOrNull ? runOrNull.id : "",
+          customText: proposal,
+          origin,
+          followUpAnswer: clarAns,
+          allowAssumptions: !!allowAssumptions,
+        });
+        this.zhGate = { open: true, mode: "custom_path" };
+        return;
+      }
+      this.zhGate = { open: false, mode: "" };
       this.customPath.busy = true;
       this.customPath.err = "";
       this.customPath.stage = "transition";
-      this.startProg("custom_path", this.t("prog_cp_h"), [this.t("cp_emerges")]);
+      this.startProg("custom_path", this.t("prog_cp_h"), null, 4, 86);
 
       const cpNum = this.customPathsFor(k.id).length + 1;
       const pathId = "CP" + cpNum;
@@ -3328,6 +3520,7 @@ function app() {
       this.store.customPaths = Object.assign({}, this.store.customPaths || {}, { [cpId]: cpRecord });
       this.cpRev++;
       this.save();
+      this.setProgStage(4, 100, this.t("prog_s4"));
       this.stopProg("custom_path");
       this.customPath.busy = false;
       this.customPath.eligibility = cpRecord.eligibility;

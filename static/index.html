@@ -220,7 +220,7 @@
             </div>
           </a>
           <div class="ed-feat-stack">
-            <template x-for="(item, idx) in featuredItems().slice(1, 4)" :key="item.id">
+            <template x-for="(item, idx) in featuredItems().slice(1, 6)" :key="item.id">
               <a class="ed-feat-mini" :href="'#/scenario/'+item.id" @mouseenter="heroLook(idx+1)">
                 <div class="ed-feat-mini-art" x-html="sceneFor(item,'cover')"></div>
                 <div class="ed-feat-mini-body">
@@ -733,6 +733,31 @@
       </div>
     </template>
 
+    <!-- v15 /intake Hidden Tensions & Core Tradeoff Matrix -->
+    <template x-if="(kase.hiddenTensions||[]).length">
+      <div class="dz-tensions">
+        <p class="kicker" style="margin:0" x-text="t('dz_tensions_h')"></p>
+        <ul class="dz-tension-list">
+          <template x-for="(ht, hti) in (kase.hiddenTensions||[])" :key="'ht'+hti">
+            <li x-text="ht"></li>
+          </template>
+        </ul>
+      </div>
+    </template>
+    <template x-if="(kase.coreTradeoffMatrix||[]).length">
+      <div class="dz-matrix">
+        <p class="kicker" style="margin:0" x-text="t('dz_matrix_h')"></p>
+        <template x-for="(mx, mxi) in (kase.coreTradeoffMatrix||[])" :key="'mx'+mxi">
+          <div class="dz-matrix-row">
+            <strong x-text="mx.pathLabel"></strong>
+            <div><span class="muted small" x-text="t('dz_matrix_up') + ': '"></span><span x-text="mx.upside"></span></div>
+            <div><span class="muted small" x-text="t('dz_matrix_sac') + ': '"></span><span x-text="mx.sacrifice"></span></div>
+            <div><span class="muted small" x-text="t('dz_matrix_hid') + ': '"></span><span x-text="mx.hiddenCost"></span></div>
+          </div>
+        </template>
+      </div>
+    </template>
+
     <div class="setup-board">
       <!-- Left: 4-Pillar Adaptive Personalization -->
       <div class="setup-pillars">
@@ -826,6 +851,16 @@
               <button type="button" class="chip" :class="{on: (setup.draft.have?.obligations||[]).includes('debt')}" @click="togglePillarMulti('have','obligations','debt')" x-text="t('obl_debt')"></button>
               <button type="button" class="chip" :class="{on: (setup.draft.have?.obligations||[]).includes('caregiving')}" @click="togglePillarMulti('have','obligations','caregiving')" x-text="t('obl_caregiving')"></button>
               <button type="button" class="chip" :class="{on: (setup.draft.have?.obligations||[]).includes('contract_lock')}" @click="togglePillarMulti('have','obligations','contract_lock')" x-text="t('obl_contract')"></button>
+            </div>
+          </div>
+
+          <div class="p-field" x-show="setupConfigFor(kase).showRelationshipBoundaries">
+            <label class="p-label" x-text="t('rel_bound_lbl')"></label>
+            <div class="chips">
+              <button type="button" class="chip" :class="{on: (setup.draft.have?.relationshipBoundaries||[]).includes('partner')}" @click="togglePillarMulti('have','relationshipBoundaries','partner')" x-text="t('rel_bound_partner')"></button>
+              <button type="button" class="chip" :class="{on: (setup.draft.have?.relationshipBoundaries||[]).includes('family')}" @click="togglePillarMulti('have','relationshipBoundaries','family')" x-text="t('rel_bound_family')"></button>
+              <button type="button" class="chip" :class="{on: (setup.draft.have?.relationshipBoundaries||[]).includes('living')}" @click="togglePillarMulti('have','relationshipBoundaries','living')" x-text="t('rel_bound_living')"></button>
+              <button type="button" class="chip" :class="{on: (setup.draft.have?.relationshipBoundaries||[]).includes('time')}" @click="togglePillarMulti('have','relationshipBoundaries','time')" x-text="t('rel_bound_time')"></button>
             </div>
           </div>
         </section>
@@ -1364,6 +1399,10 @@
         <span class="mono" x-text="Math.round(prog.pct)+'%'"></span>
       </div>
       <div class="ai-prog-track"><div class="ai-prog-fill" :style="'width:'+prog.pct+'%'"></div></div>
+      <div class="ai-prog-meta">
+        <span class="ai-prog-stage" x-text="(prog.stageNum || 3) + '/4 · ' + (prog.label || t('prog_s3'))"></span>
+        <span class="ai-prog-timer" x-text="prog.elapsed || '0.0s'"></span>
+      </div>
     </div>
   </template>
 
@@ -1438,6 +1477,24 @@
               <button type="button" class="btn ghost sm" @click="closeCustomPath()" x-text="t('cancel') || t('back')"></button>
               <button type="button" class="btn primary" :disabled="customPath.busy || customPath.input.trim().length < 4" @click="submitCustomPath(false)" x-text="t('cp_submit_btn')"></button>
             </div>
+            <template x-if="zhGate.open && zhGate.mode==='custom_path'">
+              <div class="zh-gate-card">
+                <div class="zh-gate-banner">
+                  <span class="zh-badge-dot" aria-hidden="true">知</span>
+                  <div>
+                    <strong x-text="t('zh_gate_title')"></strong>
+                    <p class="small muted" style="margin:4px 0 0" x-text="t('zh_gate_desc')"></p>
+                  </div>
+                </div>
+                <div class="zh-gate-actions">
+                  <button type="button" class="zh-gate-btn" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
+                    <span class="zh-badge-dot" aria-hidden="true">知</span>
+                    <span x-text="zhAuth.busy ? t('zh_oauth_connecting') : t('zh_gate_btn')"></span>
+                  </button>
+                  <button type="button" class="btn ghost sm" @click="zhGate.open=false" x-text="t('zh_gate_dismiss')"></button>
+                </div>
+              </div>
+            </template>
           </div>
         </template>
 
@@ -1480,8 +1537,12 @@
             </div>
             <template x-if="customPath.busy">
               <div class="ai-prog" style="margin:8px 0">
-                <div class="ai-prog-head"><span x-text="t('prog_cp_h')"></span><span class="mono" x-text="Math.round(prog.pct)+'%'"></span></div>
+                <div class="ai-prog-head"><span x-text="prog.label || t('prog_cp_h')"></span><span class="mono" x-text="Math.round(prog.pct)+'%'"></span></div>
                 <div class="ai-prog-track"><div class="ai-prog-fill" :style="'width:'+prog.pct+'%'"></div></div>
+                <div class="ai-prog-meta">
+                  <span class="ai-prog-stage" x-text="(prog.stageNum || 4) + '/4 · ' + (prog.label || t('prog_s4'))"></span>
+                  <span class="ai-prog-timer" x-text="prog.elapsed || '0.0s'"></span>
+                </div>
               </div>
             </template>
             <template x-if="!customPath.busy && customPath.generated">
@@ -1752,6 +1813,24 @@
                     <span class="muted small" x-text="t('cp_play_tag')"></span>
                     <button type="button" class="btn primary sm" :disabled="customPath.busy || customPath.input.trim().length < 4" @click="submitCustomPath(false)" x-text="t('cp_submit_btn')"></button>
                   </div>
+                  <template x-if="zhGate.open && zhGate.mode==='custom_path'">
+                    <div class="zh-gate-card">
+                      <div class="zh-gate-banner">
+                        <span class="zh-badge-dot" aria-hidden="true">知</span>
+                        <div>
+                          <strong x-text="t('zh_gate_title')"></strong>
+                          <p class="small muted" style="margin:4px 0 0" x-text="t('zh_gate_desc')"></p>
+                        </div>
+                      </div>
+                      <div class="zh-gate-actions">
+                        <button type="button" class="zh-gate-btn" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
+                          <span class="zh-badge-dot" aria-hidden="true">知</span>
+                          <span x-text="zhAuth.busy ? t('zh_oauth_connecting') : t('zh_gate_btn')"></span>
+                        </button>
+                        <button type="button" class="btn ghost sm" @click="zhGate.open=false" x-text="t('zh_gate_dismiss')"></button>
+                      </div>
+                    </div>
+                  </template>
                 </div>
               </template>
               <template x-if="customPath.stage==='clarify'">
@@ -1788,8 +1867,12 @@
                   </div>
                   <template x-if="customPath.busy">
                     <div class="ai-prog" style="margin:6px 0">
-                      <div class="ai-prog-head"><span x-text="t('prog_cp_h')"></span><span class="mono" x-text="Math.round(prog.pct)+'%'"></span></div>
+                      <div class="ai-prog-head"><span x-text="prog.label || t('prog_cp_h')"></span><span class="mono" x-text="Math.round(prog.pct)+'%'"></span></div>
                       <div class="ai-prog-track"><div class="ai-prog-fill" :style="'width:'+prog.pct+'%'"></div></div>
+                      <div class="ai-prog-meta">
+                        <span class="ai-prog-stage" x-text="(prog.stageNum || 4) + '/4 · ' + (prog.label || t('prog_s4'))"></span>
+                        <span class="ai-prog-timer" x-text="prog.elapsed || '0.0s'"></span>
+                      </div>
                     </div>
                   </template>
                   <template x-if="!customPath.busy && customPath.generated">
@@ -1950,6 +2033,10 @@
           <div class="ai-prog">
             <div class="ai-prog-head"><span x-text="prog.label"></span><span class="mono" x-text="Math.round(prog.pct)+'%'"></span></div>
             <div class="ai-prog-track"><div class="ai-prog-fill" :style="'width:'+prog.pct+'%'"></div></div>
+            <div class="ai-prog-meta">
+              <span class="ai-prog-stage" x-text="(prog.stageNum || 4) + '/4 · ' + (prog.label || t('prog_s4'))"></span>
+              <span class="ai-prog-timer" x-text="prog.elapsed || '0.0s'"></span>
+            </div>
           </div>
         </template>
         <template x-if="atMilestone()">
@@ -1980,8 +2067,12 @@
 
         <template x-if="concluding">
           <div class="ai-prog">
-            <div class="ai-prog-head"><span x-text="prog.label || t('concluding')"></span><span class="mono" x-text="Math.round(prog.pct||40)+'%'"></span></div>
-            <div class="ai-prog-track"><div class="ai-prog-fill" :style="'width:'+(prog.pct||40)+'%'"></div></div>
+            <div class="ai-prog-head"><span x-text="prog.label || t('concluding')"></span><span class="mono" x-text="Math.round(prog.pct||86)+'%'"></span></div>
+            <div class="ai-prog-track"><div class="ai-prog-fill" :style="'width:'+(prog.pct||86)+'%'"></div></div>
+            <div class="ai-prog-meta">
+              <span class="ai-prog-stage" x-text="(prog.stageNum || 4) + '/4 · ' + (prog.label || t('prog_s4'))"></span>
+              <span class="ai-prog-timer" x-text="prog.elapsed || '0.0s'"></span>
+            </div>
           </div>
         </template>
 
@@ -2550,17 +2641,41 @@
       <p class="banner" x-show="own.err" x-text="own.err"></p>
       <p class="banner" x-show="ai.checked && !ai.ok" x-text="t('ai_off')"></p>
 
-      <template x-if="own.busy && prog.kind==='intake'">
+      <template x-if="own.busy && (prog.kind==='intake' || prog.kind==='roads' || prog.pct > 0)">
         <div class="ai-prog">
           <div class="ai-prog-head">
-            <span x-text="prog.steps[prog.idx] || prog.label"></span>
+            <span x-text="prog.label || prog.steps[prog.idx] || t('prog_s1')"></span>
             <span class="mono" x-text="Math.round(prog.pct)+'%'"></span>
           </div>
           <div class="ai-prog-track"><div class="ai-prog-fill" :style="'width:'+prog.pct+'%'"></div></div>
-          <div class="ai-prog-steps">
+          <div class="ai-prog-meta">
+            <span class="ai-prog-stage" x-text="(prog.stageNum || 1) + '/4 · ' + (prog.label || t('prog_s' + (prog.stageNum || 1)))"></span>
+            <span class="ai-prog-timer" x-text="prog.elapsed || '0.0s'"></span>
+          </div>
+          <div class="ai-prog-steps" x-show="(prog.steps||[]).length">
             <template x-for="(st, si) in prog.steps" :key="si">
-              <span class="ai-prog-step" :class="si < prog.idx ? 'done' : (si === prog.idx ? 'now' : '')" x-text="(si < prog.idx ? '✓ ' : (si === prog.idx ? '● ' : '')) + st"></span>
+              <span class="ai-prog-step" :class="si < (prog.stageNum-1) ? 'done' : (si === (prog.stageNum-1) ? 'now' : '')" x-text="(si < (prog.stageNum-1) ? '✓ ' : (si === (prog.stageNum-1) ? '● ' : '')) + st"></span>
             </template>
+          </div>
+        </div>
+      </template>
+
+      <template x-if="zhGate.open && zhGate.mode==='own'">
+        <div class="zh-gate-card">
+          <div class="zh-gate-banner">
+            <span class="zh-badge-dot" aria-hidden="true">知</span>
+            <div>
+              <strong x-text="t('zh_gate_title')"></strong>
+              <p class="small muted" style="margin:4px 0 0" x-text="t('zh_gate_desc')"></p>
+            </div>
+          </div>
+          <div class="zh-gate-actions">
+            <button type="button" class="zh-gate-btn" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
+              <span class="zh-badge-dot" aria-hidden="true">知</span>
+              <span x-text="zhAuth.busy ? t('zh_oauth_connecting') : t('zh_gate_btn')"></span>
+            </button>
+            <a class="btn ghost sm" href="#/explore" @click="zhGate.open=false" x-text="t('zh_gate_cancel')"></a>
+            <button type="button" class="btn ghost sm" @click="zhGate.open=false" x-text="t('zh_gate_dismiss')"></button>
           </div>
         </div>
       </template>
@@ -2977,7 +3092,7 @@
 <section class="wrap pad">
   <template x-if="!adm.authed">
     <div class="adm-login-box">
-      <p class="kicker" style="margin:0">WHAT IF? v11 · ADMIN</p>
+      <p class="kicker" style="margin:0">WHAT IF? v15 · ADMIN</p>
       <h1 class="h2" style="margin:4px 0 8px" x-text="t('adm_login_h')"></h1>
       <p class="muted small" style="margin:0 0 18px" x-text="t('adm_login_sub')"></p>
       <form @submit.prevent="adminLoginSubmit()">
@@ -2993,7 +3108,7 @@
     <div>
       <div class="adm-bar">
         <div>
-          <p class="kicker" style="margin:0">WHAT IF? v11 · LIVE TELEMETRY, USERS &amp; UNIT ECONOMICS</p>
+          <p class="kicker" style="margin:0">WHAT IF? v15 · LIVE TELEMETRY, USERS &amp; UNIT ECONOMICS</p>
           <h1 class="h2" style="margin:2px 0 0">Admin Cost, Guest Cases &amp; Users Console</h1>
         </div>
         <div class="row" style="margin-top:0">
@@ -3018,34 +3133,54 @@
           <div class="adm-kpis">
             <div class="adm-kpi">
               <span>Avg Cost / 1 Custom AI Case</span>
-              <strong x-text="fmtMoney(adm.data.summary.avg_cost_per_custom_case_usd)"></strong>
-              <small x-text="'Optimized target: ' + fmtMoney(adm.data.summary.estimated_optimized_case_usd)"></small>
+              <strong x-text="fmtMoney(adm.data.summary?.avg_cost_per_custom_case_usd ?? 0)"></strong>
+              <small x-text="'Optimized target: ' + fmtMoney(adm.data.summary?.estimated_optimized_case_usd ?? 0)"></small>
             </div>
             <div class="adm-kpi">
               <span>Last 24h AI Spend</span>
-              <strong x-text="fmtMoney(adm.data.summary.usd_24h)"></strong>
-              <small x-text="adm.data.summary.calls_24h + ' LLM calls today'"></small>
+              <strong x-text="fmtMoney(adm.data.summary?.usd_24h ?? adm.data.totals?.cost_usd ?? 0)"></strong>
+              <small x-text="(adm.data.summary?.calls_24h ?? adm.data.totals?.calls ?? 0) + ' LLM calls'"></small>
             </div>
             <div class="adm-kpi">
-              <span x-text="'Total Spend ('+adm.data.days+'d)'"></span>
-              <strong x-text="fmtMoney(adm.data.summary.total_usd)"></strong>
-              <small x-text="Math.round((adm.data.summary.total_prompt_tokens + adm.data.summary.total_completion_tokens)/1000).toLocaleString() + 'k total tokens'"></small>
+              <span x-text="'Total Spend ('+(adm.data.days||adm.days)+'d)'"></span>
+              <strong x-text="fmtMoney(adm.data.summary?.total_usd ?? adm.data.totals?.cost_usd ?? 0)"></strong>
+              <small x-text="Math.round(((adm.data.summary?.total_prompt_tokens || 0) + (adm.data.summary?.total_completion_tokens || 0))/1000).toLocaleString() + 'k total tokens'"></small>
             </div>
             <div class="adm-kpi">
-              <span>Registered Users / Public</span>
-              <strong x-text="(adm.data.summary.registered_users_count||0) + ' / ' + (adm.data.summary.public_cases_count||0)"></strong>
-              <small x-text="adm.data.summary.custom_cases_count + ' custom cases logged'"></small>
+              <span>Users / Zhihu OAuth</span>
+              <strong x-text="(adm.data.summary?.registered_users_count ?? (adm.data.users||[]).length) + ' / ' + (adm.data.zhihu_users_count ?? (adm.data.zhihu_users||[]).length)"></strong>
+              <small x-text="(adm.data.summary?.custom_cases_count ?? (adm.data.cases||[]).length) + ' custom cases logged'"></small>
             </div>
             <div class="adm-kpi">
               <span>Zhihu API Today (vs Cap)</span>
-              <strong x-text="adm.data.summary.zhihu_today.zhihu_search + ' / ' + adm.data.summary.zhihu_caps.zhihu_search"></strong>
-              <small x-text="'Hot: ' + adm.data.summary.zhihu_today.zhihu_hot + '/' + adm.data.summary.zhihu_caps.zhihu_hot + ' · Zhida: ' + adm.data.summary.zhihu_today.zhihu_zhida + '/' + adm.data.summary.zhihu_caps.zhihu_zhida"></small>
+              <strong x-text="(adm.data.summary?.zhihu_today?.zhihu_search ?? 0) + ' / ' + (adm.data.summary?.zhihu_caps?.zhihu_search ?? 0)"></strong>
+              <small x-text="'Hot: ' + (adm.data.summary?.zhihu_today?.zhihu_hot ?? 0) + '/' + (adm.data.summary?.zhihu_caps?.zhihu_hot ?? 0) + ' · Zhida: ' + (adm.data.summary?.zhihu_today?.zhihu_zhida ?? 0) + '/' + (adm.data.summary?.zhihu_caps?.zhihu_zhida ?? 0)"></small>
             </div>
           </div>
 
+          <section class="adm-zh-users" x-show="adm.tab==='users' || (adm.data.zhihu_users||[]).length > 0">
+            <div class="row between" style="margin:0">
+              <h2 class="h3" style="margin:0" x-text="t('adm_zh_users_h') + ' (' + (adm.data.zhihu_users_count ?? (adm.data.zhihu_users||[]).length) + ')'"></h2>
+            </div>
+            <p class="muted small" x-show="!(adm.data.zhihu_users||[]).length" x-text="t('adm_zh_users_empty')"></p>
+            <template x-for="zu in (adm.data.zhihu_users||[])" :key="zu.uid || zu.name">
+              <article class="adm-zh-user">
+                <div class="row" style="margin:0;gap:10px;align-items:center">
+                  <span class="zh-badge-dot" aria-hidden="true">知</span>
+                  <div>
+                    <strong x-text="zu.name || zu.uid"></strong>
+                    <span class="muted small mono" style="margin-left:8px" x-text="zu.uid"></span>
+                    <span class="pill" style="margin-left:6px" x-show="zu.is_admin">Team Admin</span>
+                  </div>
+                </div>
+                <span class="muted small mono" x-show="zu.last_login" x-text="new Date(zu.last_login).toLocaleString()"></span>
+              </article>
+            </template>
+          </section>
+
           <div class="adm-tabs">
             <button type="button" class="zh-fbtn" :class="{on: adm.tab==='cases'}" @click="adm.tab='cases'" x-text="t('adm_tab_cases') + ' (' + filteredAdminCases().length + ')'"></button>
-            <button type="button" class="zh-fbtn" :class="{on: adm.tab==='users'}" @click="adm.tab='users'" x-text="t('adm_tab_users') + ' (' + ((adm.data.users||[]).length) + ')'"></button>
+            <button type="button" class="zh-fbtn" :class="{on: adm.tab==='users'}" @click="adm.tab='users'" x-text="t('adm_tab_users') + ' (' + ((adm.data.users||[]).length + (adm.data.zhihu_users||[]).length) + ')'"></button>
             <button type="button" class="zh-fbtn" :class="{on: adm.tab==='contributions'}" @click="adm.tab='contributions'" x-text="t('adm_tab_contrib') + ' (' + ((adm.data.contributions||[]).length) + ')'"></button>
           </div>
 
@@ -3413,11 +3548,24 @@
 
 <footer class="foot" x-show="route.name!=='play'">
   <div class="foot-in">
-    <span x-text="t('foot')"></span>
-    <span class="row" style="margin:0;gap:10px;align-items:center">
-      <a class="studio-foot" href="https://getunfoldia.com" target="_blank" rel="noopener"><b x-text="t('attr_powered_joint')"></b></a>
-      <span>WHAT IF · Interactive Scenarios</span>
-    </span>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#/"><span class="logo-mark" x-html="wiIcon()"></span><span>WHAT IF</span></a>
+        <p x-text="t('foot_tagline')"></p>
+        <p class="small muted" style="margin:0" x-text="t('foot')"></p>
+      </div>
+      <div class="foot-links">
+        <span class="kicker" style="margin:0 0 4px" x-text="t('foot_nav_h')"></span>
+        <a href="#/explore" x-text="t('nav_explore')"></a>
+        <a href="#/own" x-text="t('nav_create')"></a>
+        <a href="#/saves" x-text="t('nav_my')"></a>
+      </div>
+      <div class="foot-links">
+        <span class="kicker" style="margin:0 0 4px" x-text="t('foot_info_h')"></span>
+        <a href="#/about" x-text="t('about')"></a>
+        <a class="studio-foot" href="https://getunfoldia.com" target="_blank" rel="noopener"><span class="zh-badge-dot" aria-hidden="true">知</span><b x-text="t('attr_powered_joint')"></b></a>
+      </div>
+    </div>
   </div>
 </footer>
 </body>

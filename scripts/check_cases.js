@@ -11,6 +11,9 @@ let bad = 0;
 const fail = (m) => { bad++; console.log("FAIL", m); };
 
 const MIN_NODES = { career: 30, startup: 32, masters: 36 };
+const V15_SPOTLIGHTS = ["accounting_to_dev", "ex_return", "masters", "inlaw_boundary", "buy_rent", "aging_parents"];
+const V15_DEMOTED = ["jaycent_elyssa", "sam_board_coup", "elan_split_bet"];
+const V15_REWRITTEN = new Set(["ex_return", "inlaw_boundary", "buy_rent", "love_money", "aging_parents", "ldr_move", "toxic_boss", "ai_pivot"]);
 const BANNED = ["recommended", "best choice", "% of people"];
 const RAW_SNAKE_RE = /\b[a-z]+_[a-z0-9_]+\b/g;
 const normText = (s) => String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
@@ -82,6 +85,18 @@ if (fs.existsSync(catPath)) {
     for (const c of EXPECTED_CATS) {
       const cnt = byCat[c] || 0;
       if (cnt < 4) fail(`catalog.json(${lang}): category '${c}' has only ${cnt} scenarios (expected >= 4)`);
+    }
+    const featuredIds = cat.filter((x) => x.featured === true).map((x) => x.id);
+    if (JSON.stringify(featuredIds) !== JSON.stringify(V15_SPOTLIGHTS)) {
+      fail(`catalog.json(${lang}): featured spotlights mismatch (got [${featuredIds.join(", ")}], expected [${V15_SPOTLIGHTS.join(", ")}])`);
+    }
+    for (const did of V15_DEMOTED) {
+      const entry = cat.find((x) => x.id === did);
+      if (!entry) {
+        fail(`catalog.json(${lang}): missing demoted entry ${did}`);
+      } else if (entry.featured || entry.popular) {
+        fail(`catalog.json(${lang}): ${did} must have featured=false and popular=false`);
+      }
     }
   }
 }
@@ -195,6 +210,57 @@ for (const f of caseFiles) {
   }
   if (modifierCount < 3) {
     fail(`${k.id}: insufficient conditional probability modifiers (${modifierCount}, expected >= 3)`);
+  }
+
+  // v15 Continuity / state-amnesia check on the 8 priority rewritten scenarios:
+  // Distinct sibling branch nodes (*2a vs *2b, *3a vs *3b) must not collapse 100% into an identical non-shared, non-ending node.
+  if (V15_REWRITTEN.has(k.id)) {
+    const sharedAnchors = new Set([
+      ...(k.sharedEvents || []).map((se) => se.eventId),
+      ...(k.stress || []).map((s) => s.event),
+    ]);
+    const nonEndTargets = (ev) => {
+      const ts = new Set();
+      for (const c of (ev && ev.choices) || []) {
+        for (const t of E.choiceTargets(c)) {
+          if (t && t !== "@end" && t !== "@return") ts.add(t);
+        }
+      }
+      return ts;
+    };
+    for (const idA of Object.keys(k.events)) {
+      const m = idA.match(/^(.+?\d+)a$/);
+      if (!m) continue;
+      const idB = `${m[1]}b`;
+      if (!k.events[idB]) continue;
+      const tA = nonEndTargets(k.events[idA]);
+      const tB = nonEndTargets(k.events[idB]);
+      if (tA.size === 1 && tB.size === 1) {
+        const onlyA = [...tA][0];
+        const onlyB = [...tB][0];
+        if (onlyA === onlyB && !sharedAnchors.has(onlyA)) {
+          fail(`${k.id}: state-amnesia collapse (${idA} and ${idB} both merge exclusively into ${onlyA})`);
+        }
+      }
+    }
+    for (const [eid2b, ev2b] of Object.entries(k.events)) {
+      const m2 = eid2b.match(/^([a-z]+)2b$/);
+      if (!m2) continue;
+      const road = m2[1];
+      const eid3b = `${road}3b`;
+      const eid4 = `${road}4`;
+      if (!k.events[eid3b]) continue;
+      for (const ch of ev2b.choices || []) {
+        for (const o of ch.outcomes || []) {
+          if (o.next === eid4) {
+            const deltaSum = Object.values(o.deltas || {}).reduce((acc, v) => acc + Number(v || 0), 0);
+            if (deltaSum < 0) {
+              fail(`${k.id}/${eid2b}/${ch.id}/${o.id}: negative outcome (deltas=${deltaSum}) skips ${eid3b} straight to ${eid4}`);
+            }
+          }
+        }
+      }
+    }
   }
 
   // 20 seeded walks per initial path (60 runs/case) + determinism + divergence + hard-constraint isolation

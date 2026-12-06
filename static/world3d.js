@@ -1,26 +1,30 @@
-/* WHAT IF v14 Wave 2A - Sunroom After Hours 3D Diorama Worlds, Articulated Stylized Cast,
+/* WHAT IF v15 - Sunroom + Multicolor Ombre 3D Diorama Worlds, Articulated Stylized Cast,
  * Real Multi-Waypoint Movement + Interaction Gestures, and 5-Shot Cinematic Camera Rig.
  * Zero em dashes. Pure Three.js procedural anatomy + SwiftShader-safe pooling & culling. */
 (function () {
   "use strict";
 
-  // ==================== 1. SUNROOM AFTER HOURS PALETTE & CAST REGISTRY ====================
+  // ==================== 1. SUNROOM + MULTICOLOR OMBRE PALETTE & CAST REGISTRY ====================
   const PAL = {
-    zhihuBlue: 0x1772F6,
-    cobalt:    0x2878E8,
-    persimmon: 0xE98770,
-    roseMauve: 0xD9A6B8,
-    softOchre: 0xD9B96F,
-    sageMist:  0xA6B8B0,
-    sunroom:   0xF3E9DC,
-    afterglow: 0xE9DDE4,
-    inkPlum:   0x303342,
-    cloudIvory:0xF8F4EE,
-    horizon:   0x7BA9BD,
-    afterHrs:  0x7775B9,
-    lilacMist: 0xA58BBE,
-    warmAmber: 0xE8B28B,
-    sunGold:   0xE9D4A5,
+    zhihuBlue:   0x1772F6,
+    cobalt:      0x2878E8,
+    ombreIndigo: 0x7C83D8,
+    ombrePeach:  0xE8C69B,
+    ombreApricot:0xE8A78F,
+    persimmon:   0xE98770,
+    roseMauve:   0xD9A6B8,
+    softOchre:   0xD9B96F,
+    sageMist:    0xA6B8B0,
+    sunroom:     0xF3E9DC,
+    warmLinen:   0xFAF7F1,
+    afterglow:   0xE9DDE4,
+    inkPlum:     0x231E29,
+    cloudIvory:  0xFAF7F1,
+    horizon:     0x7BA9BD,
+    afterHrs:    0x5B5EA6,
+    lilacMist:   0xA58BC4,
+    warmAmber:   0xE8B28B,
+    sunGold:     0xE9D4A5,
   };
 
   const SILHOUETTES = ["tall_lean", "broad_exec", "compact_energetic", "relaxed_soft", "athletic"];
@@ -605,17 +609,17 @@
     sessionLock, castForScenario, localizeCast, recordCastHistory, makeSpec,
   };
 
-  // ==================== 2. BRIGHT SUNROOM AFTER HOURS MOODS, STAGES & WAYPOINTS ====================
-  // Warm, luminous, art-directed lighting across every mood (zero dark horror / murky grey fog)
+  // ==================== 2. SUNROOM + MULTICOLOR OMBRE MOODS, STAGES & WAYPOINTS ====================
+  // Warm, luminous, art-directed lighting with #FAF7F1 / #E8C69B / #D9A6B8 / #7C83D8 rim accents
   const MOOD_PRESETS = {
-    dawn:      { top: 0x6C91E8, mid: 0xE8B28B, bot: 0xF3E9DC, fog: 0xF4E7DA, hemiSky: 0xFFF7EA, hemiGnd: 0xB89F8D, sun: 0xFFDFB3, sunInt: 1.56, amb: 0.86, sunPos: [18, 15, 14], shaftOp: 0.22, lampInt: 0.45 },
-    day:       { top: 0x2878E8, mid: 0x8DB8DC, bot: 0xF8F4EE, fog: 0xEFECE6, hemiSky: 0xFFFFFF, hemiGnd: 0xC2B6A6, sun: 0xFFF5E4, sunInt: 1.58, amb: 0.90, sunPos: [16, 24, 15], shaftOp: 0.20, lampInt: 0.25 },
-    dusk:      { top: 0x6C91E8, mid: 0xD9A6B8, bot: 0xE98770, fog: 0xF0DFD8, hemiSky: 0xFFEAD2, hemiGnd: 0x9C838C, sun: 0xF2A679, sunInt: 1.50, amb: 0.82, sunPos: [-18, 13, 14], shaftOp: 0.25, lampInt: 0.78 },
-    night:     { top: 0x56598F, mid: 0xA58BBE, bot: 0xE8B28B, fog: 0xDFD5E2, hemiSky: 0xFFF0DC, hemiGnd: 0x7A6F84, sun: 0xF5C794, sunInt: 1.28, amb: 0.80, sunPos: [-14, 16, 14], shaftOp: 0.14, lampInt: 1.00 },
-    cinematic: { top: 0x2878E8, mid: 0xD9A6B8, bot: 0xF3E9DC, fog: 0xF2E6DE, hemiSky: 0xFFF6EA, hemiGnd: 0xAE9998, sun: 0xFFE0B5, sunInt: 1.54, amb: 0.88, sunPos: [16, 17, 14], shaftOp: 0.24, lampInt: 0.55 },
-    storm:     { top: 0x6A8EA8, mid: 0xA6B8B0, bot: 0xEAE4DC, fog: 0xDEE2DF, hemiSky: 0xF8F4EE, hemiGnd: 0x838D8E, sun: 0xF4E6CE, sunInt: 1.26, amb: 0.82, sunPos: [12, 20, 14], shaftOp: 0.12, lampInt: 0.82 },
-    overcast:  { top: 0x7BA9BD, mid: 0xB8C7C4, bot: 0xF3E9DC, fog: 0xE7E5DF, hemiSky: 0xFFFFFF, hemiGnd: 0x959B9D, sun: 0xFFF0D8, sunInt: 1.34, amb: 0.86, sunPos: [12, 22, 14], shaftOp: 0.14, lampInt: 0.65 },
-    love:      { top: 0x7775B9, mid: 0xD9A6B8, bot: 0xF5E6DE, fog: 0xF4E4E2, hemiSky: 0xFFF6EE, hemiGnd: 0xB58996, sun: 0xF2A987, sunInt: 1.48, amb: 0.86, sunPos: [-14, 15, 14], shaftOp: 0.24, lampInt: 0.72 },
+    dawn:      { top: 0x7C83D8, mid: 0xD9A6B8, bot: 0xE8C69B, fog: 0xF5EFE6, hemiSky: 0xFAF7F1, hemiGnd: 0xB89F8D, sun: 0xFFE3BC, sunInt: 1.56, amb: 0.88, sunPos: [18, 15, 14], shaftOp: 0.22, lampInt: 0.45, rim: 0xE8C69B },
+    day:       { top: 0x7C83D8, mid: 0xA58BC4, bot: 0xFAF7F1, fog: 0xF3EEE6, hemiSky: 0xFFFFFF, hemiGnd: 0xC2B6A6, sun: 0xFFF5E4, sunInt: 1.58, amb: 0.90, sunPos: [16, 24, 15], shaftOp: 0.20, lampInt: 0.25, rim: 0xE8C69B },
+    dusk:      { top: 0x7C83D8, mid: 0xD9A6B8, bot: 0xE8A78F, fog: 0xF2E3DC, hemiSky: 0xFFEAD2, hemiGnd: 0x9C838C, sun: 0xF2A679, sunInt: 1.50, amb: 0.84, sunPos: [-18, 13, 14], shaftOp: 0.25, lampInt: 0.78, rim: 0xD9A6B8 },
+    night:     { top: 0x494C8E, mid: 0xA58BC4, bot: 0xE8C69B, fog: 0xE5DCE6, hemiSky: 0xFAF7F1, hemiGnd: 0x7A6F84, sun: 0xF5C794, sunInt: 1.32, amb: 0.82, sunPos: [-14, 16, 14], shaftOp: 0.14, lampInt: 1.00, rim: 0x7C83D8 },
+    cinematic: { top: 0x7C83D8, mid: 0xD9A6B8, bot: 0xE8C69B, fog: 0xF6EFE7, hemiSky: 0xFAF7F1, hemiGnd: 0xAE9998, sun: 0xFFE4BE, sunInt: 1.56, amb: 0.88, sunPos: [16, 17, 14], shaftOp: 0.24, lampInt: 0.55, rim: 0xE8C69B },
+    storm:     { top: 0x5B5EA6, mid: 0xA6B8B0, bot: 0xFAF7F1, fog: 0xE2E5E4, hemiSky: 0xFAF7F1, hemiGnd: 0x838D8E, sun: 0xF4E6CE, sunInt: 1.28, amb: 0.82, sunPos: [12, 20, 14], shaftOp: 0.12, lampInt: 0.82, rim: 0x7C83D8 },
+    overcast:  { top: 0x7BA9BD, mid: 0xA58BC4, bot: 0xFAF7F1, fog: 0xECE8E2, hemiSky: 0xFFFFFF, hemiGnd: 0x959B9D, sun: 0xFFF0D8, sunInt: 1.36, amb: 0.86, sunPos: [12, 22, 14], shaftOp: 0.14, lampInt: 0.65, rim: 0xD9A6B8 },
+    love:      { top: 0x7C83D8, mid: 0xD9A6B8, bot: 0xE8C69B, fog: 0xF5E7E3, hemiSky: 0xFAF7F1, hemiGnd: 0xB58996, sun: 0xF2A987, sunInt: 1.50, amb: 0.88, sunPos: [-14, 15, 14], shaftOp: 0.24, lampInt: 0.72, rim: 0xD9A6B8 },
   };
 
   // 18 architectural diorama worlds spaced 20u along X
@@ -993,7 +997,7 @@
       g.addColorStop(0.0, hex(m.top));
       g.addColorStop(0.48, hex(m.mid));
       g.addColorStop(0.84, hex(m.bot));
-      g.addColorStop(1.0, "#F8F4EE");
+      g.addColorStop(1.0, "#FAF7F1");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, 32, 256);
       tex.needsUpdate = true;
@@ -2319,8 +2323,17 @@
     scene.background = new THREE.Color(m.fog);
     scene.fog = new THREE.FogExp2(m.fog, 0.013);
 
-    const w = el.clientWidth || 1200, h = el.clientHeight || 560;
-    const camera = new THREE.PerspectiveCamera(39, w / h, 0.1, 220);
+    const measureEl = () => {
+      const rect = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+      const nw = Math.round((el && el.clientWidth) || (rect && rect.width) || 0);
+      const nh = Math.round((el && el.clientHeight) || (rect && rect.height) || 0);
+      return { nw, nh };
+    };
+    const heroFov = (nw) => (nw < 700 ? 48 : nw < 1024 ? 43 : 39);
+    const initDim = measureEl();
+    const w = initDim.nw >= 10 ? initDim.nw : (window.innerWidth || 1200);
+    const h = initDim.nh >= 10 ? initDim.nh : Math.max(440, Math.min(760, (window.innerHeight || 720) - 48));
+    const camera = new THREE.PerspectiveCamera(heroFov(w), w / h, 0.1, 220);
     camera.position.set(1.2, 5.2, 13.2);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
@@ -2343,9 +2356,11 @@
     const hemi = new THREE.HemisphereLight(m.hemiSky, m.hemiGnd, 0.96);
     const sun = new THREE.DirectionalLight(m.sun, 1.56);
     sun.position.set(16, 20, 14); sun.castShadow = true; sun.shadow.mapSize.set(512, 512);
-    const warmFill = new THREE.PointLight(PAL.persimmon, 0.65, 28);
+    const warmFill = new THREE.PointLight(PAL.ombrePeach, 0.72, 28);
     warmFill.position.set(3.2, 3.2, 3.0);
-    scene.add(dome, backdrop, hemi, sun, warmFill);
+    const ombreRim = new THREE.DirectionalLight(PAL.ombreIndigo, 0.36);
+    ombreRim.position.set(-8, 8, -10);
+    scene.add(dome, backdrop, hemi, sun, warmFill, ombreRim);
 
     const center = buildZone("horizon_overlook", [3.4, 0, 0], pool);
     const islA = buildZone("airport_gate", [-3.0, 0.7, -8.8], pool);
@@ -2366,14 +2381,30 @@
     scene.add(pts);
 
     let mx = 0, my = 0, targetYaw = Math.PI - 0.25, raf = 0, disposed = false;
+    let lastW = initDim.nw, lastH = initDim.nh;
     const onMove = (e) => { mx = (e.clientX / window.innerWidth - 0.5) * 2; my = (e.clientY / window.innerHeight - 0.5) * 2; };
     const onResize = () => {
       if (disposed || !el) return;
-      const nw = el.clientWidth || 1200, nh = el.clientHeight || 560;
-      camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh);
+      const { nw, nh } = measureEl();
+      if (nw < 10 || nh < 10) return;
+      if (nw === lastW && nh === lastH) return;
+      lastW = nw; lastH = nh;
+      camera.fov = heroFov(nw);
+      camera.aspect = nw / nh;
+      camera.updateProjectionMatrix();
+      renderer.setSize(nw, nh);
+      renderer.render(scene, camera);
     };
     window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("resize", onResize);
+    let ro = null;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(onResize);
+      ro.observe(el);
+    }
+    if ((initDim.nw < 10 || initDim.nh < 10) && typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => { if (!disposed) onResize(); });
+    }
 
     const clock = new THREE.Clock();
     const tick = () => {
@@ -2403,6 +2434,7 @@
         disposed = true; cancelAnimationFrame(raf);
         window.removeEventListener("mousemove", onMove);
         window.removeEventListener("resize", onResize);
+        if (ro) { ro.disconnect(); ro = null; }
         renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
         disposeObject(dome);
         [center, islA, islB, islC].forEach(disposeObject);
@@ -2428,25 +2460,62 @@
     scene.background = new THREE.Color(targetMood.fog);
     scene.fog = new THREE.FogExp2(targetMood.fog, 0.012);
 
-    const w = el.clientWidth || window.innerWidth || 1280;
-    const h = el.clientHeight || Math.max(480, (window.innerHeight || 720) - 56);
+    const measureEl = () => {
+      const rect = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+      const nw = Math.round((el && el.clientWidth) || (rect && rect.width) || 0);
+      const nh = Math.round((el && el.clientHeight) || (rect && rect.height) || 0);
+      return { nw, nh };
+    };
+    const initDim = measureEl();
+    const w = initDim.nw >= 10 ? initDim.nw : (window.innerWidth || 1280);
+    const h = initDim.nh >= 10 ? initDim.nh : Math.max(480, (window.innerHeight || 720) - 56);
     const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 220);
     let viewW = w, viewH = h;
 
     const applyCameraFraming = (nw, nh) => {
+      if (nw < 10 || nh < 10) return;
       viewW = nw; viewH = nh;
       camera.aspect = nw / nh;
+      const shellEl = el.parentElement;
+      const overlayEl = shellEl && shellEl.querySelector ? shellEl.querySelector(".play3d-overlay") : null;
+      const topEl = shellEl && shellEl.querySelector ? shellEl.querySelector(".play3d-top") : null;
+      const elRect = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+
       if (nw >= 1024) {
-        // Frame 3D protagonist cleanly in the open left ~65% stage beside the right 33.7% Floating Glass HUD
-        const cardW = Math.min(460, Math.max(400, Math.round(nw * 0.345)));
-        const cardReserve = cardW + 16;
-        camera.setViewOffset(nw, nh, Math.round(cardReserve * 0.50), -Math.round(nh * 0.015), nw, nh);
+        // Desktop (1440x900, 1366x768): frame 3D characters + props cleanly in the left ~62-65% open stage
+        // beside the right .play3d-overlay card, clear of .hud at top-left and .strip-tools at bottom-left.
+        let cardReserve = Math.min(460, Math.max(400, Math.round(nw * 0.345))) + 16;
+        if (overlayEl && overlayEl.getBoundingClientRect) {
+          const oRect = overlayEl.getBoundingClientRect();
+          if (oRect.width > 120 && oRect.left > nw * 0.45) {
+            cardReserve = Math.max(cardReserve, Math.round(nw - oRect.left));
+          }
+        }
+        camera.setViewOffset(nw, nh, Math.round(cardReserve * 0.52), -Math.round(nh * 0.03), nw, nh);
       } else if (nw >= 700) {
-        // Tablet (768x1024): center characters cleanly in upper stage above bottom sheet
-        camera.setViewOffset(nw, nh, 0, Math.round(nh * 0.145), nw, nh);
+        // Tablet (768x1024): center characters in upper stage above bottom .play3d-overlay / .game-dock
+        let oy = Math.round(nh * 0.165);
+        if (overlayEl && elRect && overlayEl.getBoundingClientRect && !overlayEl.classList.contains("is-end")) {
+          const oRect = overlayEl.getBoundingClientRect();
+          const tRect = topEl && topEl.getBoundingClientRect ? topEl.getBoundingClientRect() : null;
+          const topClear = tRect && tRect.height > 0 ? Math.min(130, Math.max(70, tRect.bottom - elRect.top + 8)) : 96;
+          const dockH = oRect.height > 40 ? Math.min(nh * 0.48, oRect.height + 16) : nh * 0.40;
+          const openMid = (topClear + (nh - dockH)) * 0.5;
+          oy = Math.max(Math.round(nh * 0.13), Math.min(Math.round(nh * 0.21), Math.round(nh * 0.5 - openMid)));
+        }
+        camera.setViewOffset(nw, nh, 0, oy, nw, nh);
       } else {
-        // Mobile (390x844): center characters in visible upper-top stage above bottom dock
-        camera.setViewOffset(nw, nh, 0, Math.round(nh * 0.185), nw, nh);
+        // Mobile (390x844): frame characters + props cleanly in the upper stage above bottom .game-dock & below .hud
+        let oy = Math.round(nh * 0.205);
+        if (overlayEl && elRect && overlayEl.getBoundingClientRect && !overlayEl.classList.contains("is-end")) {
+          const oRect = overlayEl.getBoundingClientRect();
+          const tRect = topEl && topEl.getBoundingClientRect ? topEl.getBoundingClientRect() : null;
+          const topClear = tRect && tRect.height > 0 ? Math.min(145, Math.max(84, tRect.bottom - elRect.top + 8)) : 114;
+          const dockH = oRect.height > 40 ? Math.min(nh * 0.58, oRect.height + 12) : nh * 0.46;
+          const openMid = (topClear + (nh - dockH)) * 0.5;
+          oy = Math.max(Math.round(nh * 0.165), Math.min(Math.round(nh * 0.235), Math.round(nh * 0.5 - openMid)));
+        }
+        camera.setViewOffset(nw, nh, 0, oy, nw, nh);
       }
       camera.updateProjectionMatrix();
     };
@@ -2473,8 +2542,10 @@
     const sun = new THREE.DirectionalLight(targetMood.sun, targetMood.sunInt);
     sun.position.set(targetMood.sunPos[0], targetMood.sunPos[1], targetMood.sunPos[2]);
     sun.castShadow = true; sun.shadow.mapSize.set(512, 512);
-    const warmRim = new THREE.PointLight(PAL.warmAmber, 0.85, 26);
-    scene.add(dome, backdrop, hemi, sun, warmRim);
+    const warmRim = new THREE.PointLight(targetMood.rim || PAL.ombrePeach, 0.85, 26);
+    const ombreBackRim = new THREE.DirectionalLight(PAL.ombreIndigo, 0.36);
+    ombreBackRim.position.set(-8, 7, -10);
+    scene.add(dome, backdrop, hemi, sun, warmRim, ombreBackRim);
 
     const zoneNames = Object.keys(ZONE_POS);
     const zoneObjs = {};
@@ -2525,7 +2596,7 @@
       isWalking: false,
     });
     const shotsVisited = new Set([curShot]);
-    let rimTargetColor = new THREE.Color(PAL.warmAmber);
+    let rimTargetColor = new THREE.Color(targetMood.rim || PAL.ombrePeach);
     let lookHeadBias = 0;
     let camLookTarget = new THREE.Vector3(protagonist.position.x, protagonist.position.y + 1.05, protagonist.position.z - 0.35);
     let walkVel = new THREE.Vector3();
@@ -2568,7 +2639,7 @@
       const effectiveProp = effRaw && effRaw !== "none" ? effRaw : (curActor === "duo_close" ? "heart_whole" : curActor === "duo_split" ? "heart_cracked" : "none");
       propGroup = createStoryProp(effectiveProp, pool);
       const zPos = ZONE_POS[zoneName] || ZONE_POS.transit_bridge;
-      propGroup.position.set(zPos[0], zPos[1] + 2.52, zPos[2] + 0.45);
+      propGroup.position.set(zPos[0], zPos[1] + 2.38, zPos[2] + 0.45);
       scene.add(propGroup);
     };
 
@@ -2583,13 +2654,14 @@
       const midX = Math.max(zCenter[0] - 1.25, Math.min(zCenter[0] + 1.25, rawMidX));
       const rawMidZ = isDuo ? (pPos.z * 0.52 + cPos.z * 0.48) : pPos.z;
       const midZ = Math.max(zCenter[2] - 0.35, Math.min(zCenter[2] + 1.15, rawMidZ));
-      const responsivePull = viewW < 700 ? 3.05 : viewW < 1024 ? 1.65 : 1.15;
+      const portraitBoost = viewW < 700 ? 6 : viewW < 1024 ? 2 : 0;
+      const responsivePull = viewW < 700 ? 3.95 : viewW < 1024 ? 2.45 : 1.15;
       const sway = reduced ? 0 : Math.sin(t * 0.32) * 0.12;
       const clampCamX = (cx) => Math.max(zCenter[0] - 1.15, Math.min(zCenter[0] + 1.65, cx));
 
       if (shot === "wide_establishing") {
         return {
-          fov: 45,
+          fov: 45 + portraitBoost,
           pos: new THREE.Vector3(zCenter[0] + 0.75 + sway, zCenter[1] + 3.85, zCenter[2] + 9.55 + responsivePull),
           look: new THREE.Vector3(zCenter[0] + 0.05, zCenter[1] + 1.05, zCenter[2] - 0.65),
         };
@@ -2597,29 +2669,29 @@
       if (shot === "ots_dialogue" && isDuo) {
         const angleBias = cPos.x >= pPos.x ? -0.68 : 0.68;
         return {
-          fov: 37,
-          pos: new THREE.Vector3(clampCamX(midX + angleBias + sway * 0.35), zCenter[1] + 2.18, Math.max(pPos.z, cPos.z) + 5.55 + responsivePull * 0.85),
-          look: new THREE.Vector3(midX, zCenter[1] + 1.16, midZ - 0.18),
+          fov: 37 + portraitBoost,
+          pos: new THREE.Vector3(clampCamX(midX + angleBias + sway * 0.35), zCenter[1] + 2.18, Math.max(pPos.z, cPos.z) + 5.55 + responsivePull * (viewW < 700 ? 1.0 : 0.85)),
+          look: new THREE.Vector3(midX, zCenter[1] + 1.14, midZ - 0.18),
         };
       }
       if (shot === "closeup_reaction") {
         return {
-          fov: 33,
-          pos: new THREE.Vector3(clampCamX(midX + (isDuo ? 0.32 : 0.38) + sway * 0.25), zCenter[1] + 1.92, midZ + 4.75 + responsivePull * 0.80),
-          look: new THREE.Vector3(midX, zCenter[1] + 1.24, midZ - 0.15),
+          fov: 33 + (viewW < 700 ? 8 : viewW < 1024 ? 4 : 0),
+          pos: new THREE.Vector3(clampCamX(midX + (isDuo ? 0.32 : 0.38) + sway * 0.25), zCenter[1] + 1.98, midZ + 4.95 + responsivePull * (viewW < 700 ? 1.05 : 0.82)),
+          look: new THREE.Vector3(midX, zCenter[1] + 1.18, midZ - 0.15),
         };
       }
       if (shot === "tracking_pan") {
         const leadX = Math.max(-0.85, Math.min(0.85, walkVel.x * 0.45));
         return {
-          fov: 40,
+          fov: 40 + portraitBoost,
           pos: new THREE.Vector3(clampCamX(midX + leadX + 0.55), zCenter[1] + 2.82, midZ + 7.45 + responsivePull),
           look: new THREE.Vector3(midX + leadX * 0.65, zCenter[1] + 1.08, midZ - 0.32),
         };
       }
       // medium_interaction (Shot 2 default)
       return {
-        fov: 39,
+        fov: 39 + portraitBoost,
         pos: new THREE.Vector3(clampCamX(midX + 0.55 + sway), zCenter[1] + 2.72, midZ + 7.20 + responsivePull - curTension * 0.30),
         look: new THREE.Vector3(midX, zCenter[1] + 1.08, midZ - 0.42),
       };
@@ -2665,19 +2737,28 @@
     camera.lookAt(camLookTarget);
     publishDebugState(false);
 
+    let lastW = initDim.nw, lastH = initDim.nh;
     const onResize = () => {
       if (disposed || !el) return;
-      const nw = el.clientWidth || 1280, nh = el.clientHeight || 720;
+      const { nw, nh } = measureEl();
       if (nw < 10 || nh < 10) return;
       applyCameraFraming(nw, nh);
-      renderer.setSize(nw, nh);
+      if (nw !== lastW || nh !== lastH) {
+        lastW = nw; lastH = nh;
+        renderer.setSize(nw, nh);
+      }
       renderer.render(scene, camera);
     };
     window.addEventListener("resize", onResize);
     let ro = null;
-    if (typeof ResizeObserver === "function") {
+    if (typeof ResizeObserver !== "undefined") {
       ro = new ResizeObserver(onResize);
       ro.observe(el);
+      const overlayEl = el.parentElement && el.parentElement.querySelector ? el.parentElement.querySelector(".play3d-overlay") : null;
+      if (overlayEl) ro.observe(overlayEl);
+    }
+    if ((initDim.nw < 10 || initDim.nh < 10) && typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => { if (!disposed) onResize(); });
     }
 
     const clock = new THREE.Clock();
@@ -2778,7 +2859,7 @@
       // Story prop gentle hover
       if (propGroup.children.length) {
         const zBaseY = (ZONE_POS[curZone] || [0, 0, 0])[1];
-        propGroup.position.y = zBaseY + 2.52 + (reduced ? 0 : Math.sin(t * 2.3) * 0.08);
+        propGroup.position.y = zBaseY + 2.38 + (reduced ? 0 : Math.sin(t * 2.3) * 0.08);
         if (propGroup.userData.kind === "heart_whole") {
           const sc = reduced ? 1 : (1 + Math.sin(t * 3.4) * 0.06);
           propGroup.scale.set(sc, sc, sc);
@@ -2805,7 +2886,7 @@
         br.visible = Math.abs(br.position.x - midX) < 42;
       }
 
-      // Smooth Sunroom After Hours atmosphere & lighting shift
+      // Smooth Sunroom + Multicolor Ombre atmosphere & lighting shift
       tmpFog.setHex(targetMood.fog);
       scene.fog.color.lerp(tmpFog, 0.06);
       if (scene.background && scene.background.lerp) scene.background.lerp(tmpFog, 0.06);
@@ -2815,6 +2896,7 @@
       sun.position.set(midX + targetMood.sunPos[0], targetMood.sunPos[1] - curTension * 3.2, targetMood.sunPos[2]);
       warmRim.color.lerp(rimTargetColor, 0.08);
       warmRim.position.set(midX - 1.2, protagonist.position.y + 2.6, protagonist.position.z + 2.2);
+      ombreBackRim.position.set(midX - 8, protagonist.position.y + 7, protagonist.position.z - 10);
       dome.position.set(midX, protagonist.position.y, protagonist.position.z);
       pts.position.set(midX, 0, protagonist.position.z);
       if (!reduced) pts.rotation.y = t * 0.02;
@@ -2845,6 +2927,7 @@
       curMood = resolveMood(mood, opts.kase, opts.ev);
       if (MOOD_PRESETS[curMood]) {
         targetMood = MOOD_PRESETS[curMood];
+        rimTargetColor.setHex(targetMood.rim || PAL.ombrePeach);
         dome.userData.paint(targetMood);
       }
 
@@ -2955,7 +3038,7 @@
       setTension(t01) {
         curTension = Math.max(0, Math.min(1, Number(t01 || 0)));
         if (curTension > 0.5) rimTargetColor.setHex(PAL.persimmon);
-        else rimTargetColor.setHex(PAL.warmAmber);
+        else rimTargetColor.setHex(targetMood.rim || PAL.ombrePeach);
         updateEnvironmentPressure();
         applyExpression(protagonist, curMood, curTension > 0.52 ? "low" : "moderate", curTension > 0.45);
         applyExpression(companion, curMood, curTension > 0.52 ? "low" : "moderate", curTension > 0.45);
@@ -2967,7 +3050,7 @@
           lookHeadBias = 0;
           if (activeWaypointQueue.length === 0) targetPos.copy(anchorPos);
           protagonist.userData.gesture = "none";
-          rimTargetColor.setHex(PAL.warmAmber);
+          rimTargetColor.setHex(targetMood.rim || PAL.ombrePeach);
           applyExpression(protagonist, curMood, "moderate", curTension > 0.45);
           return;
         }
@@ -2995,7 +3078,7 @@
       dispose() {
         disposed = true; cancelAnimationFrame(raf);
         window.removeEventListener("resize", onResize);
-        if (ro) ro.disconnect();
+        if (ro) { ro.disconnect(); ro = null; }
         renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
         disposeObject(dome);
         for (const zName of zoneNames) disposeObject(zoneObjs[zName]);
