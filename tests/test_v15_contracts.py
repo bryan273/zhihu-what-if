@@ -196,6 +196,8 @@ def test_v15_backend_model_tiering_sequential_cost_and_oauth_contracts():
     assert "X-OAuth-Token" in src
     assert "whatif_zhihu_user" in src
     assert "zhihu_users" in src and "zhihu_users_count" in src
+    assert "upstream_code" in src and "upstream_msg" in src
+    assert "ap-northeast-1" in src and "x-whatif-oauth-hop" in src
 
     # Hoisted team admin allowlist & helper
     for sym in ("TEAM_ZHIHU_ADMIN_EXACT", "TEAM_ZHIHU_ADMIN_UIDS", "isZhihuTeamAdmin"):
@@ -597,6 +599,166 @@ def test_v15_oauth_admin_dual_persistence_and_deferred_pending_resume():
     assert out["reloadIsAdmin"] is True and out["reloadAdmTok"] == "adm_tok_v15_test"
     assert out["afterSignOutLocalZh"] is None and out["afterSignOutSessZh"] is None
     assert out["afterSignOutLocalAdm"] is None and out["afterSignOutSessAdm"] is None
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_v15_oauth_exchange_failure_no_infinite_loop_and_guest_bypass():
+    out = _run_node("""
+    const fs = require('fs');
+    const vm = require('vm');
+    const E = require('./static/engine.js');
+    const catalog = JSON.parse(fs.readFileSync('./static/data/en/catalog.json', 'utf8'));
+
+    const makeHarness = (mode) => {
+      const memLocal = {};
+      const memSess = {
+        wi_pending_own_q: JSON.stringify({
+          question: 'Should I leave my stable role for an early AI startup?',
+          category: 'career',
+          mode: 'own',
+          ts: Date.now(),
+        }),
+      };
+      const events = [];
+      let replacedUrl = '';
+      const ctx = vm.createContext({
+        console, setTimeout, clearTimeout, URLSearchParams, AbortController,
+        navigator: { language: 'en-US' },
+        document: { documentElement: { lang: 'en' } },
+        location: {
+          origin: 'https://getunfoldia.com',
+          hostname: 'getunfoldia.com',
+          pathname: '/whatif/',
+          search: mode === 'denied' ? '?error=access_denied' : '?authorization_code=code_fail_test&state=st1',
+          hash: '#/own',
+        },
+        history: { replaceState: (_s, _t, u) => { replacedUrl = u; events.push('replaceState'); } },
+        localStorage: {
+          getItem: (k) => (k in memLocal ? memLocal[k] : null),
+          setItem: (k, v) => { memLocal[k] = String(v); },
+          removeItem: (k) => { delete memLocal[k]; },
+        },
+        sessionStorage: {
+          getItem: (k) => (k in memSess ? memSess[k] : null),
+          setItem: (k, v) => { memSess[k] = String(v); },
+          removeItem: (k) => { delete memSess[k]; },
+        },
+        fetch: async (url) => {
+          const s = String(url);
+          if (s.includes('/oauth/exchange')) {
+            events.push('exchange_start:' + (s.includes('ap-northeast-1') ? 'nrt' : 'other'));
+            if (replacedUrl) events.push('URL_STRIPPED_TOO_EARLY');
+            if (mode === '502') {
+              return {
+                ok: false, status: 502,
+                json: async () => ({ error: 'ZHIHU_OAUTH_EXCHANGE_FAILED', upstream_status: 200, upstream_code: 20001 }),
+              };
+            }
+            if (mode === '400') {
+              return { ok: false, status: 400, json: async () => ({ error: 'invalid_code' }) };
+            }
+            throw new Error('network timeout');
+          }
+          if (s.includes('/health')) {
+            return { ok: true, status: 200, json: async () => ({ ok: true, v: 15, llm: true, zhihu_oauth: true }) };
+          }
+          if (s.includes('catalog.json')) {
+            return { ok: true, status: 200, json: async () => catalog };
+          }
+          return { ok: true, status: 200, json: async () => ({ ok: true, items: [] }) };
+        },
+      });
+      ctx.window = ctx;
+      for (const rel of ['static/art.js', 'static/world3d.js', 'static/viz.js', 'static/story.js', 'static/i18n4.js', 'static/share.js']) {
+        vm.runInContext(fs.readFileSync(rel, 'utf8'), ctx);
+      }
+      ctx.window.WhatIfEngine = E;
+      vm.runInContext(fs.readFileSync('static/game.js', 'utf8'), ctx);
+      const a = ctx.app();
+      a.loadCases = async () => { a.catalog = catalog; };
+      let built = false;
+      a.buildOwn = async () => {
+        if (!a.isZhihuGateBypassed()) {
+          a.zhGate = { open: true, mode: 'own' };
+          return;
+        }
+        built = true;
+      };
+      return { a, events, memSess, getBuilt: () => built, getReplacedUrl: () => replacedUrl };
+    };
+
+    (async () => {
+      // 1) 502 upstream failure: clean fallback guest bypass, no infinite loop, URL stripped AFTER exchange, pending resumed
+      const h502 = makeHarness('502');
+      await h502.a.init();
+
+      // 2) Network exception / timeout: tries fallback region, enables guest bypass, no infinite loop
+      const hNet = makeHarness('timeout');
+      await hNet.a.init();
+
+      // 3) 400 / denied: preserves own.q, opens gate with err + Continue as Guest escape hatch
+      const h400 = makeHarness('400');
+      await h400.a.init();
+      const gateOpenBeforeGuest = h400.a.zhGate.open;
+      const bypassedBeforeGuest = h400.a.isZhihuGateBypassed();
+      await h400.a.continueAsGuestFromZhGate();
+
+      console.log(JSON.stringify({
+        s502: {
+          signedIn: h502.a.zhAuth.signedIn,
+          guestBypass: h502.a.zhAuth.guestBypass,
+          bypassed: h502.a.isZhihuGateBypassed(),
+          gateOpen: h502.a.zhGate.open,
+          built: h502.getBuilt(),
+          err: h502.a.zhAuth.err,
+          notice: h502.a.zhAuth.notice,
+          offlineHintText: h502.a.t('zh_oauth_offline_hint'),
+          replacedUrl: h502.getReplacedUrl(),
+          strippedEarly: h502.events.includes('URL_STRIPPED_TOO_EARLY'),
+          usedNrt: h502.events.includes('exchange_start:nrt'),
+        },
+        sNet: {
+          bypassed: hNet.a.isZhihuGateBypassed(),
+          built: hNet.getBuilt(),
+          exchangeTries: hNet.events.filter((e) => e.startsWith('exchange_start:')).length,
+          errNonEmpty: Boolean(hNet.a.zhAuth.err),
+        },
+        s400: {
+          gateOpenBeforeGuest,
+          bypassedBeforeGuest,
+          restoredQ: h400.a.own.q,
+          bypassedAfterGuest: h400.a.isZhihuGateBypassed(),
+          builtAfterGuest: h400.getBuilt(),
+          gateOpenAfterGuest: h400.a.zhGate.open,
+        },
+      }));
+    })();
+    """)
+
+    s502 = out["s502"]
+    assert s502["signedIn"] is False
+    assert s502["guestBypass"] is True
+    assert s502["bypassed"] is True
+    assert s502["gateOpen"] is False
+    assert s502["built"] is True
+    assert s502["err"] and s502["notice"] != s502["offlineHintText"]
+    assert s502["replacedUrl"] == "/whatif/#/own"
+    assert s502["strippedEarly"] is False
+    assert s502["usedNrt"] is True
+
+    snet = out["sNet"]
+    assert snet["bypassed"] is True
+    assert snet["built"] is True
+    assert snet["exchangeTries"] == 2
+    assert snet["errNonEmpty"] is True
+
+    s400 = out["s400"]
+    assert s400["gateOpenBeforeGuest"] is True
+    assert s400["bypassedBeforeGuest"] is False
+    assert "early AI startup" in s400["restoredQ"]
+    assert s400["bypassedAfterGuest"] is True
+    assert s400["builtAfterGuest"] is True
+    assert s400["gateOpenAfterGuest"] is False
 
 
 def test_v15_ombre_css_html_i18n_and_world3d_resize_observer():

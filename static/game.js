@@ -11,6 +11,7 @@ const _qApi = (() => {
 })();
 const AI_URL = (_qApi || (window.WHATIF_AI && window.WHATIF_AI !== "none" ? window.WHATIF_AI : "") || "https://wzdkroxbfrlqijbeiwpk.supabase.co/functions/v1/whatif-ai").replace(/\/$/, "");
 const REGION = "forceFunctionRegion=ap-southeast-1";
+const OAUTH_REGION = "forceFunctionRegion=ap-northeast-1";
 const E = window.WhatIfEngine, ART = window.WhatIfArt, VIZ = window.WhatIfViz, STORY = window.WI_STORY || {};
 const NULL_CASE = { id: "", title: "", question: "", blurb: "", category: "", minutes: 0, profile: [], indicators: [], paths: [], events: {}, endings: [], evidence: [], queries: [], stress: [] };
 const NULL_RUN = { id: "", caseId: "", pathId: "", mode: "standard", seed: 0, worldSeed: 0, worldContext: null, statusMap: {}, profile: {}, stress: false, status: "none", vars: {}, startVars: {}, flags: [], history: [], branch: null, endingId: null, eventId: null, createdAt: 0, updatedAt: 0 };
@@ -64,7 +65,7 @@ function app() {
     prog: { kind: "", stageNum: 1, pct: 0, idx: 0, label: "", steps: [], elapsed: "0.0s", _startedAt: 0, _tm: null },
     adm: { loading: false, err: "", days: 30, cur: "USD", q: "", data: null, openCid: "", tab: "cases", token: "", email: "", pass: "", authed: false, loginErr: "", loginBusy: false },
     auth: { open: false, mode: "login", username: "", password: "", busy: false, err: "", user: null, token: "", syncing: false, syncedAt: "", _tm: null },
-    zhAuth: { signedIn: false, isAdmin: false, oauthUnavailable: false, busy: false, syncing: false, sessionToken: "", expiresAt: 0, profile: null, signals: null, topicDraft: "", notice: "", err: "" },
+    zhAuth: { signedIn: false, isAdmin: false, oauthUnavailable: false, guestBypass: false, oauthFailed: false, busy: false, exchanging: false, syncing: false, sessionToken: "", expiresAt: 0, profile: null, signals: null, topicDraft: "", notice: "", err: "" },
     zhGate: { open: false, mode: "" },
     _pendingResume: null,
     share: { open: false, mode: "result", dataUrl: "", text: "", copied: false, opts: null, caseId: "" },
@@ -715,6 +716,9 @@ function app() {
     },
     loadZhihuOAuthSession() {
       try {
+        if (sessionStorage.getItem("wi_zh_guest") === "1") this.zhAuth.guestBypass = true;
+      } catch (e) { /* storage blocked */ }
+      try {
         const raw = sessionStorage.getItem("wi_zh_oauth") || localStorage.getItem("wi_zh_oauth") || "";
         if (!raw) return;
         const parsed = JSON.parse(raw);
@@ -724,6 +728,8 @@ function app() {
           return;
         }
         this.zhAuth.signedIn = true;
+        this.zhAuth.guestBypass = false;
+        this.zhAuth.oauthFailed = false;
         this.zhAuth.sessionToken = String(parsed.sessionToken);
         this.zhAuth.expiresAt = Number(parsed.expiresAt) || 0;
         this.zhAuth.profile = parsed.profile || {};
@@ -749,7 +755,10 @@ function app() {
     signOutZhihu() {
       const wasZhAdmin = Boolean(this.zhAuth.isAdmin);
       this.zhAuth.signedIn = false;
+      this.zhAuth.guestBypass = false;
+      this.zhAuth.oauthFailed = false;
       this.zhAuth.busy = false;
+      this.zhAuth.exchanging = false;
       this.zhAuth.syncing = false;
       this.zhAuth.sessionToken = "";
       this.zhAuth.expiresAt = 0;
@@ -759,7 +768,11 @@ function app() {
       this.zhAuth.notice = "";
       this.zhAuth.err = "";
       if (wasZhAdmin) this.adminLogout();
-      try { sessionStorage.removeItem("wi_zh_oauth"); sessionStorage.removeItem("wi_zh_oauth_pending"); } catch (e) { /* blocked */ }
+      try {
+        sessionStorage.removeItem("wi_zh_oauth");
+        sessionStorage.removeItem("wi_zh_oauth_pending");
+        sessionStorage.removeItem("wi_zh_guest");
+      } catch (e) { /* blocked */ }
       try { localStorage.removeItem("wi_zh_oauth"); } catch (e) { /* blocked */ }
     },
     isZhihuGateBypassed() {
@@ -767,16 +780,32 @@ function app() {
         const host = String(location.hostname || "").toLowerCase();
         if (host === "127.0.0.1" || host === "localhost") return true;
       } catch (e) { /* sandbox */ }
-      if (this.zhAuth && (this.zhAuth.signedIn === true || this.zhAuth.oauthUnavailable === true)) return true;
+      if (this.zhAuth && (this.zhAuth.signedIn === true || this.zhAuth.oauthUnavailable === true || this.zhAuth.guestBypass === true)) return true;
       if (this.auth && Boolean(this.auth.token)) return true;
       return false;
+    },
+    async continueAsGuestFromZhGate(keepErr) {
+      this.zhAuth.guestBypass = true;
+      if (!keepErr) this.zhAuth.err = "";
+      try { sessionStorage.setItem("wi_zh_guest", "1"); } catch (e) { /* blocked */ }
+      const mode = (this.zhGate && this.zhGate.mode) || "";
+      this.zhGate = { open: false, mode: "" };
+      if (mode === "own" && this.own && this.own.q.trim().length >= 6) {
+        await this.buildOwn();
+        return;
+      }
+      if (mode === "custom_path" && this.customPath && this.customPath.input.trim().length >= 4) {
+        await this.submitCustomPath(false);
+        return;
+      }
+      await this.resumePendingOwnAction(true);
     },
     savePendingOwnAction(payload) {
       try {
         sessionStorage.setItem("wi_pending_own_q", JSON.stringify(Object.assign({ ts: Date.now() }, payload)));
       } catch (e) { /* blocked */ }
     },
-    async resumePendingOwnAction() {
+    async resumePendingOwnAction(forceGuest) {
       let pending = this._pendingResume || null;
       this._pendingResume = null;
       if (!pending) {
@@ -785,9 +814,20 @@ function app() {
           if (raw) pending = JSON.parse(raw);
         } catch (e) { pending = null; }
       }
-      if (!pending || !this.zhAuth.signedIn) return;
+      if (!pending) return;
+      if (pending.ts && Date.now() - Number(pending.ts) > 30 * 60 * 1000) {
+        try { sessionStorage.removeItem("wi_pending_own_q"); } catch (e) { /* blocked */ }
+        return;
+      }
+      const canAutoRun = Boolean(
+        this.zhAuth.signedIn ||
+        forceGuest ||
+        this.zhAuth.oauthUnavailable ||
+        (this.zhAuth.oauthFailed && this.isZhihuGateBypassed())
+      );
+      const shouldRestore = Boolean(canAutoRun || this.zhAuth.oauthFailed);
+      if (!shouldRestore) return;
       try { sessionStorage.removeItem("wi_pending_own_q"); } catch (e) { /* blocked */ }
-      if (pending.ts && Date.now() - Number(pending.ts) > 30 * 60 * 1000) return;
       this.zhGate = { open: false, mode: "" };
       if (pending.mode === "own" && pending.question) {
         this.own.q = String(pending.question).slice(0, 2000);
@@ -801,7 +841,11 @@ function app() {
           }
           await this.parse("#/own");
         }
-        await this.buildOwn();
+        if (canAutoRun) {
+          await this.buildOwn();
+        } else {
+          this.zhGate = { open: true, mode: "own" };
+        }
       } else if (pending.mode === "custom_path" && pending.caseId && pending.customText) {
         await this.ensureCase(pending.caseId);
         const targetHash = (pending.origin === "decision" && pending.runId)
@@ -822,12 +866,17 @@ function app() {
           input: String(pending.customText).slice(0, 400),
           followUpAnswer: String(pending.followUpAnswer || "").slice(0, 260),
         });
-        await this.submitCustomPath(Boolean(pending.allowAssumptions));
+        if (canAutoRun) {
+          await this.submitCustomPath(Boolean(pending.allowAssumptions));
+        } else {
+          this.zhGate = { open: true, mode: "custom_path" };
+        }
       }
     },
     async startZhihuOAuth() {
       if (this.zhAuth.busy) return;
       this.zhAuth.busy = true;
+      this.zhAuth.exchanging = false;
       this.zhAuth.err = "";
       this.zhAuth.notice = "";
       const redirectUri = this.zhihuRedirectUri();
@@ -843,7 +892,7 @@ function app() {
         const tm = setTimeout(() => ctrl.abort(), 8000);
         let r = null;
         try {
-          r = await fetch(`${AI_URL}/oauth/start?redirect_uri=${encodeURIComponent(redirectUri)}&${REGION}`, { signal: ctrl.signal, cache: "no-store" });
+          r = await fetch(`${AI_URL}/oauth/start?redirect_uri=${encodeURIComponent(redirectUri)}&${OAUTH_REGION}`, { signal: ctrl.signal, cache: "no-store" });
         } finally { clearTimeout(tm); }
         const j = r ? await r.json().catch(() => ({})) : {};
         if (r && r.ok && j && j.ok && j.authorize_url) {
@@ -860,18 +909,23 @@ function app() {
         }
         if ((r && r.status === 503) || (j && j.error === "ZHIHU_OAUTH_NOT_CONFIGURED")) {
           this.zhAuth.oauthUnavailable = true;
-          this.zhGate = { open: false, mode: "" };
           this.zhAuth.notice = this.t("zh_oauth_offline_hint");
           this.zhAuth.busy = false;
+          if (this.zhGate && this.zhGate.open) await this.continueAsGuestFromZhGate(true);
           return;
         }
-        this.zhAuth.notice = this.t("zh_oauth_offline_hint");
-        this.auth.open = true;
+        this.zhAuth.oauthFailed = true;
+        this.zhAuth.guestBypass = true;
+        try { sessionStorage.setItem("wi_zh_guest", "1"); } catch (e) { /* blocked */ }
+        this.zhAuth.err = this.t("zh_oauth_fallback_guest_err");
       } catch (e) {
-        this.zhAuth.notice = this.t("zh_oauth_offline_hint");
-        this.auth.open = true;
+        this.zhAuth.oauthFailed = true;
+        this.zhAuth.guestBypass = true;
+        try { sessionStorage.setItem("wi_zh_guest", "1"); } catch (e2) { /* blocked */ }
+        this.zhAuth.err = this.t("zh_oauth_fallback_guest_err");
       }
       this.zhAuth.busy = false;
+      if (this.zhGate && this.zhGate.open) await this.continueAsGuestFromZhGate(true);
     },
     async handleZhihuOAuthCallback() {
       let params = null;
@@ -887,38 +941,70 @@ function app() {
         sessionStorage.removeItem("wi_zh_oauth_pending");
       } catch (e) { pending = null; }
 
-      try {
-        ["code", "authorization_code", "state", "error", "error_description"].forEach((k) => params.delete(k));
-        const qs = params.toString();
-        const targetHash = location.hash || (pending && pending.hash) || "#/";
-        if (window.history && typeof window.history.replaceState === "function") {
-          window.history.replaceState(null, "", (location.pathname || "/") + (qs ? "?" + qs : "") + targetHash);
-        }
-      } catch (e) { /* non-fatal */ }
+      const cleanCallbackUrl = () => {
+        try {
+          ["code", "authorization_code", "state", "error", "error_description"].forEach((k) => params.delete(k));
+          const qs = params.toString();
+          const curHash = String(location.hash || "");
+          const targetHash = (curHash && curHash !== "#" && curHash !== "#/") ? curHash : ((pending && pending.hash) || curHash || "#/");
+          if (window.history && typeof window.history.replaceState === "function") {
+            window.history.replaceState(null, "", (location.pathname || "/") + (qs ? "?" + qs : "") + targetHash);
+          }
+        } catch (e) { /* non-fatal */ }
+      };
 
       if (!code) {
-        this.zhAuth.notice = this.t("zh_oauth_offline_hint");
+        cleanCallbackUrl();
+        this.zhAuth.oauthFailed = true;
+        this.zhAuth.err = this.t("zh_oauth_denied_err");
         return;
       }
       this.zhAuth.busy = true;
+      this.zhAuth.exchanging = true;
       this.zhAuth.err = "";
+      this.zhAuth.notice = "";
+      this.zhAuth.oauthFailed = false;
       try {
         const redirectUri = (pending && pending.redirectUri) || this.zhihuRedirectUri();
-        const ctrl = new AbortController();
-        const tm = setTimeout(() => ctrl.abort(), 15000);
-        let r = null;
+        const tryExchange = async (reg, timeoutMs) => {
+          const ctrl = new AbortController();
+          const tm = setTimeout(() => ctrl.abort(), timeoutMs);
+          let r = null;
+          try {
+            r = await fetch(`${AI_URL}/oauth/exchange?${reg}`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ code, authorization_code: code, state, redirect_uri: redirectUri }),
+              signal: ctrl.signal,
+            });
+          } finally { clearTimeout(tm); }
+          const j = r ? await r.json().catch(() => ({})) : {};
+          return { r, j };
+        };
+
+        let ex = null;
         try {
-          r = await fetch(`${AI_URL}/oauth/exchange?${REGION}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ code, authorization_code: code, state, redirect_uri: redirectUri }),
-            signal: ctrl.signal,
-          });
-        } finally { clearTimeout(tm); }
-        const j = r ? await r.json().catch(() => ({})) : {};
+          ex = await tryExchange(OAUTH_REGION, 9000);
+        } catch (e) {
+          ex = null;
+        }
+        if (!ex || !ex.r || (ex.r.status === 502 && ex.j && Number(ex.j.upstream_status) === 0)) {
+          try {
+            ex = await tryExchange("forceFunctionRegion=us-west-1", 8000);
+          } catch (e) {
+            if (!ex) ex = null;
+          }
+        }
+        const r = ex ? ex.r : null;
+        const j = ex ? (ex.j || {}) : {};
+
         if (r && r.ok && j && j.ok && j.oauth_token_session) {
           const ttlSec = Math.max(60, Number(j.expires_in) || 7200);
           this.zhAuth.signedIn = true;
+          this.zhAuth.guestBypass = false;
+          this.zhAuth.oauthFailed = false;
+          this.zhAuth.err = "";
+          this.zhAuth.notice = "";
           this.zhAuth.sessionToken = String(j.oauth_token_session);
           this.zhAuth.expiresAt = Date.now() + ttlSec * 1000;
           this.zhAuth.profile = j.profile || {};
@@ -928,18 +1014,35 @@ function app() {
             try { localStorage.setItem("wi_adm_tok", this.adm.token); } catch (e) { /* blocked */ }
             try { sessionStorage.setItem("wi_adm_tok", this.adm.token); } catch (e) { /* blocked */ }
           }
+          try { sessionStorage.removeItem("wi_zh_guest"); } catch (e) { /* blocked */ }
           this.persistZhihuOAuthSession();
           try {
             const rawPend = sessionStorage.getItem("wi_pending_own_q") || "";
             if (rawPend) this._pendingResume = JSON.parse(rawPend);
           } catch (e) { /* blocked */ }
-        } else {
+        } else if ((r && r.status === 503) || (j && j.error === "ZHIHU_OAUTH_NOT_CONFIGURED")) {
+          this.zhAuth.oauthUnavailable = true;
           this.zhAuth.notice = this.t("zh_oauth_offline_hint");
+        } else {
+          this.zhAuth.oauthFailed = true;
+          if (!r || r.status >= 500) {
+            this.zhAuth.guestBypass = true;
+            try { sessionStorage.setItem("wi_zh_guest", "1"); } catch (e) { /* blocked */ }
+            this.zhAuth.err = this.t("zh_oauth_fallback_guest_err");
+          } else {
+            this.zhAuth.err = this.t("zh_oauth_exchange_err");
+          }
         }
       } catch (e) {
-        this.zhAuth.notice = this.t("zh_oauth_offline_hint");
+        this.zhAuth.oauthFailed = true;
+        this.zhAuth.guestBypass = true;
+        try { sessionStorage.setItem("wi_zh_guest", "1"); } catch (e2) { /* blocked */ }
+        this.zhAuth.err = this.t("zh_oauth_fallback_guest_err");
+      } finally {
+        cleanCallbackUrl();
+        this.zhAuth.exchanging = false;
+        this.zhAuth.busy = false;
       }
-      this.zhAuth.busy = false;
     },
     applyZhihuTopicsToDraft(topics) {
       if (!this.setup || !this.setup.draft) return;
@@ -1004,7 +1107,7 @@ function app() {
         const tm = setTimeout(() => ctrl.abort(), 14000);
         let r = null;
         try {
-          r = await fetch(`${AI_URL}/oauth/user-signals?${REGION}`, {
+          r = await fetch(`${AI_URL}/oauth/user-signals?${OAUTH_REGION}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ oauth_token_session: this.zhAuth.sessionToken }),
@@ -1014,7 +1117,7 @@ function app() {
         const j = r ? await r.json().catch(() => ({})) : {};
         if (r && r.status === 401) {
           this.signOutZhihu();
-          this.zhAuth.notice = this.t("zh_oauth_offline_hint");
+          this.zhAuth.err = this.t("zh_oauth_exchange_err");
           this.zhAuth.syncing = false;
           return;
         }

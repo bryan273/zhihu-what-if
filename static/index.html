@@ -63,7 +63,7 @@
       <template x-if="!zhAuth.signedIn && !auth.user">
         <button type="button" class="auth-chip zh-oauth-nav-btn" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
           <span class="zh-badge-dot" aria-hidden="true">知</span>
-          <span x-text="zhAuth.busy ? t('zh_oauth_connecting') : t('zh_oauth_signin')"></span>
+          <span x-text="zhAuth.exchanging ? t('zh_oauth_completing') : (zhAuth.busy ? t('zh_oauth_connecting') : t('zh_oauth_signin'))"></span>
         </button>
       </template>
       <template x-if="zhAuth.signedIn">
@@ -96,7 +96,7 @@
 
 <main id="main" tabindex="-1">
 <template x-if="loadErr"><section class="wrap pad center"><p x-text="t('err_load')"></p><button class="btn" @click="loadCases()">↻</button></section></template>
-<template x-if="!ready && !loadErr"><section class="wrap pad center"><p class="muted" x-text="t('loading')"></p></section></template>
+<template x-if="!ready && !loadErr"><section class="wrap pad center"><p class="muted" x-text="(zhAuth.exchanging || zhAuth.busy) ? t('zh_oauth_completing') : t('loading')"></p></section></template>
 
 <template x-if="ready">
 <div>
@@ -668,11 +668,12 @@
           <template x-if="!zhAuth.signedIn">
             <button type="button" class="btn ghost sm zh-signin-hint-btn" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
               <span class="zh-badge-dot" aria-hidden="true">知</span>
-              <span x-text="zhAuth.busy ? t('zh_oauth_connecting') : t('zh_oauth_signin')"></span>
+              <span x-text="zhAuth.exchanging ? t('zh_oauth_completing') : (zhAuth.busy ? t('zh_oauth_connecting') : t('zh_oauth_signin'))"></span>
             </button>
           </template>
         </div>
       </div>
+      <p class="banner err small" x-show="zhAuth.err" x-text="zhAuth.err"></p>
       <p class="dz-zhihu-notice small" x-show="zhAuth.notice" x-text="zhAuth.notice"></p>
       <div class="dz-zhihu-topics" x-show="(setup.draft.zhihuTopics && setup.draft.zhihuTopics.length) || zhAuth.signedIn">
         <div class="chips" style="margin:6px 0" x-show="setup.draft.zhihuTopics && setup.draft.zhihuTopics.length">
@@ -1484,13 +1485,15 @@
                   <div>
                     <strong x-text="t('zh_gate_title')"></strong>
                     <p class="small muted" style="margin:4px 0 0" x-text="t('zh_gate_desc')"></p>
+                    <p class="banner err small" style="margin:8px 0 0" x-show="zhAuth.err" x-text="zhAuth.err"></p>
                   </div>
                 </div>
                 <div class="zh-gate-actions">
                   <button type="button" class="zh-gate-btn" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
                     <span class="zh-badge-dot" aria-hidden="true">知</span>
-                    <span x-text="zhAuth.busy ? t('zh_oauth_connecting') : t('zh_gate_btn')"></span>
+                    <span x-text="zhAuth.exchanging ? t('zh_oauth_completing') : (zhAuth.busy ? t('zh_oauth_connecting') : (zhAuth.err ? t('zh_oauth_retry') : t('zh_gate_btn')))"></span>
                   </button>
+                  <button type="button" class="btn ghost sm" x-show="zhAuth.oauthFailed || zhAuth.err" @click="continueAsGuestFromZhGate()" x-text="t('zh_oauth_guest')"></button>
                   <button type="button" class="btn ghost sm" @click="zhGate.open=false" x-text="t('zh_gate_dismiss')"></button>
                 </div>
               </div>
@@ -1820,13 +1823,15 @@
                         <div>
                           <strong x-text="t('zh_gate_title')"></strong>
                           <p class="small muted" style="margin:4px 0 0" x-text="t('zh_gate_desc')"></p>
+                          <p class="banner err small" style="margin:8px 0 0" x-show="zhAuth.err" x-text="zhAuth.err"></p>
                         </div>
                       </div>
                       <div class="zh-gate-actions">
                         <button type="button" class="zh-gate-btn" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
                           <span class="zh-badge-dot" aria-hidden="true">知</span>
-                          <span x-text="zhAuth.busy ? t('zh_oauth_connecting') : t('zh_gate_btn')"></span>
+                          <span x-text="zhAuth.exchanging ? t('zh_oauth_completing') : (zhAuth.busy ? t('zh_oauth_connecting') : (zhAuth.err ? t('zh_oauth_retry') : t('zh_gate_btn')))"></span>
                         </button>
+                        <button type="button" class="btn ghost sm" x-show="zhAuth.oauthFailed || zhAuth.err" @click="continueAsGuestFromZhGate()" x-text="t('zh_oauth_guest')"></button>
                         <button type="button" class="btn ghost sm" @click="zhGate.open=false" x-text="t('zh_gate_dismiss')"></button>
                       </div>
                     </div>
@@ -2638,6 +2643,10 @@
         </div>
       </details>
 
+      <div class="banner err" x-show="zhAuth.err && !zhAuth.signedIn" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <span x-text="zhAuth.err"></span>
+        <button type="button" class="btn ghost xs" @click="startZhihuOAuth()" :disabled="zhAuth.busy" x-text="zhAuth.exchanging ? t('zh_oauth_completing') : (zhAuth.busy ? t('zh_oauth_connecting') : t('zh_oauth_retry'))"></button>
+      </div>
       <p class="banner" x-show="own.err" x-text="own.err"></p>
       <p class="banner" x-show="ai.checked && !ai.ok" x-text="t('ai_off')"></p>
 
@@ -2667,13 +2676,15 @@
             <div>
               <strong x-text="t('zh_gate_title')"></strong>
               <p class="small muted" style="margin:4px 0 0" x-text="t('zh_gate_desc')"></p>
+              <p class="banner err small" style="margin:8px 0 0" x-show="zhAuth.err" x-text="zhAuth.err"></p>
             </div>
           </div>
           <div class="zh-gate-actions">
             <button type="button" class="zh-gate-btn" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
               <span class="zh-badge-dot" aria-hidden="true">知</span>
-              <span x-text="zhAuth.busy ? t('zh_oauth_connecting') : t('zh_gate_btn')"></span>
+              <span x-text="zhAuth.exchanging ? t('zh_oauth_completing') : (zhAuth.busy ? t('zh_oauth_connecting') : (zhAuth.err ? t('zh_oauth_retry') : t('zh_gate_btn')))"></span>
             </button>
+            <button type="button" class="btn ghost sm" x-show="zhAuth.oauthFailed || zhAuth.err" @click="continueAsGuestFromZhGate()" x-text="t('zh_oauth_guest')"></button>
             <a class="btn ghost sm" href="#/explore" @click="zhGate.open=false" x-text="t('zh_gate_cancel')"></a>
             <button type="button" class="btn ghost sm" @click="zhGate.open=false" x-text="t('zh_gate_dismiss')"></button>
           </div>
@@ -3332,10 +3343,11 @@
         <button type="button" class="x" @click="auth.open=false" aria-label="Close">×</button>
       </div>
       <p class="muted small" style="margin:6px 0 12px" x-text="t('auth_sub')"></p>
+      <p class="banner err small" style="margin:0 0 12px" x-show="zhAuth.err" x-text="zhAuth.err"></p>
       <p class="dz-zhihu-notice small" style="margin:0 0 12px" x-show="zhAuth.notice" x-text="zhAuth.notice"></p>
       <button type="button" class="btn zh-sync-btn" style="width:100%;justify-content:center;margin-bottom:14px" @click="startZhihuOAuth()" :disabled="zhAuth.busy">
         <span class="zh-badge-dot" aria-hidden="true">知</span>
-        <span x-text="zhAuth.busy ? t('zh_oauth_connecting') : t('zh_oauth_signin')"></span>
+        <span x-text="zhAuth.exchanging ? t('zh_oauth_completing') : (zhAuth.busy ? t('zh_oauth_connecting') : t('zh_oauth_signin'))"></span>
       </button>
       <div class="lang-seg" style="margin-bottom:14px">
         <button type="button" :class="{on: auth.mode==='login'}" @click="auth.mode='login'; auth.err=''" x-text="t('auth_signin')"></button>
